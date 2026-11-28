@@ -1517,7 +1517,7 @@ export default function GameContainer() {
                 </div>
               )}
               <div className="bg-white/90 rounded-lg px-3 py-1.5 shadow text-xs sm:text-sm pointer-events-auto w-fit">
-                <span className="font-bold text-amber-600">{zuzubucks} Zuzubucks</span>
+                <span className="font-bold text-amber-600">{zuzubucks}</span>
                 <span className="text-gray-500 ml-1">Zuzubucks</span>
               </div>
             </div>
@@ -2658,7 +2658,19 @@ function Act1Checklist({ state }) {
       </button>
       {report.rows.map((row) => (
         <div key={row.id} className={row.done ? 'text-emerald-700' : 'text-gray-600'}>
-          {row.done ? '✅' : '⬜'} {row.label}
+          {/* A drawn tick and an empty box, not emoji: the two
+              characters rendered as different sizes on the phone and
+              one of them is in the glyph census. */}
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"
+            className="inline-block mr-1 align-[-1px]">
+            <rect x="1" y="1" width="10" height="10" rx="2" fill="none"
+              stroke="currentColor" strokeWidth="1.5" />
+            {row.done ? (
+              <path d="M3 6.2 L5 8.4 L9 3.8" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            ) : null}
+          </svg>
+          {row.label}
         </div>
       ))}
     </div>

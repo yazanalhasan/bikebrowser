@@ -49,7 +49,56 @@ const STRING = /('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g;
 const NEWLINE = String.fromCharCode(10);
 
 /** Glyph-only strings left in the game, as of 2026-11-28. */
-const KNOWN_ICON_FIELDS = 418;
+const KNOWN_ICON_FIELDS = 416;
+
+/**
+ * Blank out the regex literals in a line, keeping its length.
+ *
+ * A glyph inside a regex is a rule ABOUT glyphs — the speech
+ * normalizer is made of them — so it must not be counted. The first
+ * attempt skipped the whole LINE whenever it saw `.replace(/`, which
+ * let `<span>GLYPH ... .replace(/x/g, '')</span>` through (review of
+ * fd194ce, item 4).
+ *
+ * Written as a scanner rather than a regex: a regex that matches
+ * regex literals needs escaping that no generator survives, and this
+ * needs none.
+ */
+function blankRegexLiterals(line) {
+  const chars = [...line];
+  const out = [...line];
+  // A `/` starts a regex only where a VALUE may start.
+  // No '<' or '>': in JSX a '/' after '<' is a closing tag, and
+  // treating `</span>` as the start of a regex swallowed the rest
+  // of the line — including the regex that was actually there.
+  const opensValue = (ch) => '(,=:[!&|?{};+*%~^'.includes(ch);
+  let i = 0;
+  while (i < chars.length) {
+    if (chars[i] !== '/') { i += 1; continue; }
+    if (chars[i + 1] === '/' || chars[i + 1] === '*') break;   // a comment
+    let before = i - 1;
+    while (before >= 0 && chars[before] === ' ') before -= 1;
+    if (before >= 0 && !opensValue(chars[before])) { i += 1; continue; }
+
+    let j = i + 1;
+    let inClass = false;
+    let closed = -1;
+    while (j < chars.length) {
+      const c = chars[j];
+      if (c === '\\') { j += 2; continue; }
+      if (c === '[') inClass = true;
+      else if (c === ']') inClass = false;
+      else if (c === '/' && !inClass) { closed = j; break; }
+      j += 1;
+    }
+    if (closed < 0) { i += 1; continue; }
+    let end = closed + 1;
+    while (end < chars.length && 'dgimsuvy'.includes(chars[end])) end += 1;
+    for (let k = i; k < end; k += 1) out[k] = ' ';
+    i = end;
+  }
+  return out.join('');
+}
 
 function sourceFiles(dir, out = []) {
   for (const name of readdirSync(new URL(dir, root))) {
@@ -173,18 +222,16 @@ test('no pictograph sits in JSX text', () => {
       src.split(NEWLINE).forEach((line, i) => {
         const t = line.trim();
         if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return;
-        // A glyph inside a REGEX is a rule about glyphs, not a glyph
-        // on screen — the speech normalizer is made of them. Matching
-        // regex literals properly needs a regex that reads regexes,
-        // which is worse than naming the two shapes they take here.
-        if (/\.replace\(\s*\/|new RegExp\(/.test(line)) return;
         if (!GLYPH.test(line)) return;
         // Blank out the string literals AND the regex literals; a
         // glyph that survives is in the markup itself. A glyph inside
         // a regex is a rule ABOUT glyphs — the speech normalizer is
         // full of them — and counting those made the rule argue with
         // its own enforcement.
-        const rest = line.replace(STRING, (m) => ' '.repeat(m.length));
+        // Strings and regex literals both blanked; a glyph that
+        // survives is in the markup itself.
+        const rest = blankRegexLiterals(line)
+          .replace(STRING, (m) => ' '.repeat(m.length));
         if (GLYPH.test(rest)) offenders.push(`${rel}:${i + 1}  ${t.slice(0, 60)}`);
       });
     }
@@ -196,4 +243,19 @@ test('no pictograph sits in JSX text', () => {
     assert.fail(`${offenders.length} now (was ${KNOWN_JSX_GLYPHS}) — lower `
       + 'KNOWN_JSX_GLYPHS to hold the ground that was gained');
   }
+});
+
+test('a glyph beside a regex on one line is still caught', () => {
+  // The review's probe. The old rule skipped any line holding
+  // `.replace(/`, so this passed with a pictograph in the markup.
+  const probe = "<span>\u{1F3AF} Goals {n}</span> {x.replace(/a/g, '')}";
+  const blanked = blankRegexLiterals(probe);
+  assert.ok(GLYPH.test(blanked),
+    'the glyph in the JSX text must survive the blanking');
+  assert.ok(!/a\/g/.test(blanked), 'the regex literal must be blanked');
+
+  // And a line that is ONLY a regex rule is still exempt.
+  const rule = "    .replace(/[\u{1F300}-\u{1FAFF}]/gu, ' ')";
+  assert.ok(!GLYPH.test(blankRegexLiterals(rule)),
+    'a glyph inside a regex is a rule about glyphs, not a glyph on screen');
 });

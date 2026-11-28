@@ -1,27 +1,33 @@
-// One Zuzu on the bridge, and slow enough to watch.
+// One Zuzu on the bridge, and about seven seconds to watch him.
 //
-// Owner report, 2026-11-28: the test rider crossed in 2.5 seconds at a
-// constant speed, and the player's Zuzu stood at the bank the whole
-// time — two Zuzus on screen at the moment the chapter pays off.
+// Owner report: the test rider crossed in 2.5 seconds at a constant
+// speed, and the player's Zuzu stood at the bank the whole time — two
+// Zuzus at the moment the chapter pays off.
 //
-// This samples the scene DURING the ride rather than before and after
-// it: a count taken at either end would have passed while it was wrong.
+// The review of fd194ce found the second half of that: from 7.0 to
+// 8.2 seconds the RIDER was still on screen while the player had
+// already been put back. The rider is destroyed before the player
+// returns now, and this samples straight through that moment rather
+// than stopping when the tween ends.
+//
+// The scene times its own ride (`_rideStartedAt` / `_rideEndedAt`).
+// The first version of this spec set those itself, which made the
+// measurement a statement about the test.
 import { expect, test } from 'playwright/test';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 
-/** What the fix aims at: about three times the old 2.5 seconds. */
-const MIN_RIDE_MS = 4000;
-const MAX_RIDE_MS = 6500;
+/** The owner asked for about seven seconds. */
+const MIN_RIDE_MS = 6000;
+const MAX_RIDE_MS = 9000;
 
-/** Everything on screen that is Zuzu, drawn or hidden. */
+/** Everything on screen that is Zuzu. */
 const COUNT_ZUZU = `(scene) => {
   let visible = 0;
   const seen = [];
   const walk = (list) => {
     for (const o of list) {
       if (o.type === 'Container' && o.list) {
-        // A container that is itself invisible hides its children.
         if (o.visible === false) continue;
         walk(o.list);
         continue;
@@ -29,8 +35,7 @@ const COUNT_ZUZU = `(scene) => {
       if (o.visible === false) continue;
       const key = (o.texture && o.texture.key) || '';
       const frame = (o.frame && o.frame.name) || '';
-      const isZuzu = /zuzu/i.test(String(key)) || /zuzu/i.test(String(frame));
-      if (!isZuzu) continue;
+      if (!/zuzu/i.test(String(key)) && !/zuzu/i.test(String(frame))) continue;
       visible += 1;
       seen.push(String(frame || key));
     }
@@ -41,6 +46,8 @@ const COUNT_ZUZU = `(scene) => {
     seen,
     playerHidden: Boolean(scene.player && scene.player.hidden),
     riding: Boolean(scene._bridgeRideActive),
+    startedAt: scene._rideStartedAt || null,
+    endedAt: scene._rideEndedAt || null,
   };
 }`;
 
@@ -54,77 +61,58 @@ async function count(page) {
   }, COUNT_ZUZU);
 }
 
-test('the bridge test ride shows one Zuzu and lasts 4-6 seconds',
+test('the bridge test ride shows one Zuzu and lasts about seven seconds',
   async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await bootToScene(page, 'DryWashScene');
     await dismissDialogs(page);
 
-    // Build the bridge the quick way the scene itself offers, then
-    // start the ride and watch it.
     const started = await page.evaluate(() => {
       const scene = window.__phaserGame.scene.getScenes(true)
         .find((s) => s.scene.key === 'DryWashScene');
       if (!scene || typeof scene._onAllPlaced !== 'function') return null;
-      scene._rideStartedAt = performance.now();
-      scene._bridgeRideActive = true;
-      // The scene's own end-of-build sequence: place every beam, then
-      // run the load test exactly as finishing the bridge does.
-      const system = scene._bridgeSystem || scene._construction || null;
-      const done = scene._onAllPlaced(scene, system || {
-        completeBuild() {},
-      });
-      if (done && typeof done.then === 'function') {
-        done.then(() => {
-          scene._rideEndedAt = performance.now();
-          scene._bridgeRideActive = false;
-        });
-      }
+      const system = scene._bridgeSystem || scene._construction
+        || { completeBuild() {} };
+      scene._onAllPlaced(scene, system);
       return true;
     });
+    test.skip(started === null, 'this build does not expose the load test');
 
-    test.skip(started === null,
-      'this build does not expose the bridge load test by that name');
-
-    // Sample while it runs. The ride is the only time the rider
-    // exists, so this is the window where two Zuzus would show.
+    // Sample well past the restore: the overlap the review found was
+    // AFTER the tween finished, in the window where the result card
+    // is up and the player is already back.
     const samples = [];
-    for (let i = 0; i < 14; i += 1) {
+    for (let i = 0; i < 26; i += 1) {
       // eslint-disable-next-line no-await-in-loop
       const now = await count(page);
       if (now) samples.push(now);
       // eslint-disable-next-line no-await-in-loop
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(400);
     }
+
+    const worst = samples.reduce(
+      (a, s) => (s.visible > a.visible ? s : a), samples[0],
+    );
+    expect(worst.visible,
+      `two Zuzus on screen at once: ${JSON.stringify(worst.seen)}`)
+      .toBeLessThanOrEqual(1);
 
     const during = samples.filter((s) => s.riding);
     expect(during.length, 'the ride was running while this sampled')
       .toBeGreaterThan(3);
-
-    const worst = Math.max(...during.map((s) => s.visible));
-    expect(worst,
-      `two Zuzus on screen at once: ${JSON.stringify(
-        during.find((s) => s.visible === worst)?.seen,
-      )}`).toBeLessThanOrEqual(1);
-
     expect(during.every((s) => s.playerHidden),
       'the player is hidden for the whole ride').toBe(true);
 
-    const timing = await page.evaluate(() => {
-      const scene = window.__phaserGame.scene.getScenes(true)
-        .find((s) => s.scene.key === 'DryWashScene');
-      return scene && scene._rideEndedAt
-        ? scene._rideEndedAt - scene._rideStartedAt : null;
-    });
-    if (timing != null) {
-      // The whole sequence includes the result card and a pause, so
-      // this is a floor on the ride, not an exact measure of it.
-      expect(timing, `the ride took ${Math.round(timing)}ms`)
-        .toBeGreaterThanOrEqual(MIN_RIDE_MS);
-    }
+    const finished = samples.filter((s) => s.endedAt && s.startedAt);
+    expect(finished.length, 'the ride finished during the samples')
+      .toBeGreaterThan(0);
+    const took = finished[0].endedAt - finished[0].startedAt;
+    expect(took, `the ride took ${Math.round(took)}ms`)
+      .toBeGreaterThanOrEqual(MIN_RIDE_MS);
+    expect(took, `the ride took ${Math.round(took)}ms`)
+      .toBeLessThanOrEqual(MAX_RIDE_MS);
 
-    // And he is back on the screen once it is over.
-    await page.waitForTimeout(2500);
-    const after = await count(page);
+    const after = samples.at(-1);
     expect(after.playerHidden, 'the player is back after the ride').toBe(false);
+    expect(after.riding, 'the ride is over').toBe(false);
   });

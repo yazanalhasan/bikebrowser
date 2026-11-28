@@ -182,6 +182,56 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     return ambient;
   }
 
+  /**
+   * Point at the steel bracket while the quest wants it.
+   *
+   * A drawn arrow, a soft halo and a word, all taken away the moment
+   * the child has the sample, so the garage is not permanently
+   * decorated with a hint.
+   *
+   * @param {number} x
+   * @param {number} y
+   */
+  _markSteelSample(x, y) {
+    const state = this.registry.get('gameState') || {};
+    const wants = state.activeQuest?.id === 'bridge_collapse'
+      && !(state.inventory || []).includes('steel_sample');
+    if (!wants) return;
+
+    const halo = this.add.circle(x, y + 18, 20, 0xfbbf24, 0.22)
+      .setDepth(WORLD_SIGN_DEPTH - 1);
+    const arrow = this.add.triangle(x, y, -7, -6, 7, -6, 0, 6, 0xfbbf24)
+      .setStrokeStyle(2, 0x92400e)
+      .setDepth(WORLD_SIGN_DEPTH);
+    const label = this.add.text(x, y - 12, 'Steel bracket', {
+      fontSize: '11px',
+      fontFamily: 'sans-serif',
+      fontStyle: 'bold',
+      color: '#92400e',
+      stroke: '#fffbeb',
+      strokeThickness: 3,
+    }).setOrigin(0.5, 1).setDepth(WORLD_SIGN_DEPTH);
+
+    this.tweens.add({
+      targets: [arrow, halo],
+      y: '+=4',
+      duration: 700,
+      yoyo: true,
+      repeat: -1,
+      ease: 'Sine.easeInOut',
+    });
+
+    this._steelMarker = [halo, arrow, label];
+  }
+
+  /** Take the marker away once he has the bracket. */
+  _clearSteelMarker() {
+    for (const obj of this._steelMarker || []) {
+      try { obj.destroy(); } catch { /* already gone */ }
+    }
+    this._steelMarker = null;
+  }
+
   createWorld() {
     this.layout = loadLayout(this, 'zuzuGarageLayout');
     const { width, height } = this.getWorldSize();
@@ -265,6 +315,11 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     {
       const o = this.layout.workbench_steel_sample;
       this.addProp(ART.bolts, o.x, o.y + 10, { maxPx: 28, depth: 3 });
+      // A marker over the bracket while the bridge quest is asking
+      // for it. The owner could not find the steel: the step named a
+      // toolbox, the hint named the workbench, and the bracket itself
+      // is a small heap of bolts on a bench full of tools.
+      this._markSteelSample(o.x, o.y - 10);
     }
     // Workbench collision body
     {
@@ -498,6 +553,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
             saveStateToRegistry(this, updated);
             const audioMgr = this.registry.get('audioManager');
             audioMgr?.playSfx('item_pickup');
+            this._clearSteelMarker();
             // Mr. Chen is not in the garage. This used to hard-code him as
             // the speaker and chain straight into his next step, so the
             // weigh instruction and the weigh quiz both ran without him.

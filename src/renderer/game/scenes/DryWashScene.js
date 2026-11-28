@@ -724,6 +724,13 @@ export default class DryWashScene extends LocalSceneBase {
       // away for the ride and comes back at whichever end the test
       // leaves him at.
       this._hidePlayerForRide();
+      // The scene times its own ride. The first version of the e2e
+      // set these itself, which made the measurement a statement
+      // about the test rather than about the game.
+      this._rideStartedAt = (typeof performance !== 'undefined'
+        && performance.now) ? performance.now() : 0;
+      this._rideEndedAt = null;
+      this._bridgeRideActive = true;
 
       scene.tweens.add({
         targets: bike,
@@ -757,10 +764,17 @@ export default class DryWashScene extends LocalSceneBase {
             if (plank.scene && home != null) plank.y = home;
           }
           this._showLoadTestResult(scene, bridgeY, result);
+          // The rider goes BEFORE the player comes back. Restoring
+          // first and destroying the bike 1.2s later put two Zuzus on
+          // screen for those 1.2 seconds — the thing the hide was for
+          // (review of fd194ce, item 2).
+          try { bike.destroy(); } catch { /* swallow */ }
+          this._rideEndedAt = (typeof performance !== 'undefined'
+            && performance.now) ? performance.now() : 0;
+          this._bridgeRideActive = false;
           // It held: he is on the far bank now.
           this._restorePlayerAfterRide(right + 40, deckTop);
           scene.time.delayedCall(1200, () => {
-            try { bike.destroy(); } catch { /* swallow */ }
             this._releaseBridgeCamera();
             // Explicitly call completeBuild — autoCompleteAfterAllPlaced is false.
             try { system.completeBuild(); } catch (e) {
@@ -849,11 +863,15 @@ export default class DryWashScene extends LocalSceneBase {
           choices: null,
           step: null,
         });
+        // The rider goes first here too.
+        try { bike.destroy(); } catch { /* swallow */ }
+        this._rideEndedAt = (typeof performance !== 'undefined'
+          && performance.now) ? performance.now() : 0;
+        this._bridgeRideActive = false;
         // It did not hold, so he never crossed: he is back where he
         // started, not on the far bank.
         this._restorePlayerAfterRide();
         scene.time.delayedCall(900, () => {
-          try { bike.destroy(); } catch { /* swallow */ }
           this._releaseBridgeCamera();
           resolve();
         });

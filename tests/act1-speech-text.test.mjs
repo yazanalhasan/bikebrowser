@@ -27,7 +27,7 @@ const root = new URL('../', import.meta.url);
 const NEWLINE = String.fromCharCode(10);
 
 /**
- * Forty-four strings, each either taken from the game's own text or
+ * Fifty-one strings, each either taken from the game's own text or
  * written in the shape the game writes them, with what a child should
  * hear. The owner's list is covered item by item.
  */
@@ -74,6 +74,14 @@ const TABLE = [
   // ── ranges ───────────────────────────────────────────────────────
   ['1-5 minutes', '1 to 5 minutes'],
   ['6-10 of them', '6 to 10 of them'],
+  // ── chemistry and deltas (review of fd194ce, item 3) ─────────────
+  ['K⁺ ions move', 'K plus ions move'],
+  ['Cl⁻ ion', 'Cl minus ion'],
+  ['Ca²⁺ in the water', 'Ca 2 plus in the water'],
+  ['H₂O and CO₂', 'H 2 O and CO 2'],
+  ['ΔL is 2 mm', 'change in length is 2 millimeters'],
+  ['ΔT of 40°C', 'change in temperature of 40 degrees Celsius'],
+  ['-5 degrees', 'minus 5 degrees'],
   // ── icons ────────────────────────────────────────────────────────
   ['\u{1F4D6} Read the chapter', 'Read the chapter'],
   ['\u{1F3AF} Goals 3/6', 'Goals 3 divided by 6'],
@@ -166,9 +174,22 @@ test('every speech call site goes through the normalizer', () => {
       if (statSync(new URL(rel, root)).isDirectory()) { walk(`${rel}/`); continue; }
       if (!/\.(js|jsx)$/.test(name)) continue;
       const src = readFileSync(new URL(rel, root), 'utf8');
+      // Names in this file that hold normalised text. Tracing the
+      // assignment is what makes the rule bite: npcSpeech builds its
+      // utterance from a `spokenText` variable, and the first version
+      // of this rule simply allowed that NAME — so deleting the
+      // toSpeech call a line earlier passed.
+      const normalised = new Set();
+      for (const m of src.matchAll(
+        /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:toSpeech|stripPictographs)\(/g,
+      )) normalised.add(m[1]);
+
       src.split(NEWLINE).forEach((line, i) => {
-        if (!/new SpeechSynthesisUtterance\(/.test(line)) return;
-        if (/toSpeech\(|stripPictographs\(|spokenText/.test(line)) return;
+        const call = line.match(/new SpeechSynthesisUtterance\(\s*([^),]*)/);
+        if (!call) return;
+        const arg = call[1].trim();
+        if (/^(toSpeech|stripPictographs)\(/.test(arg)) return;
+        if (normalised.has(arg)) return;
         offenders.push(`${rel}:${i + 1}  ${line.trim().slice(0, 60)}`);
       });
     }

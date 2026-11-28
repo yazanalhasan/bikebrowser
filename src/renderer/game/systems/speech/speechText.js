@@ -34,6 +34,23 @@ const PICTOGRAPH = new RegExp(
   'gu',
 );
 
+/** Subscript digits, for "H₂O" and "CO₂". */
+const SUBSCRIPT = {
+  '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+  '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+};
+
+/** Greek letters a child meets in Act 1, in words. */
+const GREEK = {
+  'ΔL': 'change in length',
+  'ΔT': 'change in temperature',
+  'ΔV': 'change in volume',
+  'Δ': 'change in',
+  'μ': 'micro',
+  'Ω': 'ohms',
+  'π': 'pi',
+};
+
 /** Superscript digits, for "x²" and for "10⁻⁶". */
 const SUPER = {
   '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
@@ -104,6 +121,26 @@ export function toSpeech(text) {
     .replace(/[←⬅⇐]/g, ' back to ')
     .replace(/↔/g, ' and ')
     .replace(/[•·‣▪]/g, ', ');
+
+  // ── chemistry, before the power rule ────────────────────────────
+  //
+  // A charge is not a power: K⁺ is "K plus", not "K to the power of".
+  // Ca²⁺ is "Ca 2 plus" — the owner asked for kid-friendly, so the
+  // symbol is read as it is written rather than expanded to
+  // "calcium". Subscripts are just digits: H₂O is "H 2 O".
+  out = out
+    .replace(/([A-Z][a-z]?)\s*([²³¹⁴-⁹]?)\s*⁺/g,
+      (_, el, n) => `${el} ${n ? `${SUPER[n]} ` : ''}plus`)
+    .replace(/([A-Z][a-z]?)\s*([²³¹⁴-⁹]?)\s*⁻(?![¹²³⁰⁴-⁹])/g,
+      (_, el, n) => `${el} ${n ? `${SUPER[n]} ` : ''}minus`)
+    .replace(/([A-Za-z)])([₀-₉]+)/g,
+      (_, before, digits) => `${before} ${[...digits]
+        .map((d) => SUBSCRIPT[d]).join('')} `);
+
+  // Greek letters, longest first so ΔL beats Δ.
+  for (const [sym, words] of Object.entries(GREEK)) {
+    out = out.split(sym).join(` ${words} `);
+  }
 
   // Superscript characters become ^n so one power rule handles both.
   out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, (run) => `^${
@@ -180,6 +217,10 @@ export function toSpeech(text) {
   // "1-5" is a range a child hears as "one to five". Done after the
   // minus rules so a real minus sign is not swallowed.
   out = out.replace(/(\d)\s*[-–]\s*(\d)/g, '$1 to $2');
+
+  // A leading ASCII "-5" is a sign, and a voice reads a bare hyphen
+  // as nothing at all. After the range rule, so "1-5" is safe.
+  out = out.replace(/(^|[\s(])-(\d)/g, '$1minus $2');
 
   return out.replace(/\s{2,}/g, ' ').trim();
 }
