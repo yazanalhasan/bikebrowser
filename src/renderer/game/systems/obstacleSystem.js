@@ -129,7 +129,21 @@ export function spawnObstacles(scene) {
 
   // Spawn puzzles (interactable objects)
   for (const puzzle of data.puzzles || []) {
-    if (solvedIds.has(puzzle.id)) continue;
+    if (solvedIds.has(puzzle.id)) {
+      // Already solved. If solving it CHANGED something — the wilted
+      // plant becomes a green one — that change is part of the world
+      // now and has to be drawn on every later visit. Skipping the
+      // whole puzzle skipped its art too, so a child who watered the
+      // plant came back to bare sand (review MUST 8).
+      const solvedArt = puzzle.solvedIcon && getArt(puzzle.solvedIcon);
+      if (solvedArt && scene.textures?.exists?.(solvedArt.key)) {
+        const prop = scene.addProp?.(puzzle.solvedIcon, puzzle.x, puzzle.y, {
+          anchor: 'ground',
+        });
+        spawned.puzzles.push({ def: puzzle, interactable: null, solved: true, prop });
+      }
+      continue;
+    }
 
     const interactable = scene.addInteractable({
       x: puzzle.x,
