@@ -143,6 +143,11 @@ for (const entry of manifest.entries) {
     width,
     height,
     trim,
+    // Which way the picture already faces. Code that flips a sprite to
+    // match its direction has to know this: the park assumed every dog
+    // faced right, and the poodle (drawn facing left) walked backwards
+    // in 100% of samples (review MUST 10).
+    facing: entry.facing || null,
     replaces: entry.replaces || null,
     scenes: entry.scenes || null,
   });
@@ -183,8 +188,10 @@ for (const r of [...sprites.values()].sort((a, b) => a.key.localeCompare(b.key))
   const trim = (r.trim || [0, 0, 0, 0]).some((n) => n > 0)
     ? `, trim: ${j(r.trim)}`
     : '';
+  const facing = r.facing ? `, facing: ${j(r.facing)}` : '';
   lines.push(`  ${j(r.key)}: Object.freeze({ key: ${j(r.key)}, path: ${j(r.path)}, `
-    + `anchor: ${j(r.anchor)}, width: ${r.width}, height: ${r.height}, slot: ${j(r.slot)}${trim} }),`);
+    + `anchor: ${j(r.anchor)}, width: ${r.width}, height: ${r.height}, slot: ${j(r.slot)}`
+    + `${trim}${facing} }),`);
 }
 lines.push('});');
 lines.push('');

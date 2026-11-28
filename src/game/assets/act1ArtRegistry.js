@@ -22,9 +22,9 @@ export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder
 export const ACT1_ART = Object.freeze({
   "act1.animals.bighorn_sheep": Object.freeze({ key: "act1.animals.bighorn_sheep", path: "assets/game/act1/animals/bighorn_sheep.png", anchor: "ground", width: 60, height: 64, slot: "goat" }),
   "act1.animals.coyote": Object.freeze({ key: "act1.animals.coyote", path: "assets/game/act1/animals/coyote.png", anchor: "ground", width: 20, height: 56, slot: "coyote" }),
-  "act1.animals.dog_brown": Object.freeze({ key: "act1.animals.dog_brown", path: "assets/game/act1/animals/dog_brown.png", anchor: "ground", width: 56, height: 49, slot: "dog_brown" }),
-  "act1.animals.dog_poodle": Object.freeze({ key: "act1.animals.dog_poodle", path: "assets/game/act1/animals/dog_poodle.png", anchor: "ground", width: 50, height: 56, slot: "dog_poodle" }),
-  "act1.animals.dog_vest": Object.freeze({ key: "act1.animals.dog_vest", path: "assets/game/act1/animals/dog_vest.png", anchor: "ground", width: 50, height: 56, slot: "dog_vest" }),
+  "act1.animals.dog_brown": Object.freeze({ key: "act1.animals.dog_brown", path: "assets/game/act1/animals/dog_brown.png", anchor: "ground", width: 56, height: 49, slot: "dog_brown", facing: "right" }),
+  "act1.animals.dog_poodle": Object.freeze({ key: "act1.animals.dog_poodle", path: "assets/game/act1/animals/dog_poodle.png", anchor: "ground", width: 50, height: 56, slot: "dog_poodle", facing: "left" }),
+  "act1.animals.dog_vest": Object.freeze({ key: "act1.animals.dog_vest", path: "assets/game/act1/animals/dog_vest.png", anchor: "ground", width: 50, height: 56, slot: "dog_vest", facing: "right" }),
   "act1.animals.fish": Object.freeze({ key: "act1.animals.fish", path: "assets/game/act1/animals/fish.png", anchor: "ground", width: 40, height: 16, slot: "fish" }),
   "act1.animals.frog": Object.freeze({ key: "act1.animals.frog", path: "assets/game/act1/animals/frog.png", anchor: "ground", width: 40, height: 30, slot: "frog" }),
   "act1.animals.hawk": Object.freeze({ key: "act1.animals.hawk", path: "assets/game/act1/animals/hawk.png", anchor: "ground", width: 96, height: 91, slot: "hawk" }),

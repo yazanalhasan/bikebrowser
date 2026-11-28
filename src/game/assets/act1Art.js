@@ -47,6 +47,32 @@ function warnMissing(scene, key, where) {
   );
 }
 
+/**
+ * Point a sprite the way it is travelling.
+ *
+ * Each picture records which way it already faces (see `facing` in the
+ * art registry). The Dog Park assumed every dog was drawn facing
+ * right and flipped on "moving left", so the poodle — drawn facing
+ * left — walked backwards in 100% of its moving samples at every
+ * screen size (review MUST 10).
+ *
+ * @param {Phaser.GameObjects.Sprite|Phaser.GameObjects.Image} sprite
+ * @param {string} key art texture key
+ * @param {number} dx which way it is going; 0 leaves it alone
+ */
+export function faceTravel(sprite, key, dx) {
+  if (!sprite?.setFlipX || !dx) return sprite;
+  const drawnFacingLeft = ACT1_ART[key]?.facing === 'left';
+  const movingLeft = dx < 0;
+  sprite.setFlipX(movingLeft !== drawnFacingLeft);
+  return sprite;
+}
+
+/** Which way a picture is drawn facing, if it says. */
+export function artFacing(key) {
+  return ACT1_ART[key]?.facing || null;
+}
+
 /** True when the texture is loaded and usable. */
 export function hasArt(scene, key) {
   return Boolean(key) && Boolean(scene?.textures?.exists?.(key));

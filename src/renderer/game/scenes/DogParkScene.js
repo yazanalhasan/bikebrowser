@@ -19,7 +19,7 @@ import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { startInteraction } from '../systems/interactionManager.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
-import { addArt, hasArt } from '../../../game/assets/act1Art.js';
+import { addArt, faceTravel, hasArt } from '../../../game/assets/act1Art.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 
@@ -151,10 +151,15 @@ export default class DogParkScene extends LocalSceneBase {
         yoyo: true,
         repeat: -1,
         delay: Math.random() * 1000,
-        onYoyo: () => sprite.setFlipX?.(dx > 0),
-        onRepeat: () => sprite.setFlipX?.(dx < 0),
+        // Face the way you are going, knowing which way you are drawn.
+        // This flipped on "moving left", which is only right for art
+        // drawn facing right: the poodle is drawn facing LEFT and
+        // walked backwards in 100% of its moving samples at every
+        // screen size (review MUST 10).
+        onYoyo: () => faceTravel(sprite, art, -dx),
+        onRepeat: () => faceTravel(sprite, art, dx),
       });
-      sprite.setFlipX?.(dx < 0);
+      faceTravel(sprite, art, dx);
 
       this._dogs.push(sprite);
     }

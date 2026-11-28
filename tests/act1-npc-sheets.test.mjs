@@ -21,7 +21,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { PNG } from 'pngjs';
 
 const root = new URL('../', import.meta.url);
@@ -182,4 +182,28 @@ test('each character sheet points at its own file', () => {
     assert.ok(!paths.has(p), `${p} is claimed by both ${paths.get(p)} and ${entry.slot}`);
     paths.set(p, entry.slot);
   }
+});
+
+test('nothing flips a sprite by direction without asking the art', () => {
+  // MUST 10. "Flip when moving left" is only right for art drawn
+  // facing right; the poodle is drawn facing left and walked
+  // backwards in 100% of its moving samples. faceTravel() reads the
+  // picture's own `facing`, so a scene must go through it rather than
+  // call setFlipX on a direction itself.
+  const dir = new URL('../src/renderer/game/scenes/', import.meta.url);
+  const offenders = [];
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith('.js')) continue;
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    for (const m of src.matchAll(/setFlipX\s*\(([^)]*)\)/g)) {
+      const arg = m[1];
+      // A fixed true/false is a deliberate mirror of one drawing, not
+      // a direction rule — that is fine.
+      if (/^\s*(true|false)\s*$/.test(arg)) continue;
+      offenders.push(`${f}: setFlipX(${arg.trim()})`);
+    }
+  }
+  assert.deepEqual(offenders, [],
+    'these flip a sprite from a direction without consulting the art\'s '
+    + 'own facing — use faceTravel(sprite, artKey, dx)');
 });

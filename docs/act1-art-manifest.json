@@ -397,7 +397,8 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
-      }
+      },
+      "facing": "right"
     },
     {
       "slot": "dog_poodle",
@@ -432,7 +433,8 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_vest",
@@ -467,7 +469,8 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
-      }
+      },
+      "facing": "right"
     },
     {
       "slot": "water_bowl",
