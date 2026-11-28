@@ -364,6 +364,48 @@ export async function screenRectOf(page, sceneKey, pick) {
   }, [sceneKey, pick.toString(), WORLD_TO_PAGE, PAGE_SCALE]);
 }
 
+/**
+ * Stand the player next to a point and press the action button.
+ *
+ * The button is the HUD's own 💬 control, pressed with a real touch —
+ * the same thing a child does. Placing the player is the only
+ * fixture: it stands in for the walk, not for the interaction.
+ */
+export async function touchInteractAt(page, sceneKey, x, y, standAt = null) {
+  const stand = standAt || { x, y: y + 36 };
+  await page.evaluate(([key, px, py]) => {
+    const scene = window.__phaserGame.scene.getScenes(true)
+      .find((s) => s.scene.key === key);
+    const player = scene?.player;
+    if (!player) return;
+    player.sprite.setPosition(px, py);
+    player.container?.setPosition(px, py);
+    player.label?.setPosition(px, py + 40);
+  }, [sceneKey, stand.x, stand.y]);
+  await page.waitForTimeout(400);
+
+  // The round 💬 button, not the d-pad's E key: both are labelled
+  // "Talk or use", and the big one is the one a thumb finds.
+  // Tap the thing itself. NPCs are tappable now (see addNpc) — the
+  // same gesture a child reaches for, and the same proximity rule the
+  // action button obeys.
+  const spot = await page.evaluate(([key, px, py]) => {
+    const scene = window.__phaserGame.scene.getScenes(true)
+      .find((s) => s.scene.key === key);
+    const cam = scene.cameras.main;
+    const canvas = window.__phaserGame.canvas;
+    const r = canvas.getBoundingClientRect();
+    const kx = r.width / canvas.width;
+    const ky = r.height / canvas.height;
+    return {
+      x: r.x + (((px - cam.scrollX - cam.width / 2) * cam.zoom) + cam.x + cam.width / 2) * kx,
+      y: r.y + (((py - cam.scrollY - cam.height / 2) * cam.zoom) + cam.y + cam.height / 2) * ky,
+    };
+  }, [sceneKey, x, y]);
+  await tapAt(page, spot.x, spot.y);
+  await page.waitForTimeout(600);
+}
+
 /** Screenshot a lifecycle state into qa/lifecycle/<scene>/<viewport>/. */
 export async function shot(page, scene, viewport, nn, state) {
   const name = `${String(nn).padStart(2, '0')}-${state}`;

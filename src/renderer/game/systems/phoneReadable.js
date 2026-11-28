@@ -112,8 +112,16 @@ export function expandSmallTapTargets(scene, zoom) {
       const h = Math.max(dh, need);
       // The hit rectangle is in the object's own local space, so it is
       // offset by the origin it was drawn with.
-      const ox = (obj.originX ?? 0.5) * dw;
-      const oy = (obj.originY ?? 0.5) * dh;
+      // The hit area is in the object's LOCAL space, where (0,0) is the
+      // top-left of what it draws — so its centre is (dw/2, dh/2)
+      // whatever the origin is. Using originX*dw instead put the
+      // enlarged rect around the ORIGIN: on the World Map's back
+      // button (origin 0, 0.5) that pushed the rect half a width to
+      // the left and left the button's own right half dead. A control
+      // that got BIGGER and stopped answering is worse than the small
+      // one it replaced (review item 1, a regression I introduced).
+      const ox = dw / 2;
+      const oy = dh / 2;
       const rect = new Phaser.Geom.Rectangle(ox - w / 2, oy - h / 2, w, h);
 
       // Mutate the live hit area. Two tidier-looking routes do nothing

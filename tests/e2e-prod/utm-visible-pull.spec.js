@@ -12,6 +12,8 @@
 // is only interesting while it travels.
 import { expect, test } from 'playwright/test';
 
+import { PNG } from 'pngjs';
+
 import { bootToScene, shot, tapWidget } from './helpers/touchOnly.js';
 
 const SIZES = [
@@ -106,6 +108,38 @@ async function probe(page) {
   }, PROBE);
 }
 
+/**
+ * What is actually drawn in a box on the screen.
+ *
+ * The rect-based check above is a model of the screen. This is the
+ * screen: it clips a screenshot to the crosshead's own box and counts
+ * how much of it is the chart panel's near-black rather than the
+ * machine's steel. A Phaser Graphics reports empty bounds, which is
+ * why the model was needed at all — and why it should not be the only
+ * thing we trust (review item 5).
+ */
+async function panelDarkFraction(page, box) {
+  const clip = {
+    x: Math.max(0, Math.round(box.x)),
+    y: Math.max(0, Math.round(box.y)),
+    width: Math.max(1, Math.round(box.w)),
+    height: Math.max(1, Math.round(box.h)),
+  };
+  const buf = await page.screenshot({ clip, animations: 'disabled' });
+  const img = PNG.sync.read(buf);
+  let dark = 0;
+  let total = 0;
+  for (let i = 0; i < img.data.length; i += 4) {
+    const r = img.data[i];
+    const g = img.data[i + 1];
+    const b = img.data[i + 2];
+    total += 1;
+    // The chart panel and its plot area: near-black, slightly blue.
+    if (r < 46 && g < 50 && b < 58) dark += 1;
+  }
+  return total ? dark / total : 0;
+}
+
 for (const vp of SIZES) {
   test(`the UTM crosshead is watchable through a pull at ${vp.name}`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -159,6 +193,17 @@ for (const vp of SIZES) {
 
     const offscreen = samples.filter((s) => !s.onScreen);
     expect(offscreen.length, 'the crosshead stayed on screen').toBe(0);
+
+    // And now the pixels. Take the sample where the crosshead was
+    // highest — the end of the stroke, where it used to disappear
+    // behind the chart — and look at what is drawn there.
+    const highest = samples.reduce((a, b) => (b.worldY < a.worldY ? b : a));
+    const darkFrac = await panelDarkFraction(page, highest.box);
+    expect(
+      darkFrac,
+      `${Math.round(darkFrac * 100)}% of the crosshead's box is chart-panel `
+      + 'black — it is drawn behind the chart, whatever the rectangles say',
+    ).toBeLessThan(0.55);
 
     const hidden = samples.filter((s) => s.coveredFrac > 0.10);
     expect(

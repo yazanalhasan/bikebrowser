@@ -16,7 +16,8 @@
 import { expect, test } from 'playwright/test';
 
 import {
-  activeScenes, boot, bootToScene, dismissDialogs, goToScene, shot,
+  VIEWPORTS, activeScenes, boot, bootToScene, dismissDialogs, goToScene, shot,
+  touchInteractAt,
 } from './helpers/touchOnly.js';
 
 const SCENE = 'DesertEdgeScene';
@@ -55,8 +56,9 @@ async function plantState(page) {
   }, [SCENE, PUZZLE]);
 }
 
-test('the watered plant is still there after leaving, returning and reloading', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
+for (const vp of VIEWPORTS) {
+test(`the watered plant survives leaving, returning and reloading at ${vp.name}`, async ({ page }) => {
+  await page.setViewportSize({ width: vp.width, height: vp.height });
   await bootToScene(page, SCENE);
 
   // 1. Arrive: a wilted plant that invites a press.
@@ -66,12 +68,17 @@ test('the watered plant is still there after leaving, returning and reloading', 
   expect(arrived.art.some((a) => /wilted/.test(a.key)), 'the wilted art is drawn')
     .toBe(true);
   expect(arrived.prompts.length, 'and it can be pressed').toBeGreaterThan(0);
-  await shot(page, SCENE, '1280x720', 70, 'plant-wilted');
+  await shot(page, SCENE, vp.name, 70, 'plant-wilted');
 
   // 2. Water it. The puzzle wants a prickly pear fruit; give the child
   // one the way the foraging system would, then solve it through the
   // game's own handler rather than writing "solved" into the save.
-  await page.evaluate(([key, id]) => {
+  // Give the child the fruit the foraging system would have given
+  // them, then WATER IT BY TOUCH: stand at the plant and press the
+  // HUD's action button. This used to call onInteract() directly,
+  // which proves the puzzle works but not that a child can reach it
+  // (review item 5).
+  const where = await page.evaluate(([key, id]) => {
     const scene = window.__phaserGame.scene.getScenes(true)
       .find((s) => s.scene.key === key);
     const state = scene.registry.get('gameState') || {};
@@ -81,9 +88,10 @@ test('the watered plant is still there after leaving, returning and reloading', 
     });
     const entry = (scene._obstacles?.puzzles || [])
       .find((p) => p.def?.id === id);
-    entry.interactable.onInteract();
+    return entry ? { x: entry.def.x, y: entry.def.y + 30 } : null;
   }, [SCENE, PUZZLE]);
-  await page.waitForTimeout(500);
+  expect(where, 'found the plant to stand at').not.toBeNull();
+  await touchInteractAt(page, SCENE, where.x, where.y);
   await dismissDialogs(page);
 
   const watered = await plantState(page);
@@ -92,7 +100,7 @@ test('the watered plant is still there after leaving, returning and reloading', 
     .toBe(true);
   expect(watered.prompts, 'the wilted-plant hotspot is gone '
     + `(scene has: ${JSON.stringify(watered.allLabels ?? [])})`).toEqual([]);
-  await shot(page, SCENE, '1280x720', 71, 'plant-watered');
+  await shot(page, SCENE, vp.name, 71, 'plant-watered');
 
   // 3. Leave and come back.
   await goToScene(page, 'StreetBlockScene');
@@ -111,7 +119,7 @@ test('the watered plant is still there after leaving, returning and reloading', 
   expect(returned.art.some((a) => /wilted/.test(a.key)), 'and it is not wilted again')
     .toBe(false);
   expect(returned.prompts, 'and still does not invite a press').toEqual([]);
-  await shot(page, SCENE, '1280x720', 72, 'plant-after-reentry');
+  await shot(page, SCENE, vp.name, 72, 'plant-after-reentry');
 
   // 4. Reload the page and Continue.
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -126,5 +134,6 @@ test('the watered plant is still there after leaving, returning and reloading', 
   expect(reloaded.solved, 'the save remembers it').toBe(true);
   expect(reloaded.art.some((a) => /recovered/.test(a.key)),
     'and the green plant is drawn after a reload').toBe(true);
-  await shot(page, SCENE, '1280x720', 73, 'plant-after-reload');
+  await shot(page, SCENE, vp.name, 73, 'plant-after-reload');
 });
+}

@@ -88,8 +88,9 @@
         "_note": "Its \"Coupons: 10 cm3 uniform\" caption prints under it, so the station sits right of the leave control rather than above it."
       },
       "density_slate": {
-        "x": 355,
-        "y": 700
+        "x": 296,
+        "y": 700,
+        "_note": "Clear of the HUD icon rail. The rail is 56 CSS px of DOM down the right-hand edge, which at this zoom is about 57 world units: a slate centred at 355 put its board (327-383) and its caption (322-388) underneath it, visible and unpressable."
       },
       "density_slate_panel": {
         "x": 200,

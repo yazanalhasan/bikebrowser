@@ -26,6 +26,11 @@ const CHECKS = [
   { name: 'unit tests', cmd: 'node', args: ['--test', 'tests/**/*.test.mjs'] },
   { name: 'check-game-scenes', cmd: 'node', args: ['scripts/check-game-scenes.mjs'] },
   { name: 'check-save-system', cmd: 'node', args: ['scripts/check-save-system.mjs'] },
+  // Builds, serves and opens the game. ~25s, and it is the only check
+  // here that would have caught the boot crash of 2026-11-28: a const
+  // used before its definition is valid JavaScript, so the build was
+  // green while the error boundary replaced the whole game.
+  { name: 'boot smoke', cmd: 'node', args: ['scripts/boot-smoke.mjs'] },
 ];
 
 const HOOK = `#!/bin/sh
@@ -57,14 +62,17 @@ function run() {
     // too: a run that crashes before any test would otherwise look
     // like a pass to anything that only checks for the word "fail".
     const pass = Number((out.match(/^# pass (\d+)/m) || [])[1] ?? NaN);
+    const smoke = /boot-smoke: the built game starts and draws\./.test(out);
     const fail = Number((out.match(/^# fail (\d+)/m) || [])[1] ?? NaN);
     const scenes = out.match(/Results: (\d+) passed, (\d+) failed/);
     let ok = r.status === 0;
     if (Number.isFinite(fail)) ok = ok && fail === 0 && pass > 0;
     if (scenes) ok = ok && Number(scenes[2]) === 0 && Number(scenes[1]) > 0;
+    if (check.name === 'boot smoke') ok = ok && smoke;
 
     if (ok) {
-      const count = Number.isFinite(pass) ? `${pass} pass` : (scenes ? `${scenes[1]} pass` : 'ok');
+      const count = Number.isFinite(pass) ? `${pass} pass`
+        : (scenes ? `${scenes[1]} pass` : 'ok');
       process.stdout.write(`${count}\n`);
     } else {
       failed += 1;

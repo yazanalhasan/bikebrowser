@@ -59,6 +59,7 @@ import {
 } from '../../../game/characters/registerCharacterAnimations.js';
 import { dodgeHud } from '../systems/hudDodge.js';
 import { MIN_TAP_PX } from '../systems/phoneReadable.js';
+import { hudReservedRects } from '../ui/safeZones.js';
 
 // Default world size for local scenes (viewport-scale, not overworld-scale)
 const DEFAULT_WORLD = { width: 800, height: 600 };
@@ -314,6 +315,16 @@ export default class LocalSceneBase extends Phaser.Scene {
     // hazard labels came out at 10-11 CSS px on a 390px screen
     // (review item 2 / MUST 5). The text factory has to be patched
     // before the world is built; the hit areas are grown after.
+    // No scene modal is open in a scene that has just started. The
+    // flag gates the physics quiz, and a scene left through
+    // scene.start() — which is every transition — never runs a
+    // modal's close handler, so a stale `true` meant no quiz ever
+    // appeared again for the rest of the session (review item 5).
+    this.registry.set('sceneModalOpen', false);
+    this.events.once('shutdown', () => {
+      this.registry.set('sceneModalOpen', false);
+    });
+
     if (this._isSmallScreen()) {
       // The zoom this scene will END AT, not the one it has now. The
       // camera is fitted after create(), so reading cam.zoom here
@@ -675,6 +686,13 @@ export default class LocalSceneBase extends Phaser.Scene {
     );
     zone.on('pointerdown', takeExit);
     if (labelText) {
+      // Out from under the HUD. The d-pad owns the bottom-left corner
+      // and the action button the bottom-right, both DOM and both on
+      // top of the canvas, and exit signs are drawn at the bottom of
+      // a room — so in eight scenes the left half of the sign could
+      // be seen and not pressed (MUST 22).
+      this._keepLabelClearOfHud(labelText);
+
       // A hit area, not just "interactive". Left to itself the label's
       // hit area is the text's own box — 98x17 CSS px on a phone, and
       // the words are the part a child aims at (review item 2 / MUST
@@ -749,6 +767,57 @@ export default class LocalSceneBase extends Phaser.Scene {
   }
 
   /**
+   * Slide a world label out of the HUD's reserved corners.
+   *
+   * The zones come from ui/safeZones.js, which has described them
+   * since it was written; nothing enforced them. Screen space, because
+   * that is where the HUD is: the label's world position is converted
+   * with the zoom the camera will settle at.
+   *
+   * Only the label moves. The exit's trigger zone stays where it is —
+   * where a child walks is gameplay, not layout.
+   *
+   * @param {Phaser.GameObjects.Text} label
+   */
+  _keepLabelClearOfHud(label) {
+    const cam = this.cameras?.main;
+    if (!cam || !label) return;
+    const zoom = this._predictedZoom?.() || cam.zoom || 1;
+    const zones = hudReservedRects(cam.width, cam.height);
+    if (!zones?.length) return;
+
+    // Where the label will be on the screen. Scroll is not known yet
+    // for a following camera, so this uses the centred view the fit
+    // gives, which is where a label near the room's edge ends up.
+    const half = { w: (label.width * zoom) / 2, h: (label.height * zoom) / 2 };
+    const toScreen = (wx, wy) => ({
+      x: (wx - cam.scrollX - cam.width / 2) * zoom + cam.x + cam.width / 2,
+      y: (wy - cam.scrollY - cam.height / 2) * zoom + cam.y + cam.height / 2,
+    });
+
+    const hits = (sx, sy) => zones.some((z) => (
+      sx + half.w > z.x && sx - half.w < z.x + z.w
+      && sy + half.h > z.y && sy - half.h < z.y + z.h));
+
+    const start = toScreen(label.x, label.y);
+    if (!hits(start.x, start.y)) return;
+
+    // Up, in world units, until it clears. A sign belongs near its
+    // doorway, so this moves the smallest distance that works and
+    // gives up rather than wandering across the room.
+    for (let lift = 12; lift <= 140; lift += 12) {
+      const p = toScreen(label.x, label.y - lift);
+      if (!hits(p.x, p.y)) {
+        label.setY(label.y - lift);
+        return;
+      }
+    }
+    // eslint-disable-next-line no-console
+    console.warn(`[${this.scene.key}] exit sign "${label.text}" cannot clear `
+      + 'the HUD by lifting; its placement needs to move');
+  }
+
+  /**
    * Add an NPC to the scene.
    * @param {object} config — same as Npc constructor config + questId
    * @returns {Npc}
@@ -756,6 +825,42 @@ export default class LocalSceneBase extends Phaser.Scene {
   addNpc(config) {
     const npc = new Npc(this, config);
     this._npcs[config.id] = npc;
+
+    // Tappable. No NPC in the game was interactive at all: on a phone
+    // the only way to talk to somebody was to walk into range with
+    // the d-pad and then press the action button, when the obvious
+    // gesture is to touch the person (found while writing the touch
+    // dialog test, review item 5).
+    //
+    // The proximity rule does not change — this runs the same
+    // handler the action button runs, so a child who taps someone
+    // across the street still gets told to walk up to them.
+    const target = npc.container || npc.sprite;
+    if (target?.setInteractive) {
+      const zoom = this.cameras?.main?.zoom || 1;
+      const reach = Math.max(72, MIN_TAP_PX / zoom);
+      target.setInteractive(
+        new Phaser.Geom.Rectangle(-reach / 2, -reach / 2, reach, reach),
+        Phaser.Geom.Rectangle.Contains,
+      );
+      target.on('pointerdown', () => {
+        // The same proximity rule the action button obeys: if this
+        // NPC is not the nearest thing, nothing happens, exactly as
+        // if the button had been pressed.
+        const nearest = this._nearestTarget?.();
+        if (nearest?.target === npc) {
+          npc.onInteract?.();
+          return;
+        }
+        // Too far to talk: say so, the same way the HUD does.
+        this.registry.set('mcpAlert', {
+          id: 'npc_too_far',
+          message: `Walk up to ${npc.name} first.`,
+          severity: 'info',
+        });
+      });
+    }
+
     return npc;
   }
 
