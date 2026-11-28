@@ -60,6 +60,9 @@ const RIG_BASE_W = 180;
 const RIG_BASE_H = 30;
 const COLUMN_W = 10;
 const COLUMN_H = 230;
+// How far the crosshead pulls up, at most. Scaled down with the
+// machine when the screen has no room for the full stroke.
+const CROSSHEAD_TRAVEL = 30;
 const COLUMN_DX = 70;
 const CROSSBEAM_Y = RIG_BASE_Y - COLUMN_H - 10;
 const CROSSBEAM_W = 180;
@@ -192,9 +195,80 @@ export default class MaterialLabScene extends LabRigBase {
   /** The rig's feet, in whichever shape this screen is. */
   _rigBaseY() { return (this._g || {}).rigBaseY ?? RIG_BASE_Y; }
 
-  _crossbeamY() { return this._rigBaseY() - COLUMN_H - 10; }
+  /** How far the crosshead travels during a pull, in world units. */
+  _crossheadTravel() {
+    return Math.max(10, Math.min(CROSSHEAD_TRAVEL, this._rigHeadroom() * 0.3));
+  }
 
-  _crossheadHomeY() { return this._rigBaseY() - 200; }
+  /**
+   * The lowest edge of anything hanging over the machine's own column.
+   *
+   * Only things actually ABOVE it count. On the 800x600 bench the
+   * chart sits beside the machine, not over it, so treating it as a
+   * ceiling everywhere squashed a layout that was already right; in
+   * the phone column the chart and the callout really are overhead,
+   * and the crosshead rested behind them (review MUST 9).
+   */
+  _rigCeiling() {
+    const g = this._g || {};
+    const rigX = this.layout?.utm?.x ?? (g.rig?.x ?? 0);
+    const halfW = COLUMN_DX + COLUMN_W;
+    const left = rigX - halfW;
+    const right = rigX + halfW;
+
+    const over = (x, w, bottom) => {
+      if (x - w / 2 >= right || x + w / 2 <= left) return 0;   // beside it
+      return bottom;
+    };
+
+    const bottoms = [0];
+    if (g.selector) {
+      const cols = g.selector.columns || 1;
+      const rows = Math.ceil((this._samples?.length || 3) / cols);
+      const w = cols * (g.selector.w + g.selector.gap);
+      bottoms.push(over(g.selector.x + w / 2, w,
+        g.selector.y + rows * (g.selector.h + g.selector.gap)));
+    }
+    if (g.readout) {
+      bottoms.push(over(g.readout.x, g.readout.w, g.readout.y + g.readout.h / 2));
+    }
+    if (g.chart) {
+      bottoms.push(over(g.chart.x + g.chart.w / 2, g.chart.w, g.chart.y + g.chart.h));
+    }
+    const callout = this.layout?.teaching_callout;
+    const card = this.layout?.comparison_panel;
+    if (callout) {
+      bottoms.push(over(callout.x, callout.w ?? 250,
+        callout.y + ((card?.h ?? 58) / 2)));
+    }
+    return Math.max(...bottoms) + 8;
+  }
+
+  /** The room the machine has: feet to ceiling. */
+  _rigHeadroom() {
+    return Math.max(76, this._rigBaseY() - this._rigCeiling());
+  }
+
+  _columnH() { return Math.min(COLUMN_H, this._rigHeadroom()); }
+
+  _crossbeamY() { return this._rigBaseY() - this._columnH() - 10; }
+
+  /**
+   * Where the crosshead rests before a pull.
+   *
+   * Low enough that its whole stroke stays under the ceiling, and
+   * never so low that it sits on the machine's own feet.
+   */
+  _crossheadHomeY() {
+    const ceiling = this._rigCeiling();
+    // 14px of daylight, not 4: at 4 the crosshead's top grazed the
+    // callout at the end of its stroke — 10-11% at 360x740 and
+    // 375x667, where the fitted zoom is smallest.
+    const needed = ceiling + this._crossheadTravel() + CROSSHEAD_H / 2 + 14;
+    const lowest = this._rigBaseY() - 30;
+    const highest = this._rigBaseY() - 200;
+    return Math.max(highest, Math.min(lowest, needed));
+  }
 
   createWorld() {
     // Responsive: the phone gets the column block (plan 0.5). The rest
@@ -234,7 +308,8 @@ export default class MaterialLabScene extends LabRigBase {
         .setStrokeStyle(2, 0x111114).setDepth(2));
       [-1, 1].forEach((s) => {
         L.add(this.add.rectangle(
-          rigX + s * COLUMN_DX, this._rigBaseY() - COLUMN_H / 2, COLUMN_W, COLUMN_H, COL_COLUMN,
+          rigX + s * COLUMN_DX, this._rigBaseY() - this._columnH() / 2,
+          COLUMN_W, this._columnH(), COL_COLUMN,
         ).setStrokeStyle(1, 0x33363c).setDepth(1));
       });
       L.add(this.add.rectangle(rigX, this._crossbeamY(), CROSSBEAM_W, CROSSBEAM_H, COL_BEAM)
@@ -318,7 +393,8 @@ export default class MaterialLabScene extends LabRigBase {
     const fracStrain = mat.fractureStrain;
 
     // Crosshead pulls up proportional to current strain.
-    const yOffset = (sample.strain / Math.max(1e-6, fracStrain)) * 30;
+    const yOffset = (sample.strain / Math.max(1e-6, fracStrain))
+      * this._crossheadTravel();
     const targetY = this._crossheadHomeY() - yOffset;
     if (this._crosshead) this._crosshead.y = targetY;
     if (this._upperGrip) this._upperGrip.y = targetY + CROSSHEAD_H / 2 + GRIP_H / 2;

@@ -231,6 +231,40 @@ export const PAGE_SCALE = `(cam) => {
   return { x: (r.width / canvas.width) * cam.zoom, y: (r.height / canvas.height) * cam.zoom };
 }`;
 
+/** Tap a Phaser object chosen by a predicate, by touch, on screen. */
+export async function tapWidget(page, sceneKey, matcher) {
+  const spot = await page.evaluate(([key, src, w2p]) => {
+    // eslint-disable-next-line no-new-func
+    const pick = new Function(`return (${src});`)();
+    const scene = window.__phaserGame.scene.getScenes(true)
+      .find((s) => s.scene.key === key);
+    if (!scene) return null;
+    const cam = scene.cameras.main;
+    const hit = [];
+    const walk = (list) => {
+      for (const o of list) {
+        if (o.visible === false) continue;
+        if (o.type === 'Container' && o.list) { walk(o.list); continue; }
+        hit.push(o);
+      }
+    };
+    walk(scene.children.list);
+    const obj = hit.filter((o) => pick(o)).sort((a, b) => (b.depth ?? 0) - (a.depth ?? 0))[0];
+    if (!obj) return null;
+    const b = obj.getBounds();
+    // eslint-disable-next-line no-new-func
+    const toPage = new Function('return (' + w2p + ');')()(scene, cam);
+    const p = toPage(b.centerX, b.centerY, obj.scrollFactorX ?? 1, obj.scrollFactorY ?? 1);
+    return { x: p.x, y: p.y, label: obj.text || obj.texture?.key || obj.type };
+  }, [sceneKey, matcher.toString(), WORLD_TO_PAGE]);
+  if (!spot) return false;
+  if (spot.x < 0 || spot.y < 0) return false;
+  if (spot.x > page.viewportSize().width || spot.y > page.viewportSize().height) return false;
+  await tapAt(page, spot.x, spot.y);
+  await page.waitForTimeout(350);
+  return true;
+}
+
 /** Where a world object is on the screen right now, in CSS pixels. */
 export async function screenRectOf(page, sceneKey, pick) {
   return page.evaluate(([key, src, w2p, pscale]) => {

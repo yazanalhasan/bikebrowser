@@ -75,12 +75,12 @@
         "_note": "Shares the callout slot: the takeaway is the last word, so it hides the callout when it appears."
       },
       "density_scale": {
-        "x": 150,
+        "x": 70,
         "displayY": 640,
         "platformY": 664,
         "artX": 330,
         "artY": 640,
-        "_note": "Lifted 28px and moved right of the HUD leave control, which is DOM, pinned to the bottom-left corner on top of the canvas, and owns roughly world x 0-190, y 777-828 on a 390x844 phone."
+        "_note": "Hard left. The LCD is 90 wide, the machine's columns span x 120-280, and the station lifts to clear the HUD's bottom-left corner — at x=104 the lifted display crossed into the machine's column and covered the crosshead 11% mid-pull at 360x740 and 375x667."
       },
       "density_calipers": {
         "x": 262,
