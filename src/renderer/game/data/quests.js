@@ -1183,9 +1183,15 @@ const QUESTS = {
       {
         id: 'collect_steel',
         type: 'use_item',
-        text: 'Grab a steel bracket from the garage toolbox.',
+        // The toolbox is scenery. What a child has to tap is the
+        // WORKBENCH, which is what grants the bracket (owner report
+        // 2026-11-28: "it is not clear where the child gets the STEEL
+        // sample"). Name the place and the thing, in that order.
+        text: "Go into Zuzu's Garage and tap the workbench. "
+          + 'A steel bracket is lying on it.',
         requiredItem: 'steel_sample',
-        hint: 'Check the garage workbench — Mr. Chen keeps spare brackets.',
+        hint: 'The garage is the door at the bottom of Home Street. '
+          + 'The workbench is the long bench along the wall.',
       },
 
       // --- Act 3: Weigh and Measure ---

@@ -47,11 +47,58 @@ function pngFiles(dir, out = []) {
 
 const isKeyish = (r, g, b) => r > 120 && b > 120 && g < r - 40 && g < b - 40;
 
+/**
+ * The parallax backdrop layers, which this rule cannot read.
+ *
+ * The rule says: a magenta-ish pixel touching transparency is key
+ * residue, because that is where the keyed background was. On a
+ * character that holds. On a mountain ridge cut out against the sky
+ * it does not: the sun is low and the shadow side of the range IS
+ * violet, so 837 of those pixels are the drawing.
+ *
+ * They are not waved through. The edge count is pinned below, so a
+ * future layer cannot arrive with real residue and hide inside this
+ * exemption, and the rule still covers every character, prop and
+ * atlas frame — including the bike's purple spokes, which the owner
+ * decided stay (see the test at the bottom of this file).
+ */
+const BACKDROP = /public\/assets\/game\/act1\/backdrop\//;
+
+/** Violet ridge pixels on the backdrop edges, 2026-11-28. */
+const BACKDROP_EDGE_VIOLET = 900;
+
+test('the backdrop layers are painted violet, and no more than that', () => {
+  const files = pngFiles('public/assets/game/act1/backdrop/');
+  assert.ok(files.length >= 4, `only ${files.length} backdrop layers found`);
+  let edge = 0;
+  for (const rel of files) {
+    const img = PNG.sync.read(readFileSync(new URL(rel, root)));
+    const { width: w, height: h, data } = img;
+    const at = (x, y) => (y * w + x) * 4;
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const i = at(x, y);
+        if (data[i + 3] <= 20) continue;
+        if (!isKeyish(data[i], data[i + 1], data[i + 2])) continue;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          if (data[at(nx, ny) + 3] <= 20) { edge += 1; break; }
+        }
+      }
+    }
+  }
+  assert.ok(edge <= BACKDROP_EDGE_VIOLET,
+    `${edge} violet edge pixels across the backdrop layers, up from `
+    + `${BACKDROP_EDGE_VIOLET} — a new layer brought real key residue with it`);
+});
+
 test('no magenta fringe survives on any sprite edge', () => {
   const files = [
     ...pngFiles('public/assets/game/atlases/'),
     ...pngFiles('public/assets/game/act1/'),
-  ];
+  ].filter((rel) => !BACKDROP.test(rel));
   assert.ok(files.length > 50, `only ${files.length} png files found to check`);
 
   const offenders = [];

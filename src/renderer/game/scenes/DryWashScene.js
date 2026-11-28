@@ -36,6 +36,7 @@ import {
 } from '../systems/seamlessTraversal.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { transitionTo } from '../systems/sceneTransition.js';
+import { addDryWashBackdrop } from '../systems/parallax.js';
 import {
   describeLoadTest, runLoadTest, sagPixels,
 } from '../systems/construction/loadTest.js';
@@ -69,6 +70,16 @@ const WASH_Y = 400;
 const WASH_HALF_HEIGHT = 40;
 const LIVING_BASIN_MIN_SPEED = 220;
 const LIVING_BASIN_CROSS_MS = 650;
+
+/**
+ * How long the test ride takes, in milliseconds.
+ *
+ * It was 2500 at a constant speed, which the owner found too fast
+ * to follow. Five seconds with an ease in and out is about three
+ * times as long to watch, and the plank dip follows the bike's x so
+ * it slows down with him.
+ */
+export const RIDE_MS = 5000;
 
 export default class DryWashScene extends LocalSceneBase {
   static layoutEditorConfig = {
@@ -146,16 +157,16 @@ export default class DryWashScene extends LocalSceneBase {
       saveGame(updated);
     }
 
-    // ── Sky / background ──
-    {
-      const o = this.layout.sky;
-      this.addGroundTexture(ART.worldmap_sky_day, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
-    }
-    // ── Sandy near-side ground ──
-    {
-      const o = this.layout.ground_near;
-      this.addGroundTexture(ART.drywash_ground, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
-    }
+    // ── Sonoran parallax backdrop (brief section 3) ──
+    //
+    // What was here: the world map's daytime sky PNG squashed into
+    // this scene's sky rectangle, and the canyon wall as a repeated
+    // tileSprite. A squashed sky and a repeated wall are both visible
+    // the moment the camera moves, and the owner saw both.
+    //
+    // Four painted layers now, back to front, at the brief's scroll
+    // factors (0.10 / 0.25 / 0.50 / 0.75). One Image each, no tiling.
+    this._backdrop = addDryWashBackdrop(this);
     // ── Far-side ground — the bank texture reads as "across the wash" ──
     {
       const o = this.layout.ground_far;
@@ -166,12 +177,8 @@ export default class DryWashScene extends LocalSceneBase {
     this._renderWashChannel(width);
     this._renderLivingBasin();
 
-    // ── Distant mesa silhouette ──
-    const mesa = this.add.graphics();
-    mesa.fillStyle(0x9b7958, 0.6);
-    mesa.fillTriangle(this.layout.mesa_1.x1, this.layout.mesa_1.y1, this.layout.mesa_1.x2, this.layout.mesa_1.y2, this.layout.mesa_1.x3, this.layout.mesa_1.y3);
-    mesa.fillTriangle(this.layout.mesa_2.x1, this.layout.mesa_2.y1, this.layout.mesa_2.x2, this.layout.mesa_2.y2, this.layout.mesa_2.x3, this.layout.mesa_2.y3);
-    mesa.fillTriangle(this.layout.mesa_3.x1, this.layout.mesa_3.y1, this.layout.mesa_3.x2, this.layout.mesa_3.y2, this.layout.mesa_3.x3, this.layout.mesa_3.y3);
+    // The three fillTriangle "mesas" are gone: the painted peaks and
+    // foothills layers are the distance now (brief section 3.4).
 
     // ── Decorative cacti / brush ──
     this.addProp(ART.saguaro, this.layout.cactus_left.x, this.layout.cactus_left.y + 22, { depth: 2 });
@@ -711,11 +718,21 @@ export default class DryWashScene extends LocalSceneBase {
       const dip = sagPixels(result);
       const planks = this._placedBeamSprites || [];
 
+      // One Zuzu on screen at a time. The test rider IS Zuzu, so the
+      // player standing at the bank while a second Zuzu rides past
+      // reads as a bug to a child (owner report, 2026-11-28). He goes
+      // away for the ride and comes back at whichever end the test
+      // leaves him at.
+      this._hidePlayerForRide();
+
       scene.tweens.add({
         targets: bike,
+        // Three times as long, and eased, because a child has to be
+        // able to WATCH this: it is the moment the chapter pays off
+        // and it went by in 2.5 seconds at a constant speed.
         x: right + 56,
-        duration: 2500,
-        ease: 'Linear',
+        duration: RIDE_MS,
+        ease: 'Sine.easeInOut',
         onUpdate: (tween) => {
           // The deck bends under the wheel: each plank dips by how
           // close the load is to it, so the sag travels with the bike.
@@ -740,6 +757,8 @@ export default class DryWashScene extends LocalSceneBase {
             if (plank.scene && home != null) plank.y = home;
           }
           this._showLoadTestResult(scene, bridgeY, result);
+          // It held: he is on the far bank now.
+          this._restorePlayerAfterRide(right + 40, deckTop);
           scene.time.delayedCall(1200, () => {
             try { bike.destroy(); } catch { /* swallow */ }
             this._releaseBridgeCamera();
@@ -830,6 +849,9 @@ export default class DryWashScene extends LocalSceneBase {
           choices: null,
           step: null,
         });
+        // It did not hold, so he never crossed: he is back where he
+        // started, not on the far bank.
+        this._restorePlayerAfterRide();
         scene.time.delayedCall(900, () => {
           try { bike.destroy(); } catch { /* swallow */ }
           this._releaseBridgeCamera();
@@ -863,6 +885,40 @@ export default class DryWashScene extends LocalSceneBase {
   }
 
   // ── NPC interaction ───────────────────────────────────────────────
+
+  /**
+   * Take the player off the screen for the test ride.
+   *
+   * The rider is Zuzu. Two of him is the kind of thing a child notices
+   * immediately and an adult stops seeing. `setHidden` already takes
+   * the sprite, the name tag and the shadow together, and stops him
+   * answering the keyboard while he is away.
+   */
+  _hidePlayerForRide() {
+    if (!this.player || this._playerHiddenForRide) return;
+    this._playerHiddenForRide = {
+      x: this.player.sprite?.x ?? 0,
+      y: this.player.sprite?.y ?? 0,
+    };
+    this.player.setHidden(true);
+  }
+
+  /**
+   * Put him back, at the end of the bridge the test left him at.
+   *
+   * @param {number} x
+   * @param {number} y
+   */
+  _restorePlayerAfterRide(x, y) {
+    if (!this.player || !this._playerHiddenForRide) return;
+    const home = this._playerHiddenForRide;
+    this._playerHiddenForRide = null;
+    const toX = Number.isFinite(x) ? x : home.x;
+    const toY = Number.isFinite(y) ? y : home.y;
+    this.player.sprite?.setPosition(toX, toY);
+    this.player.container?.setPosition(toX, toY);
+    this.player.setHidden(false);
+  }
 
   _createLoadedBikeTestRig(scene, x, y) {
     const rig = scene.add.container(x, y).setDepth(8);

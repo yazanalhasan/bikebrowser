@@ -16,7 +16,12 @@ import { shownChoices } from './quiz/quizOrder.js';
 
 // ── Side Quest Definitions ──────────────────────────────────────────────────
 
-const SIDE_QUESTS = {
+// Exported so tests can walk every side quiz. A scorer that reads a
+// different array from the one the child was shown is invisible to a
+// test that only drives the main quest line, and that is exactly how
+// 7 of 9 scene challenges shipped telling a correct answer "Not
+// quite!".
+export const SIDE_QUESTS = {
   // Desert Foraging
   collect_desert_fibers: {
     id: 'collect_desert_fibers',

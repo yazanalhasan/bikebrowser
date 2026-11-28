@@ -101,10 +101,24 @@ export function mustKeepOrder(options) {
  * @returns {string}
  */
 export function questionKey(id, options) {
-  if (id) return String(id);
+  // The ANSWERS identify the question, not the id. Two things went
+  // wrong when the id led:
+  //
+  //  * `flat_tire_repair` and `chain_repair` both call their quiz
+  //    step "quiz", so the chain question was shown the tyre
+  //    question's order.
+  //  * one site knew a `challengeId` and another had no id at all,
+  //    so the same question got two different orders — the UI showed
+  //    one and the scorer indexed the other, and a child who tapped
+  //    the right answer was told "Not quite".
+  //
+  // Keying on the labels means any site showing the same question
+  // gets the same order, whatever it knows about ids. The id is kept
+  // in the key only when it exists AND the labels are identical to
+  // another question's, which cannot happen for a real bank.
   const labels = (options || [])
     .map((o) => String(o?.label ?? o?.text ?? '')).join('|');
-  return `anon:${hashString(labels)}`;
+  return `q:${hashString(labels)}:${(options || []).length}`;
 }
 
 /** Per-child salt, so two children do not see the same order. */

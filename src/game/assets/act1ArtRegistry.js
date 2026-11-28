@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":236};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":240};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -32,6 +32,10 @@ export const ACT1_ART = Object.freeze({
   "act1.animals.jackrabbit": Object.freeze({ key: "act1.animals.jackrabbit", path: "assets/game/act1/animals/jackrabbit.png", anchor: "ground", width: 31, height: 34, slot: "jackrabbit", facing: "right" }),
   "act1.animals.javelina": Object.freeze({ key: "act1.animals.javelina", path: "assets/game/act1/animals/javelina.png", anchor: "ground", width: 49, height: 44, slot: "javelina", facing: "left" }),
   "act1.animals.lizard": Object.freeze({ key: "act1.animals.lizard", path: "assets/game/act1/animals/lizard.png", anchor: "ground", width: 48, height: 42, slot: "lizard", facing: "left" }),
+  "act1.backdrop.drywash_flat": Object.freeze({ key: "act1.backdrop.drywash_flat", path: "assets/game/act1/backdrop/drywash_flat.png", anchor: "icon", width: 1186, height: 273, slot: "drywash_flat" }),
+  "act1.backdrop.drywash_foothills": Object.freeze({ key: "act1.backdrop.drywash_foothills", path: "assets/game/act1/backdrop/drywash_foothills.png", anchor: "icon", width: 1056, height: 273, slot: "drywash_foothills" }),
+  "act1.backdrop.drywash_peaks": Object.freeze({ key: "act1.backdrop.drywash_peaks", path: "assets/game/act1/backdrop/drywash_peaks.png", anchor: "icon", width: 946, height: 208, slot: "drywash_peaks" }),
+  "act1.backdrop.drywash_sky": Object.freeze({ key: "act1.backdrop.drywash_sky", path: "assets/game/act1/backdrop/drywash_sky.png", anchor: "icon", width: 1408, height: 720, slot: "drywash_sky" }),
   "act1.challenges.conductivity": Object.freeze({ key: "act1.challenges.conductivity", path: "assets/game/act1/challenges/conductivity.png", anchor: "icon", width: 96, height: 93, slot: "ch_conductivity" }),
   "act1.challenges.depth_marker": Object.freeze({ key: "act1.challenges.depth_marker", path: "assets/game/act1/challenges/depth_marker.png", anchor: "icon", width: 29, height: 48, slot: "ch_depth" }),
   "act1.challenges.flow_rate": Object.freeze({ key: "act1.challenges.flow_rate", path: "assets/game/act1/challenges/flow_rate.png", anchor: "icon", width: 45, height: 64, slot: "ch_flow_rate" }),
@@ -195,16 +199,16 @@ export const ACT1_ART = Object.freeze({
 
 /** Character sheets (4x4 of 96px frames, feet baseline y=91). */
 export const ACT1_CHARACTER_SHEETS = Object.freeze({
-  "lina_walk": Object.freeze({ key: "char.lina_walk", path: "assets/game/act1/characters/lina_walk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up (Zuzu walk order); right = mirrored left" }),
   "lina_idle": Object.freeze({ key: "char.lina_idle", path: "assets/game/act1/characters/lina_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,right,left,up (Zuzu idle order); right = mirrored left" }),
+  "lina_walk": Object.freeze({ key: "char.lina_walk", path: "assets/game/act1/characters/lina_walk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up (Zuzu walk order); right = mirrored left" }),
   "mariam_idle": Object.freeze({ key: "char.mariam_idle", path: "assets/game/act1/characters/mariam_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up (MrsRamirez order); right = mirrored left" }),
   "mariam_talk": Object.freeze({ key: "char.mariam_talk", path: "assets/game/act1/characters/mariam_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; side rows from 3/4 talk frames (left mirrored)" }),
-  "pete_idle": Object.freeze({ key: "char.pete_idle", path: "assets/game/act1/characters/pete_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
-  "pete_talk": Object.freeze({ key: "char.pete_talk", path: "assets/game/act1/characters/pete_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
   "maya_idle": Object.freeze({ key: "char.maya_idle", path: "assets/game/act1/characters/maya_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
   "maya_talk": Object.freeze({ key: "char.maya_talk", path: "assets/game/act1/characters/maya_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
   "nita_idle": Object.freeze({ key: "char.nita_idle", path: "assets/game/act1/characters/nita_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
   "nita_talk": Object.freeze({ key: "char.nita_talk", path: "assets/game/act1/characters/nita_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
+  "pete_idle": Object.freeze({ key: "char.pete_idle", path: "assets/game/act1/characters/pete_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
+  "pete_talk": Object.freeze({ key: "char.pete_talk", path: "assets/game/act1/characters/pete_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
   "ramirez_idle": Object.freeze({ key: "char.ramirez_idle", path: "assets/game/act1/characters/ramirez_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
   "ramirez_talk": Object.freeze({ key: "char.ramirez_talk", path: "assets/game/act1/characters/ramirez_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),
 });
@@ -261,7 +265,11 @@ export const ART = Object.freeze({
   "dogpark_grass": "act1.grounds.dogpark_grass",
   "dogpark_path": "act1.grounds.dogpark_path",
   "drywash_bank": "act1.grounds.drywash_bank",
+  "drywash_flat": "act1.backdrop.drywash_flat",
+  "drywash_foothills": "act1.backdrop.drywash_foothills",
   "drywash_ground": "act1.grounds.drywash_ground",
+  "drywash_peaks": "act1.backdrop.drywash_peaks",
+  "drywash_sky": "act1.backdrop.drywash_sky",
   "ecology_agave": "ecology.plant.agave",
   "ecology_barrel_cactus": "ecology.plant.barrel_cactus",
   "ecology_coyote": "ecology.animal.coyote",

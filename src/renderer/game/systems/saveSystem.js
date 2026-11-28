@@ -39,8 +39,15 @@ const SCENE_MIGRATION = {
 };
 
 function defaultSave() {
+  // The salt is set HERE, not only on the load-an-existing-save path.
+  // loadGame returns a default save early for a child who has never
+  // played, and that path never seeded the shuffle: every first
+  // session in the world got the same answer order, and it changed
+  // under him on his second session.
+  const saveId = newSaveId();
+  setQuizSalt(saveId);
   return {
-    saveId: newSaveId(),
+    saveId,
     version: CURRENT_VERSION,
     player: { x: 400, y: 350, scene: 'ZuzuGarageScene' },
     inventory: ['tire_lever', 'patch_kit', 'wrench', 'chain_lube'],

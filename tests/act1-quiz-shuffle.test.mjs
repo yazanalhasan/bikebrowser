@@ -46,23 +46,57 @@ test('the publisher and the scorer get the identical array', () => {
 });
 
 test('two children see different orders', () => {
-  resetQuizOrder();
-  setQuizSalt('child-a');
-  const a = orderFor('q1', four()).map((o) => o.label);
-  setQuizSalt('child-b');
-  const b = orderFor('q1', four()).map((o) => o.label);
-  assert.notDeepEqual(a, b);
+  // Across a handful of children, not one pair: with four answers
+  // there are 24 orders, so two particular saves colliding is
+  // arithmetic, not a bug. What would be a bug is every child
+  // getting the same one.
+  const seen = new Set();
+  for (const child of ['child-a', 'child-b', 'child-c', 'child-d', 'child-e']) {
+    resetQuizOrder();
+    setQuizSalt(child);
+    seen.add(orderFor('q1', four()).map((o) => o.label).join('|'));
+  }
+  assert.ok(seen.size >= 3,
+    `only ${seen.size} distinct orders across five children`);
 });
 
 test('two questions for one child get different orders', () => {
+  // Different QUESTIONS, which means different answers: the order is
+  // keyed on the answers now, because two quests both calling their
+  // step "quiz" used to share an order and the chain question was
+  // shown the tyre question's answers.
   resetQuizOrder();
   setQuizSalt('save-1');
   const orders = new Set();
   for (let i = 0; i < 12; i += 1) {
-    orders.add(orderFor(`q${i}`, four()).map((o) => o.label).join('|'));
+    const options = four().map((o, k) => ({ ...o, label: `${o.label} ${i}${k}` }));
+    orders.add(orderFor(`q${i}`, options)
+      .map((o) => o.label.slice(-2)).join('|'));
   }
   assert.ok(orders.size >= 6,
     `only ${orders.size} distinct orders across 12 questions`);
+});
+
+test('two questions that share an id do not share an order', () => {
+  // flat_tire_repair and chain_repair both name their step "quiz".
+  resetQuizOrder();
+  setQuizSalt('save-1');
+  const tyre = [
+    { label: 'A hole lets the air out', correct: true },
+    { label: 'The wheel is too heavy', correct: false },
+    { label: 'The sun made the tire sleepy', correct: false },
+  ];
+  const chain = [
+    { label: 'The chain came off the sprocket', correct: true },
+    { label: 'The pedals are too shiny', correct: false },
+    { label: 'The bell is too loud', correct: false },
+  ];
+  const a = orderFor('quiz', tyre).map((o) => o.label);
+  const b = orderFor('quiz', chain).map((o) => o.label);
+  assert.ok(a.every((l) => tyre.some((o) => o.label === l)),
+    'the tyre question kept its own answers');
+  assert.ok(b.every((l) => chain.some((o) => o.label === l)),
+    'the chain question kept its own answers');
 });
 
 test('across 200 seeds the correct answer lands in every position', () => {

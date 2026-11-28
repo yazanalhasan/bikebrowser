@@ -47,6 +47,7 @@ import { describeCondition } from './systems/milestoneText.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
 import { interpolateStepText } from './systems/questTemplating.js';
+import { shownChoices } from './systems/quiz/quizOrder.js';
 import { triggerQuestRevealsForState } from './systems/discoveryBridge.js';
 import { LANGUAGE_CARDS } from './systems/languageLayer.js';
 import { approvedTextureKeys } from '../../game/assets/preloadGameAssets.js';
@@ -990,7 +991,11 @@ export default function GameContainer() {
     setDialog({
       speaker: 'Zuzu (thinking)',
       text,
-      choices: step.choices || null,
+      // The SHOWN order. This path publishes the quiz straight from
+      // the step, bypassing questDialog — so it was handing the child
+      // the file order while questSystem scored the shuffled one, and
+      // the correct answer came back "Not quite" in five quests.
+      choices: step.choices ? shownChoices(step) : null,
       step,
       questId: gameState.activeQuest.id,
     });
