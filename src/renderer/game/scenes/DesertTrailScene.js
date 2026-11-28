@@ -110,8 +110,8 @@ export default class DesertTrailScene extends LocalSceneBase {
       maxPx: 30, depth: groundDepth(this.layout.lizard.y) + 1,
     });
     if (lizard) {
-      this.tweens.add({
-        targets: lizard,
+      // Head first on the way back too (review item 2).
+      this.tweenFacing(lizard, ART.lizard, {
         x: 680, y: 350,
         duration: 4000,
         ease: 'Sine.easeInOut',

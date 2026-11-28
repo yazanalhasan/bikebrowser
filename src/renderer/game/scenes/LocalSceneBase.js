@@ -59,6 +59,7 @@ import {
 } from '../../../game/characters/registerCharacterAnimations.js';
 import { dodgeHud } from '../systems/hudDodge.js';
 import { MIN_TAP_PX } from '../systems/phoneReadable.js';
+import { faceTravel } from '../../../game/assets/act1Art.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 
 // Default world size for local scenes (viewport-scale, not overworld-scale)
@@ -815,6 +816,36 @@ export default class LocalSceneBase extends Phaser.Scene {
     // eslint-disable-next-line no-console
     console.warn(`[${this.scene.key}] exit sign "${label.text}" cannot clear `
       + 'the HUD by lifting; its placement needs to move');
+  }
+
+  /**
+   * Tween a sprite somewhere and keep it facing where it is going.
+   *
+   * Every yoyo tween in the game had the same bug in turn: the sprite
+   * was pointed once, at the start, and then travelled backwards on
+   * every return leg. Writing the onYoyo/onRepeat pair out by hand at
+   * each site is what kept missing it, so this does it.
+   *
+   * @param {Phaser.GameObjects.GameObject} sprite
+   * @param {string} artKey the registry key, for its drawn facing
+   * @param {object} config a Phaser tween config, minus `targets`
+   */
+  tweenFacing(sprite, artKey, config) {
+    if (!sprite) return null;
+    const dx = (config.x ?? sprite.x) - sprite.x;
+    faceTravel(sprite, artKey, dx);
+    return this.tweens.add({
+      ...config,
+      targets: sprite,
+      onYoyo: (...args) => {
+        faceTravel(sprite, artKey, -dx);
+        config.onYoyo?.(...args);
+      },
+      onRepeat: (...args) => {
+        faceTravel(sprite, artKey, dx);
+        config.onRepeat?.(...args);
+      },
+    });
   }
 
   /**

@@ -16,7 +16,49 @@ import { expect, test } from 'playwright/test';
 import { ACT1_ART } from '../../src/game/assets/act1ArtRegistry.js';
 import { VIEWPORTS, bootToScene, dismissDialogs, shot } from './helpers/touchOnly.js';
 
+/**
+ * Which way each animal is DRAWN, read off the art at 5x on
+ * 2026-11-28 and written down here — not read from the registry,
+ * which is the thing being checked. Flipping a facing in the
+ * manifest and the registry together used to pass everything.
+ *
+ * Each row carries the sha-256 of the file it was read from. If
+ * the art is redrawn the hash stops matching and somebody has to
+ * look at it again, which is what keeps a hard-coded expectation
+ * from going quietly stale.
+ */
+const DRAWN_FACING = [
+  { slot: 'dog_brown', file: 'dog_brown.png', facing: 'right', sha: '394bb4fcb214b517' },
+  { slot: 'dog_poodle', file: 'dog_poodle.png', facing: 'left', sha: '11a2616b6333d452' },
+  { slot: 'dog_vest', file: 'dog_vest.png', facing: 'right', sha: '921a3a3ee06b6bbe' },
+  { slot: 'fish', file: 'fish.png', facing: 'left', sha: 'e53b775a77d4f2e6' },
+  { slot: 'frog', file: 'frog.png', facing: 'left', sha: '9a072ed6f2f0e3c0' },
+  { slot: 'heron', file: 'heron.png', facing: 'left', sha: '80732e0d3dd6ce09' },
+  { slot: 'hawk', file: 'hawk.png', facing: 'right', sha: 'a94bfb4f350f6973' },
+  { slot: 'lizard', file: 'lizard.png', facing: 'left', sha: '11e8aea1a18a2533' },
+  { slot: 'goat', file: 'bighorn_sheep.png', facing: 'left', sha: '127e80f663863716' },
+  { slot: 'javelina', file: 'javelina.png', facing: 'left', sha: '28fe73d0b69db380' },
+  { slot: 'jackrabbit', file: 'jackrabbit.png', facing: 'right', sha: 'e1034b58a2caed94' },
+];
+
 /** Scenes with sprites that move sideways, and how to find them. */
+test('the art these facings were read from has not changed', async () => {
+  // A hard-coded expectation is only honest while the thing it
+  // describes is the same thing. If a sprite is redrawn, its hash
+  // changes and somebody has to look at which way the new drawing
+  // faces instead of inheriting an answer about the old one.
+  const { createHash } = await import('node:crypto');
+  const { readFileSync } = await import('node:fs');
+  const stale = [];
+  for (const row of DRAWN_FACING) {
+    const buf = readFileSync(`public/assets/game/act1/animals/${row.file}`);
+    const sha = createHash('sha256').update(buf).digest('hex').slice(0, 16);
+    if (sha !== row.sha) stale.push(`${row.file}: ${row.sha} -> ${sha}`);
+  }
+  expect(stale, 'art changed since its facing was read; look at it again')
+    .toEqual([]);
+});
+
 const MOVERS = [
   {
     scene: 'DogParkScene',
@@ -27,10 +69,30 @@ const MOVERS = [
   {
     scene: 'SaltRiverScene',
     what: 'river wildlife',
-    // Everything the scene tweens sideways: the fish and the frog.
     pick: `(scene) => scene.children.list.filter((o) => o.texture
       && /fish|frog/.test(o.texture.key || ''))`,
     expect: ['fish', 'frog'],
+  },
+  {
+    scene: 'DesertForagingScene',
+    what: 'the lizard and the hawk',
+    pick: `(scene) => scene.children.list.filter((o) => o.texture
+      && /lizard|hawk/.test(o.texture.key || ''))`,
+    expect: ['lizard', 'hawk'],
+  },
+  {
+    scene: 'DesertTrailScene',
+    what: 'the lizard',
+    pick: `(scene) => scene.children.list.filter((o) => o.texture
+      && /lizard/.test(o.texture.key || ''))`,
+    expect: ['lizard'],
+  },
+  {
+    scene: 'MountainScene',
+    what: 'the eagle and the bighorn',
+    pick: `(scene) => scene.children.list.filter((o) => o.texture
+      && /hawk|bighorn/.test(o.texture.key || ''))`,
+    expect: ['hawk', 'bighorn'],
   },
 ];
 
@@ -76,15 +138,20 @@ for (const mover of MOVERS) {
         }
         await shot(page, mover.scene, vp.name, 60, `${mover.what.replace(/\s+/g, '-')}-moving`);
 
-        // Which way is each picture drawn? From the registry the game
-        // reads, so the test cannot hold a different opinion.
-        const facing = Object.fromEntries(
-          keys.map((k) => [k, ACT1_ART[k]?.facing || null]),
-        );
-        for (const want of mover.expect) {
-          const key = keys.find((k) => k.includes(want));
-          expect(facing[key], `${want} records which way it is drawn`)
-            .toMatch(/left|right/);
+        // The registry has to agree with what the art actually shows.
+        // Reading the expectation out of the registry — which is what
+        // this did — means flipping the registry flips the test with
+        // it, and the review proved exactly that.
+        const facing = {};
+        for (const key of keys) {
+          const slot = ACT1_ART[key]?.slot;
+          const drawn = DRAWN_FACING.find((d) => d.slot === slot);
+          expect(drawn, `${slot || key} is in this spec's own facing table`)
+            .toBeTruthy();
+          expect(ACT1_ART[key]?.facing,
+            `the registry's facing for ${slot} must match the art`)
+            .toBe(drawn.facing);
+          facing[key] = drawn.facing;
         }
 
         const wrong = {};

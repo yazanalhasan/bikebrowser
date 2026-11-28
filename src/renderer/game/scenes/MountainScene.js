@@ -124,9 +124,7 @@ export default class MountainScene extends LocalSceneBase {
 
     // === EAGLE (decorative, soaring) ===
     const eagle = this.addProp(ART.hawk, this.layout.eagle.x, this.layout.eagle.y, { maxPx: 58, depth: 5, anchor: 'icon' });
-    faceTravel(eagle, ART.hawk, 800 - eagle.x);
-    this.tweens.add({
-      targets: eagle,
+    this.tweenFacing(eagle, ART.hawk, {
       x: 800, y: 80,
       duration: 6000,
       ease: 'Sine.easeInOut',
@@ -136,8 +134,8 @@ export default class MountainScene extends LocalSceneBase {
 
     // === MOUNTAIN GOAT (decorative) ===
     const goat = this.addProp(ART.goat, this.layout.goat.x, this.layout.goat.y + 14, { maxPx: 50, depth: 4 });
-    this.tweens.add({
-      targets: goat,
+    // The bighorn is drawn facing left; it walks both ways.
+    this.tweenFacing(goat, ART.goat, {
       x: 250, y: 330,
       duration: 3500,
       ease: 'Sine.easeInOut',

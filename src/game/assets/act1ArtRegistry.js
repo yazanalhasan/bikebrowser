@@ -20,7 +20,7 @@ export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
-  "act1.animals.bighorn_sheep": Object.freeze({ key: "act1.animals.bighorn_sheep", path: "assets/game/act1/animals/bighorn_sheep.png", anchor: "ground", width: 60, height: 64, slot: "goat" }),
+  "act1.animals.bighorn_sheep": Object.freeze({ key: "act1.animals.bighorn_sheep", path: "assets/game/act1/animals/bighorn_sheep.png", anchor: "ground", width: 60, height: 64, slot: "goat", facing: "left" }),
   "act1.animals.coyote": Object.freeze({ key: "act1.animals.coyote", path: "assets/game/act1/animals/coyote.png", anchor: "ground", width: 20, height: 56, slot: "coyote" }),
   "act1.animals.dog_brown": Object.freeze({ key: "act1.animals.dog_brown", path: "assets/game/act1/animals/dog_brown.png", anchor: "ground", width: 56, height: 49, slot: "dog_brown", facing: "right" }),
   "act1.animals.dog_poodle": Object.freeze({ key: "act1.animals.dog_poodle", path: "assets/game/act1/animals/dog_poodle.png", anchor: "ground", width: 50, height: 56, slot: "dog_poodle", facing: "left" }),
@@ -30,8 +30,8 @@ export const ACT1_ART = Object.freeze({
   "act1.animals.hawk": Object.freeze({ key: "act1.animals.hawk", path: "assets/game/act1/animals/hawk.png", anchor: "ground", width: 96, height: 91, slot: "hawk", facing: "right" }),
   "act1.animals.heron": Object.freeze({ key: "act1.animals.heron", path: "assets/game/act1/animals/heron.png", anchor: "ground", width: 51, height: 64, slot: "heron", facing: "left" }),
   "act1.animals.jackrabbit": Object.freeze({ key: "act1.animals.jackrabbit", path: "assets/game/act1/animals/jackrabbit.png", anchor: "ground", width: 31, height: 34, slot: "jackrabbit", facing: "right" }),
-  "act1.animals.javelina": Object.freeze({ key: "act1.animals.javelina", path: "assets/game/act1/animals/javelina.png", anchor: "ground", width: 49, height: 44, slot: "javelina", facing: "right" }),
-  "act1.animals.lizard": Object.freeze({ key: "act1.animals.lizard", path: "assets/game/act1/animals/lizard.png", anchor: "ground", width: 48, height: 42, slot: "lizard" }),
+  "act1.animals.javelina": Object.freeze({ key: "act1.animals.javelina", path: "assets/game/act1/animals/javelina.png", anchor: "ground", width: 49, height: 44, slot: "javelina", facing: "left" }),
+  "act1.animals.lizard": Object.freeze({ key: "act1.animals.lizard", path: "assets/game/act1/animals/lizard.png", anchor: "ground", width: 48, height: 42, slot: "lizard", facing: "left" }),
   "act1.challenges.conductivity": Object.freeze({ key: "act1.challenges.conductivity", path: "assets/game/act1/challenges/conductivity.png", anchor: "icon", width: 96, height: 93, slot: "ch_conductivity" }),
   "act1.challenges.depth_marker": Object.freeze({ key: "act1.challenges.depth_marker", path: "assets/game/act1/challenges/depth_marker.png", anchor: "icon", width: 29, height: 48, slot: "ch_depth" }),
   "act1.challenges.flow_rate": Object.freeze({ key: "act1.challenges.flow_rate", path: "assets/game/act1/challenges/flow_rate.png", anchor: "icon", width: 45, height: 64, slot: "ch_flow_rate" }),

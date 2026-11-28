@@ -67,15 +67,15 @@ export default class DesertForagingScene extends BaseSubScene {
 
     // ── Desert wildlife ──
     const lizard = this.addProp(ART.lizard, this.layout.lizard.x, this.layout.lizard.y + 8, { maxPx: 30, depth: 4 });
-    this.tweens.add({
-      targets: lizard, x: 680, y: 480, duration: 4000,
+    // Head first on the way back too (review item 2).
+    this.tweenFacing(lizard, ART.lizard, {
+      x: 680, y: 480, duration: 4000,
       yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
     });
 
     const hawk = this.addProp(ART.hawk, this.layout.hawk.x, this.layout.hawk.y, { maxPx: 54, depth: 6, alpha: 0.85, anchor: 'icon' });
-    faceTravel(hawk, ART.hawk, 900 - hawk.x);
-    this.tweens.add({
-      targets: hawk, x: 900, y: 60, duration: 8000,
+    this.tweenFacing(hawk, ART.hawk, {
+      x: 900, y: 60, duration: 8000,
       yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
     });
 
