@@ -203,7 +203,14 @@ export default class StreetBlockScene extends LocalSceneBase {
     const questDone = state.completedQuests?.includes('flat_tire_repair');
     {
       const o = this.layout.ramirez_bike_icon;
-      this._drawBike(o.x, o.y, { color: 0x2563eb, accent: 0xef4444, flat: !questDone, depth: groundDepth(o.y) });
+      // Her bike, in both states. It is the same bicycle before and
+      // after the repair.
+      this._drawBike(o.x, o.y, {
+        color: 0x2563eb,
+        accent: 0xef4444,
+        frame: 'prop_flat_tire_bike',
+        depth: groundDepth(o.y),
+      });
       // Only the open quest gets a floating marker. The "OK" badge that used
       // to sit here once the tyre was fixed told the child nothing and added
       // to the clutter, so a finished bike now simply looks fixed.
@@ -698,11 +705,18 @@ export default class StreetBlockScene extends LocalSceneBase {
     }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
   }
 
-  _drawBike(x, y, { color = 0x2563eb, accent = 0xef4444, flat = false, depth = 38 } = {}) {
-    // Painted bike from the neighborhood atlas. The flat-tyre and
-    // on-the-stand frames are separate art, so `flat` picks the frame
-    // instead of stroking a red ring over a vector drawing.
-    const frame = flat ? 'prop_flat_tire_bike' : 'prop_mr_chen_bike';
+  _drawBike(x, y, {
+    color = 0x2563eb, accent = 0xef4444, frame = 'prop_mr_chen_bike', depth = 38,
+  } = {}) {
+    // Painted bike from the neighborhood atlas. The caller names the
+    // frame.
+    //
+    // It used to take a `flat` flag and swap between two DIFFERENT
+    // bikes: Mrs. Ramirez's green bike turned into a red and blue one
+    // on a repair stand the moment the tyre was fixed, which is the
+    // "parked bikes revert to the old look" the owner kept seeing. A
+    // repaired bike is the same bike; the quest marker is what says
+    // it is fixed.
     if (hasAtlasFrame(this, NEIGHBORHOOD_ATLAS, frame)) {
       this.add.image(x, y + 30, NEIGHBORHOOD_ATLAS, frame)
         .setOrigin(0.5, 1)
@@ -727,10 +741,6 @@ export default class StreetBlockScene extends LocalSceneBase {
     gfx.lineBetween(x - 6, y - 10, x - 11, y - 24);
     gfx.fillStyle(0x111827, 1);
     gfx.fillRoundedRect(x - 21, y - 28, 22, 6, 3);
-    if (flat) {
-      gfx.lineStyle(4, 0xef4444, 0.96);
-      gfx.strokeCircle(x + 24, y + 12, 12);
-    }
   }
 
   _drawBikeBadge(x, y, text, complete = false) {

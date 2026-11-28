@@ -40,6 +40,27 @@ NEGATIVE = ('photo, photograph, realistic, blurry, text, watermark, signature, '
 
 # One layer per generation. No characters, no text, no signs, no
 # buildings - the brief's wording, kept verbatim where it was given.
+# Props, generated with the same chain as the backdrop layers.
+#
+# `prop_mr_chen_bike` in the neighborhood atlas is the one bike still
+# drawn in the pre-production style — the red and blue bike on a blue
+# repair stand that the owner kept calling "the old look" — and its
+# right wheel is cut off inside the drawing. This replaces it.
+PROPS = {
+    'chen_bike': {
+        'prompt': ('pixel art game sprite of one complete bicycle, full '
+                   'side profile, two round wheels of equal size, deep red '
+                   'diamond frame, black tyres, brown saddle, standing on a '
+                   'kickstand, plain grey background, wide shot, small, '
+                   'whole object visible with space around it'),
+        'negative': ('cropped, cut off, partial, close-up, rider, person, '
+                     'text, border, frame, multiple bicycles, '),
+        'size': (1216, 832),
+        'target': (160, 120),
+        'seed': 70221,
+    },
+}
+
 LAYERS = {
     'sky': {
         'prompt': ('pixel art, sonoran desert sunset sky, horizontal bands of '
@@ -242,11 +263,12 @@ def main():
     cards = check_gpus()
     print('GPUs:', json.dumps(cards))
 
+    catalogue = {**LAYERS, **PROPS}
     wanted = args.layer or list(LAYERS)
     for name in wanted:
-        if name not in LAYERS:
+        if name not in catalogue:
             raise SystemExit(f'unknown layer {name}')
-        generate(name, LAYERS[name], args.stage, cards)
+        generate(name, catalogue[name], args.stage, cards)
 
 
 if __name__ == '__main__':

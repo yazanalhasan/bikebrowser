@@ -125,4 +125,18 @@ test('the parked bikes use the painted art on arrival, on return and after a rel
     expect(reloaded.bikeImages.every((f) => BIKE_FRAMES.includes(f)),
       `the frames drawn are the approved ones: ${reloaded.bikeImages.join(', ')}`)
       .toBe(true);
+
+    // WHICH art, not just "some atlas art" (review of fd194ce, item 7).
+    // Mrs. Ramirez's bike used to swap from the green flat-tyre bike
+    // to the red-and-blue one the moment the tyre was fixed — a
+    // different bicycle, which is what "the parked bikes revert to
+    // the old look" turned out to be.
+    for (const state of [first, again, reloaded]) {
+      expect(state.bikeImages.filter((f) => f === 'prop_flat_tire_bike').length,
+        'Mrs. Ramirez keeps her own bike in every state')
+        .toBeGreaterThanOrEqual(1);
+      expect(state.bikeImages.filter((f) => f === 'prop_mr_chen_bike').length,
+        "Mr. Chen keeps his, and nobody else is drawn with it")
+        .toBe(1);
+    }
   });

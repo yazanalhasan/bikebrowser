@@ -3635,19 +3635,51 @@
     {
       "slot": "prop_mr_chen_bike",
       "target_repo_path": "public/assets/game/atlases/neighborhood.png#prop_mr_chen_bike",
-      "origin": "reused",
-      "source": "eb:BikeBrowserWorld/Assets/Props/Garage/bike_on_stand.png",
+      "origin": "generated",
+      "source": "comfyui sdxl + bbact1style_v1 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_144211_parked_bike",
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/bike_on_stand.png",
       "kind": "atlas_frame",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "SVG placeholder frame",
+      "replaces": "the pre-production red/blue bike on a blue repair stand, whose right wheel was cut off inside the drawing",
       "size": [
         105,
-        102
+        61
       ],
       "qa": {
         "score": 4,
-        "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+        "notes": "complete bicycle, both wheels round and spoked, reads at 1:1 in the scene"
+      },
+      "provenance": {
+        "tool": "COMFYUI",
+        "host": "i9 C:\\AI\\ComfyUI 0.22.0",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v1.safetensors",
+            "weight": 0.9
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py (PROPS.chen_bike)",
+        "prompt": "pixel art game sprite of one complete bicycle, full side profile, two round wheels of equal size, deep red diamond frame, black tyres, brown saddle, standing on a kickstand, plain grey background, wide shot, small, whole object visible with space around it",
+        "negative": "cropped, cut off, partial, close-up, rider, person, text, border, frame, multiple bicycles, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+        "seed": 70221,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "init_image": null,
+        "resolution": "1216x832",
+        "attempts": 3,
+        "attempt_notes": "seed 70213 at 1024x1024 returned half a bicycle; the wide 1216x832 framing with \"whole object visible with space around it\" is the one that worked",
+        "post": "scripts/art/replace_atlas_frame.py: edge flood, enclosed-pocket clear (the background shows through the spokes), fringe erosion, nearest downscale to the frame it replaces, quantise to the atlas palette, same baseline",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_144211_parked_bike",
+        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
       }
     },
     {
