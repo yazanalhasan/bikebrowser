@@ -9,7 +9,10 @@ import {
   recordCognitiveAnswer,
   shouldShowHint,
 } from '../systems/cognitiveQuestSystem.js';
-import { applyOverlayCameraFit, stretchOverlayDim } from '../utils/overlayCameraFit.js';
+import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
+import {
+  enforceReadableText, expandSmallTapTargets,
+} from '../systems/phoneReadable.js';
 
 export default class CognitiveQuestScene extends Phaser.Scene {
   constructor() {
@@ -36,6 +39,33 @@ export default class CognitiveQuestScene extends Phaser.Scene {
     if (!this.quest) {
       this.scene.stop();
       return;
+    }
+
+    // The phone floors. These two are overlays launched over a room,
+    // not LocalSceneBase scenes, so the floors added there do not
+    // reach them: the explainer's hotspots measured 20.8-36.4 CSS px
+    // at 844x390 (review item 2). Hit areas are grown at the end of
+    // the first frame, once everything this scene draws exists.
+    const cam = this.cameras.main;
+    this._smallScreen = Math.min(cam.width, cam.height) < 500;
+    if (this._smallScreen) {
+      // The zoom this overlay will END AT. It contain-fits its design
+      // space onto the screen in _drawFrame (applyOverlayCameraFit),
+      // so cam.zoom is still 1 here and a 12px font came out at
+      // 8.5-11.7 CSS px on a landscape phone.
+      enforceReadableText(this, overlayCameraFit({
+        camWidth: cam.width,
+        camHeight: cam.height,
+        designWidth: this._design?.designWidth,
+        designHeight: this._design?.designHeight,
+      }).zoom || 1);
+      this.events.once('postupdate', () => {
+        const grown = expandSmallTapTargets(this, this.cameras.main.zoom || 1);
+        if (grown) {
+          // eslint-disable-next-line no-console
+          console.info(`[${this.scene.key}] grew ${grown} tap targets for touch`);
+        }
+      });
     }
 
     // Portrait stacks the three cards down the screen instead of

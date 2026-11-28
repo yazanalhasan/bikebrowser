@@ -869,7 +869,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         width: o.w, height: o.h,
         targetScene: 'StreetBlockScene',
         targetSpawn: 'fromGarage',
-        label: '☀️ Go Outside ⬇',
+        label: 'Go Outside',
       });
     }
 

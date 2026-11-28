@@ -176,7 +176,7 @@ export default class DesertTrailScene extends LocalSceneBase {
       width: this.layout.exit_west.w, height: this.layout.exit_west.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromDesertTrail',
-      label: '🗺️ Leave ⬅',
+      label: 'Leave Trail',
     });
   }
 }

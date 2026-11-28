@@ -293,7 +293,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
       width: this.layout.exit_south.w, height: this.layout.exit_south.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromLakeEdge',
-      label: '🗺️ Leave Lake ⬇',
+      label: 'Leave Lake',
     });
   }
 }

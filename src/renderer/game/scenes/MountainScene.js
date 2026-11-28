@@ -240,7 +240,7 @@ export default class MountainScene extends LocalSceneBase {
       width: this.layout.exit_south.w, height: this.layout.exit_south.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromMountain',
-      label: '🗺️ Descend ⬇',
+      label: 'Descend',
     });
   }
 

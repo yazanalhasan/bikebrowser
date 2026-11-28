@@ -25,6 +25,9 @@ import Player from '../entities/Player.js';
 import Npc from '../entities/Npc.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { transitionTo } from '../systems/sceneTransition.js';
+import {
+  enforceReadableText, expandSmallTapTargets,
+} from '../systems/phoneReadable.js';
 import { SCENE_MAP, getSpawn } from '../systems/sceneRegistry.js';
 import MCPSystem from '../systems/MCPSystem.js';
 import { spawnObstacles } from '../systems/obstacleSystem.js';
@@ -268,7 +271,57 @@ export default class LocalSceneBase extends Phaser.Scene {
   // Lifecycle
   // ---------------------------------------------------------------------------
 
+  /**
+   * Is this a phone-sized screen?
+   *
+   * By the camera, not by a user-agent string: the floors exist
+   * because of how many pixels the text gets, and a small window on a
+   * desktop has the same problem.
+   */
+  /**
+   * The zoom _fitLocalCamera will settle on, computed before it runs.
+   *
+   * Same inputs, same function, so the two cannot drift.
+   */
+  _predictedZoom() {
+    const cam = this.cameras?.main;
+    if (!cam) return 1;
+    try {
+      const world = this.getWorldSize();
+      const fit = localCameraFit({
+        camWidth: cam.width,
+        camHeight: cam.height,
+        worldWidth: world.width,
+        worldHeight: world.height,
+        mode: this.getCameraFitMode?.() || 'cover',
+      });
+      return fit.zoom || cam.zoom || 1;
+    } catch {
+      return cam.zoom || 1;
+    }
+  }
+
+  _isSmallScreen() {
+    const cam = this.cameras?.main;
+    if (!cam) return false;
+    return Math.min(cam.width, cam.height) < 500;
+  }
+
   create() {
+    // On a phone, nothing may be drawn under the readable floor or
+    // smaller than a finger. This was installed in the lab rigs only
+    // (plan 0.5), so every other scene kept whatever it asked for:
+    // hazard labels came out at 10-11 CSS px on a 390px screen
+    // (review item 2 / MUST 5). The text factory has to be patched
+    // before the world is built; the hit areas are grown after.
+    if (this._isSmallScreen()) {
+      // The zoom this scene will END AT, not the one it has now. The
+      // camera is fitted after create(), so reading cam.zoom here
+      // gives 1 — and a 12px font on a landscape phone then renders
+      // at 8.4 CSS px, which is what shipped (review item 2 / MUST 5).
+      enforceReadableText(this, this._predictedZoom());
+    }
+
     // Phaser reuses the scene *object* across visits, so every per-visit
     // field has to be cleared here or it carries the last visit's destroyed
     // objects into this one.
@@ -370,6 +423,14 @@ export default class LocalSceneBase extends Phaser.Scene {
     // window scales the room up. Bigger maps still follow the player.
     this._fitLocalCamera();
     this.scale.on('resize', this._fitLocalCamera, this);
+
+    if (this._isSmallScreen()) {
+      const grown = expandSmallTapTargets(this, this.cameras.main.zoom || 1);
+      if (grown) {
+        // eslint-disable-next-line no-console
+        console.info(`[${this.scene.key}] grew ${grown} tap targets for touch`);
+      }
+    }
     this.events.once('shutdown', () => {
       this.scale.off('resize', this._fitLocalCamera, this);
     });
@@ -614,7 +675,19 @@ export default class LocalSceneBase extends Phaser.Scene {
     );
     zone.on('pointerdown', takeExit);
     if (labelText) {
-      labelText.setInteractive({ useHandCursor: true });
+      // A hit area, not just "interactive". Left to itself the label's
+      // hit area is the text's own box — 98x17 CSS px on a phone, and
+      // the words are the part a child aims at (review item 2 / MUST
+      // 22). Centred on the text, so the sign still looks the same.
+      const lw = Math.max(labelText.width, needed);
+      const lh = Math.max(labelText.height, needed);
+      labelText.setInteractive(
+        new Phaser.Geom.Rectangle(
+          (labelText.width - lw) / 2, (labelText.height - lh) / 2, lw, lh,
+        ),
+        Phaser.Geom.Rectangle.Contains,
+      );
+      labelText.input.cursor = 'pointer';
       labelText.on('pointerdown', takeExit);
     }
 

@@ -57,8 +57,17 @@ export function floorFor(text) {
  * @param {number} zoom the camera zoom the design space is fitted at
  */
 export function enforceReadableText(scene, zoom) {
-  if (!scene?.add?.text || scene._readableTextInstalled) return;
+  if (!scene?.add?.text) return;
   if (!zoom || zoom <= 0) return;
+
+  // The STRICTEST zoom wins, whenever it arrives. Two callers install
+  // this: LocalSceneBase at the top of create(), where the camera has
+  // not been fitted yet and still reports zoom 1, and a lab rig a
+  // moment later with its design zoom of 0.975. First-install-wins
+  // let the rig's stricter figure be ignored and shipped 11.7 CSS px
+  // text on a 390px phone. The factory reads this at call time.
+  scene._readableZoom = Math.min(scene._readableZoom ?? Infinity, zoom);
+  if (scene._readableTextInstalled) return;
   scene._readableTextInstalled = true;
 
   const original = scene.add.text.bind(scene.add);
@@ -66,7 +75,8 @@ export function enforceReadableText(scene, zoom) {
     const next = { ...(style || {}) };
     const current = parseFloat(next.fontSize ?? '12');
     if (Number.isFinite(current)) {
-      const needed = Math.ceil(floorFor(text) / zoom);
+      const z = scene._readableZoom || 1;
+      const needed = Math.ceil(floorFor(text) / z);
       if (current < needed) next.fontSize = `${needed}px`;
     }
     return original(x, y, text, next, ...rest);

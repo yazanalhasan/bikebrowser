@@ -180,7 +180,7 @@ export default class CommunityPoolScene extends LocalSceneBase {
       width: this.layout.exit_south.w, height: this.layout.exit_south.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromCommunityPool',
-      label: '🗺️ Leave Pool ⬇',
+      label: 'Leave Pool',
     });
   }
 }

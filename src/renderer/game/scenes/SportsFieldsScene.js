@@ -175,7 +175,7 @@ export default class SportsFieldsScene extends LocalSceneBase {
       width: this.layout.exit_south.w, height: this.layout.exit_south.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromSportsFields',
-      label: '🗺️ Leave Fields ⬇',
+      label: 'Leave Fields',
     });
   }
 }

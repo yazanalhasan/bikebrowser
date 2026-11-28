@@ -26,6 +26,9 @@ import {
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { hasArt } from '../../../game/assets/act1Art.js';
+import {
+  enforceReadableText, expandSmallTapTargets,
+} from '../systems/phoneReadable.js';
 import { addArt, addBackdrop } from '../../../game/assets/act1Art.js';
 import { NARRATOR } from '../systems/questDialog.js';
 import { HUD_RAIL_WIDTH } from '../systems/labelLayout.js';
@@ -157,6 +160,15 @@ export default class WorldMapScene extends Phaser.Scene {
   create() {
     const state = this.registry.get('gameState');
     const { width, height } = this.cameras.main;
+
+    // The phone floors. This scene is not a LocalSceneBase, so the
+    // ones added there do not reach it, and its back control measured
+    // 164x26 CSS px (review item 2). Installed before anything is
+    // drawn: the text factory has to be patched first.
+    this._smallScreen = Math.min(width, height) < 500;
+    if (this._smallScreen) {
+      enforceReadableText(this, this.cameras.main.zoom || 1);
+    }
 
     // Suppress global education questions while on world map
     setBusy('inMenu', true);
@@ -497,6 +509,17 @@ export default class WorldMapScene extends Phaser.Scene {
     }).setOrigin(0, 0.5).setInteractive({ useHandCursor: true });
 
     backBtn.on('pointerdown', () => this._returnToNeighborhood());
+    if (this._smallScreen) {
+      // After this control exists, and again at the end of create for
+      // everything the rest of the scene adds.
+      this.events.once('postupdate', () => {
+        const grown = expandSmallTapTargets(this, this.cameras.main.zoom || 1);
+        if (grown) {
+          // eslint-disable-next-line no-console
+          console.info(`[WorldMapScene] grew ${grown} tap targets for touch`);
+        }
+      });
+    }
     backBtn.on('pointerover', () => backBtn.setBackgroundColor('#334155'));
     backBtn.on('pointerout', () => backBtn.setBackgroundColor('#475569'));
 
@@ -507,7 +530,10 @@ export default class WorldMapScene extends Phaser.Scene {
     const legendX = narrow
       ? (width - HUD_RAIL_WIDTH) / 2
       : width - 260;
-    this.add.text(legendX, legendY, '🟢 Resource  🔵 Material  🟤 Biology', {
+    // Words, not emoji. These three glyphs sat next to letters, which
+    // is the shape of thing the lone-glyph census cannot see (review
+    // F2/F3), and they render differently on every platform.
+    this.add.text(legendX, legendY, 'Resource   Material   Biology', {
       // A sentence, so the floor is 12 (plan 0.5).
       fontSize: '12px', fontFamily: 'sans-serif', color: '#5c3d10',
       stroke: '#f5e6c8', strokeThickness: 3,
