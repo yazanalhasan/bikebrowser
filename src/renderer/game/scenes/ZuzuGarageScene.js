@@ -32,6 +32,7 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 /**
  * Ambient lift for the garage interior (see `_liftInteriorLight`).
@@ -311,7 +312,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
             this.registry.set('dialogEvent', {
               speaker: 'Zuzu (thinking)',
               text: step.text,
-              choices: step.choices,
+              choices: shownChoices(step),
               step,
             });
             return;
@@ -364,7 +365,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
                 "Got: Protective Coating\n\n" +
                 "The bench saved this recipe in my notebook so I can make it again later." +
                 (nextStep?.type === 'quiz' ? `\n\n${nextStep.text}` : ''),
-              choices: nextStep?.type === 'quiz' ? nextStep.choices : null,
+              choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
               step: nextStep || null,
             });
             return;
@@ -406,7 +407,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
             this.registry.set('dialogEvent', {
               speaker: 'Zuzu (thinking)',
               text: step.text,
-              choices: step.choices,
+              choices: shownChoices(step),
               step,
             });
             return;
@@ -458,7 +459,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
                 "Got: Plant Composite\n\n" +
                 "Agave carries tension; creosote resin binds the fibers and spreads the load." +
                 (nextStep?.type === 'quiz' ? `\n\n${nextStep.text}` : ''),
-              choices: nextStep?.type === 'quiz' ? nextStep.choices : null,
+              choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
               step: nextStep || null,
             });
             return;

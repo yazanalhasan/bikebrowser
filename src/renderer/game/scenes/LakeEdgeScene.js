@@ -21,6 +21,7 @@ import { saveGame } from '../systems/saveSystem.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 function isBoatPuzzleDockMode(state, step) {
   if (state?.activeQuest?.id !== 'boat_puzzle') return false;
@@ -155,7 +156,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
             text:
               "This dock is where we'll test the raft once the density lesson is done.\n\n" +
               (step?.text || 'Talk with Mr. Chen to continue the boat challenge.'),
-            choices: step?.type === 'quiz' ? step.choices : null,
+            choices: step?.type === 'quiz' ? shownChoices(step) : null,
             step: step || null,
           });
           return;
@@ -205,7 +206,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
               "The raft test worked!\n\n" +
               "Mesquite wood stayed below water's density, so the hull floated. When the cargo was centered, the raft stayed level instead of tipping." +
               (nextStep?.text ? `\n\n${nextStep.text}` : ''),
-            choices: nextStep?.type === 'quiz' ? nextStep.choices : null,
+            choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
             step: nextStep || null,
           });
           return;

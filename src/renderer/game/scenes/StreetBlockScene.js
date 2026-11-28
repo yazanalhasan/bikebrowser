@@ -47,6 +47,7 @@ import { hasArt } from '../../../game/assets/act1Art.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { hasAtlasFrame } from '../../../game/assets/createAtlasSprite.js';
 import { WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 const NEIGHBORHOOD_ATLAS = 'neighborhood_atlas';
 
@@ -975,7 +976,7 @@ ${line.caption}`,
     this.registry.set('dialogEvent', {
       speaker: step.type === 'quiz' ? 'Zuzu (thinking)' : npcName,
       text: step.text,
-      choices: step.type === 'quiz' ? step.choices : null,
+      choices: step.type === 'quiz' ? shownChoices(step) : null,
       step,
     });
   }
@@ -1101,7 +1102,7 @@ ${line.caption}`,
         this.registry.set('dialogEvent', {
           speaker: nextStep.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez',
           text: nextStep.text,
-          choices: nextStep.type === 'quiz' ? nextStep.choices : null,
+          choices: nextStep.type === 'quiz' ? shownChoices(nextStep) : null,
           step: nextStep,
         });
       });
@@ -1111,7 +1112,7 @@ ${line.caption}`,
     this.registry.set('dialogEvent', {
       speaker: 'Zuzu',
       text: step?.text || "I've learned what happened to the tire. Now I should keep following the repair steps.",
-      choices: step?.type === 'quiz' ? step.choices : null,
+      choices: step?.type === 'quiz' ? shownChoices(step) : null,
       step: step || null,
     });
   }

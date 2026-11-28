@@ -230,3 +230,63 @@ test('the video quiz bank scores by the flag, not by correctIndex', async () => 
   }
   assert.ok(questions >= 40, `only ${questions / 2} video-quiz questions checked`);
 });
+
+/**
+ * Every quiz publisher in the game, found by reading the source.
+ *
+ * The unit tests above drive the publishers they know about. Thirteen
+ * more existed — LocalSceneBase's wrong-answer retry, four in
+ * ZuzuGarageScene, three in StreetBlockScene, two in LakeEdgeScene,
+ * LabRigBase, interactiveExplainerSystem and interactionManager — and
+ * every one of them published the FILE order into a dialog the scorer
+ * then indexed as the shuffled one. 19 of 24 quest quizzes marked a
+ * correct tap wrong on the real build.
+ *
+ * A test that only knows the doors it was told about cannot find the
+ * fourteenth. This reads every `choices:` that publishes something
+ * from a step and insists it went through shownChoices.
+ */
+test('no publisher hands out a raw choices array', async () => {
+  const { readFileSync, readdirSync, statSync } = await import('node:fs');
+  const repo = new URL('../', import.meta.url);
+  const NL = String.fromCharCode(10);
+
+  const files = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(new URL(dir, repo))) {
+      const rel = `${dir}${name}`;
+      if (statSync(new URL(rel, repo)).isDirectory()) { walk(`${rel}/`); continue; }
+      if (/\.(js|jsx)$/.test(name)) files.push(rel);
+    }
+  };
+  walk('src/renderer/game/');
+
+  // `choices: <something>.choices` — a publisher handing on an array
+  // it did not shuffle. A literal array is a BANK, not a publisher,
+  // and is left alone.
+  const RAW = /choices:\s*[^[\n]*\.choices\b/;
+  const offenders = [];
+  for (const rel of files) {
+    // The data files ARE the banks.
+    if (rel.includes('/data/')) continue;
+    const src = readFileSync(new URL(rel, repo), 'utf8');
+    src.split(NL).forEach((line, i) => {
+      const t = line.trim();
+      if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return;
+      if (!RAW.test(line)) return;
+      if (/shownChoices|orderFor/.test(line)) return;
+      // GameContainer re-publishes the array it was already given,
+      // which is the shuffled one; it never reads a step.
+      if (/choices:\s*dialog\.choices/.test(line)) return;
+      // `.map(...)` BUILDS a bank out of another shape — the AI
+      // question generator turning a response into {label, correct}
+      // objects — and its output is shuffled where it is published.
+      if (/\.map\(/.test(line)) return;
+      offenders.push(`${rel}:${i + 1}  ${t.slice(0, 64)}`);
+    });
+  }
+
+  assert.deepEqual(offenders, [],
+    'a publisher that skips shownChoices shows the child one order and '
+    + 'scores another');
+});

@@ -14,6 +14,7 @@ import { craft } from './craftingSystem.js';
 import { saveGame } from './saveSystem.js';
 import { practiceLanguageTerm } from './languageLayer.js';
 import { markKnowledge } from './knowledgeState/index.js';
+import { shownChoices } from './quiz/quizOrder.js';
 
 /**
  * @param {Phaser.Scene} scene
@@ -63,7 +64,7 @@ export function startInteraction(scene, config) {
         ...config,
         lessonId: config.lessonId || 'pace_practiced',
         prompt: config.prompt || 'A fair ride is about steady pedals, not a secret trick.',
-        choices: config.choices || [
+        choices: config.choices ? shownChoices(config) : [
           { label: 'Keep a steady pedal so the tires keep their grip', correct: true },
           { label: 'Lock the brakes the whole way', correct: false },
           { label: 'Take the chain off to go faster', correct: false },

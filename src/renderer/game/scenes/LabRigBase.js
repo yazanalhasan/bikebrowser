@@ -35,6 +35,7 @@ import {
 } from '../systems/phoneReadable.js';
 import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
 import { hudReservedRects } from '../ui/safeZones.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -1054,7 +1055,7 @@ export default class LabRigBase extends LocalSceneBase {
     this.registry.set('dialogEvent', {
       speaker: dlg.speaker,
       text: dlg.text,
-      choices: dlg.choices ?? null,
+      choices: dlg.choices ? shownChoices(dlg) : null,
       step: matchesQuest ? liveState.activeQuest : null,
     });
   }

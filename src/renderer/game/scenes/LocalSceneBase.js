@@ -62,6 +62,7 @@ import { MIN_TAP_PX } from '../systems/phoneReadable.js';
 import { faceTravel } from '../../../game/assets/act1Art.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { relativeDelta } from '../systems/tweenDelta.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 // Default world size for local scenes (viewport-scale, not overworld-scale)
 const DEFAULT_WORLD = { width: 800, height: 600 };
@@ -179,7 +180,7 @@ export default class LocalSceneBase extends Phaser.Scene {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu (thinking)',
           text: `${result.message}\n\n${text}`,
-          choices: step.choices || null,
+          choices: step.choices ? shownChoices(step) : null,
           step,
           questId: state?.activeQuest?.id,
         });
@@ -392,7 +393,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       this.registry.set('dialogEvent', {
         speaker: 'Zuzu (thinking)',
         text,
-        choices: liveStep.choices || null,
+        choices: liveStep.choices ? shownChoices(liveStep) : null,
         step: liveStep,
         questId: live?.activeQuest?.id,
       });
@@ -527,7 +528,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       this.registry.set('dialogEvent', {
         speaker: 'Zuzu (thinking)',
         text,
-        choices: liveStep.choices || null,
+        choices: liveStep.choices ? shownChoices(liveStep) : null,
         step: liveStep,
         questId: liveState?.activeQuest?.id,
       });
