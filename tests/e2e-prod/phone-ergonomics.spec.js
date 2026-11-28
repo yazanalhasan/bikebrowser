@@ -14,14 +14,13 @@ import { expect, test } from 'playwright/test';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
 import {
-  MIN_BODY_CSS_PX, MIN_LABEL_CSS_PX, MIN_TAP_CSS_PX, bootToScene,
-  dismissDialogs,
+  MIN_BODY_CSS_PX, MIN_LABEL_CSS_PX, MIN_TAP_CSS_PX, VIEWPORTS, bootToScene,
+  dismissDialogs, tapWidget,
 } from './helpers/touchOnly.js';
 
-const PHONES = [
-  { name: '390x844', width: 390, height: 844 },
-  { name: '844x390-landscape', width: 844, height: 390 },
-];
+// Every size the review uses, both ways up. It ran at two before,
+// which is how 360x740 and 375x667 kept their findings (item 8).
+const PHONES = VIEWPORTS.filter((v) => v.phone);
 
 /** Every pressable thing and every text, in CSS pixels. */
 const MEASURE = `(scene) => {
@@ -100,4 +99,65 @@ for (const vp of PHONES) {
       expect(tiny, `${key}: text under its floor`).toEqual([]);
     });
   }
+}
+
+// The controls inside a modal. phone-ergonomics walked the opening
+// state of each scene, and the lab's Takeaway and Auto-fill are only
+// drawn once a modal is up — so their 87x22 and 74x31 went unseen
+// (review items 3 and 8).
+for (const vp of PHONES) {
+  test(`the Materials Lab's modal controls are finger-sized at ${vp.name}`,
+    async ({ page }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await bootToScene(page, 'MaterialLabScene');
+      await dismissDialogs(page);
+
+      // The takeaway, and the button it leaves behind.
+      await page.evaluate(() => {
+        const scene = window.__phaserGame.scene.getScenes(true)
+          .find((s) => s.scene.key === 'MaterialLabScene');
+        scene._showComparisonPanel();
+      });
+      await page.waitForTimeout(400);
+      let found = await measure(page, 'MaterialLabScene');
+      let small = found.taps
+        .filter((t) => t.w < MIN_TAP_CSS_PX || t.h < MIN_TAP_CSS_PX)
+        .map((t) => `"${t.label}" ${t.w}x${t.h}`);
+      expect(small, 'takeaway modal: controls under 44 CSS px').toEqual([]);
+
+      await tapWidget(page, 'MaterialLabScene',
+        (o) => o.type === 'Text' && /^Got it$/i.test(o.text || ''));
+      await page.waitForTimeout(400);
+      found = await measure(page, 'MaterialLabScene');
+      small = found.taps
+        .filter((t) => t.w < MIN_TAP_CSS_PX || t.h < MIN_TAP_CSS_PX)
+        .map((t) => `"${t.label}" ${t.w}x${t.h}`);
+      expect(small, 'after the takeaway: controls under 44 CSS px').toEqual([]);
+
+      // The slate, where Auto-fill lives. It only draws that button
+      // once something has been weighed.
+      await page.evaluate(() => {
+        const scene = window.__phaserGame.scene.getScenes(true)
+          .find((s) => s.scene.key === 'MaterialLabScene');
+        const state = scene.registry.get('gameState') || {};
+        scene.registry.set('gameState', {
+          ...state,
+          materialLog: [{ id: 'mesquite_wood', name: 'Mesquite Wood', massGrams: 7 }],
+        });
+        scene._slate?.openPanel?.();
+      });
+      await page.waitForTimeout(400);
+      found = await measure(page, 'MaterialLabScene');
+      small = found.taps
+        .filter((t) => t.w < MIN_TAP_CSS_PX || t.h < MIN_TAP_CSS_PX)
+        .map((t) => `"${t.label}" ${t.w}x${t.h}`);
+      const tiny = found.texts
+        .filter((t) => {
+          const floor = t.words >= 3 ? MIN_BODY_CSS_PX : MIN_LABEL_CSS_PX;
+          return t.px > 0 && t.px < floor - 0.05;
+        })
+        .map((t) => `"${t.text}" ${t.px}px`);
+      expect(small, 'density slate: controls under 44 CSS px').toEqual([]);
+      expect(tiny, 'density slate: text under its floor').toEqual([]);
+    });
 }

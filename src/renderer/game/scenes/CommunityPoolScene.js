@@ -172,7 +172,7 @@ export default class CommunityPoolScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    addSceneTitle(this, '🏊 Community Pool', { color: '#0d47a1', stroke: '#ffffff' });
+    addSceneTitle(this, 'Community Pool', { color: '#0d47a1', stroke: '#ffffff' });
 
     // === EXIT (south gate → overworld) ===
     this.addExit({

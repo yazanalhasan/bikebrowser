@@ -99,3 +99,30 @@ test('the de-key script only ever touches the edge', () => {
   assert.match(src, /if touches_gap:\s*\n\s*residue\.append/,
     'only edge pixels may be treated as residue');
 });
+
+test("the bike's purple spokes stay purple", () => {
+  // The owner's decision, 2026-11-28: the spokes are the colour they
+  // are meant to be. I had flagged them as probable key residue —
+  // they are the key hue, uniform across both wheels, on a part that
+  // is steel on a real bike — and asked. The answer was to leave
+  // them, so this is here to make sure nobody (including me, with a
+  // cleverer heuristic) quietly repaints them later.
+  //
+  // dekey_fringe only touches pixels adjacent to transparency and
+  // the spokes are interior, so the script cannot reach them today.
+  // This does not rely on that: it counts them.
+  const img = PNG.sync.read(
+    readFileSync(new URL('public/assets/game/act1/props/zuzu_bike.png', root)));
+  let spokes = 0;
+  for (let i = 0; i < img.data.length; i += 4) {
+    const [r, g, b, a] = [img.data[i], img.data[i + 1], img.data[i + 2], img.data[i + 3]];
+    if (a <= 40) continue;
+    // The spoke hue: green near zero, red and blue close together, mid value.
+    if (g < 40 && Math.abs(r - b) < 40 && r > 80 && r < 150 && b > 90 && b < 160) {
+      spokes += 1;
+    }
+  }
+  assert.ok(spokes >= 290,
+    `only ${spokes} purple spoke pixels left on the bike (was 299) — `
+    + 'something repainted them, and the owner asked for them to stay');
+});

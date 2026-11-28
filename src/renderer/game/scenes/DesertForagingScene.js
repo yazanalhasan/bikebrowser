@@ -125,7 +125,7 @@ export default class DesertForagingScene extends BaseSubScene {
     });
 
     // ── Scene label ──
-    addSceneTitle(this, '🏜️ Sonoran Foraging Grounds', { color: '#5c3d10', stroke: '#f5e6c8' });
+    addSceneTitle(this, 'Sonoran Foraging Grounds', { color: '#5c3d10', stroke: '#f5e6c8' });
   }
 
   setupChallenges() {

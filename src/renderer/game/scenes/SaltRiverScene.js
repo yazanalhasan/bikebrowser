@@ -205,7 +205,7 @@ export default class SaltRiverScene extends BaseSubScene {
     });
 
     // ── Scene label ──
-    addSceneTitle(this, '🏞️ Salt River Basin', { color: '#1e3a5f', stroke: '#dbeafe' });
+    addSceneTitle(this, 'Salt River Basin', { color: '#1e3a5f', stroke: '#dbeafe' });
   }
 
   setupChallenges() {

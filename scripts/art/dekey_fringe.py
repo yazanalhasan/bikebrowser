@@ -40,7 +40,15 @@ ROOTS = [
 
 
 def is_keyish(r, g, b):
-    """Magenta-ish: red and blue both strong, green well below both."""
+    """Magenta-ish: red and blue both strong, green well below both.
+
+    Deliberately does NOT catch the dark magenta of zuzu_bike's
+    spokes. I flagged those as probable key residue — the key hue,
+    uniform across both wheels, on a part that is steel on a real
+    bike — and the owner's answer on 2026-11-28 was that they stay.
+    tests/act1-no-key-residue.test.mjs counts them so a future widening
+    of this rule cannot take them without someone noticing.
+    """
     return r > 120 and b > 120 and g < r - 40 and g < b - 40
 
 

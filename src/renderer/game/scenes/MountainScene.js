@@ -232,7 +232,7 @@ export default class MountainScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    addSceneTitle(this, '🏔️ Mountain Trail', { color: '#37474f', stroke: '#ffffff' });
+    addSceneTitle(this, 'Mountain Trail', { color: '#37474f', stroke: '#ffffff' });
 
     // === EXIT (south → overworld) ===
     this.addExit({

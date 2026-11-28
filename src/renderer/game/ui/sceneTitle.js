@@ -23,8 +23,12 @@ export const HUD_TOP_LEFT_WIDTH = 110;
 const TITLE_SCREEN_Y = 26;
 
 /** Shrink rather than collide: the smallest the heading may go. */
+// CSS pixels, not world units. A 13px floor renders at 11.1 CSS px
+// once a landscape phone's camera zoom is applied, which is under the
+// 12px body floor the rest of the game holds (review item 10).
 const MIN_FONT_PX = 13;
 const MAX_FONT_PX = 20;
+const MIN_FONT_CSS_PX = 12;
 
 /**
  * Add a screen-fixed scene heading.
@@ -59,9 +63,13 @@ export function addSceneTitle(scene, text, style = {}) {
     const band = Math.max(80, right - left);
 
     // Fit, then centre in the band.
-    let size = MAX_FONT_PX;
+    // The floor is whichever is larger: the design minimum, or what
+    // it takes to render MIN_FONT_CSS_PX after the camera's zoom.
+    const zoom = scene.cameras?.main?.zoom || 1;
+    const floor = Math.max(MIN_FONT_PX, Math.ceil(MIN_FONT_CSS_PX / zoom));
+    let size = Math.max(MAX_FONT_PX, floor);
     label.setFontSize(`${size}px`);
-    while (label.width > band && size > MIN_FONT_PX) {
+    while (label.width > band && size > floor) {
       size -= 1;
       label.setFontSize(`${size}px`);
     }

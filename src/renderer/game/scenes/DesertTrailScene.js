@@ -168,7 +168,7 @@ export default class DesertTrailScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    addSceneTitle(this, '🏜️ Desert Trail', { color: '#795548', stroke: '#ffffff' });
+    addSceneTitle(this, 'Desert Trail', { color: '#795548', stroke: '#ffffff' });
 
     // === EXIT (west → overworld) ===
     this.addExit({

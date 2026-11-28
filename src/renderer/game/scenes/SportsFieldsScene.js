@@ -167,7 +167,7 @@ export default class SportsFieldsScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    addSceneTitle(this, '🏟️ Sports Fields', { color: '#1b5e20', stroke: '#ffffff' });
+    addSceneTitle(this, 'Sports Fields', { color: '#1b5e20', stroke: '#ffffff' });
 
     // === EXIT (south → overworld) ===
     this.addExit({

@@ -173,7 +173,7 @@ export default class CopperMineScene extends BaseSubScene {
     });
 
     // ── Scene label ──
-    addSceneTitle(this, '⛏️ Abandoned Copper Mine', { color: '#f5e6c8', stroke: '#3d2b1f' });
+    addSceneTitle(this, 'Abandoned Copper Mine', { color: '#f5e6c8', stroke: '#3d2b1f' });
   }
 
   setupChallenges() {

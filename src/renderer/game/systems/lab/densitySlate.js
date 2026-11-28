@@ -141,13 +141,16 @@ export function createDensitySlate(scene, cfg) {
       const lightest = records.reduce(
         (a, b) => (a.massGrams <= b.massGrams ? a : b),
       );
+      // 44 CSS px in BOTH directions. `tap * 0.7` made it 31 CSS px
+      // tall on a phone, which is not a finger (review item 3).
       const tap = MIN_TAP_PX / Math.max(view.zoom, 0.01);
       autoFillBtn = scene.add.rectangle(
-        left + panelW - 60, lightestY, Math.max(96, tap), Math.max(28, tap * 0.7), 0x2563eb,
+        left + panelW - 60, lightestY, Math.max(96, tap * 2), Math.max(tap, 28), 0x2563eb,
       ).setStrokeStyle(2, 0x1d4ed8).setDepth(MODAL_CONTROL_DEPTH)
         .setInteractive({ useHandCursor: true });
       autoFillLbl = scene.add.text(left + panelW - 60, lightestY, 'Auto-fill', {
-        fontSize: '12px', fontFamily: 'sans-serif', color: '#ffffff',
+        fontSize: `${Math.max(12, Math.ceil(12 / Math.max(view.zoom, 0.01)))}px`,
+        fontFamily: 'sans-serif', color: '#ffffff',
         fontStyle: 'bold',
       }).setOrigin(0.5).setDepth(MODAL_CONTROL_DEPTH + 1);
       autoFillBtn.on('pointerdown', () => {

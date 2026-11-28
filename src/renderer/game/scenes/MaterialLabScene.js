@@ -22,6 +22,7 @@ import { loadLayout, loadResponsiveLayout } from '../utils/loadLayout.js';
 import { createScaleStation } from '../systems/lab/scaleStation.js';
 import { createCalipers } from '../systems/lab/calipers.js';
 import { createDensitySlate } from '../systems/lab/densitySlate.js';
+import { MIN_TAP_PX } from '../systems/phoneReadable.js';
 import { showLabModal } from '../systems/lab/labModal.js';
 import { renderDensityChart } from '../systems/lab/densityChart.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
@@ -984,16 +985,29 @@ export default class MaterialLabScene extends LabRigBase {
     const x = reserved ? cfg.x : (slow ? slow.x : cfg.x);
     const y = reserved ? cfg.y : (slow ? slow.y + 34 : cfg.y);
 
-    const bg = this.add.rectangle(x, y, 112, 28, 0x111827, 0.95)
+    // Sized in CSS pixels, not world units: 112x28 is 87x22 on a
+    // 375px phone once the camera zoom is applied, and a child's
+    // finger needs 44 (review item 3).
+    const zoom = Math.max(this._portraitZoom?.() || this.cameras.main.zoom || 1, 0.01);
+    const minTap = MIN_TAP_PX / zoom;
+    const bg = this.add.rectangle(
+      x, y, Math.max(112, minTap * 2.2), Math.max(28, minTap), 0x111827, 0.95,
+    )
       .setStrokeStyle(2, 0xfbbf24).setDepth(STATION_BUTTON_DEPTH)
       .setInteractive({ useHandCursor: true });
     const lbl = this.add.text(x, y, 'Takeaway', {
-      fontSize: '12px', fontFamily: 'sans-serif', color: '#fbbf24',
+      fontSize: `${Math.max(12, Math.ceil(12 / zoom))}px`,
+      fontFamily: 'sans-serif', color: '#fbbf24',
       fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(STATION_BUTTON_DEPTH + 2);
     bg.on('pointerdown', () => this._showComparisonPanel());
-    lbl.setInteractive({ useHandCursor: true })
-      .on('pointerdown', () => this._showComparisonPanel());
+    // The label is NOT interactive. It sits inside the button, which
+    // is bigger and already answers; making it a control of its own
+    // gave it a text-sized hit area (57x14 CSS px) that counted as a
+    // finger target and failed the floor. Phaser hit-tests only
+    // interactive objects, so a press on the word still reaches the
+    // button underneath.
+    lbl.disableInteractive?.();
 
     this._takeawayBtn = { bg, lbl };
   }

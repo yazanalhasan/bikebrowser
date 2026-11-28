@@ -205,7 +205,7 @@ export default class DryWashScene extends LocalSceneBase {
     });
 
     // ── Scene title ──
-    addSceneTitle(this, '🏜️ Dry Wash', { color: '#7c2d12', stroke: '#fef3c7' });
+    addSceneTitle(this, 'Dry Wash', { color: '#7c2d12', stroke: '#fef3c7' });
 
     // ── Exit back to world map ──
     this.addExit({

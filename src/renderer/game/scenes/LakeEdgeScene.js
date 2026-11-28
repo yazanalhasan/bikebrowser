@@ -285,7 +285,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    addSceneTitle(this, '🏞️ Lake Edge', { color: '#1b5e20', stroke: '#ffffff' });
+    addSceneTitle(this, 'Lake Edge', { color: '#1b5e20', stroke: '#ffffff' });
 
     // === EXIT (south → overworld) ===
     this.addExit({
