@@ -22,6 +22,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 
 const root = new URL('../', import.meta.url);
@@ -159,8 +160,12 @@ test('the registry is generated, not hand-edited', () => {
   // caught it. Regenerating must be a no-op: if the committed file
   // differs from what the generator produces, someone edited it.
   const before = REGISTRY;
+  // fileURLToPath, not pathname-with-the-slash-chopped-off. The old
+  // line turned file:///C:/dev/... into "C:/dev/..." on Windows and
+  // "home/..." on Linux — a relative path that does not exist, so the
+  // test failed on the reviewer's box and nowhere else.
   execFileSync('node', ['scripts/generate-act1-art-registry.mjs'],
-    { cwd: new URL('.', root).pathname.replace(/^\//, ''), stdio: 'pipe' });
+    { cwd: fileURLToPath(root), stdio: 'pipe' });
   const after = readText('src/game/assets/act1ArtRegistry.js');
   assert.equal(after, before,
     'act1ArtRegistry.js differs from what the generator writes — it was '
