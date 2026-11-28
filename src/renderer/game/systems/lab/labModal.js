@@ -90,11 +90,16 @@ export function showLabModal(scene, cfg) {
 
   const objs = [scrim, bg, heading, body, btn, btnLbl];
   let open = true;
+  // Tell the HUD. While a scene modal is up, the physics quiz must
+  // not open over it — it covered both this card's "Got it" and the
+  // Leave control (review item 1).
+  scene.registry.set('sceneModalOpen', true);
 
   const close = () => {
     if (!open) return;
     open = false;
     objs.forEach((o) => o?.destroy?.());
+    scene.registry.set('sceneModalOpen', false);
     onClose?.();
   };
 

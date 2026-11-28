@@ -171,6 +171,7 @@ export function createDensitySlate(scene, cfg) {
     }).setOrigin(0.5).setDepth(MODAL_CONTROL_DEPTH + 1);
     closeBtn.on('pointerdown', () => closePanel());
 
+    scene.registry.set('sceneModalOpen', true);
     panel = {
       objs: [
         scrim, bg, title, materialHeader, massHeader, densityHeader, ...rowTexts,
@@ -183,6 +184,7 @@ export function createDensitySlate(scene, cfg) {
     if (!panel) return;
     panel.objs.forEach(o => o?.destroy?.());
     panel = null;
+    scene.registry.set('sceneModalOpen', false);
     onClose?.();
   }
 

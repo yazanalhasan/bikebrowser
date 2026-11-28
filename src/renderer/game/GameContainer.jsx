@@ -338,6 +338,11 @@ export default function GameContainer() {
   // readout, which is the one thing the child is meant to be watching.
   const [sceneOwnsHud, setSceneOwnsHud] = useState(false);
   const [leaveSceneLabel, setLeaveSceneLabel] = useState('Back');
+  // A Phaser scene can put a modal on the screen (the lab's takeaway,
+  // the Density Slate). While one is up, nothing else may open over
+  // it: the quiz used to land on top of the takeaway and hide both
+  // its "Got it" and the Leave control.
+  const [sceneModalOpen, setSceneModalOpen] = useState(false);
   // True while Zuzu is standing at something he can use. The quest column
   // fades out of the way: in the garage it covered the workbench's own
   // caption and prompt, and the doors to both labs. Same rule the game
@@ -769,7 +774,28 @@ export default function GameContainer() {
     });
 
     // Listen for MCP AI alerts → surface as toast + assistant panel
-    game.registry.events.on('changedata-mcpAlert', (_parent, value) => {
+    /**
+     * Subscribe to a registry key, however it is written.
+     *
+     * Phaser fires `setdata-<key>` the first time a key is written
+     * and `changedata-<key>` after that. A listener on changedata
+     * alone misses the first write — and for physicsQuestion the
+     * first write IS the first question of the session, so the quiz
+     * never appeared at all until something had already set the key.
+     */
+    const bridgeRegistry = (key, handler) => {
+      game.registry.events.on(`changedata-${key}`, handler);
+      game.registry.events.on(`setdata-${key}`, handler);
+    };
+
+    // And seed the keys the HUD watches, so the two never disagree
+    // about which event is coming.
+    for (const key of ['physicsQuestion', 'physicsHUD', 'mcpAlert',
+      'dialogEvent', 'sceneModalOpen']) {
+      if (!game.registry.has(key)) game.registry.set(key, null);
+    }
+
+    bridgeRegistry('mcpAlert', (_parent, value) => {
       if (!value) return;
 
       // Toast notification (ephemeral)
@@ -812,8 +838,8 @@ export default function GameContainer() {
     });
 
     // Listen for physics education data
-    game.registry.events.on('changedata-physicsHUD', (_p, v) => setPhysicsHUD(v));
-    game.registry.events.on('changedata-physicsQuestion', (_p, v) => {
+    bridgeRegistry('physicsHUD', (_p, v) => setPhysicsHUD(v));
+    bridgeRegistry('physicsQuestion', (_p, v) => {
       if (v) {
         setPhysicsQuestion(v);
         // Auto-speak the question text plus each answer choice so kids who
@@ -902,6 +928,9 @@ export default function GameContainer() {
 
       const ownsHud = Boolean(registry.get('sceneOwnsHud'));
       setSceneOwnsHud((prev) => (prev === ownsHud ? prev : ownsHud));
+
+      const sceneModal = Boolean(registry.get('sceneModalOpen'));
+      setSceneModalOpen((prev) => (prev === sceneModal ? prev : sceneModal));
 
       // What the leave control should say. The scene names it, so the
       // HUD never has to guess where "back" goes.
@@ -2064,18 +2093,36 @@ export default function GameContainer() {
           finished. The question stays in state and shows once the screen
           is the child's again. */}
       {physicsQuestion && !dialog && !paused && !overlayOpen && !craftResult
-        && !anyPanelOpen && (
-        <div className="absolute inset-0 z-40 bg-black/40 flex items-center justify-center">
-          <div className="bg-white rounded-2xl shadow-2xl p-5 max-w-sm mx-4 border-2 border-blue-300">
+        && !anyPanelOpen && !sceneModalOpen && (
+        /* The backdrop scrolls. At 844x390 this card is 473px tall in a
+           390px viewport, and a centred card that does not fit puts its
+           own heading and question off the top of the screen with no way
+           to reach them — while leaving the answers tappable, so a child
+           could answer a question they could not finish reading. */
+        <div className="absolute inset-0 z-40 bg-black/40 overflow-y-auto
+                        flex items-start sm:items-center justify-center py-2">
+          {/* The height cap is an inline style, not an arbitrary Tailwind
+              class: the generated CSS has no max-h-[calc(...)] rule, so
+              the class did nothing and the card still ran off the bottom
+              of a 390px-tall screen. A column layout keeps the answers
+              and Skip pinned while the question itself scrolls. */}
+          <div
+            className="bg-white rounded-2xl shadow-2xl p-4 sm:p-5 max-w-sm mx-4
+                       my-auto border-2 border-blue-300 flex flex-col"
+            style={{ maxHeight: 'calc(100% - 0.5rem)' }}
+          >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">📐</span>
               <span className="font-bold text-blue-700 text-sm">Physics Challenge!</span>
               {/* The tier number is for us, not for a seven-year-old. */}
             </div>
-            <div className="text-gray-700 text-sm mb-3 leading-relaxed">
+            <div
+              className="text-gray-700 text-[13px] mb-3 leading-relaxed overflow-y-auto"
+              style={{ minHeight: '1.5rem' }}
+            >
               {physicsQuestion.question}
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 overflow-y-auto">
               {physicsQuestion.choices.map((choice, i) => (
                 <button
                   key={i}
@@ -2104,17 +2151,22 @@ export default function GameContainer() {
                       recordQuestionDismissed();
                     }
                   }}
-                  className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-2 text-sm
-                             font-medium text-blue-800 hover:bg-blue-100 active:scale-[0.98] text-left"
+                  className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-2
+                             min-h-[44px] text-[13px] leading-snug
+                             font-medium text-blue-800 hover:bg-blue-100
+                             active:scale-[0.98] text-left"
                 >
                   {choice.label}
                 </button>
               ))}
             </div>
+            {/* A real control: it was an 11px grey line 16px tall, which
+                is neither readable nor hittable on a phone. */}
             <button
               onClick={() => { setPhysicsQuestion(null); recordQuestionDismissed(); cancelSpeech(); }}
-              className="mt-2 text-xs text-gray-400 hover:text-gray-600 w-full text-center"
-            >Skip</button>
+              className="mt-2 min-h-[44px] w-full rounded-xl text-[13px] font-medium
+                         text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+            >Skip this one</button>
           </div>
         </div>
       )}
