@@ -127,10 +127,22 @@ export async function unlockEverything(page) {
   await page.evaluate(() => {
     const game = window.__phaserGame;
     const state = game.registry.get('gameState') || {};
+    // Reputation alone is not the whole ladder: the desert sub-scenes
+    // also want specific quests completed and, in a couple of places,
+    // an item in the bag. A lifecycle spec is about the scene's own
+    // states, not about re-earning the act each time.
+    const QUESTS = ['flat_tire_repair', 'chain_repair', 'desert_healer',
+      'food_chain_tracker', 'desert_survival'];
     game.registry.set('gameState', {
       ...state,
       reputation: Math.max(state.reputation || 0, 500),
       zuzubucks: Math.max(state.zuzubucks || 0, 500),
+      completedQuests: [...new Set([...(state.completedQuests || []), ...QUESTS])],
+      knowledge: {
+        ...(state.knowledge || {}),
+        unlocked: [...new Set([...(state.knowledge?.unlocked || []),
+          'friction', 'leverage', 'density', 'thermal_expansion'])],
+      },
     });
   });
 }

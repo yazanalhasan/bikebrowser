@@ -4578,7 +4578,7 @@
     {
       "slot": "mariam_talk",
       "target_repo_path": "public/assets/game/act1/characters/mariam_talk.png",
-      "origin": "generated",
+      "origin": "derived",
       "kind": "character_sheet",
       "new_character": true,
       "size": [
@@ -4594,16 +4594,16 @@
         "row_order": "rows down,left,right,up; side rows from 3/4 talk frames (left mirrored)"
       },
       "provenance": {
-        "tool": "Grok Bot GenerateImage (NOT on EB approved-source list - needs review/registration)",
-        "prompt_summary": "Mariam talk 4x4; 16-bit SNES pixel art matching Zuzu Native96; magenta bg",
-        "character_brief": "adult woman, loose wavy black hair (no head covering), mustard cardigan, white tee, jeans, small gold earrings; everyday-modern, no costume, no religious markers",
-        "reference_images": "Zuzu Native96 walk/idle raw sheets; MrsRamirez idle/talk raw sheets",
-        "raw_file": "bb-art-work/gen2/mariam_talk_raw.jpg",
-        "post": "chars.py: chroma key, uniform per-sheet scale, premultiplied box downsample, feet at y=91, defringe"
+        "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
+        "derived_from": "mariam_idle",
+        "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
+        "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
+        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "date": "2026-11-28"
       },
       "qa": {
         "score": 4,
-        "notes": "style/size match Zuzu Native96 (Lina 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
+        "notes": "Matches its idle sheet exactly, by construction."
       }
     },
     {
@@ -4644,7 +4644,7 @@
     {
       "slot": "pete_talk",
       "target_repo_path": "public/assets/game/act1/characters/pete_talk.png",
-      "origin": "generated",
+      "origin": "derived",
       "kind": "character_sheet",
       "new_character": true,
       "size": [
@@ -4660,20 +4660,16 @@
         "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
-        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
-        "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
-        "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
-        "seed": 1337,
-        "character_brief": "Old Miner Pete: a friendly older adult man, a mine worker, tan hard hat, teal work shirt, brown trousers, short grey beard. No culture markers.",
-        "staging": "20261127_2141_act1_complete/characters/pete",
-        "post": "sprite_chain.py: flood-fill background key, trim, nearest-neighbour to the 96px grid (never a smooth resize), quantise to a 96-colour palette taken from the 155 shipped Act 1 files, feet seated at y=91",
-        "gen_log": "gen_log.jsonl in the staging folder, one line per generation"
+        "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
+        "derived_from": "pete_idle",
+        "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
+        "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
+        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "date": "2026-11-28"
       },
       "qa": {
         "score": 4,
-        "notes": "Same seed and prompt as the idle sheet plus the talking pose, which is what keeps it the same person."
+        "notes": "Matches its idle sheet exactly, by construction."
       }
     },
     {
@@ -4714,7 +4710,7 @@
     {
       "slot": "maya_talk",
       "target_repo_path": "public/assets/game/act1/characters/maya_talk.png",
-      "origin": "generated",
+      "origin": "derived",
       "kind": "character_sheet",
       "new_character": true,
       "size": [
@@ -4730,20 +4726,16 @@
         "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
-        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
-        "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
-        "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
-        "seed": 4242,
-        "character_brief": "Dr. Maya: a friendly adult woman river biologist, khaki field clothes under an open white lab coat, notebook, hair tied back. No culture markers.",
-        "staging": "20261127_2141_act1_complete/characters/maya",
-        "post": "sprite_chain.py: flood-fill background key, trim, nearest-neighbour to the 96px grid (never a smooth resize), quantise to a 96-colour palette taken from the 155 shipped Act 1 files, feet seated at y=91",
-        "gen_log": "gen_log.jsonl in the staging folder, one line per generation"
+        "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
+        "derived_from": "maya_idle",
+        "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
+        "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
+        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "date": "2026-11-28"
       },
       "qa": {
         "score": 4,
-        "notes": "Same seed and prompt as the idle sheet plus the talking pose, which is what keeps it the same person."
+        "notes": "Matches its idle sheet exactly, by construction."
       }
     },
     {
@@ -4784,7 +4776,7 @@
     {
       "slot": "nita_talk",
       "target_repo_path": "public/assets/game/act1/characters/nita_talk.png",
-      "origin": "generated",
+      "origin": "derived",
       "kind": "character_sheet",
       "new_character": true,
       "size": [
@@ -4800,20 +4792,16 @@
         "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
-        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
-        "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
-        "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
-        "seed": 1337,
-        "character_brief": "Ranger Nita: a friendly adult woman park ranger, plain green ranger uniform, wide brown ranger hat, hair tied back. No tribal or culture markers (plan 2.3).",
-        "staging": "20261127_2141_act1_complete/characters/nita",
-        "post": "sprite_chain.py: flood-fill background key, trim, nearest-neighbour to the 96px grid (never a smooth resize), quantise to a 96-colour palette taken from the 155 shipped Act 1 files, feet seated at y=91",
-        "gen_log": "gen_log.jsonl in the staging folder, one line per generation"
+        "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
+        "derived_from": "nita_idle",
+        "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
+        "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
+        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "date": "2026-11-28"
       },
       "qa": {
         "score": 4,
-        "notes": "Same seed and prompt as the idle sheet plus the talking pose, which is what keeps it the same person."
+        "notes": "Matches its idle sheet exactly, by construction."
       }
     },
     {
@@ -4952,7 +4940,7 @@
     {
       "slot": "ramirez_talk",
       "target_repo_path": "public/assets/game/act1/characters/ramirez_talk.png",
-      "origin": "generated",
+      "origin": "derived",
       "kind": "character_sheet",
       "new_character": true,
       "size": [
@@ -4968,20 +4956,16 @@
         "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
-        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
-        "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
-        "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
-        "seed": 771,
-        "character_brief": "Mrs. Ramirez: an older woman with short curly grey hair, a bright teal zip-up hoodie, dark trousers and white trainers. Described from her existing single atlas frame so she is the same neighbour a child already knows (plan 2.6 row f).",
-        "staging": "20261127_2141_act1_complete/characters/ramirez",
-        "post": "sprite_chain.py: flood-fill background key, trim, nearest-neighbour to the 96px grid (never a smooth resize), quantise to a 96-colour palette taken from the 155 shipped Act 1 files, feet seated at y=91",
-        "gen_log": "gen_log.jsonl in the staging folder, one line per generation"
+        "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
+        "derived_from": "ramirez_idle",
+        "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
+        "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
+        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "date": "2026-11-28"
       },
       "qa": {
         "score": 4,
-        "notes": "Same seed and prompt as the idle sheet plus the talking pose, which is what keeps it the same person."
+        "notes": "Matches its idle sheet exactly, by construction."
       }
     },
     {

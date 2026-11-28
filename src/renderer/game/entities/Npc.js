@@ -154,12 +154,56 @@ export default class Npc {
   setTalking(talking) {
     if (!this.sprite || !this._sheet || !this._talkSheetKey) return;
     const want = talking ? this._talkSheetKey : this._idleSheetKey;
-    if (!want || want === this._currentSheetKey) return;
+    if (!want) return;
     const sheet = ACT1_CHARACTER_SHEETS[want];
     if (!sheet || !this.scene.textures?.exists?.(sheet.key)) return;
-    this._currentSheetKey = want;
-    this._sheet = sheet;
-    this.sprite.setTexture(sheet.key, sheetFrame(want, this._facingRow ?? 0, 0));
+
+    const row = this._facingRow ?? 0;
+    if (want !== this._currentSheetKey) {
+      this._currentSheetKey = want;
+      this._sheet = sheet;
+      this.sprite.setTexture(sheet.key, sheetFrame(want, row, 0));
+    }
+
+    // A talk sheet is the idle sheet with a one-pixel bob on columns 1
+    // and 3 (see docs/act1-art-manifest.json): frame 0 is identical to
+    // idle on purpose, so a static swap would show nothing. Speaking
+    // plays the row; stopping puts the idle frame back.
+    if (talking) this._playTalkLoop(row);
+    else this._stopTalkLoop(row);
+  }
+
+  /** Loop this row of the talk sheet while the character is speaking. */
+  _playTalkLoop(row) {
+    const sheet = ACT1_CHARACTER_SHEETS[this._talkSheetKey];
+    if (!sheet || !this.scene?.anims) return;
+    const key = `${this._talkSheetKey}-talk-${row}`;
+    if (!this.scene.anims.exists(key)) {
+      this.scene.anims.create({
+        key,
+        frames: Array.from({ length: sheet.cols }, (_v, col) => ({
+          key: sheet.key,
+          frame: sheetFrame(this._talkSheetKey, row, col),
+        })),
+        frameRate: 6,
+        repeat: -1,
+      });
+    }
+    if (this._talkAnimKey === key && this.sprite.anims?.isPlaying) return;
+    this._talkAnimKey = key;
+    this.sprite.play(key, true);
+  }
+
+  /** Stop talking: back to the still idle frame for this facing. */
+  _stopTalkLoop(row) {
+    if (this._talkAnimKey) {
+      this.sprite.anims?.stop?.();
+      this._talkAnimKey = null;
+    }
+    const sheet = ACT1_CHARACTER_SHEETS[this._idleSheetKey];
+    if (sheet && this.scene.textures?.exists?.(sheet.key)) {
+      this.sprite.setTexture(sheet.key, sheetFrame(this._idleSheetKey, row, 0));
+    }
   }
 
   /**
@@ -171,6 +215,12 @@ export default class Npc {
     const row = SHEET_ROWS[direction];
     if (row === undefined) return;
     this._facingRow = row;
+    if (this._talkAnimKey) {
+      // Mid-speech: re-point the loop at the new row rather than
+      // dropping to a still frame of the row they just left.
+      this._playTalkLoop(row);
+      return;
+    }
     this.sprite.setFrame(row * this._sheet.cols);
   }
 
