@@ -188,3 +188,45 @@ test('a side quest quiz scores the answer the child was shown', () => {
     }
   }
 });
+
+test('the video quiz bank scores by the flag, not by correctIndex', async () => {
+  // 51 questions stored as `choices: [string]` + `correctIndex`. The
+  // audit never saw them because it looks for a `correct` flag, and
+  // the component scored `answers[i] === question.correctIndex` —
+  // an index into the FILE. VideoQuiz now shuffles with the same
+  // seeded order and scores the flag; this holds the data side of
+  // that bargain: every question still has exactly one correct
+  // answer, and shuffling never loses or duplicates one.
+  const { videoQuizzes } = await import('../src/renderer/data/videoQuizzes.js');
+  const banks = Object.values(videoQuizzes)
+    .filter((v) => v && Array.isArray(v.questions));
+  assert.ok(banks.length >= 1, 'the video quiz bank is importable');
+
+  let questions = 0;
+  for (const seed of ['save-a', 'save-b']) {
+    resetQuizOrder();
+    setQuizSalt(seed);
+    for (const quiz of banks) {
+      for (const q of quiz.questions) {
+        assert.ok(Array.isArray(q.choices) && q.choices.length >= 2,
+          `"${q.prompt}" has fewer than two choices`);
+        assert.ok(q.correctIndex >= 0 && q.correctIndex < q.choices.length,
+          `"${q.prompt}" has correctIndex ${q.correctIndex} out of range`);
+
+        const options = q.choices.map((label, i) => ({
+          label, correct: i === q.correctIndex,
+        }));
+        const shown = orderFor(null, options);
+        assert.equal(shown.length, options.length,
+          `"${q.prompt}" lost a choice in the shuffle`);
+        assert.equal(shown.filter((o) => o.correct).length, 1,
+          `"${q.prompt}" has ${shown.filter((o) => o.correct).length} correct answers`);
+        assert.equal(shown.find((o) => o.correct).label,
+          q.choices[q.correctIndex],
+          `"${q.prompt}" marked a different answer correct after shuffling`);
+        questions += 1;
+      }
+    }
+  }
+  assert.ok(questions >= 40, `only ${questions / 2} video-quiz questions checked`);
+});

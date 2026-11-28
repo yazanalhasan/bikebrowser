@@ -913,7 +913,7 @@ export default class LabRigBase extends LocalSceneBase {
     ).setStrokeStyle(3, 0x065f46).setDepth(3)
       .setInteractive({ useHandCursor: true });
     this._startBtnLabel = this.add.text(
-      this._g.startBtn.x, this._g.startBtn.y, '▶ START TEST', {
+      this._g.startBtn.x, this._g.startBtn.y, 'START TEST', {
         fontSize: '14px', fontFamily: 'sans-serif', color: '#ffffff',
         fontStyle: 'bold',
       },
@@ -939,7 +939,7 @@ export default class LabRigBase extends LocalSceneBase {
   _setStartButtonEnabled(enabled) {
     if (!this._startBtnBg) return;
     this._startBtnBg.setFillStyle(enabled ? 0x16a34a : 0x4b5563);
-    this._startBtnLabel.setText(enabled ? '▶ START TEST' : '⏳ Testing...');
+    this._startBtnLabel.setText(enabled ? 'START TEST' : 'Testing...');
     if (enabled) this._startBtnBg.setInteractive({ useHandCursor: true });
     else this._startBtnBg.disableInteractive();
   }

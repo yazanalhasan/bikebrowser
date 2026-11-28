@@ -79,7 +79,7 @@ const LIVING_BASIN_CROSS_MS = 650;
  * times as long to watch, and the plank dip follows the bike's x so
  * it slows down with him.
  */
-export const RIDE_MS = 5000;
+export const RIDE_MS = 7000;
 
 export default class DryWashScene extends LocalSceneBase {
   static layoutEditorConfig = {

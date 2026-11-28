@@ -750,7 +750,7 @@ export default function GameContainer() {
           // Show unlock notifications for newly available quests
           const newlyUnlocked = getNewlyUnlocked(questId, value);
           if (newlyUnlocked.length > 0) {
-            const unlockMsg = newlyUnlocked.map((q) => `${q.icon} ${q.title}`).join(', ');
+            const unlockMsg = newlyUnlocked.map((q) => q.title).join(', ');
             // Push via registry to show as toast + assistant message
             game.registry.set('mcpAlert', {
               id: `quest_unlock_${questId}`,
@@ -1517,7 +1517,7 @@ export default function GameContainer() {
                 </div>
               )}
               <div className="bg-white/90 rounded-lg px-3 py-1.5 shadow text-xs sm:text-sm pointer-events-auto w-fit">
-                <span className="font-bold text-amber-600">💰 {zuzubucks}</span>
+                <span className="font-bold text-amber-600">{zuzubucks} Zuzubucks</span>
                 <span className="text-gray-500 ml-1">Zuzubucks</span>
               </div>
             </div>
@@ -2638,7 +2638,7 @@ function Act1Checklist({ state }) {
         aria-expanded="false"
         aria-label={`Neighborhood goals, ${done} of ${total} done. Tap to show the list.`}
       >
-        <span>🎯 Goals {done}/{total}</span>
+        <span>Goals {done}/{total}</span>
         <span aria-hidden="true" className="text-gray-400">▸</span>
       </button>
     );
@@ -3056,7 +3056,7 @@ function QuestBoardPanel({ state, onClose }) {
                 {q.type === 'main' && <span className="text-[9px] bg-green-200 text-green-700 px-1 rounded">main</span>}
               </div>
               <div className="text-xs text-gray-500 mt-0.5">
-                T{q.tier} {tierLabels[q.tier]} · {q.track} · 💰{q.reward?.zuzubucks || 0}
+                T{q.tier} {tierLabels[q.tier]} · {q.track} · {q.reward?.zuzubucks || 0} ZB
               </div>
             </div>
           ))}
@@ -3151,7 +3151,7 @@ function ShopPanel({ state, onBuy, onClose }) {
       <div className="flex items-center justify-between mb-2">
         <div className="font-bold text-gray-700 text-sm">🏪 Garage Shop</div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-amber-600">💰 {state?.zuzubucks || 0}</span>
+          <span className="text-xs font-bold text-amber-600">{state?.zuzubucks || 0} ZB</span>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-sm px-1">✕</button>
         </div>
       </div>
@@ -3170,7 +3170,7 @@ function ShopPanel({ state, onBuy, onClose }) {
             </div>
           </div>
           <div className="flex items-center justify-between mt-1.5">
-            <span className="text-xs font-bold text-amber-600">💰 {item.cost}</span>
+            <span className="text-xs font-bold text-amber-600">{item.cost} ZB</span>
             {item.owned ? (
               <span className="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-full">Owned ✓</span>
             ) : item.locked ? (
@@ -3181,7 +3181,7 @@ function ShopPanel({ state, onBuy, onClose }) {
                 className="bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full active:scale-95 hover:bg-amber-600"
               >Buy</button>
             ) : (
-              <span className="text-xs text-gray-400">Not enough 💰</span>
+              <span className="text-xs text-gray-400">Not enough Zuzubucks</span>
             )}
           </div>
         </div>

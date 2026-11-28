@@ -63,7 +63,12 @@ export function spawnObstacles(scene) {
         wall._obstacleId = obs.id;
 
         // Label
-        scene.add.text(obs.x, obs.y - obs.height / 2 - 16, `${obs.icon} ${obs.label}`, {
+        // The label alone. `icon` is a pictograph in the data, and
+        // concatenating it here is how "Deep Water" reached the
+        // screen as a glyph long after the labels were cleaned: a
+        // census of string literals cannot see a template that
+        // glues two fields together.
+        scene.add.text(obs.x, obs.y - obs.height / 2 - 16, obs.label, {
           fontSize: '11px', fontFamily: 'sans-serif', color: '#92400e',
           fontStyle: 'bold', stroke: '#fef3c7', strokeThickness: 2,
         }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);

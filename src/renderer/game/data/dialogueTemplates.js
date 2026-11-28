@@ -162,7 +162,7 @@ const TEMPLATES = {
     use_patch: {
       starter: {
         spokenLine: "Put the patch on the hole to fix it!",
-        captionLine: "Put patch on hole, then fixed!",
+        captionLine: "Put the patch on the hole and it is fixed!",
         hintLine: "The patch covers the hole so air can't get out.",
         encouragementLine: "Almost done!",
       },

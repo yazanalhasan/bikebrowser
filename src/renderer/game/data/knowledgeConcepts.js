@@ -79,7 +79,7 @@ export const KNOWLEDGE_CONCEPTS = {
     category: 'electrical',
     icon: '🔗',
     description: 'Two ways to connect battery cells with very different results.',
-    explanation: 'Series: cells in a line, then voltage adds up. Parallel: cells side by side, then capacity adds up. 13S2P = 48V, double capacity.',
+    explanation: 'Series: cells in a line, so the voltage adds up. Parallel: cells side by side, so the capacity adds up. 13S2P = 48V with double the capacity.',
     unlockedBy: { build: 'battery_configured' },
     prerequisiteFor: ['battery_design'],
   },

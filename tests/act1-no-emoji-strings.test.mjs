@@ -43,6 +43,10 @@ const GLYPH = new RegExp(
 /** A single-quoted, double-quoted or template string on one line. */
 const STRING = /('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g;
 
+/** A literal newline, kept in a constant so the generators that
+ * write this file cannot mangle the escape. */
+const NEWLINE = String.fromCharCode(10);
+
 /** Glyph-only strings left in the game, as of 2026-11-28. */
 const KNOWN_ICON_FIELDS = 418;
 
@@ -106,4 +110,81 @@ test('the census can actually see a glyph', () => {
   assert.ok(!GLYPH.test('200 °C'), 'the degree sign is typography');
   assert.ok(!GLYPH.test('10 cm³ uniform'), 'a superscript is typography');
   assert.ok(!GLYPH.test('Mesquite — the tough one'), 'an em dash is typography');
+});
+
+/**
+ * Render sites that paste an `icon` field into a label.
+ *
+ * This is how "Deep Water" reached the screen as "🌊 Deep Water"
+ * weeks after the label itself was cleaned: obstacleSystem drew
+ * `${obs.icon} ${obs.label}`, and a census of string LITERALS cannot
+ * see a template that glues two fields together at draw time.
+ *
+ * The icon fields themselves are counted above as debt. What this
+ * forbids is gluing one onto text a child reads.
+ */
+const ICON_IN_TEMPLATE = /`[^`]*\$\{[^}]*icon[^}]*\}[^`]*`/;
+
+test('no label is built by pasting an icon field onto words', () => {
+  const offenders = [];
+  for (const dir of GAME_DIRS) {
+    for (const rel of sourceFiles(dir)) {
+      const src = readFileSync(new URL(rel, root), 'utf8');
+      src.split(NEWLINE).forEach((line, i) => {
+        const t = line.trim();
+        if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return;
+        if (!ICON_IN_TEMPLATE.test(line)) return;
+        offenders.push(`${rel}:${i + 1}  ${t.slice(0, 60)}`);
+      });
+    }
+  }
+  assert.deepEqual(offenders, [],
+    'an icon field pasted into a label puts a pictograph on screen');
+});
+
+/**
+ * Glyphs outside string literals — JSX text, mostly.
+ *
+ * `<span>🎯 Goals {done}/{total}</span>` is not a string literal, so
+ * the sweep above walked straight past it while the chip sat on the
+ * screen in every scene.
+ */
+/**
+ * Glyphs in JSX markup, as of 2026-11-28.
+ *
+ * 73 of them, almost all inventory and shop chips in GameContainer
+ * that render an `icon` field. They are real — a child sees them —
+ * but they are the same debt as the icon fields themselves, and
+ * replacing them needs an icon component and art rather than a
+ * deletion that leaves a blank chip. The ones the owner named by
+ * sight (the Goals chip, the Zuzubucks coins, the obstacle labels,
+ * START TEST) are gone.
+ *
+ * Pinned, so the number can only come down.
+ */
+const KNOWN_JSX_GLYPHS = 73;
+
+test('no pictograph sits in JSX text', () => {
+  const offenders = [];
+  for (const dir of GAME_DIRS) {
+    for (const rel of sourceFiles(dir)) {
+      const src = readFileSync(new URL(rel, root), 'utf8');
+      src.split(NEWLINE).forEach((line, i) => {
+        const t = line.trim();
+        if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return;
+        if (!GLYPH.test(line)) return;
+        // Blank out the string literals; a glyph that survives is in
+        // the markup itself.
+        const rest = line.replace(STRING, (m) => ' '.repeat(m.length));
+        if (GLYPH.test(rest)) offenders.push(`${rel}:${i + 1}  ${t.slice(0, 60)}`);
+      });
+    }
+  }
+  assert.ok(offenders.length <= KNOWN_JSX_GLYPHS,
+    `${offenders.length} pictographs in JSX markup, up from `
+    + `${KNOWN_JSX_GLYPHS}: ${offenders.slice(0, 6).join(' | ')}`);
+  if (offenders.length < KNOWN_JSX_GLYPHS) {
+    assert.fail(`${offenders.length} now (was ${KNOWN_JSX_GLYPHS}) — lower `
+      + 'KNOWN_JSX_GLYPHS to hold the ground that was gained');
+  }
 });

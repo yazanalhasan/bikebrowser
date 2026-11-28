@@ -1492,8 +1492,9 @@ const QUESTS = {
     id: 'boat_puzzle',
     title: 'The Floating Challenge',
     description:
-      'Build a raft to cross the lake. Choose wrong materials, then sink.' +
-      'Load cargo unevenly, then capsize. Learn buoyancy, density, and stability.',
+      'Build a raft to cross the lake. Pick the wrong materials and it '
+      + 'sinks. Load the cargo unevenly and it tips over. Learn buoyancy, '
+      + 'density and stability.',
     giver: 'mr_chen',
     category: 'materials',
     steps: [
@@ -1538,7 +1539,7 @@ const QUESTS = {
         type: 'dialogue',
         text:
           'Stability: even if a boat floats, uneven cargo shifts the center of gravity' +
-          'away from the center of buoyancy. Result: tilt, then capsize.' +
+          'away from the center of buoyancy. It tilts, and then it tips over.' +
           'Wider hulls and lower cargo = more stable.',
       },
       {
