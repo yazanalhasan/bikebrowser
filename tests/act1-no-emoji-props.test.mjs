@@ -108,6 +108,11 @@ test('the Dog Park uses the dog art that ships with the game', () => {
   for (const slot of ['dog_brown', 'dog_poodle', 'dog_vest']) {
     assert.match(scene, new RegExp(`ART\.${slot}`), `${slot} is still unused`);
   }
-  // And they face the way they are walking.
-  assert.match(scene, /setFlipX\?\.\(/);
+  // And they face the way they are walking — through faceTravel, which
+  // reads each picture's own `facing`. A bare setFlipX(dx < 0) is the
+  // bug this test used to require: it assumes every dog is drawn
+  // facing right, and the poodle is not (review MUST 10).
+  assert.match(scene, /faceTravel\(sprite, art, /);
+  assert.doesNotMatch(scene, /setFlipX\?\.\(dx/,
+    'flipping straight from the direction ignores which way the art faces');
 });
