@@ -40,6 +40,7 @@ const GLYPH = new RegExp(
   'u',
 );
 
+
 /** A single-quoted, double-quoted or template string on one line. */
 const STRING = /('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g;
 
@@ -152,7 +153,7 @@ test('no label is built by pasting an icon field onto words', () => {
 /**
  * Glyphs in JSX markup, as of 2026-11-28.
  *
- * 73 of them, almost all inventory and shop chips in GameContainer
+ * 71 of them, almost all inventory and shop chips in GameContainer
  * that render an `icon` field. They are real — a child sees them —
  * but they are the same debt as the icon fields themselves, and
  * replacing them needs an icon component and art rather than a
@@ -162,7 +163,7 @@ test('no label is built by pasting an icon field onto words', () => {
  *
  * Pinned, so the number can only come down.
  */
-const KNOWN_JSX_GLYPHS = 73;
+const KNOWN_JSX_GLYPHS = 71;
 
 test('no pictograph sits in JSX text', () => {
   const offenders = [];
@@ -172,9 +173,17 @@ test('no pictograph sits in JSX text', () => {
       src.split(NEWLINE).forEach((line, i) => {
         const t = line.trim();
         if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) return;
+        // A glyph inside a REGEX is a rule about glyphs, not a glyph
+        // on screen — the speech normalizer is made of them. Matching
+        // regex literals properly needs a regex that reads regexes,
+        // which is worse than naming the two shapes they take here.
+        if (/\.replace\(\s*\/|new RegExp\(/.test(line)) return;
         if (!GLYPH.test(line)) return;
-        // Blank out the string literals; a glyph that survives is in
-        // the markup itself.
+        // Blank out the string literals AND the regex literals; a
+        // glyph that survives is in the markup itself. A glyph inside
+        // a regex is a rule ABOUT glyphs — the speech normalizer is
+        // full of them — and counting those made the rule argue with
+        // its own enforcement.
         const rest = line.replace(STRING, (m) => ' '.repeat(m.length));
         if (GLYPH.test(rest)) offenders.push(`${rel}:${i + 1}  ${t.slice(0, 60)}`);
       });

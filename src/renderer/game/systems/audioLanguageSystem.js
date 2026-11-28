@@ -10,6 +10,7 @@
  */
 
 import { getVocabItem, VOCABULARY } from '../data/languages.js';
+import { stripPictographs } from './speech/speechText.js';
 
 // ── TTS Voice Configuration Per Language ─────────────────────────────────────
 
@@ -56,7 +57,9 @@ export function playWordAudio(wordId, options = {}) {
 
   let played = 0;
   const playOnce = () => {
-    const utterance = new SpeechSynthesisUtterance(vocab.script);
+    // Vocabulary, so icons only: the maths-and-units rules would
+    // read "N" as "newtons" inside a Spanish word.
+    const utterance = new SpeechSynthesisUtterance(stripPictographs(vocab.script));
     utterance.lang = config.lang;
     utterance.rate = rate;
     utterance.pitch = config.pitch;
@@ -104,7 +107,7 @@ function playSyllables(vocab, options = {}) {
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(syllables[i]);
+    const utterance = new SpeechSynthesisUtterance(stripPictographs(syllables[i]));
     utterance.lang = 'en-US'; // pronunciation hints are English phonetics
     utterance.rate = 0.5;
     utterance.onend = () => {

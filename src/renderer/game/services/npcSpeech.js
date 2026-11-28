@@ -197,48 +197,11 @@ function normalizeNumberUnit(_, value, unit) {
   return `${speakSignedNumber(value)} ${unitName}`;
 }
 
-export function normalizeSpeechText(text) {
-  return String(text)
-    // Ratios and powers first, before plain unit expansion touches either side.
-    .replace(new RegExp(`\\bkg\\s*\\/\\s*m(?:³|\\^3|3)${UNIT_END}`, 'gi'), 'kilograms per meter cubed')
-    .replace(new RegExp(`\\bg\\s*\\/\\s*cm(?:³|\\^3|3)${UNIT_END}`, 'gi'), 'grams per centimeter cubed')
-    .replace(new RegExp(`\\bm\\s*\\/\\s*s(?:²|\\^2|2)${UNIT_END}`, 'gi'), 'meters per second squared')
-    .replace(new RegExp(`\\bm\\s*\\/\\s*s${UNIT_END}`, 'gi'), 'meters per second')
-    .replace(new RegExp(`\\bN\\s*\\/\\s*m(?:²|\\^2|2)${UNIT_END}`, 'g'), 'newtons per meter squared')
-    .replace(new RegExp(`\\bper\\s+cm(?:³|\\^3|3)${UNIT_END}`, 'gi'), 'per centimeter cubed')
-    .replace(new RegExp(`\\bper\\s+m(?:³|\\^3|3)${UNIT_END}`, 'gi'), 'per meter cubed')
-    .replace(new RegExp(`\\bcm(?:³|\\^3|3)${UNIT_END}`, 'gi'), 'centimeters cubed')
-    .replace(new RegExp(`\\bm(?:³|\\^3|3)${UNIT_END}`, 'gi'), 'meters cubed')
-    .replace(new RegExp(`\\bmm(?:²|\\^2|2)${UNIT_END}`, 'gi'), 'millimeters squared')
-    .replace(new RegExp(`\\bcm(?:²|\\^2|2)${UNIT_END}`, 'gi'), 'centimeters squared')
-    .replace(new RegExp(`\\bm(?:²|\\^2|2)${UNIT_END}`, 'gi'), 'meters squared')
-    .replace(/\b10\s*⁻\s*⁶\s*\/\s*K\b/g, '10 to the minus 6 per kelvin')
-    .replace(/\b10\s*\^\s*-?\s*6\s*\/\s*K\b/gi, '10 to the minus 6 per kelvin')
-    // Common math symbols in quest captions, quizzes, and knowledge cards.
-    .replace(/→/g, ' to ')
-    .replace(/←/g, ' from ')
-    .replace(/×/g, ' times ')
-    .replace(/÷/g, ' divided by ')
-    .replace(/≈|~/g, ' approximately ')
-    .replace(/≥/g, ' greater than or equal to ')
-    .replace(/≤/g, ' less than or equal to ')
-    .replace(/±/g, ' plus or minus ')
-    .replace(/\bvs\.?\b/gi, 'versus')
-    .replace(/\bBMS\b/g, 'battery management system')
-    .replace(/\bPSI\b/g, 'pounds per square inch')
-    .replace(/\bUTM\b/g, 'universal testing machine')
-    .replace(/\bWh\b/g, 'watt hours')
-    .replace(/\bAh\b/g, 'amp hours')
-    .replace(/\bAmp-hours\b/gi, 'amp hours')
-    .replace(/\bpH\b/g, 'p H')
-    .replace(/(^|[^\w])(-?\d+(?:\.\d+)?)\s*°\s*C\b/g, (_, prefix, value) =>
-      `${prefix}${speakSignedNumber(value)} degrees Celsius`
-    )
-    .replace(/\b(-?\d+(?:\.\d+)?)\s*%/g, (_, value) => `${speakSignedNumber(value)} percent`)
-    .replace(/\b(-?\d+(?:\.\d+)?)\s*(mAh|Ah|Wh|mV|V|mA|A|W|Hz|mm|cm|kg|mg|g|mL|ml|L|N|J)\b/g, normalizeNumberUnit)
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
+// The normalizer lives in one place now: three speech paths each had
+// their own idea of it, and only this one did anything at all. See
+// systems/speech/speechText.js.
+export { normalizeSpeechText } from '../systems/speech/speechText.js';
+import { toSpeech } from '../systems/speech/speechText.js';
 
 /**
  * Speak a line of dialogue.
@@ -254,7 +217,7 @@ export function normalizeSpeechText(text) {
  */
 export function speak(text, options = {}) {
   if (!synth || !_enabled || !text) return false;
-  const spokenText = normalizeSpeechText(text);
+  const spokenText = toSpeech(text);
 
   // Prevent replaying the exact same line (re-render protection)
   if (!options.force && spokenText === _lastSpokenText && synth.speaking) {
