@@ -180,8 +180,13 @@ const MEASURE = `(scene) => {
       if ((o.depth ?? 0) <= (w.depth ?? 0)) continue;   // behind it
       if (o.type === 'Text' && !/[A-Za-z0-9]/.test(o.text)) continue;
       const ov = overlap(w.rect, o.rect);
-      // A panel that is this text's own background does not cover it.
-      if (ov / area > 0.85 && o.type !== 'Text') continue;
+      // A panel that is this text's own background does not cover it —
+      // but "covers more than 85% of it" is the wrong test for that.
+      // The HUD's Leave control covers 95% of the "Coupons: 10 cm3
+      // uniform" caption at 844x390, and this rule waved it through as
+      // the caption's own backing. A background CONTAINS its label, and
+      // a DOM overlay is never anybody's background.
+      if (o.type !== 'Text' && o.type !== 'DOM' && contains(o.rect, w.rect)) continue;
       // Nor does something drawn ON the control, inside its own edges:
       // the slate's board sits inside the slate's frame, a sample card
       // has a colour chip and a tick. What covers a control is

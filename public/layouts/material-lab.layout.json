@@ -120,20 +120,22 @@
         "x": 280
       },
       "density_scale": {
-        "x": 90,
-        "displayY": 190,
-        "platformY": 208,
-        "artX": 170,
-        "artY": 188,
-        "_note": "Down the left, below the takeaway button row (ends 148) and above the HUD leave control, which owns world x 0-159, y 314-357 on this screen."
+        "x": 66,
+        "displayY": 150,
+        "platformY": 168,
+        "artX": 150,
+        "artY": 150,
+        "_note": "Compact rows, measured against each other: SCALE sign 128, display 150, platform 168, sample buttons 194-222, coupon 228. The whole station has to finish above y=314, where the HUD leave control owns the corner (world x 0-159 at 844x390). The brass scale sprite stays inside the station column (118-182): at artX=232 it reached into the machine and covered the crosshead 24% mid-pull."
       },
       "density_calipers": {
-        "x": 90,
-        "y": 286
+        "x": 70,
+        "y": 250,
+        "_note": "Beaker 232-268, below the sample buttons (end 222); its caption prints at +34, i.e. 284, which clears the leave corner."
       },
       "density_slate": {
-        "x": 230,
-        "y": 296
+        "x": 150,
+        "y": 272,
+        "_note": "Board 250-294 at x 122-178, beside the beaker rather than under it; caption at 302, above the leave corner."
       },
       "density_slate_panel": {
         "x": 400,
@@ -154,11 +156,11 @@
         "h": 22
       },
       "comparison_panel": {
-        "x": 112,
-        "y": 134,
+        "x": 170,
+        "y": 25,
         "w": 260,
         "h": 50,
-        "_note": "Only the small \"Takeaway\" reopen button lands here; the card is a modal."
+        "_note": "The \"Takeaway\" reopen button rides in the title bar (0-56), right of the HUD home/back block (world x 0-88) and left of the heading (centred at 455). Every other band on this bench is spoken for: 112,134 sat on the SCALE sign and 620,160 on the chart title. At y=32 its lower edge clipped the SAMPLES header at 50."
       }
     }
   }

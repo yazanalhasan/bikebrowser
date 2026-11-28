@@ -138,7 +138,12 @@ export default class MaterialLabScene extends LabRigBase {
       left: Math.min(scale.x, calipers.x) - 60,
       top: scale.displayY - 24,
       right: Math.max(scale.x, calipers.x, scale.artX ?? 0) + 60,
-      bottom: Math.max(scale.platformY + 62, calipers.y + 24),
+      // +48 under the calipers, not +24: the coupons station prints
+      // its caption at y+34 and the text is ~14 tall, so a box that
+      // stopped at +24 left the caption outside it — and the caption
+      // is exactly what ended up 95% under the HUD's Leave control at
+      // 844x390 (review item 3).
+      bottom: Math.max(scale.platformY + 62, calipers.y + 48),
     });
     return {
       scaleDisplayY: scale.displayY + shift.dy,
@@ -174,7 +179,14 @@ export default class MaterialLabScene extends LabRigBase {
     // Lift it to sit just above the reserved corner, but not so far
     // that it climbs into the chart.
     const lift = box.bottom - reserve.y + 6;
-    const headroom = Math.max(0, box.top - ((this._g.chart?.y ?? 0) + (this._g.chart?.h ?? 0) + 8));
+    // What is over the STATION's own column — not the chart, which on
+    // the landscape bench sits beside it. Measuring against the chart
+    // gave a negative headroom, clamped the lift to zero, and left the
+    // coupons caption 95% under the Leave control (review item 3).
+    const centreX = (box.left + box.right) / 2;
+    const headroom = Math.max(0, box.top - this._ceilingOver(
+      centreX, (box.right - box.left) / 2,
+    ));
     const dy = -Math.min(lift, headroom);
     if (hits({ ...box, top: box.top + dy, bottom: box.bottom + dy })) {
       // Lifting is the only move available: a phone's bench is 400
@@ -209,12 +221,21 @@ export default class MaterialLabScene extends LabRigBase {
    * the phone column the chart and the callout really are overhead,
    * and the crosshead rested behind them (review MUST 9).
    */
-  _rigCeiling() {
+  /**
+   * The lowest edge of anything hanging over a given column.
+   *
+   * Only things actually ABOVE it count. The chart sits BESIDE the
+   * machine on the 800x600 bench and beside the instrument station on
+   * the landscape phone, so measuring either against the chart
+   * invents a ceiling that is not there.
+   *
+   * @param {number} centreX the column's centre
+   * @param {number} halfW   how far it reaches either side
+   */
+  _ceilingOver(centreX, halfW) {
     const g = this._g || {};
-    const rigX = this.layout?.utm?.x ?? (g.rig?.x ?? 0);
-    const halfW = COLUMN_DX + COLUMN_W;
-    const left = rigX - halfW;
-    const right = rigX + halfW;
+    const left = centreX - halfW;
+    const right = centreX + halfW;
 
     const over = (x, w, bottom) => {
       if (x - w / 2 >= right || x + w / 2 <= left) return 0;   // beside it
@@ -242,6 +263,13 @@ export default class MaterialLabScene extends LabRigBase {
         callout.y + ((card?.h ?? 58) / 2)));
     }
     return Math.max(...bottoms) + 8;
+  }
+
+  /** The ceiling over the machine's own column. */
+  _rigCeiling() {
+    const g = this._g || {};
+    const rigX = this.layout?.utm?.x ?? (g.rig?.x ?? 0);
+    return this._ceilingOver(rigX, COLUMN_DX + COLUMN_W);
   }
 
   /** The room the machine has: feet to ceiling. */

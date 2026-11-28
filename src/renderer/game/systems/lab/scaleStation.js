@@ -74,14 +74,22 @@ export function createScaleStation(scene, cfg) {
   const buttons = samples.map((s, idx) => {
     const bx = x + (idx - 1) * BTN_DX;
     const enabled = !!s.hasItem;
-    const bg = scene.add.rectangle(bx, BTN_Y, 42, 28, enabled ? s.color : 0x4b5563)
-      .setStrokeStyle(2, enabled ? 0x111114 : 0x2a2c33)
-      .setDepth(3)
-      .setAlpha(enabled ? 1 : 0.55);
+    // The label first, then a button at least as wide as it. A fixed
+    // 42px button held "COPPER" at 9px but not at the phone floor's
+    // 11px: the word stuck out of both ends of its own button, which
+    // reads as a label lying on the bench (review item 3).
     const lbl = scene.add.text(bx, BTN_Y, shortName(s.name), {
       fontSize: '9px', fontFamily: 'sans-serif', color: '#ffffff',
       fontStyle: 'bold', align: 'center',
     }).setOrigin(0.5).setDepth(4);
+    const bg = scene.add.rectangle(
+      bx, BTN_Y, Math.max(42, lbl.width + 10), Math.max(28, lbl.height + 8),
+      enabled ? s.color : 0x4b5563,
+    )
+      .setStrokeStyle(2, enabled ? 0x111114 : 0x2a2c33)
+      .setDepth(3)
+      .setAlpha(enabled ? 1 : 0.55);
+    lbl.setDepth(4);
 
     if (enabled) {
       bg.setInteractive({ useHandCursor: true });
