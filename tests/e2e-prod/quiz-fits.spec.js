@@ -42,7 +42,11 @@ async function raiseQuestion(page) {
       if (len > worstLen) { worstLen = len; worst = q; }
     }
     if (!worst) return null;
-    scene.registry.set('physicsQuestion', null);
+    // ONE write, with no null before it. The first write to a key is
+    // a `setdata` event, not `changedata`, and that difference is
+    // what kept the quiz from ever appearing in a fresh session. A
+    // test that nulls the key first quietly repairs the bug it is
+    // supposed to be guarding (review item 4).
     scene.registry.set('physicsQuestion', worst);
     return {
       question: worst.question,
@@ -73,11 +77,33 @@ for (const vp of VIEWPORTS) {
     expect(box.y + box.height, 'and ends on it')
       .toBeLessThanOrEqual(vp.height + 1);
 
-    // The question is readable.
+    // The question is readable AND not clipped. Measuring the card's
+    // outer box said "it fits" while the question's own scroll box
+    // held 85px of text in 66px of space and the fourth answer was
+    // cut off below it (review item 4).
     const question = card.locator('div').filter({ hasText: asked.question }).last();
     const qSize = await question.evaluate(
       (el) => parseFloat(window.getComputedStyle(el).fontSize));
     expect(qSize, 'question text size').toBeGreaterThanOrEqual(MIN_BODY_CSS_PX);
+
+    const clipped = await card.evaluate((root) => {
+      const out = [];
+      const walk = (el) => {
+        const cs = window.getComputedStyle(el);
+        const scrolls = /auto|scroll/.test(cs.overflowY);
+        if (!scrolls && el.scrollHeight > el.clientHeight + 1) {
+          out.push(`${el.className.toString().slice(0, 40)}: `
+            + `${el.scrollHeight} of content in ${el.clientHeight}`);
+        }
+        for (const child of el.children) walk(child);
+      };
+      walk(root);
+      return out;
+    });
+    expect(clipped, 'content hidden with no way to scroll to it').toEqual([]);
+
+    // Every answer is inside the card's visible rectangle.
+    const cardBox = await card.boundingBox();
 
     // Every answer is a finger-sized control with readable text.
     const answers = card.getByRole('button');
@@ -97,6 +123,9 @@ for (const vp of VIEWPORTS) {
       expect(b.y, `"${label}" starts on screen`).toBeGreaterThanOrEqual(-1);
       expect(b.y + b.height, `"${label}" ends on screen`)
         .toBeLessThanOrEqual(vp.height + 1);
+      // And inside the card, not spilling past its edge.
+      expect(b.y + b.height, `"${label}" is inside the card`)
+        .toBeLessThanOrEqual(cardBox.y + cardBox.height + 1);
     }
 
     // Answer it by touch.

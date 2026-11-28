@@ -10,6 +10,7 @@
  * `load_test_completed` observation when all three samples are tested.
  */
 
+import Phaser from 'phaser';
 import LabRigBase from './LabRigBase.js';
 import { MATERIALS, MATERIAL_IDS, getMaterial } from '../systems/materials/materialDatabase.js';
 import {
@@ -968,39 +969,18 @@ export default class MaterialLabScene extends LabRigBase {
    */
   _showTakeawayButton() {
     if (this._takeawayBtn) return;
-    // Under the slow-replay toggle, at the foot of the control column.
-    // Under the CHART was the obvious spot and it covered the density
-    // station's "SCALE" sign by 53% — this bench has one genuinely
-    // empty band and it is this one.
-    const portrait = Boolean(this._design?.portrait);
-    const slow = this.layout.slow_toggle;
-    const cfg = this.layout.comparison_panel;
-    // Portrait has a row reserved for exactly this — the layout calls
-    // it "callout or takeaway", and only one of the two is ever shown.
-    // Under the slow toggle it sat on the chart's title (23% of "UTM
-    // COMPARISON").
-    // Both small shapes have a slot reserved for this in their layout
-    // block; only the big bench has to find room under the toggle.
-    const reserved = portrait || this._compactRig;
-    const x = reserved ? cfg.x : (slow ? slow.x : cfg.x);
-    const y = reserved ? cfg.y : (slow ? slow.y + 34 : cfg.y);
 
-    // Sized in CSS pixels, not world units: 112x28 is 87x22 on a
-    // 375px phone once the camera zoom is applied, and a child's
-    // finger needs 44 (review item 3).
-    const zoom = Math.max(this._portraitZoom?.() || this.cameras.main.zoom || 1, 0.01);
-    const minTap = MIN_TAP_PX / zoom;
-    const bg = this.add.rectangle(
-      x, y, Math.max(112, minTap * 2.2), Math.max(28, minTap), 0x111827, 0.95,
-    )
-      .setStrokeStyle(2, 0xfbbf24).setDepth(STATION_BUTTON_DEPTH)
-      .setInteractive({ useHandCursor: true });
-    const lbl = this.add.text(x, y, 'Takeaway', {
-      fontSize: `${Math.max(12, Math.ceil(12 / zoom))}px`,
-      fontFamily: 'sans-serif', color: '#fbbf24',
-      fontStyle: 'bold',
-    }).setOrigin(0.5).setDepth(STATION_BUTTON_DEPTH + 2);
-    bg.on('pointerdown', () => this._showComparisonPanel());
+    // Finger-sized, and placed by measurement rather than by a band
+    // chosen in the layout file. The authored spot is still the
+    // preference — freeScreenSpot starts there and moves only as far
+    // as it must to clear the HUD and everything the bench has drawn.
+    const bg = this.add.rectangle(0, 0, 10, 10, 0x111827, 0.95)
+      .setStrokeStyle(2, 0xfbbf24)
+      .setScrollFactor(0)
+      .setDepth(STATION_BUTTON_DEPTH);
+    const lbl = this.add.text(0, 0, 'Takeaway', {
+      fontFamily: 'sans-serif', color: '#fbbf24', fontStyle: 'bold',
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(STATION_BUTTON_DEPTH + 2);
     // The label is NOT interactive. It sits inside the button, which
     // is bigger and already answers; making it a control of its own
     // gave it a text-sized hit area (57x14 CSS px) that counted as a
@@ -1009,7 +989,66 @@ export default class MaterialLabScene extends LabRigBase {
     // button underneath.
     lbl.disableInteractive?.();
 
+    bg.setInteractive({ useHandCursor: true });
+    bg.on('pointerdown', () => this._showComparisonPanel());
+
     this._takeawayBtn = { bg, lbl };
+    this._placeTakeawayButton();
+
+    // On resize, not only when it is created (review item 8). The
+    // bench re-lays itself out on rotation and the spot that was free
+    // in portrait is the chart's x-axis label in landscape.
+    if (!this._takeawayResize) {
+      this._takeawayResize = () => this.time.delayedCall(60, () => {
+        this._placeTakeawayButton();
+      });
+      this.scale.on('resize', this._takeawayResize, this);
+      this.events.once('shutdown', () => {
+        this.scale.off('resize', this._takeawayResize, this);
+        this._takeawayResize = null;
+      });
+    }
+  }
+
+  /**
+   * Size and position the Takeaway button for the screen it is on.
+   *
+   * Screen-fixed (scrollFactor 0) and 44+ CSS px every way, which is
+   * the owner's floor for anything a child presses. The search is
+   * given the button's own objects to ignore, so re-placing it does
+   * not treat its previous position as an obstacle.
+   */
+  _placeTakeawayButton() {
+    if (!this._takeawayBtn) return;
+    const { bg, lbl } = this._takeawayBtn;
+    const cam = this.cameras.main;
+    const zoom = Math.max(cam?.zoom || 1, 0.01);
+
+    const wPx = Math.max(104, MIN_TAP_PX * 2);
+    const hPx = MIN_TAP_PX;
+
+    const cfg = this.layout?.comparison_panel;
+    let prefer = null;
+    if (cfg) {
+      const ox = cam.width / 2;
+      const oy = cam.height / 2;
+      prefer = {
+        x: (cfg.x - cam.scrollX - ox) * zoom + ox,
+        y: (cfg.y - cam.scrollY - oy) * zoom + oy,
+      };
+    }
+
+    const spot = this.freeScreenSpot(wPx, hPx, prefer, [bg, lbl])
+      // Nothing free at this size: the bottom-left corner above the
+      // d-pad is the least-bad fallback, and the overlap test will
+      // say so out loud rather than this failing silently.
+      || { x: wPx / 2 + 8, y: cam.height - hPx / 2 - 8 };
+
+    const at = this.screenToFixed(spot.x, spot.y);
+    bg.setPosition(at.x, at.y).setSize(wPx / zoom, hPx / zoom);
+    bg.input?.hitArea?.setSize?.(wPx / zoom, hPx / zoom);
+    lbl.setPosition(at.x, at.y)
+      .setFontSize(`${Math.max(12, Math.ceil(12 / zoom))}px`);
   }
 
   // ─── Alt chart mode: density bars ───────────────────────────────────

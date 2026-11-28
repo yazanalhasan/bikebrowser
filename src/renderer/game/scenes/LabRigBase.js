@@ -34,6 +34,7 @@ import {
   enforceReadableText, expandSmallTapTargets,
 } from '../systems/phoneReadable.js';
 import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
+import { hudReservedRects } from '../ui/safeZones.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -96,7 +97,13 @@ const RIG_LAYOUTS = {
     selector: { x: 12, y: 64, w: 150, h: 48, gap: 8, columns: 3 },
     chart: { x: 420, y: 176, w: 318, h: 160, pad: 24 },
     startBtn: { x: 620, y: 90, w: 150, h: 44 },
-    readout: { x: 330, y: 134, w: 240, h: 30 },
+    // Wide enough that the live fields fit on two rows. At 240 they
+    // fell back to one field per line, the panel grew to 78 and —
+    // growing about its centre — reached up into the samples row and
+    // covered the third card's "metal" by 29%. 190-526 is clear of
+    // the cards above (they end at 112), the slow toggle at 545 and
+    // the chart below at 176.
+    readout: { x: 358, y: 136, w: 336, h: 34 },
     rigBaseY: 330,
     rig: { x: 280, y: 250 },
     bench: { y: 350 },
@@ -596,6 +603,10 @@ export default class LabRigBase extends LocalSceneBase {
   }
 
   _buildReadout() {
+    // The top edge is where the panel was authored to start. It grows
+    // downward from here when the numbers need a second row: growing
+    // about the centre pushed it up under the sample cards.
+    this._readoutTop = this._g.readout.y - this._g.readout.h / 2;
     this._readoutPanel = this.add.rectangle(
       this._g.readout.x, this._g.readout.y, this._g.readout.w, this._g.readout.h, COL_PANEL,
     ).setStrokeStyle(2, COL_PANEL_EDGE).setDepth(PANEL_BG_DEPTH);
@@ -626,29 +637,39 @@ export default class LabRigBase extends LocalSceneBase {
       return this._readoutText.width <= maxW;
     };
 
-    if (fit(parts.join('    '))) return;
-    if (fit(parts.join('  '))) return;
-
-    // Two rows, split where the line is most even, and the panel grows
-    // to hold the second row.
-    const half = Math.ceil(parts.length / 2);
-    const twoRow = `${parts.slice(0, half).join('  ')}\n${parts.slice(half).join('  ')}`;
-    this._readoutText.setText(twoRow);
-    if (this._readoutText.width > maxW) {
-      // Still too wide: one field per line is the last thing that always
-      // fits, because a single field is shorter than any panel we draw.
-      this._readoutText.setText(parts.join('\n'));
+    if (!fit(parts.join('    ')) && !fit(parts.join('  '))) {
+      // Two rows, split where the line is most even, and the panel grows
+      // to hold the second row.
+      const half = Math.ceil(parts.length / 2);
+      const twoRow = `${parts.slice(0, half).join('  ')}\n${parts.slice(half).join('  ')}`;
+      this._readoutText.setText(twoRow);
+      if (this._readoutText.width > maxW) {
+        // Still too wide: one field per line is the last thing that always
+        // fits, because a single field is shorter than any panel we draw.
+        this._readoutText.setText(parts.join('\n'));
+      }
     }
+    // Every path, not only the two-row one: a panel that grew for a
+    // long line has to come back when the next line is short.
     this._growReadoutPanel();
   }
 
-  /** Keep the readout's panel around whatever the text came to. */
+  /**
+   * Keep the readout's panel around whatever the text came to.
+   *
+   * Downward from the authored top, and back to the authored height
+   * when the text gets shorter again — both of which the earlier
+   * version got wrong: it only ever grew, and it grew about the
+   * centre, so a 78px panel in a 34px band ate the row above.
+   */
   _growReadoutPanel() {
     if (!this._readoutPanel || !this._readoutText) return;
-    const needed = this._readoutText.height + 10;
-    if (needed > this._readoutPanel.height) {
-      this._readoutPanel.setSize(this._readoutPanel.width, needed);
-    }
+    const top = this._readoutTop
+      ?? (this._readoutPanel.y - this._readoutPanel.height / 2);
+    const needed = Math.max(this._g.readout.h, this._readoutText.height + 10);
+    this._readoutPanel.setSize(this._readoutPanel.width, needed);
+    this._readoutPanel.setY(top + needed / 2);
+    this._readoutText.setY(top + needed / 2);
   }
 
   _buildSelector() {
@@ -725,11 +746,21 @@ export default class LabRigBase extends LocalSceneBase {
         fontStyle: 'bold', wordWrap: { width: textW },
       }).setDepth(3);
 
-      if (s.category || s.subtitle) {
-        // Under whatever the name actually took, not a fixed +28: a name
-        // that wraps to two lines ("Structural Steel (A36-like)") ran
-        // straight through the category word sitting below it.
-        this.add.text(textX, nameTxt.y + nameTxt.height + 1, s.category || s.subtitle, {
+      // Under whatever the name actually took, not a fixed +28: a name
+      // that wraps to two lines ("Structural Steel (A36-like)") ran
+      // straight through the category word sitting below it.
+      //
+      // And only if the card has the room. On the landscape phone
+      // layout the cards are short, so "metal" was drawn past the
+      // card's own bottom edge and ended up 29% under the panel
+      // below it (review item 6). The category is a nice-to-have —
+      // the readout names it in full once a sample is picked — so a
+      // card with no room goes without rather than spilling.
+      const subLine = s.category || s.subtitle;
+      const subTop = nameTxt.y + nameTxt.height + 1;
+      const cardBottom = sy + this._g.selector.h - 2;
+      if (subLine && subTop + 11 <= cardBottom) {
+        this.add.text(textX, subTop, subLine, {
           fontSize: '9px', fontFamily: 'sans-serif', color: COL_TEXT_DIM,
           wordWrap: { width: textW },
         }).setDepth(3);
@@ -749,6 +780,106 @@ export default class LabRigBase extends LocalSceneBase {
     });
 
     this._refreshSlotHighlight();
+  }
+
+  /**
+   * A screen rectangle `w`x`h` that covers nothing a child needs.
+   *
+   * Two reviews running, a control was given a spot by hand in the
+   * layout file and the spot turned out to be occupied at some
+   * viewport: the Takeaway button sat on the "SCALE" sign, then on
+   * the chart title, then on "strain (mm/mm)" and "SAMPLES", and at
+   * 667x375 it slid under the HUD's own Back button, where a tap
+   * left the game entirely. The authored band is a guess about where
+   * things will be, and the bench lays itself out differently at
+   * every size, so the guess keeps being wrong.
+   *
+   * So this measures instead. Blocked = the HUD's reserved blocks
+   * (DOM, always on top, no depth reaches them) plus the screen box
+   * of every text and every control the rig has actually drawn.
+   * Candidates are ordered by distance from `prefer` — the authored
+   * position — so the control still lands where it was meant to go
+   * whenever that spot is genuinely free, and moves only as far as
+   * it has to.
+   *
+   * All in camera pixels, which on an unscaled canvas are CSS pixels.
+   *
+   * @param {number} w
+   * @param {number} h
+   * @param {{x:number,y:number}|null} prefer screen point, or null for centre
+   * @param {object[]} [ignore] objects to leave out of the blocked set
+   * @returns {{x:number,y:number}|null} the centre, or null if nothing fits
+   */
+  freeScreenSpot(w, h, prefer = null, ignore = []) {
+    const cam = this.cameras.main;
+    if (!cam) return null;
+    const ox = cam.width / 2;
+    const oy = cam.height / 2;
+    const zoom = cam.zoom || 1;
+    const skip = new Set(ignore);
+
+    const blocked = hudReservedRects(cam.width, cam.height, this.game?.canvas)
+      .map((r) => ({ x: r.x, y: r.y, w: r.w, h: r.h }));
+
+    const project = (b, obj) => {
+      const sfx = obj.scrollFactorX ?? 1;
+      const sfy = obj.scrollFactorY ?? 1;
+      const x = (b.x - cam.scrollX * sfx - ox) * zoom + ox;
+      const y = (b.y - cam.scrollY * sfy - oy) * zoom + oy;
+      return { x, y, w: b.width * zoom, h: b.height * zoom };
+    };
+
+    const walk = (list) => {
+      for (const o of list) {
+        if (!o || o.visible === false || skip.has(o)) continue;
+        if (o.type === 'Container' && o.list) { walk(o.list); continue; }
+        // Text a child reads and anything that answers a finger. Not
+        // scenery: a button that slightly overlaps a painted beam is
+        // fine, one that overlaps a word or another control is not.
+        const matters = o.type === 'Text' || o.type === 'BitmapText'
+          || Boolean(o.input && o.input.enabled);
+        if (!matters) continue;
+        const b = o.getBounds?.();
+        if (!b || !b.width || !b.height) continue;
+        blocked.push(project(b, o));
+      }
+    };
+    walk(this.children.list);
+
+    const PAD = 6;
+    const GAP = 3;
+    const clear = (cx, cy) => {
+      const x = cx - w / 2;
+      const y = cy - h / 2;
+      if (x < PAD || y < PAD) return false;
+      if (x + w > cam.width - PAD || y + h > cam.height - PAD) return false;
+      return !blocked.some((b) => x < b.x + b.w + GAP && x + w > b.x - GAP
+        && y < b.y + b.h + GAP && y + h > b.y - GAP);
+    };
+
+    const want = prefer || { x: ox, y: oy };
+    const step = 6;
+    let best = null;
+    let bestD = Infinity;
+    for (let cy = h / 2 + PAD; cy <= cam.height - h / 2 - PAD; cy += step) {
+      for (let cx = w / 2 + PAD; cx <= cam.width - w / 2 - PAD; cx += step) {
+        const d = ((cx - want.x) ** 2) + ((cy - want.y) ** 2);
+        if (d >= bestD) continue;
+        if (!clear(cx, cy)) continue;
+        best = { x: cx, y: cy };
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
+  /** Screen point -> world position for a scrollFactor-0 object. */
+  screenToFixed(sx, sy) {
+    const cam = this.cameras.main;
+    const zoom = cam.zoom || 1;
+    const ox = cam.width / 2;
+    const oy = cam.height / 2;
+    return { x: (sx - ox) / zoom + ox, y: (sy - oy) / zoom + oy };
   }
 
   _refreshSlotHighlight() {

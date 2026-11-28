@@ -27,3 +27,9 @@ playwright-report/
 test-results/
 playwright/.cache/
 public/build-info.json
+
+# Godot exports and scratch builds. 200MB .pck files live in these;
+# a `git add -A` swept them into a commit and GitHub refused the push.
+BikeBrowserWorld/
+public/godot/
+tmp/

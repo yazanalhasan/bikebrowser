@@ -37,7 +37,7 @@ const MARGIN = 4;
 export function dodgeHud(scene) {
   const cam = scene.cameras?.main;
   if (!cam) return;
-  const rects = hudReservedRects(cam.width, cam.height);
+  const rects = hudReservedRects(cam.width, cam.height, scene.game?.canvas);
   const ox = cam.width / 2;
 
   for (const obj of scene.children.list) {

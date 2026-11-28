@@ -640,6 +640,11 @@ export default class LocalSceneBase extends Phaser.Scene {
 
     // Invisible trigger
     const zone = this.add.rectangle(x, y, width, height, 0x000000, 0);
+    // Named, so a test can tell what a control does. The HUD's Leave
+    // button overlaps the walk-out strip at the bottom of the lab
+    // bench, and that overlap is harmless: both of them leave the
+    // scene. A test cannot know that from a bare Rectangle.
+    zone.setName(`exit:${targetScene}`);
     this.physics.add.existing(zone, true);
 
     // Visual marker
@@ -784,7 +789,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     const cam = this.cameras?.main;
     if (!cam || !label) return;
     const zoom = this._predictedZoom?.() || cam.zoom || 1;
-    const zones = hudReservedRects(cam.width, cam.height);
+    const zones = hudReservedRects(cam.width, cam.height, this.game?.canvas);
     if (!zones?.length) return;
 
     // Where the label will be on the screen. Scroll is not known yet

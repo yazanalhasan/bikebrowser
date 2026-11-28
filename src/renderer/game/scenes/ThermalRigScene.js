@@ -150,15 +150,20 @@ export default class ThermalRigScene extends LabRigBase {
     });
     if (this._flameText) layer.add(this._flameText);
 
-    // Temperature dial graphic on the right.
-    const dial = this.add.circle(this._rigX() + 175, this._rigY() - 10, 22, 0x14151a)
+    // Temperature dial graphic on the right — as far right as the
+    // bench has room for, not a fixed +175. On the compact landscape
+    // bench the chart panel starts at x 420 and the oven at 280, so
+    // +175 put the dial, its face and its reading on top of the
+    // chart's own y-axis label (review item 11).
+    const dialDX = Math.min(175, Math.max(70, (this._g.chart.x - 46) - this._rigX()));
+    const dial = this.add.circle(this._rigX() + dialDX, this._rigY() - 10, 22, 0x14151a)
       .setStrokeStyle(2, 0x4a4d55).setDepth(2);
     layer.add(dial);
-    const dialFace = addArt(this, ART.ch_heat_math, this._rigX() + 175, this._rigY() - 10, {
+    const dialFace = addArt(this, ART.ch_heat_math, this._rigX() + dialDX, this._rigY() - 10, {
       anchor: 'icon', maxPx: 26, depth: 3,
     });
     if (dialFace) layer.add(dialFace);
-    this._dialText = this.add.text(this._rigX() + 175, this._rigY() + 18, '25°C', {
+    this._dialText = this.add.text(this._rigX() + dialDX, this._rigY() + 18, '25°C', {
       fontSize: '10px', fontFamily: 'monospace', color: '#10b981',
       fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(3);

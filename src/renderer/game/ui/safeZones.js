@@ -93,7 +93,72 @@ export function getSafeZone(sceneWidth, sceneHeight) {
  * @param {number} camHeight
  * @returns {Array<{x:number,y:number,w:number,h:number,name:string}>}
  */
-export function hudReservedRects(camWidth, camHeight) {
+/**
+ * The HUD's buttons as they ACTUALLY are, read off the page.
+ *
+ * The table below was measured by hand at two viewports and went
+ * stale: in the lab rigs the right-hand rail, the d-pad and the chat
+ * button are all hidden, and the one control that is there — "Leave:
+ * Back to Garage", 179x44 in the bottom-left — was not in the table at
+ * all. So a control placed "clear of the HUD" sat under a HUD button
+ * at three sizes, and a tap on it left the game (review item 2).
+ *
+ * Reading the DOM removes the class of bug rather than one instance of
+ * it: whatever the HUD is showing right now is what gets reserved.
+ * Rects come back in CAMERA pixels so they can be compared with
+ * projected world positions.
+ *
+ * Returns null when there is no page to read (unit tests), and the
+ * caller falls back to the static table.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @returns {Array<{x:number,y:number,w:number,h:number,name:string}>|null}
+ */
+export function liveHudRects(canvas) {
+  if (typeof document === 'undefined' || !canvas || !canvas.getBoundingClientRect) {
+    return null;
+  }
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  const sx = canvas.width / r.width;
+  const sy = canvas.height / r.height;
+
+  const out = [];
+  document.querySelectorAll('button, [role="button"]').forEach((el) => {
+    const b = el.getBoundingClientRect();
+    if (b.width < 8 || b.height < 8) return;
+    const cs = typeof window !== 'undefined' && window.getComputedStyle
+      ? window.getComputedStyle(el) : null;
+    if (cs && (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0')) {
+      return;
+    }
+    out.push({
+      x: (b.x - r.x) * sx,
+      y: (b.y - r.y) * sy,
+      w: b.width * sx,
+      h: b.height * sy,
+      name: (el.getAttribute('aria-label') || el.textContent || 'button')
+        .trim().slice(0, 28) || 'button',
+    });
+  });
+  return out.length ? out : null;
+}
+
+export function hudReservedRects(camWidth, camHeight, canvas = null) {
+  const live = liveHudRects(canvas);
+  if (live) {
+    return [
+      ...live,
+      // The scene heading is Phaser, not DOM, so the page cannot
+      // report it — but it is screen-fixed in the same way and a
+      // label that drifts under it is just as unreadable.
+      {
+        x: UI_ZONES.topLeft.width, y: 0,
+        w: Math.max(0, camWidth - UI_ZONES.topLeft.width - HUD_RAIL_PX), h: 46,
+        name: 'heading',
+      },
+    ];
+  }
   return [
     // Home / Back, the goals chip and the quest card.
     { x: 0, y: 0, w: UI_ZONES.topLeft.width, h: UI_ZONES.topLeft.height, name: 'top-left' },

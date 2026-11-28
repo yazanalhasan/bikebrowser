@@ -161,3 +161,106 @@ for (const vp of PHONES) {
       expect(tiny, 'density slate: text under its floor').toEqual([]);
     });
 }
+
+// A HUD button sitting on top of a game control.
+//
+// Review item 2: at 667x375 the lab's Takeaway button ran from x 94 to
+// 190 and the HUD's own Back button from 58 to 102, so a tap on the
+// left end of Takeaway left the game instead of opening the card. The
+// HUD is DOM and always on top, so no Phaser depth can save a control
+// underneath it — the control has to be somewhere else.
+//
+// This measures both in page pixels: every enabled hit area against
+// every HUD button's own rectangle.
+const HUD_VS_CONTROLS = `(scene) => {
+  const cam = scene.cameras.main;
+  const canvas = window.__phaserGame.canvas;
+  const r = canvas.getBoundingClientRect();
+  const sx = r.width / canvas.width;
+  const sy = r.height / canvas.height;
+  const ox = cam.width / 2;
+  const oy = cam.height / 2;
+
+  const hud = [];
+  document.querySelectorAll('button, [role="button"]').forEach((el) => {
+    const b = el.getBoundingClientRect();
+    if (b.width < 8 || b.height < 8) return;
+    const cs = window.getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0') return;
+    hud.push({
+      x: b.x, y: b.y, w: b.width, h: b.height,
+      name: (el.getAttribute('aria-label') || el.textContent || 'button')
+        .trim().slice(0, 24),
+    });
+  });
+
+  const clashes = [];
+  const walk = (list) => {
+    for (const o of list) {
+      if (o.visible === false) continue;
+      if (o.type === 'Container' && o.list) { walk(o.list); continue; }
+      if (!o.input || !o.input.enabled) continue;
+      const hit = o.input.hitArea;
+      if (!hit || !hit.width) continue;
+      // A walk-out strip under the Leave button is not a conflict:
+      // both of them leave the scene, so whichever one the finger
+      // reaches does what the child meant. Every other control is
+      // fair game.
+      if (/^exit:/.test(o.name || '')) continue;
+
+      // The hit rectangle is in the object's local space; its centre
+      // is the object's own centre plus the rectangle's offset.
+      const sfx = o.scrollFactorX == null ? 1 : o.scrollFactorX;
+      const sfy = o.scrollFactorY == null ? 1 : o.scrollFactorY;
+      const dw = o.displayWidth || 0;
+      const dh = o.displayHeight || 0;
+      const cx = o.x + (hit.x + hit.width / 2) - dw / 2;
+      const cy = o.y + (hit.y + hit.height / 2) - dh / 2;
+      const w = hit.width * cam.zoom * sx;
+      const h = hit.height * cam.zoom * sy;
+      const px = ((cx - cam.scrollX * sfx - ox) * cam.zoom + ox) * sx + r.x - w / 2;
+      const py = ((cy - cam.scrollY * sfy - oy) * cam.zoom + oy) * sy + r.y - h / 2;
+
+      for (const b of hud) {
+        const ow = Math.max(0, Math.min(px + w, b.x + b.w) - Math.max(px, b.x));
+        const oh = Math.max(0, Math.min(py + h, b.y + b.h) - Math.max(py, b.y));
+        if (ow * oh <= 0) continue;
+        clashes.push('"' + (o.text || (o.texture && o.texture.key) || o.type)
+          .toString().slice(0, 24) + '" at ('
+          + Math.round(px) + ',' + Math.round(py) + ' ' + Math.round(w) + 'x'
+          + Math.round(h) + ') is under the HUD button "' + b.name + '"');
+      }
+    }
+  };
+  walk(scene.children.list);
+  return clashes;
+}`;
+
+for (const vp of PHONES) {
+  test(`no HUD button sits on a lab control at ${vp.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await bootToScene(page, 'MaterialLabScene');
+    await dismissDialogs(page);
+
+    // The Takeaway button only exists once the card has been seen.
+    await page.evaluate(() => {
+      const scene = window.__phaserGame.scene.getScenes(true)
+        .find((s) => s.scene.key === 'MaterialLabScene');
+      scene._showComparisonPanel();
+    });
+    await page.waitForTimeout(300);
+    await tapWidget(page, 'MaterialLabScene',
+      (o) => o.type === 'Text' && /^Got it$/i.test(o.text || ''));
+    await page.waitForTimeout(300);
+
+    const clashes = await page.evaluate(([k, src]) => {
+      // eslint-disable-next-line no-new-func
+      const fn = new Function(`return (${src});`)();
+      const scene = window.__phaserGame.scene.getScenes(true)
+        .find((s) => s.scene.key === k);
+      return scene ? fn(scene) : ['scene not running'];
+    }, ['MaterialLabScene', HUD_VS_CONTROLS]);
+
+    expect(clashes, 'controls under a HUD button').toEqual([]);
+  });
+}

@@ -2116,13 +2116,18 @@ export default function GameContainer() {
               <span className="font-bold text-blue-700 text-sm">Physics Challenge!</span>
               {/* The tier number is for us, not for a seven-year-old. */}
             </div>
-            <div
-              className="text-gray-700 text-[13px] mb-3 leading-relaxed overflow-y-auto"
-              style={{ minHeight: '1.5rem' }}
-            >
-              {physicsQuestion.question}
-            </div>
-            <div className="flex flex-col gap-2 overflow-y-auto">
+            {/* ONE scroll area, not two. With the question and the
+                answers each scrolling inside their own box, a short
+                landscape screen clipped the question (85px of text in
+                66px of box) and cut the fourth answer — and neither
+                box was tall enough to show a scrollbar worth finding.
+                The whole body scrolls together now, and on a short
+                screen the answers go two to a row (review item 4). */}
+            <div className="overflow-y-auto">
+              <div className="text-gray-700 text-[13px] mb-3 leading-relaxed">
+                {physicsQuestion.question}
+              </div>
+              <div className="grid grid-cols-1 landscape:grid-cols-2 gap-2">
               {physicsQuestion.choices.map((choice, i) => (
                 <button
                   key={i}
@@ -2159,12 +2164,13 @@ export default function GameContainer() {
                   {choice.label}
                 </button>
               ))}
+              </div>
             </div>
             {/* A real control: it was an 11px grey line 16px tall, which
                 is neither readable nor hittable on a phone. */}
             <button
               onClick={() => { setPhysicsQuestion(null); recordQuestionDismissed(); cancelSpeech(); }}
-              className="mt-2 min-h-[44px] w-full rounded-xl text-[13px] font-medium
+              className="mt-2 min-h-[44px] w-full shrink-0 rounded-xl text-[13px] font-medium
                          text-gray-500 hover:text-gray-700 hover:bg-gray-100"
             >Skip this one</button>
           </div>
@@ -2235,9 +2241,18 @@ export default function GameContainer() {
       {/* ---- Leave control for a scene that owns the HUD ----
           The lab rigs hide the d-pad and the action button, which left a
           walk-in exit zone as the only way out: on a phone that is no way
-          out at all (review MUST 1). This sits where the d-pad would be,
-          is 44px+ at every size, and is DOM, so no chart, callout or
-          takeaway card can cover it. */}
+          out at all (review MUST 1). It is DOM, so no chart, callout or
+          takeaway card can cover it, and 44px+ at every size.
+
+          It sits bottom-left, where a thumb reaches, and the bench
+          keeps its controls out of that corner. I tried moving it up
+          beside Home and Back when a tap meant for a station left the
+          game instead (review item 2, six clashes): 180px of button
+          does not fit in a 56px bar beside a centred title on a
+          360px screen, and it covered the rig headings at six sizes.
+          So the button stayed and the bench moved: hit areas no
+          longer grow underneath it, and the stations clear the strip
+          it reserves. */}
       {phase === 'playing' && !paused && !dialog && !anyPanelOpen && !overlayOpen
         && sceneOwnsHud && (
         <button
@@ -2247,14 +2262,23 @@ export default function GameContainer() {
           onPointerDown={() => {
             leaveOwnedScene();
           }}
-          className="absolute bottom-6 left-3 z-20 flex min-h-[44px] items-center gap-1.5
-                     rounded-xl border-2 border-amber-500 bg-amber-400/95 px-3 py-2
+          className="absolute bottom-6 left-3 z-20 flex min-h-[44px] items-center gap-1
+                     rounded-xl border-2 border-amber-500 bg-amber-400/95 px-2.5 py-2
                      text-sm font-bold text-white shadow-lg transition-all duration-75
                      active:scale-95 hover:bg-amber-300 cursor-pointer"
           style={{ marginBottom: 'env(safe-area-inset-bottom)', marginLeft: 'env(safe-area-inset-left)' }}
         >
-          <span aria-hidden="true">⬅</span>
-          {leaveSceneLabel}
+          {/* A drawn arrow, not a glyph: a font that has no ⬅ shows a
+              box, and the emoji census counts it as a stand-in. */}
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M9 2 L4 7 L9 12" stroke="currentColor" strokeWidth="2.5"
+              strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {/* On a narrow phone the short word keeps the button inside
+              the strip the bench reserves for it; the full
+              destination stays in the aria-label either way. */}
+          <span className="sm:hidden">Leave</span>
+          <span className="hidden sm:inline">{leaveSceneLabel}</span>
         </button>
       )}
       {/* First-room hint. Garage only: "the door at the bottom goes outside"

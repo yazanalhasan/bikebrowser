@@ -14,6 +14,7 @@
  *
  * No scene imports; takes the scene it is given.
  */
+import { liveHudRects } from './safeZones.js';
 import { HUD_RAIL_WIDTH, PANEL_TEXT_DEPTH } from '../systems/labelLayout.js';
 
 /** Home and Back, plus a margin. Measured on the running HUD. */
@@ -57,8 +58,16 @@ export function addSceneTitle(scene, text, style = {}) {
     const ox = cam.width / 2;
     const oy = cam.height / 2;
 
-    // The band the heading may use, in screen pixels.
-    const left = HUD_TOP_LEFT_WIDTH;
+    // The band the heading may use, in screen pixels. The left edge
+    // is measured off the real HUD rather than assumed: the constant
+    // below describes Home and Back, and a scene that also shows a
+    // Leave button has 180 more pixels of HUD that the heading used
+    // to be centred straight through.
+    const live = liveHudRects(scene.game?.canvas) || [];
+    const inTheTopBand = live.filter((r) => r.y < TITLE_SCREEN_Y + 20);
+    const left = inTheTopBand.reduce(
+      (acc, r) => Math.max(acc, r.x + r.w + 6), HUD_TOP_LEFT_WIDTH,
+    );
     const right = cam.width - HUD_RAIL_WIDTH;
     const band = Math.max(80, right - left);
 

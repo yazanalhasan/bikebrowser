@@ -18,7 +18,7 @@
 import { expect, test } from 'playwright/test';
 
 import {
-  MIN_BODY_CSS_PX, MIN_LABEL_CSS_PX, PAGE_SCALE, WORLD_TO_PAGE,
+  MIN_BODY_CSS_PX, MIN_LABEL_CSS_PX, PAGE_SCALE, VIEWPORTS, WORLD_TO_PAGE,
   bootToScene, dismissDialogs, shot, tapAt, tapWidget,
 } from './helpers/touchOnly.js';
 
@@ -27,14 +27,10 @@ const RIGS = [
   { key: 'ThermalRigScene', label: 'Thermal Rig' },
 ];
 
-const SIZES = [
-  { name: '1280x720', width: 1280, height: 720, phone: false },
-  { name: '360x740', width: 360, height: 740, phone: true },
-  { name: '375x667', width: 375, height: 667, phone: true },
-  { name: '390x844', width: 390, height: 844, phone: true },
-  { name: '412x915', width: 412, height: 915, phone: true },
-  { name: '844x390-landscape', width: 844, height: 390, phone: true },
-];
+// Every viewport the harness defines. This ran at six, and the two
+// it was missing — 667x375 and 740x360 — are where the coupons
+// caption runs off the left edge (review item 6).
+const SIZES = VIEWPORTS;
 
 /** How much of each visible widget another object covers, on screen. */
 const MEASURE = `(scene) => {
