@@ -52,6 +52,43 @@ export async function tapAt(page, x, y) {
   await page.touchscreen.tap(Math.round(x), Math.round(y));
 }
 
+/**
+ * Drag with a finger, from one point to another.
+ *
+ * Playwright's touchscreen can tap and nothing else, and some of this
+ * game is drag-and-drop: the Dry Wash bridge is placed by pressing a
+ * ghost beam and dragging it onto an anchor (blueprint `mode: drag`).
+ * Tapping a slot does nothing there, so a touch-only suite that can
+ * only tap would report the bridge as unbuildable — or, worse, skip
+ * it.
+ *
+ * CDP dispatches the real touch sequence: start, several moves, end.
+ * The moves matter — a drag implemented with a distance threshold
+ * ignores a start-and-end with nothing in between.
+ */
+export async function touchDrag(page, from, to, { steps = 12 } = {}) {
+  const cdp = await page.context().newCDPSession(page);
+  const point = (x, y) => ([{ x: Math.round(x), y: Math.round(y), id: 1 }]);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart', touchPoints: point(from.x, from.y),
+  });
+  for (let i = 1; i <= steps; i += 1) {
+    const t = i / steps;
+    // eslint-disable-next-line no-await-in-loop
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: point(from.x + (to.x - from.x) * t,
+        from.y + (to.y - from.y) * t),
+    });
+    // eslint-disable-next-line no-await-in-loop
+    await page.waitForTimeout(16);
+  }
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd', touchPoints: [],
+  });
+  await cdp.detach().catch(() => {});
+}
+
 /** Tap the centre of a DOM element, by touch. */
 export async function tapElement(page, locator) {
   const box = await locator.boundingBox();

@@ -5482,6 +5482,54 @@
         "score": 4,
         "notes": "Clogged pool filter for the Community Pool puzzle. Was a wrench emoji."
       }
+    },
+    {
+      "slot": "bridge_plank",
+      "target_repo_path": "public/assets/game/act1/props/bridge_plank.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        160,
+        43
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
+        "seed": 5101,
+        "post": "keyed, trimmed, nearest-neighbour to size, quantised to the 152-colour hue-balanced Act 1 palette",
+        "background_note": "Generated on GREY.",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "A mesquite plank for the Dry Wash bridge. The placed beams were rectangles with Graphics grain and the slots were transparent rectangles with hatching."
+      }
+    },
+    {
+      "slot": "bike_pannier",
+      "target_repo_path": "public/assets/game/act1/props/bike_pannier.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        40,
+        40
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
+        "seed": 5103,
+        "post": "keyed, trimmed, nearest-neighbour to size, quantised to the 152-colour hue-balanced Act 1 palette",
+        "background_note": "Generated on GREY.",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "A loaded pannier for the 100 kg load test. The load was two rounded rectangles."
+      }
     }
   ]
 }

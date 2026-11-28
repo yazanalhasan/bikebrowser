@@ -36,11 +36,26 @@ import {
 } from '../systems/seamlessTraversal.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { transitionTo } from '../systems/sceneTransition.js';
+import {
+  describeLoadTest, runLoadTest, sagPixels,
+} from '../systems/construction/loadTest.js';
+import { CALLOUT_TEXT_DEPTH } from '../systems/labelLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
+import { hasArt } from '../../../game/assets/act1Art.js';
 import { isOnStep } from '../systems/questSteps.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 
 const SCENE_KEY = 'DryWashScene';
+
+/**
+ * How far above the rig's origin the bike's wheels sit.
+ *
+ * `zuzu_bike_idle` is drawn at (0, 20) with a (0.5, 1) origin,
+ * so the wheels are 20px below the rig's y. Seating the rider on
+ * a deck means putting the rig 20px above the deck's top — the
+ * old code used a flat -42 and left him floating (review MUST 18).
+ */
+const BIKE_BASE_OFFSET = 20;
 
 // The build phase is found by step id, never by number. The number used to
 // be 14; inserting `weigh_samples` into bridge_collapse moved build_bridge
@@ -522,6 +537,7 @@ export default class DryWashScene extends LocalSceneBase {
       autoCompleteAfterAllPlaced: false,
     });
     this._construction.mount();
+    this._frameBridgeForBuild();
 
     // Hint banner so the player knows what to do.
     this.time.delayedCall(400, () => {
@@ -558,6 +574,22 @@ export default class DryWashScene extends LocalSceneBase {
   _drawGhostBeam(slot, layer) {
     const w = slot.w || 130;
     const h = slot.h || 18;
+    // The ghost is the plank itself at a third alpha: "a plank goes
+    // here", drawn in the thing it is asking for. It was a transparent
+    // rectangle with Graphics hatching over it (review MUST 13).
+    if (hasArt(this, ART.bridge_plank)) {
+      const ghost = layer.add.image(slot.x, slot.y, ART.bridge_plank)
+        .setDisplaySize(w, h + 6)
+        .setAlpha(0.33)
+        .setDepth(5);
+      const frame = layer.add.rectangle(slot.x, slot.y, w, h + 6)
+        .setStrokeStyle(2, 0xfbbf24, 0.9)
+        .setDepth(5);
+      ghost.once('destroy', () => {
+        try { frame.destroy(); } catch { /* swallow */ }
+      });
+      return ghost;
+    }
     // Use a Rectangle as the click target — it has a built-in hit area.
     const ghost = layer.add.rectangle(slot.x, slot.y, w, h, 0xffffff, 0)
       .setStrokeStyle(2, 0xfacc15, 0.85)
@@ -593,6 +625,19 @@ export default class DryWashScene extends LocalSceneBase {
   _drawPlacedBeam(slot, layer) {
     const w = slot.w || 130;
     const h = slot.h || 18;
+    // A painted mesquite plank (review MUST 13). It was a rectangle
+    // with two Graphics lines scratched across it for grain.
+    if (hasArt(this, ART.bridge_plank)) {
+      const plank = layer.add.image(slot.x, slot.y, ART.bridge_plank)
+        .setDisplaySize(w, h + 6)
+        .setDepth(6);
+      // The load test bends the deck, so each plank has to know where
+      // it rests.
+      plank.setData('homeY', slot.y);
+      if (!this._placedBeamSprites) this._placedBeamSprites = [];
+      this._placedBeamSprites.push(plank);
+      return plank;
+    }
     const beam = layer.add.rectangle(slot.x, slot.y, w, h, 0x8b5a2b)
       .setStrokeStyle(2, 0x4a2e16)
       .setDepth(3);
@@ -639,22 +684,65 @@ export default class DryWashScene extends LocalSceneBase {
   _onAllPlaced(scene, system) {
     return new Promise((resolve) => {
       const audioMgr = scene.registry.get('audioManager');
-      audioMgr?.playSfx?.('ui_success');
 
-      const slots = BRIDGE_MESQUITE_BLUEPRINT.slots;
+      const blueprint = BRIDGE_MESQUITE_BLUEPRINT;
+      const slots = blueprint.slots;
       const left = Math.min(...slots.map((slot) => slot.x - slot.w / 2));
       const right = Math.max(...slots.map((slot) => slot.x + slot.w / 2));
       const bridgeY = slots.reduce((sum, slot) => sum + slot.y, 0) / slots.length;
-      const bike = this._createLoadedBikeTestRig(scene, left - 56, bridgeY - 42);
+      const deckH = slots[0].h || 18;
+
+      // What the bridge actually does under 100 kg, from what it is
+      // made of (review MUST 18). This used to be an animation with
+      // no outcome: the bike rolled across whatever the deck was.
+      const result = runLoadTest({ materialId: blueprint.material });
+      this._lastLoadTest = result;
+      audioMgr?.playSfx?.(result.held ? 'ui_success' : 'ui_error');
+
+      // Seated on the deck, not hovering over it. The rig sat at
+      // bridgeY - 42 with the bike drawn at +20 from a (0.5, 1)
+      // origin, which left its wheels 13px above a deck top at
+      // bridgeY - deckH/2.
+      const deckTop = bridgeY - deckH / 2;
+      const bike = this._createLoadedBikeTestRig(
+        scene, left - 56, deckTop - BIKE_BASE_OFFSET,
+      );
+
+      const dip = sagPixels(result);
+      const planks = this._placedBeamSprites || [];
 
       scene.tweens.add({
         targets: bike,
         x: right + 56,
         duration: 2500,
         ease: 'Linear',
+        onUpdate: (tween) => {
+          // The deck bends under the wheel: each plank dips by how
+          // close the load is to it, so the sag travels with the bike.
+          const bx = bike.x;
+          for (const plank of planks) {
+            if (!plank.scene) continue;
+            const home = plank.getData('homeY');
+            if (home == null) continue;
+            const span = (plank.displayWidth || 130) * 1.1;
+            const near = Math.max(0, 1 - Math.abs(plank.x - bx) / span);
+            plank.y = home + dip * near;
+          }
+          if (!result.held && tween.progress > 0.45) {
+            // It did not hold. Stop in the middle and drop.
+            tween.stop();
+            this._failLoadTest(scene, bike, planks, result, resolve);
+          }
+        },
         onComplete: () => {
-          scene.time.delayedCall(300, () => {
+          for (const plank of planks) {
+            const home = plank.getData('homeY');
+            if (plank.scene && home != null) plank.y = home;
+          }
+          this._showLoadTestResult(scene, bridgeY, result);
+          scene.time.delayedCall(1200, () => {
             try { bike.destroy(); } catch { /* swallow */ }
+            this._releaseBridgeCamera();
             // Explicitly call completeBuild — autoCompleteAfterAllPlaced is false.
             try { system.completeBuild(); } catch (e) {
               // eslint-disable-next-line no-console
@@ -664,6 +752,113 @@ export default class DryWashScene extends LocalSceneBase {
           });
         },
       });
+    });
+  }
+
+  /**
+   * Show the whole bridge while it is being built.
+   *
+   * The four slots span 520 world units. On a 390px phone the camera
+   * follows the player and shows about 400 of them, so beams 3 and 4
+   * were off the right-hand edge: a child could only place them by
+   * walking off to find them, and the e2e that drives the build by
+   * touch could not reach them at all. The camera frames the work for
+   * as long as the work is on, then goes back to following.
+   *
+   * @private
+   */
+  _frameBridgeForBuild() {
+    const cam = this.cameras?.main;
+    const slots = BRIDGE_MESQUITE_BLUEPRINT.slots;
+    if (!cam || !slots?.length) return;
+
+    const left = Math.min(...slots.map((s) => s.x - s.w / 2));
+    const right = Math.max(...slots.map((s) => s.x + s.w / 2));
+    const midX = (left + right) / 2;
+    const midY = slots.reduce((sum, s) => sum + s.y, 0) / slots.length;
+    const needed = (right - left) + 80;          // the span plus a margin
+
+    this._cameraBeforeBuild = {
+      zoom: cam.zoom,
+      follow: this.player?.sprite || null,
+    };
+
+    // Only zoom OUT, and only if the bridge does not already fit. The
+    // scene fits the room to the screen on entry (localCameraFit), and
+    // a zoom chosen here without looking at that fought it: at 390x844
+    // the fitted zoom already shows all four beams, and forcing 0.55
+    // pushed two of them back off the right-hand edge.
+    const needZoom = cam.width / needed;
+    const zoom = Math.max(0.4, Math.min(cam.zoom, needZoom));
+    cam.stopFollow();
+    if (zoom < cam.zoom - 0.01) cam.zoomTo(zoom, 350);
+    cam.pan(midX, midY, 350, 'Sine.easeInOut');
+  }
+
+  /**
+   * Give the camera back to the player once the build is over.
+   * @private
+   */
+  _releaseBridgeCamera() {
+    const cam = this.cameras?.main;
+    const before = this._cameraBeforeBuild;
+    if (!cam || !before) return;
+    this._cameraBeforeBuild = null;
+    cam.zoomTo(before.zoom, 350);
+    if (before.follow) cam.startFollow(before.follow, true, 0.1, 0.1);
+  }
+
+  /**
+   * The deck did not hold: it drops, the bike goes with it, and Mr
+   * Chen says what the numbers were. The build does NOT complete —
+   * a bridge that failed its load test is not a bridge.
+   * @private
+   */
+  _failLoadTest(scene, bike, planks, result, resolve) {
+    scene.tweens.add({
+      targets: [bike, ...planks],
+      y: '+=46',
+      angle: 6,
+      duration: 650,
+      ease: 'Quad.easeIn',
+      onComplete: () => {
+        this._showLoadTestResult(scene, bike.y, result);
+        scene.registry.set('dialogEvent', {
+          speaker: 'Mr. Chen',
+          text: `${describeLoadTest(result)}\n\nBack to the lab — the `
+            + 'numbers were there before we built it.',
+          choices: null,
+          step: null,
+        });
+        scene.time.delayedCall(900, () => {
+          try { bike.destroy(); } catch { /* swallow */ }
+          this._releaseBridgeCamera();
+          resolve();
+        });
+      },
+    });
+  }
+
+  /**
+   * The reading, where the child is already looking.
+   * @private
+   */
+  _showLoadTestResult(scene, y, result) {
+    const cam = scene.cameras.main;
+    const text = scene.add.text(cam.worldView.centerX, y - 64,
+      describeLoadTest(result), {
+        fontSize: '13px',
+        fontFamily: 'sans-serif',
+        fontStyle: 'bold',
+        color: result.held ? '#14532d' : '#7f1d1d',
+        backgroundColor: '#fef3c7',
+        padding: { x: 8, y: 5 },
+        align: 'center',
+        wordWrap: { width: Math.min(360, cam.worldView.width - 32) },
+      }).setOrigin(0.5).setDepth(CALLOUT_TEXT_DEPTH);
+    this._loadTestReadout = text;
+    scene.time.delayedCall(5200, () => {
+      try { text.destroy(); } catch { /* swallow */ }
     });
   }
 
@@ -705,14 +900,26 @@ export default class DryWashScene extends LocalSceneBase {
       bike.lineBetween(-6, -6, -12, -16);
     }
 
-    // The 100 kg load, strapped on: two panniers either side.
-    const load = scene.add.graphics();
-    load.fillStyle(0xf59e0b, 1);
-    load.fillRoundedRect(-44, -14, 18, 16, 3);
-    load.fillRoundedRect(26, -20, 18, 18, 3);
-    load.lineStyle(2, 0x78350f, 1);
-    load.strokeRoundedRect(-44, -14, 18, 16, 3);
-    load.strokeRoundedRect(26, -20, 18, 18, 3);
+    // The 100 kg load, strapped on: two painted panniers either side.
+    // They were four rounded rectangles (review MUST 18).
+    const load = [];
+    if (hasArt(scene, ART.bike_pannier)) {
+      const rear = scene.add.image(-34, -6, ART.bike_pannier)
+        .setDisplaySize(22, 22);
+      const front = scene.add.image(34, -12, ART.bike_pannier)
+        .setDisplaySize(22, 22)
+        .setFlipX(true);
+      load.push(rear, front);
+    } else {
+      const g = scene.add.graphics();
+      g.fillStyle(0xf59e0b, 1);
+      g.fillRoundedRect(-44, -14, 18, 16, 3);
+      g.fillRoundedRect(26, -20, 18, 18, 3);
+      g.lineStyle(2, 0x78350f, 1);
+      g.strokeRoundedRect(-44, -14, 18, 16, 3);
+      g.strokeRoundedRect(26, -20, 18, 18, 3);
+      load.push(g);
+    }
 
     const label = scene.add.text(0, 42, '100 kg load test', {
       fontSize: '13px',
@@ -723,7 +930,7 @@ export default class DryWashScene extends LocalSceneBase {
       strokeThickness: 3,
     }).setOrigin(0.5);
 
-    rig.add([bike, load, label]);
+    rig.add([bike, ...load, label]);
     return rig;
   }
 
