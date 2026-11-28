@@ -533,7 +533,7 @@ export function getUnlockProgress(sceneKey, state) {
       totalCount++;
       const met = completedIds.includes(qid);
       if (met) metCount++;
-      conditions.push({ type: 'quest', met, label: met ? `✅ ${qid}` : `Complete: ${qid}` });
+      conditions.push({ type: 'quest', met, label: met ? `${qid}` : `Complete: ${qid}` });
     }
   }
 

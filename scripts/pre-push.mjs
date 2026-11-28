@@ -22,8 +22,28 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
+/**
+ * The unit suite's size, as a floor.
+ *
+ * Node 23 changed the default test reporter, and the summary lines this
+ * script reads ("# pass 370") are not printed by every reporter. On a
+ * newer Node the counts came back NaN and the check fell through to
+ * the exit code alone — which is exactly the hole that let me push
+ * 9df6b224 with a failing test. `--test-reporter=tap` pins the format,
+ * and this floor catches the other half: a run that collects far fewer
+ * tests than the suite has is a broken run, not a pass.
+ *
+ * Raise it when the suite grows. 370 tests on 2026-11-28.
+ */
+const MIN_UNIT_TESTS = 350;
+
 const CHECKS = [
-  { name: 'unit tests', cmd: 'node', args: ['--test', 'tests/**/*.test.mjs'] },
+  {
+    name: 'unit tests',
+    cmd: 'node',
+    args: ['--test', '--test-reporter=tap', 'tests/**/*.test.mjs'],
+    minPass: MIN_UNIT_TESTS,
+  },
   { name: 'check-game-scenes', cmd: 'node', args: ['scripts/check-game-scenes.mjs'] },
   { name: 'check-save-system', cmd: 'node', args: ['scripts/check-save-system.mjs'] },
   // Builds, serves and opens the game. ~25s, and it is the only check
@@ -67,6 +87,17 @@ function run() {
     const scenes = out.match(/Results: (\d+) passed, (\d+) failed/);
     let ok = r.status === 0;
     if (Number.isFinite(fail)) ok = ok && fail === 0 && pass > 0;
+    if (check.minPass) {
+      // A reporter that prints no summary, or a run that collected
+      // almost nothing, must not read as a pass.
+      const enough = Number.isFinite(pass) && pass >= check.minPass;
+      if (!enough) {
+        process.stdout.write(Number.isFinite(pass)
+          ? `only ${pass} of at least ${check.minPass} tests ran — `
+          : 'no test summary found — ');
+      }
+      ok = ok && enough;
+    }
     if (scenes) ok = ok && Number(scenes[2]) === 0 && Number(scenes[1]) > 0;
     if (check.name === 'boot smoke') ok = ok && smoke;
 

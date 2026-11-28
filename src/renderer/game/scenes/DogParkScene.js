@@ -229,7 +229,7 @@ export default class DogParkScene extends LocalSceneBase {
       onInteract: () => {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
-          text: "A water bowl for the dogs! 🐕\n\nThey look happy and hydrated. Maybe someday I'll have a dog too...",
+          text: "A water bowl for the dogs! \n\nThey look happy and hydrated. Maybe someday I'll have a dog too...",
           choices: null, step: null,
         });
       },

@@ -114,10 +114,30 @@ export function getSafeZone(sceneWidth, sceneHeight) {
  * @param {HTMLCanvasElement} canvas
  * @returns {Array<{x:number,y:number,w:number,h:number,name:string}>|null}
  */
+let liveCache = null;
+
+/** How long a reading of the HUD is good for, in milliseconds. */
+const LIVE_TTL_MS = 250;
+
 export function liveHudRects(canvas) {
   if (typeof document === 'undefined' || !canvas || !canvas.getBoundingClientRect) {
     return null;
   }
+
+  // Cached, because hudDodge asks once per frame for every label-
+  // bearing scene. Reading the DOM there uncached cost a
+  // querySelectorAll plus a forced layout per button per frame, which
+  // dropped the landscape scenes below the frame rate the e2e boot
+  // wait needs and timed out seven specs. 250ms is far shorter than
+  // any HUD change a child can make and ~15x cheaper.
+  const now = typeof performance !== 'undefined' && performance.now
+    ? performance.now() : 0;
+  if (liveCache && liveCache.canvas === canvas
+    && now - liveCache.at < LIVE_TTL_MS
+    && liveCache.w === canvas.width && liveCache.h === canvas.height) {
+    return liveCache.rects;
+  }
+
   const r = canvas.getBoundingClientRect();
   if (!r.width || !r.height) return null;
   const sx = canvas.width / r.width;
@@ -126,12 +146,9 @@ export function liveHudRects(canvas) {
   const out = [];
   document.querySelectorAll('button, [role="button"]').forEach((el) => {
     const b = el.getBoundingClientRect();
+    // A hidden button has no box, so its own rectangle is the test —
+    // getComputedStyle here was a second forced layout per button.
     if (b.width < 8 || b.height < 8) return;
-    const cs = typeof window !== 'undefined' && window.getComputedStyle
-      ? window.getComputedStyle(el) : null;
-    if (cs && (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0')) {
-      return;
-    }
     out.push({
       x: (b.x - r.x) * sx,
       y: (b.y - r.y) * sy,
@@ -141,7 +158,12 @@ export function liveHudRects(canvas) {
         .trim().slice(0, 28) || 'button',
     });
   });
-  return out.length ? out : null;
+
+  const rects = out.length ? out : null;
+  liveCache = {
+    canvas, at: now, w: canvas.width, h: canvas.height, rects,
+  };
+  return rects;
 }
 
 export function hudReservedRects(camWidth, camHeight, canvas = null) {

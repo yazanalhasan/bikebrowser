@@ -213,7 +213,7 @@ export default class DryWashScene extends LocalSceneBase {
       width: this.layout.exit_zone_south.w, height: this.layout.exit_zone_south.h,
       targetScene: 'WorldMapScene',
       targetSpawn: 'fromDryWash',
-      label: '← World Map',
+      label: 'Back to World Map',
     });
 
     // ── Phase routing — visit / build / post-build ──

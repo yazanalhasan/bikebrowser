@@ -260,9 +260,9 @@ export default class LakeEdgeScene extends LocalSceneBase {
           knowledgeId: 'concept:thermal_mass',
           prompt: 'The cave mouth is cooler than the sunny rocks. Why?',
           choices: [
+            { label: 'The sun cannot shine anywhere in the desert', correct: false },
             { label: 'Rock is slow to heat, so the inside stays cool', correct: true },
             { label: 'Caves make their own ice', correct: false },
-            { label: 'The sun cannot shine anywhere in the desert', correct: false },
           ],
           success: 'Rock holds heat slowly. That is the same idea the thermal rig tests on metal.',
         });

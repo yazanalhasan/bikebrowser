@@ -135,7 +135,7 @@ test('the way off the map is readable and out from under the arrow pad', () => {
   // the button is placed from a `narrow` branch now (plan 0.12), and
   // what is actually guaranteed is measured in
   // tests/e2e/overlap-coverage.smoke.spec.js at 390x844.
-  assert.match(map, /'← Back to Neighborhood'[\s\S]{0,260}setOrigin\(0, 0\.5\)/,
+  assert.match(map, /'Back to Neighborhood'[\s\S]{0,260}setOrigin\(0, 0\.5\)/,
     'left-anchored, or the first word runs off the screen');
   assert.match(map, /const narrow = width < 600;/,
     'the bottom row has to know it is on a phone');
@@ -272,6 +272,6 @@ test('the assistant feed collapses a repeated line', () => {
 
 test('no alert title is a raw id', () => {
   const c = read('src/renderer/game/GameContainer.jsx');
-  assert.match(c, /\['side_quest_', '📜 Side quest'\]/);
-  assert.match(c, /\['challenge_', '🧠 Challenge'\]/);
+  assert.match(c, /\['side_quest_', 'Side quest'\]/);
+  assert.match(c, /\['challenge_', 'Challenge'\]/);
 });

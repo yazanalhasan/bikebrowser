@@ -428,7 +428,7 @@ export default class GameAISystem {
     if (pharm?.antimicrobial > 0.3) hints.push('antimicrobial — treats infections');
     if (pharm?.antiInflammatory > 0.2) hints.push('anti-inflammatory');
     if (pharm?.nutritive > 0.3) hints.push('nutritious');
-    if (pharm?.toxicity > 0.2) hints.push('⚠️ toxic in high doses');
+    if (pharm?.toxicity > 0.2) hints.push('toxic in high doses');
     if (pharm?.calming > 0.3) hints.push('calming — improves focus');
 
     if (foraging?.nightBonus > 0) hints.push('more potent at night');

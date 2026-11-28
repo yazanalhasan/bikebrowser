@@ -32,6 +32,7 @@ import { saveGame } from '../systems/saveSystem.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
 import { challengeIdFor } from '../systems/challengeIds.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 export default class BaseSubScene extends LocalSceneBase {
   constructor(sceneKey) {
@@ -127,7 +128,7 @@ export default class BaseSubScene extends LocalSceneBase {
       height: 40,
       targetScene: this._origin,
       targetSpawn: this._originSpawn,
-      label: '← Return to Map',
+      label: 'Return to Map',
       sfx: 'door_interact',
     });
   }
@@ -268,7 +269,7 @@ export default class BaseSubScene extends LocalSceneBase {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
           text: step.text,
-          choices: step.choices || null,
+          choices: step.choices ? shownChoices(step) : null,
           step: { ...step, questId, isSideQuest: true },
         });
       }
@@ -308,7 +309,7 @@ export default class BaseSubScene extends LocalSceneBase {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
           text: step.text,
-          choices: step.choices || null,
+          choices: step.choices ? shownChoices(step) : null,
           step: { ...step, questId, isSideQuest: true },
         });
       }
@@ -389,7 +390,9 @@ ${config.explanation}`,
           // already talks to the child when nobody is speaking.
           speaker: NARRATOR,
           text: config.question,
-          choices: config.choices,
+          // Seeded shuffle; the scorer below indexes this same
+          // array, because shownChoices remembers what it returned.
+          choices: shownChoices(config),
           step: {
             type: 'embedded_challenge',
             challengeId,
@@ -426,7 +429,8 @@ ${config.explanation}`,
       return;
     }
 
-    const correct = challenge.choices[choiceIndex]?.correct;
+    const shown = shownChoices(challenge);
+    const correct = shown[choiceIndex]?.correct;
 
     if (correct) {
       // Mark as solved

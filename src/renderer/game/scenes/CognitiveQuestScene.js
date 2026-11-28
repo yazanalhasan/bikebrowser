@@ -13,6 +13,7 @@ import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../u
 import {
   enforceReadableText, expandSmallTapTargets,
 } from '../systems/phoneReadable.js';
+import { orderFor } from '../systems/quiz/quizOrder.js';
 
 export default class CognitiveQuestScene extends Phaser.Scene {
   constructor() {
@@ -173,9 +174,17 @@ export default class CognitiveQuestScene extends Phaser.Scene {
   }
 
   _drawOptions() {
-    for (const option of this.quest.options || []) {
-      const area = this.layout[option.layoutKey];
-      if (!area) continue;
+    // The slots are authored in the layout file and stay where they
+    // are; which OPTION lands in which slot is shuffled, seeded per
+    // child and quest. Scoring here is by option id, so nothing else
+    // has to change - and the correct answer was in the first slot in
+    // 8 of these 9 quests.
+    const authored = this.quest.options || [];
+    const slots = authored.map((o) => o.layoutKey);
+    const shown = orderFor(this.quest.id || null, authored);
+    shown.forEach((option, idx) => {
+      const area = this.layout[slots[idx]] || this.layout[option.layoutKey];
+      if (!area) return;
 
       const card = this.add.container(area.x, area.y).setDepth(204);
       const bg = this.add.rectangle(0, 0, area.w, area.h, 0xffffff, 1)
@@ -198,7 +207,7 @@ export default class CognitiveQuestScene extends Phaser.Scene {
       card.on('pointerout', () => bg.setStrokeStyle(3, 0xcbd5e1));
       card.on('pointerdown', () => this._selectOption(option, bg));
       this.optionCards.set(option.id, { card, bg });
-    }
+    });
   }
 
   _drawOptionVisual(gfx, visual) {

@@ -140,7 +140,7 @@ function auditItemReachability(state, ctx) {
             questId, stepId: step.id, itemId: need,
             reason: `item '${need}' has sources but none are reachable for quest '${questId}'`,
             path: [
-              ...sceneSrcs.map((s) => `${s.sceneKey} → ${isSceneReachableForQuest(s.sceneKey, questId).reason}`),
+              ...sceneSrcs.map((s) => `${s.sceneKey}, then ${isSceneReachableForQuest(s.sceneKey, questId).reason}`),
               ...rewardSrcs.map((q) => `reward of '${q}'`),
             ],
           }));
@@ -167,7 +167,7 @@ function auditSceneReachability() {
           errors.push(makeError('UNREACHABLE_PROGRESS', {
             questId, stepId: step.id, sceneKey,
             reason: `scene '${sceneKey}' unreachable: ${r.reason}`,
-            path: [`${questId} → ${sceneKey}.unlockReq`],
+            path: [`${questId}, then ${sceneKey}.unlockReq`],
           }));
         }
       }
@@ -258,7 +258,7 @@ function auditDependencyCycles(ctx) {
         const cycle = idx >= 0 ? path.slice(idx).concat(next) : [next];
         errors.push(makeError('UNREACHABLE_PROGRESS', {
           questId: q,
-          reason: `dependency cycle detected: ${cycle.join(' → ')}`,
+          reason: `dependency cycle detected: ${cycle.join(', then ')}`,
           path: cycle,
         }));
       } else if (color[next] === WHITE && QUESTS[next]) {

@@ -80,25 +80,25 @@ export function applyPlantEffect(stats, plantEffect, source, now, qualityMultipl
     switch (plantEffect.risk) {
       case 'liver_toxicity':
         next = modifyStat(next, 'toxicity', riskDelta);
-        messages.push(`⚠️ Toxicity +${Math.round(riskDelta * 100)}%`);
+        messages.push(`Toxicity +${Math.round(riskDelta * 100)}%`);
         break;
       case 'cardiac_stress':
         next = modifyStat(next, 'toxicity', riskDelta * 0.8);
         next = modifyStat(next, 'health', -riskDelta * 0.1);
-        messages.push(`⚠️ Heart strain — use sparingly`);
+        messages.push(`Heart strain — use sparingly`);
         break;
       case 'gastrointestinal':
         next = modifyStat(next, 'stamina', -riskDelta);
-        messages.push(`⚠️ Stomach upset`);
+        messages.push(`Stomach upset`);
         break;
       case 'allergic':
         if (Math.random() < riskDelta) {
           next = modifyStat(next, 'health', -0.1);
-          messages.push(`⚠️ Allergic reaction!`);
+          messages.push(`Allergic reaction!`);
         }
         break;
       case 'photosensitivity':
-        messages.push(`⚠️ Increased sun sensitivity`);
+        messages.push(`Increased sun sensitivity`);
         break;
     }
   }

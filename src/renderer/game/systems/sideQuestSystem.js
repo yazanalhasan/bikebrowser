@@ -12,6 +12,7 @@
  */
 
 import { itemName } from '../data/items.js';
+import { shownChoices } from './quiz/quizOrder.js';
 
 // ── Side Quest Definitions ──────────────────────────────────────────────────
 
@@ -73,10 +74,10 @@ const SIDE_QUESTS = {
       { id: 'test_conductivity', type: 'quiz',
         text: 'Copper conducts electricity well because its electrons move freely. Which material conducts BETTER than copper?',
         choices: [
+          { label: 'Rubber', correct: false },
           { label: 'Silver', correct: true },
           { label: 'Iron', correct: false },
           { label: 'Aluminum', correct: false },
-          { label: 'Rubber', correct: false },
         ],
         explanation: 'Silver has the highest electrical conductivity, but copper is much cheaper!',
       },
@@ -101,10 +102,10 @@ const SIDE_QUESTS = {
       { id: 'calculate_load', type: 'quiz',
         text: 'A support beam holds 500 kg. The rock above weighs 450 kg. What percentage of capacity is being used?',
         choices: [
-          { label: '90%', correct: true },
-          { label: '50%', correct: false },
           { label: '110%', correct: false },
           { label: '45%', correct: false },
+          { label: '90%', correct: true },
+          { label: '50%', correct: false },
         ],
         explanation: '450 / 500 = 0.9 = 90%. That\'s close to the limit — be careful!',
       },
@@ -131,10 +132,10 @@ const SIDE_QUESTS = {
         // "2 m/s upstream" was marked correct and the true answer was not
         // offered at all.
         choices: [
-          { label: '2 m/s downstream', correct: true },
           { label: '2 m/s upstream', correct: false },
           { label: '4 m/s downstream', correct: false },
           { label: 'It stays in one place', correct: false },
+          { label: '2 m/s downstream', correct: true },
         ],
         explanation:
           '3 - 1 = 2. The river pushes harder than the fish swims, so the fish '
@@ -252,7 +253,8 @@ export function advanceSideQuest(state, questId, choiceIndex) {
   // Quiz validation
   if (step.type === 'quiz') {
     if (choiceIndex == null) return { state, ok: false, message: 'Pick an answer first.' };
-    const choice = step.choices?.[choiceIndex];
+    // The order the child was shown, not the order in the file.
+    const choice = shownChoices(step)[choiceIndex];
     if (!choice?.correct) return { state, ok: false, message: 'Not quite — try again!', completed: false };
   }
 

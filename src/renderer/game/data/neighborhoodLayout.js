@@ -55,7 +55,7 @@ export const GARAGE_TRANSITION = {
   y: 190,
   width: 120,
   height: 50,
-  label: '🏠 Go Home',
+  label: 'Go Home',
   targetScene: 'ZuzuGarageScene',
   targetSpawn: { x: 400, y: 340 },
 };

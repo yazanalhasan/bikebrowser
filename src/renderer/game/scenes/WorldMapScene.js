@@ -209,7 +209,7 @@ export default class WorldMapScene extends Phaser.Scene {
     // rail, not in the middle of the raw width: on a 390px phone a
     // centred heading runs under the goals chip (plan 0.12).
     const headX = HUD_TOP_LEFT_WIDTH + (width - HUD_TOP_LEFT_WIDTH - HUD_RAIL_WIDTH) / 2;
-    this.add.text(headX, 30, '🗺️  WORLD MAP  🗺️', {
+    this.add.text(headX, 30, 'WORLD MAP', {
       fontSize: width < 600 ? '17px' : '22px',
       fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#5c3d10', stroke: '#f5e6c8', strokeThickness: 3,
@@ -438,13 +438,13 @@ export default class WorldMapScene extends Phaser.Scene {
         const available = quests.filter(q => !q.completed).length;
         const completed = quests.filter(q => q.completed).length;
         if (available > 0) {
-          this.add.text(x + 20, y - 20, `📋${available}`, {
+          this.add.text(x + 20, y - 20, `${available}`, {
             fontSize: '10px', fontFamily: 'sans-serif', color: '#2563eb',
             backgroundColor: '#dbeafe', padding: { x: 2, y: 1 },
           }).setOrigin(0.5).setDepth(1);
         }
         if (completed > 0) {
-          this.add.text(x - 20, y - 20, `✅${completed}`, {
+          this.add.text(x - 20, y - 20, `${completed}`, {
             fontSize: '10px', fontFamily: 'sans-serif', color: '#16a34a',
           }).setOrigin(0.5).setDepth(1);
         }
@@ -502,7 +502,7 @@ export default class WorldMapScene extends Phaser.Scene {
     // Above the d-pad and the action button, not in them: at the very
     // bottom of a 390px screen both of those sit on top of this row.
     const backY = narrow ? height - 215 : height - 35;
-    const backBtn = this.add.text(narrow ? 16 : 190, backY, '← Back to Neighborhood', {
+    const backBtn = this.add.text(narrow ? 16 : 190, backY, 'Back to Neighborhood', {
       fontSize: narrow ? '12px' : '14px',
       fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#ffffff', backgroundColor: '#475569', padding: { x: 10, y: 6 },

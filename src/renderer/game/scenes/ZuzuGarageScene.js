@@ -510,7 +510,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
             this.registry.set('dialogEvent', bracketLine || {
               speaker: 'Zuzu',
               text:
-                "Found a steel bracket on the workbench!\n\n🔩 Got: Steel Bracket\n\nHeavy but really strong. Let's see how it compares to the other materials.",
+                "Found a steel bracket on the workbench!\n\n Got: Steel Bracket\n\nHeavy but really strong. Let's see how it compares to the other materials.",
               choices: null,
               step: null,
             });
@@ -587,9 +587,9 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         // The nudge is bridge-flavored because that's the canonical first-time
         // entry path; generalizing the message is out of scope for this fix.
         const missing = [];
-        if (!inv.includes('mesquite_wood_sample')) missing.push('🪵 mesquite');
-        if (!inv.includes('copper_ore_sample')) missing.push('🟠 copper');
-        if (!inv.includes('steel_sample')) missing.push('⚙️ steel');
+        if (!inv.includes('mesquite_wood_sample')) missing.push('mesquite');
+        if (!inv.includes('copper_ore_sample')) missing.push('copper');
+        if (!inv.includes('steel_sample')) missing.push('steel');
         const list = missing.length ? `\n\nMissing: ${missing.join(', ')}` : '';
         // The door is not Mr. Chen. He is on the street.
         this.registry.set('dialogEvent', {
@@ -691,7 +691,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     }
     {
       const o = this.layout.bike_label;
-      this.add.text(o.x, o.y, "⭐ Zuzu's Bike ⭐", {
+      this.add.text(o.x, o.y, "Zuzu's Bike", {
         fontSize: '16px', fontFamily: 'sans-serif', color: '#1e40af', fontStyle: 'bold',
         stroke: '#dbeafe', strokeThickness: 2,
       }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
@@ -724,7 +724,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
           : 'No upgrades yet — earn Zuzubucks to improve it!';
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
-          text: `My bike! It's my pride and joy. 🚲\n\n${bikeStatus}`,
+          text: `My bike! It's my pride and joy. \n\n${bikeStatus}`,
           choices: null, step: null,
         });
       },
@@ -756,7 +756,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       onInteract: () => {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
-          text: "My repair notebook! 📓\n\nI write down everything I learn about fixing bikes.\n\nCheck the 📓 button in the top bar to read my notes!",
+          text: "My repair notebook! \n\nI write down everything I learn about fixing bikes.\n\nCheck the button in the top bar to read my notes!",
           choices: null, step: null,
         });
       },
@@ -878,7 +878,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       this.time.delayedCall(600, () => {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
-          text: "Welcome to my garage! 🏠\n\nI'm Zuzu, and I love fixing bikes!\n\nLook around — there's my workbench, my toolkit, and my bike on the rack.\n\nPress E or tap 💬 to interact with things.\n\nHead outside through the door at the bottom to explore!",
+          text: "Welcome to my garage! \n\nI'm Zuzu, and I love fixing bikes!\n\nLook around — there's my workbench, my toolkit, and my bike on the rack.\n\nPress E or tap to interact with things.\n\nHead outside through the door at the bottom to explore!",
           choices: null, step: null,
         });
         const s = this.registry.get('gameState');

@@ -245,7 +245,13 @@ test('MUST6: quizzes still speak as Zuzu and keep their choices', () => {
     { type: 'quiz', text: 'Which one?', choices: ['a', 'b'] }, state, 'Mr. Chen',
   );
   assert.equal(d.speaker, 'Zuzu (thinking)');
-  assert.deepEqual(d.choices, ['a', 'b']);
+  // Every choice is still there, and no choice is invented. The ORDER
+  // is deliberately not asserted: since the owner's MUST of
+  // 2026-11-28 the answers are shuffled per child and question,
+  // because the correct one used to be first in 79 of 80 questions.
+  // tests/act1-quiz-positions.test.mjs holds the shuffle itself.
+  assert.deepEqual([...d.choices].sort(), ['a', 'b']);
+  assert.equal(d.choices.length, 2);
 });
 
 test('MUST6: template tokens are interpolated, not shown raw', () => {

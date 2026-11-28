@@ -6,6 +6,7 @@
  */
 
 import QUESTS from '../data/quests.js';
+import { shownChoices } from './quiz/quizOrder.js';
 import { addItem, hasItem } from './inventorySystem.js';
 import { onRegionDiscovered } from './discoverySystem.js';
 import DISCOVERY_UNLOCKS from '../data/discoveryUnlocks.js';
@@ -46,13 +47,13 @@ export function initDiscoveryQuestBridge() {
     if (!questId) return;
     if (!QUESTS[questId]) {
       // eslint-disable-next-line no-console
-      console.warn(`[discovery→quest] quest "${questId}" not found in QUESTS — skipping`);
+      console.warn(`[discovery, then quest] quest "${questId}" not found in QUESTS — skipping`);
       return;
     }
     if (!_pendingDiscoveryUnlocks.includes(questId)) {
       _pendingDiscoveryUnlocks.push(questId);
       // eslint-disable-next-line no-console
-      console.log(`[discovery→quest] queued unlock for quest "${questId}" (region: ${regionId})`);
+      console.log(`[discovery, then quest] queued unlock for quest "${questId}" (region: ${regionId})`);
     }
   });
 }
@@ -138,7 +139,7 @@ export function startQuest(state, questId) {
     activeQuest: withStepId({ id: questId, stepIndex: 0 }),
     journal: [
       ...state.journal,
-      `📋 New quest: ${quest.title}`,
+      `New quest: ${quest.title}`,
     ],
   };
 }
@@ -220,7 +221,10 @@ export function advanceQuest(state, choiceIndex) {
     if (choiceIndex === undefined || choiceIndex === null) {
       return { state, ok: false, message: 'Pick an answer first.' };
     }
-    const choice = step.choices[choiceIndex];
+    // The order the child was SHOWN, which is not the order in the
+    // file: questDialog publishes a seeded shuffle, and indexing the
+    // file here scored a correct answer as wrong.
+    const choice = shownChoices(step)[choiceIndex];
     if (!choice?.correct) {
       return { state, ok: false, message: 'Hmm, not quite — try again!' };
     }
@@ -261,11 +265,11 @@ function finishQuest(state, quest) {
   const earnedRep = quest.reward?.reputation || 0;
 
   const journalEntries = [
-    `✅ Quest complete: ${quest.title}`,
-    ...(quest.reward?.items || []).map((id) => `🎁 Received: ${id}`),
+    `Quest complete: ${quest.title}`,
+    ...(quest.reward?.items || []).map((id) => `Received: ${id}`),
   ];
-  if (earnedBucks > 0) journalEntries.push(`💰 Earned ${earnedBucks} Zuzubucks!`);
-  if (earnedRep > 0) journalEntries.push(`⭐ Reputation +${earnedRep}`);
+  if (earnedBucks > 0) journalEntries.push(`Earned ${earnedBucks} Zuzubucks!`);
+  if (earnedRep > 0) journalEntries.push(`Reputation +${earnedRep}`);
 
   return {
     state: stampAct1({

@@ -18,6 +18,7 @@
  */
 
 import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
+import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
@@ -39,6 +40,7 @@ const SCENE_MIGRATION = {
 
 function defaultSave() {
   return {
+    saveId: newSaveId(),
     version: CURRENT_VERSION,
     player: { x: 400, y: 350, scene: 'ZuzuGarageScene' },
     inventory: ['tire_lever', 'patch_kit', 'wrench', 'chain_lube'],
@@ -280,6 +282,17 @@ function migrateV6toV7(data) {
   };
 }
 
+/**
+ * A fresh id for a save.
+ *
+ * Only ever used as a seed, never as a secret, so a timestamp and a
+ * few random digits are plenty.
+ */
+function newSaveId() {
+  const rand = Math.floor(Math.random() * 1e9).toString(36);
+  return `save-${Date.now().toString(36)}-${rand}`;
+}
+
 /** Read save from localStorage, or return defaults. */
 export function loadGame() {
   try {
@@ -319,6 +332,15 @@ export function loadGame() {
       ...migrated,
       version: CURRENT_VERSION,
     };
+
+    // A stable id for this save, minted once and kept. The quiz
+    // shuffle is seeded from it (owner's MUST, 2026-11-28) so two
+    // children get different answer orders and one child gets the
+    // same order every time he opens the question. Filled in here
+    // rather than in a version migration because a save at ANY
+    // version can be missing it.
+    if (!merged.saveId) merged.saveId = newSaveId();
+    setQuizSalt(merged.saveId);
 
     // Hydrate the discovery module from the merged save. Older saves without
     // a `discovery` field fall through to the default empty payload above,

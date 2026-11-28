@@ -41,6 +41,27 @@ const DRAWN_FACING = [
   { slot: 'jackrabbit', file: 'jackrabbit.png', facing: 'right', sha: 'e1034b58a2caed94' },
 ];
 
+test('the registry agrees with the art for every animal in the table', () => {
+  // Once, outside the movement loop. The per-scene tests only check
+  // the sprites their own scene happens to show, so flipping the
+  // javelina's row failed exactly one of 46 tests and read as a
+  // flake rather than as the error it is (review item 4).
+  const bySlot = new Map();
+  for (const [key, entry] of Object.entries(ACT1_ART)) {
+    if (entry?.slot) bySlot.set(entry.slot, { key, entry });
+  }
+  const wrong = [];
+  for (const row of DRAWN_FACING) {
+    const found = bySlot.get(row.slot);
+    if (!found) { wrong.push(`${row.slot} is not in the art registry`); continue; }
+    if (found.entry.facing !== row.facing) {
+      wrong.push(`${row.slot}: the registry says ${found.entry.facing}, `
+        + `the art is drawn facing ${row.facing}`);
+    }
+  }
+  expect(wrong, 'the registry disagrees with the drawn art').toEqual([]);
+});
+
 /** Scenes with sprites that move sideways, and how to find them. */
 test('the art these facings were read from has not changed', async () => {
   // A hard-coded expectation is only honest while the thing it
@@ -154,14 +175,23 @@ for (const mover of MOVERS) {
           facing[key] = drawn.facing;
         }
 
+        // A flip is judged against the movement that FOLLOWS it, not
+        // the movement before it. faceTravel points the sprite at the
+        // START of a leg, so at a turnaround the old pairing compared
+        // the new leg's flipX with the old leg's dx and called a
+        // correct sprite backwards — the Mountain eagle at 844x390
+        // failed that way about one run in three. An interval the
+        // turn happens inside is skipped, because the sprite is
+        // genuinely both ways within it.
         const wrong = {};
         let moving = 0;
-        for (let i = 1; i < samples.length; i += 1) {
-          const prev = samples[i - 1];
+        for (let i = 0; i < samples.length - 1; i += 1) {
           const now = samples[i];
+          const next = samples[i + 1];
           for (let d = 0; d < now.length; d += 1) {
-            if (!prev[d] || prev[d].key !== now[d].key) continue;
-            const dx = now[d].x - prev[d].x;
+            if (!next[d] || next[d].key !== now[d].key) continue;
+            if (now[d].flipX !== next[d].flipX) continue;  // turned mid-interval
+            const dx = next[d].x - now[d].x;
             if (Math.abs(dx) < 0.4) continue;              // standing still
             moving += 1;
             const drawnLeft = facing[now[d].key] === 'left';

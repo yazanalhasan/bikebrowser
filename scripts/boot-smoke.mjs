@@ -79,6 +79,26 @@ async function check(url) {
   return problems;
 }
 
+/**
+ * Stop the preview server this script started.
+ *
+ * `server.kill()` was not enough on Windows: the child is a shell
+ * (`shell: true`), so killing it left `vite preview` holding port 5210
+ * and the next run died on --strictPort. This kills the tree, and it
+ * runs on the error paths too — the review found the port still held
+ * after a clean run.
+ */
+function stop(server) {
+  if (!server || server.killed) return;
+  if (process.platform === 'win32' && server.pid) {
+    try {
+      spawnSync('taskkill', ['/pid', String(server.pid), '/T', '/F'],
+        { stdio: 'ignore' });
+    } catch { /* already gone */ }
+  }
+  try { server.kill(); } catch { /* already gone */ }
+}
+
 async function main() {
   const given = arg('--url');
   let server = null;
@@ -95,18 +115,26 @@ async function main() {
       process.exit(1);
     }
     url = `http://localhost:${PORT}`;
-    server = spawn('npx', ['vite', 'preview', '--port', PORT, '--strictPort'], {
-      cwd: ROOT, shell: process.platform === 'win32', stdio: 'ignore',
-    });
+    // Vite's own entry under this node, not `npx` through a shell. With
+    // a shell the pid belonged to cmd.exe and `vite preview` outlived
+    // the kill, holding port 5210 so the next run died on --strictPort.
+    server = spawn(
+      process.execPath,
+      [path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'),
+        'preview', '--port', PORT, '--strictPort'],
+      { cwd: ROOT, stdio: 'ignore' },
+    );
     if (!(await waitForServer(url))) {
-      server.kill();
+      stop(server);
       process.stdout.write('boot-smoke: the preview server never came up\n');
       process.exit(1);
     }
   }
 
+  // Whatever happens from here, the port goes back.
+  process.on('exit', () => stop(server));
   const problems = await check(url);
-  if (server) server.kill();
+  stop(server);
 
   if (problems.length) {
     process.stdout.write('boot-smoke: FAILED\n');

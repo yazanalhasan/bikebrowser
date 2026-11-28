@@ -61,6 +61,7 @@ import { dodgeHud } from '../systems/hudDodge.js';
 import { MIN_TAP_PX } from '../systems/phoneReadable.js';
 import { faceTravel } from '../../../game/assets/act1Art.js';
 import { hudReservedRects } from '../ui/safeZones.js';
+import { relativeDelta } from '../systems/tweenDelta.js';
 
 // Default world size for local scenes (viewport-scale, not overworld-scale)
 const DEFAULT_WORLD = { width: 800, height: 600 };
@@ -837,7 +838,13 @@ export default class LocalSceneBase extends Phaser.Scene {
    */
   tweenFacing(sprite, artKey, config) {
     if (!sprite) return null;
-    const dx = (config.x ?? sprite.x) - sprite.x;
+    // Phaser accepts a target as a number (x: 480), a relative string
+    // ('+=80', '-=40') or a function. Subtracting a string from a
+    // number gives NaN, faceTravel then sees neither a positive nor a
+    // negative dx and the sprite keeps whatever way it was drawn - so
+    // a '+=80' hop looked correct by luck for the sprites drawn
+    // rightwards and was silently wrong for the rest (review item 4).
+    const dx = relativeDelta(config.x, sprite.x);
     faceTravel(sprite, artKey, dx);
     return this.tweens.add({
       ...config,
@@ -963,7 +970,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       : null;
 
     // Prompt (hidden by default)
-    const prompt = this.add.text(x, y + promptOffset, '💬 Interact', {
+    const prompt = this.add.text(x, y + promptOffset, 'Interact', {
       fontSize: '12px', fontFamily: 'sans-serif', color: '#ffffff',
       backgroundColor: '#1e293b', padding: { x: 4, y: 2 },
       // Above the characters (depth 6). At depth 5 the child's own sprite

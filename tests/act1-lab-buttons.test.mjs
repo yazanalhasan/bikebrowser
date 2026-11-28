@@ -1,7 +1,7 @@
 /**
  * A lab station's buttons are never under a hint.
  *
- * The scale's RECORD button sat at depth 4 while the generic "💬 Interact"
+ * The scale's RECORD button sat at depth 4 while the generic "Interact"
  * prompt sat on the shared label layer at 65, four pixels away — so the
  * one thing the child had to press was covered by a hint telling them to
  * press something else. Plan item 0.2.
@@ -37,8 +37,8 @@ test('a station button is above every prompt on screen', () => {
 test('RECORD is drawn on that layer, not at 4', () => {
   const station = read('src/renderer/game/systems/lab/scaleStation.js');
   assert.match(station, /setDepth\(LAB_BUTTON_DEPTH\)/);
-  assert.match(station, /'✎ RECORD'[\s\S]{0,200}setDepth\(LAB_BUTTON_DEPTH \+ 1\)/);
-  assert.doesNotMatch(station, /'✎ RECORD'[\s\S]{0,200}setDepth\(5\)/);
+  assert.match(station, /'RECORD'[\s\S]{0,200}setDepth\(LAB_BUTTON_DEPTH \+ 1\)/);
+  assert.doesNotMatch(station, /'RECORD'[\s\S]{0,200}setDepth\(5\)/);
 });
 
 test('the scale stands its prompt down while RECORD is waiting', () => {

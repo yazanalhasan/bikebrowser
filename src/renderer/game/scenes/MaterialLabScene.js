@@ -780,9 +780,9 @@ export default class MaterialLabScene extends LabRigBase {
       text:
         'All three tested! Now we know which one to use. ' +
         'The data tells the story.\n\n' +
-        '🪵 Mesquite splintered.\n' +
-        '⚙️ Steel necked, then snapped.\n' +
-        '🟠 Copper stretched and stretched.\n\n' +
+        'Mesquite splintered.\n' +
+        'Steel necked, then snapped.\n' +
+        'Copper stretched and stretched.\n\n' +
         "Strength alone isn't enough — it's strength per weight that matters for a bridge.",
     };
   }
@@ -913,7 +913,7 @@ export default class MaterialLabScene extends LabRigBase {
       text: base.text +
         // First person: Mr. Chen is the speaker here, so "take it back to
         // Mr. Chen" was him talking about himself. No pronoun either.
-        "\n\n📓 Bring the data back to me - I'll want to see the numbers.",
+        "\n\n Bring the data back to me - I'll want to see the numbers.",
     };
   }
 

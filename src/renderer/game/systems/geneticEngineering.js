@@ -401,7 +401,7 @@ export function runProductionCycle(organism, cycleDuration, skillLevel = 1) {
   const explanation = `Production cycle complete (${cycleDuration} min, gen ${updatedOrganism.generation}).\n` +
     `  Population growth: ${populationFactor.toFixed(1)}x\n` +
     `  Products: ${products.map((p) => p.label).join(', ')}\n` +
-    (warnings.length > 0 ? `  ⚠️ ${warnings.join('; ')}` : '  ✅ Clean production run.');
+    (warnings.length > 0 ? `${warnings.join('; ')}` : 'Clean production run.');
 
   return { products, organism: updatedOrganism, explanation, warnings };
 }

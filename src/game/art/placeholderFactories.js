@@ -431,7 +431,7 @@ export function createGarageLeftSignPlaceholder(scene, x, y) {
   if (hasAtlasFrame(scene, NEIGHBORHOOD_ATLAS, 'sign_garage_left')) {
     c.add(scene.add.image(0, 6, NEIGHBORHOOD_ATLAS, 'sign_garage_left')
       .setOrigin(0.5, 1).setScale(0.75));
-    c.add(scene.add.text(0, -26, '← Garage', {
+    c.add(scene.add.text(0, -26, 'Back to Garage', {
       fontFamily: 'sans-serif',
       fontSize: '13px',
       fontStyle: 'bold',
@@ -445,7 +445,7 @@ export function createGarageLeftSignPlaceholder(scene, x, y) {
   g.lineStyle(2, 0xc9a76a, 0.95);
   g.strokeRoundedRect(-46, -14, 92, 28, 6);
   c.add(g);
-  c.add(scene.add.text(0, 0, '← Garage', {
+  c.add(scene.add.text(0, 0, 'Back to Garage', {
     fontFamily: 'sans-serif',
     fontSize: '13px',
     fontStyle: 'bold',

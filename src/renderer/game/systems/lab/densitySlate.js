@@ -131,9 +131,14 @@ export function createDensitySlate(scene, cfg) {
       fontSize: '13px', fontFamily: 'sans-serif', color: '#e7e9ee',
       fontStyle: 'bold',
     }).setOrigin(0, 0.5).setDepth(MODAL_TEXT_DEPTH);
-    const blank = scene.add.text(colMaterial + 118, lightestY, '_______', {
-      fontSize: '13px', fontFamily: 'monospace', color: '#fef3c7',
-    }).setOrigin(0, 0.5).setDepth(MODAL_TEXT_DEPTH);
+    // After the question, not 118px after its start. The floor pass
+    // raises 13px to 16px once the camera is zoomed out on a phone,
+    // and the question grew into the answer blank (review item 8).
+    const blank = scene.add.text(
+      lightestText.x + lightestText.width + 8, lightestY, '_______', {
+        fontSize: '13px', fontFamily: 'monospace', color: '#fef3c7',
+      },
+    ).setOrigin(0, 0.5).setDepth(MODAL_TEXT_DEPTH);
 
     let autoFillBtn = null;
     let autoFillLbl = null;
@@ -154,8 +159,18 @@ export function createDensitySlate(scene, cfg) {
         fontStyle: 'bold',
       }).setOrigin(0.5).setDepth(MODAL_CONTROL_DEPTH + 1);
       autoFillBtn.on('pointerdown', () => {
-        blank.setText(lightest.name);
+        // The short name, and shrunk if it still does not fit: the
+        // answer sits between the question and the Auto-fill button,
+        // and "Structural Steel (A36-like)" is wider than that gap.
+        blank.setText(displayName(lightest.name));
         blank.setColor('#22c55e');
+        const room = (autoFillBtn.x - autoFillBtn.width / 2 - 8) - blank.x;
+        const floorPx = Math.max(10, Math.ceil(10 / Math.max(view.zoom, 0.01)));
+        let size = parseFloat(blank.style.fontSize) || 13;
+        while (blank.width > room && size > floorPx) {
+          size -= 1;
+          blank.setFontSize(`${size}px`);
+        }
         onAutoFill(lightest.id, lightest.name);
       });
     }

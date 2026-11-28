@@ -14,12 +14,9 @@
 import { expect, test } from 'playwright/test';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
-import { bootToScene, dismissDialogs, tapAt } from './helpers/touchOnly.js';
-
-const PHONES = [
-  { name: '390x844', width: 390, height: 844 },
-  { name: '844x390-landscape', width: 844, height: 390 },
-];
+import {
+  VIEWPORTS, bootToScene, dismissDialogs, tapAt,
+} from './helpers/touchOnly.js';
 
 /**
  * Every enlarged control, with the page points at its two ends.
@@ -55,12 +52,25 @@ const PROBE = `(scene) => {
       const painted = o.type !== 'Rectangle'
         || (o.isFilled && (o.fillAlpha ?? 1) > 0.05)
         || (o.isStroked && (o.strokeAlpha ?? 1) > 0.05);
-      if (!painted) continue;
+      // An unpainted exit zone is skipped when the room gives it a
+      // sign, because the sign is what a child aims at. Desert Edge
+      // and Street Block have exits with NO sign - there the zone is
+      // the only thing to press, so it has to be checked (review
+      // item 6: ten scenes were skipping).
+      const isExit = /^exit:/.test(o.name || '');
+      const signed = isExit && (scene.children.list || []).some((t) => (
+        t.type === 'Text' && t.visible !== false
+        && Math.abs((t.x || 0) - (o.x || 0)) < 140
+        && Math.abs((t.y || 0) - (o.y || 0)) < 140));
+      if (!painted && !(isExit && !signed)) continue;
       const hit = o.input.hitArea;
       if (!hit || hit.width == null) continue;
       const dw = o.displayWidth || 0;
       const dh = o.displayHeight || 0;
-      if (hit.width <= dw + 1 && hit.height <= dh + 1) continue;  // not grown
+      // Every control a finger aims at, not only the ones that were
+      // enlarged: a control that was already big enough can still
+      // have a dead end under the HUD.
+      const grown = hit.width > dw + 1 || hit.height > dh + 1;
 
       // The object's top-left in world space, from its own bounds.
       const b = o.getBounds();
@@ -77,6 +87,9 @@ const PROBE = `(scene) => {
       // background panel sits under the back button.
       probeId += 1;
       o.__probeId = probeId;
+      scene.__probeNames = scene.__probeNames || {};
+      scene.__probeNames[probeId] = (o.name
+        || o.text || o.texture?.key || o.type).toString().slice(0, 36);
       // Does the enlarged rectangle still cover what the object
       // DRAWS? In local space the drawn area is 0..dw by 0..dh, so a
       // rect that starts at -82 has given up the right half of a
@@ -87,7 +100,13 @@ const PROBE = `(scene) => {
         && hit.y + hit.height >= dh - 0.5;
       out.push({
         id: probeId,
-        covers,
+        grown,
+        // Only a GROWN rectangle has to cover its own drawing. A
+        // control with a deliberately small hot spot is a design
+        // choice; a control that was enlarged and left its own half
+        // outside the rectangle is the regression this was written
+        // for.
+        covers: grown ? covers : true,
         hit: {
           x: Math.round(hit.x), y: Math.round(hit.y),
           w: Math.round(hit.width), h: Math.round(hit.height),
@@ -125,6 +144,14 @@ async function pressReaches(page, key, point, id) {
       scene.__hitProbeWired = true;
       scene.input.on('pointerdown', (_p, over) => {
         scene.__hitProbe = (over || []).map((o) => o.__probeId ?? 0);
+        // Who answered, by name. Phaser's input is topOnly, so this is
+        // the object on top at that point - which is what the review
+        // asked to see: "something answered" could not tell a button
+        // from the panel behind it.
+        scene.__hitNames = (over || []).map((o) => (o.__probeId
+          && scene.__probeNames?.[o.__probeId])
+          || o.name || o.text || o.texture?.key || o.type || '?')
+          .map((n) => String(n).slice(0, 28));
       });
       // Phaser hears every press on the canvas, whether or not it
       // lands on an interactive object; this records that it arrived.
@@ -132,7 +159,7 @@ async function pressReaches(page, key, point, id) {
     }
     return true;
   }, key);
-  if (!armed) return 'gone';
+  if (!armed) return { status: 'gone', names: [] };
 
   await tapAt(page, point.x, point.y);
   await page.waitForTimeout(150);
@@ -140,7 +167,7 @@ async function pressReaches(page, key, point, id) {
     const scene = window.__phaserGame.scene.getScenes(true)
       .find((s) => s.scene.key === k);
     // The press took us somewhere else, which means it was heard.
-    if (!scene) return 'left';
+    if (!scene) return { status: 'left', names: [] };
     // "Something answered", not "this exact object answered". Phaser's
     // input is topOnly by default, so a press on a control with
     // anything stacked over it reports only the top one — the slate's
@@ -148,13 +175,18 @@ async function pressReaches(page, key, point, id) {
     // failure: a point where the DOM HUD swallows the touch and the
     // game hears nothing at all. The geometry assertion above is what
     // holds each control's own hit area to its own shape.
-    return (scene.__hitProbe || []).length > 0 ? 'hit' : 'miss';
+    const ids = scene.__hitProbe || [];
+    const names = scene.__hitNames || [];
+    if (!ids.length) return { status: 'miss', names: [] };
+    return { status: ids.includes(want) ? 'hit' : 'other', names };
   }, [key, id]);
 }
 
-for (const vp of PHONES) {
+// Every viewport, not only the phones: the World Map regression that
+// started this spec was reported at a desktop size (review item 6).
+for (const vp of VIEWPORTS) {
   for (const key of SCENE_KEYS) {
-    test(`${key}: enlarged controls answer at both ends at ${vp.name}`,
+    test(`${key}: controls answer at both ends at ${vp.name}`,
       async ({ page }) => {
         await page.setViewportSize({ width: vp.width, height: vp.height });
         await bootToScene(page, key);
@@ -162,7 +194,12 @@ for (const vp of PHONES) {
 
         const controls = await enlargedControls(page, key);
         expect(controls, `${key} is running`).not.toBeNull();
-        test.skip(controls.length === 0, 'no enlarged controls in this scene');
+        // No skipping. Ten scenes used to skip here because nothing in
+        // them had been ENLARGED, which is not the same as nothing in
+        // them being pressable - the label-less exits in Desert Edge
+        // and Street Block are exactly that case.
+        expect(controls.length,
+          `${key} has something a child can press`).toBeGreaterThan(0);
 
         // First, the geometry: an enlarged hit area must still cover
         // the whole of what its object draws.
@@ -175,18 +212,28 @@ for (const vp of PHONES) {
 
         // Then the real thing: press both ends and see if the game hears.
         const dead = [];
+        const answeredByOther = [];
         for (const c of controls) {
           // Only points that are on the screen can be pressed at all.
           for (const [end, pt] of [['left', c.left], ['right', c.right]]) {
             if (pt.x < 0 || pt.y < 0 || pt.x > vp.width || pt.y > vp.height) continue;
             // eslint-disable-next-line no-await-in-loop
             const reached = await pressReaches(page, key, pt, c.id);
-            if (reached === 'miss') dead.push(`"${c.label}" ${end} end`);
+            if (reached.status === 'miss') {
+              dead.push(`"${c.label}" ${end} end: nothing in the game heard it`);
+            } else if (reached.status === 'other') {
+              // Heard, but by something else. Not a failure on its own
+              // - Phaser is topOnly and panels legitimately sit over
+              // controls - so it is recorded with the name of whatever
+              // answered, which is what the review asked for.
+              answeredByOther.push(`"${c.label}" ${end} end -> `
+                + `${reached.names.join(', ') || 'unnamed'}`);
+            }
             // A press may have opened a dialog, or taken us out of the
             // scene entirely — several of these controls are exits.
             // eslint-disable-next-line no-await-in-loop
             await dismissDialogs(page, { settle: 300 });
-            if (reached === 'left' || reached === 'gone') {
+            if (reached.status === 'left' || reached.status === 'gone') {
               // eslint-disable-next-line no-await-in-loop
               await bootToScene(page, key);
               // eslint-disable-next-line no-await-in-loop
@@ -195,7 +242,9 @@ for (const vp of PHONES) {
           }
         }
 
-        expect(dead, `${key}: enlarged controls with a dead end`).toEqual([]);
+        expect(dead, `${key}: controls with a dead end\n  `
+          + `${dead.join('\n  ')}\n  (heard by something else: `
+          + `${answeredByOther.join('; ') || 'none'})`).toEqual([]);
       });
   }
 }

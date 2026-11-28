@@ -305,8 +305,8 @@ export function simulateExpression(dna, geneId, skillLevel = 1) {
   };
 
   const explanation = `Gene expression: ${gene.label}\n` +
-    `  DNA → RNA (transcription): ${Math.round(transcriptionSuccess * 100)}% success\n` +
-    `  RNA → Protein (translation): ${Math.round(translationSuccess * 100)}% success\n` +
+    `DNA, then RNA (transcription): ${Math.round(transcriptionSuccess * 100)}% success\n` +
+    `RNA, then Protein (translation): ${Math.round(translationSuccess * 100)}% success\n` +
     `  Protein folding: ${Math.round(foldingAccuracy * 100)}% accuracy\n\n` +
     `${gene.description}\n` +
     `Function: ${gene.proteinProperties.function || 'unknown'}`;

@@ -32,6 +32,25 @@ const MAX_FONT_PX = 20;
 const MIN_FONT_CSS_PX = 12;
 
 /**
+ * The smallest font the heading may use at a given camera zoom.
+ *
+ * A world font of 13 renders at 11.1 CSS px once a 390px phone fits
+ * its design space at 0.855, which is under the owner's 12px floor —
+ * so the floor has to be divided by the zoom, not asserted against
+ * the design value. Exported because reverting that division used to
+ * fail exactly one test at one viewport; now it also fails a unit
+ * test at every zoom the game actually uses.
+ *
+ * @param {number} zoom
+ * @returns {number} font size in design pixels
+ */
+export function titleFloorPx(zoom) {
+  const z = Number(zoom);
+  if (!Number.isFinite(z) || z <= 0) return MIN_FONT_PX;
+  return Math.max(MIN_FONT_PX, Math.ceil(MIN_FONT_CSS_PX / z));
+}
+
+/**
  * Add a screen-fixed scene heading.
  *
  * @param {Phaser.Scene} scene
@@ -75,7 +94,7 @@ export function addSceneTitle(scene, text, style = {}) {
     // The floor is whichever is larger: the design minimum, or what
     // it takes to render MIN_FONT_CSS_PX after the camera's zoom.
     const zoom = scene.cameras?.main?.zoom || 1;
-    const floor = Math.max(MIN_FONT_PX, Math.ceil(MIN_FONT_CSS_PX / zoom));
+    const floor = titleFloorPx(zoom);
     let size = Math.max(MAX_FONT_PX, floor);
     label.setFontSize(`${size}px`);
     while (label.width > band && size > floor) {

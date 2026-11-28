@@ -140,7 +140,7 @@ export default class OverworldScene extends Phaser.Scene {
       // Enter prompt (hidden) OR lock hint
       let prompt;
       if (unlocked) {
-        prompt = this.add.text(x, y + this.layout.marker_prompt.y_offset, '⬆ Enter', {
+        prompt = this.add.text(x, y + this.layout.marker_prompt.y_offset, 'Enter', {
           fontSize: '13px', fontFamily: 'sans-serif',
           fontStyle: 'bold', color: '#ffffff',
           backgroundColor: '#1e40af',
@@ -216,7 +216,7 @@ export default class OverworldScene extends Phaser.Scene {
     if (audioMgr) audioMgr.transitionToScene(SCENE_KEY);
 
     // --- Scene label ---
-    this.add.text(this.layout.map_label.x, this.layout.map_label.y, '🗺️ Neighborhood Map', {
+    this.add.text(this.layout.map_label.x, this.layout.map_label.y, 'Neighborhood Map', {
       fontSize: '16px', fontFamily: 'sans-serif', color: '#78350f',
       fontStyle: 'bold', stroke: '#fef3c7', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(5);

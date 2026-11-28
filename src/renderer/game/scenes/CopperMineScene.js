@@ -76,7 +76,7 @@ export default class CopperMineScene extends BaseSubScene {
     arch.fillRoundedRect(this.layout.arch_inner.x, this.layout.arch_inner.y, this.layout.arch_inner.w, this.layout.arch_inner.h, { tl: 30, tr: 30, bl: 0, br: 0 });
     // The mine's spawn is under this sign, so at world depth the child
     // covered 83% of it on arrival (plan 0.12).
-    this.add.text(this.layout.arch_label.x, this.layout.arch_label.y, '⛏️ COPPER MINE', {
+    this.add.text(this.layout.arch_label.x, this.layout.arch_label.y, 'COPPER MINE', {
       fontSize: '14px', fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#f5e6c8', stroke: '#3d2b1f', strokeThickness: 3,
     }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
@@ -201,10 +201,10 @@ export default class CopperMineScene extends BaseSubScene {
       label: 'Load Calculation',
       question: 'A mine cart holds 200 kg max. Each copper ore chunk weighs 12.5 kg. How many chunks fit safely?',
       choices: [
+        { label: '17 chunks', correct: false },
         { label: '16 chunks', correct: true },
         { label: '15 chunks', correct: false },
         { label: '20 chunks', correct: false },
-        { label: '17 chunks', correct: false },
       ],
       explanation: '200 / 12.5 = 16 exactly. Always check the weight limit!',
       concept: 'division with decimals',
@@ -218,10 +218,10 @@ export default class CopperMineScene extends BaseSubScene {
       label: 'Depth Check',
       question: 'A dropped rock takes 2 seconds to hit the bottom. Distance = 5 × time². How deep is the shaft?',
       choices: [
-        { label: '20 meters', correct: true },
-        { label: '10 meters', correct: false },
         { label: '25 meters', correct: false },
         { label: '40 meters', correct: false },
+        { label: '20 meters', correct: true },
+        { label: '10 meters', correct: false },
       ],
       explanation: 'd = 5 × 2² = 5 × 4 = 20 meters. This approximates real gravitational freefall!',
       concept: 'exponents in physics formulas',
@@ -257,7 +257,7 @@ export default class CopperMineScene extends BaseSubScene {
       speaker: 'Zuzu',
       text:
         "Wait — this copper from the mine works as a sample for Mr. Chen's bridge test!\n\n" +
-        '🟤 Got: Copper Ore Sample',
+        'Got: Copper Ore Sample',
       choices: null,
       step: null,
     });

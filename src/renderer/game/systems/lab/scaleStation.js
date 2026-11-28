@@ -169,7 +169,7 @@ export function createScaleStation(scene, cfg) {
     const bg = scene.add.rectangle(x, ry, 86, 26, 0x16a34a)
       .setStrokeStyle(2, 0x065f46).setDepth(LAB_BUTTON_DEPTH)
       .setInteractive({ useHandCursor: true });
-    const lbl = scene.add.text(x, ry, '✎ RECORD', {
+    const lbl = scene.add.text(x, ry, 'RECORD', {
       fontSize: '11px', fontFamily: 'sans-serif', color: '#ffffff',
       fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(LAB_BUTTON_DEPTH + 1);
@@ -179,7 +179,7 @@ export function createScaleStation(scene, cfg) {
       // Replace with green check.
       recordButton.destroy();
       recordButton = null;
-      recordCheck = scene.add.text(x, ry, '✓ recorded', {
+      recordCheck = scene.add.text(x, ry, 'recorded', {
         fontSize: '11px', fontFamily: 'sans-serif', color: '#22c55e',
         fontStyle: 'bold',
       }).setOrigin(0.5).setDepth(LAB_BUTTON_DEPTH);

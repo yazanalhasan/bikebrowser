@@ -92,7 +92,7 @@ export default class Npc {
     }).setOrigin(0.5);
 
     // Floating interaction prompt (above head, hidden by default)
-    this.prompt = scene.add.text(config.x, config.y - 46, '💬 Talk', {
+    this.prompt = scene.add.text(config.x, config.y - 46, 'Talk', {
       fontSize: '14px',
       fontFamily: 'sans-serif',
       color: '#ffffff',

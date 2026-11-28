@@ -187,7 +187,7 @@ export default class MountainScene extends LocalSceneBase {
           audioMgr?.playSfx('item_pickup');
           this.registry.set('dialogEvent', {
             speaker: 'Zuzu',
-            text: "Copper ore! The greenish-brown vein is unmistakable.\n\n🟤 Got: Copper Ore Sample\n\nCopper is Arizona's signature metal — high conductivity, soft enough to shape.",
+            text: "Copper ore! The greenish-brown vein is unmistakable.\n\n Got: Copper Ore Sample\n\nCopper is Arizona's signature metal — high conductivity, soft enough to shape.",
             choices: null, step: null,
           });
           return;

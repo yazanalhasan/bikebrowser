@@ -1,5 +1,12 @@
 import { DEPTHS, LABEL_STYLE, PALETTE } from '../art/artConfig.js';
 
+/**
+ * The screen band the scene heading and the HUD's top-left block own,
+ * in screen pixels. Measured on the running HUD: Home and Back are 44
+ * tall from y=8, and the heading sits at y<=46.
+ */
+const TOP_BAND_PX = 54;
+
 export class WorldLabel {
   constructor(scene, x, y, text, options = {}) {
     this.scene = scene;
@@ -154,6 +161,7 @@ export class WorldLabel {
     }
 
     this._updateScale();
+    this._dodgeTopBand();
 
     const zoom = this.scene.cameras?.main?.zoom || 1;
     const zoomVisible = zoom >= this.minZoom;
@@ -185,6 +193,42 @@ export class WorldLabel {
     const next = alpha + (targetAlpha - alpha) * 0.18;
     this.container.setAlpha(next);
     this.container.setVisible(next > 0.01);
+  }
+
+  /**
+   * Keep the label out of the scene-heading band across the top.
+   *
+   * The heading is screen-fixed Phaser text and the HUD above it is
+   * DOM, so no depth reaches past either: a world label that projects
+   * into the top 48 screen pixels is simply unreadable. On the
+   * mountain at 667x375 the "Freezing Altitude" hazard sits at world
+   * y 100 and its caption landed on "Mountain Trail" (review item 12).
+   *
+   * Vertical, not horizontal: the heading spans nearly the whole
+   * width, so sliding sideways has nowhere to go. The authored
+   * position is kept and the shift recomputed every frame, so the
+   * label drops back the moment the camera moves it out of the band.
+   */
+  _dodgeTopBand() {
+    const cam = this.scene.cameras?.main;
+    if (!cam || !this.container) return;
+
+    // A following label is repositioned from its target every frame,
+    // so this frame's y IS the authored one. A static label is not,
+    // so its home has to be remembered or the shift accumulates.
+    const following = this.target?.x !== undefined && this.target?.active !== false;
+    if (!following && this._bandHomeY == null) this._bandHomeY = this.container.y;
+    const home = following ? this.container.y : this._bandHomeY;
+
+    const zoom = cam.zoom || 1;
+    const oy = cam.height / 2;
+    const sfy = this.container.scrollFactorY ?? 1;
+    const halfH = ((this.text?.height || 12) * Math.abs(this.container.scaleY || 1)) / 2;
+    const toScreenY = (wy) => (wy - cam.scrollY * sfy - oy) * zoom + oy;
+
+    const top = toScreenY(home - halfH);
+    const shift = top < TOP_BAND_PX ? (TOP_BAND_PX - top) / zoom : 0;
+    this.container.setY(home + shift);
   }
 
   destroy() {

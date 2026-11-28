@@ -1868,7 +1868,7 @@ export default function GameContainer() {
               ...s,
               zuzubucks: s.zuzubucks - cost,
               upgrades: [...(s.upgrades || []), itemId],
-              journal: [...s.journal, `🏪 Purchased: ${itemId} for ${cost} Zuzubucks`],
+              journal: [...s.journal, `Purchased: ${itemId} for ${cost} Zuzubucks`],
             };
             game.registry.set('gameState', updated);
             saveGame(updated);
@@ -2144,8 +2144,8 @@ export default function GameContainer() {
                         game.registry.set('mcpAlert', {
                           id: 'physics_answer',
                           message: result.correct
-                            ? `✅ Correct! ${result.explanation} (+${result.xpGained} XP)`
-                            : `❌ Not quite. ${result.explanation}`,
+                            ? `Correct! ${result.explanation} (+${result.xpGained} XP)`
+                            : `Not quite. ${result.explanation}`,
                           severity: result.correct ? 'info' : 'warning',
                         });
                         if (result.correct) audio?.playSfx('ui_success');
@@ -2455,38 +2455,38 @@ function CraftingPanel({ state, craftResult, onCraft, onClose }) {
 
 function getAlertTitle(id) {
   const titles = {
-    ai_hint: '💡 Hint',
-    ai_failure: '⚠️ Failure Analysis',
-    ai_quest: '📋 Quest',
-    ai_language: '🗣️ Language',
-    low_health: '❤️ Health',
-    dehydration: '💧 Hydration',
-    toxicity: '☠️ Toxicity',
-    forage_hint: '🌿 Forage',
-    heat_warning: '🌡️ Heat',
-    dynamic_quest: '📜 New Quest',
-    obstacle_hint: '🧩 Obstacle',
-    craft_success: '⚗️ Crafted',
+    ai_hint: 'Hint',
+    ai_failure: 'Failure Analysis',
+    ai_quest: 'Quest',
+    ai_language: 'Language',
+    low_health: 'Health',
+    dehydration: 'Hydration',
+    toxicity: 'Toxicity',
+    forage_hint: 'Forage',
+    heat_warning: 'Heat',
+    dynamic_quest: 'New Quest',
+    obstacle_hint: 'Obstacle',
+    craft_success: 'Crafted',
   };
   if (titles[id]) return titles[id];
 
   // Ids built from a quest or challenge name reached the feed raw
   // ("bridge_collapse"). Match the family, never print the id.
   const byPrefix = [
-    ['side_quest_complete_', '🏅 Side quest done'],
-    ['side_quest_fail_', '🧩 Not yet'],
-    ['side_quest_', '📜 Side quest'],
-    ['challenge_fail_', '🧩 Try again'],
-    ['challenge_', '🧠 Challenge'],
-    ['craft_blocked_', '⚗️ Crafting'],
-    ['dialog_hint_', '💡 Hint'],
-    ['sub_scene_arrival', '🧭 Arrived'],
+    ['side_quest_complete_', 'Side quest done'],
+    ['side_quest_fail_', 'Not yet'],
+    ['side_quest_', 'Side quest'],
+    ['challenge_fail_', 'Try again'],
+    ['challenge_', 'Challenge'],
+    ['craft_blocked_', 'Crafting'],
+    ['dialog_hint_', 'Hint'],
+    ['sub_scene_arrival', 'Arrived'],
   ];
   for (const [prefix, title] of byPrefix) {
     if (id.startsWith(prefix)) return title;
   }
 
-  return '🧠 Assistant';
+  return 'Assistant';
 }
 
 // ---------------------------------------------------------------------------
@@ -2784,7 +2784,7 @@ function AudioSettingsPanel({ settings, onChangeSetting, onClose }) {
             ? 'bg-red-100 text-red-600 border border-red-200'
             : 'bg-green-100 text-green-700 border border-green-200'}`}
       >
-        {settings.masterMute ? '🔇 Sound OFF' : '🔊 Sound ON'}
+        {settings.masterMute ? 'Sound OFF' : 'Sound ON'}
       </button>
 
       {sliderRow('Music', '🎵', 'musicVolume', 'musicMute')}
@@ -2822,7 +2822,7 @@ function GameSettingsPanel({ state, speechOn, onChangeSetting, onClose }) {
             ? 'bg-green-100 text-green-700 border border-green-200'
             : 'bg-red-100 text-red-600 border border-red-200'}`}
       >
-        {gs.speechEnabled !== false ? '🗣️ NPC Voice ON' : '🔇 NPC Voice OFF'}
+        {gs.speechEnabled !== false ? 'NPC Voice ON' : 'NPC Voice OFF'}
       </button>
 
       {/* Auto-speak toggle */}

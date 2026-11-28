@@ -83,7 +83,7 @@ export function stampAct1(state) {
   }
   const journal = state?.journal || [];
   const line = report.complete
-    ? '🗺️ Wider map unlocked. The bike, the bridge, and your neighbors opened the road beyond the desert.'
+    ? 'Wider map unlocked. The bike, the bridge, and your neighbors opened the road beyond the desert.'
     : null;
   return {
     ...state,

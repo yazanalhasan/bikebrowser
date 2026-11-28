@@ -689,7 +689,7 @@ export default class StreetBlockScene extends LocalSceneBase {
     gfx.fillRoundedRect(x - 112, y - 21, 224, 42, 10);
     gfx.lineStyle(3, 0x9fb64c, 0.95);
     gfx.strokeRoundedRect(x - 112, y - 21, 224, 42, 10);
-    this.add.text(x, y, 'Neighborhood ↑', {
+    this.add.text(x, y, 'Neighborhood', {
       fontFamily: 'sans-serif',
       fontSize: '18px',
       fontStyle: 'bold',

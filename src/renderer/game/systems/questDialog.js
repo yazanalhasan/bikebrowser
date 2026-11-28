@@ -14,6 +14,7 @@
  */
 
 import { interpolateStepText } from './questTemplating.js';
+import { shownChoices } from './quiz/quizOrder.js';
 
 export const NARRATOR = "Zuzu's notebook";
 
@@ -74,7 +75,10 @@ export function dialogForStep(step, state, giverName, options = {}) {
     return {
       speaker: 'Zuzu (thinking)',
       text,
-      choices: step.choices || null,
+      // Shuffled, seeded per child and question. The scorer reads the
+      // index back into this same array (orderFor is memoised), so a
+      // correct answer in third place still scores correct.
+      choices: step.choices ? shownChoices(step) : null,
       step,
       questId: state?.activeQuest?.id ?? null,
     };
