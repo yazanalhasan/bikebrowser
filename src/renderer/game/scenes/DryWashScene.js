@@ -37,6 +37,7 @@ import {
 import { loadLayout } from '../utils/loadLayout.js';
 import { transitionTo } from '../systems/sceneTransition.js';
 import { addDryWashBackdrop } from '../systems/parallax.js';
+import { bakeGround, hashSeed } from '../systems/groundBake.js';
 import {
   describeLoadTest, runLoadTest, sagPixels,
 } from '../systems/construction/loadTest.js';
@@ -79,6 +80,23 @@ const LIVING_BASIN_CROSS_MS = 650;
  * times as long to watch, and the plank dip follows the bike's x so
  * it slows down with him.
  */
+/**
+ * Seeded PRNG for the scene's own layout work.
+ *
+ * The wash channel used `Math.random`, so the ground looked different
+ * on every visit and no test could assert anything about it.
+ */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a += 0x6D2B79F5;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export const RIDE_MS = 7000;
 
 export default class DryWashScene extends LocalSceneBase {
@@ -167,10 +185,26 @@ export default class DryWashScene extends LocalSceneBase {
     // Four painted layers now, back to front, at the brief's scroll
     // factors (0.10 / 0.25 / 0.50 / 0.75). One Image each, no tiling.
     this._backdrop = addDryWashBackdrop(this);
-    // ── Far-side ground — the bank texture reads as "across the wash" ──
+    // ── The playable ground, baked once (brief section 4) ──
+    //
+    // One 82x92 tile repeated as a tileSprite, with a puddle and a
+    // grass tuft painted into it, is what was here: the same puddle
+    // eleven times across the screen, and dark lines along every tile
+    // boundary whenever the camera zoom was not a whole number.
+    //
+    // Eight wrap-safe variants now, placed by a seeded plan and baked
+    // into ONE texture at integer pixels. Nothing tiles at runtime.
     {
       const o = this.layout.ground_far;
-      this.addGroundTexture(ART.drywash_bank, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
+      const area = {
+        x: o.x - o.w / 2, y: o.y - o.h / 2, w: o.w, h: o.h,
+      };
+      const baked = bakeGround(this, area, { art: ART, depth: 0 });
+      if (!baked) {
+        // The tiles are not loaded: fall back to the old bank
+        // texture rather than leaving a hole in the world.
+        this.addGroundTexture(ART.drywash_bank, area.x, area.y, area.w, area.h);
+      }
     }
 
     // ── Wash channel (jagged tan-brown arroyo at y≈400) ──
@@ -249,31 +283,37 @@ export default class DryWashScene extends LocalSceneBase {
     // Darker shading at the very bottom
     g.fillStyle(0x6b4d2a, 1);
     g.fillRect(0, washY + 10, width, washHalf - 10);
-    // Jagged top edge
-    g.fillStyle(0xc8a274, 1);
-    let x = 0;
-    while (x < width) {
-      const dx = 18 + Math.floor(Math.random() * 14);
-      const dy = -4 - Math.floor(Math.random() * 8);
-      g.fillTriangle(x, washY - washHalf, x + dx, washY - washHalf, x + dx / 2, washY - washHalf + dy);
-      x += dx;
-    }
-    // Jagged bottom edge
-    x = 0;
-    while (x < width) {
-      const dx = 22 + Math.floor(Math.random() * 16);
-      const dy = 4 + Math.floor(Math.random() * 6);
-      g.fillStyle(0xb89368, 1);
-      g.fillTriangle(x, washY + washHalf, x + dx, washY + washHalf, x + dx / 2, washY + washHalf + dy);
-      x += dx;
-    }
-    // Pebbles on the wash floor
+    // The sand-to-mud edge. It was a row of triangles sized by
+    // `Math.random`: a sawtooth with a visible period, different on
+    // every visit, and untestable. It is a seeded pixel-stepped noise
+    // path now — 1-3 px steps, 6-14 px of amplitude, the same every
+    // time (brief section 4.2).
+    const edge = (seed, baseY, amp, colour) => {
+      const rand = mulberry32(hashSeed(`drywash_edge_${seed}`));
+      g.fillStyle(colour, 1);
+      let prev = baseY;
+      for (let px = 0; px <= width; px += 2) {
+        // A small step from the last height, clamped to the band:
+        // steps rather than teeth, so there is no period to see.
+        const step = Math.round((rand() - 0.5) * 6);
+        const next = Math.max(baseY - amp, Math.min(baseY + amp, prev + step));
+        const top = Math.min(prev, next);
+        const bottom = Math.max(prev, next);
+        g.fillRect(px, top, 2, Math.max(1, bottom - top) + 2);
+        prev = next;
+      }
+    };
+    edge('top', washY - washHalf, 10, 0xc8a274);
+    edge('bottom', washY + washHalf, 8, 0xb89368);
+
+    // Pebbles on the wash floor, seeded for the same reason.
+    const pebbleRand = mulberry32(hashSeed('drywash_floor_pebbles'));
     const pebbles = this.add.graphics();
-    pebbles.fillStyle(0x4a3520, 0.6);
-    for (let i = 0; i < 28; i++) {
-      const px = 20 + Math.random() * (width - 40);
-      const py = washY - 18 + Math.random() * 50;
-      pebbles.fillCircle(px, py, 2 + Math.random() * 2);
+    pebbles.fillStyle(0x7a5a3a, 0.55);
+    for (let i = 0; i < 28; i += 1) {
+      const px = 20 + pebbleRand() * (width - 40);
+      const py = washY - 18 + pebbleRand() * 50;
+      pebbles.fillCircle(px, py, 2 + pebbleRand() * 2);
     }
   }
 

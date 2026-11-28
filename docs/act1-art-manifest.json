@@ -928,6 +928,40 @@
       }
     },
     {
+      "slot": "drywash_cracks_1",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_cracks_1.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
+      "slot": "drywash_cracks_2",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_cracks_2.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
       "slot": "drywash_flat",
       "target_repo_path": "public/assets/game/act1/backdrop/drywash_flat.png",
       "origin": "generated",
@@ -1085,6 +1119,108 @@
         "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
         "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
+      }
+    },
+    {
+      "slot": "drywash_pebbles_1",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_pebbles_1.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
+      "slot": "drywash_pebbles_2",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_pebbles_2.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
+      "slot": "drywash_plain_1",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_plain_1.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
+      "slot": "drywash_plain_2",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_plain_2.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
+      "slot": "drywash_plain_3",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_plain_3.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
+      }
+    },
+    {
+      "slot": "drywash_plain_4",
+      "target_repo_path": "public/assets/game/act1/ground/drywash_plain_4.png",
+      "origin": "authored",
+      "source": "scripts/art/author_drywash_ground.py",
+      "kind": "ground_tile",
+      "anchor": "tile",
+      "scenes": "DryWash",
+      "size": [
+        64,
+        64
+      ],
+      "qa": {
+        "score": 4,
+        "notes": "periodic value noise so the tile wraps exactly; the outer 3 pixels are shared by all eight variants and blended into each interior, so no join is visible; warm Sonoran ramp measured against the brief: mean luma 158, std 8.5, p5 143, hue 32 deg, sat 0.45"
       }
     },
     {

@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":240};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":248};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -46,6 +46,14 @@ export const ACT1_ART = Object.freeze({
   "act1.challenges.thermometer": Object.freeze({ key: "act1.challenges.thermometer", path: "assets/game/act1/challenges/thermometer.png", anchor: "icon", width: 36, height: 64, slot: "ch_heat_math" }),
   "act1.challenges.water_math": Object.freeze({ key: "act1.challenges.water_math", path: "assets/game/act1/challenges/water_math.png", anchor: "icon", width: 54, height: 64, slot: "ch_water_math" }),
   "act1.fx.sparkle": Object.freeze({ key: "act1.fx.sparkle", path: "assets/game/act1/fx/sparkle.png", anchor: "icon", width: 23, height: 24, slot: "sparkle" }),
+  "act1.ground.drywash_cracks_1": Object.freeze({ key: "act1.ground.drywash_cracks_1", path: "assets/game/act1/ground/drywash_cracks_1.png", anchor: "icon", width: 64, height: 64, slot: "drywash_cracks_1" }),
+  "act1.ground.drywash_cracks_2": Object.freeze({ key: "act1.ground.drywash_cracks_2", path: "assets/game/act1/ground/drywash_cracks_2.png", anchor: "icon", width: 64, height: 64, slot: "drywash_cracks_2" }),
+  "act1.ground.drywash_pebbles_1": Object.freeze({ key: "act1.ground.drywash_pebbles_1", path: "assets/game/act1/ground/drywash_pebbles_1.png", anchor: "icon", width: 64, height: 64, slot: "drywash_pebbles_1" }),
+  "act1.ground.drywash_pebbles_2": Object.freeze({ key: "act1.ground.drywash_pebbles_2", path: "assets/game/act1/ground/drywash_pebbles_2.png", anchor: "icon", width: 64, height: 64, slot: "drywash_pebbles_2" }),
+  "act1.ground.drywash_plain_1": Object.freeze({ key: "act1.ground.drywash_plain_1", path: "assets/game/act1/ground/drywash_plain_1.png", anchor: "icon", width: 64, height: 64, slot: "drywash_plain_1" }),
+  "act1.ground.drywash_plain_2": Object.freeze({ key: "act1.ground.drywash_plain_2", path: "assets/game/act1/ground/drywash_plain_2.png", anchor: "icon", width: 64, height: 64, slot: "drywash_plain_2" }),
+  "act1.ground.drywash_plain_3": Object.freeze({ key: "act1.ground.drywash_plain_3", path: "assets/game/act1/ground/drywash_plain_3.png", anchor: "icon", width: 64, height: 64, slot: "drywash_plain_3" }),
+  "act1.ground.drywash_plain_4": Object.freeze({ key: "act1.ground.drywash_plain_4", path: "assets/game/act1/ground/drywash_plain_4.png", anchor: "icon", width: 64, height: 64, slot: "drywash_plain_4" }),
   "act1.grounds.communitypool_deck": Object.freeze({ key: "act1.grounds.communitypool_deck", path: "assets/game/act1/grounds/communitypool_deck.png", anchor: "tile", width: 256, height: 256, slot: "communitypool_deck" }),
   "act1.grounds.communitypool_pool_water": Object.freeze({ key: "act1.grounds.communitypool_pool_water", path: "assets/game/act1/grounds/communitypool_pool_water.png", anchor: "tile", width: 256, height: 256, slot: "communitypool_pool_water" }),
   "act1.grounds.coppermine_floor": Object.freeze({ key: "act1.grounds.coppermine_floor", path: "assets/game/act1/grounds/coppermine_floor.png", anchor: "tile", width: 96, height: 96, slot: "coppermine_floor" }),
@@ -265,10 +273,18 @@ export const ART = Object.freeze({
   "dogpark_grass": "act1.grounds.dogpark_grass",
   "dogpark_path": "act1.grounds.dogpark_path",
   "drywash_bank": "act1.grounds.drywash_bank",
+  "drywash_cracks_1": "act1.ground.drywash_cracks_1",
+  "drywash_cracks_2": "act1.ground.drywash_cracks_2",
   "drywash_flat": "act1.backdrop.drywash_flat",
   "drywash_foothills": "act1.backdrop.drywash_foothills",
   "drywash_ground": "act1.grounds.drywash_ground",
   "drywash_peaks": "act1.backdrop.drywash_peaks",
+  "drywash_pebbles_1": "act1.ground.drywash_pebbles_1",
+  "drywash_pebbles_2": "act1.ground.drywash_pebbles_2",
+  "drywash_plain_1": "act1.ground.drywash_plain_1",
+  "drywash_plain_2": "act1.ground.drywash_plain_2",
+  "drywash_plain_3": "act1.ground.drywash_plain_3",
+  "drywash_plain_4": "act1.ground.drywash_plain_4",
   "drywash_sky": "act1.backdrop.drywash_sky",
   "ecology_agave": "ecology.plant.agave",
   "ecology_barrel_cactus": "ecology.plant.barrel_cactus",
