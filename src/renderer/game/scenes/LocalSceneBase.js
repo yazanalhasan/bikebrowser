@@ -482,11 +482,14 @@ export default class LocalSceneBase extends Phaser.Scene {
   }
 
   update(_time, delta) {
-    // Labels step out from under the HUD's rail, d-pad and chat button:
-    // nothing in Phaser can draw above the page, so they move instead
-    // (plan 0.12).
-    dodgeHud(this);
-    if (!this.player) return;
+    // The dodge runs at the END of the tick now, not the start.
+    //
+    // A name tag is repositioned from its character every frame by
+    // that character's own update, so dodging first and moving the
+    // player second undid the dodge before it was ever drawn —
+    // "Zuzu" sat 100% under the Talk-or-use button at 844x390 while
+    // the dodge ran faithfully every frame.
+    if (!this.player) { dodgeHud(this); return; }
     // Skip the whole tick if the player's sprite was torn down by a
     // pause/unmount race — entities downstream (NPCs, MCP, save) all
     // read this.player.sprite and would crash on a destroyed body.
@@ -551,6 +554,12 @@ export default class LocalSceneBase extends Phaser.Scene {
 
     // Subclass update
     this.onUpdate(delta);
+
+    // Last, after every character has placed its own name tag:
+    // labels step out from under the HUD's rail, d-pad and chat
+    // button, because nothing in Phaser can draw above the page
+    // (plan 0.12).
+    dodgeHud(this);
   }
 
   // ---------------------------------------------------------------------------

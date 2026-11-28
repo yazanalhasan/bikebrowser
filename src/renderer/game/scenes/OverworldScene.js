@@ -32,6 +32,7 @@ import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
   WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, HUD_RAIL_WIDTH, underHudRail,
 } from '../systems/labelLayout.js';
+import { dodgeHud } from '../systems/hudDodge.js';
 
 const SCENE_KEY = 'OverworldScene';
 
@@ -219,7 +220,10 @@ export default class OverworldScene extends Phaser.Scene {
     this.add.text(this.layout.map_label.x, this.layout.map_label.y, 'Neighborhood Map', {
       fontSize: '16px', fontFamily: 'sans-serif', color: '#78350f',
       fontStyle: 'bold', stroke: '#fef3c7', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(5);
+      // The sign band, so the shared HUD dodge moves it: at depth 5
+      // it was outside the band and sat 19% under the Move-down
+      // button at 844x390.
+    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
 
     // --- MCP ---
     this.mcp = new MCPSystem(this);
@@ -293,6 +297,9 @@ export default class OverworldScene extends Phaser.Scene {
 
   _updateMarkerProximity() {
     this._dodgeHudRail();
+    // The shared dodge as well: _dodgeHudRail only knows about the
+    // right-hand icon rail, and the map label was under the d-pad.
+    dodgeHud(this);
     const px = this.player.sprite.x;
     const py = this.player.sprite.y;
 

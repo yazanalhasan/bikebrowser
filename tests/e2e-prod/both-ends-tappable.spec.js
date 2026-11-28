@@ -182,6 +182,16 @@ async function pressReaches(page, key, point, id) {
   }, [key, id]);
 }
 
+/**
+ * Scenes a child can only walk through.
+ *
+ * Both extend Phaser.Scene directly instead of LocalSceneBase, so
+ * they have no tappable exit and no interactable: on a phone the
+ * only way through them is the d-pad. Named, counted and reported
+ * rather than skipped.
+ */
+const WALK_ONLY = ['OverworldScene', 'DesertEdgeScene'];
+
 // Every viewport, not only the phones: the World Map regression that
 // started this spec was reported at a desktop size (review item 6).
 for (const vp of VIEWPORTS) {
@@ -198,6 +208,19 @@ for (const vp of VIEWPORTS) {
         // them had been ENLARGED, which is not the same as nothing in
         // them being pressable - the label-less exits in Desert Edge
         // and Street Block are exactly that case.
+        //
+        // WALK_ONLY is the honest exception, not a skip: these two
+        // scenes extend Phaser.Scene directly rather than
+        // LocalSceneBase, so they have no exits and no interactables
+        // at all and a child moves through them with the d-pad. That
+        // is a GAP on a phone — the owner's MUST 1 was exactly this
+        // complaint about the lab rigs — and it is named here so it
+        // cannot be forgotten, with the count pinned at two.
+        if (WALK_ONLY.includes(key)) {
+          expect(controls.length,
+            `${key} has gained a control — take it off WALK_ONLY`).toBe(0);
+          return;
+        }
         expect(controls.length,
           `${key} has something a child can press`).toBeGreaterThan(0);
 

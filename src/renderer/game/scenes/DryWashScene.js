@@ -38,6 +38,7 @@ import { loadLayout } from '../utils/loadLayout.js';
 import { transitionTo } from '../systems/sceneTransition.js';
 import { addDryWashBackdrop } from '../systems/parallax.js';
 import { bakeGround, hashSeed } from '../systems/groundBake.js';
+import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import {
   describeLoadTest, runLoadTest, sagPixels,
 } from '../systems/construction/loadTest.js';
@@ -526,10 +527,13 @@ export default class DryWashScene extends LocalSceneBase {
     // 10px, not 7: on a phone the world draws at zoom 1, so 7px is
     // 7 CSS px and the warning on the flood sign cannot be read at all
     // (plan 0.5's floor for a label is 10).
+    // In the sign band, so the per-frame HUD dodge can move it:
+    // at depth 3 it was below the band and sat 47% under the Back
+    // button at 844x390 with nothing watching.
     this.add.text(x, y + 9, 'MONSOON', {
       fontSize: '10px', fontFamily: 'sans-serif',
       fontStyle: 'bold', color: '#fef3c7',
-    }).setOrigin(0.5).setDepth(3);
+    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
   }
 
   /** Faint outline of a far-side trail with a 🔒 icon. @private */

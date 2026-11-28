@@ -2686,7 +2686,9 @@ function VirtualJoystick({ onMove, onAction }) {
   const vectorRef = useRef({ x: 0, y: 0 });
   const btnClass =
     'bg-white/60 backdrop-blur-sm rounded-xl shadow flex items-center justify-center text-lg sm:text-xl ' +
-    'select-none w-12 h-12 cursor-pointer ' +
+    // pointer-events-auto, because the grid around these is now
+    // pointer-events-none so its empty cells stop swallowing taps.
+    'select-none w-12 h-12 cursor-pointer pointer-events-auto ' +
     'transition-all duration-75 active:scale-90 active:bg-blue-300/80 hover:bg-white/80';
 
   const tap = (x, y) => {
@@ -2729,8 +2731,14 @@ function VirtualJoystick({ onMove, onAction }) {
     </button>
   );
 
+  // pointer-events-none on the GRID, auto on each button. The four
+  // empty cells of this 3x3 are bare divs, and with the grid taking
+  // pointer events they swallowed every tap landing in the corners of
+  // a 156x152 block over the canvas — which is why the left end of
+  // "Return to Map" was dead in Desert Foraging and Salt River, and
+  // "Go Outside" and "Leave Pool" at 375x667.
   return (
-    <div className="absolute bottom-3 left-3 z-20 grid grid-cols-3 gap-1" style={{ width: '156px', paddingBottom: 'env(safe-area-inset-bottom)', paddingLeft: 'env(safe-area-inset-left)' }}>
+    <div className="absolute bottom-3 left-3 z-20 grid grid-cols-3 gap-1 pointer-events-none" style={{ width: '156px', paddingBottom: 'env(safe-area-inset-bottom)', paddingLeft: 'env(safe-area-inset-left)' }}>
       <div />
       {controlButton('⬆', 0, -1)}
       <div />
