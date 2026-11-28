@@ -1,0 +1,101 @@
+/**
+ * No chroma-key residue on the edge of any sprite.
+ *
+ * Review MUST 20: "about 880 dark-magenta pixels remain in the atlas.
+ * Remove them without touching intentional purple."
+ *
+ * Measuring it first changed what the fix should be. 1066 pixels in
+ * the art match a magenta-ish test, and they fall into two groups
+ * that do not look alike at all:
+ *
+ *   lina_idle.png        267 magenta-ish, 2 of them touching transparency
+ *   lina_walk.png        383 magenta-ish, 2 touching transparency
+ *   crystal_cluster.png  184 magenta-ish, 3 touching transparency
+ *   beaker.png            85 magenta-ish, 69 touching transparency
+ *   zuzu_bike.png         80 magenta-ish, 77 touching transparency
+ *
+ * Key residue sits on the silhouette, because that is where the
+ * background was. Drawn purple sits inside the shape — and rendering
+ * those pixels bright green showed exactly what they are: Lina's
+ * shorts and a purple crystal. The ~880 in the review is very close
+ * to the 863 interior pixels, so the count was almost certainly
+ * counting the shorts and the crystal.
+ *
+ * So the rule is about the EDGE, which is the only place residue can
+ * be, and the only place a global magenta filter would have been
+ * safe. scripts/art/dekey_fringe.py removed 202 of 203 fringe pixels
+ * by replacing each with the colour of its own neighbours.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { PNG } from 'pngjs';
+
+const root = new URL('../', import.meta.url);
+
+/** One pixel that cannot be resolved: it has no non-magenta neighbour. */
+const KNOWN_FRINGE = 1;
+
+function pngFiles(dir, out = []) {
+  for (const name of readdirSync(new URL(dir, root))) {
+    const rel = `${dir}${name}`;
+    if (statSync(new URL(rel, root)).isDirectory()) pngFiles(`${rel}/`, out);
+    else if (name.endsWith('.png')) out.push(rel);
+  }
+  return out;
+}
+
+const isKeyish = (r, g, b) => r > 120 && b > 120 && g < r - 40 && g < b - 40;
+
+test('no magenta fringe survives on any sprite edge', () => {
+  const files = [
+    ...pngFiles('public/assets/game/atlases/'),
+    ...pngFiles('public/assets/game/act1/'),
+  ];
+  assert.ok(files.length > 50, `only ${files.length} png files found to check`);
+
+  const offenders = [];
+  let fringe = 0;
+  for (const rel of files) {
+    const img = PNG.sync.read(readFileSync(new URL(rel, root)));
+    const { width: w, height: h, data } = img;
+    const at = (x, y) => (y * w + x) * 4;
+    let here = 0;
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const i = at(x, y);
+        if (data[i + 3] <= 20) continue;
+        if (!isKeyish(data[i], data[i + 1], data[i + 2])) continue;
+        let touchesGap = false;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1],
+          [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          if (data[at(nx, ny) + 3] <= 20) { touchesGap = true; break; }
+        }
+        if (touchesGap) here += 1;
+      }
+    }
+    if (here) offenders.push(`${rel}: ${here}`);
+    fringe += here;
+  }
+
+  assert.ok(fringe <= KNOWN_FRINGE,
+    `${fringe} magenta fringe pixels on sprite edges (was 203, allowed `
+    + `${KNOWN_FRINGE}): ${offenders.join(', ')}`);
+  if (fringe < KNOWN_FRINGE) {
+    assert.fail(`${fringe} fringe pixels now — lower KNOWN_FRINGE to hold it`);
+  }
+});
+
+test('the de-key script only ever touches the edge', () => {
+  // The protection for Lina's shorts and the crystal is that the
+  // script requires adjacency to transparency. If that condition is
+  // ever dropped, 856 drawn-purple pixels go with it.
+  const src = readFileSync(new URL('scripts/art/dekey_fringe.py', root), 'utf8');
+  assert.match(src, /touches_gap = any\(n\[3\] <= 20 for n in neighbours/,
+    'the edge condition is what keeps drawn purple safe');
+  assert.match(src, /if touches_gap:\s*\n\s*residue\.append/,
+    'only edge pixels may be treated as residue');
+});
