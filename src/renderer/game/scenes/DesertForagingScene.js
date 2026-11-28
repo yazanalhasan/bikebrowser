@@ -12,6 +12,7 @@ import { loadLayout } from '../utils/loadLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { faceTravel } from '../../../game/assets/act1Art.js';
 
 const SCENE_KEY = 'DesertForagingScene';
 
@@ -72,6 +73,7 @@ export default class DesertForagingScene extends BaseSubScene {
     });
 
     const hawk = this.addProp(ART.hawk, this.layout.hawk.x, this.layout.hawk.y, { maxPx: 54, depth: 6, alpha: 0.85, anchor: 'icon' });
+    faceTravel(hawk, ART.hawk, 900 - hawk.x);
     this.tweens.add({
       targets: hawk, x: 900, y: 60, duration: 8000,
       yoyo: true, repeat: -1, ease: 'Sine.easeInOut',

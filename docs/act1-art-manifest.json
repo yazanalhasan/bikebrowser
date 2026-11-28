@@ -119,7 +119,8 @@
       },
       "provenance": {
         "recut": "Re-cut nearest-neighbour to its display size on 2026-11-28 so nothing scales it at runtime, and so the animals are sized against each other (plan 2.6 row k)."
-      }
+      },
+      "facing": "right"
     },
     {
       "slot": "scavenge_spot",
@@ -1037,7 +1038,8 @@
       "qa": {
         "score": 4,
         "notes": "single fish isolated from multi-fish output (strict largest component)"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "heron",
@@ -1056,7 +1058,8 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "frog",
@@ -1075,7 +1078,8 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "algae",
@@ -4990,7 +4994,8 @@
         "source": "public/assets/ecology/animals/rabbit.png (128x128 canvas)",
         "why": "All three were drawn at a flat displayHeight of 52 from a 128px canvas, so a jackrabbit and a coyote were the same height on screen and every one of them was resampled at runtime. Cut to their own sizes against an 84px adult so the scene draws them 1:1 (plan 2.6 row k).",
         "date": "2026-11-28"
-      }
+      },
+      "facing": "right"
     },
     {
       "slot": "javelina",
@@ -5011,7 +5016,8 @@
         "source": "public/assets/ecology/animals/javelina.png (128x128 canvas)",
         "why": "All three were drawn at a flat displayHeight of 52 from a 128px canvas, so a jackrabbit and a coyote were the same height on screen and every one of them was resampled at runtime. Cut to their own sizes against an 84px adult so the scene draws them 1:1 (plan 2.6 row k).",
         "date": "2026-11-28"
-      }
+      },
+      "facing": "right"
     },
     {
       "slot": "coyote",

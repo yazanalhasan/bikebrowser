@@ -205,6 +205,11 @@ test('nothing flips a sprite by direction without asking the art', () => {
       // A fixed true/false is a deliberate mirror of one drawing, not
       // a direction rule — that is fine.
       if (/^\s*(true|false)\s*$/.test(arg)) continue;
+      // The review's own mutation: setFlipX(dx > 0) is the same bug
+      // as setFlipX(dx < 0) with the sign the other way round, and
+      // the first version of this guard only looked for the literal
+      // text of the one it had seen.
+
       offenders.push(`${f}: setFlipX(${arg.trim()})`);
     }
   }

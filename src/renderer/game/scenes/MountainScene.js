@@ -20,6 +20,7 @@ import { startInteraction } from '../systems/interactionManager.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { faceTravel } from '../../../game/assets/act1Art.js';
 
 export default class MountainScene extends LocalSceneBase {
   static layoutEditorConfig = {
@@ -123,6 +124,7 @@ export default class MountainScene extends LocalSceneBase {
 
     // === EAGLE (decorative, soaring) ===
     const eagle = this.addProp(ART.hawk, this.layout.eagle.x, this.layout.eagle.y, { maxPx: 58, depth: 5, anchor: 'icon' });
+    faceTravel(eagle, ART.hawk, 800 - eagle.x);
     this.tweens.add({
       targets: eagle,
       x: 800, y: 80,

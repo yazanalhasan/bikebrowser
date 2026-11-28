@@ -13,7 +13,7 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
-import { hasArt } from '../../../game/assets/act1Art.js';
+import { faceTravel, hasArt } from '../../../game/assets/act1Art.js';
 
 const SCENE_KEY = 'SaltRiverScene';
 
@@ -109,10 +109,16 @@ export default class SaltRiverScene extends BaseSubScene {
       const fish = this.addProp(ART.fish, 200 + i * 200, 340 + Math.random() * 100,
         { maxPx: 34, depth: 3, anchor: 'icon' });
       if (!fish) continue;
+      // Head first, both ways. The fish art is drawn facing LEFT and
+      // this tween yoyos, so every return leg was tail-first (review
+      // item 4).
+      faceTravel(fish, ART.fish, 1);
       this.tweens.add({
         targets: fish, x: fish.x + 80, y: fish.y + 20,
         duration: 3000 + Math.random() * 2000,
         yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+        onYoyo: () => faceTravel(fish, ART.fish, -1),
+        onRepeat: () => faceTravel(fish, ART.fish, 1),
       });
     }
 
@@ -125,9 +131,14 @@ export default class SaltRiverScene extends BaseSubScene {
 
     // Frog
     const frog = this.addProp(ART.frog, this.layout.frog.x, this.layout.frog.y + 10, { maxPx: 34, depth: 4 });
+    // The frog hops toward 340 and back; it is drawn facing left.
+    const frogDx = 340 - (this.layout.frog.x || 0);
+    faceTravel(frog, ART.frog, frogDx);
     this.tweens.add({
       targets: frog, x: 340, y: 500, duration: 2000,
       yoyo: true, repeat: -1, ease: 'Quad.easeInOut',
+      onYoyo: () => faceTravel(frog, ART.frog, -frogDx),
+      onRepeat: () => faceTravel(frog, ART.frog, frogDx),
     });
 
     // ── Irrigation channels (south bank) ──
