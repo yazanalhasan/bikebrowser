@@ -18,10 +18,10 @@ import { drawPlant } from '../utils/plantRenderer.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { startInteraction } from '../systems/interactionManager.js';
+import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt, faceTravel, hasArt } from '../../../game/assets/act1Art.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
-import { addSceneTitle } from '../ui/sceneTitle.js';
 
 const INTERACTIVE_PLANT_SCALE = 1.65;
 
@@ -49,58 +49,92 @@ export default class DogParkScene extends LocalSceneBase {
 
     // === GROUND ===
     // Grass field
-    this.add.rectangle(this.layout.grass_field.x, this.layout.grass_field.y, this.layout.grass_field.w, this.layout.grass_field.h, 0x8bc34a);
+    // The park floor: painted turf, not a flat green fill (review
+    // MUST 11). The fill stays as the fallback if the texture fails
+    // to load, so the park is never a void.
+    const field = this.layout.grass_field;
+    if (!this.addGroundTexture(ART.dogpark_grass,
+      field.x - field.w / 2, field.y - field.h / 2, field.w, field.h,
+      { depth: 0 })) {
+      this.add.rectangle(field.x, field.y, field.w, field.h, 0x8bc34a);
+    }
 
     // Dirt patches
-    const dirtGfx = this.add.graphics();
-    dirtGfx.fillStyle(0xa1887f, 0.4);
-    dirtGfx.fillCircle(this.layout.dirt_patch_1.x, this.layout.dirt_patch_1.y, this.layout.dirt_patch_1.r);
-    dirtGfx.fillCircle(this.layout.dirt_patch_2.x, this.layout.dirt_patch_2.y, this.layout.dirt_patch_2.r);
-    dirtGfx.fillCircle(this.layout.dirt_patch_3.x, this.layout.dirt_patch_3.y, this.layout.dirt_patch_3.r);
+    // Bare earth where the dogs have dug. Translucent grey circles
+    // before (plan 2.6 / review MUST 11).
+    for (const patch of [this.layout.dirt_patch_1, this.layout.dirt_patch_2,
+      this.layout.dirt_patch_3]) {
+      if (hasArt(this, ART.dogpark_dirt_patch)) {
+        const p = this.addProp(ART.dogpark_dirt_patch, patch.x, patch.y + patch.r, {
+          depth: 0.5,
+        });
+        if (p) p.setDisplaySize(patch.r * 2.2, patch.r * 2.2);
+      } else {
+        this.add.graphics().fillStyle(0xa1887f, 0.4)
+          .fillCircle(patch.x, patch.y, patch.r);
+      }
+    }
 
-    // Walking path (gravel)
-    const pathGfx = this.add.graphics();
-    pathGfx.fillStyle(0xd7ccc8, 0.8);
-    pathGfx.fillRoundedRect(this.layout.path_top.x, this.layout.path_top.y, this.layout.path_top.w, this.layout.path_top.h, 10);
-    pathGfx.fillRoundedRect(this.layout.path_center_vertical.x, this.layout.path_center_vertical.y, this.layout.path_center_vertical.w, this.layout.path_center_vertical.h, 10);
-    pathGfx.fillRoundedRect(this.layout.path_bottom.x, this.layout.path_bottom.y, this.layout.path_bottom.w, this.layout.path_bottom.h, 10);
+    // Walking paths: a dust texture, not a translucent white rectangle.
+    const paths = [this.layout.path_top, this.layout.path_center_vertical,
+      this.layout.path_bottom];
+    for (const seg of paths) {
+      if (!this.addGroundTexture(ART.dogpark_path, seg.x, seg.y, seg.w, seg.h,
+        { depth: 0.4 })) {
+        this.add.graphics().fillStyle(0xd7ccc8, 0.8)
+          .fillRoundedRect(seg.x, seg.y, seg.w, seg.h, 10);
+      }
+    }
 
     // === FENCE (collision boundary) ===
+    //
+    // Painted rails tiled along each wall (review MUSTs 16 and 17).
+    // The wall keeps its collision box whichever is drawn, so where a
+    // child can walk does not change. The old fence was a brown
+    // rectangle with a stroke, plus a row of 64px panels stepped every
+    // 80px — which left a 16px hole every 80px.
     const fenceColor = 0x795548;
-    // Top fence
-    this.addVisibleWall(this.layout.fence_top.x, this.layout.fence_top.y, this.layout.fence_top.w, this.layout.fence_top.h, fenceColor, 0x5d4037);
-    // Bottom fence (gap for gate)
-    this.addVisibleWall(this.layout.fence_bottom_left.x, this.layout.fence_bottom_left.y, this.layout.fence_bottom_left.w, this.layout.fence_bottom_left.h, fenceColor, 0x5d4037);
-    this.addVisibleWall(this.layout.fence_bottom_right.x, this.layout.fence_bottom_right.y, this.layout.fence_bottom_right.w, this.layout.fence_bottom_right.h, fenceColor, 0x5d4037);
-    // Left fence
-    this.addVisibleWall(this.layout.fence_left.x, this.layout.fence_left.y, this.layout.fence_left.w, this.layout.fence_left.h, fenceColor, 0x5d4037);
-    // Right fence
-    this.addVisibleWall(this.layout.fence_right.x, this.layout.fence_right.y, this.layout.fence_right.w, this.layout.fence_right.h, fenceColor, 0x5d4037);
+    // Two rails: one along the top and bottom runs, one for the side
+    // runs. The side walls are 10px wide, and tiling the HORIZONTAL
+    // rail into them stretched its posts into rungs — it read as a
+    // railway track. The vertical rail is the same art turned a
+    // quarter, so the two fences match.
+    const rail = hasArt(this, ART.fence_rail_h) ? ART.fence_rail_h : null;
+    const railV = hasArt(this, ART.fence_rail_v) ? ART.fence_rail_v : rail;
+    const wall = (box, texture) => this.addVisibleWall(
+      box.x, box.y, box.w, box.h, fenceColor, 0x5d4037, texture,
+    );
+    wall(this.layout.fence_top, rail);
+    wall(this.layout.fence_bottom_left, rail);
+    wall(this.layout.fence_bottom_right, rail);
+    wall(this.layout.fence_left, railV);
+    wall(this.layout.fence_right, railV);
 
-    // Fence posts (decorative). A painted post-and-rail panel where the
-    // art is there, a brown rectangle where it is not (plan 2.7 p8).
-    const fp = this.layout.fence_posts;
-    const panel = hasArt(this, ART.fence_panel);
-    for (let x = fp.x_start; x < this.getWorldSize().width; x += fp.x_step) {
-      if (panel) {
-        this.addProp(ART.fence_panel, x, fp.y_top + fp.h / 2, { depth: 1 });
-      } else {
+    // No separate row of posts. The tiled rail above carries its own
+    // posts, one per 96px bay, and drawing a second row on top of it
+    // was what produced the 16px gaps the review measured: 64px panels
+    // on an 80px step (MUST 16). Kept only where the rail art is
+    // missing, so a failed load still shows a fence line.
+    if (!rail) {
+      const fp = this.layout.fence_posts;
+      for (let x = fp.x_start; x < this.getWorldSize().width; x += fp.x_step) {
         this.add.rectangle(x, fp.y_top, fp.w, fp.h, 0x5d4037).setDepth(1);
-      }
-      if (x < fp.gap_min_x || x > fp.gap_max_x) {
-        if (panel) {
-          this.addProp(ART.fence_panel, x, fp.y_bottom + fp.h / 2, { depth: 1 });
-        } else {
+        if (x < fp.gap_min_x || x > fp.gap_max_x) {
           this.add.rectangle(x, fp.y_bottom, fp.w, fp.h, 0x5d4037).setDepth(1);
         }
       }
     }
 
-    // Gate sign
-    this.add.text(this.layout.gate_sign.x, this.layout.gate_sign.y, '🐕 Dog Park', {
+    // Gate sign. The park's name belongs on its gate, in the world —
+    // and it is the ONLY place it is written: the screen-fixed scene
+    // title said the same words again on every frame. No emoji inside
+    // the sentence either; a dog glyph renders differently on every
+    // platform and is not art (review MUST 12 and the duplicate-title
+    // SHOULD).
+    this.add.text(this.layout.gate_sign.x, this.layout.gate_sign.y, 'Dog Park', {
       fontSize: '16px', fontFamily: 'sans-serif', color: '#4e342e',
       fontStyle: 'bold', stroke: '#ffffff', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(5);
+    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
 
     // === BENCHES ===
     // A painted bench instead of a brown rectangle (plan 2.7 p8). The
@@ -240,7 +274,8 @@ export default class DogParkScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    addSceneTitle(this, '🐕 Dog Park', { color: '#33691e', stroke: '#ffffff' });
+    // No screen title here: the gate sign already names the park, and
+    // two labels for one place is one too many.
 
     // === EXIT (south gate → overworld) ===
     this.addExit({
@@ -248,7 +283,7 @@ export default class DogParkScene extends LocalSceneBase {
       width: this.layout.exit_south.w, height: this.layout.exit_south.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromDogPark',
-      label: '🗺️ Leave Park ⬇',
+      label: 'Leave Park',
     });
   }
 

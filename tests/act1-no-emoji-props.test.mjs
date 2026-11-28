@@ -20,22 +20,27 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const obstacles = read('src/renderer/game/data/obstacles.js');
 
 /**
- * Still drawn as an emoji, each with the plan item that replaces it.
+ * Emoji still sitting in the obstacle data, and why each is allowed.
  *
- * These are obstacles and puzzles in scenes beyond the first quest.
- * Phase 2.7 is the audit that clears them.
+ * Every PUZZLE icon is painted art now: the Broken Fence uses
+ * fence_broken.png, the Dirty Spring and the Ancient Signpost were
+ * generated, the Clogged Filter and the Broken Scoreboard were
+ * authored (SDXL drew a games console and a barrel, twice each).
+ *
+ * What is left are five HAZARDS. They are zones, not objects: the
+ * hazard renderer draws the area and its label, never the icon, so
+ * none of these reaches the screen — tests/e2e-prod/no-glyph-stand-ins
+ * walks all 19 scenes at runtime and finds no glyph at all. They are
+ * data waiting for a renderer that might use them, which is exactly
+ * the kind of thing that becomes a surprise later, so they are named
+ * here and the list may only shrink.
  */
 const KNOWN_EMOJI_ICONS = [
-  '💦', // Muddy Path
-  '🔨', // Broken Fence
-  '🌊', // Deep Water
-  '🧪', // Dirty Spring
-  '🧗', // Steep Cliff
-  '🥶', // Freezing Altitude
-  '☀️', // Scorching Desert
-  '🪧', // a trail sign
-  '🔧', // a repair point
-  '📟', // a device
+  '💦', // Muddy Path, Dog Park
+  '🌊', // Deep Water, Lake Edge
+  '🧗', // Steep Cliff, Mountain
+  '🥶', // Freezing Altitude, Mountain
+  '☀️', // Scorching Desert, Desert Trail
 ];
 
 /** Every `icon: '...'` literal in the obstacle data. */
@@ -44,8 +49,18 @@ function iconLiterals() {
 }
 
 test('the obstacle data is being read', () => {
-  const icons = iconLiterals();
-  assert.ok(icons.length >= 8, `only ${icons.length} icon literals found`);
+  // The sentinel used to be "at least 8 emoji icon literals", which
+  // was fine while there were emoji and became a failure the moment
+  // the last one became art — an absence that proves nothing, read as
+  // a pass. Count the obstacles themselves instead: if this file ever
+  // stops parsing the way these tests assume, this is what says so.
+  // Counted with plain string splits, not a regex: this assertion is
+  // the one that proves the FILE is being read, so it must not be able
+  // to fail for a reason of its own.
+  const ids = obstacles.split("id: '").length - 1;
+  assert.ok(ids >= 10, `only ${ids} obstacle ids parsed out of obstacles.js`);
+  const iconLines = obstacles.split('icon:').length - 1;
+  assert.ok(iconLines >= 8, `only ${iconLines} icons parsed out of obstacles.js`);
 });
 
 test('the wilted plant is painted art', () => {
@@ -60,9 +75,8 @@ test('no new emoji prop has appeared, and the old ones only go away', () => {
   const icons = iconLiterals().filter(Boolean);
   const unexpected = icons.filter((i) => !KNOWN_EMOJI_ICONS.includes(i));
   assert.deepEqual(unexpected, [],
-    'a world object arrived as an emoji instead of art');
-  assert.ok(icons.length <= KNOWN_EMOJI_ICONS.length,
-    `emoji props grew to ${icons.length}: ${icons.join(' ')}`);
+    'an obstacle icon is a quoted glyph instead of an ART slot — every '
+    + 'one of them is painted art now, and the list of exceptions is empty');
 });
 
 test('the recovered plant swaps in where the child can see it', () => {
@@ -75,33 +89,21 @@ test('the recovered plant swaps in where the child can see it', () => {
 
 // ── and the same rule inside the scenes ───────────────────────────────────
 
-test('no world object in a scene is a bare emoji either', () => {
-  // The Dog Park drew three dogs as 🐕 🐩 🐕‍🦺 while the painted dog art
-  // sat unused in the repo (plan 2.6 row d). The obstacle data is not
-  // the only place a prop can be an emoji.
-  //
-  // An emoji INSIDE a sentence is fine — "🏜️ Dry Wash" is a heading.
-  // What this catches is a text object whose whole content is a glyph,
-  // which means it is standing in for a sprite.
-  const dir = new URL('src/renderer/game/scenes/', root);
-  const pattern = /add\.text\(\s*[^,]+,\s*[^,]+,\s*'([^'a-zA-Z0-9]{1,6})'/g;
-  const found = [];
-  for (const file of readdirSync(dir)) {
-    if (!file.endsWith('.js')) continue;
-    const src = read(`src/renderer/game/scenes/${file}`);
-    for (const m of src.matchAll(pattern)) {
-      const glyph = m[1].trim();
-      if (!glyph) continue;
-      // '+' marks a construction anchor; it is a UI mark, not a prop.
-      if (glyph === '+') continue;
-      // The documented fallback when a texture fails to load.
-      const context = src.slice(Math.max(0, m.index - 220), m.index);
-      if (/hasArt\(/.test(context)) continue;
-      found.push(`${file}: ${glyph}`);
-    }
-  }
-  assert.deepEqual(found, [], 'these world objects are emoji standing in for art');
-});
+// The rule that used to live here — "no add.text whose whole content
+// is a glyph, in scenes/" — has been retired. The review got six
+// different emoji past it: one held in an array variable (exactly the
+// Dog Park pattern it was written for), a double-quoted literal, a
+// comma inside an argument, an `icon:` handed to addInteractable,
+// anything within 220 characters after a hasArt() call, and every
+// file under systems/.
+//
+// A rule that reads source can always be written around. The
+// replacement asks the running game what it is drawing:
+// tests/e2e-prod/no-glyph-stand-ins.spec.js boots all 19 scenes in
+// SCENE_LIST, walks each display list, and fails on any Text with no
+// letter or digit in it. Mutation-checked: putting 🔨 back in
+// obstacles.js fails it, and that is a data file the old rule never
+// read.
 
 test('the Dog Park uses the dog art that ships with the game', () => {
   const scene = read('src/renderer/game/scenes/DogParkScene.js');

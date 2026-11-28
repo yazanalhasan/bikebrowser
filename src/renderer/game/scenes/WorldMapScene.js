@@ -25,6 +25,7 @@ import {
 } from '../systems/discoveryBridge.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
+import { hasArt } from '../../../game/assets/act1Art.js';
 import { addArt, addBackdrop } from '../../../game/assets/act1Art.js';
 import { NARRATOR } from '../systems/questDialog.js';
 import { HUD_RAIL_WIDTH } from '../systems/labelLayout.js';
@@ -118,6 +119,39 @@ export default class WorldMapScene extends Phaser.Scene {
   preload() {
     // Act 1 art: map node icons, the padlock and the sky plate.
     preloadGameAssets(this);
+  }
+
+  /**
+   * A row of drawn stars for a place's difficulty.
+   *
+   * Was `'⭐'.repeat(n)`: a system emoji renders differently on every
+   * platform and is a glyph standing in for art (review MUST 12).
+   *
+   * @returns {Phaser.GameObjects.GameObject[]} the stars, so a caller
+   *   that builds a container can add them to it.
+   */
+  _difficultyStars(x, y, difficulty) {
+    const out = [];
+    const n = Math.max(0, Math.min(5, difficulty | 0));
+    if (!n) return out;
+    const art = hasArt(this, ART.ui_star);
+    const size = 10;
+    const gap = 2;
+    const total = n * size + (n - 1) * gap;
+    for (let i = 0; i < n; i += 1) {
+      const sx = x - total / 2 + i * (size + gap) + size / 2;
+      if (art) {
+        const star = this.add.image(sx, y + size / 2, ART.ui_star);
+        star.setDisplaySize(size, size);
+        out.push(star);
+      } else {
+        // No emoji in the fallback either: a small filled diamond in
+        // the star's colour reads as a rating and renders everywhere.
+        out.push(this.add.rectangle(sx, y + size / 2, size * 0.7, size * 0.7,
+          0xfbbf24).setAngle(45));
+      }
+    }
+    return out;
   }
 
   create() {
@@ -380,9 +414,10 @@ export default class WorldMapScene extends Phaser.Scene {
       // fixed y+48 printed them through the second line of a name that
       // wrapped ("Abandoned Copper Mine").
       if (unlocked) {
-        const stars = '⭐'.repeat(loc.difficulty);
-        this.add.text(x, nameLabel.y + nameLabel.height + 2, stars, { fontSize: '10px' })
-          .setOrigin(0.5, 0).setDepth(1);
+        for (const star of this._difficultyStars(
+          x, nameLabel.y + nameLabel.height + 2, loc.difficulty)) {
+          star.setDepth(1);
+        }
       }
 
       // Side quest indicators — depth 1
@@ -1589,11 +1624,8 @@ export default class WorldMapScene extends Phaser.Scene {
     // Difficulty stars — under the name, wherever the name ended (see the
     // note on the other node renderer above).
     if (unlocked) {
-      const stars = '⭐'.repeat(loc.difficulty);
-      container.add(
-        this.add.text(0, nameLabel.y + nameLabel.height + 2, stars, { fontSize: '10px' })
-          .setOrigin(0.5, 0),
-      );
+      container.add(this._difficultyStars(
+        0, nameLabel.y + nameLabel.height + 2, loc.difficulty));
     }
 
     // Make the circle interactive. Because the circle is inside a container,

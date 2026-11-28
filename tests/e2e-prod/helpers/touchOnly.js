@@ -132,7 +132,7 @@ export async function unlockEverything(page) {
     // an item in the bag. A lifecycle spec is about the scene's own
     // states, not about re-earning the act each time.
     const QUESTS = ['flat_tire_repair', 'chain_repair', 'desert_healer',
-      'food_chain_tracker', 'desert_survival'];
+      'food_chain_tracker', 'desert_survival', 'bridge_collapse'];
     game.registry.set('gameState', {
       ...state,
       reputation: Math.max(state.reputation || 0, 500),
@@ -154,6 +154,26 @@ export async function unlockEverything(page) {
  */
 export async function goToScene(page, key, spawn = 'default') {
   await unlockEverything(page);
+
+  // Two scenes are overlays, not places: the flat-tire explainer and
+  // the cognitive quest are LAUNCHED over whatever room the child is
+  // in, with the thing to explain passed in as data. transitionTo
+  // cannot reach them — it looks them up in the scene registry, where
+  // they are not — so a suite that walks "every scene" has to launch
+  // them the way the game does.
+  if (OVERLAY_SCENES[key]) {
+    const launched = await page.evaluate(([k, data]) => {
+      const game = window.__phaserGame;
+      const live = game.scene.getScenes(true).find((s) => s.cameras?.main);
+      if (!live) return false;
+      live.scene.launch(k, { ...data, returnSceneKey: live.scene.key });
+      return true;
+    }, [key, OVERLAY_SCENES[key]]);
+    expect(launched, `launched the ${key} overlay`).toBe(true);
+    await waitForScene(page, key);
+    return;
+  }
+
   const ok = await page.evaluate(
     ([k, s]) => window.__bbGoto(k, s),
     [key, spawn],
@@ -161,6 +181,12 @@ export async function goToScene(page, key, spawn = 'default') {
   expect(ok, `__bbGoto reached a live scene to leave for ${key}`).toBe(true);
   await waitForScene(page, key);
 }
+
+/** The scenes that are launched with data rather than travelled to. */
+export const OVERLAY_SCENES = {
+  ExplainerScene: { explainerId: 'flat_tire' },
+  CognitiveQuestScene: { questId: 'flat_tire_reasoning' },
+};
 
 /** Boot and land in `key`, touch only. */
 export async function bootToScene(page, key, spawn = 'default') {

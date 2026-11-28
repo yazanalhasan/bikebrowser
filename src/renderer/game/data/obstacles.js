@@ -138,7 +138,11 @@ export const SCENE_OBSTACLES = {
         id: 'broken_fence',
         type: 'puzzle',
         x: 600, y: 250,
-        icon: '🔨',
+        // fence_broken.png has been in the repo since November; this
+        // was a hammer emoji, which renders differently on every
+        // platform and is not the thing being described (review MUST
+        // 12). The icon is the broken fence, not the tool.
+        icon: ART.fence_broken,
         label: 'Broken Fence',
         description: 'A section of fence is broken. Needs repair.',
         solveCondition: { type: 'item', item: 'wrench' },
@@ -173,7 +177,7 @@ export const SCENE_OBSTACLES = {
         id: 'contaminated_spring',
         type: 'puzzle',
         x: 250, y: 350,
-        icon: '🧪',
+        icon: ART.spring_contaminated,
         label: 'Dirty Spring',
         description: 'A natural spring, but the water is contaminated.',
         solveCondition: { type: 'item', item: 'creosote_leaves' },
@@ -246,7 +250,7 @@ export const SCENE_OBSTACLES = {
         id: 'ancient_signpost',
         type: 'puzzle',
         x: 300, y: 150,
-        icon: '🪧',
+        icon: ART.signpost_ancient,
         label: 'Ancient Signpost',
         description: 'A weathered signpost with writing you can\'t read... yet.',
         solveCondition: { type: 'languageRank', region: 'levant', rank: 2 },
@@ -265,7 +269,7 @@ export const SCENE_OBSTACLES = {
         id: 'clogged_filter',
         type: 'puzzle',
         x: 500, y: 300,
-        icon: '🔧',
+        icon: ART.pool_filter_unit,
         label: 'Clogged Pool Filter',
         description: 'The pool filter is clogged with grime.',
         solveCondition: { type: 'item', item: 'yucca_root' },
@@ -284,7 +288,7 @@ export const SCENE_OBSTACLES = {
         id: 'broken_scoreboard',
         type: 'puzzle',
         x: 600, y: 200,
-        icon: '📟',
+        icon: ART.scoreboard_dead,
         label: 'Broken Scoreboard',
         description: 'The electronic scoreboard is dead. Needs power.',
         solveCondition: { type: 'quest', quest: 'chain_repair' },

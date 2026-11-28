@@ -5241,6 +5241,247 @@
         "score": 4,
         "notes": "A wet river stone, the wide one."
       }
+    },
+    {
+      "slot": "dogpark_grass",
+      "target_repo_path": "public/assets/game/act1/grounds/dogpark_grass.png",
+      "origin": "authored",
+      "kind": "scene_ground",
+      "size": [
+        192,
+        192
+      ],
+      "anchor": "tile",
+      "provenance": {
+        "tool": "authored pixel art (scripted draw), not a diffusion model",
+        "script": "scripts/art/author_ground.py",
+        "why": "SDXL returned brick paving for \"seamless top-down dirt path\" twice, the second time with bricks, pavers and flagstone in the negative prompt. And a ground tile has to wrap: these are built from periodic value noise, so the left edge joins the right exactly. An offset-and-blend fix on a diffusion image smears pixel art.",
+        "palette": "Act 1 turf, soil and dust ramps sampled from the shipped art",
+        "staging": "20261128_dogpark/authored/dogpark_grass.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Patchy municipal turf with worn soil showing through. 192px, wraps."
+      }
+    },
+    {
+      "slot": "dogpark_path",
+      "target_repo_path": "public/assets/game/act1/grounds/dogpark_path.png",
+      "origin": "authored",
+      "kind": "scene_ground",
+      "size": [
+        192,
+        192
+      ],
+      "anchor": "tile",
+      "provenance": {
+        "tool": "authored pixel art (scripted draw), not a diffusion model",
+        "script": "scripts/art/author_ground.py",
+        "why": "SDXL returned brick paving for \"seamless top-down dirt path\" twice, the second time with bricks, pavers and flagstone in the negative prompt. And a ground tile has to wrap: these are built from periodic value noise, so the left edge joins the right exactly. An offset-and-blend fix on a diffusion image smears pixel art.",
+        "palette": "Act 1 turf, soil and dust ramps sampled from the shipped art",
+        "staging": "20261128_dogpark/authored/dogpark_path.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Dust and grit worn into a walking route. 192px, wraps."
+      }
+    },
+    {
+      "slot": "dogpark_dirt_patch",
+      "target_repo_path": "public/assets/game/act1/props/dogpark_dirt_patch.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "authored pixel art (scripted draw), not a diffusion model",
+        "script": "scripts/art/author_ground.py",
+        "why": "SDXL returned brick paving for \"seamless top-down dirt path\" twice, the second time with bricks, pavers and flagstone in the negative prompt. And a ground tile has to wrap: these are built from periodic value noise, so the left edge joins the right exactly. An offset-and-blend fix on a diffusion image smears pixel art.",
+        "palette": "Act 1 turf, soil and dust ramps sampled from the shipped art",
+        "staging": "20261128_dogpark/authored/dogpark_dirt_patch.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "A ragged scrape of bare earth. Was a translucent grey circle."
+      }
+    },
+    {
+      "slot": "fence_rail_h",
+      "target_repo_path": "public/assets/game/act1/props/fence_rail_h.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        96,
+        55
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
+        "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
+        "background_note": "Generated on GREY. Asking for magenta bleeds magenta into the subject.",
+        "seed": 2414,
+        "staging": "20261128_dogpark/cut/fence_rail_h.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "One repeating bay of post-and-rail fence, cut post-centre to post-centre so copies sit flush. The old fence was 64px panels stepped every 80px — a 16px hole every 80px."
+      }
+    },
+    {
+      "slot": "signpost_ancient",
+      "target_repo_path": "public/assets/game/act1/props/signpost_ancient.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        30,
+        72
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
+        "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
+        "background_note": "Generated on GREY. Asking for magenta bleeds magenta into the subject.",
+        "seed": 3104,
+        "staging": "20261128_dogpark/cut/signpost_ancient.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Weathered blank signpost for the Desert Trail puzzle. Was a signpost emoji."
+      }
+    },
+    {
+      "slot": "spring_contaminated",
+      "target_repo_path": "public/assets/game/act1/props/spring_contaminated.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        67,
+        80
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
+        "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
+        "background_note": "Generated on GREY. Asking for magenta bleeds magenta into the subject.",
+        "seed": 3103,
+        "staging": "20261128_dogpark/cut/spring_contaminated.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Murky spring pool for the Lake Edge puzzle. Was a test-tube emoji."
+      }
+    },
+    {
+      "slot": "ui_star",
+      "target_repo_path": "public/assets/game/act1/ui/star.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
+        "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
+        "background_note": "Generated on GREY. Asking for magenta bleeds magenta into the subject.",
+        "seed": 3107,
+        "staging": "20261128_dogpark/cut/ui_star.png",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Difficulty star for the World Map. Was a repeated star emoji, which renders differently on every platform."
+      }
+    },
+    {
+      "slot": "fence_rail_v",
+      "target_repo_path": "public/assets/game/act1/props/fence_rail_v.png",
+      "origin": "derived",
+      "kind": "world_prop",
+      "size": [
+        55,
+        96
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "scripted derivation",
+        "derived_from": "fence_rail_h",
+        "method": "the horizontal rail turned a quarter turn",
+        "why": "The side fences were drawing the horizontal rail stretched into a 10px-wide wall, which read as a railway track rather than a fence. A fence running away from the camera is the same fence turned: its posts become ties and its rails run up the screen. Same pixels, same palette, so the two fences match.",
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Tiles vertically; posts every 96px, matching the horizontal run."
+      }
+    },
+    {
+      "slot": "scoreboard_dead",
+      "target_repo_path": "public/assets/game/act1/props/scoreboard_dead.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "size": [
+        64,
+        72
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "authored pixel art (scripted draw), not a diffusion model",
+        "script": "scripts/art/author_props.py",
+        "why": "Four SDXL renders between the two of them: the pixel-art LoRA drew a handheld games console twice for \"sports scoreboard\" and a wooden barrel twice for \"pool filter unit\". Both objects are simple geometry, so they are drawn directly in the Act 1 palette with the house 1px outline.",
+        "rejected_seeds": [
+          4201,
+          4202
+        ],
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Dead scoreboard for the Sports Fields puzzle. Was a pager emoji."
+      }
+    },
+    {
+      "slot": "pool_filter_unit",
+      "target_repo_path": "public/assets/game/act1/props/pool_filter_unit.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "size": [
+        56,
+        64
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "authored pixel art (scripted draw), not a diffusion model",
+        "script": "scripts/art/author_props.py",
+        "why": "Four SDXL renders between the two of them: the pixel-art LoRA drew a handheld games console twice for \"sports scoreboard\" and a wooden barrel twice for \"pool filter unit\". Both objects are simple geometry, so they are drawn directly in the Act 1 palette with the house 1px outline.",
+        "rejected_seeds": [
+          4203,
+          4204
+        ],
+        "date": "2026-11-28"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Clogged pool filter for the Community Pool puzzle. Was a wrench emoji."
+      }
     }
   ]
 }

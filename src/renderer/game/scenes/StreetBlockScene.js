@@ -218,7 +218,10 @@ export default class StreetBlockScene extends LocalSceneBase {
       x: ramirezBikeInteract.x,
       y: ramirezBikeInteract.y,
       label: 'Flat Tire',
-      icon: '!',
+      // badge_exclaim.png, not a bare "!". The source rule never saw
+      // this one: an icon passed to addInteractable does not look like
+      // a Text anywhere in the file (review MUST 12).
+      icon: ART.ui_exclaim,
       radius: ramirezBikeInteract.interactionRadius || 75,
       onInteract: () => this._handleRamirezBikeInteract(),
     });
