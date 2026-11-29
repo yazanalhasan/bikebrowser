@@ -102,6 +102,92 @@ export function addParallaxLayer(scene, slot, opts) {
 }
 
 /**
+ * Where a layer has to sit, and how big it has to be, to cover what a
+ * camera is showing. Pure arithmetic, so it can be tested without a
+ * renderer.
+ *
+ * A layer with scroll factor f is drawn at world x
+ *     left = x + scrollX * (1 - f)
+ * and a zoomed camera's scroll is not where its view starts: the view
+ * starts at scrollX + c, with c = width * (1 - 1/zoom) / 2. The layers
+ * used to be parked at x = 0, which is right only when c is 0 - a
+ * phone at zoom 1. At 1280x720 c is 189 and the peaks sat 142 px to
+ * the left; at 1920x1080 it is 510 and they ended 182 px short of the
+ * right-hand edge, with bare sky beyond a vertical cut; at 844x390 c
+ * is negative and every layer started 7 to 25 px in from the left
+ * (review of 537f25b, MUST 3).
+ *
+ * So x is chosen from the camera: the layer's left edge is on the
+ * view's left edge when the camera is as far left as it goes, and it
+ * slides by f from there. If the view is wider than the art can cover
+ * (a 2560-wide window shows more world than any layer is long), every
+ * layer grows by the same factor rather than leave a gap.
+ *
+ * @param {{camWidth:number, zoom:number, scrollX:number, worldWidth:number}} cam
+ * @param {Array<{f:number, width:number}>} layers
+ * @returns {{scale:number, x:number[]}}
+ */
+export function seatLayers(cam, layers) {
+  const view = cam.camWidth / cam.zoom;
+  const c = (cam.camWidth * (1 - 1 / cam.zoom)) / 2;
+  const here = cam.scrollX + c;                       // where the view starts now
+  // How far left and right the view can start. A view wider than the
+  // world is centred on it and does not pan.
+  const spare = cam.worldWidth - view;
+  const lo = Math.min(spare > 0 ? 0 : spare / 2, here);
+  const hi = Math.max(spare > 0 ? spare : spare / 2, here);
+  let scale = 1;
+  const k = [];
+  for (const layer of layers) {
+    // left = p * (1 - f) + k, for a view starting at p. Covering the
+    // left edge at every p needs k <= lo * f.
+    k.push(lo * layer.f);
+    const need = hi * layer.f + view - lo * layer.f;
+    scale = Math.max(scale, need / layer.width);
+  }
+  // In steps, so the art is not rescaled by a hair on every resize.
+  scale = Math.ceil(scale * 20 - 1e-9) / 20;
+  return { scale, x: layers.map((layer, i) => k[i] + c * (1 - layer.f)) };
+}
+
+/** The sky row that sits behind the summits; the sky grows about it. */
+const SKY_HORIZON_ROW = 408;
+
+/**
+ * Put the Dry Wash layers where this camera needs them. Called after
+ * every update, because the camera is re-framed in update and the
+ * window can be resized at any time.
+ *
+ * @param {Phaser.Scene} scene
+ * @param {Array<Phaser.GameObjects.Image>} images
+ */
+export function seatDryWashBackdrop(scene, images) {
+  const cam = scene.cameras?.main;
+  if (!cam || !images?.length) return;
+  const specs = images.map((img) => DRYWASH_LAYERS.find((l) => `parallax:${l.slot}` === img.name));
+  const worldWidth = scene.physics?.world?.bounds?.width || cam.width;
+  const seat = seatLayers(
+    { camWidth: cam.width, zoom: cam.zoom, scrollX: cam.scrollX, worldWidth },
+    images.map((img, i) => ({ f: specs[i].scrollFactorX, width: img.width })),
+  );
+  const peaks = specs.find((l) => l.slot === 'drywash_peaks');
+  images.forEach((img, i) => {
+    const spec = specs[i];
+    img.setScale(seat.scale);
+    img.x = Math.round(seat.x[i]);
+    if (spec.base !== undefined) {
+      // Grown from its base: that is the edge the next layer hides.
+      img.y = Math.round(spec.base - spec.height * seat.scale);
+    } else if (peaks) {
+      // The sky keeps its horizon row behind the summits, so the
+      // violet band stays just above them at any size.
+      const summits = peaks.base - peaks.height * seat.scale;
+      img.y = Math.round(summits + 12 - SKY_HORIZON_ROW * seat.scale);
+    }
+  });
+}
+
+/**
  * The whole Dry Wash backdrop, back to front.
  *
  * @param {Phaser.Scene} scene
@@ -113,5 +199,9 @@ export function addDryWashBackdrop(scene) {
     const img = addParallaxLayer(scene, layer.slot, layer);
     if (img) made.push(img);
   }
+  const seat = () => seatDryWashBackdrop(scene, made);
+  seat();
+  scene.events.on('postupdate', seat);
+  scene.events.once('shutdown', () => scene.events.off('postupdate', seat));
   return made;
 }

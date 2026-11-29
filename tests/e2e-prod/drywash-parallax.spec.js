@@ -16,6 +16,15 @@ import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 const SIZES = [
   { name: '1280x720', width: 1280, height: 720 },
   { name: '390x844', width: 390, height: 844 },
+  // Review of 537f25b, MUST 3: the layers were only ever checked at
+  // the two sizes above, and stopped short at every other one - 182
+  // world px of bare sky beside the peaks at 1920x1080, gaps on all
+  // four layers at 2560x1440, a strip down the left at 844x390.
+  { name: '1920x1080', width: 1920, height: 1080 },
+  { name: '2560x1440', width: 2560, height: 1440 },
+  { name: '844x390', width: 844, height: 390 },
+  { name: '1024x486', width: 1024, height: 486 },
+  { name: '768x1024', width: 768, height: 1024 },
 ];
 
 /** Back to front, with the factors the brief set. */
@@ -39,8 +48,8 @@ const READ = `(scene) => {
         type: o.type,
         x: o.x,
         y: o.y,
-        width: o.width,
-        height: o.height,
+        width: o.displayWidth,
+        height: o.displayHeight,
         depth: o.depth,
         factorX: o.scrollFactorX,
         factorY: o.scrollFactorY,
@@ -51,7 +60,7 @@ const READ = `(scene) => {
         // the camera's scroll, and a zoomed camera has a negative
         // scroll even when it is showing the world from x 0.
         worldLeft: o.x + cam.scrollX * (1 - o.scrollFactorX),
-        worldRight: o.x + cam.scrollX * (1 - o.scrollFactorX) + o.width,
+        worldRight: o.x + cam.scrollX * (1 - o.scrollFactorX) + o.displayWidth,
       });
     }
   };
@@ -103,6 +112,9 @@ for (const vp of SIZES) {
 
       const now = await read(page);
       expect(now, 'DryWashScene is running').not.toBeNull();
+      // For a person to look at: the numbers below cannot see a layer
+      // that covers the view and looks wrong.
+      await page.screenshot({ path: `test-results/drywash-parallax-${vp.name}.png` });
 
       const slots = now.layers.map((l) => l.slot);
       for (const want of EXPECTED) {
