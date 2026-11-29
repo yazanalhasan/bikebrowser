@@ -44,6 +44,9 @@ const root = new URL('../', import.meta.url);
  */
 const KNOWN_FRINGE = 0;
 
+/** Bright keyed edge pixels the halo rule lets through; see the test. */
+const THICK_BRIGHT = 1;
+
 function pngFiles(dir, out = []) {
   for (const name of readdirSync(new URL(dir, root))) {
     const rel = `${dir}${name}`;
@@ -143,6 +146,7 @@ test('no magenta fringe survives on any sprite edge', () => {
 
   const offenders = [];
   let fringe = 0;
+  let thick = 0;
   const skip = lavenderRect();
   for (const rel of files) {
     const img = PNG.sync.read(readFileSync(new URL(rel, root)));
@@ -183,7 +187,7 @@ test('no magenta fringe survives on any sprite edge', () => {
           if (data[j + 3] <= 20) continue;
           if (isKeyish(data[j], data[j + 1], data[j + 2])) violetNeighbours += 1;
         }
-        if (violetNeighbours > 2) continue;
+        if (violetNeighbours > 2) { thick += 1; continue; }
         here += 1;
       }
     }
@@ -197,6 +201,123 @@ test('no magenta fringe survives on any sprite edge', () => {
   if (fringe < KNOWN_FRINGE) {
     assert.fail(`${fringe} fringe pixels now — lower KNOWN_FRINGE to hold it`);
   }
+
+  // The halo rule above lets a keyed pixel go when more than two of
+  // its neighbours are keyed too, which is what tells a drawn violet
+  // blob from a one-pixel halo. The review of 838f1fe pointed out the
+  // cost: a fringe two pixels thick is also "a keyed pixel with keyed
+  // neighbours", and walks straight through. So those are counted
+  // here rather than forgiven - there is THICK_BRIGHT of them today
+  // (the crystal's own edge), and a thick fringe arriving on new art
+  // moves the number.
+  assert.equal(thick, THICK_BRIGHT,
+    `${thick} bright keyed edge pixels with keyed neighbours (was ${THICK_BRIGHT}) — `
+    + 'a thick magenta fringe arrived, or one was cleaned and the pin should drop');
+});
+
+/**
+ * DARK key residue: the key hue at a third of its value.
+ *
+ * Everything above looks for bright magenta, red and blue over 120.
+ * The mine cart's fringe (owner screenshot, Copper Mine) is not that:
+ * where the keyed background met the cart's drop shadow the keyer left
+ * pixels like (51, 0, 63). The bright rule could not see one of them.
+ *
+ * Measured across the sprite art on 2026-11-28 there are 4,250 such
+ * pixels on silhouette edges in 47 files, the bike aside - a thin,
+ * scattered halo on most characters and props, and a solid band under
+ * the mine cart. The cart is cleaned (scripts/art/peel_key_shadow.py).
+ * The rest is pinned so it can only go down, and is listed in
+ * status.md as open work; it is not being called clean.
+ *
+ * zuzu_bike.png is left out by name: its purple spokes sit between
+ * transparent gaps, so every one is an "edge" pixel in the key hue,
+ * and the owner has ruled they stay (see the spokes test below).
+ */
+const isDarkKey = (r, g, b) => g <= 12 && r >= 40 && b >= 40 && Math.abs(r - b) <= 35;
+const DARK_FRINGE_PIN = 4250;
+const SPOKES = 'public/assets/game/act1/props/zuzu_bike.png';
+const CLEANED = ['public/assets/game/act1/props/mine_cart.png'];
+
+function darkEdge(rel) {
+  const img = PNG.sync.read(readFileSync(new URL(rel, root)));
+  const { width: w, height: h, data } = img;
+  const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h
+    && data[(y * w + x) * 4 + 3] > 20;
+  let n = 0;
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      if (!solid(x, y)) continue;
+      const i = (y * w + x) * 4;
+      if (!isDarkKey(data[i], data[i + 1], data[i + 2])) continue;
+      let gap = false;
+      for (let dy = -1; dy <= 1 && !gap; dy += 1) {
+        for (let dx = -1; dx <= 1 && !gap; dx += 1) {
+          const nx = x + dx;
+          const ny = y + dy;
+          // Off the canvas is not a gap: a sprite cut at its frame
+          // edge is not showing background there.
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          if (!solid(nx, ny)) gap = true;
+        }
+      }
+      if (gap) n += 1;
+    }
+  }
+  return n;
+}
+
+test('the cleaned sprites carry no dark key residue', () => {
+  for (const rel of CLEANED) {
+    assert.equal(darkEdge(rel), 0, `${rel} has dark magenta on its edge again`);
+  }
+});
+
+test('dark key residue across the art only goes down', () => {
+  const files = [
+    ...pngFiles('public/assets/game/atlases/'),
+    ...pngFiles('public/assets/game/act1/'),
+  ].filter((rel) => !BACKDROP.test(rel) && rel !== SPOKES);
+  let total = 0;
+  for (const rel of files) total += darkEdge(rel);
+  assert.ok(total <= DARK_FRINGE_PIN,
+    `${total} dark-magenta edge pixels, up from ${DARK_FRINGE_PIN} — new art brought key residue`);
+  assert.ok(total >= DARK_FRINGE_PIN - 40,
+    `${total} now — lower DARK_FRINGE_PIN (${DARK_FRINGE_PIN}) to hold the gain`);
+});
+
+test('the mine cart is one object, not a cart and a sliver of its neighbour', () => {
+  const img = PNG.sync.read(readFileSync(new URL(CLEANED[0], root)));
+  const { width: w, height: h, data } = img;
+  const seen = new Uint8Array(w * h);
+  const solid = (p) => data[p * 4 + 3] > 20;
+  const shapes = [];
+  for (let start = 0; start < w * h; start += 1) {
+    if (seen[start] || !solid(start)) continue;
+    let size = 0;
+    const stack = [start];
+    seen[start] = 1;
+    while (stack.length) {
+      const p = stack.pop();
+      size += 1;
+      const x = p % w;
+      const y = (p - x) / w;
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const q = ny * w + nx;
+          if (seen[q] || !solid(q)) continue;
+          seen[q] = 1;
+          stack.push(q);
+        }
+      }
+    }
+    shapes.push(size);
+  }
+  assert.equal(shapes.length, 1,
+    `the cart sprite has ${shapes.length} separate shapes (${shapes.join(', ')} px)`);
 });
 
 test('the de-key script only ever touches the edge', () => {
