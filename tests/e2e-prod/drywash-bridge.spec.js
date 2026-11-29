@@ -67,6 +67,10 @@ for (const vp of SIZES) {
     await bootToScene(page, SCENE);
     await dismissDialogs(page);
 
+    // The zoom the room chose for this screen, before any build.
+    const roomZoom = await page.evaluate((key) => window.__phaserGame.scene
+      .getScenes(true).find((s) => s.scene.key === key).cameras.main.zoom, SCENE);
+
     // The build only offers itself once the quest asks for it; put the
     // child at that step the way the quest would.
     await page.evaluate((key) => {
@@ -121,32 +125,60 @@ for (const vp of SIZES) {
     // (`mode: 'drag'`): a tap on a slot does nothing, you press the
     // ghost beam and drag it onto its anchor. A suite that could only
     // tap would have called the bridge unbuildable.
-    for (const spot of spots) {
+    //
+    // Where a slot is on the PAGE is read again before each plank: on
+    // a phone the bridge is wider than the screen, and the camera
+    // moves to the next empty slot as each plank goes down. This spec
+    // used to read the positions once and press where a slot had been
+    // (carried failure at 390x844: 3 of 4 beams, the fourth slot being
+    // 75 px off the right-hand edge).
+    const zoomNow = () => page.evaluate((key) => window.__phaserGame.scene
+      .getScenes(true).find((s) => s.scene.key === key).cameras.main.zoom, SCENE);
+    expect(await zoomNow(), 'the build does not zoom the room out').toBeGreaterThanOrEqual(roomZoom - 0.01);
+
+    const offScreen = [];
+    const underHud = [];
+    for (const { id } of spots) {
+      // Let the camera finish moving to this slot.
       // eslint-disable-next-line no-await-in-loop
+      await page.waitForTimeout(700);
+      // eslint-disable-next-line no-await-in-loop
+      const spot = (await slots(page)).find((s) => s.id === id);
+      const half = 20; // a finger, not a point
+      if (spot.x < half || spot.x > vp.width - half || spot.y < half || spot.y > vp.height - half) {
+        offScreen.push(`${id} at (${Math.round(spot.x)}, ${Math.round(spot.y)})`);
+        continue;
+      }
+      // eslint-disable-next-line no-await-in-loop
+      const top = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [spot.x, spot.y]);
+      if (top !== 'CANVAS') underHud.push(`${id} is under <${top}>`);
       // Press ON the ghost plank, lift it, drop it on its anchor.
       // Starting 26px above the slot started on nothing, so no drag
       // ever began and every beam stayed empty.
+      // eslint-disable-next-line no-await-in-loop
       await touchDrag(page, { x: spot.x, y: spot.y },
         { x: spot.x, y: spot.y - 24 }, { steps: 6 });
+      // eslint-disable-next-line no-await-in-loop
       await page.waitForTimeout(120);
+      // eslint-disable-next-line no-await-in-loop
       await touchDrag(page, { x: spot.x, y: spot.y - 24 },
         { x: spot.x, y: spot.y }, { steps: 6 });
       // eslint-disable-next-line no-await-in-loop
       await page.waitForTimeout(300);
-    }
-    await page.waitForTimeout(700);
-
-    // If dragging did not take, try the legacy tap path before
-    // failing, so the error says which one is broken.
-    if ((await placed(page)).length < spots.length) {
-      for (const spot of spots) {
+      // If dragging did not take, try the tap path on the same slot
+      // before moving on, so the error says which one is broken.
+      // eslint-disable-next-line no-await-in-loop
+      if (!(await placed(page)).includes(id)) {
         // eslint-disable-next-line no-await-in-loop
         await tapAt(page, spot.x, spot.y);
         // eslint-disable-next-line no-await-in-loop
-        await page.waitForTimeout(250);
+        await page.waitForTimeout(400);
       }
-      await page.waitForTimeout(600);
     }
+    await page.waitForTimeout(700);
+    expect(offScreen, 'slots that were off the screen when their turn came').toEqual([]);
+    expect(underHud, 'slots under a HUD control when their turn came').toEqual([]);
+    expect(await zoomNow(), 'still not zoomed out after the last plank').toBeGreaterThanOrEqual(roomZoom - 0.01);
 
     const built = await placed(page);
     expect(built.length, `all ${spots.length} beams placed by touch`)

@@ -24,6 +24,7 @@
  */
 
 import LocalSceneBase from './LocalSceneBase.js';
+import { bridgeCameraTarget } from '../systems/construction/bridgeCamera.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { getCurrentStep } from '../systems/questSystem.js';
 import { ConstructionSystem } from '../systems/construction/constructionSystem.js';
@@ -730,6 +731,8 @@ export default class DryWashScene extends LocalSceneBase {
       audioMgr?.playSfx?.('ui_error');
       return false;
     }
+    // Once the plank is recorded, look at the next empty slot.
+    scene.time.delayedCall(250, () => this._aimBridgeCamera());
     return true;
   }
 
@@ -840,14 +843,25 @@ export default class DryWashScene extends LocalSceneBase {
   }
 
   /**
-   * Show the whole bridge while it is being built.
+   * Keep the work on screen while the bridge is being built.
    *
-   * The four slots span 520 world units. On a 390px phone the camera
-   * follows the player and shows about 400 of them, so beams 3 and 4
-   * were off the right-hand edge: a child could only place them by
-   * walking off to find them, and the e2e that drives the build by
-   * touch could not reach them at all. The camera frames the work for
-   * as long as the work is on, then goes back to following.
+   * The four slots span 520 world units. Where the whole span fits the
+   * screen at the room's own zoom (every landscape size), the camera
+   * centres on the bridge. Where it does not (a portrait phone shows
+   * about 390), the camera stays at the room's zoom and looks at the
+   * NEXT EMPTY SLOT, moving on each time a plank goes down.
+   *
+   * Two things this replaces, both found at 390x844 on 2026-11-29:
+   *   - it used to zoom OUT to fit the span (0.65 on that phone). That
+   *     shrank a 44 px plank to a 12 px sliver, opened dark bands above
+   *     and below the room and a strip of sky under the horizon, and
+   *     broke the rule that a walking room never drops below zoom 1;
+   *   - and the pan never happened at all: the base scene re-frames the
+   *     camera on Zuzu every update while it is in 'follow' mode, so the
+   *     view snapped back to him and the fourth slot stayed off the
+   *     right-hand edge (the carried drywash-bridge failure: 3 of 4
+   *     beams by touch). The camera is HELD for the build, which stops
+   *     that re-framing, and handed back afterwards.
    *
    * @private
    */
@@ -856,27 +870,43 @@ export default class DryWashScene extends LocalSceneBase {
     const slots = BRIDGE_MESQUITE_BLUEPRINT.slots;
     if (!cam || !slots?.length) return;
 
-    const left = Math.min(...slots.map((s) => s.x - s.w / 2));
-    const right = Math.max(...slots.map((s) => s.x + s.w / 2));
-    const midX = (left + right) / 2;
-    const midY = slots.reduce((sum, s) => sum + s.y, 0) / slots.length;
-    const needed = (right - left) + 80;          // the span plus a margin
-
-    this._cameraBeforeBuild = {
-      zoom: cam.zoom,
-      follow: this.player?.sprite || null,
-    };
-
-    // Only zoom OUT, and only if the bridge does not already fit. The
-    // scene fits the room to the screen on entry (localCameraFit), and
-    // a zoom chosen here without looking at that fought it: at 390x844
-    // the fitted zoom already shows all four beams, and forcing 0.55
-    // pushed two of them back off the right-hand edge.
-    const needZoom = cam.width / needed;
-    const zoom = Math.max(0.4, Math.min(cam.zoom, needZoom));
+    if (!this._cameraBeforeBuild) {
+      this._cameraBeforeBuild = { mode: this._cameraMode };
+    }
+    // Any value but 'follow' stops LocalSceneBase.update re-framing.
+    this._cameraMode = 'held';
     cam.stopFollow();
-    if (zoom < cam.zoom - 0.01) cam.zoomTo(zoom, 350);
-    cam.pan(midX, midY, 350, 'Sine.easeInOut');
+    this._aimBridgeCamera();
+  }
+
+  /**
+   * Point the held camera at the bridge, or at the next empty slot when
+   * the bridge is wider than the screen. Called when the build opens,
+   * after each plank, and after a resize.
+   * @private
+   */
+  _aimBridgeCamera({ instant = false } = {}) {
+    const cam = this.cameras?.main;
+    if (!cam || !this._cameraBeforeBuild) return;
+    const target = bridgeCameraTarget({
+      slots: BRIDGE_MESQUITE_BLUEPRINT.slots,
+      placedIds: (this.registry.get('gameState') || {}).bridgeBuiltSlots || [],
+      viewWidth: cam.width / cam.zoom,
+      worldWidth: this.getWorldSize().width,
+    });
+    // Sideways only: the room's own framing already chose the height.
+    const y = cam.midPoint.y;
+    if (instant) cam.centerOn(target.x, y);
+    else cam.pan(target.x, y, 350, 'Sine.easeInOut', true);
+  }
+
+  /** A resize re-fits the room; the build takes the camera back. */
+  _fitLocalCamera() {
+    super._fitLocalCamera();
+    if (this._cameraBeforeBuild) {
+      this._cameraMode = 'held';
+      this._aimBridgeCamera({ instant: true });
+    }
   }
 
   /**
@@ -888,8 +918,10 @@ export default class DryWashScene extends LocalSceneBase {
     const before = this._cameraBeforeBuild;
     if (!cam || !before) return;
     this._cameraBeforeBuild = null;
-    cam.zoomTo(before.zoom, 350);
-    if (before.follow) cam.startFollow(before.follow, true, 0.1, 0.1);
+    cam.panEffect?.reset?.();
+    // The base scene's own fit puts back the zoom, the mode and the
+    // framing on Zuzu, exactly as on entering the room.
+    super._fitLocalCamera();
   }
 
   /**
