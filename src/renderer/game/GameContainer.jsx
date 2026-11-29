@@ -23,6 +23,7 @@ import { TOAST_LIFE_MS } from './ui/toastStyle.js';
 import GameToast from './GameToast.jsx';
 import useGameAudio from './audio/useGameAudio.js';
 import { useLearningStore } from '../learning/learningStore.js';
+import { BAKED_TEXTURE_KEYS } from './systems/groundBake.js';
 import { getQuestBoard, getNewlyUnlocked } from './data/questBoard.js';
 import { getShopItems } from './data/shop.js';
 import { addItem, removeItem, hasItem } from './systems/inventorySystem.js';
@@ -627,6 +628,8 @@ export default function GameContainer() {
       window.__approvedTextureKeys = [
         ...approvedTextureKeys(),
         ...Object.keys(ECOLOGY_ASSET_PATHS || {}),
+        // Baked at run time from approved frames (systems/groundBake.js).
+        ...BAKED_TEXTURE_KEYS,
         '__WHITE',
       ];
     }

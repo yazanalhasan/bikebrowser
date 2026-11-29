@@ -54,6 +54,20 @@ export function hashSeed(text) {
   return h >>> 0;
 }
 
+/**
+ * The texture the Dry Wash ground is baked into at run time.
+ *
+ * It is not a file, so it is not in the art manifest - and the legacy-art
+ * audit (tests/e2e/no-legacy-art.smoke.spec.js) therefore reported the Dry
+ * Wash as drawing "textures outside the approved manifest" in three tests.
+ * It is made here, from approved frames only (every tile, strip and patch
+ * drawn into it comes from the act1 atlas by slot), so it is declared
+ * approved by name where the audit's list is built (GameContainer).
+ */
+export const GROUND_BAKE_KEY = 'drywash_ground_bake';
+/** Every run-time texture baked from approved art. */
+export const BAKED_TEXTURE_KEYS = Object.freeze([GROUND_BAKE_KEY]);
+
 export const TILE = 64;
 export const STRIP_H = 32;
 /** Clear mud between the two bank strips. */
@@ -289,7 +303,7 @@ const NEAREST = 1;
  */
 export function bakeDryWash(scene, area, opts = {}) {
   const {
-    atlas, seed = 'dry_wash_fg_v1', depth = 0, key = 'drywash_ground_bake',
+    atlas, seed = 'dry_wash_fg_v1', depth = 0, key = GROUND_BAKE_KEY,
   } = opts;
   if (!atlas || !scene.textures.exists(atlas)) return null;
   const plan = planDryWash(area.w, area.h, seed);
