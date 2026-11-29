@@ -239,7 +239,10 @@ test('no magenta fringe survives on any sprite edge', () => {
  * the pixel, so nothing can quietly repaint them either.
  */
 const isDarkKey = (r, g, b) => g <= 12 && r >= 40 && b >= 40 && Math.abs(r - b) <= 35;
-const DARK_FRINGE_PIN = 13;
+// This pin counts only the DARKEST residue (green 12 or less) and must not be
+// read as "the residue": tests/act1-purple-edge.test.mjs is the measure a
+// person would recognise. 13 until the purple-edge cleaning took it to 7.
+const DARK_FRINGE_PIN = 7;
 const SPOKES = 'public/assets/game/act1/props/zuzu_bike.png';
 /** Key-hue edge pixels inside the atlas frames named *bike*: the spokes. */
 const ATLAS_BIKE_SPOKES = { 'neighborhood.png': 413, 'zuzu.png': 5 };

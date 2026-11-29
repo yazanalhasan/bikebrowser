@@ -172,6 +172,13 @@
       "qa": {
         "score": 4,
         "notes": "A loaded pannier for the 100 kg load test. The load was two rounded rectangles."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "0bec9d37d3cdd3a5",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 15 purple edge px before, 0 after)"
       }
     },
     {
@@ -200,6 +207,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "506d00faba3a3e82",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 663 purple edge px before, 0 after)"
       }
     },
     {
@@ -219,6 +233,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "5f645368bf4e7620",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 43 purple edge px before, 0 after)"
       }
     },
     {
@@ -289,6 +310,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "977b90f00aa9631a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 23 purple edge px before, 0 after)"
       }
     },
     {
@@ -317,6 +345,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "ff35683a87ff5d67",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 102 purple edge px before, 0 after)"
       }
     },
     {
@@ -345,6 +380,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "87efca0678cdef6f",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 59 purple edge px before, 0 after)"
       }
     },
     {
@@ -364,6 +406,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "947caca2aeea6065",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 310 purple edge px before, 0 after)"
       }
     },
     {
@@ -383,6 +432,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "e6e8e64ac2f4c2d6",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 24 purple edge px before, 0 after)"
       }
     },
     {
@@ -402,6 +458,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "2999e2a9e5cbe6ba",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 25 purple edge px before, 0 after)"
       }
     },
     {
@@ -436,6 +499,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_030000_cut_sprites",
         "reference_use": "own shipped art only: each input image is the project's own sprite. No owner photo or outside image.",
         "what": "the tray's right-hand rim closes round its corner and the tweezers are whole"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "100d516cf21c4faf",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 88 purple edge px before, 0 after)"
       }
     },
     {
@@ -455,6 +525,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "5153d31ef478e3d7",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 21 purple edge px before, 0 after)"
       }
     },
     {
@@ -474,6 +551,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "7f5209301b127630",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 31 purple edge px before, 0 after)"
       }
     },
     {
@@ -493,6 +577,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "2a38fb30d1c137b2",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 112 purple edge px before, 0 after)"
       }
     },
     {
@@ -512,6 +603,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "81e36ada02cc9c2a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 80 purple edge px before, 0 after)"
       }
     },
     {
@@ -531,6 +629,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "40f0494a2d58560a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 26 purple edge px before, 0 after)"
       }
     },
     {
@@ -665,6 +770,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "5021e0ddbbc23492",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 108 purple edge px before, 0 after)"
       }
     },
     {
@@ -750,6 +862,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "eb0b3a555702ed97",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 362 purple edge px before, 0 after)"
       }
     },
     {
@@ -786,7 +905,14 @@
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
-      "facing": "right"
+      "facing": "right",
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "90edb96400ae2ef9",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 20 purple edge px before, 10 after)"
+      }
     },
     {
       "slot": "dog_poodle",
@@ -946,6 +1072,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "8ccae0b0510a89da",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 141 purple edge px before, 0 after)"
       }
     },
     {
@@ -1127,6 +1260,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "c9aee0b43b0c1e71",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 40 purple edge px before, 0 after)"
       }
     },
     {
@@ -1333,6 +1473,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
         "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
         "what": "the side cut is gone and the base sits on soil; the under-edge is still fairly straight (20 px) because the rosette itself is wide and flat"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "55de9c8c75267285",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 251 purple edge px before, 0 after)"
       }
     },
     {
@@ -1361,6 +1508,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
         "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
         "what": "rounds off into the ground"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "3868b84df4fabde3",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 109 purple edge px before, 0 after)"
       }
     },
     {
@@ -1465,6 +1619,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "ec27328dde086066",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 178 purple edge px before, 0 after)"
       }
     },
     {
@@ -1493,6 +1654,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
         "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
         "what": "stems end in a clump of soil and pebbles"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "d59301ebca84dfa2",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 136 purple edge px before, 0 after)"
       }
     },
     {
@@ -1527,6 +1695,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "e4d583e21c6b7adc",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 23 purple edge px before, 1 after)"
       }
     },
     {
@@ -1613,6 +1788,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
         "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
         "what": "sits on soil; a 33 px straight stretch remains under the middle of the bush"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "8d689549ec64f95a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 257 purple edge px before, 0 after)"
       }
     },
     {
@@ -1647,6 +1829,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "c6b78e4fd2eb7b19",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 109 purple edge px before, 0 after)"
       }
     },
     {
@@ -1681,6 +1870,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "a774a0a99b401726",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 100 purple edge px before, 15 after)"
       }
     },
     {
@@ -1709,6 +1905,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
         "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
         "what": "roots where the trunk was sawn off; the canopy is still cut flat down its LEFT side, which this pass did not address"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "198ad0aa653ed5f2",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 1288 purple edge px before, 0 after)"
       }
     },
     {
@@ -1727,6 +1930,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "3a9587d6cf25d89f",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 349 purple edge px before, 0 after)"
       }
     },
     {
@@ -1761,6 +1971,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "d9df5b590e3e80cf",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 305 purple edge px before, 0 after)"
       }
     },
     {
@@ -1779,6 +1996,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "7d632d064f6c69ea",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 476 purple edge px before, 280 after)"
       }
     },
     {
@@ -1847,6 +2071,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "83f418960ee3abc4",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 146 purple edge px before, 87 after)"
       }
     },
     {
@@ -1881,6 +2112,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "b4301746498ff4b6",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 25 purple edge px before, 4 after)"
       }
     },
     {
@@ -1899,6 +2137,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "4e1e58d225019698",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 141 purple edge px before, 0 after)"
       }
     },
     {
@@ -1933,6 +2178,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "47046ea238cc3024",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 111 purple edge px before, 0 after)"
       }
     },
     {
@@ -2013,6 +2265,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
         "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
         "what": "the dry skirt rounds off"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "5d1ee93a75f1e462",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 203 purple edge px before, 0 after)"
       }
     },
     {
@@ -2038,6 +2297,13 @@
       "qa": {
         "score": 4,
         "notes": "The same fence with a rail snapped and hanging. The Dog Park puzzle used a hammer emoji for this."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "be3ad996e6475d73",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 20 purple edge px before, 0 after)"
       }
     },
     {
@@ -2088,6 +2354,13 @@
       "qa": {
         "score": 4,
         "notes": "One repeating bay of post-and-rail fence, cut post-centre to post-centre so copies sit flush. The old fence was 64px panels stepped every 80px — a 16px hole every 80px."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "a1ec5719e3af0c71",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 60 purple edge px before, 0 after)"
       }
     },
     {
@@ -2110,6 +2383,13 @@
       "qa": {
         "score": 4,
         "notes": "Tiles vertically; posts every 96px, matching the horizontal run."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "e5cc2494251370e6",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 60 purple edge px before, 0 after)"
       }
     },
     {
@@ -2225,6 +2505,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "2755887d4da8fef1",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 59 purple edge px before, 0 after)"
       }
     },
     {
@@ -2253,6 +2540,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "141e0717f61962b2",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 73 purple edge px before, 0 after)"
       }
     },
     {
@@ -2328,7 +2622,14 @@
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
-      "facing": "left"
+      "facing": "left",
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "0b5e215bedfe9fd6",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 208 purple edge px before, 0 after)"
+      }
     },
     {
       "slot": "hawk",
@@ -2377,7 +2678,14 @@
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
-      "facing": "left"
+      "facing": "left",
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "375b54be79ed8b0d",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 52 purple edge px before, 0 after)"
+      }
     },
     {
       "slot": "hoop",
@@ -2405,6 +2713,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "cea8a037a7fac524",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 58 purple edge px before, 0 after)"
       }
     },
     {
@@ -2463,7 +2778,14 @@
         "why": "All three were drawn at a flat displayHeight of 52 from a 128px canvas, so a jackrabbit and a coyote were the same height on screen and every one of them was resampled at runtime. Cut to their own sizes against an 84px adult so the scene draws them 1:1 (plan 2.6 row k).",
         "date": "2026-11-28"
       },
-      "facing": "right"
+      "facing": "right",
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "00e5b9e5cd05cd11",
+        "kind": "mixed",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 34 purple edge px before, 5 after)"
+      }
     },
     {
       "slot": "javelina",
@@ -2607,6 +2929,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "00913dd971f396f2",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 39 purple edge px before, 0 after)"
       }
     },
     {
@@ -2635,6 +2964,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "e1fde2581aee8ca5",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 131 purple edge px before, 0 after)"
       }
     },
     {
@@ -2663,6 +2999,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "ad58e81c5be799a0",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 25 purple edge px before, 0 after)"
       }
     },
     {
@@ -2744,6 +3087,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "b9f191d51023d3b7",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 43 purple edge px before, 0 after)"
       }
     },
     {
@@ -2841,6 +3191,13 @@
       "qa": {
         "score": 4,
         "notes": "A curbside letterbox on a post with its red flag. It was a grey rounded rectangle with a red tick beside it."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "826b767e1457bbdc",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 78 purple edge px before, 0 after)"
       }
     },
     {
@@ -2869,6 +3226,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "ea9154d662e14df6",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 15 purple edge px before, 0 after)"
       }
     },
     {
@@ -2953,6 +3317,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "de5774fba751fe56",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 57 purple edge px before, 0 after)"
       }
     },
     {
@@ -3175,6 +3546,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "4b4c12417afc83d5",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 20 purple edge px before, 0 after)"
       }
     },
     {
@@ -3260,6 +3638,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "3d800b5e12c5dee1",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 31 purple edge px before, 0 after)"
       }
     },
     {
@@ -3309,6 +3694,13 @@
         },
         "seed": 90401,
         "staging": "artifacts/creative/comfyui/bikebrowser/20261128_233000_mine_cart"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "d8a616b2c04e5d2a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 83 purple edge px before, 0 after)"
       }
     },
     {
@@ -3390,6 +3782,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "c042ac587cd9c6f3",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 38 purple edge px before, 0 after)"
       }
     },
     {
@@ -3577,6 +3976,13 @@
       "qa": {
         "score": 4,
         "notes": "A timber park bench on dark metal legs. It was three flat rectangles."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "70092e4c7fee8a15",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 38 purple edge px before, 0 after)"
       }
     },
     {
@@ -3699,6 +4105,13 @@
       "qa": {
         "score": 4,
         "notes": "GenerateImage ponderosa (ComfyUI ponderosa rejected)"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "236840aee3c93e3a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 261 purple edge px before, 0 after)"
       }
     },
     {
@@ -3914,6 +4327,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "6a920fa9b512eacd",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 450 purple edge px before, 0 after)"
       }
     },
     {
@@ -4076,6 +4496,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "356f8d5538d9d82d",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 19 purple edge px before, 0 after)"
       }
     },
     {
@@ -4215,6 +4642,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "75d95858911f6773",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 23 purple edge px before, 0 after)"
       }
     },
     {
@@ -4253,6 +4687,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "8d32637d44163d34",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 26 purple edge px before, 0 after)"
       }
     },
     {
@@ -4281,6 +4722,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "81a9b75e57b867f6",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 21 purple edge px before, 0 after)"
       }
     },
     {
@@ -4309,6 +4757,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "83913c90d51b81f9",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 57 purple edge px before, 0 after)"
       }
     },
     {
@@ -4353,6 +4808,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "8ad40936fa7001b3",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 46 purple edge px before, 0 after)"
       }
     },
     {
@@ -4400,6 +4862,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "db4095de29a93d13",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 52 purple edge px before, 0 after)"
       }
     },
     {
@@ -4419,6 +4888,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "ed8a6a731310c697",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 103 purple edge px before, 0 after)"
       }
     },
     {
@@ -4438,6 +4914,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "4b319d93deb5bbbb",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 45 purple edge px before, 0 after)"
       }
     },
     {
@@ -4457,6 +4940,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "dc338cd8c4583491",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 75 purple edge px before, 0 after)"
       }
     },
     {
@@ -4526,6 +5016,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "a9a72b48924c064a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 78 purple edge px before, 0 after)"
       }
     },
     {
@@ -4589,6 +5086,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "81f8cdaef722ad0e",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 1269 purple edge px before, 0 after)"
       }
     },
     {
@@ -4641,6 +5145,13 @@
       "qa": {
         "score": 4,
         "notes": "Weathered blank signpost for the Desert Trail puzzle. Was a signpost emoji."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "245337fa4487d188",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 30 purple edge px before, 0 after)"
       }
     },
     {
@@ -4968,6 +5479,13 @@
       "qa": {
         "score": 4,
         "notes": "Murky spring pool for the Lake Edge puzzle. Was a test-tube emoji."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "88a67c55f31e0fcf",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 77 purple edge px before, 0 after)"
       }
     },
     {
@@ -5144,6 +5662,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "a338c90b764058bb",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 24 purple edge px before, 0 after)"
       }
     },
     {
@@ -5238,6 +5763,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "d7d8a58d05ae7294",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 101 purple edge px before, 0 after)"
       }
     },
     {
@@ -5257,6 +5789,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "79537d8eb3f699d5",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 28 purple edge px before, 0 after)"
       }
     },
     {
@@ -5276,6 +5815,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "e67cf33c5c1f323e",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 30 purple edge px before, 0 after)"
       }
     },
     {
@@ -5421,6 +5967,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "f86acfca05bfae5c",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 21 purple edge px before, 0 after)"
       }
     },
     {
@@ -5542,6 +6095,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "7447c3ec567f1d4a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 20 purple edge px before, 0 after)"
       }
     },
     {
@@ -5587,6 +6147,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "6dc6b85374e6c2db",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 25 purple edge px before, 0 after)"
       }
     },
     {
@@ -5644,6 +6211,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/purple_edge_audit.py",
+        "sha256_16": "504894adfffe6120",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 88 purple edge px before, 0 after)"
       }
     },
     {
