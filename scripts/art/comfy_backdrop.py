@@ -47,6 +47,29 @@ NEGATIVE = ('photo, photograph, realistic, blurry, text, watermark, signature, '
 # repair stand that the owner kept calling "the old look" — and its
 # right wheel is cut off inside the drawing. This replaces it.
 PROPS = {
+    # Condea emoryi, NOT English lavender: the owner was specific —
+    # a rounded grey-green desert shrub with small violet clusters at
+    # the stem tips, not tall purple spikes. The 1216x832 framing is
+    # the one that gave a whole bicycle rather than half of one.
+    'lavender': {
+        'prompt': ('pixel art sprite of one low mounded desert bush on a '
+                   'plain flat grey background, no trunk, no tree, the bush '
+                   'is wider than it is tall and sits directly on the '
+                   'ground, many short thin stems, small dusty sage green '
+                   'leaves, tiny violet purple flower clusters at the stem '
+                   'tips, centred with empty space all around it'),
+        'negative': ('tree, trunk, treetop, canopy, landscape, horizon, '
+                     'ground plane, scenery, pot, potted plant, planter, '
+                     'vase, basket, container, english lavender, lavender '
+                     'field, tall purple spikes, dark green leaves, cropped, '
+                     'cut off, close-up, person, text, border, frame, '
+                     'multiple plants, houseplant, '),
+        'size': (1216, 832),
+        'target': (128, 128),
+        'seed': 70317,
+        'style_weight': 0.55,
+        'pixel_weight': 1.1,
+    },
     'chen_bike': {
         'prompt': ('pixel art game sprite of one complete bicycle, full '
                    'side profile, two round wheels of equal size, deep red '
@@ -144,18 +167,22 @@ def check_gpus():
 
 
 def workflow(prompt, width, height, seed, steps=30, cfg=7.0,
-             negative=NEGATIVE):
+             negative=NEGATIVE, style_weight=0.9, pixel_weight=1.0):
     """The graph, written out so the manifest can quote it exactly."""
     return {
         '1': {'class_type': 'CheckpointLoaderSimple',
               'inputs': {'ckpt_name': CKPT}},
         '2': {'class_type': 'VAELoader', 'inputs': {'vae_name': VAE}},
         '3': {'class_type': 'LoraLoader',
-              'inputs': {'lora_name': STYLE_LORA, 'strength_model': 0.9,
-                         'strength_clip': 0.9, 'model': ['1', 0], 'clip': ['1', 1]}},
+              'inputs': {'lora_name': STYLE_LORA,
+                         'strength_model': style_weight,
+                         'strength_clip': style_weight,
+                         'model': ['1', 0], 'clip': ['1', 1]}},
         '4': {'class_type': 'LoraLoader',
-              'inputs': {'lora_name': PIXEL_LORA, 'strength_model': 1.0,
-                         'strength_clip': 1.0, 'model': ['3', 0], 'clip': ['3', 1]}},
+              'inputs': {'lora_name': PIXEL_LORA,
+                         'strength_model': pixel_weight,
+                         'strength_clip': pixel_weight,
+                         'model': ['3', 0], 'clip': ['3', 1]}},
         '5': {'class_type': 'CLIPTextEncode',
               'inputs': {'text': prompt, 'clip': ['4', 1]}},
         '6': {'class_type': 'CLIPTextEncode',
@@ -199,7 +226,9 @@ def fetch_image(info):
 def generate(name, spec, stage, cards):
     w, h = spec['size']
     negative = spec.get('negative', '') + NEGATIVE
-    graph = workflow(spec['prompt'], w, h, spec['seed'], negative=negative)
+    graph = workflow(spec['prompt'], w, h, spec['seed'], negative=negative,
+                     style_weight=spec.get('style_weight', 0.9),
+                     pixel_weight=spec.get('pixel_weight', 1.0))
     started = time.time()
     res = post('/prompt', {'prompt': graph})
     pid = res['prompt_id']
@@ -232,8 +261,8 @@ def generate(name, spec, stage, cards):
         'seed': spec['seed'],
         'model': CKPT,
         'vae': VAE,
-        'loras': [{'name': STYLE_LORA, 'weight': 0.9},
-                  {'name': PIXEL_LORA, 'weight': 1.0}],
+        'loras': [{'name': STYLE_LORA, 'weight': spec.get('style_weight', 0.9)},
+                  {'name': PIXEL_LORA, 'weight': spec.get('pixel_weight', 1.0)}],
         'sampler': 'dpmpp_2m',
         'scheduler': 'karras',
         'steps': 30,

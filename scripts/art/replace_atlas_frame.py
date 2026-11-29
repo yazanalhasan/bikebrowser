@@ -194,12 +194,22 @@ def main():
     bottom = old_box[3] if old_box else fh - 2
     cell.alpha_composite(small, (left, max(0, bottom - small.height)))
 
-    # Quantise to the atlas's own colours so it reads as one sheet.
-    pal = atlas_palette(sheet)
-    alpha = cell.getchannel('A')
-    flat = cell.convert('RGB').quantize(palette=pal, dither=Image.NONE)
-    cell = flat.convert('RGBA')
-    cell.putalpha(alpha)
+    # Quantise to the atlas's own colours so it reads as one sheet —
+    # but ONLY if the source is a photographic-looking image with
+    # many colours. Authored pixel art is already palette-limited,
+    # and forcing it through the sheet's 128 colours turned the
+    # lavender's violet flowers CYAN, because nothing violet existed
+    # in the atlas to map them onto.
+    colours = {p[:3] for p in cell.getdata() if p[3] > 20}
+    if len(colours) > 48:
+        pal = atlas_palette(sheet)
+        alpha = cell.getchannel('A')
+        flat = cell.convert('RGB').quantize(palette=pal, dither=Image.NONE)
+        cell = flat.convert('RGBA')
+        cell.putalpha(alpha)
+        print(f'quantised {len(colours)} colours to the atlas palette')
+    else:
+        print(f'kept the source palette ({len(colours)} colours)')
 
     print(f'placed {small.width}x{small.height} at x={left}, baseline y={bottom}')
 

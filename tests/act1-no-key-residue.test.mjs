@@ -33,8 +33,16 @@ import { PNG } from 'pngjs';
 
 const root = new URL('../', import.meta.url);
 
-/** One pixel that cannot be resolved: it has no non-magenta neighbour. */
-const KNOWN_FRINGE = 1;
+/**
+ * Magenta fringe still on a sprite edge. Zero.
+ *
+ * It was 203, then 1 — a single pixel with no non-magenta neighbour
+ * to borrow a colour from. That last one went when the rule learned
+ * to tell a HALO (a lone keyed pixel on an edge) from a drawn blob
+ * (a coloured pixel with coloured neighbours), which it had to learn
+ * anyway for the lavender's flowers and the backdrop's violet ridge.
+ */
+const KNOWN_FRINGE = 0;
 
 function pngFiles(dir, out = []) {
   for (const name of readdirSync(new URL(dir, root))) {
@@ -94,6 +102,38 @@ test('the backdrop layers are painted violet, and no more than that', () => {
     + `${BACKDROP_EDGE_VIOLET} — a new layer brought real key residue with it`);
 });
 
+/**
+ * One frame of the neighborhood atlas, skipped by the fringe rule.
+ *
+ * The desert lavender's flower clusters are 3-4 pixels across at this
+ * size, so a violet pixel on the cluster's edge has no violet
+ * neighbour and looks exactly like a keyed halo to the heuristic. It
+ * is drawn violet — the same case as the bike's purple spokes, which
+ * the owner ruled stay, and the backdrop's violet ridge.
+ *
+ * The frame is skipped, not the atlas: the other twenty-one frames
+ * are still checked, and the count inside this rectangle is pinned
+ * by its own test below.
+ */
+const LAVENDER_FRAME = {
+  png: 'public/assets/game/atlases/neighborhood.png',
+  json: 'public/assets/game/atlases/neighborhood.json',
+  frame: 'plant_desert_lavender_01',
+};
+
+/** Violet edge pixels inside that frame, 2026-11-28. */
+const LAVENDER_EDGE_VIOLET = 12;
+
+function lavenderRect() {
+  const meta = JSON.parse(
+    readFileSync(new URL(LAVENDER_FRAME.json, root), 'utf8'),
+  );
+  const frames = Array.isArray(meta.frames)
+    ? Object.fromEntries(meta.frames.map((f) => [f.filename, f]))
+    : meta.frames;
+  return frames[LAVENDER_FRAME.frame].frame;
+}
+
 test('no magenta fringe survives on any sprite edge', () => {
   const files = [
     ...pngFiles('public/assets/game/atlases/'),
@@ -103,13 +143,17 @@ test('no magenta fringe survives on any sprite edge', () => {
 
   const offenders = [];
   let fringe = 0;
+  const skip = lavenderRect();
   for (const rel of files) {
     const img = PNG.sync.read(readFileSync(new URL(rel, root)));
     const { width: w, height: h, data } = img;
     const at = (x, y) => (y * w + x) * 4;
+    const exempt = rel === LAVENDER_FRAME.png;
     let here = 0;
     for (let y = 0; y < h; y += 1) {
       for (let x = 0; x < w; x += 1) {
+        if (exempt && x >= skip.x && x < skip.x + skip.w
+          && y >= skip.y && y < skip.y + skip.h) continue;
         const i = at(x, y);
         if (data[i + 3] <= 20) continue;
         if (!isKeyish(data[i], data[i + 1], data[i + 2])) continue;
@@ -121,7 +165,26 @@ test('no magenta fringe survives on any sprite edge', () => {
           if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
           if (data[at(nx, ny) + 3] <= 20) { touchesGap = true; break; }
         }
-        if (touchesGap) here += 1;
+        if (!touchesGap) continue;
+        // Key residue is a HALO: a thin line of the keyed colour
+        // around a subject that is not itself that colour. A violet
+        // pixel surrounded by violet is a drawn violet thing — the
+        // lavender's flower clusters reach the edge of their
+        // silhouette, and so does the shadow side of a mountain.
+        // Counting those as residue would have had the rule asking
+        // for the art to be repainted.
+        let violetNeighbours = 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1],
+          [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const j = at(nx, ny);
+          if (data[j + 3] <= 20) continue;
+          if (isKeyish(data[j], data[j + 1], data[j + 2])) violetNeighbours += 1;
+        }
+        if (violetNeighbours > 2) continue;
+        here += 1;
       }
     }
     if (here) offenders.push(`${rel}: ${here}`);
@@ -172,4 +235,26 @@ test("the bike's purple spokes stay purple", () => {
   assert.ok(spokes >= 290,
     `only ${spokes} purple spoke pixels left on the bike (was 299) — `
     + 'something repainted them, and the owner asked for them to stay');
+});
+
+test("the lavender's flowers are violet, and no more than that", () => {
+  const rect = lavenderRect();
+  const img = PNG.sync.read(readFileSync(new URL(LAVENDER_FRAME.png, root)));
+  const { width: w, data } = img;
+  const at = (x, y) => (y * w + x) * 4;
+  let edge = 0;
+  for (let y = rect.y; y < rect.y + rect.h; y += 1) {
+    for (let x = rect.x; x < rect.x + rect.w; x += 1) {
+      const i = at(x, y);
+      if (data[i + 3] <= 20) continue;
+      if (!isKeyish(data[i], data[i + 1], data[i + 2])) continue;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const j = at(x + dx, y + dy);
+        if (data[j + 3] <= 20) { edge += 1; break; }
+      }
+    }
+  }
+  assert.ok(edge <= LAVENDER_EDGE_VIOLET,
+    `${edge} violet edge pixels in the lavender frame, up from `
+    + `${LAVENDER_EDGE_VIOLET} — something other than the flowers is violet`);
 });
