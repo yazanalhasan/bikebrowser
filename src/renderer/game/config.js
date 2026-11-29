@@ -165,16 +165,23 @@ export function createGameConfig(parent, width, height, startScene) {
   }
 
   return {
-    type: Phaser.CANVAS,
+    // Phaser 4: WebGL, with Canvas only as the emergency fallback. The v4
+    // renderer (filters, lighting, masks) is WebGL; Canvas is deprecated
+    // and cannot run them.
+    type: Phaser.AUTO,
     parent,
     width,
     height,
     backgroundColor: '#333333',
     // The Act 1 art is 16-bit pixel art authored at its on-screen size.
-    // pixelArt disables texture smoothing so sprites stay crisp instead of
-    // being bilinear-filtered into mush. On the CANVAS renderer this clears
-    // imageSmoothingEnabled on the 2D context; roundPixels keeps sprites on
-    // whole-pixel positions so they don't shimmer while the camera scrolls.
+    // pixelArt makes every texture sample NEAREST in WebGL (and clears
+    // imageSmoothingEnabled on the Canvas fallback), so sprites stay crisp
+    // instead of being bilinear-filtered into mush.
+    //
+    // roundPixels is set explicitly: Phaser 4 defaults it to FALSE (it was
+    // true in 3.x). It keeps sprites on whole-pixel positions so they do
+    // not shimmer while the camera scrolls. In v4 it only rounds objects
+    // that are axis-aligned and unscaled.
     pixelArt: true,
     roundPixels: true,
     audio: { noAudio: true }, // We use our own AudioManager; avoid a second AudioContext
