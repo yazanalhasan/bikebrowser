@@ -100,7 +100,6 @@ export default class MaterialLabScene extends LabRigBase {
   // ── Identity ────────────────────────────────────────────────────────
   getSceneKey() { return SCENE_KEY; }
   getRigTitle() { return 'MATERIALS LAB — UNIVERSAL TESTING MACHINE'; }
-  getRigTitleEmoji() { return '🧪'; }
   getRigSubtitle() { return null; }
   getQuestId() { return 'bridge_collapse'; }
   getTestedStateKey() { return 'materialTestsCompleted'; }

@@ -49,7 +49,7 @@ const STRING = /('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g;
 const NEWLINE = String.fromCharCode(10);
 
 /** Glyph-only strings left in the game, as of 2026-11-28. */
-const KNOWN_ICON_FIELDS = 416;
+const KNOWN_ICON_FIELDS = 413;
 
 /**
  * Blank out the regex literals in a line, keeping its length.

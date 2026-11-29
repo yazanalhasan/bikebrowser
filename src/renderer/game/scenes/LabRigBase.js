@@ -154,9 +154,6 @@ export default class LabRigBase extends LocalSceneBase {
   /** Optional one-line subtitle under the title. */
   getRigSubtitle() { return null; }
 
-  /** Optional emoji displayed before the title. */
-  getRigTitleEmoji() { return '🔬'; }
-
   /**
    * Sample set the player tests. (Required.)
    * Returns array of `{id, name, color, secondaryColor?, icon?, category?}`.
@@ -582,14 +579,18 @@ export default class LabRigBase extends LocalSceneBase {
     // readout panel (y52-88): the Thermal Rig's "how much does each metal
     // stretch when heated?" was 11% covered (plan 0.12).
     this.add.rectangle(w / 2, 28, w, 56, 0x14151a).setDepth(2);
-    const emoji = this.getRigTitleEmoji() || '';
     const title = this.getRigTitle() || 'LAB RIG';
     // On a phone the HUD's Home and Back buttons sit on the left end of
-    // this bar, so the heading moves right of them and loses the emoji
-    // and the long machine name it has no room for (plan 0.5).
+    // this bar, so the heading moves right of them and loses the long
+    // machine name it has no room for (plan 0.5).
+    //
+    // There used to be a picture in front of the title - a test tube,
+    // a thermometer, a microscope - typed as a character, which is
+    // whatever the device's font draws and not the game's art (review
+    // of 51c6d36, item 4). The heading is the name.
     const narrow = this._portraitRig;
     const headX = narrow ? (HUD_TOP_LEFT_WIDTH + w) / 2 : w / 2;
-    const headText = narrow ? title.split('—')[0].trim() : `${emoji}  ${title}`;
+    const headText = narrow ? title.split('—')[0].trim() : title;
     this.add.text(headX, 20, headText, {
       fontSize: '14px', fontFamily: 'sans-serif', color: COL_TEXT,
       fontStyle: 'bold',
