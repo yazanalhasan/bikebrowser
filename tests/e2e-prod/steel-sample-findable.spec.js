@@ -197,32 +197,64 @@ for (const vp of SIZES) {
       await shot(page, 'ZuzuGarageScene', vp.name, 40, 'steel-marker-on-arrival');
 
       // ── Pick it up, by touch ──────────────────────────────────
-      let usedButton = false;
+      // The workbench itself, and nothing else. This used to fall back
+      // to the round action button when the tap did not take, with a
+      // comment explaining that on a portrait phone the bench is under
+      // the HUD's chips - which was the bug, written down as a reason.
+      // The faded-out Goals and Zuzubucks chips were still taking the
+      // tap (review of 537f25b, MUST 2).
+      const tapAt = await page.evaluate(({ x, y }) => {
+        const sc = window.__phaserGame.scene.getScenes(true)
+          .find((s) => s.scene.key === 'ZuzuGarageScene');
+        const cam = sc.cameras.main;
+        const r = window.__phaserGame.canvas.getBoundingClientRect();
+        const px = r.x + (x - cam.worldView.x) * cam.zoom * (r.width / cam.width);
+        const py = r.y + (y - cam.worldView.y) * cam.zoom * (r.height / cam.height);
+        const el = document.elementFromPoint(px, py);
+        return {
+          px, py,
+          on: !el ? 'nothing' : el.tagName === 'CANVAS' ? 'canvas'
+            : (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 40),
+        };
+      }, { x: on.bench.x, y: on.bench.y });
       await touchInteractAt(page, 'ZuzuGarageScene', on.bench.x, on.bench.y,
         { x: on.bench.x + 30, y: on.bench.y + 50 });
       await page.waitForTimeout(500);
-
-      // On a portrait phone the bench itself is under the HUD's
-      // top-left chips once the camera has followed him there, and a
-      // tap on it lands on the HUD. A child standing at the bench has
-      // the big round button for exactly this; it is the same
-      // interaction by the other route, and still a touch.
+      const atBench = await page.evaluate(({ x, y }) => {
+        const sc = window.__phaserGame.scene.getScenes(true)
+          .find((s) => s.scene.key === 'ZuzuGarageScene');
+        const cam = sc.cameras.main;
+        const r = window.__phaserGame.canvas.getBoundingClientRect();
+        const px = r.x + (x - cam.worldView.x) * cam.zoom * (r.width / cam.width);
+        const py = r.y + (y - cam.worldView.y) * cam.zoom * (r.height / cam.height);
+        // What a finger on the workbench touches, now that he is there.
+        // pointer-events:none elements are skipped by the browser here,
+        // exactly as they are for a real tap.
+        const el = document.elementFromPoint(px, py);
+        return !el ? 'nothing' : el.tagName === 'CANVAS' ? 'canvas'
+          : (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 40);
+      }, { x: on.bench.x, y: on.bench.y });
+      test.info().annotations.push({ type: 'bench', description: `${tapAt.on} -> ${atBench}` });
       if (!(await read(page)).hasSteel) {
-        const use = page.getByRole('button',
-          { name: 'Talk or use the thing you are standing next to' });
-        const box = await use.boundingBox();
-        expect(box, 'the action button is on screen at the workbench').not.toBeNull();
-        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-        await page.waitForTimeout(600);
-        usedButton = true;
+        expect(atBench, 'a tap on the workbench lands on the game, not on the HUD').toBe('canvas');
+        // He is standing at it now; tap the workbench again, where it is.
+        const again = await page.evaluate(({ x, y }) => {
+          const sc = window.__phaserGame.scene.getScenes(true)
+            .find((s) => s.scene.key === 'ZuzuGarageScene');
+          const cam = sc.cameras.main;
+          const r = window.__phaserGame.canvas.getBoundingClientRect();
+          return {
+            x: r.x + (x - cam.worldView.x) * cam.zoom * (r.width / cam.width),
+            y: r.y + (y - cam.worldView.y) * cam.zoom * (r.height / cam.height),
+          };
+        }, { x: on.bench.x, y: on.bench.y });
+        await page.touchscreen.tap(again.x, again.y);
+        await page.waitForTimeout(700);
       }
 
       const after = await read(page);
       expect(after.hasSteel, 'tapping the workbench gives him the bracket').toBe(true);
       // Nothing in this spec told the marker to go.
       expect(after.marker, 'the marker goes once he has the bracket').toBeNull();
-      test.info().annotations.push({
-        type: 'pickup', description: usedButton ? 'action button' : 'tapped the workbench',
-      });
     });
 }

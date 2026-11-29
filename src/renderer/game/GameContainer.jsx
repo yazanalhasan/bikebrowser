@@ -1504,10 +1504,15 @@ export default function GameContainer() {
         <div className="absolute left-0 right-0 pointer-events-none z-10" style={{ top: 'calc(max(0.5rem, env(safe-area-inset-top)) + 3rem)' }}>
           <div className="flex items-start justify-between px-2 gap-2">
             {/* Quest tracker + Zuzubucks. Fades while Zuzu is at a prop so
-                it stops covering that prop's own caption and prompt. */}
+                it stops covering that prop's own caption and prompt.
+                Faded out, NOTHING in it may take a tap: the quest card
+                was fixed for that alone, and the Goals and Zuzubucks
+                chips beside it went on swallowing taps meant for the
+                workbench underneath (review of 537f25b, MUST 2). */}
             <div
+              data-hud-fades-at-prop
               className={`flex flex-col gap-1.5 max-w-[55%] transition-opacity duration-200 ${
-                atProp ? 'opacity-0' : 'opacity-100'
+                atProp ? 'opacity-0 [&_*]:!pointer-events-none' : 'opacity-100'
               }`}
             >
               {gameState && (

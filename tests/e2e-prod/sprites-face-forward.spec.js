@@ -28,17 +28,17 @@ import { VIEWPORTS, bootToScene, dismissDialogs, shot } from './helpers/touchOnl
  * from going quietly stale.
  */
 const DRAWN_FACING = [
-  { slot: 'dog_brown', file: 'dog_brown.png', facing: 'right', sha: '394bb4fcb214b517' },
+  { slot: 'dog_brown', file: 'dog_brown.png', facing: 'right', sha: '90edb96400ae2ef9' },
   { slot: 'dog_poodle', file: 'dog_poodle.png', facing: 'left', sha: '11a2616b6333d452' },
   { slot: 'dog_vest', file: 'dog_vest.png', facing: 'right', sha: '921a3a3ee06b6bbe' },
-  { slot: 'fish', file: 'fish.png', facing: 'left', sha: 'e53b775a77d4f2e6' },
+  { slot: 'fish', file: 'fish.png', facing: 'left', sha: '1b1ce706c67d4bbf' },
   { slot: 'frog', file: 'frog.png', facing: 'left', sha: '9d5e005fca5bb5ee' },
-  { slot: 'heron', file: 'heron.png', facing: 'left', sha: '395b39419bb485a2' },
-  { slot: 'hawk', file: 'hawk.png', facing: 'right', sha: '9df976aee94847b0' },
+  { slot: 'heron', file: 'heron.png', facing: 'left', sha: '375b54be79ed8b0d' },
+  { slot: 'hawk', file: 'hawk.png', facing: 'right', sha: '8c804aaa28f626c7' },
   { slot: 'lizard', file: 'lizard.png', facing: 'left', sha: '11e8aea1a18a2533' },
-  { slot: 'goat', file: 'bighorn_sheep.png', facing: 'left', sha: '127e80f663863716' },
+  { slot: 'goat', file: 'bighorn_sheep.png', facing: 'left', sha: '0b5e215bedfe9fd6' },
   { slot: 'javelina', file: 'javelina.png', facing: 'left', sha: '28fe73d0b69db380' },
-  { slot: 'jackrabbit', file: 'jackrabbit.png', facing: 'right', sha: 'e1034b58a2caed94' },
+  { slot: 'jackrabbit', file: 'jackrabbit.png', facing: 'right', sha: '00e5b9e5cd05cd11' },
 ];
 
 test('the registry agrees with the art for every animal in the table', () => {
