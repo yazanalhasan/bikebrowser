@@ -10,7 +10,7 @@
 // CSS pixels on the page — not in world units, which is how a
 // "44px" hit area becomes 37 real pixels after a camera zoom of
 // 0.85.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
 import {

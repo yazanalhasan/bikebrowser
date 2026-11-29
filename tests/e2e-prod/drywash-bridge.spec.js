@@ -9,7 +9,7 @@
 //
 // This drives the build by touch, from four empty slots to a bridge
 // carrying a load, and checks each of those.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import {
   bootToScene, dismissDialogs, shot, tapAt, touchDrag,

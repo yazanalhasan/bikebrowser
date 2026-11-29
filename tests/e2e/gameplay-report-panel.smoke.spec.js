@@ -1,6 +1,6 @@
 // gameplay-report-panel.smoke.spec.js - bug report handoff panel.
 
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 import { waitForGameBoot } from './helpers/gameBoot.js';
 
 function seedState() {

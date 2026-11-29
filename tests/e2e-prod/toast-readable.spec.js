@@ -8,7 +8,7 @@
 // The unit test holds the numbers; this measures the glass - computed
 // opacity on every frame of the toast's life, the computed ground, and
 // where the box actually lands against the real HUD.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs, shot } from './helpers/touchOnly.js';
 

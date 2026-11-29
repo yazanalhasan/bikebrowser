@@ -15,7 +15,7 @@
 // This drives each rig through its whole cycle by touch (pick a sample,
 // start the test, watch it run, read the result, open the takeaway, open
 // the Density Slate) and measures coverage at every step.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import {
   MIN_BODY_CSS_PX, MIN_LABEL_CSS_PX, PAGE_SCALE, VIEWPORTS, WORLD_TO_PAGE,

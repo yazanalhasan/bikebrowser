@@ -10,7 +10,7 @@
 // and asserts that at every sample it is on screen and not behind
 // anything. A still of the opening state cannot see it: the crosshead
 // is only interesting while it travels.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { PNG } from 'pngjs';
 

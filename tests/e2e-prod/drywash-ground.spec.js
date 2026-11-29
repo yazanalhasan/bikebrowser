@@ -5,7 +5,7 @@
 // Review of 51c6d36, item 1. The unit tests measure the art and the
 // plan; this checks that what the scene actually builds is that plan
 // and not a fallback, and takes the pictures.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs, shot } from './helpers/touchOnly.js';
 

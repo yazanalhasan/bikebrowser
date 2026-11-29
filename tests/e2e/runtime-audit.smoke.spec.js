@@ -9,7 +9,7 @@
 //
 // See tests/README.md for how to run this and what it covers.
 
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 import { waitForGameBoot, waitForRuntimeAudit } from './helpers/gameBoot.js';
 
 test.describe('runtime audit smoke', () => {

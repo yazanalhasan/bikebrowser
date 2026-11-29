@@ -13,7 +13,7 @@
 //   4. reload the page and Continue — still a green plant
 //
 // Only state 2 was ever tested before, which is why this shipped.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import {
   VIEWPORTS, activeScenes, boot, bootToScene, dismissDialogs, goToScene, shot,

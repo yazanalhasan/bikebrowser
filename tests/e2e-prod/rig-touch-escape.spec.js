@@ -10,7 +10,7 @@
 // that matters: after the taps, which scene is running. An opening-state
 // test cannot see this bug at all — the exit LOOKS fine, it just does
 // nothing.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, PHONES, shot, tapAt } from './helpers/touchOnly.js';
 

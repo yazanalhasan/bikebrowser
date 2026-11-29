@@ -7,7 +7,7 @@
 // the outline's top edge crossed the painted sunset at world y = 0.
 // The art was regenerated once looking for a seam that the art never
 // had - this test reads the screen instead.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 import { PNG } from 'pngjs';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';

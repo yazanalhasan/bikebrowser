@@ -11,7 +11,7 @@
 // running game what it is actually drawing: boot every scene in
 // SCENE_LIST, walk its display list, and fail on any Text whose
 // content has no letter or digit in it.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';

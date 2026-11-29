@@ -14,7 +14,7 @@
 // It checks the three moments the owner named: on arrival, after
 // leaving and coming back, and after a save/load. A Graphics object in
 // the bike's place at any of them is the bug.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs, goToScene } from './helpers/touchOnly.js';
 

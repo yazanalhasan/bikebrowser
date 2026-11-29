@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { activeScenes, boot } from './helpers/touchOnly.js';
 

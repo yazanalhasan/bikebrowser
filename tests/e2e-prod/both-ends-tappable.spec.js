@@ -11,7 +11,7 @@
 // Measuring the hit area's SIZE could not see that — it was 44px, it
 // was just in the wrong place. So this presses each control at both
 // ends and insists the game hears it.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
 import {

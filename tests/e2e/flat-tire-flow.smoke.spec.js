@@ -1,6 +1,6 @@
 // flat-tire-flow.smoke.spec.js — catches the fragile early-game repair path.
 
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 import { waitForGameBoot } from './helpers/gameBoot.js';
 
 function baseState() {

@@ -13,7 +13,7 @@
 // The scene times its own ride (`_rideStartedAt` / `_rideEndedAt`).
 // The first version of this spec set those itself, which made the
 // measurement a statement about the test.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 

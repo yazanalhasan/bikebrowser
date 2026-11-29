@@ -9,7 +9,7 @@
  * The measurement lives in helpers/overlapAudit.js. This file is the
  * matrix: which scene, in which state, with the child standing where.
  */
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 
 import { waitForGameBoot } from './helpers/gameBoot.js';
 import {

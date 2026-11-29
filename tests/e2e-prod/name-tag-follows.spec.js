@@ -8,7 +8,7 @@
 //
 // hud-over-labels could not see this: it reads a scene at rest, and at
 // rest the tag is where it was first seen. This one walks.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 

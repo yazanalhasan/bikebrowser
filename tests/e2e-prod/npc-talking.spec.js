@@ -10,7 +10,7 @@
 // frame 0 is identical to idle on purpose, so a static texture swap
 // would now be invisible; speaking has to play the row, and stopping
 // has to put the still frame back.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import {
   VIEWPORTS, bootToScene, dismissDialogs, shot, tapElement, touchInteractAt,

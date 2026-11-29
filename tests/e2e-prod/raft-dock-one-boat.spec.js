@@ -5,7 +5,7 @@
 // y-10 AND addInteractable(icon: ART.rowboat) at the same spot. The
 // 'Raft Test Dock' label is also doubled (an add.text plus the
 // interactable's label), over an orange box."
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { boot, dismissDialogs, goToScene } from './helpers/touchOnly.js';
 

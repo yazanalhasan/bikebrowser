@@ -18,7 +18,7 @@
  *
  * A pass on the dev server would mean nothing at all.
  */
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 
 const BASE = {
   version: 7,

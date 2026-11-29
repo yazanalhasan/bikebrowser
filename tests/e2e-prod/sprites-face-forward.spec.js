@@ -11,7 +11,7 @@
 // and flipX over several seconds and assert the head leads at every
 // sample where it is actually moving. A still of the opening frame
 // cannot see any of this.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { ACT1_ART } from '../../src/game/assets/act1ArtRegistry.js';
 import { VIEWPORTS, bootToScene, dismissDialogs, shot } from './helpers/touchOnly.js';

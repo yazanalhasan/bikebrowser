@@ -9,7 +9,7 @@
 // What this replaces: three fillTriangle "mesas", the world map's
 // daytime sky PNG stretched into this scene, and a canyon wall drawn
 // as a repeating tileSprite. The owner could see all three.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 

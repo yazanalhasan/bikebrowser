@@ -8,7 +8,7 @@
 // the post-bridge edges, then audits the display list of whatever scene is live.
 //
 // Run: npx playwright test no-legacy-art.smoke
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 import { waitForGameBoot } from './helpers/gameBoot.js';
 
 const LEGACY_SCENE_KEYS = ['GarageScene', 'NeighborhoodScene'];

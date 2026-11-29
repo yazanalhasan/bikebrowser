@@ -6,7 +6,7 @@
 // gave nothing while the Dirty Spring at Lake Edge waited for its leaves.
 //
 // Played on the built game, with real taps on the plants.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { boot, dismissDialogs, goToScene, touchInteractAt } from './helpers/touchOnly.js';
 

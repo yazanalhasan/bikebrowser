@@ -10,7 +10,7 @@
 // at create(), when React had not mounted the HUD yet; what it saw was
 // the hand-written zone table, not the buttons. This measures the real
 // thing, at the moment a child would be reading it.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';

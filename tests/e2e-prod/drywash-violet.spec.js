@@ -9,7 +9,7 @@
 // the sky on a desktop screen: a 1280x720 camera is zoomed and sits
 // low, it shows only the strip of sky nearest the horizon, and the
 // band had been painted above that.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 import { PNG } from 'pngjs';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';

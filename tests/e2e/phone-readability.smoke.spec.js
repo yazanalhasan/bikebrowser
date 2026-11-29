@@ -13,7 +13,7 @@
  * reads the rendered height off the live object and multiplies by the
  * camera zoom, exactly as the screen does.
  */
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 
 import { waitForGameBoot } from './helpers/gameBoot.js';
 import { setViewport, dismissDialogs } from './helpers/overlapAudit.js';

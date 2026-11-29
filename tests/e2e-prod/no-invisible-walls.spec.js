@@ -12,7 +12,7 @@
 // point (an exit trigger). Everywhere else it is a bug, and this
 // looks for it in every scene rather than in the one that was
 // reported.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { SCENE_KEYS } from './helpers/sceneKeys.js';
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';

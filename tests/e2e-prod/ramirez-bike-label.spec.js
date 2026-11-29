@@ -4,7 +4,7 @@
 // were unconditional, so the bike a child had just repaired went on
 // announcing a flat for the rest of the game - on the spot, on the next
 // visit and after a reload.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { boot, dismissDialogs, waitForScene } from './helpers/touchOnly.js';
 

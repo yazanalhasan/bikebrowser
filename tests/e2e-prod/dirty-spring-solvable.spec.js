@@ -8,7 +8,7 @@
 //   c. nothing says the item was used.
 // And the Dog Park brief (D): yerba mansa root is antimicrobial and
 // grows by water, so it cleans the spring too.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { boot, dismissDialogs, goToScene } from './helpers/touchOnly.js';
 

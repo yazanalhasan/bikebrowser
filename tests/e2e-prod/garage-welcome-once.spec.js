@@ -6,7 +6,7 @@
 // to the speech engine: while it sits open, after it is closed, after
 // leaving the garage and coming back, after a save that has LOST the flag
 // comes back to the garage, and after a reload.
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 import { boot, goToScene, waitForScene } from './helpers/touchOnly.js';
 
 const WELCOME = /Welcome to my garage/i;
@@ -14,11 +14,13 @@ const WELCOME = /Welcome to my garage/i;
 async function countSpeech(page) {
   await page.addInitScript(() => {
     window.__spoken = [];
+    window.__utterances = [];
     const synth = window.speechSynthesis;
     if (!synth) return;
     const real = synth.speak.bind(synth);
     synth.speak = (utterance) => {
       window.__spoken.push(String(utterance.text));
+      window.__utterances.push(utterance);
       try { real(utterance); } catch { /* no voices in a headless browser */ }
     };
   });
@@ -49,6 +51,13 @@ test('the garage welcome is shown once and spoken once', async ({ page }) => {
   // It arrives, and it is there for a child to read.
   await expect(dialog(page).first()).toContainText(WELCOME, { timeout: 5000 });
   expect(await welcomesSpoken(page), 'spoken when it appears').toBe(1);
+
+  // And not out loud on the machine running this: the suite's silencer
+  // (tests/quietTest.js) has turned every utterance down to nothing. The
+  // "repeating welcome" the owner heard was this suite, 650 times.
+  const volumes = await page.evaluate(() => window.__utterances.map((u) => u.volume));
+  expect(volumes.length, 'something was spoken').toBeGreaterThan(0);
+  expect(volumes.every((v) => v === 0), `utterance volumes ${volumes.join(', ')}`).toBe(true);
 
   // The flag is already saved while the line is still on screen.
   const saved = await page.evaluate(

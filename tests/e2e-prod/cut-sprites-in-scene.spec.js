@@ -5,7 +5,7 @@
 // (tests/act1-cut-sprites-whole.test.mjs measures the files). A file
 // can be right and the scene still show the old picture, squashed back
 // to the old size: this looks at what the running scene draws.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 

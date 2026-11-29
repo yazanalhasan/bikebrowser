@@ -12,7 +12,7 @@
 // physics education system's own generateQuestion, published on the
 // registry key the HUD listens to — rather than by poking a shape
 // into React's state.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import {
   MIN_BODY_CSS_PX, MIN_TAP_CSS_PX, VIEWPORTS, bootToScene, dismissDialogs,

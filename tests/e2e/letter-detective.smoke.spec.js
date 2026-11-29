@@ -1,4 +1,4 @@
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 test('Letter Detective renders and a correct answer updates score', async ({ page }) => {
   await page.addInitScript(() => {

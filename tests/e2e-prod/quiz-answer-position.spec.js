@@ -10,7 +10,7 @@
 // card rendered. If any link used the file order instead, a child who
 // answered correctly would be told he was wrong — which is worse than
 // the always-first bug this fixes.
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 
