@@ -223,31 +223,59 @@ test('no magenta fringe survives on any sprite edge', () => {
  * where the keyed background met the cart's drop shadow the keyer left
  * pixels like (51, 0, 63). The bright rule could not see one of them.
  *
- * Measured across the sprite art on 2026-11-28 there are 4,250 such
- * pixels on silhouette edges in 47 files, the bike aside - a thin,
+ * Measured across the sprite art on 2026-11-28 there were 4,250 such
+ * pixels on silhouette edges in 47 files, the bikes aside - a thin,
  * scattered halo on most characters and props, and a solid band under
- * the mine cart. The cart is cleaned (scripts/art/peel_key_shadow.py).
- * The rest is pinned so it can only go down, and is listed in
- * status.md as open work; it is not being called clean.
+ * the mine cart. The cart was cleaned first, and then (review of
+ * 51c6d36, item 5: "they are pinned, not fixed") the halo pass in
+ * scripts/art/peel_key_shadow.py took 3,892 more off 45 named files,
+ * at most two layers deep. DARK_FRINGE_PIN is what that pass left
+ * rather than go a third layer in.
  *
- * zuzu_bike.png is left out by name: its purple spokes sit between
- * transparent gaps, so every one is an "edge" pixel in the key hue,
- * and the owner has ruled they stay (see the spokes test below).
+ * The bikes are left out, and not only zuzu_bike.png: every atlas
+ * frame with "bike" in its name. Purple spokes sit between transparent
+ * gaps, so each one is an "edge" pixel in the key hue, and the owner
+ * has ruled they stay. They are counted in their own test below, to
+ * the pixel, so nothing can quietly repaint them either.
  */
 const isDarkKey = (r, g, b) => g <= 12 && r >= 40 && b >= 40 && Math.abs(r - b) <= 35;
-const DARK_FRINGE_PIN = 4250;
+const DARK_FRINGE_PIN = 13;
 const SPOKES = 'public/assets/game/act1/props/zuzu_bike.png';
+/** Key-hue edge pixels inside the atlas frames named *bike*: the spokes. */
+const ATLAS_BIKE_SPOKES = { 'neighborhood.png': 413, 'zuzu.png': 5 };
 const CLEANED = ['public/assets/game/act1/props/mine_cart.png'];
 
-function darkEdge(rel) {
+/** The rectangles of every atlas frame with "bike" in its name. */
+function bikeFrames(rel) {
+  if (!rel.includes('/atlases/')) return [];
+  const meta = JSON.parse(readFileSync(new URL(rel.replace(/\.png$/, '.json'), root), 'utf8'));
+  const frames = Array.isArray(meta.frames)
+    ? Object.fromEntries(meta.frames.map((f) => [f.filename, f])) : meta.frames;
+  return Object.entries(frames).filter(([name]) => name.includes('bike'))
+    .map(([name, f]) => ({ name, ...f.frame }));
+}
+
+/**
+ * Dark key-hue pixels on a silhouette edge.
+ *
+ * @param {string} rel
+ * @param {'outside'|'inside'|null} bikes count only outside the bike
+ *   frames, only inside them, or everywhere
+ */
+function darkEdge(rel, bikes = null) {
   const img = PNG.sync.read(readFileSync(new URL(rel, root)));
   const { width: w, height: h, data } = img;
   const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h
     && data[(y * w + x) * 4 + 3] > 20;
+  const rects = bikes ? bikeFrames(rel) : [];
+  const onBike = (x, y) => rects.some((r) => (
+    x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h));
   let n = 0;
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
       if (!solid(x, y)) continue;
+      if (bikes === 'outside' && onBike(x, y)) continue;
+      if (bikes === 'inside' && !onBike(x, y)) continue;
       const i = (y * w + x) * 4;
       if (!isDarkKey(data[i], data[i + 1], data[i + 2])) continue;
       let gap = false;
@@ -279,11 +307,29 @@ test('dark key residue across the art only goes down', () => {
     ...pngFiles('public/assets/game/act1/'),
   ].filter((rel) => !BACKDROP.test(rel) && rel !== SPOKES);
   let total = 0;
-  for (const rel of files) total += darkEdge(rel);
+  const worst = [];
+  for (const rel of files) {
+    const n = darkEdge(rel, 'outside');
+    total += n;
+    if (n) worst.push(`${rel.split('/game/')[1]}: ${n}`);
+  }
   assert.ok(total <= DARK_FRINGE_PIN,
-    `${total} dark-magenta edge pixels, up from ${DARK_FRINGE_PIN} — new art brought key residue`);
-  assert.ok(total >= DARK_FRINGE_PIN - 40,
+    `${total} dark-magenta edge pixels, up from ${DARK_FRINGE_PIN} — new art brought `
+    + `key residue: ${worst.join(', ')}`);
+  assert.ok(total >= DARK_FRINGE_PIN - 5,
     `${total} now — lower DARK_FRINGE_PIN (${DARK_FRINGE_PIN}) to hold the gain`);
+});
+
+test('the bikes in the atlases keep their purple spokes, to the pixel', () => {
+  // The owner's ruling covers the spokes wherever the bike is drawn.
+  // The halo pass masks these frames off; this is what says it did.
+  const got = {};
+  for (const rel of pngFiles('public/assets/game/atlases/')) {
+    const n = darkEdge(rel, 'inside');
+    if (n) got[rel.split('/atlases/')[1]] = n;
+  }
+  assert.deepEqual(got, ATLAS_BIKE_SPOKES,
+    'the key-hue edge pixels inside the atlas bike frames changed — something repainted a bike');
 });
 
 test('the mine cart is one object, not a cart and a sliver of its neighbour', () => {
