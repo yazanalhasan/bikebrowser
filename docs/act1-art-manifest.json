@@ -21,6 +21,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "17fc8e735e825cc3",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -1539,6 +1545,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "2af06151c58243aa",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -2122,6 +2134,12 @@
       "qa": {
         "score": 4,
         "notes": "A red cast-iron hydrant with a domed cap and a side nozzle. It was a red blob with a yellow dot, and the owner pointed at it by name."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "05a1467dbab1153a",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -2333,7 +2351,13 @@
       "provenance": {
         "recut": "Re-cut nearest-neighbour to its display size on 2026-11-28 so nothing scales it at runtime, and so the animals are sized against each other (plan 2.6 row k)."
       },
-      "facing": "right"
+      "facing": "right",
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "8c804aaa28f626c7",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
+      }
     },
     {
       "slot": "heron",
@@ -2759,6 +2783,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "8c1014257e773850",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -3298,6 +3328,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "48521ba9777ddc6e",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -4292,6 +4328,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "21ab855e4c22eb34",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -4434,6 +4476,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "65d9f7be45b4df0c",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
@@ -5062,6 +5110,12 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-28",
+        "script": "scripts/art/detint_outline.py",
+        "sha256_16": "1cb6d1fc7be408ac",
+        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
       }
     },
     {
