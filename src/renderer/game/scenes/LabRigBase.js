@@ -36,6 +36,7 @@ import {
 import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { layoutReadout } from '../utils/readoutLines.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -634,23 +635,14 @@ export default class LabRigBase extends LocalSceneBase {
     // joined them with four spaces and hoped.
     const parts = fields.map((f) => `${f.label}: ${f.value}`);
     const maxW = this._g.readout.w - 16;
-    const fit = (txt) => {
+    const widthOf = (txt) => {
       this._readoutText.setText(txt);
-      return this._readoutText.width <= maxW;
+      return this._readoutText.width;
     };
-
-    if (!fit(parts.join('    ')) && !fit(parts.join('  '))) {
-      // Two rows, split where the line is most even, and the panel grows
-      // to hold the second row.
-      const half = Math.ceil(parts.length / 2);
-      const twoRow = `${parts.slice(0, half).join('  ')}\n${parts.slice(half).join('  ')}`;
-      this._readoutText.setText(twoRow);
-      if (this._readoutText.width > maxW) {
-        // Still too wide: one field per line is the last thing that always
-        // fits, because a single field is shorter than any panel we draw.
-        this._readoutText.setText(parts.join('\n'));
-      }
-    }
+    // One row, else two rows split where the wider row is narrowest,
+    // else a field per line (utils/readoutLines.js says why the split
+    // point matters: the font is not the same width on every machine).
+    this._readoutText.setText(layoutReadout(parts, widthOf, maxW));
     // Every path, not only the two-row one: a panel that grew for a
     // long line has to come back when the next line is short.
     this._growReadoutPanel();
