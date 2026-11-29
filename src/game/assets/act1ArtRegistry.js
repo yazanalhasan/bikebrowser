@@ -132,7 +132,7 @@ export const ACT1_ART = Object.freeze({
   "act1.props.lifeguard_chair": Object.freeze({ key: "act1.props.lifeguard_chair", path: "assets/game/act1/props/lifeguard_chair.png", anchor: "ground", width: 54, height: 96, slot: "lifeguard_chair" }),
   "act1.props.living_basin": Object.freeze({ key: "act1.props.living_basin", path: "assets/game/act1/props/living_basin.png", anchor: "ground", width: 64, height: 45, slot: "living_basin" }),
   "act1.props.mailbox": Object.freeze({ key: "act1.props.mailbox", path: "assets/game/act1/props/mailbox.png", anchor: "ground", width: 22, height: 42, slot: "mailbox" }),
-  "act1.props.mine_cart": Object.freeze({ key: "act1.props.mine_cart", path: "assets/game/act1/props/mine_cart.png", anchor: "ground", width: 96, height: 77, slot: "mine_cart" }),
+  "act1.props.mine_cart": Object.freeze({ key: "act1.props.mine_cart", path: "assets/game/act1/props/mine_cart.png", anchor: "ground", width: 90, height: 76, slot: "mine_cart" }),
   "act1.props.monsoon_warning_sign": Object.freeze({ key: "act1.props.monsoon_warning_sign", path: "assets/game/act1/props/monsoon_warning_sign.png", anchor: "ground", width: 29, height: 48, slot: "warning_sign" }),
   "act1.props.mountain_spring": Object.freeze({ key: "act1.props.mountain_spring", path: "assets/game/act1/props/mountain_spring.png", anchor: "ground", width: 64, height: 59, slot: "mountain_spring" }),
   "act1.props.multi_tool": Object.freeze({ key: "act1.props.multi_tool", path: "assets/game/act1/props/multi_tool.png", anchor: "ground", width: 48, height: 46, slot: "wrench" }),
