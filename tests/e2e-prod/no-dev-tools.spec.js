@@ -49,8 +49,12 @@ test('the dev layout editor is not in the shipped bundle', () => {
   const chunks = bundleChunks();
   expect(chunks.length, 'found build chunks to search').toBeGreaterThan(0);
 
-  // Strings that only exist inside the editor module.
-  for (const needle of ['pause-storm-debug', 'LayoutEditorOverlayScene']) {
+  // Strings that only exist inside the editor module, and inside the
+  // Phaser Editor training levels (dev only: /play?training=...).
+  for (const needle of [
+    'pause-storm-debug', 'LayoutEditorOverlayScene',
+    'TrainingGarage', 'TrainingRideTrack', 'frameTrainingLevel', 'ride_track_map',
+  ]) {
     const hits = chunks.filter((c) => c.text.includes(needle)).map((c) => c.file);
     expect(hits, `"${needle}" must not be in any chunk`).toEqual([]);
   }

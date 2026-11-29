@@ -10,6 +10,7 @@
  *   Micro      — focused interaction overlays (future)
  */
 
+import { requestedTrainingLevel } from './systems/trainingLevelRequest.js';
 import Phaser from 'phaser';
 
 // Overworld
@@ -117,6 +118,48 @@ export async function attachLayoutEditor(game) {
   if (game.scene.getScene('LayoutEditorOverlayScene')) return true;
   game.scene.add('LayoutEditorOverlayScene', mod.default, true);
   return true;
+}
+
+/**
+ * Open an editor-built training level instead of the game (dev only).
+ *
+ * The six levels under ./editor-scenes/training are Phaser Editor v5
+ * scenes: layout references for the editor's AI tools, made from
+ * production art, with no gameplay (overnight plan step 6). A child
+ * never sees one: the check is `import.meta.env.DEV` written out here,
+ * not a variable, so the bundler drops this branch and the dynamic
+ * imports behind it from every build. tests/e2e-prod/no-dev-tools
+ * looks for them in the built chunks.
+ *
+ * @param {Phaser.Game} game
+ * @returns {Promise<string|null>} the level opened, or null
+ */
+export async function attachTrainingLevels(game) {
+  if (!import.meta.env.DEV) return null;
+  if (!game || typeof window === 'undefined') return null;
+  const { TRAINING_LEVELS, TRAINING_LEVEL_KEYS } = await import('./editor-scenes/training/index.js');
+  const wanted = requestedTrainingLevel(window.location.search, TRAINING_LEVEL_KEYS, true);
+  if (!wanted) return null;
+  const mod = await TRAINING_LEVELS[wanted].load();
+  // Wait for the scene the game boots into to finish loading, then
+  // replace it. Starting the level beside it had both loaders queueing
+  // the same textures ("Texture key already in use", 178 times) and left
+  // the garage running underneath.
+  const isGameScene = (sc) => sc.scene.key !== wanted && sc.scene.key !== 'LayoutEditorOverlayScene';
+  await new Promise((resolve) => {
+    const tick = () => {
+      if (!game.scene.getScenes(true).some(isGameScene)) return;
+      game.events.off('step', tick);
+      resolve();
+    };
+    game.events.on('step', tick);
+  });
+  for (const running of game.scene.getScenes(true).filter(isGameScene)) {
+    game.scene.stop(running.scene.key);
+  }
+  if (!game.scene.getScene(wanted)) game.scene.add(wanted, mod.default, false);
+  game.scene.start(wanted);
+  return wanted;
 }
 
 const ALL_SCENES = SCENE_LIST.map((entry) => entry.scene);

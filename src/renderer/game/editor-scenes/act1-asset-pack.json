@@ -1,0 +1,1041 @@
+{
+  "act1": {
+    "files": [
+      {
+        "type": "atlas",
+        "key": "neighborhood_atlas",
+        "textureURL": "public/assets/game/atlases/neighborhood.png",
+        "atlasURL": "public/assets/game/atlases/neighborhood.json"
+      },
+      {
+        "type": "atlas",
+        "key": "zuzu_atlas",
+        "textureURL": "public/assets/game/atlases/zuzu.png",
+        "atlasURL": "public/assets/game/atlases/zuzu.json"
+      },
+      {
+        "type": "atlas",
+        "key": "drywash_atlas",
+        "textureURL": "public/assets/game/atlases/drywash.png",
+        "atlasURL": "public/assets/game/atlases/drywash.json"
+      },
+      {
+        "type": "spritesheet",
+        "key": "sonoran_tiles",
+        "url": "public/assets/game/tilesets/sonoran_tiles.png",
+        "frameConfig": {
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "margin": 0,
+          "spacing": 0
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.lina_idle",
+        "url": "public/assets/game/act1/characters/lina_idle.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.lina_walk",
+        "url": "public/assets/game/act1/characters/lina_walk.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.mariam_idle",
+        "url": "public/assets/game/act1/characters/mariam_idle.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.mariam_talk",
+        "url": "public/assets/game/act1/characters/mariam_talk.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.maya_idle",
+        "url": "public/assets/game/act1/characters/maya_idle.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.maya_talk",
+        "url": "public/assets/game/act1/characters/maya_talk.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.nita_idle",
+        "url": "public/assets/game/act1/characters/nita_idle.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.nita_talk",
+        "url": "public/assets/game/act1/characters/nita_talk.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.pete_idle",
+        "url": "public/assets/game/act1/characters/pete_idle.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.pete_talk",
+        "url": "public/assets/game/act1/characters/pete_talk.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.ramirez_idle",
+        "url": "public/assets/game/act1/characters/ramirez_idle.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "char.ramirez_talk",
+        "url": "public/assets/game/act1/characters/ramirez_talk.png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96
+        }
+      },
+      {
+        "type": "image",
+        "key": "shadow_soft_small",
+        "url": "public/assets/game/ui/shadow_soft_small.png"
+      },
+      {
+        "type": "image",
+        "key": "shadow_soft_medium",
+        "url": "public/assets/game/ui/shadow_soft_medium.png"
+      },
+      {
+        "type": "image",
+        "key": "shadow_soft_large",
+        "url": "public/assets/game/ui/shadow_soft_large.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.bighorn_sheep",
+        "url": "public/assets/game/act1/animals/bighorn_sheep.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.coyote",
+        "url": "public/assets/game/act1/animals/coyote.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.dog_brown",
+        "url": "public/assets/game/act1/animals/dog_brown.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.dog_poodle",
+        "url": "public/assets/game/act1/animals/dog_poodle.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.dog_vest",
+        "url": "public/assets/game/act1/animals/dog_vest.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.fish",
+        "url": "public/assets/game/act1/animals/fish.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.frog",
+        "url": "public/assets/game/act1/animals/frog.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.hawk",
+        "url": "public/assets/game/act1/animals/hawk.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.heron",
+        "url": "public/assets/game/act1/animals/heron.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.jackrabbit",
+        "url": "public/assets/game/act1/animals/jackrabbit.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.javelina",
+        "url": "public/assets/game/act1/animals/javelina.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.animals.lizard",
+        "url": "public/assets/game/act1/animals/lizard.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.backdrop.drywash_flat",
+        "url": "public/assets/game/act1/backdrop/drywash_flat.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.backdrop.drywash_foothills",
+        "url": "public/assets/game/act1/backdrop/drywash_foothills.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.backdrop.drywash_peaks",
+        "url": "public/assets/game/act1/backdrop/drywash_peaks.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.backdrop.drywash_sky",
+        "url": "public/assets/game/act1/backdrop/drywash_sky.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.conductivity",
+        "url": "public/assets/game/act1/challenges/conductivity.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.depth_marker",
+        "url": "public/assets/game/act1/challenges/depth_marker.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.flow_rate",
+        "url": "public/assets/game/act1/challenges/flow_rate.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.food_chain",
+        "url": "public/assets/game/act1/challenges/food_chain.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.irrigation",
+        "url": "public/assets/game/act1/challenges/irrigation.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.load_weight",
+        "url": "public/assets/game/act1/challenges/load_weight.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.plant_ratio",
+        "url": "public/assets/game/act1/challenges/plant_ratio.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.thermometer",
+        "url": "public/assets/game/act1/challenges/thermometer.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.challenges.water_math",
+        "url": "public/assets/game/act1/challenges/water_math.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.fx.sparkle",
+        "url": "public/assets/game/act1/fx/sparkle.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.communitypool_deck",
+        "url": "public/assets/game/act1/grounds/communitypool_deck.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.communitypool_pool_water",
+        "url": "public/assets/game/act1/grounds/communitypool_pool_water.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.coppermine_floor",
+        "url": "public/assets/game/act1/grounds/coppermine_floor.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.coppermine_wall_backdrop",
+        "url": "public/assets/game/act1/grounds/coppermine_wall_backdrop.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.desertforaging_ground",
+        "url": "public/assets/game/act1/grounds/desertforaging_ground.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.deserttrail_ground",
+        "url": "public/assets/game/act1/grounds/deserttrail_ground.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.dogpark_grass",
+        "url": "public/assets/game/act1/grounds/dogpark_grass.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.dogpark_path",
+        "url": "public/assets/game/act1/grounds/dogpark_path.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.drywash_bank",
+        "url": "public/assets/game/act1/grounds/drywash_bank.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.drywash_ground",
+        "url": "public/assets/game/act1/grounds/drywash_ground.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.lakeedge_grass",
+        "url": "public/assets/game/act1/grounds/lakeedge_grass.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.lakeedge_water_backdrop",
+        "url": "public/assets/game/act1/grounds/lakeedge_water_backdrop.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.materiallab_floor",
+        "url": "public/assets/game/act1/grounds/materiallab_floor.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.materiallab_wall_backdrop",
+        "url": "public/assets/game/act1/grounds/materiallab_wall_backdrop.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.mountain_ground",
+        "url": "public/assets/game/act1/grounds/mountain_ground.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.saltriver_bank",
+        "url": "public/assets/game/act1/grounds/saltriver_bank.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.saltriver_water",
+        "url": "public/assets/game/act1/grounds/saltriver_water.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.sportsfields_court",
+        "url": "public/assets/game/act1/grounds/sportsfields_court.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.sportsfields_grass",
+        "url": "public/assets/game/act1/grounds/sportsfields_grass.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.streetblock_road",
+        "url": "public/assets/game/act1/grounds/streetblock_road.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.streetblock_sidewalk",
+        "url": "public/assets/game/act1/grounds/streetblock_sidewalk.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.worldmap_sky_day",
+        "url": "public/assets/game/act1/grounds/worldmap_sky_day.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.zuzugarage_floor",
+        "url": "public/assets/game/act1/grounds/zuzugarage_floor.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.grounds.zuzugarage_wall_backdrop",
+        "url": "public/assets/game/act1/grounds/zuzugarage_wall_backdrop.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.agave_fiber",
+        "url": "public/assets/game/act1/items/agave_fiber.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.algae_sample",
+        "url": "public/assets/game/act1/items/algae_sample.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.barrel_cactus_water",
+        "url": "public/assets/game/act1/items/barrel_cactus_water.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.creosote_resin",
+        "url": "public/assets/game/act1/items/creosote_resin.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.crystal_cluster",
+        "url": "public/assets/game/act1/items/crystal_cluster.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.deep_copper_ore",
+        "url": "public/assets/game/act1/items/deep_copper_ore.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.dog_collar",
+        "url": "public/assets/game/act1/items/dog_collar.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.dog_water_bowl",
+        "url": "public/assets/game/act1/items/dog_water_bowl.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.freshwater_shell",
+        "url": "public/assets/game/act1/items/freshwater_shell.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.microbial_sample_jar",
+        "url": "public/assets/game/act1/items/microbial_sample_jar.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.mineral_deposit",
+        "url": "public/assets/game/act1/items/mineral_deposit.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.notebook",
+        "url": "public/assets/game/act1/items/notebook.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.pencil",
+        "url": "public/assets/game/act1/items/pencil.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.reed_fiber",
+        "url": "public/assets/game/act1/items/reed_fiber.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.soccer_ball",
+        "url": "public/assets/game/act1/items/soccer_ball.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.surface_copper",
+        "url": "public/assets/game/act1/items/surface_copper.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.tennis_ball",
+        "url": "public/assets/game/act1/items/tennis_ball.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.water_bottle",
+        "url": "public/assets/game/act1/items/water_bottle.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.wire_spool",
+        "url": "public/assets/game/act1/items/wire_spool.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.items.yucca_fiber",
+        "url": "public/assets/game/act1/items/yucca_fiber.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_bike",
+        "url": "public/assets/game/act1/map/icon_bike.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_desert",
+        "url": "public/assets/game/act1/map/icon_desert.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_home",
+        "url": "public/assets/game/act1/map/icon_home.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_lake",
+        "url": "public/assets/game/act1/map/icon_lake.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_lock",
+        "url": "public/assets/game/act1/map/icon_lock.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_map",
+        "url": "public/assets/game/act1/map/icon_map.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_mine",
+        "url": "public/assets/game/act1/map/icon_mine.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.map.icon_mountain",
+        "url": "public/assets/game/act1/map/icon_mountain.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.cattail",
+        "url": "public/assets/game/act1/plants/cattail.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.cottonwood",
+        "url": "public/assets/game/act1/plants/cottonwood.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.desert_shrub",
+        "url": "public/assets/game/act1/plants/desert_shrub.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.ponderosa_pine",
+        "url": "public/assets/game/act1/plants/ponderosa_pine.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.recovered_plant",
+        "url": "public/assets/game/act1/plants/recovered_plant.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.saguaro",
+        "url": "public/assets/game/act1/plants/saguaro.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.plants.wilted_plant",
+        "url": "public/assets/game/act1/plants/wilted_plant.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.animal_skull",
+        "url": "public/assets/game/act1/props/animal_skull.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.balance_scale",
+        "url": "public/assets/game/act1/props/balance_scale.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.basketball_hoop",
+        "url": "public/assets/game/act1/props/basketball_hoop.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.beaker",
+        "url": "public/assets/game/act1/props/beaker.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.bike_pannier",
+        "url": "public/assets/game/act1/props/bike_pannier.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.bleachers",
+        "url": "public/assets/game/act1/props/bleachers.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.bridge_plank",
+        "url": "public/assets/game/act1/props/bridge_plank.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.burner_flame",
+        "url": "public/assets/game/act1/props/burner_flame.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.cave_entrance",
+        "url": "public/assets/game/act1/props/cave_entrance.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.clipboard",
+        "url": "public/assets/game/act1/props/clipboard.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.diving_board",
+        "url": "public/assets/game/act1/props/diving_board.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.dogpark_dirt_patch",
+        "url": "public/assets/game/act1/props/dogpark_dirt_patch.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.driftwood",
+        "url": "public/assets/game/act1/props/driftwood.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.drinking_fountain",
+        "url": "public/assets/game/act1/props/drinking_fountain.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.fence_broken",
+        "url": "public/assets/game/act1/props/fence_broken.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.fence_panel",
+        "url": "public/assets/game/act1/props/fence_panel.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.fence_rail_h",
+        "url": "public/assets/game/act1/props/fence_rail_h.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.fence_rail_v",
+        "url": "public/assets/game/act1/props/fence_rail_v.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.filing_cabinet",
+        "url": "public/assets/game/act1/props/filing_cabinet.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.fire_hydrant",
+        "url": "public/assets/game/act1/props/fire_hydrant.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.fishing_rod",
+        "url": "public/assets/game/act1/props/fishing_rod.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.garage_lamp",
+        "url": "public/assets/game/act1/props/garage_lamp.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.hex_key_set",
+        "url": "public/assets/game/act1/props/hex_key_set.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.lantern",
+        "url": "public/assets/game/act1/props/lantern.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.lifeguard_chair",
+        "url": "public/assets/game/act1/props/lifeguard_chair.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.living_basin",
+        "url": "public/assets/game/act1/props/living_basin.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.mailbox",
+        "url": "public/assets/game/act1/props/mailbox.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.mine_cart",
+        "url": "public/assets/game/act1/props/mine_cart.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.monsoon_warning_sign",
+        "url": "public/assets/game/act1/props/monsoon_warning_sign.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.mountain_spring",
+        "url": "public/assets/game/act1/props/mountain_spring.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.multi_tool",
+        "url": "public/assets/game/act1/props/multi_tool.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.old_crate",
+        "url": "public/assets/game/act1/props/old_crate.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.park_bench",
+        "url": "public/assets/game/act1/props/park_bench.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.parts_bin",
+        "url": "public/assets/game/act1/props/parts_bin.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.patio_umbrella",
+        "url": "public/assets/game/act1/props/patio_umbrella.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.pegboard",
+        "url": "public/assets/game/act1/props/pegboard.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.pool_filter_unit",
+        "url": "public/assets/game/act1/props/pool_filter_unit.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.pool_slide",
+        "url": "public/assets/game/act1/props/pool_slide.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.race_start_flag",
+        "url": "public/assets/game/act1/props/race_start_flag.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.rock_boulder",
+        "url": "public/assets/game/act1/props/rock_boulder.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.rowboat",
+        "url": "public/assets/game/act1/props/rowboat.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.scavenge_spot",
+        "url": "public/assets/game/act1/props/scavenge_spot.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.scoreboard_dead",
+        "url": "public/assets/game/act1/props/scoreboard_dead.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.signpost_ancient",
+        "url": "public/assets/game/act1/props/signpost_ancient.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.spring_contaminated",
+        "url": "public/assets/game/act1/props/spring_contaminated.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.stepping_stone_1",
+        "url": "public/assets/game/act1/props/stepping_stone_1.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.stepping_stone_2",
+        "url": "public/assets/game/act1/props/stepping_stone_2.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.stepping_stone_3",
+        "url": "public/assets/game/act1/props/stepping_stone_3.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.street_sign_blank",
+        "url": "public/assets/game/act1/props/street_sign_blank.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.string_lights",
+        "url": "public/assets/game/act1/props/string_lights.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.telescope",
+        "url": "public/assets/game/act1/props/telescope.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.test_coupons",
+        "url": "public/assets/game/act1/props/test_coupons.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.toolbox",
+        "url": "public/assets/game/act1/props/toolbox.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.towel_rack",
+        "url": "public/assets/game/act1/props/towel_rack.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.trail_lock_marker",
+        "url": "public/assets/game/act1/props/trail_lock_marker.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.trail_marker",
+        "url": "public/assets/game/act1/props/trail_marker.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.utm_crosshead",
+        "url": "public/assets/game/act1/props/utm_crosshead.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.utm_frame",
+        "url": "public/assets/game/act1/props/utm_frame.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.workbench",
+        "url": "public/assets/game/act1/props/workbench.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.props.zuzu_bike",
+        "url": "public/assets/game/act1/props/zuzu_bike.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.ui.badge_check",
+        "url": "public/assets/game/act1/ui/badge_check.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.ui.badge_exclaim",
+        "url": "public/assets/game/act1/ui/badge_exclaim.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.ui.badge_question",
+        "url": "public/assets/game/act1/ui/badge_question.png"
+      },
+      {
+        "type": "image",
+        "key": "act1.ui.star",
+        "url": "public/assets/game/act1/ui/star.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.coyote",
+        "url": "public/assets/ecology/animals/coyote.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.elk",
+        "url": "public/assets/ecology/animals/elk.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.gila_monster",
+        "url": "public/assets/ecology/animals/gila_monster.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.hawk",
+        "url": "public/assets/ecology/animals/hawk.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.javelina",
+        "url": "public/assets/ecology/animals/javelina.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.kangaroo_rat",
+        "url": "public/assets/ecology/animals/kangaroo_rat.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.quail",
+        "url": "public/assets/ecology/animals/quail.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.rabbit",
+        "url": "public/assets/ecology/animals/rabbit.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.animal.roadrunner",
+        "url": "public/assets/ecology/animals/roadrunner.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.agave",
+        "url": "public/assets/ecology/plants/agave.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.barrel_cactus",
+        "url": "public/assets/ecology/plants/barrel_cactus.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.creosote",
+        "url": "public/assets/ecology/plants/creosote.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.desert_lavender",
+        "url": "public/assets/ecology/plants/desert_lavender.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.ephedra",
+        "url": "public/assets/ecology/plants/ephedra.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.jojoba",
+        "url": "public/assets/ecology/plants/jojoba.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.juniper",
+        "url": "public/assets/ecology/plants/juniper.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.mesquite",
+        "url": "public/assets/ecology/plants/mesquite.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.palo_verde",
+        "url": "public/assets/ecology/plants/palo_verde.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.pinyon",
+        "url": "public/assets/ecology/plants/pinyon.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.prickly_pear",
+        "url": "public/assets/ecology/plants/prickly_pear.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.saguaro",
+        "url": "public/assets/ecology/plants/saguaro.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.plant.yucca",
+        "url": "public/assets/ecology/plants/yucca.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.terrain.desert_ground",
+        "url": "public/assets/ecology/terrain/desert_ground.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.terrain.dry_wash",
+        "url": "public/assets/ecology/terrain/dry_wash.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.terrain.rock",
+        "url": "public/assets/ecology/terrain/rock.png"
+      },
+      {
+        "type": "image",
+        "key": "ecology.terrain.sand",
+        "url": "public/assets/ecology/terrain/sand.png"
+      }
+    ]
+  },
+  "meta": {
+    "app": "Phaser Editor 2D - Asset Pack Editor",
+    "contentType": "phasereditor2d.pack.core.AssetContentType",
+    "url": "https://phasereditor2d.com",
+    "version": 2,
+    "showAllFilesInBlocks": false,
+    "visible": true
+  }
+}
