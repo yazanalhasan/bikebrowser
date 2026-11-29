@@ -51,6 +51,10 @@ import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 const NEIGHBORHOOD_ATLAS = 'neighborhood_atlas';
 
+/** What Mrs. Ramirez's bike is called, before and after the repair. */
+const RAMIREZ_BIKE_FLAT_LABEL = 'Flat Tire';
+const RAMIREZ_BIKE_FIXED_LABEL = "Mrs. Ramirez's Bike";
+
 export default class StreetBlockScene extends LocalSceneBase {
   static layoutEditorConfig = {
     layoutAssetKey: 'streetBlockLayout',
@@ -222,16 +226,28 @@ export default class StreetBlockScene extends LocalSceneBase {
     }
 
     const ramirezBikeInteract = this.layout.ramirez_bike_icon;
-    this.addInteractable({
+    // "Flat Tire" and its exclamation badge are for a tyre that is
+    // flat. They used to be unconditional, so the bike a child had just
+    // repaired went on announcing "Flat Tire" for the rest of the game.
+    this._ramirezBikeHotspot = this.addInteractable({
       x: ramirezBikeInteract.x,
       y: ramirezBikeInteract.y,
-      label: 'Flat Tire',
+      label: questDone ? RAMIREZ_BIKE_FIXED_LABEL : RAMIREZ_BIKE_FLAT_LABEL,
       // badge_exclaim.png, not a bare "!". The source rule never saw
       // this one: an icon passed to addInteractable does not look like
       // a Text anywhere in the file (review MUST 12).
-      icon: ART.ui_exclaim,
+      icon: questDone ? null : ART.ui_exclaim,
       radius: ramirezBikeInteract.interactionRadius || 75,
       onInteract: () => this._handleRamirezBikeInteract(),
+    });
+
+    // The bikes follow the save, whoever writes it. This used to run
+    // only after a dialog step, which is one of the ways a quest can
+    // finish and not the only one.
+    const onState = () => this._refreshBikeBadges();
+    this.registry.events.on('changedata-gameState', onState);
+    this.events.once('shutdown', () => {
+      this.registry.events.off('changedata-gameState', onState);
     });
 
     // === MARIAM NPC (Act 1 Arabic mentor) ===
@@ -1228,6 +1244,16 @@ ${line.caption}`,
     if (state.completedQuests?.includes('flat_tire_repair') && this._ramirezMarker) {
       this._ramirezMarker.destroy?.();
       this._ramirezMarker = null;
+    }
+    // And the words: the caption and its badge change the moment the
+    // repair is done, not on the next visit.
+    const hotspot = this._ramirezBikeHotspot;
+    if (state.completedQuests?.includes('flat_tire_repair')
+      && hotspot && hotspot.label !== RAMIREZ_BIKE_FIXED_LABEL) {
+      hotspot.label = RAMIREZ_BIKE_FIXED_LABEL;
+      hotspot.nameLabel?.setText(RAMIREZ_BIKE_FIXED_LABEL);
+      hotspot.text?.destroy?.();
+      hotspot.text = null;
     }
     if (state.completedQuests?.includes('chain_repair') && this._chenBike) {
       this._chenBike.destroy();
