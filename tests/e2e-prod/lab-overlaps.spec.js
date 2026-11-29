@@ -349,6 +349,77 @@ for (const rig of RIGS) {
   });
 }
 
+// The readout must clear the sample cards in a WIDE monospace font too
+// (review of 4e4fdf6, MUST 1).
+//
+// "monospace" is not one font. On Windows Chromium picks one that is
+// 0.55 em a character; on Linux, 0.60. At 375x667 the Thermal Rig's
+// readout row was 344px here and 376px there, against a 356px limit, so
+// on the reviewer's box it fell to three lines and its panel grew over
+// the "Copper Rod" card, while this suite passed on the i9. Courier New
+// is 0.60 em a character, and where it is missing the fallback is the
+// wide Linux font this is standing in for.
+for (const rig of RIGS) {
+  for (const vp of SIZES.filter((v) => v.phone)) {
+    test(`${rig.label} readout clears the sample cards in a wide font at ${vp.name}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await bootToScene(page, rig.key);
+      await dismissDialogs(page);
+
+      const got = await page.evaluate((key) => {
+        const sc = window.__phaserGame.scene.getScenes(true).find((s) => s.scene.key === key);
+        const narrowWidth = sc._readoutText.width;
+        sc._readoutText.setFontFamily('"Courier New", monospace');
+        // Idle, then the widest numbers the rig shows while it runs.
+        const states = [null];
+        const set = sc.getSampleSet?.() || [];
+        if (set.length) {
+          const result = sc.runSampleTest(set[0].id);
+          const samples = result?.curve || result?.samples || result?.points || [];
+          if (samples.length) states.push(samples[samples.length - 1]);
+        }
+        return states.map((sample) => {
+          sc._refreshReadout(sample ? 1 : 0, sample, null);
+          const t = sc._readoutText;
+          const p = sc._readoutPanel;
+          const firstCard = sc._slots[0].bg.getBounds();
+          return {
+            live: Boolean(sample),
+            text: t.text,
+            rows: t.text.split('\n').length,
+            textWidth: t.width,
+            maxWidth: sc._g.readout.w - 16,
+            panelTop: p.y - p.height / 2,
+            panelBottom: p.y + p.height / 2,
+            cardsTop: firstCard.y,
+            narrowWidth,
+          };
+        });
+      }, rig.key);
+
+      expect(got.length, 'measured the idle readout').toBeGreaterThan(0);
+      for (const s of got) {
+        const when = s.live ? 'with live numbers' : 'idle';
+        expect(s.textWidth, `${when}: "${s.text}" fits its panel`).toBeLessThanOrEqual(s.maxWidth);
+        expect(s.rows, `${when}: at most two rows ("${s.text}")`).toBeLessThanOrEqual(2);
+        // Portrait: the panel is above the cards and grows down toward
+        // them. (Sideways it sits below them; the audit under this
+        // covers that shape.)
+        if (s.panelTop < s.cardsTop) {
+          expect(s.panelBottom, `${when}: the panel ends above the sample cards`)
+            .toBeLessThanOrEqual(s.cardsTop);
+        }
+      }
+
+      // And the ordinary audit, in this font: nothing covered, nothing
+      // off the screen.
+      const snap = await measure(page, rig.key);
+      await shot(page, rig.key, vp.name, 9, 'wide-font');
+      expect(faults(snap, vp), 'no overlaps in the wide font').toEqual([]);
+    });
+  }
+}
+
 for (const rig of RIGS) {
   for (const vp of SIZES) {
     test(`${rig.label} stays readable through a whole test at ${vp.name}`, async ({ page }) => {
