@@ -302,10 +302,12 @@ function _handlePuzzleInteract(scene, puzzle, interactable = null) {
   if (check.passed) {
     scene.registry.set('dialogEvent', {
       speaker: NARRATOR,
-      text: puzzle.successMessage,
+      // The line for the thing he actually used, which also tells him
+      // that it WAS used: the bag just got lighter and nothing said so.
+      text: successLineFor(puzzle, check.matchedItem || puzzle.solveCondition?.item || null),
       choices: null, step: null,
     });
-    _solvePuzzle(scene, puzzle, state);
+    _solvePuzzle(scene, puzzle, state, check.matchedItem || null);
     if (puzzle.solvedIcon && interactable?.text?.setTexture) {
       // The plant recovers in front of the child. Deleting the hotspot
       // and leaving a dead plant on screen told them nothing happened
@@ -329,7 +331,10 @@ function _handlePuzzleInteract(scene, puzzle, interactable = null) {
 
     scene.registry.set('dialogEvent', {
       speaker: NARRATOR,
-      text: puzzle.failMessage,
+      // From the second try, say what to fetch and where. "You need
+      // something antimicrobial..." was all the Dirty Spring ever said,
+      // however many times a child came back to it.
+      text: (count >= (puzzle.hintAfter || 2) && puzzle.hintMessage) || puzzle.failMessage,
       choices: null, step: null,
     });
 
@@ -364,7 +369,7 @@ function _handlePuzzleInteract(scene, puzzle, interactable = null) {
  *
  * @returns {object} the state that was written
  */
-function _solvePuzzle(scene, puzzle, state) {
+function _solvePuzzle(scene, puzzle, state, matchedItem = null) {
   const solved = new Set(state.solvedObstacles || []);
   solved.add(puzzle.id);
   const updated = { ...state, solvedObstacles: [...solved] };
@@ -373,9 +378,12 @@ function _solvePuzzle(scene, puzzle, state) {
   // for obstacles you merely need to be carrying something to pass
   // (`passCondition`) — sun balm is protection you keep, not a key you burn.
   const cond = puzzle.solveCondition;
-  if (cond?.type === 'item' && cond.item) {
+  // One of them, the one that matched - not every germ-fighter he owns.
+  const spent = cond?.type === 'item' ? cond.item
+    : (cond?.type === 'itemAny' ? matchedItem : null);
+  if (spent) {
     const inventory = [...(updated.inventory || [])];
-    const at = inventory.indexOf(cond.item);
+    const at = inventory.indexOf(spent);
     if (at !== -1) {
       inventory.splice(at, 1);
       updated.inventory = inventory;

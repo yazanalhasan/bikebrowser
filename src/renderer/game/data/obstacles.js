@@ -183,9 +183,29 @@ export const SCENE_OBSTACLES = {
         icon: ART.spring_contaminated,
         label: 'Dirty Spring',
         description: 'A natural spring, but the water is contaminated.',
-        solveCondition: { type: 'item', item: 'creosote_leaves' },
-        failMessage: 'The water is murky and contaminated. You need something antimicrobial...',
-        successMessage: 'Creosote resin purifies the water! Now you have a clean water source.',
+        // Any of the three germ-fighters a child can actually come by:
+        // the Dog Park's creosote gives leaves, the desert foraging
+        // walk gives resin, and yerba mansa grows by water. It used to
+        // want the leaves and nothing else, and thanked him for resin
+        // (owner playtest, 2026-11-29).
+        solveCondition: {
+          type: 'itemAny',
+          items: ['creosote_leaves', 'creosote_resin', 'yerba_mansa_root'],
+          message: 'Creosote leaves kill germs. There is a creosote bush in the Dog Park.',
+        },
+        failMessage: 'The water is murky and full of germs. It needs something that kills germs.',
+        // Said from the second try on: what to fetch, and where.
+        hintMessage: 'The water is still dirty. Creosote leaves kill germs. '
+          + 'There is a creosote bush in the Dog Park.',
+        successMessage: 'The water runs clear! Now you have a clean water source.',
+        successMessageByItem: {
+          creosote_leaves: 'You used your creosote leaves. They kill the germs, '
+            + 'and the water runs clear! Now you have a clean water source.',
+          creosote_resin: 'You used your creosote resin. It kills the germs, '
+            + 'and the water runs clear! Now you have a clean water source.',
+          yerba_mansa_root: 'You used your yerba mansa root. It fights the germs, '
+            + 'and the water runs clear! Now you have a clean water source.',
+        },
         reward: { xp: 20, zuzubucks: 15 },
         learnSystem: 'ecology',
       },
