@@ -19,6 +19,8 @@ import Phaser from 'phaser';
 import { attachLayoutEditor, createGameConfig } from './config.js';
 import { loadGame, saveGame, resetGame, hasSave } from './systems/saveSystem.js';
 import { getQuestSummary, getInventoryDisplay, getJournalEntries } from './ui/gameHud.js';
+import { TOAST_LIFE_MS } from './ui/toastStyle.js';
+import GameToast from './GameToast.jsx';
 import useGameAudio from './audio/useGameAudio.js';
 import { useLearningStore } from '../learning/learningStore.js';
 import { getQuestBoard, getNewlyUnlocked } from './data/questBoard.js';
@@ -963,7 +965,7 @@ export default function GameContainer() {
   useEffect(() => {
     if (aiToasts.length === 0) return;
     const timer = setInterval(() => {
-      setAiToasts((prev) => prev.filter((t) => Date.now() - t.shownAt < 6000));
+      setAiToasts((prev) => prev.filter((t) => Date.now() - t.shownAt < TOAST_LIFE_MS));
     }, 1000);
     return () => clearInterval(timer);
   }, [aiToasts.length]);
@@ -2186,25 +2188,15 @@ export default function GameContainer() {
       {/* Hidden while a dialog is open: a hint floating over the conversation
           it is hinting about is just noise. */}
       {phase === 'playing' && !dialog && aiToasts.length > 0 && (
-        <div className="absolute bottom-[11rem] left-2 z-25 flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
+        <div className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
           {aiToasts.map((toast) => {
-            const bg = toast.severity === 'critical' ? 'bg-red-500/90'
-              : toast.severity === 'warning' ? 'bg-amber-500/90'
-              : 'bg-blue-500/85';
             const icon = toast.severity === 'critical' ? '🚨'
               : toast.severity === 'warning' ? '⚠️'
               : '💡';
-            const age = Date.now() - toast.shownAt;
-            const fading = age > 4500;
+            // Solid ground, whole for its entire life, then a short
+            // fade to nothing: see GameToast and ui/toastStyle.js.
             return (
-              <div
-                key={toast.id + toast.shownAt}
-                className={`${bg} text-white rounded-xl px-4 py-2.5 shadow-lg text-sm leading-snug
-                  transition-all duration-500 ${fading ? 'opacity-30 translate-y-1' : 'opacity-100'}`}
-              >
-                <span className="mr-1.5">{icon}</span>
-                {toast.message}
-              </div>
+              <GameToast key={toast.id + toast.shownAt} toast={toast} icon={icon} />
             );
           })}
         </div>
