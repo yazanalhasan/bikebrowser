@@ -78,6 +78,18 @@ const TABLE = [
   ['K⁺ ions move', 'K plus ions move'],
   ['Cl⁻ ion', 'Cl minus ion'],
   ['Ca²⁺ in the water', 'Ca 2 plus in the water'],
+  // ── a charge after a subscript or a bracket (review of 838f1fe) ──
+  ['CO₃²⁻ ions', 'CO 3 2 minus ions'],
+  ['SO₄²⁻ in rain', 'SO 4 2 minus in rain'],
+  ['NO₃⁻ and OH⁻', 'NO 3 minus and OH minus'],
+  ['NH₄⁺ ion', 'NH 4 plus ion'],
+  ['(PO₄)³⁻ ion', '(PO 4 ) 3 minus ion'],
+  // ── mu: a letter alone, a prefix in front of a unit ──────────────
+  ['μ = 0.3', 'mu equals 0.3'],
+  ['5 μm wide', '5 micrometers wide'],
+  ['1 μm wide', '1 micrometer wide'],
+  ['5 µm wide', '5 micrometers wide'],
+  ['20 μg of salt', '20 micrograms of salt'],
   ['H₂O and CO₂', 'H 2 O and CO 2'],
   ['ΔL is 2 mm', 'change in length is 2 millimeters'],
   ['ΔT of 40°C', 'change in temperature of 40 degrees Celsius'],

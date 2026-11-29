@@ -46,7 +46,10 @@ const GREEK = {
   'ΔT': 'change in temperature',
   'ΔV': 'change in volume',
   'Δ': 'change in',
-  'μ': 'micro',
+  // On its own it is the letter: "μ = 0.3" is the coefficient of
+  // friction, "mu". As a unit prefix ("5 μm") it is handled before
+  // this table is reached.
+  'μ': 'mu',
   'Ω': 'ohms',
   'π': 'pi',
 };
@@ -59,6 +62,11 @@ const SUPER = {
 };
 
 const POWER_WORD = { 2: 'squared', 3: 'cubed' };
+
+/** Units a μ prefix is written in front of. */
+const MICRO_UNIT = {
+  m: 'micrometer', g: 'microgram', s: 'microsecond', L: 'microliter', l: 'microliter',
+};
 
 /** "-3.5" reads as "minus three point five", not "dash 3.5". */
 export function speakSignedNumber(value) {
@@ -128,14 +136,26 @@ export function toSpeech(text) {
   // Ca²⁺ is "Ca 2 plus" — the owner asked for kid-friendly, so the
   // symbol is read as it is written rather than expanded to
   // "calcium". Subscripts are just digits: H₂O is "H 2 O".
+  //
+  // The charge can follow a subscript or a bracket as well as a bare
+  // symbol: CO₃²⁻ is "CO 3 2 minus". Without that the ²⁻ fell through
+  // to the power rule and a child heard "CO 3 squared-".
   out = out
-    .replace(/([A-Z][a-z]?)\s*([²³¹⁴-⁹]?)\s*⁺/g,
+    .replace(/([A-Z][a-z]?[₀-₉]*|\))\s*([²³¹⁴-⁹]?)\s*⁺/g,
       (_, el, n) => `${el} ${n ? `${SUPER[n]} ` : ''}plus`)
-    .replace(/([A-Z][a-z]?)\s*([²³¹⁴-⁹]?)\s*⁻(?![¹²³⁰⁴-⁹])/g,
+    .replace(/([A-Z][a-z]?[₀-₉]*|\))\s*([²³¹⁴-⁹]?)\s*⁻(?![¹²³⁰⁴-⁹])/g,
       (_, el, n) => `${el} ${n ? `${SUPER[n]} ` : ''}minus`)
     .replace(/([A-Za-z)])([₀-₉]+)/g,
       (_, before, digits) => `${before} ${[...digits]
         .map((d) => SUBSCRIPT[d]).join('')} `);
+
+  // μ in front of a unit is a prefix, not a letter: "5 μm" is "5
+  // micrometers", not "5 micro m". U+00B5 (the micro sign) and U+03BC
+  // (Greek mu) look identical and both turn up.
+  out = out
+    .replace(/µ/g, 'μ')
+    .replace(/(\d+(?:\.\d+)?)\s*μ(m|g|s|L|l)(?![A-Za-z])/g,
+      (_, n, u) => `${n} ${MICRO_UNIT[u]}${Number(n) === 1 ? '' : 's'}`);
 
   // Greek letters, longest first so ΔL beats Δ.
   for (const [sym, words] of Object.entries(GREEK)) {
