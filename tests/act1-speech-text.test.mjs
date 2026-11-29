@@ -84,6 +84,11 @@ const TABLE = [
   ['NO₃⁻ and OH⁻', 'NO 3 minus and OH minus'],
   ['NH₄⁺ ion', 'NH 4 plus ion'],
   ['(PO₄)³⁻ ion', '(PO 4 ) 3 minus ion'],
+  // ── review of 51c6d36, item 9 ────────────────────────────────────
+  ['Al(OH)₄⁻ forms', 'Al(OH) 4 minus forms'],
+  ['gains 2e⁻ here', 'gains 2 e minus here'],
+  ['one e⁻ moves', 'one e minus moves'],
+  ['Fe(OH)₂⁺ ion', 'Fe(OH) 2 plus ion'],
   // ── mu: a letter alone, a prefix in front of a unit ──────────────
   ['μ = 0.3', 'mu equals 0.3'],
   ['5 μm wide', '5 micrometers wide'],

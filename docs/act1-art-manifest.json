@@ -673,7 +673,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Backgrounds/desert_ground_tile.png",
       "kind": "scene_ground",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "scenes": "DesertForagingScene",
+      "scenes": "DesertForagingScene,DesertEdgeScene",
       "replaces": "flat add.rectangle/graphics fill",
       "size": [
         96,
@@ -2333,7 +2333,7 @@
       "source": "gen:tile_grass_a",
       "source_path": "/workspace/bb-art-work/gen_selected/tile_grass_a.png",
       "kind": "scene_ground",
-      "scenes": "LakeEdgeScene/DogParkScene",
+      "scenes": "LakeEdgeScene/DogParkScene/CommunityPoolScene/MountainScene/SaltRiverScene/StreetBlockScene",
       "replaces": "flat add.rectangle/graphics fill",
       "size": [
         256,
@@ -2825,7 +2825,7 @@
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
       "replaces": "🚲 travelIcon",
-      "scenes": "worldMap",
+      "scenes": "worldMap,ZuzuGarage",
       "size": [
         62,
         64
@@ -4090,7 +4090,7 @@
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
       "replaces": "🪨",
-      "scenes": "DesertTrail,DesertForaging,LakeEdge,Mountain",
+      "scenes": "DesertTrail,DesertForaging,LakeEdge,Mountain,CopperMine",
       "size": [
         64,
         50
@@ -4284,7 +4284,7 @@
       "source_path": "/workspace/bb-art-work/gen_selected/plant_cottonwood.png",
       "kind": "world_prop",
       "replaces": "🌳",
-      "scenes": "DogPark,LakeEdge,SaltRiver,SportsFields",
+      "scenes": "DogPark,LakeEdge,SaltRiver,SportsFields,StreetBlock",
       "size": [
         128,
         126
@@ -5028,7 +5028,7 @@
       "source_path": "/workspace/bb-art-work/gen_selected/ui_badge_exclaim.png",
       "kind": "world_prop",
       "replaces": "❗",
-      "scenes": "Overworld",
+      "scenes": "Overworld,StreetBlock,ZuzuGarage",
       "size": [
         32,
         32

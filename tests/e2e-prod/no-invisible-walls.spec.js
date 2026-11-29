@@ -21,15 +21,45 @@ const FIND = `(scene) => {
   const bodies = [];
   const drawn = [];
 
+  // What actually STOPS something: every object on either side of a
+  // collider that is not overlap-only. A Zone is never drawn, so it is
+  // always invisible - but most Zones are triggers (an exit, a hazard,
+  // a sensor) that a child walks straight through. A Zone is only a
+  // wall if it is in one of these.
+  const blocking = new Set();
+  const spread = (side) => {
+    if (!side) return;
+    if (Array.isArray(side)) { side.forEach(spread); return; }
+    if (typeof side.getChildren === 'function') { side.getChildren().forEach(spread); return; }
+    blocking.add(side);
+  };
+  const colliders = scene.physics && scene.physics.world
+    ? scene.physics.world.colliders.getActive() : [];
+  for (const c of colliders) {
+    if (c.overlapOnly) continue;
+    spread(c.object1);
+    spread(c.object2);
+  }
+
   const walk = (list) => {
     for (const o of list) {
       if (o.type === 'Container' && o.list) { walk(o.list); continue; }
-      const b = o.getBounds && o.getBounds();
       const hasBody = Boolean(o.body && o.body.enable !== false);
-      const invisible = o.visible === false
+      // A Zone has no getBounds worth the name, no alpha and no fill.
+      // The first version of this test looked for an invisible
+      // RECTANGLE, so the same bug built from a Zone walked through it
+      // (review of 51c6d36, item 7).
+      const isZone = o.type === 'Zone';
+      const b = isZone
+        ? { x: o.x - o.width * o.originX, y: o.y - o.height * o.originY,
+            width: o.width, height: o.height }
+        : (o.getBounds && o.getBounds());
+      const invisible = isZone
+        || o.visible === false
         || (o.type === 'Rectangle' && !(o.isFilled && (o.fillAlpha ?? 1) > 0.02)
             && !(o.isStroked && (o.strokeAlpha ?? 1) > 0.02))
         || (o.alpha != null && o.alpha <= 0.02);
+      if (isZone && !blocking.has(o)) continue;   // a trigger, not a wall
 
       if (hasBody && o.body.immovable !== false && invisible && b && b.width) {
         bodies.push({
