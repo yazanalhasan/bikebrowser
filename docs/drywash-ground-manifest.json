@@ -1,0 +1,2547 @@
+{
+  "what": "Dry Wash foreground: ground tiles, mud, bank strips and loose pieces",
+  "brief": "bridge-test-brief.md sections 4.1-4.5",
+  "origin": "generated",
+  "chain": [
+    "ComfyUI sd_xl_base_1.0 + bbact1style_v2 + pixel-art-xl, sdxl_vae, batch 1, prompts only (scripts/art/comfy_drywash_ground.py)",
+    "nearest-neighbour downscale, grade, shared palette, least-difference seams (scripts/art/drywash_ground_finish.py)",
+    "Aseprite 1.3.17: 3-px ring copied from tile 1 of each family (scripts/art/drywash_ring.lua)",
+    "key and cut the sprite sheets, lay pebbles on the pebbles tiles (scripts/art/drywash_sprites_finish.py)",
+    "TexturePacker 9.0.0: --format json --padding 2 --extrude 1 --trim-mode Trim --disable-rotation --trim-sprite-names"
+  ],
+  "rebuild": "scripts/art/drywash_ground_chain.sh <stage>",
+  "gpu": {
+    "used": 0,
+    "note": "the ComfyUI already running on port 8188 holds its models on GPU 0 (7.2 GB resident before and after); GPU 1 stayed at 18 MiB. Not the Spark.",
+    "cards_at_start": "2x NVIDIA GeForce RTX 5090",
+    "gpu_seconds": 203.6
+  },
+  "reference_use": "none: prompts only. No reference image of any kind was given to the model, traced or copied.",
+  "atlas": {
+    "png": "public/assets/game/atlases/drywash.png",
+    "json": "public/assets/game/atlases/drywash.json",
+    "png_sha256": "78b7647b34159e6bbd593ed69ecab0b1c740e1481da8f9fac150b406bca65c5e",
+    "json_sha256": "c95028934fa5620b6da917dc20c4566fa1f978ee4f61d036fbbea4b075a408ec"
+  },
+  "qa": {
+    "score": 4,
+    "notes": "painted polygonal mud cracks in the Act 1 pixel size; 18 earth tiles and 6 mud tiles that butt in any order; measured against the brief: {\"mean_luma\": 162.0, \"std_luma\": 12.2, \"p5_luma\": 129.7, \"p95_luma\": 171.2, \"mean_hue_deg\": 28.1, \"mean_sat\": 0.424}",
+    "not_made": "brittlebush: eight generations, best QA 3, not shipped; the shipped desert shrub stands in its slot of the scatter"
+  },
+  "ground_palette": [
+    "#ac795c",
+    "#b58364",
+    "#bd8d6c",
+    "#c49671",
+    "#ca9f77",
+    "#cca278",
+    "#cca37a",
+    "#cd9f76",
+    "#cda47a",
+    "#cea278",
+    "#d1a478",
+    "#d1a579",
+    "#d4a87b"
+  ],
+  "tiles": {
+    "drywash_plain_1": {
+      "raw": "earth_cracks_raw.png",
+      "crop": [
+        0,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_2": {
+      "raw": "earth_cracks_raw.png",
+      "crop": [
+        416,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_3": {
+      "raw": "earth_cracks_raw.png",
+      "crop": [
+        0,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_4": {
+      "raw": "earth_cracks_raw.png",
+      "crop": [
+        416,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_5": {
+      "raw": "earth_plain_81307_raw.png",
+      "crop": [
+        0,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_6": {
+      "raw": "earth_plain_81307_raw.png",
+      "crop": [
+        416,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_7": {
+      "raw": "earth_plain_81307_raw.png",
+      "crop": [
+        0,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_8": {
+      "raw": "earth_plain_81307_raw.png",
+      "crop": [
+        416,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_9": {
+      "raw": "earth_plain_81308_raw.png",
+      "crop": [
+        0,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_10": {
+      "raw": "earth_plain_81308_raw.png",
+      "crop": [
+        416,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_11": {
+      "raw": "earth_plain_81308_raw.png",
+      "crop": [
+        0,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_plain_12": {
+      "raw": "earth_plain_81308_raw.png",
+      "crop": [
+        416,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_pebbles_1": {
+      "raw": "earth_plain_81309_raw.png",
+      "crop": [
+        0,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_pebbles_2": {
+      "raw": "earth_plain_81309_raw.png",
+      "crop": [
+        416,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_pebbles_3": {
+      "raw": "earth_plain_81309_raw.png",
+      "crop": [
+        0,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_pebbles_4": {
+      "raw": "earth_plain_81309_raw.png",
+      "crop": [
+        416,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_cracks_1": {
+      "raw": "earth_cracks_raw.png",
+      "crop": [
+        120,
+        200
+      ],
+      "source_px": 256,
+      "downscale": "4x nearest-neighbour"
+    },
+    "drywash_cracks_2": {
+      "raw": "earth_plain_81308_raw.png",
+      "crop": [
+        620,
+        560
+      ],
+      "source_px": 256,
+      "downscale": "4x nearest-neighbour"
+    },
+    "drywash_mud_1": {
+      "raw": "mud_81412_raw.png",
+      "crop": [
+        0,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_mud_2": {
+      "raw": "mud_81412_raw.png",
+      "crop": [
+        416,
+        0
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_mud_3": {
+      "raw": "mud_81412_raw.png",
+      "crop": [
+        0,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_mud_4": {
+      "raw": "mud_81412_raw.png",
+      "crop": [
+        416,
+        416
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_mud_5": {
+      "raw": "mud_81412_raw.png",
+      "crop": [
+        208,
+        208
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    },
+    "drywash_mud_6": {
+      "raw": "mud_81412_raw.png",
+      "crop": [
+        416,
+        208
+      ],
+      "source_px": 512,
+      "downscale": "8x nearest-neighbour"
+    }
+  },
+  "ring": {
+    "ring_px": 3,
+    "flipX_ok": false,
+    "tiles": {
+      "drywash_plain_2": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_3": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_4": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_5": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_6": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_7": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_8": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_9": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_10": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_11": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_plain_12": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_pebbles_1": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_pebbles_2": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_pebbles_3": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_pebbles_4": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_cracks_1": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_cracks_2": {
+        "ring_from": "drywash_plain_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_mud_2": {
+        "ring_from": "drywash_mud_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_mud_3": {
+        "ring_from": "drywash_mud_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_mud_4": {
+        "ring_from": "drywash_mud_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_mud_5": {
+        "ring_from": "drywash_mud_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      },
+      "drywash_mud_6": {
+        "ring_from": "drywash_mud_1",
+        "ring_pixels_changed": 0,
+        "flipX_ok": false
+      }
+    }
+  },
+  "bank_paths": {
+    "drywash_sand_to_mud_1": [
+      0,
+      -1,
+      -3,
+      -1,
+      -2,
+      -3,
+      -3,
+      -4,
+      -4,
+      -1,
+      1,
+      4,
+      5,
+      6,
+      7,
+      4,
+      4,
+      4,
+      1,
+      0,
+      -2,
+      -2,
+      -2,
+      -2,
+      -3,
+      -1,
+      1,
+      3,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      3,
+      5,
+      6,
+      6,
+      6,
+      6,
+      3,
+      3,
+      0,
+      -3,
+      -2,
+      -3,
+      -5,
+      -5,
+      -5,
+      -2,
+      -4,
+      -7,
+      -6,
+      -3,
+      -4,
+      -4,
+      -6,
+      -6,
+      -5,
+      -4,
+      -2,
+      0,
+      1,
+      0
+    ],
+    "drywash_mud_to_sand_1": [
+      0,
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      -2,
+      1,
+      2,
+      2,
+      0,
+      -2,
+      -4,
+      -1,
+      1,
+      3,
+      3,
+      3,
+      1,
+      2,
+      -1,
+      -2,
+      -4,
+      -5,
+      -4,
+      -3,
+      -5,
+      -6,
+      -6,
+      -6,
+      -7,
+      -7,
+      -7,
+      -5,
+      -3,
+      -3,
+      0,
+      -1,
+      1,
+      0,
+      -2,
+      -4,
+      -1,
+      -4,
+      -5,
+      -6,
+      -7,
+      -4,
+      -2,
+      -3,
+      -1,
+      2,
+      1,
+      4,
+      3,
+      0,
+      -1,
+      -1,
+      1,
+      -2,
+      0,
+      -1,
+      0
+    ],
+    "drywash_sand_to_mud_2": [
+      0,
+      1,
+      3,
+      5,
+      2,
+      2,
+      3,
+      2,
+      1,
+      0,
+      -3,
+      -2,
+      -1,
+      2,
+      2,
+      2,
+      2,
+      -1,
+      -1,
+      -1,
+      1,
+      1,
+      2,
+      0,
+      3,
+      1,
+      -1,
+      -3,
+      -2,
+      -2,
+      1,
+      0,
+      -2,
+      -5,
+      -6,
+      -4,
+      -7,
+      -7,
+      -7,
+      -4,
+      -4,
+      -6,
+      -7,
+      -5,
+      -4,
+      -3,
+      0,
+      1,
+      3,
+      5,
+      6,
+      7,
+      6,
+      7,
+      7,
+      4,
+      4,
+      6,
+      5,
+      4,
+      1,
+      3,
+      1,
+      0
+    ],
+    "drywash_mud_to_sand_2": [
+      0,
+      -1,
+      -4,
+      -1,
+      -1,
+      2,
+      0,
+      -2,
+      -2,
+      -2,
+      -5,
+      -5,
+      -5,
+      -5,
+      -7,
+      -4,
+      -4,
+      -3,
+      -4,
+      -3,
+      -3,
+      0,
+      -2,
+      1,
+      2,
+      5,
+      4,
+      7,
+      7,
+      4,
+      1,
+      2,
+      0,
+      2,
+      4,
+      1,
+      3,
+      1,
+      3,
+      2,
+      2,
+      0,
+      3,
+      0,
+      1,
+      0,
+      3,
+      6,
+      6,
+      5,
+      5,
+      2,
+      1,
+      0,
+      -2,
+      -2,
+      -1,
+      -4,
+      -3,
+      -1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "drywash_sand_to_mud_3": [
+      0,
+      -1,
+      -2,
+      -2,
+      -2,
+      -3,
+      -6,
+      -3,
+      -1,
+      -3,
+      -3,
+      -6,
+      -3,
+      0,
+      -3,
+      -4,
+      -2,
+      -2,
+      0,
+      3,
+      0,
+      0,
+      3,
+      6,
+      7,
+      7,
+      7,
+      4,
+      1,
+      -1,
+      -2,
+      -2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      5,
+      4,
+      4,
+      4,
+      7,
+      5,
+      5,
+      5,
+      2,
+      2,
+      4,
+      6,
+      4,
+      7,
+      5,
+      3,
+      4,
+      4,
+      7,
+      6,
+      3,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      0
+    ],
+    "drywash_mud_to_sand_3": [
+      0,
+      -1,
+      -4,
+      -7,
+      -7,
+      -4,
+      -6,
+      -4,
+      -7,
+      -6,
+      -6,
+      -4,
+      -1,
+      1,
+      3,
+      2,
+      2,
+      4,
+      6,
+      6,
+      5,
+      3,
+      1,
+      1,
+      -1,
+      -2,
+      -3,
+      -3,
+      -3,
+      -3,
+      0,
+      3,
+      6,
+      5,
+      7,
+      5,
+      6,
+      7,
+      4,
+      4,
+      5,
+      5,
+      2,
+      3,
+      4,
+      7,
+      4,
+      3,
+      1,
+      1,
+      -1,
+      -2,
+      -4,
+      -6,
+      -7,
+      -6,
+      -7,
+      -6,
+      -4,
+      -5,
+      -5,
+      -2,
+      -1,
+      0
+    ],
+    "drywash_sand_to_mud_4": [
+      0,
+      -1,
+      -1,
+      -4,
+      -6,
+      -4,
+      -4,
+      -6,
+      -6,
+      -6,
+      -4,
+      -1,
+      -1,
+      -1,
+      -4,
+      -4,
+      -2,
+      -3,
+      -2,
+      -2,
+      1,
+      1,
+      4,
+      4,
+      3,
+      0,
+      2,
+      5,
+      6,
+      5,
+      3,
+      0,
+      0,
+      -1,
+      -1,
+      -4,
+      -1,
+      -1,
+      -1,
+      -1,
+      -2,
+      -3,
+      -3,
+      -4,
+      -2,
+      0,
+      -1,
+      -2,
+      -5,
+      -2,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      4,
+      4,
+      1,
+      -2,
+      -1,
+      -1,
+      0
+    ],
+    "drywash_mud_to_sand_4": [
+      0,
+      -1,
+      -4,
+      -3,
+      -1,
+      1,
+      1,
+      3,
+      2,
+      2,
+      5,
+      6,
+      3,
+      2,
+      5,
+      5,
+      4,
+      2,
+      -1,
+      -4,
+      -4,
+      -6,
+      -7,
+      -5,
+      -7,
+      -5,
+      -5,
+      -3,
+      -6,
+      -6,
+      -5,
+      -4,
+      -4,
+      -4,
+      -4,
+      -6,
+      -7,
+      -4,
+      -2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      2,
+      3,
+      3,
+      4,
+      5,
+      4,
+      7,
+      7,
+      6,
+      5,
+      3,
+      3,
+      0,
+      -1,
+      2,
+      3,
+      2,
+      4,
+      1,
+      0
+    ],
+    "drywash_sand_to_mud_5": [
+      0,
+      1,
+      0,
+      -2,
+      -1,
+      -4,
+      -6,
+      -7,
+      -7,
+      -5,
+      -6,
+      -6,
+      -6,
+      -5,
+      -3,
+      -6,
+      -5,
+      -2,
+      -4,
+      -4,
+      -5,
+      -4,
+      -3,
+      -5,
+      -6,
+      -5,
+      -5,
+      -4,
+      -4,
+      -5,
+      -2,
+      -4,
+      -2,
+      -4,
+      -4,
+      -7,
+      -6,
+      -3,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      -3,
+      -2,
+      -1,
+      -3,
+      -5,
+      -5,
+      -5,
+      -2,
+      -1,
+      -3,
+      -4,
+      -6,
+      -6,
+      -4,
+      -1,
+      0
+    ],
+    "drywash_mud_to_sand_5": [
+      0,
+      1,
+      1,
+      2,
+      0,
+      3,
+      6,
+      7,
+      4,
+      2,
+      1,
+      1,
+      0,
+      2,
+      1,
+      -2,
+      -4,
+      -7,
+      -4,
+      -7,
+      -7,
+      -5,
+      -5,
+      -7,
+      -7,
+      -6,
+      -3,
+      -2,
+      -5,
+      -5,
+      -3,
+      -6,
+      -4,
+      -2,
+      -3,
+      -6,
+      -5,
+      -7,
+      -4,
+      -1,
+      1,
+      -2,
+      -4,
+      -1,
+      2,
+      5,
+      7,
+      4,
+      5,
+      5,
+      5,
+      2,
+      -1,
+      0,
+      1,
+      -1,
+      -2,
+      -2,
+      -2,
+      -2,
+      0,
+      -1,
+      1,
+      0
+    ],
+    "drywash_sand_to_mud_6": [
+      0,
+      1,
+      0,
+      3,
+      2,
+      0,
+      -1,
+      0,
+      3,
+      3,
+      6,
+      5,
+      2,
+      0,
+      1,
+      3,
+      3,
+      1,
+      -2,
+      0,
+      3,
+      3,
+      5,
+      7,
+      5,
+      2,
+      4,
+      5,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6,
+      6,
+      7,
+      4,
+      4,
+      6,
+      3,
+      2,
+      2,
+      5,
+      3,
+      4,
+      3,
+      0,
+      3,
+      3,
+      3,
+      6,
+      4,
+      1,
+      2,
+      5,
+      7,
+      5,
+      3,
+      5,
+      5,
+      5,
+      4,
+      1,
+      0
+    ],
+    "drywash_mud_to_sand_6": [
+      0,
+      -1,
+      2,
+      1,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      3,
+      0,
+      -3,
+      -1,
+      -1,
+      -2,
+      0,
+      -1,
+      0,
+      3,
+      0,
+      -1,
+      -1,
+      -3,
+      -6,
+      -5,
+      -7,
+      -7,
+      -7,
+      -5,
+      -5,
+      -7,
+      -5,
+      -6,
+      -5,
+      -2,
+      1,
+      3,
+      2,
+      2,
+      0,
+      2,
+      1,
+      4,
+      4,
+      1,
+      0,
+      3,
+      1,
+      1,
+      -1,
+      0,
+      0,
+      -2,
+      -5,
+      -6,
+      -6,
+      -5,
+      -4,
+      -4,
+      -2,
+      -2,
+      -1,
+      0
+    ]
+  },
+  "pieces": {
+    "dw_pebble_01": {
+      "size": [
+        7,
+        6
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 2,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_02": {
+      "size": [
+        13,
+        9
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 8,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_03": {
+      "size": [
+        11,
+        7
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 12,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_04": {
+      "size": [
+        11,
+        9
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 15,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_05": {
+      "size": [
+        8,
+        8
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 16,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_06": {
+      "size": [
+        5,
+        5
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 17,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_07": {
+      "size": [
+        5,
+        5
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 20,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_08": {
+      "size": [
+        9,
+        7
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 23,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_09": {
+      "size": [
+        10,
+        12
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 27,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_10": {
+      "size": [
+        8,
+        8
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 28,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_11": {
+      "size": [
+        10,
+        10
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 38,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_12": {
+      "size": [
+        13,
+        9
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 41,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_13": {
+      "size": [
+        11,
+        7
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 43,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_14": {
+      "size": [
+        8,
+        5
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 44,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_15": {
+      "size": [
+        6,
+        6
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 45,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_16": {
+      "size": [
+        10,
+        8
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 39,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_01": {
+      "size": [
+        20,
+        16
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 11,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_02": {
+      "size": [
+        23,
+        20
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 22,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_03": {
+      "size": [
+        17,
+        17
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 34,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_04": {
+      "size": [
+        16,
+        13
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 0,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_05": {
+      "size": [
+        22,
+        19
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 14,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_06": {
+      "size": [
+        23,
+        19
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 24,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_07": {
+      "size": [
+        20,
+        15
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 19,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_08": {
+      "size": [
+        20,
+        13
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 33,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_stone_09": {
+      "size": [
+        19,
+        10
+      ],
+      "sheet": "sheet_rocks_raw.png",
+      "shape": 42,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_01": {
+      "size": [
+        23,
+        8
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 1,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_02": {
+      "size": [
+        22,
+        7
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 2,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_03": {
+      "size": [
+        23,
+        17
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 3,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_04": {
+      "size": [
+        33,
+        12
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 4,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_05": {
+      "size": [
+        26,
+        14
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 5,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_06": {
+      "size": [
+        32,
+        6
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 7,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_07": {
+      "size": [
+        32,
+        7
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 12,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_twig_08": {
+      "size": [
+        32,
+        13
+      ],
+      "sheet": "sheet_twigs_raw.png",
+      "shape": 13,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_puddle_01": {
+      "size": [
+        22,
+        16
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 17,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_puddle_02": {
+      "size": [
+        18,
+        13
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 22,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_puddle_03": {
+      "size": [
+        19,
+        10
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 13,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_puddle_04": {
+      "size": [
+        18,
+        11
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 14,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_01": {
+      "size": [
+        6,
+        6
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 27,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_02": {
+      "size": [
+        7,
+        7
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 28,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_03": {
+      "size": [
+        5,
+        5
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 35,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_04": {
+      "size": [
+        5,
+        5
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 36,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_05": {
+      "size": [
+        5,
+        5
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 41,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_06": {
+      "size": [
+        8,
+        8
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 44,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_07": {
+      "size": [
+        9,
+        9
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 42,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_clump_08": {
+      "size": [
+        10,
+        8
+      ],
+      "sheet": "sheet_puddles_raw.png",
+      "shape": 24,
+      "downscale": "8x nearest-neighbour"
+    },
+    "dw_pebble_cluster_01": {
+      "size": [
+        18,
+        15
+      ],
+      "arranged_from": "dw_pebble_*",
+      "seed": 51207
+    },
+    "dw_pebble_cluster_02": {
+      "size": [
+        24,
+        15
+      ],
+      "arranged_from": "dw_pebble_*",
+      "seed": 51207
+    },
+    "dw_pebble_cluster_03": {
+      "size": [
+        26,
+        17
+      ],
+      "arranged_from": "dw_pebble_*",
+      "seed": 51207
+    },
+    "dw_pebble_cluster_04": {
+      "size": [
+        26,
+        13
+      ],
+      "arranged_from": "dw_pebble_*",
+      "seed": 51207
+    },
+    "dw_gravel_01": {
+      "size": [
+        34,
+        19
+      ],
+      "arranged_from": "dw_pebble_* (the small ones)",
+      "seed": 51207
+    },
+    "dw_gravel_02": {
+      "size": [
+        40,
+        15
+      ],
+      "arranged_from": "dw_pebble_* (the small ones)",
+      "seed": 51207
+    },
+    "dw_gravel_03": {
+      "size": [
+        42,
+        20
+      ],
+      "arranged_from": "dw_pebble_* (the small ones)",
+      "seed": 51207
+    },
+    "drywash_pebbles_1": {
+      "pebbles_laid": 4
+    },
+    "drywash_pebbles_2": {
+      "pebbles_laid": 5
+    },
+    "drywash_pebbles_3": {
+      "pebbles_laid": 5
+    },
+    "drywash_pebbles_4": {
+      "pebbles_laid": 5
+    }
+  },
+  "generations": [
+    {
+      "file": "earth_plain_raw.png",
+      "seed": 81101,
+      "prompt": "pixel art, seamless cracked dry earth texture, top-down view from directly above, sun-baked desert hardpan, warm tan and dusty ochre, fine hairline cracks, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 9.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "wood grain, not ground (\"hairline cracks ... hardpan\")"
+    },
+    {
+      "file": "earth_pebbles_raw.png",
+      "seed": 81207,
+      "prompt": "pixel art, seamless dry desert ground texture, top-down view from directly above, sun-baked tan earth with a few small scattered rounded pebbles, warm tan and dusty ochre, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "even gravel with no pebbles to pick out"
+    },
+    {
+      "file": "earth_cracks_raw.png",
+      "seed": 81303,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 4,
+      "verdict": "used",
+      "why": "polygonal mud cracks: plain tiles 1-4, cracks_1"
+    },
+    {
+      "file": "mud_raw.png",
+      "seed": 81409,
+      "prompt": "pixel art, seamless damp wash-bed mud texture, top-down view from directly above, smooth packed terracotta clay with faint ripples, warm red-brown, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "floorboards (\"faint ripples\")"
+    },
+    {
+      "file": "earth_plain_81111_raw.png",
+      "seed": 81111,
+      "prompt": "pixel art, seamless dry desert clay ground texture, top-down view from directly above, smooth sun-baked caliche with a few faint shallow polygonal cracks, large smooth cells, pale warm tan and ochre, very low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, wood, wood grain, planks, bark, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "brick courses"
+    },
+    {
+      "file": "earth_plain_81112_raw.png",
+      "seed": 81112,
+      "prompt": "pixel art, seamless dry desert clay ground texture, top-down view from directly above, smooth sun-baked caliche with a few faint shallow polygonal cracks, large smooth cells, pale warm tan and ochre, very low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, wood, wood grain, planks, bark, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "dry-stone walling"
+    },
+    {
+      "file": "earth_plain_81113_raw.png",
+      "seed": 81113,
+      "prompt": "pixel art, seamless dry desert clay ground texture, top-down view from directly above, smooth sun-baked caliche with a few faint shallow polygonal cracks, large smooth cells, pale warm tan and ochre, very low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, wood, wood grain, planks, bark, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "cobble"
+    },
+    {
+      "file": "mud_81411_raw.png",
+      "seed": 81411,
+      "prompt": "pixel art, seamless damp river-bed mud texture, top-down view from directly above, smooth wet clay with soft rounded mottled blotches and a few tiny cracks, warm terracotta red-brown, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, wood, wood grain, planks, bark, stripes, lines, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "cracked slabs, reads as rock not mud"
+    },
+    {
+      "file": "mud_81412_raw.png",
+      "seed": 81412,
+      "prompt": "pixel art, seamless damp river-bed mud texture, top-down view from directly above, smooth wet clay with soft rounded mottled blotches and a few tiny cracks, warm terracotta red-brown, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, wood, wood grain, planks, bark, stripes, lines, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 4,
+      "verdict": "used",
+      "why": "smooth speckled clay: the six mud tiles"
+    },
+    {
+      "file": "earth_plain_81304_raw.png",
+      "seed": 81304,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "horizontal slabs, a different hand from 81303"
+    },
+    {
+      "file": "earth_pebbles_81221_raw.png",
+      "seed": 81221,
+      "prompt": "pixel art, seamless cracked dry mud texture with small rounded pebbles lying on it, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, a scatter of little grey and tan river pebbles, warm terracotta and ochre, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, bricks, wall, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "wall-to-wall cobbles"
+    },
+    {
+      "file": "earth_pebbles_81222_raw.png",
+      "seed": 81222,
+      "prompt": "pixel art, seamless cracked dry mud texture with small rounded pebbles lying on it, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, a scatter of little grey and tan river pebbles, warm terracotta and ochre, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, bricks, wall, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "wall-to-wall cobbles"
+    },
+    {
+      "file": "earth_cracks_81331_raw.png",
+      "seed": 81331,
+      "prompt": "pixel art, seamless dry lake bed texture, top-down view from directly above, large curled plates of sun-baked desert clay separated by wide deep cracks, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, bricks, wall, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "wood grain"
+    },
+    {
+      "file": "earth_cracks_81332_raw.png",
+      "seed": 81332,
+      "prompt": "pixel art, seamless dry lake bed texture, top-down view from directly above, large curled plates of sun-baked desert clay separated by wide deep cracks, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, bricks, wall, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "faint, lighter than the plain tile it was meant to be heavier than"
+    },
+    {
+      "file": "earth_plain_81305_raw.png",
+      "seed": 81305,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "square grid, reads as paving"
+    },
+    {
+      "file": "earth_plain_81306_raw.png",
+      "seed": 81306,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "faint, horizontal bias"
+    },
+    {
+      "file": "earth_plain_81307_raw.png",
+      "seed": 81307,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 4,
+      "verdict": "used",
+      "why": "polygonal mud cracks: plain tiles 5-8"
+    },
+    {
+      "file": "earth_plain_81308_raw.png",
+      "seed": 81308,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 4,
+      "verdict": "used",
+      "why": "polygonal mud cracks: plain tiles 9-12, cracks_2"
+    },
+    {
+      "file": "earth_plain_81309_raw.png",
+      "seed": 81309,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 4,
+      "verdict": "used",
+      "why": "polygonal mud cracks: the ground under the pebbles tiles"
+    },
+    {
+      "file": "earth_plain_81310_raw.png",
+      "seed": 81310,
+      "prompt": "pixel art, seamless deeply cracked dry mud texture, top-down view from directly above, polygonal mud cracks in sun-baked desert clay, warm terracotta and ochre, medium brown crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+      "negative_prompt": "plants, grass, bush, cactus, water, puddle, river, sky, horizon, perspective, side view, objects, character, shadow of object, dark black cracks, high contrast, bricks, paving, cobblestone, tiles, grid lines, pebbles, stones, rocks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.35
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "square grid, reads as paving"
+    },
+    {
+      "file": "sheet_pebbles_raw.png",
+      "seed": 82101,
+      "prompt": "pixel art sprite sheet, many small smooth rounded desert river pebbles and little stones, on a plain flat medium grey background, evenly spaced, not touching, top-down view, warm tan, sandy beige and soft grey-brown stones, dark outline, game item sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, gems, crystals, coins, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.6
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.2,
+      "qa": 1,
+      "verdict": "rejected",
+      "why": "a texture, not a sheet of separate pebbles"
+    },
+    {
+      "file": "sheet_rocks_raw.png",
+      "seed": 82203,
+      "prompt": "pixel art sprite sheet, several sun-bleached desert rocks and small boulders, on a plain flat medium grey background, evenly spaced, not touching, three-quarter top-down view, pale cream and bone-white stone with warm tan shadows, dark outline, game prop sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, gems, crystals, moss, grass, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.6
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 4,
+      "verdict": "used",
+      "why": "pebbles and stones"
+    },
+    {
+      "file": "sheet_twigs_raw.png",
+      "seed": 82305,
+      "prompt": "pixel art sprite sheet, several small dry twigs, dead sticks and bits of driftwood lying flat, on a plain flat medium grey background, evenly spaced, not touching, top-down view, pale grey-brown weathered wood, dark outline, game decal sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, leaves, green, tree, logs, planks, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.6
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 4,
+      "verdict": "used",
+      "why": "eight twigs; the pots and baskets on the sheet are not used"
+    },
+    {
+      "file": "sheet_puddles_raw.png",
+      "seed": 82407,
+      "prompt": "pixel art sprite sheet, several small shallow muddy puddles of different sizes, irregular rounded blobs, on a plain flat medium grey background, evenly spaced, not touching, top-down view, dull brown water with a darker wet mud rim, muted, no shine, game decal sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, blue water, bright highlights, white, reflections, sparkle, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.6
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 4,
+      "verdict": "used",
+      "why": "damp patches and dirt clumps"
+    },
+    {
+      "file": "sheet_brittlebush_raw.png",
+      "seed": 82509,
+      "prompt": "pixel art sprite sheet, four small rounded desert brittlebush shrubs, on a plain flat medium grey background, evenly spaced, not touching, three-quarter view, each a low silvery grey-green dome of leaves with many small yellow daisy flowers on thin stems above it, dark outline, game prop sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, tree, trunk, tall, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.2,
+      "qa": 1,
+      "verdict": "rejected",
+      "why": "five potted sunflowers"
+    },
+    {
+      "file": "sheet_gravel_raw.png",
+      "seed": 82611,
+      "prompt": "pixel art sprite sheet, several small flat patches of scattered gravel and grit, irregular shapes, on a plain flat medium grey background, evenly spaced, not touching, top-down view, tiny tan and grey-brown stones, game decal sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, gems, crystals, coins, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.6
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "grey blobs; gravel is arranged from the pebbles instead"
+    },
+    {
+      "file": "sheet_brittlebush_82521_raw.png",
+      "seed": 82521,
+      "prompt": "pixel art sprite sheet, four low mounded desert bushes, on a plain flat medium grey background, evenly spaced, not touching, each bush is a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many tiny yellow flowers, no stem, no trunk, dark outline, game prop sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, single flower, tree, trunk, dark green, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.3,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "dark green bushes on pot-like bases"
+    },
+    {
+      "file": "sheet_brittlebush_82522_raw.png",
+      "seed": 82522,
+      "prompt": "pixel art sprite sheet, four low mounded desert bushes, on a plain flat medium grey background, evenly spaced, not touching, each bush is a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many tiny yellow flowers, no stem, no trunk, dark outline, game prop sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, single flower, tree, trunk, dark green, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "dark green bushes on pot-like bases"
+    },
+    {
+      "file": "sheet_brittlebush_82523_raw.png",
+      "seed": 82523,
+      "prompt": "pixel art sprite sheet, four low mounded desert bushes, on a plain flat medium grey background, evenly spaced, not touching, each bush is a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many tiny yellow flowers, no stem, no trunk, dark outline, game prop sprites",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, single flower, tree, trunk, dark green, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.0,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "right plant, 18 px across at the art's pixel size"
+    },
+    {
+      "file": "brittlebush_82601_raw.png",
+      "seed": 82601,
+      "prompt": "pixel art game sprite of one low mounded desert bush on a plain flat medium grey background, a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many small yellow daisy flowers, no stem, no trunk, dark outline, centred with empty space all around it",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, tree, trunk, dark green, multiple plants, cropped, cut off, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "white daisies on a dark dome"
+    },
+    {
+      "file": "brittlebush_82602_raw.png",
+      "seed": 82602,
+      "prompt": "pixel art game sprite of one low mounded desert bush on a plain flat medium grey background, a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many small yellow daisy flowers, no stem, no trunk, dark outline, centred with empty space all around it",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, tree, trunk, dark green, multiple plants, cropped, cut off, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "white daisies on a dark dome"
+    },
+    {
+      "file": "brittlebush_82603_raw.png",
+      "seed": 82603,
+      "prompt": "pixel art game sprite of one low mounded desert bush on a plain flat medium grey background, a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many small yellow daisy flowers, no stem, no trunk, dark outline, centred with empty space all around it",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, tree, trunk, dark green, multiple plants, cropped, cut off, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 3,
+      "verdict": "rejected",
+      "why": "closest: grey-teal dome with yellow flowers, but cold and dark; read as a cactus in the scene"
+    },
+    {
+      "file": "brittlebush_82604_raw.png",
+      "seed": 82604,
+      "prompt": "pixel art game sprite of one low mounded desert bush on a plain flat medium grey background, a wide round dome of pale silvery grey-green leaves sitting directly on the ground, wider than it is tall, dotted all over with many small yellow daisy flowers, no stem, no trunk, dark outline, centred with empty space all around it",
+      "negative_prompt": "landscape, scenery, horizon, sky, ground texture, character, person, text, letters, border, frame, shadow on the background, gradient background, pot, planter, vase, container, sunflower, tall stem, tree, trunk, dark green, multiple plants, cropped, cut off, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+      "model": "sd_xl_base_1.0.safetensors",
+      "vae": "sdxl_vae.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.7
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 1.1
+        }
+      ],
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "cfg": 7.0,
+      "resolution": "1024x1024",
+      "seconds": 6.1,
+      "qa": 2,
+      "verdict": "rejected",
+      "why": "white daisies, on a slab of soil"
+    }
+  ],
+  "counts": {
+    "generations": 33,
+    "used": 8,
+    "rejected": 25
+  }
+}

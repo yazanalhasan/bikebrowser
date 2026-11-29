@@ -16,6 +16,13 @@ export const ASSET_MANIFEST = {
       image: '/assets/game/atlases/zuzu.png',
       json: '/assets/game/atlases/zuzu.json',
     },
+    {
+      // The Dry Wash ground, banks and loose pieces. Packed by
+      // TexturePacker from scripts/art/drywash_ground_chain.sh.
+      key: 'drywash_atlas',
+      image: '/assets/game/atlases/drywash.png',
+      json: '/assets/game/atlases/drywash.json',
+    },
   ],
   images: [
     { key: 'shadow_soft_small', path: '/assets/game/ui/shadow_soft_small.png' },

@@ -37,14 +37,17 @@ import {
 import { loadLayout } from '../utils/loadLayout.js';
 import { transitionTo } from '../systems/sceneTransition.js';
 import { addDryWashBackdrop } from '../systems/parallax.js';
-import { bakeGround, hashSeed } from '../systems/groundBake.js';
+import {
+  bakeDryWash, STRIP_H,
+} from '../systems/groundBake.js';
+import { DECAL_DEPTH, dryWashScatter } from './dryWashScatter.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import {
   describeLoadTest, runLoadTest, sagPixels,
 } from '../systems/construction/loadTest.js';
 import { CALLOUT_TEXT_DEPTH } from '../systems/labelLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
-import { hasArt } from '../../../game/assets/act1Art.js';
+import { groundDepth, hasArt } from '../../../game/assets/act1Art.js';
 import { isOnStep } from '../systems/questSteps.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 
@@ -81,24 +84,14 @@ const LIVING_BASIN_CROSS_MS = 650;
  * times as long to watch, and the plank dip follows the bike's x so
  * it slows down with him.
  */
-/**
- * Seeded PRNG for the scene's own layout work.
- *
- * The wash channel used `Math.random`, so the ground looked different
- * on every visit and no test could assert anything about it.
- */
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a += 0x6D2B79F5;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export const RIDE_MS = 7000;
+
+/** Painted ground, banks, pebbles, stones and twigs (TexturePacker). */
+const DRYWASH_ATLAS = 'drywash_atlas';
+
+/** Puddle decals are muted: the brief caps them at 0.6. */
+const PUDDLE_ALPHA = 0.55;
 
 export default class DryWashScene extends LocalSceneBase {
   static layoutEditorConfig = {
@@ -150,6 +143,9 @@ export default class DryWashScene extends LocalSceneBase {
   create() {
     super.create();
     applySeamlessEntry(this, this._initData);
+    // After super.create(): the scatter keeps clear of the player's
+    // spawn and of every interactable, and both exist only now.
+    this._mountGroundProps();
     attachEdgeSensor(this, this.player, (edge) => {
       // The west bank is the way home. It takes the same door as the
       // south exit zone, so a child who wanders off that edge lands on
@@ -186,30 +182,33 @@ export default class DryWashScene extends LocalSceneBase {
     // Four painted layers now, back to front, at the brief's scroll
     // factors (0.10 / 0.25 / 0.50 / 0.75). One Image each, no tiling.
     this._backdrop = addDryWashBackdrop(this);
-    // ── The playable ground, baked once (brief section 4) ──
+    // ── The wash and the playable ground, baked once (brief §4) ──
     //
-    // One 82x92 tile repeated as a tileSprite, with a puddle and a
-    // grass tuft painted into it, is what was here: the same puddle
-    // eleven times across the screen, and dark lines along every tile
-    // boundary whenever the camera zoom was not a whole number.
+    // What was here, in order: one 82x92 tile repeated as a
+    // tileSprite with a puddle painted into it; then eight tiles of
+    // procedural noise, which met every number in the brief and were
+    // not painted ground; and a wash channel made of three Graphics
+    // rectangles with a fillRect edge and fillCircle pebbles.
     //
-    // Eight wrap-safe variants now, placed by a seeded plan and baked
-    // into ONE texture at integer pixels. Nothing tiles at runtime.
+    // Now: painted cracked earth, mud and bank strips from the
+    // `drywash` atlas, placed by a seeded plan and baked into ONE
+    // texture at integer pixels. Nothing tiles at runtime and nothing
+    // in the ground is a Graphics shape.
     {
-      const o = this.layout.ground_far;
-      const area = {
-        x: o.x - o.w / 2, y: o.y - o.h / 2, w: o.w, h: o.h,
-      };
-      const baked = bakeGround(this, area, { art: ART, depth: 0 });
+      const wash = this.layout.wash_channel;
+      // The far bank strip's boundary sits half a strip down, so the
+      // bake starts that far above the top of the wash.
+      const top = wash.y - wash.half_height - STRIP_H / 2;
+      const area = { x: 0, y: top, w: width, h: height - top };
+      const baked = bakeDryWash(this, area, { atlas: DRYWASH_ATLAS, depth: 0 });
       if (!baked) {
-        // The tiles are not loaded: fall back to the old bank
-        // texture rather than leaving a hole in the world.
-        this.addGroundTexture(ART.drywash_bank, area.x, area.y, area.w, area.h);
+        // The atlas is not loaded: fall back to the old bank texture
+        // rather than leaving a hole in the world.
+        const o = this.layout.ground_far;
+        this.addGroundTexture(ART.drywash_bank, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
       }
     }
 
-    // ── Wash channel (jagged tan-brown arroyo at y≈400) ──
-    this._renderWashChannel(width);
     this._renderLivingBasin();
 
     // The three fillTriangle "mesas" are gone: the painted peaks and
@@ -269,52 +268,54 @@ export default class DryWashScene extends LocalSceneBase {
   // ── Visual subroutines ─────────────────────────────────────────────
 
   /**
-   * Tan-brown jagged channel cutting horizontally across the scene with
-   * darker shading at the bottom. Drawn entirely with Phaser Graphics so
-   * we don't need any image assets.
+   * Everything loose on the ground: shrubs, cacti, stones, gravel,
+   * twigs, the pebbles and dirt clumps along the banks, and the damp
+   * patches in the low spots.
+   *
+   * Seeded, on its own layer, never in a path (brief §4.3). The
+   * positions come from `dryWashScatter()`, which is pure, so the test
+   * asks it the same question the scene does.
    * @private
    */
-  _renderWashChannel(width) {
-    const washY = this.layout.wash_channel.y;
-    const washHalf = this.layout.wash_channel.half_height;
-    const g = this.add.graphics();
-    // Floor of the channel
-    g.fillStyle(0x8b6940, 1);
-    g.fillRect(0, washY - washHalf, width, washHalf * 2);
-    // Darker shading at the very bottom
-    g.fillStyle(0x6b4d2a, 1);
-    g.fillRect(0, washY + 10, width, washHalf - 10);
-    // The sand-to-mud edge. It was a row of triangles sized by
-    // `Math.random`: a sawtooth with a visible period, different on
-    // every visit, and untestable. It is a seeded pixel-stepped noise
-    // path now — 1-3 px steps, 6-14 px of amplitude, the same every
-    // time (brief section 4.2).
-    const edge = (seed, baseY, amp, colour) => {
-      const rand = mulberry32(hashSeed(`drywash_edge_${seed}`));
-      g.fillStyle(colour, 1);
-      let prev = baseY;
-      for (let px = 0; px <= width; px += 2) {
-        // A small step from the last height, clamped to the band:
-        // steps rather than teeth, so there is no period to see.
-        const step = Math.round((rand() - 0.5) * 6);
-        const next = Math.max(baseY - amp, Math.min(baseY + amp, prev + step));
-        const top = Math.min(prev, next);
-        const bottom = Math.max(prev, next);
-        g.fillRect(px, top, 2, Math.max(1, bottom - top) + 2);
-        prev = next;
-      }
-    };
-    edge('top', washY - washHalf, 10, 0xc8a274);
-    edge('bottom', washY + washHalf, 8, 0xb89368);
+  _mountGroundProps() {
+    if (!this.textures.exists(DRYWASH_ATLAS)) return;
+    const { width, height } = this.getWorldSize();
+    const spawn = this.player?.sprite
+      ? { x: this.player.sprite.x, y: this.player.sprite.y } : null;
+    const interactables = (this._interactables || [])
+      .map((i) => ({ x: i.x, y: i.y, r: i.radius || 60 }));
+    const plan = dryWashScatter({
+      layout: this.layout, width, height, spawn, interactables,
+    });
+    this._groundProps = [];
 
-    // Pebbles on the wash floor, seeded for the same reason.
-    const pebbleRand = mulberry32(hashSeed('drywash_floor_pebbles'));
-    const pebbles = this.add.graphics();
-    pebbles.fillStyle(0x7a5a3a, 0.55);
-    for (let i = 0; i < 28; i += 1) {
-      const px = 20 + pebbleRand() * (width - 40);
-      const py = washY - 18 + pebbleRand() * 50;
-      pebbles.fillCircle(px, py, 2 + pebbleRand() * 2);
+    // Damp patches, only where the layout says the ground is low.
+    for (const spot of plan.puddles) {
+      const img = this.add.image(spot.x, spot.y, DRYWASH_ATLAS, spot.frame)
+        .setOrigin(0.5).setAlpha(PUDDLE_ALPHA).setDepth(DECAL_DEPTH)
+        .setScale(spot.scale || 1).setName(`decal:${spot.frame}`);
+      this._groundProps.push(img);
+    }
+
+    for (const p of [...plan.props, ...plan.banks]) {
+      let obj;
+      if (p.art) {
+        // A plant that already ships: same art, same helper, same
+        // feet-on-the-line anchor as every other scene.
+        obj = this.addProp(ART[p.art], p.x, p.y, {
+          maxPx: p.maxPx, depth: groundDepth(p.y),
+        });
+      } else {
+        obj = this.add.image(p.x, p.y, DRYWASH_ATLAS, p.frame)
+          .setOrigin(0.5, p.decal ? 0.5 : 1)
+          .setDepth(p.decal ? DECAL_DEPTH : groundDepth(p.y));
+        if (p.maxPx) {
+          const k = p.maxPx / Math.max(obj.width, obj.height);
+          obj.setScale(k);
+        }
+      }
+      obj?.setName?.(`${p.decal ? 'decal' : 'prop'}:${p.id}`);
+      if (obj) this._groundProps.push(obj);
     }
   }
 
