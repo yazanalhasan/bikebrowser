@@ -406,11 +406,26 @@ export async function touchInteractAt(page, sceneKey, x, y, standAt = null) {
   await page.waitForTimeout(600);
 }
 
-/** Screenshot a lifecycle state into qa/lifecycle/<scene>/<viewport>/. */
+/**
+ * Where lifecycle screenshots go.
+ *
+ * `qa/lifecycle/` is tracked: it is the evidence set a person looks at.
+ * Every run of this suite used to write its screenshots straight into
+ * it, so after any e2e run some 300 tracked PNGs showed as modified
+ * (review SHOULD, 2026-11-28) and a careless `git add -A` would have
+ * committed a night's worth of pixels. A run now writes under
+ * `test-results/`, which is ignored. To refresh the tracked set on
+ * purpose, run with BB_QA_SHOTS=1.
+ */
+export function lifecycleShotDir(env = process.env) {
+  return env.BB_QA_SHOTS === '1' ? 'qa/lifecycle' : 'test-results/lifecycle';
+}
+
+/** Screenshot a lifecycle state into <lifecycleShotDir>/<scene>/<viewport>/. */
 export async function shot(page, scene, viewport, nn, state) {
   const name = `${String(nn).padStart(2, '0')}-${state}`;
   await page.screenshot({
-    path: `qa/lifecycle/${scene}/${viewport}/${name}.png`,
+    path: `${lifecycleShotDir()}/${scene}/${viewport}/${name}.png`,
     animations: 'disabled',
   });
   return name;
