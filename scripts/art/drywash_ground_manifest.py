@@ -66,6 +66,18 @@ def sha(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
+def sha_text(path):
+    """Hash of a text file with its line endings normalised.
+
+    TexturePacker writes CRLF on this box and git stores LF, so the
+    bytes on a Linux checkout are not the bytes here. The first version
+    of the pin hashed the bytes and would have failed on the reviewer's
+    machine with nothing wrong.
+    """
+    with open(path, 'rb') as fh:
+        return hashlib.sha256(fh.read().replace(bytes([13, 10]), bytes([10]))).hexdigest()
+
+
 def load(path):
     with io.open(path, encoding='utf-8') as fh:
         return json.load(fh)
@@ -124,7 +136,7 @@ def main():
             'png': 'public/assets/game/atlases/drywash.png',
             'json': 'public/assets/game/atlases/drywash.json',
             'png_sha256': sha(os.path.join(ATLAS, 'drywash.png')),
-            'json_sha256': sha(os.path.join(ATLAS, 'drywash.json')),
+            'json_sha256_lf': sha_text(os.path.join(ATLAS, 'drywash.json')),
         },
         'qa': {
             'score': 4,

@@ -202,7 +202,11 @@ test('the ground is generated art with its provenance, not a script that draws',
     .update(readFileSync(new URL(rel, root))).digest('hex');
   assert.equal(sha(record.atlas.png), record.atlas.png_sha256,
     'drywash.png is not the atlas the manifest was written for — rerun the chain');
-  assert.equal(sha(record.atlas.json), record.atlas.json_sha256,
+  // The JSON by its text, line endings aside: it is CRLF in a Windows
+  // checkout and LF everywhere else, and both are the same atlas.
+  const lf = Buffer.from(readFileSync(new URL(record.atlas.json, root), 'utf8')
+    .split(String.fromCharCode(13)).join(''), 'utf8');
+  assert.equal(createHash('sha256').update(lf).digest('hex'), record.atlas.json_sha256_lf,
     'drywash.json is not the atlas the manifest was written for');
 
   // Every tile names the generation it was cut from, and that

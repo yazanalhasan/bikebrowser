@@ -21,7 +21,7 @@
     "png": "public/assets/game/atlases/drywash.png",
     "json": "public/assets/game/atlases/drywash.json",
     "png_sha256": "78b7647b34159e6bbd593ed69ecab0b1c740e1481da8f9fac150b406bca65c5e",
-    "json_sha256": "c95028934fa5620b6da917dc20c4566fa1f978ee4f61d036fbbea4b075a408ec"
+    "json_sha256_lf": "bc4d2f16e7327f0e5ecd88a50dc691b7424a00d217986943c1ae4a4e985b11ec"
   },
   "qa": {
     "score": 4,
