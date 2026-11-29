@@ -33,3 +33,7 @@ public/build-info.json
 BikeBrowserWorld/
 public/godot/
 tmp/
+
+# Python bytecode from the art scripts.
+__pycache__/
+*.pyc
