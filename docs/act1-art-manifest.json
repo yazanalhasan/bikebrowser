@@ -409,12 +409,27 @@
       "replaces": "🔄 Food Chain",
       "scenes": "SaltRiver",
       "size": [
-        64,
-        54
+        72,
+        56
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_sprite.py",
+        "seed": 92002,
+        "seeds_tried": [
+          92001,
+          92002,
+          92003
+        ],
+        "sha256_16": "8b5fa398cce17731",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_030000_cut_sprites",
+        "reference_use": "own shipped art only: each input image is the project's own sprite. No owner photo or outside image.",
+        "what": "the tray's right-hand rim closes round its corner and the tweezers are whole"
       }
     },
     {
@@ -2119,8 +2134,8 @@
       "replaces": "🐟",
       "scenes": "SaltRiver",
       "size": [
-        40,
-        16
+        45,
+        18
       ],
       "provenance": {
         "tool": "COMFYUI",
@@ -2143,7 +2158,28 @@
         "score": 4,
         "notes": "single fish isolated from multi-fish output (strict largest component)"
       },
-      "facing": "left"
+      "facing": "left",
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_sprite.py",
+        "seed": 92005,
+        "seeds_tried": [
+          92001,
+          92002,
+          92003,
+          92004,
+          92005,
+          92006,
+          92007,
+          92008,
+          92009
+        ],
+        "sha256_16": "743e692bd7452797",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_030000_cut_sprites",
+        "reference_use": "own shipped art only: each input image is the project's own sprite. No owner photo or outside image.",
+        "what": "the tail fin is closed with its outline and two fork tips instead of ending on the image edge; eight seeds tried, the others grew a second fin or debris"
+      }
     },
     {
       "slot": "fishing_spot",
@@ -3459,12 +3495,27 @@
       "replaces": "📦",
       "scenes": "DesertTrail",
       "size": [
-        64,
-        57
+        71,
+        63
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_sprite.py",
+        "seed": 92003,
+        "seeds_tried": [
+          92001,
+          92002,
+          92003
+        ],
+        "sha256_16": "bfa93107444e0ebd",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_030000_cut_sprites",
+        "reference_use": "own shipped art only: each input image is the project's own sprite. No owner photo or outside image.",
+        "what": "the left side and the bottom of the crate, which the image edge cut off; the left edge is a little ragged. 66 magenta key pixels between the slats set to the sprite's darkest colour"
       }
     },
     {
