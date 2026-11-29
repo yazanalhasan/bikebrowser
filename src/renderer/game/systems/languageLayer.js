@@ -1,5 +1,6 @@
 /**
- * Language interaction layer — Act 1 Arabic cards.
+ * Language interaction layer — Act 1 Arabic cards, Mariam's approved
+ * lines, and the approved neighbourhood-Spanish street words.
  *
  * Primitive declarations (arc.md §8.1):
  * - Consults: none (no biome, no terrain). Reads canonical vocabulary rows
@@ -17,15 +18,29 @@
  *
  * Single source of truth. Script, transliteration and English gloss are
  * read from the `ar_*` rows in `data/languages.js` — this module keeps no
- * copy of any word. Only the English teaching prose (`lesson`) is authored
- * here, and Mariam's spoken line is the MSA word itself plus that English
- * caption. Adding a term means adding a row there and an entry below.
+ * copy of any Arabic word. Mariam's spoken line is the MSA word itself
+ * plus an English caption, and every English sentence she says is copied
+ * word for word from her approved brief.
+ *
+ * Approved briefs (Dr. Yazan Al-Hasan, 2026-11-29; both in the handoff
+ * folder, bikebrowser-overnight-20261129):
+ * - `mariam-brief-v2-approved.md`, 10:27 AM MST: who Mariam is and her
+ *   six Act 1 lines. She is a first-generation American, born and raised
+ *   on Zuzu's street, with a mixed Levantine family. English is her
+ *   everyday language; Act 1 Arabic is Modern Standard.
+ * - `spanish-neighbourhood-addendum-v1-approved.md`, 10:31 AM MST: seven
+ *   everyday street words. Neighbourhood speech, not Mariam's family
+ *   language and not a second teaching deck.
  *
  * Scope limits still in force — do NOT extend without owner sign-off:
- * - Only these three terms (hello / water / repair). The wider 21-term
- *   starter deck is not approved for Act 1.
- * - No Spanish cards, and no Indigenous or religious content.
+ * - Only three taught Arabic terms (hello / water / repair). The wider
+ *   21-term starter deck is not approved for Act 1.
+ * - Spanish is the seven words in STREET_SPANISH and nothing more. They
+ *   are not cards: nothing is recorded as practised, and no other named
+ *   character says them. Lina does not introduce or repeat one.
+ * - No Indigenous, religious or political content.
  * - No `cultural:` knowledge ids are marked from here.
+ * - Nothing here is Act 2: no region data, map, scene or dialect line.
  *
  * No scene imports.
  */
@@ -33,31 +48,148 @@
 import { getVocabItem } from '../data/languages.js';
 
 /**
- * The Act 1 deck: a canonical vocabulary id plus the English teaching prose
- * for it. Everything else on a card is derived from `data/languages.js`.
+ * The Act 1 deck: a canonical vocabulary id plus Mariam's approved English
+ * line for it (lines 1 to 3 of her brief, word for word). Everything else
+ * on a card is derived from `data/languages.js`.
  */
 const ACT1_DECK = [
   {
+    // Approved line 1, greeting.
     id: 'ar_hello',
     mentor: 'mariam',
-    lesson: 'A greeting is the first word you trade with a neighbor.',
+    caption: 'Marhaba means hello. I grew up on this street. My family still says it at the door, so I do too.',
   },
   {
+    // Approved line 2, water.
     id: 'ar_water',
     mentor: 'mariam',
-    lesson: 'The word to know before a desert walk.',
+    caption: "Maa' means water. Here in the Sonoran, and in the dry land my family talks about, this is the word you learn first.",
   },
   {
+    // Approved line 3, repair.
     id: 'ar_fix',
     mentor: 'mariam',
-    lesson: 'The word for making something work again.',
+    caption: 'Islaah means to fix something so it works again. A bike, a gate, a loose chain — same idea.',
   },
 ];
+
+/**
+ * Mariam's three approved English lines (4, 5 and 6 in her brief). She
+ * says them only after all three words have been taught. They are
+ * foreshadowing, not vocabulary: nothing is recorded as practised, and
+ * line 5 opens no travel.
+ */
+export const MARIAM_LINES = Object.freeze([
+  Object.freeze({
+    id: 'identity',
+    text: "I was born here. My family's stories come from the Levant, on the eastern Mediterranean. Two dry lands, a lot of the same problems: heat, shade, and enough water to keep going.",
+  }),
+  Object.freeze({
+    id: 'world_map',
+    text: "When your bike is ready for a bigger map, I can help you find that place. For now, this street is home — and you've already started the language they use there.",
+  }),
+  Object.freeze({
+    id: 'plant_parallel',
+    text: 'This desert saves water in its leaves. My grandmother talks about olive trees and a sour red spice called sumac the same way. Different plants, same idea.',
+  }),
+]);
+
+/**
+ * The approved neighbourhood-Spanish street words: the word, a
+ * kid-friendly pronunciation, and the English meaning, always shown
+ * together. This is the whole approved list.
+ */
+export const STREET_SPANISH = Object.freeze([
+  Object.freeze({ id: 'es_hola', word: 'Hola', pronunciation: 'OH-lah', meaning: 'hello' }),
+  Object.freeze({ id: 'es_gracias', word: 'Gracias', pronunciation: 'GRAH-syahs', meaning: 'thank you' }),
+  Object.freeze({ id: 'es_por_favor', word: 'Por favor', pronunciation: 'por fah-VOR', meaning: 'please' }),
+  Object.freeze({ id: 'es_agua', word: 'Agua', pronunciation: 'AH-gwah', meaning: 'water' }),
+  Object.freeze({ id: 'es_sombra', word: 'Sombra', pronunciation: 'SOHM-brah', meaning: 'shade' }),
+  Object.freeze({ id: 'es_bici', word: 'Bici', pronunciation: 'BEE-see', meaning: 'bike' }),
+  Object.freeze({ id: 'es_adios', word: 'Adiós', pronunciation: 'ah-DYOHS', meaning: 'goodbye' }),
+]);
+
+/**
+ * The street words Mariam offers. The addendum allows her "one or two";
+ * these are the two. The other five are approved for ambient use and are
+ * not spoken by anyone yet.
+ */
+export const MARIAM_STREET_WORDS = Object.freeze(['es_hola', 'es_sombra']);
+
+/** Look up one approved street word. */
+export function getStreetWord(id) {
+  return STREET_SPANISH.find((w) => w.id === id) || null;
+}
+
+/**
+ * What Mariam says about a street word: the word, how to say it, and what
+ * it means. She presents it as a word people use on this street, never as
+ * her own family's language.
+ */
+export function getStreetWordLine(id) {
+  const w = getStreetWord(id);
+  if (!w) return null;
+  return {
+    word: w.word,
+    pronunciation: w.pronunciation,
+    caption: `${w.word} means ${w.meaning}. It is a word people use on this street.`,
+  };
+}
+
+/**
+ * Mariam's turns once the three words are taught, in order, then round
+ * again: her three English lines, then her two street words with the
+ * Arabic refreshers between and after them.
+ */
+const MARIAM_ROUND = Object.freeze([
+  { kind: 'line', id: 'identity' },
+  { kind: 'line', id: 'world_map' },
+  { kind: 'line', id: 'plant_parallel' },
+  { kind: 'street', id: 'es_hola' },
+  { kind: 'card', id: 'ar_hello' },
+  { kind: 'street', id: 'es_sombra' },
+  { kind: 'card', id: 'ar_water' },
+  { kind: 'card', id: 'ar_fix' },
+]);
+
+/**
+ * What Mariam does on the next talk.
+ *
+ * Until each of the three words has been practised she teaches the next
+ * one, in order (hello, water, repair), and nothing else. After that she
+ * goes round MARIAM_ROUND, one turn per talk.
+ *
+ * @returns {{kind:'card'|'line'|'street', id:string, teaching:boolean}}
+ */
+export function nextMariamTurn(state) {
+  const practice = state?.languagePractice || {};
+  const untaught = LANGUAGE_CARDS.find((card) => !practice[card.id]?.practiced);
+  if (untaught) return { kind: 'card', id: untaught.id, teaching: true };
+  const n = Math.max(0, Math.floor(state?.mentorTalk?.mariam || 0));
+  return { ...MARIAM_ROUND[n % MARIAM_ROUND.length], teaching: false };
+}
+
+/** Count one talk with Mariam after the deck, so the next one moves on. */
+export function advanceMariamRound(state) {
+  const talk = { ...(state?.mentorTalk || {}) };
+  talk.mariam = Math.max(0, Math.floor(talk.mariam || 0)) + 1;
+  return { ...state, mentorTalk: talk };
+}
 
 /** Sentence-case a transliteration so it can open a spoken line. */
 function openingForm(transliteration) {
   if (!transliteration) return '';
   return transliteration.charAt(0).toUpperCase() + transliteration.slice(1);
+}
+
+/** The approved caption, refused if it does not open with the row's word. */
+function captionFor(entry, spoken) {
+  if (!entry.caption.startsWith(`${spoken} means `)) {
+    throw new Error(
+      `languageLayer: the caption for "${entry.id}" must open with "${spoken} means"`,
+    );
+  }
+  return entry.caption;
 }
 
 /**
@@ -83,12 +215,12 @@ function buildCard(entry) {
     english: row.englishGloss,
     script: row.script,
     transliteration: row.transliteration,
-    // Mariam says the word itself, then its English caption — the whole of
-    // what the MSA decision sanctions her saying.
+    // Mariam says the word itself, then her approved English line for it.
+    // That line opens with the word as it is written in the row, so the
+    // caption cannot drift from the vocabulary (checked at build time).
     spokenScript: row.script,
     spokenTransliteration: spoken,
-    caption: `${spoken} means ${row.englishGloss}. ${entry.lesson}`,
-    lesson: entry.lesson,
+    caption: captionFor(entry, spoken),
     mentor: entry.mentor,
   };
 }

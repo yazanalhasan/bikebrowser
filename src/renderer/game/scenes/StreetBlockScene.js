@@ -38,9 +38,12 @@ import { createWorldLabel } from '../../../game/ui/WorldLabel.js';
 import { createInteractionMarker } from '../../../game/ui/InteractionMarker.js';
 import { createGarageLeftSignPlaceholder } from '../../../game/art/placeholderFactories.js';
 import {
-  LANGUAGE_CARDS,
+  MARIAM_LINES,
   practiceLanguageTerm,
   getMentorLine,
+  getStreetWordLine,
+  nextMariamTurn,
+  advanceMariamRound,
 } from '../systems/languageLayer.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { hasArt } from '../../../game/assets/act1Art.js';
@@ -253,7 +256,9 @@ export default class StreetBlockScene extends LocalSceneBase {
     // === MARIAM NPC (Act 1 Arabic mentor) ===
     // A grown-up neighbor in her own front yard, same placement pattern as
     // Mrs. Ramirez. She is a mentor, not a quest-giver: talking to her
-    // teaches one of the three briefed Arabic words and nothing else.
+    // teaches the three briefed Arabic words in order, and after that she
+    // says her approved lines. She starts no quest, hands out nothing and
+    // opens no travel.
     this.addNpc({
       id: 'mariam',
       name: 'Mariam',
@@ -828,42 +833,60 @@ export default class StreetBlockScene extends LocalSceneBase {
   // ── Mariam: Arabic mentor ────────────────────────────────────────────────────
 
   /**
-   * Teach the next of Mariam's three briefed words.
+   * Mariam's next turn.
    *
    * Order is fixed (hello, then water, then repair) and each word is taught
    * until the child has practised it, so she never races ahead. Once all
-   * three are known she greets and offers a refresher. Content comes from
-   * `systems/languageLayer.js`, which derives every word from the canonical
-   * `ar_*` rows in `data/languages.js` — this method must not author Arabic
-   * of its own.
+   * three are known she goes round her approved lines: who she is, the
+   * bigger map (no travel opens), the plant parallel, two street words in
+   * Spanish, and the three Arabic words again as refreshers.
+   *
+   * Every word and sentence comes from `systems/languageLayer.js`, which
+   * reads the Arabic from `data/languages.js` and holds her approved
+   * English and the approved street words. This method must not author a
+   * line of its own.
    * @private
    */
   _handleMariamInteract() {
     let state = this.registry.get('gameState') || {};
     const audioMgr = this.registry.get('audioManager');
 
-    const practice = state.languagePractice || {};
-    const next = LANGUAGE_CARDS.find((card) => !practice[card.id]?.practiced)
-      || LANGUAGE_CARDS[(Object.values(practice).reduce((n, r) => n + (r.practiced || 0), 0))
-        % LANGUAGE_CARDS.length];
+    const turn = nextMariamTurn(state);
+    let text = null;
+    if (turn.kind === 'card') {
+      const result = practiceLanguageTerm(state, turn.id);
+      if (!result.ok) return;
+      state = result.state;
+      const line = getMentorLine(turn.id);
+      // Script first, then the kid transliteration, then the English
+      // caption — rank 1 never hides the script.
+      text = `${line.script}
+${line.transliteration}
 
-    const result = practiceLanguageTerm(state, next.id);
-    if (!result.ok) return;
+${line.caption}`;
+    } else if (turn.kind === 'street') {
+      const line = getStreetWordLine(turn.id);
+      if (!line) return;
+      // The same shape as an Arabic word: the word, how to say it, then
+      // what it means. Nothing is recorded as practised: these are words
+      // heard on the street, not a second deck.
+      text = `${line.word}
+${line.pronunciation}
 
-    state = result.state;
+${line.caption}`;
+    } else {
+      text = MARIAM_LINES.find((l) => l.id === turn.id)?.text || null;
+      if (!text) return;
+    }
+    if (!turn.teaching) state = advanceMariamRound(state);
+
     this.registry.set('gameState', state);
     saveGame(state);
     audioMgr?.playSfx?.('interaction_ping');
 
-    const line = getMentorLine(next.id);
     this.registry.set('dialogEvent', {
       speaker: 'Mariam',
-      // Script first, then the kid transliteration, then the English
-      // caption — rank 1 never hides the script.
-      text: `${line.script}
-${line.transliteration}
-
-${line.caption}`,
+      text,
       choices: null,
       step: null,
     });

@@ -140,14 +140,14 @@ test('Lina repeats the card word from languages.js, never a hard-coded one', () 
     seen.add(line.id);
   }
   assert.ok(seen.size >= 2, 'she should rotate through the words she has heard');
-  // No colloquial fill and no unapproved Spanish anywhere in her lines.
+  // No colloquial fill and no Spanish anywhere in her lines.
   const allText = JSON.stringify(COMPANIONS.lina.lines);
   for (const withdrawn of ['mar7aba', 'mayy', 'salli7', 'Vamos']) {
     assert.doesNotMatch(allText, new RegExp(withdrawn, 'i'), `${withdrawn} must be gone`);
   }
 });
 
-test('Lina greets in English - the Spanish brief is not approved', () => {
+test('Lina greets in English - the street-words addendum gives her no Spanish', () => {
   const greet = pickCompanionLine(COMPANIONS.lina, {});
   assert.equal(greet.id, 'lina_greet');
   assert.doesNotMatch(greet.text, /[¡¿]/, 'no Spanish punctuation');
@@ -168,7 +168,8 @@ test('the three Act 1 cards are Arabic-slotted and name Mariam as mentor', () =>
 
 test('the scope limit holds: exactly three cards, no Spanish track', () => {
   // Act 1 teaches only hello / water / repair. The wider 21-term starter
-  // deck, and any Spanish cards, need a further owner sign-off.
+  // deck needs a further owner sign-off, and the approved Spanish street
+  // words are not cards (see tests/mariam-approved-lines.test.mjs).
   assert.equal(LANGUAGE_CARDS.length, 3);
   assert.equal(LANGUAGE_CARDS.some((c) => c.languageSlot === 'es'), false);
 });
