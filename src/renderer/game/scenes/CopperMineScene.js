@@ -12,6 +12,7 @@ import QUESTS from '../data/quests.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
+import { groundDepth } from '../../../game/assets/act1Art.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 
@@ -115,9 +116,27 @@ export default class CopperMineScene extends BaseSubScene {
     }
 
     // ── Rubble piles (collision + decoration) ──
+    //
+    // These were four INVISIBLE walls. The loop drew `r.s` as text and
+    // the layout entries have no `s`, so `add.text` rendered nothing
+    // while `addWall` left a 35x25 static body at each spot — and
+    // walking right from the Surface Copper, Zuzu stopped dead at
+    // x=315 against a rock that was not there (owner bug t96u).
+    //
+    // Painted boulders now, with a collider fitted to what is drawn
+    // and sitting at its base, so the body is where the rock looks.
     for (const r of this.layout.rubble) {
-      this.add.text(r.x, r.y, r.s, { fontSize: '28px' }).setOrigin(0.5);
-      this.addWall(r.x, r.y, 35, 25);
+      const rock = this.addProp(ART.rock_boulder, r.x, r.y, {
+        maxPx: 48, depth: groundDepth(r.y),
+      });
+      // The collider sits INSIDE the rock, not below it. A prop with
+      // the 'ground' anchor is drawn above its y — its feet are ON
+      // that line — so a body at y+8 hung in the air under the
+      // boulder, which is the same "stops where nothing is" bug in a
+      // smaller size. The sweep in no-invisible-walls.spec caught it.
+      const width = rock ? Math.round(rock.displayWidth * 0.7) : 34;
+      const height = rock ? Math.max(12, Math.round(rock.displayHeight * 0.35)) : 14;
+      this.addWall(r.x, r.y - Math.round(height / 2), width, height);
     }
 
     // ── Mine cart (decoration) ──
