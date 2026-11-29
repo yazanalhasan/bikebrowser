@@ -16,6 +16,7 @@ import Phaser from 'phaser';
 
 import LocalSceneBase from './LocalSceneBase.js';
 import { saveGame } from '../systems/saveSystem.js';
+import { claimGarageWelcome } from '../systems/garageWelcome.js';
 import QUESTS from '../data/quests.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
@@ -941,17 +942,20 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     }
 
     // === ONBOARDING ===
-    if (!state.hasSeenOnboarding) {
+    // Said once. The flag is claimed and saved here, before the line is
+    // shown: it used to be written inside the timer, which left 600 ms in
+    // which the garage could decide to welcome the child again (see
+    // systems/garageWelcome.js).
+    const welcomed = claimGarageWelcome(this.registry.get('gameState'));
+    if (welcomed) {
+      this.registry.set('gameState', welcomed);
+      saveGame(welcomed);
       this.time.delayedCall(600, () => {
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
           text: "Welcome to my garage! \n\nI'm Zuzu, and I love fixing bikes!\n\nLook around — there's my workbench, my toolkit, and my bike on the rack.\n\nPress E or tap to interact with things.\n\nHead outside through the door at the bottom to explore!",
           choices: null, step: null,
         });
-        const s = this.registry.get('gameState');
-        const updated = { ...s, hasSeenOnboarding: true };
-        this.registry.set('gameState', updated);
-        saveGame(updated);
       });
     }
   }
