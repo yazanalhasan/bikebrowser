@@ -1200,11 +1200,21 @@
       "replaces": "vector placeholder",
       "size": [
         128,
-        128
+        134
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_plant.py",
+        "seed": 91001,
+        "sha256_16": "721dbee11f263cb8",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
+        "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
+        "what": "the side cut is gone and the base sits on soil; the under-edge is still fairly straight (20 px) because the rosette itself is wide and flat"
       }
     },
     {
@@ -1218,11 +1228,21 @@
       "replaces": "vector placeholder",
       "size": [
         128,
-        128
+        134
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_plant.py",
+        "seed": 91001,
+        "sha256_16": "1c16616464f26150",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
+        "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
+        "what": "rounds off into the ground"
       }
     },
     {
@@ -1340,11 +1360,21 @@
       "replaces": "vector placeholder",
       "size": [
         128,
-        128
+        139
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_plant.py",
+        "seed": 91001,
+        "sha256_16": "634524283802e155",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
+        "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
+        "what": "stems end in a clump of soil and pebbles"
       }
     },
     {
@@ -1444,11 +1474,21 @@
       "replaces": "vector placeholder",
       "size": [
         128,
-        128
+        134
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_plant.py",
+        "seed": 91001,
+        "sha256_16": "1030b0e9ce049694",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
+        "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
+        "what": "sits on soil; a 33 px straight stretch remains under the middle of the bush"
       }
     },
     {
@@ -1530,11 +1570,21 @@
       "replaces": "vector placeholder",
       "size": [
         128,
-        128
+        140
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_plant.py",
+        "seed": 91001,
+        "sha256_16": "2d31ad515b6fb1c6",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
+        "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
+        "what": "roots where the trunk was sawn off; the canopy is still cut flat down its LEFT side, which this pass did not address"
       }
     },
     {
@@ -1824,11 +1874,21 @@
       "replaces": "vector placeholder",
       "size": [
         128,
-        128
+        135
       ],
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outpaint": {
+        "date": "2026-11-28",
+        "script": "scripts/art/outpaint_plant.py",
+        "seed": 91001,
+        "sha256_16": "a9bddf014ff8db0e",
+        "gpu_used": 0,
+        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_001500_plant_bases",
+        "reference_use": "own shipped art only: each input image is the project's own plant sprite. No owner photo or outside image.",
+        "what": "the dry skirt rounds off"
       }
     },
     {
