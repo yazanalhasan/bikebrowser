@@ -36,16 +36,11 @@ const root = new URL('../', import.meta.url);
 /**
  * Magenta fringe still on a sprite edge. Zero.
  *
- * It was 203, then 1 — a single pixel with no non-magenta neighbour
- * to borrow a colour from. That last one went when the rule learned
- * to tell a HALO (a lone keyed pixel on an edge) from a drawn blob
- * (a coloured pixel with coloured neighbours), which it had to learn
- * anyway for the lavender's flowers and the backdrop's violet ridge.
+ * It was 203. A keyed pixel touching transparency is residue unless a
+ * mask names it as a flower (FLOWER_MASKS, below) - there is no
+ * longer a rule that forgives one for having keyed neighbours.
  */
 const KNOWN_FRINGE = 0;
-
-/** Bright keyed edge pixels the halo rule lets through; see the test. */
-const THICK_BRIGHT = 1;
 
 function pngFiles(dir, out = []) {
   for (const name of readdirSync(new URL(dir, root))) {
@@ -123,9 +118,7 @@ const LAVENDER_FRAME = {
   json: 'public/assets/game/atlases/neighborhood.json',
   frame: 'plant_desert_lavender_01',
 };
-
-/** Violet edge pixels inside that frame, 2026-11-28. */
-const LAVENDER_EDGE_VIOLET = 12;
+const LAVENDER_ECOLOGY = 'public/assets/ecology/plants/desert_lavender.png';
 
 function lavenderRect() {
   const meta = JSON.parse(
@@ -137,27 +130,62 @@ function lavenderRect() {
   return frames[LAVENDER_FRAME.frame].frame;
 }
 
+/**
+ * Violet that is the drawing, named pixel by pixel.
+ *
+ * Review of 51c6d36, item 6: "revert `if (violetNeighbours > 2)
+ * continue;` and pin real flowers with an explicit allow-mask." The
+ * rule used to forgive any keyed edge pixel with keyed neighbours, on
+ * the theory that a blob is drawn and a lone pixel is a halo - which
+ * also forgave a fringe two pixels thick, anywhere. And the lavender's
+ * whole atlas frame was skipped.
+ *
+ * Now nothing is forgiven by shape. A keyed edge pixel passes only if
+ * a mask says, for that file and that pixel, "this is a flower". The
+ * masks are written by scripts/art/comfy_lavender.py with the art
+ * (violet pixels in clusters of three or more) and their sizes are
+ * pinned below, so a mask cannot quietly grow to cover residue.
+ *
+ * The crystal cluster is allowed whole: it is a purple crystal, and
+ * docs/purple-edge-audit.json marks it deliberate.
+ */
+const FLOWER_MASKS = {
+  [LAVENDER_ECOLOGY]: { mask: 'tests/fixtures/lavender-flowers-ecology.png', pixels: 506 },
+  [LAVENDER_FRAME.png]: { mask: 'tests/fixtures/lavender-flowers-atlas.png', pixels: 105, frame: true },
+};
+const WHOLLY_PURPLE = ['public/assets/game/act1/items/crystal_cluster.png'];
+
+function flowerMask(rel) {
+  const spec = FLOWER_MASKS[rel];
+  if (!spec) return null;
+  const mask = PNG.sync.read(readFileSync(new URL(spec.mask, root)));
+  const off = spec.frame ? lavenderRect() : { x: 0, y: 0 };
+  return (x, y) => {
+    const mx = x - off.x; const my = y - off.y;
+    if (mx < 0 || my < 0 || mx >= mask.width || my >= mask.height) return false;
+    return mask.data[(my * mask.width + mx) * 4] > 127;
+  };
+}
+
 test('no magenta fringe survives on any sprite edge', () => {
   const files = [
     ...pngFiles('public/assets/game/atlases/'),
     ...pngFiles('public/assets/game/act1/'),
-  ].filter((rel) => !BACKDROP.test(rel));
+    LAVENDER_ECOLOGY,
+  ].filter((rel) => !BACKDROP.test(rel) && !WHOLLY_PURPLE.includes(rel));
   assert.ok(files.length > 50, `only ${files.length} png files found to check`);
 
   const offenders = [];
   let fringe = 0;
-  let thick = 0;
-  const skip = lavenderRect();
   for (const rel of files) {
     const img = PNG.sync.read(readFileSync(new URL(rel, root)));
     const { width: w, height: h, data } = img;
     const at = (x, y) => (y * w + x) * 4;
-    const exempt = rel === LAVENDER_FRAME.png;
+    const flower = flowerMask(rel);
     let here = 0;
     for (let y = 0; y < h; y += 1) {
       for (let x = 0; x < w; x += 1) {
-        if (exempt && x >= skip.x && x < skip.x + skip.w
-          && y >= skip.y && y < skip.y + skip.h) continue;
+        if (flower && flower(x, y)) continue;
         const i = at(x, y);
         if (data[i + 3] <= 20) continue;
         if (!isKeyish(data[i], data[i + 1], data[i + 2])) continue;
@@ -170,24 +198,6 @@ test('no magenta fringe survives on any sprite edge', () => {
           if (data[at(nx, ny) + 3] <= 20) { touchesGap = true; break; }
         }
         if (!touchesGap) continue;
-        // Key residue is a HALO: a thin line of the keyed colour
-        // around a subject that is not itself that colour. A violet
-        // pixel surrounded by violet is a drawn violet thing — the
-        // lavender's flower clusters reach the edge of their
-        // silhouette, and so does the shadow side of a mountain.
-        // Counting those as residue would have had the rule asking
-        // for the art to be repainted.
-        let violetNeighbours = 0;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1],
-          [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-          const j = at(nx, ny);
-          if (data[j + 3] <= 20) continue;
-          if (isKeyish(data[j], data[j + 1], data[j + 2])) violetNeighbours += 1;
-        }
-        if (violetNeighbours > 2) { thick += 1; continue; }
         here += 1;
       }
     }
@@ -202,17 +212,6 @@ test('no magenta fringe survives on any sprite edge', () => {
     assert.fail(`${fringe} fringe pixels now — lower KNOWN_FRINGE to hold it`);
   }
 
-  // The halo rule above lets a keyed pixel go when more than two of
-  // its neighbours are keyed too, which is what tells a drawn violet
-  // blob from a one-pixel halo. The review of 838f1fe pointed out the
-  // cost: a fringe two pixels thick is also "a keyed pixel with keyed
-  // neighbours", and walks straight through. So those are counted
-  // here rather than forgiven - there is THICK_BRIGHT of them today
-  // (the crystal's own edge), and a thick fringe arriving on new art
-  // moves the number.
-  assert.equal(thick, THICK_BRIGHT,
-    `${thick} bright keyed edge pixels with keyed neighbours (was ${THICK_BRIGHT}) — `
-    + 'a thick magenta fringe arrived, or one was cleaned and the pin should drop');
 });
 
 /**
@@ -407,24 +406,23 @@ test("the bike's purple spokes stay purple", () => {
     + 'something repainted them, and the owner asked for them to stay');
 });
 
-test("the lavender's flowers are violet, and no more than that", () => {
-  const rect = lavenderRect();
-  const img = PNG.sync.read(readFileSync(new URL(LAVENDER_FRAME.png, root)));
-  const { width: w, data } = img;
-  const at = (x, y) => (y * w + x) * 4;
-  let edge = 0;
-  for (let y = rect.y; y < rect.y + rect.h; y += 1) {
-    for (let x = rect.x; x < rect.x + rect.w; x += 1) {
-      const i = at(x, y);
-      if (data[i + 3] <= 20) continue;
-      if (!isKeyish(data[i], data[i + 1], data[i + 2])) continue;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const j = at(x + dx, y + dy);
-        if (data[j + 3] <= 20) { edge += 1; break; }
+test('each flower mask covers flowers and nothing else, and is the size it was made', () => {
+  for (const [rel, spec] of Object.entries(FLOWER_MASKS)) {
+    const mask = PNG.sync.read(readFileSync(new URL(spec.mask, root)));
+    const img = PNG.sync.read(readFileSync(new URL(rel, root)));
+    const off = spec.frame ? lavenderRect() : { x: 0, y: 0 };
+    let on = 0; let notViolet = 0; let opaque = 0;
+    for (let y = 0; y < mask.height; y += 1) {
+      for (let x = 0; x < mask.width; x += 1) {
+        const i = ((y + off.y) * img.width + (x + off.x)) * 4;
+        if (img.data[i + 3] > 20) opaque += 1;
+        if (mask.data[(y * mask.width + x) * 4] <= 127) continue;
+        on += 1;
+        if (img.data[i + 3] <= 20 || !isKeyish(img.data[i], img.data[i + 1], img.data[i + 2])) notViolet += 1;
       }
     }
+    assert.equal(notViolet, 0, `${spec.mask} allows ${notViolet} pixels that are not violet in the art`);
+    assert.equal(on, spec.pixels, `${spec.mask} allows ${on} pixels; it was made with ${spec.pixels}`);
+    assert.ok(on < opaque * 0.25, `${spec.mask} covers ${on} of ${opaque} px of the bush: that is not "the flowers"`);
   }
-  assert.ok(edge <= LAVENDER_EDGE_VIOLET,
-    `${edge} violet edge pixels in the lavender frame, up from `
-    + `${LAVENDER_EDGE_VIOLET} — something other than the flowers is violet`);
 });

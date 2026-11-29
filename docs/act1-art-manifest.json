@@ -1583,19 +1583,216 @@
     {
       "slot": "ecology_desert_lavender",
       "target_repo_path": "public/assets/ecology/plants/desert_lavender.png",
-      "origin": "authored",
-      "source": "scripts/art/author_lavender.py",
-      "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/desert_lavender.png",
+      "origin": "generated",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_060000_desert_lavender",
       "kind": "ecology_sprite",
-      "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "the blurred upscale whose base was cut flat and whose violet flowers floated loose around the bush",
+      "replaces": "the authored fan of stems the owner rejected (2026-11-28), which had replaced a blurred upscale",
       "size": [
         128,
         128
       ],
       "qa": {
         "score": 4,
-        "notes": "authored by scripts/art/author_lavender.py after four SDXL attempts drew a potted houseplant, a ball of teal rosettes, a tree and a succulent ball; every attempt is logged in C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_154705_desert_lavender"
+        "notes": "a wide dense mound of silvery sage foliage with violet flower spikes all over it, on a dark patch of soil. The foliage came out teal and is graded to silver-green; flowers lifted 18% in brightness"
+      },
+      "provenance": {
+        "tool": "COMFYUI",
+        "host": "i9 C:\\AI\\ComfyUI 0.22.0",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.55
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_lavender.py",
+        "prompt": "pixel art game sprite of one russian sage shrub in full bloom, a wide rounded mound, pale silver grey-green leaves, (the whole bush studded with many bright violet purple flower clusters:1.5), (purple flowers all over:1.3), silver and violet, side view, the bush sits directly on bare ground, bright clear colours, the whole bush visible in the middle of the image with empty space all around it, plain flat pale sand coloured background, dark outline",
+        "negative": "pot, potted plant, planter, vase, basket, tree, trunk, bare stems, sparse, tall grass, lavender field, rows, landscape, horizon, sky, second plant, rocks, person, text, border, frame, cropped, cut off, dull, grey flowers, pink, magenta, photo, realistic, blurry, watermark",
+        "seed": 94041,
+        "variant": "bloom",
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "init_image": null,
+        "resolution": "1024x1024",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_060000_desert_lavender",
+        "reference_use": "description-only: the owner supplied one photo of the plant; it was looked at and described in the prompt in words. The photo was not given to any model, traced, sampled or copied",
+        "gpu_used": 0,
+        "decision": "owner 2026-11-28: the authored version is rejected; redo it from my photo: a dense silvery-green dome with many violet clusters and brighter colours",
+        "rejected": [
+          {
+            "file": "lavender_94001_raw.png",
+            "seed": 94001,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94002_raw.png",
+            "seed": 94002,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94003_raw.png",
+            "seed": 94003,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94004_raw.png",
+            "seed": 94004,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94005_raw.png",
+            "seed": 94005,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94006_raw.png",
+            "seed": 94006,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94007_raw.png",
+            "seed": 94007,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94008_raw.png",
+            "seed": 94008,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94011_raw.png",
+            "seed": 94011,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94012_raw.png",
+            "seed": 94012,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94013_raw.png",
+            "seed": 94013,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94014_raw.png",
+            "seed": 94014,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94021_raw.png",
+            "seed": 94021,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94022_raw.png",
+            "seed": 94022,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94023_raw.png",
+            "seed": 94023,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94024_raw.png",
+            "seed": 94024,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94031_raw.png",
+            "seed": 94031,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94032_raw.png",
+            "seed": 94032,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94033_raw.png",
+            "seed": 94033,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94034_raw.png",
+            "seed": 94034,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94042_raw.png",
+            "seed": 94042,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94043_raw.png",
+            "seed": 94043,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94044_raw.png",
+            "seed": 94044,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94045_raw.png",
+            "seed": 94045,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94046_raw.png",
+            "seed": 94046,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94047_raw.png",
+            "seed": 94047,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94048_raw.png",
+            "seed": 94048,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          }
+        ],
+        "post": "scripts/art/comfy_lavender.py: sand ground keyed by flood from the border and its shadow dropped, 8x nearest downscale, foliage graded from teal to silver-green and lifted, flowers lifted, 32 colours, stray violet pixels (clusters under 3) given a leaf colour",
+        "sha256_16": "2dc6f83709b322d4",
+        "flower_mask": "tests/fixtures/lavender-flowers-ecology.png"
       }
     },
     {
@@ -4213,19 +4410,217 @@
     {
       "slot": "plant_desert_lavender_01",
       "target_repo_path": "public/assets/game/atlases/neighborhood.png#plant_desert_lavender_01",
-      "origin": "authored",
-      "source": "scripts/art/author_lavender.py",
-      "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/desert_lavender.png",
+      "origin": "generated",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_060000_desert_lavender",
       "kind": "atlas_frame",
-      "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "the blurred upscale whose base was cut flat and whose violet flowers floated loose around the bush",
+      "replaces": "the authored fan of stems the owner rejected (2026-11-28), which had replaced a blurred upscale",
       "size": [
         62,
         64
       ],
       "qa": {
         "score": 4,
-        "notes": "authored by scripts/art/author_lavender.py after four SDXL attempts drew a potted houseplant, a ball of teal rosettes, a tree and a succulent ball; every attempt is logged in C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_154705_desert_lavender"
+        "notes": "a wide dense mound of silvery sage foliage with violet flower spikes all over it, on a dark patch of soil. The foliage came out teal and is graded to silver-green; flowers lifted 18% in brightness"
+      },
+      "provenance": {
+        "tool": "COMFYUI",
+        "host": "i9 C:\\AI\\ComfyUI 0.22.0",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.55
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_lavender.py",
+        "prompt": "pixel art game sprite of one russian sage shrub in full bloom, a wide rounded mound, pale silver grey-green leaves, (the whole bush studded with many bright violet purple flower clusters:1.5), (purple flowers all over:1.3), silver and violet, side view, the bush sits directly on bare ground, bright clear colours, the whole bush visible in the middle of the image with empty space all around it, plain flat pale sand coloured background, dark outline",
+        "negative": "pot, potted plant, planter, vase, basket, tree, trunk, bare stems, sparse, tall grass, lavender field, rows, landscape, horizon, sky, second plant, rocks, person, text, border, frame, cropped, cut off, dull, grey flowers, pink, magenta, photo, realistic, blurry, watermark",
+        "seed": 94041,
+        "variant": "bloom",
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "init_image": null,
+        "resolution": "1024x1024",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_060000_desert_lavender",
+        "reference_use": "description-only: the owner supplied one photo of the plant; it was looked at and described in the prompt in words. The photo was not given to any model, traced, sampled or copied",
+        "gpu_used": 0,
+        "decision": "owner 2026-11-28: the authored version is rejected; redo it from my photo: a dense silvery-green dome with many violet clusters and brighter colours",
+        "rejected": [
+          {
+            "file": "lavender_94001_raw.png",
+            "seed": 94001,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94002_raw.png",
+            "seed": 94002,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94003_raw.png",
+            "seed": 94003,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94004_raw.png",
+            "seed": 94004,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94005_raw.png",
+            "seed": 94005,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94006_raw.png",
+            "seed": 94006,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94007_raw.png",
+            "seed": 94007,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94008_raw.png",
+            "seed": 94008,
+            "variant": "first",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94011_raw.png",
+            "seed": 94011,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94012_raw.png",
+            "seed": 94012,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94013_raw.png",
+            "seed": 94013,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94014_raw.png",
+            "seed": 94014,
+            "variant": "sage",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94021_raw.png",
+            "seed": 94021,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94022_raw.png",
+            "seed": 94022,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94023_raw.png",
+            "seed": 94023,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94024_raw.png",
+            "seed": 94024,
+            "variant": "catmint",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94031_raw.png",
+            "seed": 94031,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94032_raw.png",
+            "seed": 94032,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94033_raw.png",
+            "seed": 94033,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94034_raw.png",
+            "seed": 94034,
+            "variant": "russian",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94042_raw.png",
+            "seed": 94042,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94043_raw.png",
+            "seed": 94043,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94044_raw.png",
+            "seed": 94044,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94045_raw.png",
+            "seed": 94045,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94046_raw.png",
+            "seed": 94046,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94047_raw.png",
+            "seed": 94047,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          },
+          {
+            "file": "lavender_94048_raw.png",
+            "seed": 94048,
+            "variant": "bloom",
+            "why": "not the plant: a ball of scales, a stone dome, a field, a plain green bush with no flowers, or a round ball rather than a wide mound"
+          }
+        ],
+        "post": "scripts/art/comfy_lavender.py: sand ground keyed by flood from the border and its shadow dropped, 16x nearest downscale, foliage graded from teal to silver-green and lifted, flowers lifted, 32 colours, stray violet pixels (clusters under 3) given a leaf colour",
+        "sha256_16": "18bc67b92c9e0ef5",
+        "sha256_of": "the RGBA bytes of the 160x120 atlas cell",
+        "flower_mask": "tests/fixtures/lavender-flowers-atlas.png"
       }
     },
     {

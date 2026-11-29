@@ -86,10 +86,10 @@
   {
    "file": "public/assets/ecology/plants/desert_lavender.png",
    "kind": "deliberate",
-   "note": "violet flowers; this sprite is being redone from the owner photo (item 6)",
-   "purple_edge_before": 298,
-   "purple_edge_after": 298,
-   "alpha_sha256_16": "3a978e6ad0c54550"
+   "note": "violet flowers; redone from the owner photo 2026-11-28, counts are of the new sprite",
+   "purple_edge_before": 413,
+   "purple_edge_after": 413,
+   "alpha_sha256_16": "bb905d7d836b7e01"
   },
   {
    "file": "public/assets/game/act1/plants/ponderosa_pine.png",
