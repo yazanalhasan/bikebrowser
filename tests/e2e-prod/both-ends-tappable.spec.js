@@ -133,6 +133,28 @@ async function enlargedControls(page, key) {
   }, [key, PROBE]);
 }
 
+/**
+ * The tagged control right now: 'on' (there and answering), 'off' (there,
+ * but it has disabled its own input), or 'gone' (not in this scene).
+ */
+async function pressState(page, key, id) {
+  return page.evaluate(([k, want]) => {
+    const scene = window.__phaserGame.scene.getScenes(true)
+      .find((s) => s.scene.key === k);
+    if (!scene) return 'gone';
+    let found = null;
+    const walk = (list) => {
+      for (const o of list) {
+        if (o.type === 'Container' && o.list) walk(o.list);
+        else if (o.__probeId === want) found = o;
+      }
+    };
+    walk(scene.children.list);
+    if (!found || !found.input) return 'gone';
+    return found.input.enabled ? 'on' : 'off';
+  }, [key, id]);
+}
+
 /** Does a press at this point reach the object Phaser thinks is there? */
 async function pressReaches(page, key, point, id) {
   const armed = await page.evaluate((k) => {
@@ -236,9 +258,55 @@ for (const vp of VIEWPORTS) {
         // Then the real thing: press both ends and see if the game hears.
         const dead = [];
         const answeredByOther = [];
-        for (const c of controls) {
+        const reentered = [];
+        let live = controls;
+        // Walk back into the room and tag its controls again. The tags
+        // live on the scene's objects, so a fresh scene has none.
+        const reenter = async () => {
+          await bootToScene(page, key);
+          await dismissDialogs(page, { settle: 300 });
+          live = (await enlargedControls(page, key)) || [];
+        };
+        for (let i = 0; i < controls.length; i += 1) {
           // Only points that are on the screen can be pressed at all.
-          for (const [end, pt] of [['left', c.left], ['right', c.right]]) {
+          for (const end of ['left', 'right']) {
+            let c = live[i];
+            const first = controls[i];
+            const same = (a) => a && a.label === first.label
+              && a.drawnLocal.w === first.drawnLocal.w && a.drawnLocal.h === first.drawnLocal.h;
+            // A control can switch ITSELF off when it is pressed: the
+            // labs' run button is disabled for as long as the test it
+            // started is running. Pressing its left end and then its
+            // right end 150 ms later therefore heard nothing on the
+            // right, and this spec called that a dead end - 18 carried
+            // failures (Materials Lab and Thermal Rig, nine sizes each)
+            // that were the spec's own. Each end is pressed on a control
+            // that is switched ON; if this one is not, the room is
+            // entered again first. A real dead end is still dead on a
+            // fresh control.
+            //
+            // Only a control that is still THERE and switched off sends
+            // us back in. And if the room does not hand back the same
+            // control (the World Map builds its markers in a different
+            // order each visit), the press goes where the control was
+            // first seen, which is what this spec always did: walking
+            // back in can add a pass, never a failure of its own.
+            // eslint-disable-next-line no-await-in-loop
+            if (same(c) && (await pressState(page, key, c.id)) === 'off') {
+              // eslint-disable-next-line no-await-in-loop
+              await reenter();
+              const again = same(live[i]) ? live[i] : null;
+              // eslint-disable-next-line no-await-in-loop
+              if (again && (await pressState(page, key, again.id)) === 'on') {
+                c = again;
+                reentered.push(`"${first.label}" ${end} end`);
+              } else {
+                c = first;
+              }
+            } else if (!same(c)) {
+              c = first;
+            }
+            const pt = c[end];
             if (pt.x < 0 || pt.y < 0 || pt.x > vp.width || pt.y > vp.height) continue;
             // eslint-disable-next-line no-await-in-loop
             const reached = await pressReaches(page, key, pt, c.id);
@@ -258,16 +326,16 @@ for (const vp of VIEWPORTS) {
             await dismissDialogs(page, { settle: 300 });
             if (reached.status === 'left' || reached.status === 'gone') {
               // eslint-disable-next-line no-await-in-loop
-              await bootToScene(page, key);
-              // eslint-disable-next-line no-await-in-loop
-              await dismissDialogs(page, { settle: 300 });
+              await reenter();
             }
           }
         }
 
         expect(dead, `${key}: controls with a dead end\n  `
           + `${dead.join('\n  ')}\n  (heard by something else: `
-          + `${answeredByOther.join('; ') || 'none'})`).toEqual([]);
+          + `${answeredByOther.join('; ') || 'none'})\n  (pressed after walking back in, `
+          + `because the control had switched itself off: ${reentered.join('; ') || 'none'})`)
+          .toEqual([]);
       });
   }
 }
