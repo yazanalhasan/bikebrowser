@@ -62,12 +62,15 @@ function nudge(text, cam, ox, rects) {
   // position from it and writing it back moves the label somewhere else
   // entirely. `getBounds()` is world space whatever the parent is, and a
   // shift applied to `x` moves the label by that much either way.
-  let home = text.getData('hudHomeX');
-  if (home == null) {
-    home = text.x;
-    text.setData('hudHomeX', home);
-  }
-  if (text.x !== home) text.setX(home);
+  //
+  // "Home" is wherever the label's OWNER last put it, not where it was
+  // the first time this pass saw it. A name tag is re-placed from its
+  // character every frame; remembering the first x for ever pinned
+  // "Zuzu" over his spawn point while he walked away from it. So each
+  // axis remembers what THIS pass last wrote: if the label is anywhere
+  // else, its owner moved it and that is the new home.
+  const home = homeOf(text, 'x', 'hudHomeX', 'hudLastX');
+  const homeY = homeOf(text, 'y', 'hudHomeY', 'hudLastY');
 
   const b = text.getBounds();
   const sfx = text.scrollFactorX ?? 1;
@@ -99,7 +102,7 @@ function nudge(text, cam, ox, rects) {
   for (const x of candidates) {
     if (x < 0 || x + width > cam.width) continue;
     if (hits(x)) continue;
-    text.setX(home + (x - left) / cam.zoom);
+    place(text, 'x', 'hudLastX', home + (x - left) / cam.zoom);
     return;
   }
 
@@ -108,13 +111,6 @@ function nudge(text, cam, ox, rects) {
   // across the bottom — where the only way out is up or down. The
   // heading hid "🌊 Deep Water" at Lake Edge; the bottom pair hid the
   // way out of the Sports Fields on a phone.
-  let homeY = text.getData('hudHomeY');
-  if (homeY == null) {
-    homeY = text.y;
-    text.setData('hudHomeY', homeY);
-  }
-  if (text.y !== homeY) text.setY(homeY);
-
   const height = bottom - top;
   const hitsY = (y) => rects.some((r) => (
     y < r.y + r.h && y + height > r.y
@@ -131,9 +127,30 @@ function nudge(text, cam, ox, rects) {
   for (const y of yCandidates) {
     if (y < 0 || y + height > cam.height) continue;
     if (hitsY(y)) continue;
-    text.setY(homeY + (y - top) / cam.zoom);
+    place(text, 'y', 'hudLastY', homeY + (y - top) / cam.zoom);
     return;
   }
   // Nowhere clear at all: leave it where the author put it rather than
   // move it under something else and call that a fix.
+}
+
+/**
+ * The label's authored position on one axis, put back there.
+ *
+ * @returns {number} the home coordinate
+ */
+function homeOf(text, axis, homeKey, lastKey) {
+  let home = text.getData(homeKey);
+  const last = text.getData(lastKey);
+  if (home == null || text[axis] !== last) {
+    home = text[axis];
+    text.setData(homeKey, home);
+  }
+  place(text, axis, lastKey, home);
+  return home;
+}
+
+function place(text, axis, lastKey, value) {
+  if (text[axis] !== value) text[axis] = value;
+  text.setData(lastKey, value);
 }
