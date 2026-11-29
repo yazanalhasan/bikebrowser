@@ -236,8 +236,24 @@ def palette(layers, violet):
     return [min(max(v, bf.FLOOR), bf.CEIL) for v in pal]
 
 
+# Things standing on a ridge that are not mountain, taken off by hand
+# because no rule tells them from one: (first column, last column, the
+# row the skyline is at there). Columns and rows of the finished layer.
+#   peaks      the pale crag in the saddle between the two snowy
+#              massifs - what was left of a smudge the model painted
+#              there (owner, 2026-11-28: "remove the pale crag").
+#   foothills  a puff of haze left on the horizon where a far mesa was
+#              cut away, at the first join.
+ERASE = {
+    'peaks': [(636, 654, 92)],
+    'foothills': [(186, 236, 71)],
+}
+
+
 def build_cut(layer, stage):
     rgba = cut_sky(down(layer, stage), layer)
+    for x0, x1, skyline in ERASE.get(layer, []):
+        rgba[:skyline, x0:x1 + 1] = 0
     img = bf.despeckle(Image.fromarray(rgba, 'RGBA'))
     clear = sum(1 for p in img.getdata() if p[3] == 0)
     print('%s: %dx%d, %d%% sky cut away'

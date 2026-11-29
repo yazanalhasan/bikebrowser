@@ -1130,7 +1130,7 @@
         "post": "scripts/art/backdrop_flat_stitch.py: 4x nearest downscale per panel, sky and far range cut above each horizon keeping only rooted upright plants, panels tone-matched and joined along a least-difference seam; then backdrop_finish.py palette lock; dark olive plant pixels (hue 40-95, value < 0.56) shifted 22 degrees toward green",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
         "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied",
-        "sha256_16": "fe289a2d1e7eabda",
+        "sha256_16": "10dbb981e1035126",
         "regrade": {
           "date": "2026-11-28",
           "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
@@ -1181,7 +1181,7 @@
       "anchor": "backdrop",
       "qa": {
         "score": 4,
-        "notes": "L2 foothills: rounded red-brown hills over a sunlit plain; 2 world px per art pixel; the far mesas in the haze are cut away with the sky; a slight change of tone crosses the plain where two continuation panels meet"
+        "notes": "L2 foothills: rounded red-brown hills over a sunlit plain; 2 world px per art pixel; the far mesas in the haze are cut away with the sky; the change of tone where two panels met is healed (owner, 2026-11-28)"
       },
       "provenance": {
         "tool": "COMFYUI",
@@ -1213,10 +1213,15 @@
         "init_image": null,
         "continuation_init_image": null,
         "resolution": "1536x640",
-        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 4x nearest downscale, a 1056-wide window from column 48, rows 22-160; sky flooded away from the top edge and anything not standing on the bottom edge dropped; shared 48-colour palette",
+        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 4x nearest downscale, a 1056-wide window from column 48, rows 22-160; scripts/art/backdrop_v2_pano.py --heal: a 224 px band across each of the 3 joins repainted with both sides in view (denoise 0.62); taken off the skyline by hand (columns, row): [(186, 236, 71)]; sky flooded away from the top edge and anything not standing on the bottom edge dropped; shared 48-colour palette",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
         "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied; continuations start from this layer's own generated panel",
-        "sha256_16": "19d988651326abe8",
+        "heal_seeds": [
+          71380,
+          71381,
+          71382
+        ],
+        "sha256_16": "441e95054a895082",
         "gpu_used": 0,
         "decision": "owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so the whole backdrop matches the ground and flat",
         "rejected": [
@@ -1283,7 +1288,7 @@
       "anchor": "backdrop",
       "qa": {
         "score": 4,
-        "notes": "L1 far range: snow-capped granite behind rust-brown ridges; 2 world px per art pixel, the same as the near flat; a faint join between continuation panels can be found in the rock if looked for"
+        "notes": "L1 far range: snow-capped granite behind rust-brown ridges; 2 world px per art pixel, the same as the near flat; joins between panels healed; the pale crag in the saddle removed (owner, 2026-11-28)"
       },
       "provenance": {
         "tool": "COMFYUI",
@@ -1315,10 +1320,15 @@
         "init_image": null,
         "continuation_init_image": null,
         "resolution": "1536x640",
-        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 4x nearest downscale, a 1100-wide window from column 26, rows 4-140; sky flooded away from the top edge and anything not standing on the bottom edge dropped; shared 48-colour palette",
+        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 4x nearest downscale, a 1100-wide window from column 26, rows 4-140; scripts/art/backdrop_v2_pano.py --heal: a 224 px band across each of the 3 joins repainted with both sides in view (denoise 0.62); taken off the skyline by hand (columns, row): [(636, 654, 92)]; sky flooded away from the top edge and anything not standing on the bottom edge dropped; shared 48-colour palette",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
         "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied; continuations start from this layer's own generated panel",
-        "sha256_16": "7b6d2434a16ebef6",
+        "heal_seeds": [
+          71280,
+          71281,
+          71282
+        ],
+        "sha256_16": "29905999b511e261",
         "gpu_used": 0,
         "decision": "owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so the whole backdrop matches the ground and flat",
         "rejected": [
@@ -1394,7 +1404,8 @@
         "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 2x nearest downscale, a 1408-wide window from column 190, rows 0-550; rows below the art filled with its own last rows turned over (hidden behind the other layers); violet band: dark sky pixels (value <= 0.60) in rows 358-414 set to hue 266 by an ordered dither, full strength rows 376-396; shared 48-colour palette with 3 places kept for the violet",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
         "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied; continuations start from this layer's own generated panel",
-        "sha256_16": "2f5e9b007d019167",
+        "heal_seeds": [],
+        "sha256_16": "b553e962bfc7c5dd",
         "gpu_used": 0,
         "decision": "owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so the whole backdrop matches the ground and flat",
         "rejected": [

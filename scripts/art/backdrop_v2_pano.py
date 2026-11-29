@@ -36,7 +36,7 @@ DENOISE = 0.9
 CANVAS_W = 1536
 
 
-def graph(image_name, mask_name, seed, layer):
+def graph(image_name, mask_name, seed, layer, denoise=None):
     spec = v2.LAYERS[layer]
     return {
         '1': {'class_type': 'CheckpointLoaderSimple', 'inputs': {'ckpt_name': cb.CKPT}},
@@ -62,7 +62,7 @@ def graph(image_name, mask_name, seed, layer):
         '8': {'class_type': 'KSampler',
               'inputs': {'seed': seed, 'steps': 30, 'cfg': 7.0,
                          'sampler_name': 'dpmpp_2m', 'scheduler': 'karras',
-                         'denoise': DENOISE, 'model': ['4', 0], 'positive': ['5', 0],
+                         'denoise': DENOISE if denoise is None else denoise, 'model': ['4', 0], 'positive': ['5', 0],
                          'negative': ['6', 0], 'latent_image': ['13', 0]}},
         '9': {'class_type': 'VAEDecode', 'inputs': {'samples': ['8', 0], 'vae': ['2', 0]}},
         '10': {'class_type': 'SaveImage',
@@ -149,15 +149,93 @@ def extend(pano, side, seed, layer, stage, cards, step):
     return grown
 
 
+HEAL_BAND = 112                 # px either side of a join that is repainted
+HEAL_DENOISE = 0.62
+
+
+def heal(pano, x, seed, layer, stage, cards, index):
+    """Repaint a narrow band across one join, with both sides in view.
+
+    Owner, 2026-11-28: "fix the tone change across the foothills' plain
+    where the two panels meet". A continuation only ever saw the
+    picture on ONE side of its join, so the land does not quite carry
+    across: a slope stops, the plain changes tone, and there is a faint
+    vertical line. Here the model is given 1536 px centred on the join,
+    is allowed to change only the band in the middle, and starts from
+    what is already there (denoise 0.62), so it reconciles the two
+    sides instead of inventing a third thing.
+    """
+    h = pano.height
+    left = max(0, min(pano.width - CANVAS_W, x - CANVAS_W // 2))
+    window = pano.crop((left, 0, left + CANVAS_W, h))
+    mask = Image.new('L', (CANVAS_W, h), 0)
+    b0, b1 = x - left - HEAL_BAND, x - left + HEAL_BAND
+    mask.paste(255, (b0, 0, b1, h))
+    path = os.path.join(stage, '%s_heal_in_%d.png' % (layer, index))
+    window.save(path)
+    mask_path = os.path.join(stage, '%s_heal_mask_%d.png' % (layer, index))
+    mask.convert('RGB').save(mask_path)
+    name = upload(path, 'bb_backdrop_v2_%s_heal_%d.png' % (layer, index))
+    mask_name = upload(mask_path, 'bb_backdrop_v2_%s_heal_%d_mask.png' % (layer, index))
+    started = time.time()
+    pid = cb.post('/prompt', {'prompt': graph(name, mask_name, seed, layer,
+                                              HEAL_DENOISE)})['prompt_id']
+    while True:
+        hist = cb.get('/history/%s' % pid)
+        if pid in hist:
+            break
+        if time.time() - started > 900:
+            raise SystemExit('no result after 15 minutes')
+        time.sleep(2)
+    images = [i for node in hist[pid]['outputs'].values() for i in node.get('images', [])]
+    out_name = '%s_heal_%d_%d_raw.png' % (layer, index, seed)
+    with open(os.path.join(stage, out_name), 'wb') as fh:
+        fh.write(cb.fetch_image(images[0]))
+    painted = Image.open(os.path.join(stage, out_name)).convert('RGB')
+    healed = pano.copy()
+    healed.paste(painted.crop((b0, 0, b1, h)), (left + b0, 0))
+    spec = v2.LAYERS[layer]
+    entry = {
+        'layer': '%s_heal' % layer, 'file': out_name, 'seed': seed, 'join_x': x,
+        'prompt': spec['prompt'], 'negative_prompt': spec['negative'],
+        'model': cb.CKPT, 'vae': cb.VAE,
+        'loras': [{'name': v2.STYLE, 'weight': v2.STYLE_WEIGHT},
+                  {'name': cb.PIXEL_LORA, 'weight': v2.PIXEL_WEIGHT}],
+        'sampler': 'dpmpp_2m', 'scheduler': 'karras', 'steps': 30, 'cfg': 7.0,
+        'resolution': '%dx%d' % (CANVAS_W, h), 'denoise': HEAL_DENOISE,
+        'init_image': ('1536 px of the panorama of this same layer, centred on a join; only '
+                       'the %d px band across the join is repainted' % (2 * HEAL_BAND)),
+        'seconds': round(time.time() - started, 1), 'gpus_at_start': cards,
+        'reference_use': ('none: prompts only, on the generated panorama of this same layer; '
+                          'no owner photo or outside image'),
+    }
+    with io.open(os.path.join(stage, 'gen_log.jsonl'), 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps(entry) + chr(10))
+    print('%s: join at x %d healed (seed %d, %ss)' % (layer, x, seed, entry['seconds']))
+    return healed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stage', required=True)
     ap.add_argument('--layer', required=True, choices=sorted(v2.LAYERS))
-    ap.add_argument('--hero', type=int, required=True)
-    ap.add_argument('--width', type=int, required=True)
+    ap.add_argument('--hero', type=int)
+    ap.add_argument('--width', type=int)
     ap.add_argument('--seed', type=int, required=True, help='first seed; +1 per step')
+    ap.add_argument('--heal', type=int, nargs='+', metavar='X',
+                    help='heal the joins at these x in the existing <layer>_pano.png')
     args = ap.parse_args()
     cards = cb.check_gpus()
+    if args.heal:
+        path = os.path.join(args.stage, '%s_pano.png' % args.layer)
+        pano = Image.open(path).convert('RGB')
+        keep = os.path.join(args.stage, '%s_pano_unhealed.png' % args.layer)
+        if not os.path.exists(keep):
+            pano.save(keep)
+        for i, x in enumerate(args.heal):
+            pano = heal(pano, x, args.seed + i, args.layer, args.stage, cards, i)
+        pano.save(path)
+        return
     pano = Image.open(os.path.join(
         args.stage, '%s_%d_raw.png' % (args.layer, args.hero))).convert('RGB')
     step = 0

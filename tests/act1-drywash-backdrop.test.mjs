@@ -134,6 +134,41 @@ test('sky, peaks and foothills are the v2 files the manifest records', () => {
   }
 });
 
+test('nothing stands in the saddle between the snowy massifs, or on the horizon of the foothills', () => {
+  // Owner, 2026-11-28: "remove the pale crag in the saddle". It was a
+  // wisp 16 rows tall, columns 638-650, left over from a smudge the
+  // model painted in the sky. The foothills had a puff of haze on
+  // their horizon at the first join (columns 188-232). Both are taken
+  // off by name in backdrop_v2_finish.py (ERASE); this is where the
+  // skyline has to be once they are gone.
+  const top = (img, x) => {
+    for (let y = 0; y < img.height; y += 1) if (img.data[(y * img.width + x) * 4 + 3]) return y;
+    return img.height;
+  };
+  for (let x = 636; x <= 654; x += 1) {
+    assert.ok(top(images.peaks, x) >= 92, `something stands ${92 - top(images.peaks, x)} px above the saddle at column ${x}`);
+  }
+  for (let x = 186; x <= 236; x += 1) {
+    assert.ok(top(images.foothills, x) >= 71, `something stands on the foothills' horizon at column ${x}`);
+  }
+});
+
+test('the joins between panels were healed, and the manifest says how', () => {
+  // "Fix the tone change across the foothills' plain where the two
+  // panels meet." Checked by eye: no measure tried here told the old
+  // join from a ridge (the longest vertical edge in the old layer was
+  // 46 rows, in the healed one 31, and neither was the join). What can
+  // be pinned is that the heal pass is what made the file that ships.
+  const manifest = readFileSync(new URL('docs/act1-art-manifest.json', root), 'utf8');
+  for (const [name, seeds] of [['foothills', [71380, 71381, 71382]], ['peaks', [71280, 71281, 71282]]]) {
+    const at = manifest.indexOf(`"slot": "drywash_${name}"`);
+    const entry = manifest.slice(at, manifest.indexOf('"slot":', at + 10));
+    assert.match(entry, /backdrop_v2_pano\.py --heal/);
+    const heal = entry.slice(entry.indexOf('"heal_seeds"'));
+    for (const seed of seeds) assert.ok(heal.includes(String(seed)), `${name}: heal seed ${seed} is not recorded`);
+  }
+});
+
 test('the sky is a sunset: mostly red, orange and gold', () => {
   const warm = share(images.sky, (h, s) => (h <= 55 || h >= 345) && s >= 0.2);
   assert.ok(warm >= 0.8, `only ${(warm * 100).toFixed(0)}% of the sky is warm`);

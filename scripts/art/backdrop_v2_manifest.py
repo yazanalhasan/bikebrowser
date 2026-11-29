@@ -29,11 +29,11 @@ QA = {
                'and a band of violet dusk between the clouds near the top (owner decision b); '
                '4 world px per art pixel; the bottom 170 rows are behind the other layers'),
     'peaks': (4, 'L1 far range: snow-capped granite behind rust-brown ridges; 2 world px per art '
-                 'pixel, the same as the near flat; a faint join between continuation panels '
-                 'can be found in the rock if looked for'),
+                 'pixel, the same as the near flat; joins between panels healed; the pale crag '
+                 'in the saddle removed (owner, 2026-11-28)'),
     'foothills': (4, 'L2 foothills: rounded red-brown hills over a sunlit plain; 2 world px per '
-                     'art pixel; the far mesas in the haze are cut away with the sky; a slight '
-                     'change of tone crosses the plain where two continuation panels meet'),
+                     'art pixel; the far mesas in the haze are cut away with the sky; the '
+                     'change of tone where two panels met is healed (owner, 2026-11-28)'),
 }
 DECISION = ('owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so '
             'the whole backdrop matches the ground and flat')
@@ -89,6 +89,7 @@ def main():
         # The first attempt (blank canvas, denoise 1.0) is in the log
         # and in the stage's rejected folder.
         cont = [g for g in log if g['layer'] == name + '_pano' and g['denoise'] == pano.DENOISE]
+        heals = [g for g in log if g['layer'] == name + '_heal']
         rejected = [{'file': g['file'], 'seed': g['seed'],
                      'why': 'not chosen; see the contact sheets in the stage'}
                     for g in log if g['layer'] == name and g['seed'] != HEROES[name]]
@@ -99,6 +100,12 @@ def main():
                 'scripts/art/backdrop_v2_finish.py: %dx nearest downscale, a %d-wide window '
                 'from column %d, rows %d-%d'
                 % (len(cont), pano.KEEP, pano.DENOISE, scale, width, left, top, bottom))
+        if heals:
+            post += ('; scripts/art/backdrop_v2_pano.py --heal: a %d px band across each of '
+                     'the %d joins repainted with both sides in view (denoise %.2f)'
+                     % (2 * pano.HEAL_BAND, len(heals), pano.HEAL_DENOISE))
+        if fin.ERASE.get(name):
+            post += '; taken off the skyline by hand (columns, row): %s' % fin.ERASE[name]
         if name == 'sky':
             post += ('; rows below the art filled with its own last rows turned over (hidden '
                      'behind the other layers); violet band: dark sky pixels (value <= %.2f) in '
@@ -129,6 +136,7 @@ def main():
             'reference_use': 'none: prompts only. No reference image was given to any model, '
                              'traced, or copied; continuations start from this layer\'s own '
                              'generated panel',
+            'heal_seeds': [g['seed'] for g in heals],
             'sha256_16': sha16(file), 'gpu_used': 0,
             'decision': DECISION, 'rejected': rejected,
         }
