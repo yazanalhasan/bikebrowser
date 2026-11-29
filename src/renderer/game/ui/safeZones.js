@@ -144,7 +144,10 @@ export function liveHudRects(canvas) {
   const sy = canvas.height / r.height;
 
   const out = [];
-  document.querySelectorAll('button, [role="button"]').forEach((el) => {
+  // Buttons, and the HUD's cards. The quest card is not a button, so
+  // a label - or the badge that leads to the steel bracket - could sit
+  // underneath it and pass every check that only looked for buttons.
+  document.querySelectorAll('button, [role="button"], [data-hud-card]').forEach((el) => {
     const b = el.getBoundingClientRect();
     // A hidden button has no box, so its own rectangle is the test —
     // getComputedStyle here was a second forced layout per button.

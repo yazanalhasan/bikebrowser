@@ -324,6 +324,10 @@ export default function GameContainer() {
 
   // HUD state
   const [questInfo, setQuestInfo] = useState(null);
+  // The quest card's directions, shown on request and folded away
+  // again when the step changes.
+  const [showWhere, setShowWhere] = useState(false);
+  useEffect(() => { setShowWhere(false); }, [questInfo?.title, questInfo?.progress]);
   const [inventory, setInventory] = useState([]);
   const [journal, setJournal] = useState([]);
   const [zuzubucks, setZuzubucks] = useState(0);
@@ -1510,15 +1514,44 @@ export default function GameContainer() {
                 <Act1Checklist state={gameState} />
               )}
               {questInfo && (
-                <div className="bg-white/90 rounded-lg px-3 py-2 shadow text-xs sm:text-sm pointer-events-auto">
+                // While it is faded out at a prop it must not take
+                // taps either: an invisible card over the workbench
+                // swallowed the tap that picks up the steel bracket.
+                <div
+                  data-hud-card="quest"
+                  className={`bg-white/90 rounded-lg px-3 py-2 shadow text-xs sm:text-sm max-w-[22rem] ${
+                    atProp ? 'pointer-events-none' : 'pointer-events-auto'}`}
+                >
                   <div className="font-bold text-blue-700 truncate">📋 {questInfo.title}</div>
                   <div className="text-gray-600">Step {questInfo.progress}</div>
                   {questInfo.stepHint && (
                     <div className="text-amber-600 mt-0.5">{questInfo.stepHint}</div>
                   )}
+                  {/* Where to find it, on request. Always open it
+                      would make the card cover a quarter of a phone;
+                      never shown, the child has "Need: Steel Bracket"
+                      and no idea where one is. */}
+                  {questInfo.where && (
+                    <>
+                      <button
+                        type="button"
+                        aria-expanded={showWhere}
+                        onClick={() => setShowWhere((v) => !v)}
+                        className="mt-1 min-h-[44px] w-full rounded-md bg-amber-100 px-2 text-left
+                                   text-[12px] font-semibold text-amber-900 active:bg-amber-200"
+                      >
+                        {showWhere ? 'Hide the directions' : 'Where do I find it?'}
+                      </button>
+                      {showWhere && (
+                        <div data-quest-where className="text-gray-800 mt-1 text-[12px] leading-snug">
+                          {questInfo.where}
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
               )}
-              <div className="bg-white/90 rounded-lg px-3 py-1.5 shadow text-xs sm:text-sm pointer-events-auto w-fit">
+              <div data-hud-card="zuzubucks" className="bg-white/90 rounded-lg px-3 py-1.5 shadow text-xs sm:text-sm pointer-events-auto w-fit">
                 <span className="font-bold text-amber-600">{zuzubucks}</span>
                 <span className="text-gray-500 ml-1">Zuzubucks</span>
               </div>

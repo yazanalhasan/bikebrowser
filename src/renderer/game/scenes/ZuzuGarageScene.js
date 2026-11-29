@@ -31,6 +31,8 @@ import {
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
+import { createTargetPointer } from '../systems/targetPointer.js';
+import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 
@@ -183,53 +185,61 @@ export default class ZuzuGarageScene extends LocalSceneBase {
   }
 
   /**
-   * Point at the steel bracket while the quest wants it.
+   * Lead the child to the steel bracket while the quest wants it.
    *
-   * A drawn arrow, a soft halo and a word, all taken away the moment
-   * the child has the sample, so the garage is not permanently
-   * decorated with a hint.
+   * One painted badge and the words "Steel bracket". It used to be a
+   * circle, a triangle and a text drawn AT the bracket - shapes
+   * standing in for art, and off the screen on arrival at both sizes,
+   * because the camera follows the child and the workbench is in the
+   * far corner. The pointer keeps the badge on screen: over the
+   * bracket when it is in view, at the near edge of the free area
+   * when it is not.
    *
    * @param {number} x
    * @param {number} y
    */
   _markSteelSample(x, y) {
+    this._steelSpot = { x, y };
+    this._syncSteelMarker();
+    // It follows the save, whoever writes it: there when the quest is
+    // asking for steel, gone the moment the bracket is in the bag.
+    const onState = () => this._syncSteelMarker();
+    this.registry.events.on('changedata-gameState', onState);
+    this.events.once('shutdown', () => {
+      this.registry.events.off('changedata-gameState', onState);
+      this._clearSteelMarker();
+    });
+  }
+
+  /** @private */
+  _syncSteelMarker() {
     const state = this.registry.get('gameState') || {};
     const wants = state.activeQuest?.id === 'bridge_collapse'
       && !(state.inventory || []).includes('steel_sample');
-    if (!wants) return;
-
-    const halo = this.add.circle(x, y + 18, 20, 0xfbbf24, 0.22)
-      .setDepth(WORLD_SIGN_DEPTH - 1);
-    const arrow = this.add.triangle(x, y, -7, -6, 7, -6, 0, 6, 0xfbbf24)
-      .setStrokeStyle(2, 0x92400e)
-      .setDepth(WORLD_SIGN_DEPTH);
-    const label = this.add.text(x, y - 12, 'Steel bracket', {
-      fontSize: '11px',
-      fontFamily: 'sans-serif',
-      fontStyle: 'bold',
-      color: '#92400e',
-      stroke: '#fffbeb',
-      strokeThickness: 3,
-    }).setOrigin(0.5, 1).setDepth(WORLD_SIGN_DEPTH);
-
-    this.tweens.add({
-      targets: [arrow, halo],
-      y: '+=4',
-      duration: 700,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.easeInOut',
-    });
-
-    this._steelMarker = [halo, arrow, label];
+    if (wants && !this._steelMarker && this._steelSpot) {
+      this._steelMarker = createTargetPointer(this, {
+        x: this._steelSpot.x,
+        y: this._steelSpot.y,
+        art: ART.ui_exclaim,
+        label: 'Steel bracket',
+        depth: WORLD_SIGN_DEPTH,
+        // Clear of the HUD as it actually is - the quest card sits
+        // exactly over the corner the workbench is in.
+        blocked: (cam) => hudReservedRects(cam.width, cam.height, this.game.canvas),
+      });
+    } else if (!wants) {
+      this._clearSteelMarker();
+    }
   }
 
   /** Take the marker away once he has the bracket. */
   _clearSteelMarker() {
-    for (const obj of this._steelMarker || []) {
-      try { obj.destroy(); } catch { /* already gone */ }
-    }
+    this._steelMarker?.destroy();
     this._steelMarker = null;
+  }
+
+  onUpdate(delta) {
+    this._steelMarker?.update(delta);
   }
 
   createWorld() {
@@ -553,7 +563,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
             saveStateToRegistry(this, updated);
             const audioMgr = this.registry.get('audioManager');
             audioMgr?.playSfx('item_pickup');
-            this._clearSteelMarker();
+            // The marker goes by itself: it watches the save.
             // Mr. Chen is not in the garage. This used to hard-code him as
             // the speaker and chain straight into his next step, so the
             // weigh instruction and the weigh quiz both ran without him.

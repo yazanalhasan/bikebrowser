@@ -1190,9 +1190,11 @@ const QUESTS = {
         text: "Go into Zuzu's Garage and tap the workbench. "
           + 'A steel bracket is lying on it.',
         requiredItem: 'steel_sample',
-        hint: "Zuzu's Garage is on the world map, up and to the right. "
-          + 'Inside, the workbench is the long bench along the left wall, '
-          + 'and the bracket has an arrow over it.',
+        // The world map has no garage on it. The first version of this
+        // hint sent a child to look for one "up and to the right".
+        hint: "Zuzu's Garage is the door at the west end of Home Street. "
+          + 'Inside, the workbench is the long bench along the left wall. '
+          + 'Follow the badge to the steel bracket.',
       },
 
       // --- Act 3: Weigh and Measure ---
