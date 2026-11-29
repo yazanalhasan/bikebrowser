@@ -25,8 +25,9 @@ derives every card from the canonical `ar_*` rows in `data/languages.js`
 (مرحبا marhaba, ماء maa', إصلاح islaah) instead of keeping its own copy. The
 colloquial Levantine fills that used to be hard-coded here and in
 `data/companions.js` are gone, along with the comments that described them as
-owner-authorised — they were not. Jamilla's greeting is English; the Southwest
-Spanish brief is still unapproved.
+owner-authorised — they were not. Jamilla's greeting is English. (On 2026-11-29
+the owner approved a short neighbourhood-Spanish addendum; see "Mariam's
+approved lines" below. Jamilla still has no Spanish.)
 
 **The neighborhood is two scenes.** One screen carried five houses, four
 neighbours, two bikes, the road, eleven plants and three animals, which is too
@@ -162,8 +163,12 @@ Both groups are listed in the handover notes at the end of this document.
 
 **Mariam** (`mariam`) is the Act 1 Arabic mentor: a grown-up
 neighbour in her own front yard on Zuzu's street, placed with the same pattern
-as Mrs. Ramirez. She is a mentor, not a quest-giver — talking to her teaches
-one of three Arabic words and changes nothing else. She uses only
+as Mrs. Ramirez. She is a first-generation American, born and raised on this
+street, with a mixed Levantine family; English is her everyday language and
+Arabic is the family language she is glad to share (character brief approved
+by the owner, 2026-11-29). She is a mentor, not a quest-giver — talking to her
+teaches three Arabic words in order, then she says her approved lines, and
+nothing else changes. Her look is approved as it is. She uses only
 `characters/mariam_idle.png` and `characters/mariam_talk.png` from this bundle;
 no older "Arabic mentor" art is referenced anywhere.
 
@@ -197,9 +202,9 @@ canonical `ar_*` rows in `data/languages.js`:
 > See the "Follow-up pass" section at the top of this document. If you are
 > copying a word from anywhere, copy it from `data/languages.js`.
 
-Mariam says the word itself and then its English caption — which is all the
-MSA decision sanctions her saying. Script, transliteration and caption are
-shown together: rank 1 never hides the script. The cards appear in Zuzu's
+Mariam says the word itself and then her approved English line for it.
+Script, transliteration and caption are shown together: rank 1 never hides
+the script. The cards appear in Zuzu's
 notebook in `GameContainer.jsx` under "Words Mariam taught", with the Arabic
 set `dir="rtl"`, and practice counts come from `state.languagePractice`. The
 old placeholder ids still resolve, so saved practice is not lost.
@@ -208,13 +213,54 @@ old placeholder ids still resolve, so saved practice is not lost.
 limits so they cannot be widened by accident:
 
 - Exactly these three terms. The wider 21-term starter deck is **not** added.
-- **No Spanish at all.** The Southwest Spanish brief is not approved, so Jamilla
-  greets in English and carries no Spanish vocabulary. A test fails if any
-  reappears.
+- **No Spanish cards, and none for Jamilla.** Jamilla greets in English and carries
+  no Spanish vocabulary. A test fails if any reappears. The only Spanish in
+  the game is the approved street-word list below.
 - No card may carry a script, transliteration or gloss that differs from its
   `data/languages.js` row — that file is the only source.
 - No Indigenous lore was added or changed.
 - No `cultural:` knowledge ids are marked from the language layer.
+
+### Mariam's approved lines and the street words (2026-11-29)
+
+Two briefs approved by the owner on 2026-11-29 (10:27 and 10:31 AM MST):
+`mariam-brief-v2-approved.md` and
+`spanish-neighbourhood-addendum-v1-approved.md`, both in the handoff folder.
+Everything they allow is in `systems/languageLayer.js`, word for word, and
+`tests/mariam-approved-lines.test.mjs` compares whole strings so no line
+can be reworded without a new approval.
+
+**What a child hears, in order, one line per talk:**
+
+1. مرحبا / Marhaba — *Marhaba means hello. I grew up on this street. My family
+   still says it at the door, so I do too.*
+2. ماء / Maa' — *Maa' means water. Here in the Sonoran, and in the dry land my
+   family talks about, this is the word you learn first.*
+3. إصلاح / Islaah — *Islaah means to fix something so it works again. A bike,
+   a gate, a loose chain — same idea.*
+
+Then, round and round: her identity line, the bigger-map line (nothing
+unlocks and no travel opens), the plant parallel, **Hola**, a Marhaba
+refresher, **Sombra**, a Maa' refresher, an Islaah refresher.
+
+**Street words.** The approved list is seven: Hola, Gracias, Por favor, Agua,
+Sombra, Bici, Adiós. Each is shown as the word, a kid-friendly pronunciation,
+then the English meaning (`STREET_SPANISH`). Mariam offers two of them, Hola
+and Sombra, as "a word people use on this street". The other five are
+approved for ambient use and nobody says them yet.
+
+**Limits the tests hold:**
+
+- Spanish is neighbourhood speech. It is not Mariam's family language, it is
+  not a deck (nothing is recorded as practised), and the three Arabic cards
+  are still the only cards.
+- No other named character says a Spanish word, and no profile claims a
+  Spanish-speaking or Hispanic/Latino background for anyone. Jamilla neither
+  introduces nor repeats one.
+- The scene authors no line of its own; Mariam starts no quest, gives no
+  item and opens no travel.
+- Nothing here is Act 2. "The Levant is a sub-area of the Arabian Region" is
+  design intent only: no region data, map, scene or dialect line was added.
 
 ---
 
