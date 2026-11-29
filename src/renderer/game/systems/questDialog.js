@@ -28,13 +28,26 @@ const GIVER_PRESENT_STEPS = new Set(['dialogue', 'complete']);
  * Does this step need the giver standing there?
  *
  * Conversations always do. So does any step marked `requiresGiver` in the
- * quest data — used for treatments, because "apply the healing salve to help
- * Mrs. Ramirez's arm" could be completed alone in the desert, nowhere near
- * the arm. Other `use_item` steps (a tyre lever, chain lube) are things you
- * do to an object and are fine anywhere.
+ * quest data. Other `use_item` steps (a tyre lever, chain lube) are things
+ * you do to an object and are fine anywhere.
  */
 function needsGiverHere(step) {
   return Boolean(step?.requiresGiver) || GIVER_PRESENT_STEPS.has(step?.type);
+}
+
+/**
+ * The id of a person, other than the giver, this step has to happen beside.
+ *
+ * `requiresNpc` in the quest data. It exists for patients: Jamilla gives
+ * and teaches Desert Healer, but the salve goes on Mrs. Ramirez's arm, so
+ * Mrs. Ramirez is the one who has to be there. `requiresGiver` would have
+ * asked for Jamilla, and the salve could then be "applied" out in the
+ * desert, nowhere near the arm.
+ *
+ * @returns {string|null}
+ */
+export function requiredNpcFor(step) {
+  return typeof step?.requiresNpc === 'string' && step.requiresNpc ? step.requiresNpc : null;
 }
 
 /**
@@ -53,16 +66,19 @@ function needsGiverHere(step) {
  * @param {object|null} step the step now current, or null if the quest ended
  * @param {object} state the save state after the advance
  * @param {string|null} giverName display name of the quest giver
- * @param {{ giverPresent?: boolean }} [options] whether the giver is in this
- *   scene; when they are not, giver-conversation steps become a "go back"
- *   objective instead of chaining on without them
+ * @param {{ giverPresent?: boolean, npcPresent?: boolean, npcName?: string|null }} [options]
+ *   whether the giver is in this scene; when they are not,
+ *   giver-conversation steps become a "go back" objective instead of
+ *   chaining on without them. For a step with `requiresNpc`, `npcPresent`
+ *   and `npcName` say the same about that person, and the giver is not
+ *   asked for.
  * @returns {object|null} a `dialogEvent` payload, or null when nothing follows
  */
 export function dialogForStep(step, state, giverName, options = {}) {
   if (!step) return null;
   if (step.type === 'explainer' && step.explainerId) return null;
 
-  const { giverPresent = true } = options;
+  const { giverPresent = true, npcPresent = true, npcName = null } = options;
 
   const text = step.templateVars
     ? interpolateStepText(step.text, step.templateVars, state)
@@ -79,6 +95,31 @@ export function dialogForStep(step, state, giverName, options = {}) {
       // index back into this same array (orderFor is memoised), so a
       // correct answer in third place still scores correct.
       choices: step.choices ? shownChoices(step) : null,
+      step,
+      questId: state?.activeQuest?.id ?? null,
+    };
+  }
+
+  // A step that happens beside a named person (a patient) needs that
+  // person, whoever gave the quest.
+  if (requiredNpcFor(step)) {
+    if (!npcPresent) {
+      return {
+        speaker: NARRATOR,
+        text: npcName ? `Go and see ${npcName}.` : 'Go and see them.',
+        choices: null,
+        step: null,
+        questId: state?.activeQuest?.id ?? null,
+        objective: true,
+      };
+    }
+    return {
+      // The person speaks only a line written as their own words. A job
+      // ("Apply the salve...") or a wrap-up that names people is the
+      // notebook's.
+      speaker: step.type === 'dialogue' ? speakerFor(step, text, npcName, true) : NARRATOR,
+      text,
+      choices: null,
       step,
       questId: state?.activeQuest?.id ?? null,
     };

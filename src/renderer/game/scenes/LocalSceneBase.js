@@ -35,7 +35,9 @@ import { advanceQuest, getCurrentStep } from '../systems/questSystem.js';
 import { interpolateStepText } from '../systems/questTemplating.js';
 import {
   dialogForStep, listenerOpenedDialog, sfxForStep, NARRATOR,
+  questOfferDialog, requiredNpcFor, resumeParkedQuest,
 } from '../systems/questDialog.js';
+import { companionTurn } from '../systems/companionQuestTurn.js';
 import { getPhysicsState, wireCameraToMCP } from '../systems/physicsbridge.js';
 import { localCameraFit, localCameraCenter } from '../utils/localCameraFit.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
@@ -233,9 +235,8 @@ export default class LocalSceneBase extends Phaser.Scene {
 
     // Carry the conversation on. `systems/questDialog.js` decides what the
     // box should say; this method only writes it.
-    const followOn = dialogForStep(nextStep, state, this._activeQuestGiverName(state), {
-      giverPresent: this._isQuestGiverHere(state),
-    });
+    const followOn = dialogForStep(nextStep, state, this._activeQuestGiverName(state),
+      this._stepPeople(state, nextStep));
     if (followOn) {
       this.registry.set('dialogEvent', followOn);
       return;
@@ -268,7 +269,95 @@ export default class LocalSceneBase extends Phaser.Scene {
   _isQuestGiverHere(state) {
     const giver = QUESTS[state?.activeQuest?.id]?.giver;
     if (!giver) return true;
-    return Boolean(this._npcs?.[giver]);
+    // A giver can be a neighbour standing in the scene or a companion
+    // walking with Zuzu (Jamilla gives the biology quests).
+    return Boolean(this._npcs?.[giver])
+      || Boolean(this._companions?.some((c) => c.id === giver));
+  }
+
+  /**
+   * Who is here for this step: the giver, and the person a `requiresNpc`
+   * step has to happen beside (a patient). The options `dialogForStep`
+   * wants.
+   * @private
+   */
+  _stepPeople(state, step) {
+    const npcId = requiredNpcFor(step);
+    return {
+      giverPresent: this._isQuestGiverHere(state),
+      npcPresent: npcId ? Boolean(this._npcs?.[npcId]) : true,
+      npcName: npcId ? (getNpcProfile(npcId)?.name || null) : null,
+    };
+  }
+
+  /**
+   * The child talked to a companion.
+   *
+   * She says hello the first time. After that, if she gives quests
+   * (`giver` in data/quests.js), she carries on the one that is running,
+   * picks up one that was parked, or offers her next one; otherwise, and
+   * every other time after an offer was turned down, she says one of her
+   * lines. What to do is decided in `systems/companionQuestTurn.js`.
+   * @private
+   */
+  _handleCompanionInteract(def) {
+    let state = this.registry.get('gameState') || {};
+    this._companionOffered = this._companionOffered || {};
+    const turn = companionTurn({
+      companionId: def.id, state, justOffered: Boolean(this._companionOffered[def.id]),
+    });
+    this._companionOffered[def.id] = turn.kind === 'offer';
+
+    // Meeting her is what lets her follow Zuzu out of the neighborhood.
+    const met = markCompanionMet(state, def.id);
+    if (met !== state) {
+      state = met;
+      this.registry.set('gameState', state);
+      saveGame(state);
+    }
+
+    if (turn.kind === 'resume') {
+      state = resumeParkedQuest(state, turn.questId);
+      this.registry.set('gameState', state);
+      saveGame(state);
+    }
+    if (turn.kind === 'step' || turn.kind === 'resume') {
+      const step = getCurrentStep(state);
+      if (step?.type === 'explainer' && step.explainerId) {
+        startInteractiveExplainer(this, step.explainerId);
+        return;
+      }
+      const line = dialogForStep(step, state, def.name, {
+        ...this._stepPeople(state, step), giverPresent: true,
+      });
+      if (line) {
+        this.registry.set('dialogEvent', turn.kind === 'resume'
+          ? { ...line, text: `Back to it, then.\n\n${line.text}` }
+          : line);
+        return;
+      }
+    }
+    if (turn.kind === 'offer') {
+      const quest = QUESTS[turn.questId];
+      const active = turn.activeId ? QUESTS[turn.activeId] : null;
+      if (quest) {
+        this.registry.set('dialogEvent', questOfferDialog(
+          { id: turn.questId, title: quest.title },
+          def.name,
+          active ? { id: turn.activeId, title: active.title || turn.activeId } : null,
+        ));
+        return;
+      }
+    }
+
+    const line = pickCompanionLine(def, state);
+    if (!line) return;
+    this.registry.set('dialogEvent', {
+      speaker: def.name,
+      text: line.text,
+      choices: null,
+      step: null,
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -743,8 +832,8 @@ export default class LocalSceneBase extends Phaser.Scene {
 
   /**
    * Mount every companion whose data lists this scene, a short way behind
-   * the player's spawn. Companions are friends, not quest-givers: talking
-   * to one shows a line and nothing else changes.
+   * the player's spawn. What talking to one does is
+   * `_handleCompanionInteract`.
    * @private
    */
   _mountCompanions(px, py) {
@@ -761,23 +850,7 @@ export default class LocalSceneBase extends Phaser.Scene {
         // flat-tyre bike at once.
         x: px - 62,
         y: py + 26,
-        onInteract: () => {
-          const live = this.registry.get('gameState');
-          const line = pickCompanionLine(def, live);
-          if (!line) return;
-          // Meeting her is what lets her follow Zuzu out of the neighborhood.
-          const next = markCompanionMet(live, def.id);
-          if (next !== live) {
-            this.registry.set('gameState', next);
-            saveGame(next);
-          }
-          this.registry.set('dialogEvent', {
-            speaker: def.name,
-            text: line.text,
-            choices: null,
-            step: null,
-          });
-        },
+        onInteract: () => this._handleCompanionInteract(def),
       });
       if (companion) this._companions.push(companion);
     }

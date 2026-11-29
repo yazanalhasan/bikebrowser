@@ -197,6 +197,17 @@ export const SCENE_OBSTACLES = {
         // Said from the second try on: what to fetch, and where.
         hintMessage: 'The water is still dirty. Creosote leaves kill germs. '
           + 'There is a creosote bush in the Dog Park.',
+        // Jamilla leads this one (owner default, 2026-11-29). When she is
+        // at the lake with Zuzu she says why the water is no good and what
+        // to fetch; the accepted items and the success lines are unchanged.
+        teacher: {
+          id: 'jamilla',
+          name: 'Jamilla',
+          failMessage: 'See how cloudy it is, Zuzu? That is germs. Don’t drink it. '
+            + 'We need something that fights germs.',
+          hintMessage: 'Still cloudy. Creosote leaves fight germs, and there is a '
+            + 'creosote bush in the Dog Park. Let’s go and get some.',
+        },
         successMessage: 'The water runs clear! Now you have a clean water source.',
         successMessageByItem: {
           creosote_leaves: 'You used your creosote leaves. They kill the germs, '

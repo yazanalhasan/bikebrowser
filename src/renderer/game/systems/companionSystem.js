@@ -1,11 +1,13 @@
 /**
- * Companion system — a friend who walks with the player.
+ * Companion system — someone who walks with the player.
  *
- * Today: Jamilla, Zuzu's kid companion in Act 1. She appears beside him in the
- * neighborhood and the desert, comments on what he finds, and can be talked
- * to for a hint. She is NOT a second controllable character, NOT a
- * quest-giver, and she does not fight, fetch, or replace the bike, the lab
- * or the quest engine. Her lines live in `data/companions.js`.
+ * Today: Jamilla, Zuzu's older sister in Act 1. She appears beside him in
+ * the neighborhood, the desert and at the lake, and can be talked to. She
+ * is NOT a second controllable character, and she does not fight, fetch,
+ * or replace the bike, the lab or the quest engine. Her lines live in
+ * `data/companions.js`. She does give quests (the Act 1 biology ones), but
+ * not from here: this module only mounts and moves her, and what happens
+ * when the child talks to her is `systems/companionQuestTurn.js`.
  *
  * Scales to: any later travelling companion. The follow behaviour, the
  * sheet-driven sprite and the save record are companion-agnostic; who is

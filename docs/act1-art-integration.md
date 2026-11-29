@@ -172,12 +172,22 @@ nothing else changes. Her look is approved as it is. She uses only
 `characters/mariam_idle.png` and `characters/mariam_talk.png` from this bundle;
 no older "Arabic mentor" art is referenced anywhere.
 
-**Jamilla** (`jamilla`) is Zuzu's kid companion. She is on the street the first time
-he steps outside, and once they have met she follows him through the
-neighbourhood and the desert scenes. She is not a second player and not a
-quest-giver: she walks behind Zuzu, and talking to her returns a short line.
-She is mounted by `systems/companionSystem.js` from `data/companions.js`, so
-adding a later companion is a data row.
+**Jamilla** (`jamilla`) is Zuzu's older sister (family and quest briefs
+approved by the owner, 2026-11-29; she was called Lina until that day). She is
+on the street the first time he steps outside, and once they have met she
+follows him through the neighbourhood, the desert scenes and to the lake. She
+is not a second player. She is the kid biologist of Act 1: she gives and
+teaches Desert Healer, Follow the Food Chain, Desert Survival Basics, Desert
+Infection, Balance the Medicine and Toxic Knowledge, and she leads the Dirty
+Spring puzzle at Lake Edge. Mrs. Ramirez is the patient in Desert Healer and
+Desert Infection: those steps carry `requiresNpc: 'mrs_ramirez'`. The four
+Act 2 biology quests name her as giver and stay locked ("Coming in Act 2").
+She is mounted by `systems/companionSystem.js` from `data/companions.js`;
+what talking to her does is `systems/companionQuestTurn.js`.
+
+Art still needed for her (nothing was stubbed): a talk sheet `jamilla_talk`
+(4x4, 96 px, feet at y=91, matching her idle sheet). Until it exists she
+speaks through the dialogue box with her idle and walk sheets.
 
 **Dr. Maya** (`river_biologist`) is untouched — same name, same art, same role.
 

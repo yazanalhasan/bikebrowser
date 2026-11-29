@@ -280,6 +280,17 @@ function _handleGateInteract(scene, obstacle) {
 
 // ── Puzzle Interaction Handler ────────────────────────────────────────────────
 
+/**
+ * The companion a puzzle names as its teacher, if she is in this scene.
+ * @returns {{id: string, name: string}|null}
+ */
+export function puzzleTeacherHere(scene, puzzle) {
+  const id = puzzle?.teacher?.id;
+  if (!id) return null;
+  const here = scene?._companions?.find((c) => c.id === id);
+  return here ? { id, name: here.name || puzzle.teacher.name || id } : null;
+}
+
 function _handlePuzzleInteract(scene, puzzle, interactable = null) {
   const state = scene.registry.get('gameState') || {};
 
@@ -329,12 +340,17 @@ function _handlePuzzleInteract(scene, puzzle, interactable = null) {
     const count = (_failureCounts.get(puzzle.id) || 0) + 1;
     _failureCounts.set(puzzle.id, count);
 
+    // A puzzle can name a teacher. When that companion is here, she is
+    // the one who explains what is wrong and what to fetch, in her words;
+    // when she is not, the notebook says it as before.
+    const teacher = puzzleTeacherHere(scene, puzzle);
+    const lines = teacher ? { ...puzzle, ...puzzle.teacher } : puzzle;
     scene.registry.set('dialogEvent', {
-      speaker: NARRATOR,
+      speaker: teacher ? teacher.name : NARRATOR,
       // From the second try, say what to fetch and where. "You need
       // something antimicrobial..." was all the Dirty Spring ever said,
       // however many times a child came back to it.
-      text: (count >= (puzzle.hintAfter || 2) && puzzle.hintMessage) || puzzle.failMessage,
+      text: (count >= (puzzle.hintAfter || 2) && lines.hintMessage) || lines.failMessage,
       choices: null, step: null,
     });
 

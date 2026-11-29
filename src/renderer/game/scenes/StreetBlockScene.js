@@ -24,7 +24,9 @@
 
 import LocalSceneBase from './LocalSceneBase.js';
 import { startQuest, getCurrentStep, advanceQuest } from '../systems/questSystem.js';
-import { questOfferDialog, resumeParkedQuest, dialogForStep } from '../systems/questDialog.js';
+import {
+  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor,
+} from '../systems/questDialog.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { NPC_PLACEMENTS } from '../data/neighborhoodLayout.js';
 import { getNextQuestForNPC } from '../data/questBoard.js';
@@ -909,6 +911,18 @@ ${line.caption}`;
 
     const NPC_NAMES = { mrs_ramirez: 'Mrs. Ramirez', mr_chen: 'Mr. Chen' };
     const npcName = NPC_NAMES[npcId] || npcId;
+
+    // A step that has to happen beside this person (the patient in
+    // Desert Healer and Desert Infection, which Jamilla gives): talking to
+    // them is how the child gets to it.
+    if (state.activeQuest) {
+      const patientStep = getCurrentStep(state);
+      if (requiredNpcFor(patientStep) === npcId) {
+        this.registry.set('dialogEvent', dialogForStep(patientStep, state,
+          this._activeQuestGiverName(state), { npcPresent: true, npcName }));
+        return;
+      }
+    }
 
     // If there's an active quest with this NPC, continue it
     if (state.activeQuest) {
