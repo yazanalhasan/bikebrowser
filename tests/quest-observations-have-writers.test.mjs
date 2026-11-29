@@ -1,16 +1,20 @@
 /**
- * A quest step that waits for an observation nothing records can never be
- * finished.
+ * No quest that can be started has a step nothing can finish.
  *
- * Owner playtest, 2026-11-29: the Mobius Cave quest (one_sided_forest)
- * was unwinnable. Its steps wait for `topology_zone_entered` and
- * `topology_loop_completed`, and nothing in the game writes either: there
- * is no cave to walk into. The quest is held back from the board and from
- * its giver until the cave ships (HELD_BACK_QUESTS in questBoard.js).
+ * A step that waits for an observation nothing in the game records is a
+ * dead end. Owner playtest, 2026-11-29: the Mobius Cave quest
+ * (one_sided_forest) was one. The audit (scripts/audit-quest-observations.mjs)
+ * found eight such steps in five quests.
  *
- * The audit (scripts/audit-quest-observations.mjs) is a text search, so
- * the lists below are explicit. A NEW step that waits for an observation
- * with no writer fails here until it is wired, held back, or listed.
+ * Owner decisions, 2026-11-29:
+ *   - the cave quest is held back (hidden) until there is a cave;
+ *   - the biology chain is NOT hidden: its four quests are shown on the
+ *     board as locked, "Coming in Act 2", not startable, with the stated
+ *     final goal still in view. The molecular biology bench wires them.
+ *
+ * The lists are in data/questAvailability.js. The audit is a text search,
+ * so the rule here is stated over quests: every quest the audit cannot
+ * finish must be unstartable, and nothing playable may be locked away.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,88 +22,136 @@ import assert from 'node:assert/strict';
 import { auditQuestObservations } from '../scripts/audit-quest-observations.mjs';
 import {
   HELD_BACK_QUESTS,
+  COMING_LATER_QUESTS,
+  COMING_LATER_LABEL,
   getQuestBoard,
   getNextQuestForNPC,
   getNewlyUnlocked,
+  getQuestTree,
 } from '../src/renderer/game/data/questBoard.js';
-
-// Unwinnable today and still offered: the biology chain that ends in the
-// capstone. Hiding the capstone is the owner's call (status.md, 2026-11-29),
-// so these are listed, not hidden. Remove a line when its step is wired.
-const KNOWN_UNWIRED_AND_STILL_OFFERED = [
-  'extract_dna/extract_dna_step:dna_extracted',
-  'understand_expression/extract_rna_step:rna_extracted',
-  'understand_expression/simulate_expression:expression_simulated',
-  'engineer_bacteria/insert_gene:gene_inserted',
-  'engineer_bacteria/run_production:bio_production_complete',
-  'bio_battery_integration/produce_bio_electrolyte:bio_electrolyte_created',
-];
+import { isQuestStartable } from '../src/renderer/game/data/questAvailability.js';
+import { startQuest } from '../src/renderer/game/systems/questSystem.js';
+import QUESTS from '../src/renderer/game/data/quests.js';
 
 const orphans = (await auditQuestObservations()).filter((r) => r.writers.length === 0);
-const key = (r) => `${r.quest}/${r.step}:${r.observation}`;
-
-test('the audit still sees the cave quest as unwinnable (so holding it back is still right)', () => {
-  const cave = orphans.filter((r) => r.quest === 'one_sided_forest').map((r) => r.observation).sort();
-  assert.deepEqual(cave, ['topology_loop_completed', 'topology_zone_entered']);
+const unfinishable = [...new Set(orphans.map((r) => r.quest))].sort();
+const BIOLOGY = ['bio_battery_integration', 'engineer_bacteria', 'extract_dna', 'understand_expression'];
+const everyQuestDone = (except) => ({
+  completedQuests: Object.keys(QUESTS).filter((id) => !except.includes(id)),
+  inventory: [],
 });
 
-test('every quest with a step nothing can finish is held back or on the known list', () => {
-  const unexplained = orphans
-    .filter((r) => !HELD_BACK_QUESTS.has(r.quest))
-    .map(key)
-    .filter((k) => !KNOWN_UNWIRED_AND_STILL_OFFERED.includes(k));
-  assert.deepEqual(unexplained, [], 'a quest step waits for an observation that nothing writes');
+// ── the rule ───────────────────────────────────────────────────────────────
+
+test('no startable quest has a step that waits for an observation nothing writes', () => {
+  const startableDeadEnds = orphans
+    .filter((r) => isQuestStartable(r.quest))
+    .map((r) => `${r.quest}/${r.step} waits for ${r.observation}`);
+  assert.deepEqual(startableDeadEnds, []);
 });
 
-test('the known list has no stale lines', () => {
-  const live = new Set(orphans.map(key));
-  assert.deepEqual(KNOWN_UNWIRED_AND_STILL_OFFERED.filter((k) => !live.has(k)), []);
+test('the audit still finds the eight steps (so the lists are not hiding a blind audit)', () => {
+  assert.equal(orphans.length, 8);
+  assert.deepEqual(unfinishable, [...BIOLOGY, 'one_sided_forest'].sort());
 });
 
-test('a held-back quest is one the audit cannot finish, not a working quest hidden by mistake', () => {
-  for (const id of HELD_BACK_QUESTS) {
-    assert.ok(orphans.some((r) => r.quest === id), `${id} is held back but every step has a writer`);
+test('nothing playable is locked away: every unstartable quest is one the audit cannot finish', () => {
+  for (const id of [...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS]) {
+    assert.ok(unfinishable.includes(id), `${id} is unstartable but every step has a writer`);
+    assert.ok(QUESTS[id], `${id} is a real quest`);
+  }
+  assert.deepEqual([...COMING_LATER_QUESTS].sort(), BIOLOGY);
+  assert.deepEqual([...HELD_BACK_QUESTS], ['one_sided_forest']);
+});
+
+// ── no route starts one ────────────────────────────────────────────────────
+
+test('startQuest refuses every unstartable quest, even with all its prerequisites done', () => {
+  for (const id of [...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS]) {
+    const state = { ...everyQuestDone([id]), activeQuest: null };
+    assert.equal(startQuest(state, id), null, `${id} must not start`);
   }
 });
 
-// A save that has finished everything the cave quest asks for.
-const ready = { completedQuests: ['flat_tire_repair', 'food_chain_tracker', 'the_living_fluid', 'invisible_map'] };
-
-test('the board does not offer or tease the Mobius Cave quest', () => {
-  const board = getQuestBoard(ready);
-  const everywhere = [...board.available, ...board.suggested, ...board.upcoming].map((q) => q.id);
-  assert.ok(!everywhere.includes('one_sided_forest'));
-  assert.ok(!getQuestBoard({ completedQuests: [] }).upcoming.some((q) => q.id === 'one_sided_forest'));
-});
-
-test('Mr. Chen does not hand out the Mobius Cave quest', () => {
-  const seen = new Set(ready.completedQuests);
-  let state = { completedQuests: [...seen] };
-  // Walk everything he would offer from here; the cave must never come up.
-  for (let i = 0; i < 40; i += 1) {
-    const offer = getNextQuestForNPC('mr_chen', state, { ignoreActive: true });
-    if (!offer) break;
-    assert.notEqual(offer, 'one_sided_forest');
-    seen.add(offer);
-    state = { completedQuests: [...seen] };
+test('no giver hands one out, however far the child has got', () => {
+  const givers = [...new Set(getQuestTree().map((q) => q.giver).filter(Boolean))];
+  assert.ok(givers.length >= 2);
+  // Walk everything each giver would ever offer, completing as we go.
+  for (const giver of givers) {
+    const done = new Set();
+    for (let i = 0; i < 80; i += 1) {
+      const offer = getNextQuestForNPC(giver, { completedQuests: [...done] }, { ignoreActive: true });
+      if (!offer) break;
+      assert.ok(isQuestStartable(offer), `${giver} offered ${offer}`);
+      done.add(offer);
+    }
+  }
+  // And with everything else finished, still nothing.
+  const state = everyQuestDone([...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS]);
+  for (const giver of givers) {
+    assert.equal(getNextQuestForNPC(giver, state, { ignoreActive: true }), null, giver);
   }
 });
 
-test('finishing The Living Fluid does not announce the cave quest as unlocked', () => {
-  const unlocked = getNewlyUnlocked('the_living_fluid', { completedQuests: ['food_chain_tracker'] });
-  assert.ok(!unlocked.some((q) => q.id === 'one_sided_forest'));
+test('finishing a quest never announces an unstartable one as unlocked', () => {
+  for (const entry of getQuestTree()) {
+    const state = everyQuestDone([entry.id, ...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS]);
+    for (const unlocked of getNewlyUnlocked(entry.id, state)) {
+      assert.ok(isQuestStartable(unlocked.id), `${entry.id} announced ${unlocked.id}`);
+    }
+  }
 });
 
-test('a save already on the cave quest, or done with it, still shows it', () => {
-  const active = getQuestBoard({ completedQuests: ready.completedQuests, activeQuest: { id: 'one_sided_forest', stepIndex: 2 } });
-  assert.equal(active.active?.id, 'one_sided_forest');
-  const done = getQuestBoard({ completedQuests: [...ready.completedQuests, 'one_sided_forest'] });
-  assert.ok(done.completed.some((q) => q.id === 'one_sided_forest'));
+// ── what the board shows ───────────────────────────────────────────────────
+
+for (const [name, state] of [
+  ['a new game', { completedQuests: [] }],
+  ['a save with every playable quest done', everyQuestDone([...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS])],
+]) {
+  test(`on ${name}, the biology quests are on the board as locked "${COMING_LATER_LABEL}"`, () => {
+    const board = getQuestBoard(state);
+    assert.deepEqual(board.comingLater.map((q) => q.id).sort(), BIOLOGY);
+    for (const q of board.comingLater) {
+      assert.equal(q.hint, 'Coming in Act 2');
+      assert.equal(q.status, 'coming_later');
+      assert.equal(q.title, QUESTS[q.id].title);
+    }
+    const offered = [...board.available, ...board.suggested, ...board.upcoming].map((q) => q.id);
+    for (const id of [...BIOLOGY, 'one_sided_forest']) {
+      assert.ok(!offered.includes(id), `${id} is not offered or teased as upcoming`);
+    }
+    // The cave is hidden, not listed as coming.
+    assert.ok(!board.comingLater.some((q) => q.id === 'one_sided_forest'));
+  });
+}
+
+test('the stated final goal stays in view', () => {
+  const board = getQuestBoard({ completedQuests: [] });
+  assert.equal(board.capstone.title, 'Final Goal: Biology Meets Engineering');
+  assert.ok(board.locked.some((slot) => /Biology Meets Engineering/.test(slot.hint)));
+  assert.ok(board.comingLater.some((q) => q.title === 'Biology Meets Engineering'));
 });
 
-test('holding the cave back does not strand the quest behind it', () => {
-  // engineer_bacteria is reached through understand_expression; the cave
-  // only pointed at it.
-  const state = { completedQuests: ['food_chain_tracker', 'extract_dna', 'understand_expression'] };
-  assert.ok(getQuestBoard(state).available.some((q) => q.id === 'engineer_bacteria'));
+test('a save already on one of these quests, or done with it, still shows it', () => {
+  for (const id of [...BIOLOGY, 'one_sided_forest']) {
+    const active = getQuestBoard({ completedQuests: [], activeQuest: { id, stepIndex: 1 } });
+    assert.equal(active.active?.id, id);
+    assert.ok(!active.comingLater.some((q) => q.id === id), `${id} is not also listed as coming`);
+    const done = getQuestBoard({ completedQuests: [id] });
+    assert.ok(done.completed.some((q) => q.id === id));
+  }
+});
+
+test('there are no dead ends: with everything playable done, nothing is offered and nothing is waiting', () => {
+  const board = getQuestBoard(everyQuestDone([...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS]));
+  assert.deepEqual(board.available, []);
+  assert.deepEqual(board.upcoming, []);
+  assert.equal(board.active, null);
+});
+
+test('the board component draws the coming-later list', async () => {
+  const { readFileSync } = await import('node:fs');
+  const jsx = readFileSync(new URL('../src/renderer/game/GameContainer.jsx', import.meta.url), 'utf8');
+  assert.match(jsx, /board\.comingLater\.map\(/);
+  assert.match(jsx, /data-testid="quest-coming-later"/);
 });

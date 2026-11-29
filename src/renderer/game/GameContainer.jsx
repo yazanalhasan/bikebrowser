@@ -3162,6 +3162,24 @@ function QuestBoardPanel({ state, onClose }) {
         </div>
       )}
 
+      {/* Written, not playable yet: shown so the goal stays in view,
+          never offered (data/questAvailability.js). No icon glyphs here:
+          the HUD's emoji are being replaced, not added to. */}
+      {board.comingLater?.length > 0 && (
+        <div className="mb-2" data-testid="quests-coming-later">
+          <div className="font-semibold text-gray-500 text-xs mb-1">{board.comingLater[0].hint}</div>
+          {board.comingLater.map((q) => (
+            <div key={q.id} data-testid="quest-coming-later" className="rounded-lg bg-gray-50 border border-gray-200 p-1.5 mb-1 opacity-70">
+              <div className="flex items-center gap-1">
+                <span className="text-xs font-semibold text-gray-600">{q.title}</span>
+                <span className="text-[9px] text-gray-500 ml-auto border border-gray-300 rounded px-1">Locked</span>
+              </div>
+              <div className="text-[10px] text-gray-500">{q.hint}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Unlocked capstone content */}
       {board.unlocked?.length > 0 && (
         <div className="mb-2">
