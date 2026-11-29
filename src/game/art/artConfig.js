@@ -31,6 +31,31 @@ export const DEPTHS = {
  */
 export const CHARACTER_PIXEL_SCALE = 1.1;
 
+/**
+ * Draw rooms at a whole-number zoom (overnight brief P2, 2026-11-29).
+ *
+ * Filling the window width gave fractional zooms: the garage at 1.6 and the
+ * Dry Wash at 1.42 on a 1280x720 window. Nearest-neighbour scaling at 1.6
+ * draws some art pixels 1 screen pixel wide and their neighbours 2, which is
+ * the uneven, crawling look pixel art gets when it is stretched.
+ *
+ * With this on, a room is drawn at the largest whole zoom at which its whole
+ * width fits (never below 1), and whatever is left of the window is filled
+ * by the room's own ground carried on past its edge
+ * (`LocalSceneBase#addGroundTexture`), never by a flat band.
+ *
+ * One switch, so the owner can compare: `false` is the fill-the-width fit
+ * exactly as it was.
+ */
+export const INTEGER_ZOOM = true;
+
+/**
+ * How far past the room's edge its ground carries on, in world pixels.
+ * Enough for the widest leftover there is: a 1599px window showing an 800px
+ * room at zoom 1 leaves 400 either side.
+ */
+export const GROUND_APRON_PX = 640;
+
 export const SCALE = {
   zuzu: 1,
   child: 1,

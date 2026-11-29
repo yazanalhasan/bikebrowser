@@ -561,14 +561,14 @@ export default class LabRigBase extends LocalSceneBase {
     const w = this._worldDim.w, h = this._worldDim.h;
     // Painted lab wall and bench floor. The faint instrument grid stays on
     // top — it is rig chrome that helps read the apparatus, not scenery.
-    if (!addGround(this, ART.materiallab_wall_backdrop, 0, 0, w, h, { depth: -1 })) {
+    if (!this.addGroundTexture(ART.materiallab_wall_backdrop, 0, 0, w, h, { depth: -1 })) {
       this.add.rectangle(w / 2, h / 2, w, h, COL_BG);
     }
     const grid = this.add.graphics();
     grid.lineStyle(1, COL_GRID, 0.25);
     for (let x = 0; x <= w; x += 40) grid.lineBetween(x, 60, x, h - 40);
     for (let y = 60; y <= h - 40; y += 40) grid.lineBetween(0, y, w, y);
-    if (!addGround(this, ART.materiallab_floor, 0, h - 55, w, 55, { depth: 0 })) {
+    if (!this.addGroundTexture(ART.materiallab_floor, 0, h - 55, w, 55, { depth: 0 })) {
       this.add.rectangle(w / 2, h - 30, w, 50, COL_FLOOR).setDepth(0);
     }
   }
