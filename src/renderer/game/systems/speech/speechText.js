@@ -144,12 +144,15 @@ export function toSpeech(text) {
   // (which wants a capital) never saw it and "2e⁻" came out "2e^-".
   out = out.replace(/(^|[^A-Za-z])(\d?)\s*e\s*⁻/g,
     (_, pre, n) => `${pre}${n ? `${n} ` : ''}e minus`);
+  // A square bracket closes a complex ion the way a round one closes a
+  // group: [Cu(NH₃)₄]²⁺ ends "2 plus". It used to fall through to the
+  // power rule and be read "squared+" (review SHOULD, 2026-11-28).
   // A bracket can carry its own subscript before the charge:
   // Al(OH)₄⁻ is "Al(OH) 4 minus", not "Al(OH) 4 ^-".
   out = out
-    .replace(/([A-Z][a-z]?[₀-₉]*|\)[₀-₉]*)\s*([²³¹⁴-⁹]?)\s*⁺/g,
+    .replace(/([A-Z][a-z]?[₀-₉]*|[)\]][₀-₉]*)\s*([²³¹⁴-⁹]?)\s*⁺/g,
       (_, el, n) => `${el} ${n ? `${SUPER[n]} ` : ''}plus`)
-    .replace(/([A-Z][a-z]?[₀-₉]*|\)[₀-₉]*)\s*([²³¹⁴-⁹]?)\s*⁻(?![¹²³⁰⁴-⁹])/g,
+    .replace(/([A-Z][a-z]?[₀-₉]*|[)\]][₀-₉]*)\s*([²³¹⁴-⁹]?)\s*⁻(?![¹²³⁰⁴-⁹])/g,
       (_, el, n) => `${el} ${n ? `${SUPER[n]} ` : ''}minus`)
     .replace(/([A-Za-z)])([₀-₉]+)/g,
       (_, before, digits) => `${before} ${[...digits]

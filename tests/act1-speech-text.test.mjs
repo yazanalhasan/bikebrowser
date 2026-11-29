@@ -223,3 +223,18 @@ test('vocabulary keeps its own words and loses only the icons', () => {
   assert.equal(stripPictographs('N'), 'N');
   assert.equal(toSpeech('5 N'), '5 newtons');
 });
+
+test('a charge after a square bracket is a charge, not a power', () => {
+  // Review SHOULD, 2026-11-28: "]2+" was read "squared+".
+  assert.match(toSpeech('[Cu(NH₃)₄]²⁺ is blue'), /\] 2 plus is blue$/);
+  assert.match(toSpeech('[Fe(CN)₆]³⁻'), /\] 3 minus$/);
+  assert.match(toSpeech('[OH]⁻'), /\] minus$/);
+  assert.match(toSpeech('[NH₄]⁺'), /\] plus$/);
+  for (const text of ['[Cu(NH₃)₄]²⁺', '[Fe(CN)₆]³⁻', '[OH]⁻']) {
+    assert.doesNotMatch(toSpeech(text), /squared|cubed|\^|[⁺⁻]|[+-]$/, text);
+  }
+  // The round-bracket and bare-symbol cases this sits beside still hold.
+  assert.equal(toSpeech('SO₄²⁻ and Ca²⁺'), 'SO 4 2 minus and Ca 2 plus');
+  // And a real power after a bracket is still a power.
+  assert.match(toSpeech('[a + b]²'), /squared/);
+});
