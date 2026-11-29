@@ -1,0 +1,568 @@
+{
+ "what": "every sprite with Lab-purple on its outer ring, before and after the second cleaning pass",
+ "purple": "CIELAB hue 285-355 degrees, chroma >= 8, on opaque pixels touching transparency",
+ "key_tinted": "purple with red at least 6 above green",
+ "scope": "sprite files up to 300x300 under public/assets; backdrops, character sheets and atlases are not in this audit",
+ "rows": [
+  {
+   "file": "public/assets/game/act1/props/zuzu_bike.png",
+   "kind": "deliberate",
+   "note": "Zuzu's bike: the spokes STAY PURPLE (owner decision)",
+   "ring_purple_before": 1385,
+   "ring_purple": 1385,
+   "ring_key_tinted": 1380
+  },
+  {
+   "file": "public/assets/ecology/plants/desert_lavender.png",
+   "kind": "deliberate",
+   "note": "violet flowers; this sprite is being redone from the owner photo (item 6)",
+   "ring_purple_before": 233,
+   "ring_purple": 233,
+   "ring_key_tinted": 233
+  },
+  {
+   "file": "public/assets/game/act1/props/beaker.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 209,
+   "ring_purple": 16,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/crystal_cluster.png",
+   "kind": "deliberate",
+   "note": "a purple crystal",
+   "ring_purple_before": 154,
+   "ring_purple": 154,
+   "ring_key_tinted": 154
+  },
+  {
+   "file": "public/assets/game/act1/grounds/saltriver_water.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 148,
+   "ring_purple": 74,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/thermometer.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 100,
+   "ring_purple": 15,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/pool_slide.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 88,
+   "ring_purple": 55,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/plants/juniper.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 86,
+   "ring_purple": 79,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/animals/heron.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 65,
+   "ring_purple": 31,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/ui/badge_question.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 62,
+   "ring_purple": 57,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/filing_cabinet.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 57,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/grounds/saltriver_bank.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 42,
+   "ring_purple": 16,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/parts_bin.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 41,
+   "ring_purple": 38,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/mineral_deposit.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 35,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/food_chain.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 34,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/plants/cottonwood.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 32,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/plants/agave.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 31,
+   "ring_purple": 8,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/burner_flame.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 31,
+   "ring_purple": 28,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/hex_key_set.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 30,
+   "ring_purple": 25,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/microbial_sample_jar.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 29,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/lantern.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 27,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/animals/dog_poodle.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 25,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/mine_cart.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 25,
+   "ring_purple": 3,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/water_math.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 21,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/plants/saguaro.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 19,
+   "ring_purple": 4,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/bleachers.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 19,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/plants/pinyon.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 18,
+   "ring_purple": 14,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/flow_rate.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 17,
+   "ring_purple": 6,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/plant_ratio.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 16,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/surface_copper.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 16,
+   "ring_purple": 5,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/clipboard.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 16,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/test_coupons.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 16,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/trail_lock_marker.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 15,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/creosote_resin.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 14,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/deep_copper_ore.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 14,
+   "ring_purple": 3,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/conductivity.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 13,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/mountain_spring.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 13,
+   "ring_purple": 7,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/plants/jojoba.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 11,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/plants/saguaro.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 11,
+   "ring_purple": 4,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/animals/elk.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 10,
+   "ring_purple": 3,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/plants/cattail.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 10,
+   "ring_purple": 3,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/water_bottle.png",
+   "kind": "blue",
+   "note": "blue or blue-grey in the drawing: what is left has no red in it",
+   "ring_purple_before": 8,
+   "ring_purple": 5,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/drinking_fountain.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 8,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/multi_tool.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 8,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/garage_lamp.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 7,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/animals/hawk.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 6,
+   "ring_purple": 3,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/monsoon_warning_sign.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 6,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/diving_board.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 5,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/signpost_ancient.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 5,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/animals/bighorn_sheep.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 4,
+   "ring_purple": 3,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/notebook.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 4,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/map/icon_lock.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 4,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/fence_panel.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 4,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/animals/frog.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 3,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/challenges/load_weight.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 3,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/pencil.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 3,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/reed_fiber.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 3,
+   "ring_purple": 1,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/spring_contaminated.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 3,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/plants/mesquite.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 2,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/animals/kangaroo_rat.png",
+   "kind": "mixed",
+   "note": "pink inside the ears",
+   "ring_purple_before": 1,
+   "ring_purple": 1,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/ecology/terrain/dry_wash.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/animals/hawk.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 1,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/animals/jackrabbit.png",
+   "kind": "mixed",
+   "note": "pink inside the ears",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/barrel_cactus_water.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/items/freshwater_shell.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/map/icon_home.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/map/icon_mountain.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/fishing_rod.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/old_crate.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/props/towel_rack.png",
+   "kind": "residue",
+   "note": "cleaned",
+   "ring_purple_before": 1,
+   "ring_purple": 0,
+   "ring_key_tinted": 0
+  }
+ ]
+}

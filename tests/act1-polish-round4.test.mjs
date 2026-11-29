@@ -148,7 +148,10 @@ test('the way off the map is readable and out from under the arrow pad', () => {
 test('the quest column fades while Zuzu is at something he can use', () => {
   const container = read('src/renderer/game/GameContainer.jsx');
   assert.match(container, /registry\.get\('propPromptVisible'\)/);
-  assert.match(container, /atProp \? 'opacity-0' : 'opacity-100'/);
+  // Faded AND out of the way of taps: an invisible chip that still
+  // took a tap sat over the garage workbench (review of 537f25b).
+  assert.ok(container.includes("atProp ? 'opacity-0 [&_*]:!pointer-events-none' : 'opacity-100'"),
+    'the column must fade, and take no taps while it is faded');
   const base = read('src/renderer/game/scenes/LocalSceneBase.js');
   assert.match(base, /registry\.set\('propPromptVisible', anyPrompting\)/,
     'the scene must publish it for the HUD to read');

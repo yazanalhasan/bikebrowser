@@ -209,11 +209,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "506d00faba3a3e82",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "22f68a8b51032728",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 663 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 19 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -235,11 +235,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "5f645368bf4e7620",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 43 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "fdf45114285c9cba",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 41 px before the second pass, 38 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -312,11 +312,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "977b90f00aa9631a",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 23 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "3e83c57f041fb9b0",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 31 px before the second pass, 28 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -347,11 +347,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "ff35683a87ff5d67",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "71be336865c2d8c6",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 102 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 57 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -408,11 +408,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "947caca2aeea6065",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "80a47a4618a09a4f",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 310 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 13 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -460,11 +460,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "2999e2a9e5cbe6ba",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 25 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "59eefbe68cc81f84",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 17 px before the second pass, 6 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -501,11 +501,11 @@
         "what": "the tray's right-hand rim closes round its corner and the tweezers are whole"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "100d516cf21c4faf",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "b720e2b11dc02aa8",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 88 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 34 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -527,11 +527,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "5153d31ef478e3d7",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 21 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "9da45f1ae7b02cea",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 100 px before the second pass, 15 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -579,11 +579,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "2a38fb30d1c137b2",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "1568f187bd68f33d",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 112 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 16 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -605,11 +605,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "81e36ada02cc9c2a",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "c72afd9d2b527ed3",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 80 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 21 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -631,11 +631,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "40f0494a2d58560a",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "c92560d8ab794f9e",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 26 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 16 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -772,11 +772,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "5021e0ddbbc23492",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "b86b7dda170356ae",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 108 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 14 px before the second pass, 3 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -864,11 +864,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "eb0b3a555702ed97",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "cd0beb030215a015",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 362 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 5 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -948,7 +948,14 @@
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
-      "facing": "left"
+      "facing": "left",
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "50900e1d3d207e70",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 25 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
+      }
     },
     {
       "slot": "dog_vest",
@@ -1486,11 +1493,11 @@
         "what": "the side cut is gone and the base sits on soil; the under-edge is still fairly straight (20 px) because the rosette itself is wide and flat"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "55de9c8c75267285",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 251 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "13433445375992e0",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 31 px before the second pass, 8 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -1829,11 +1836,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "ec27328dde086066",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "35982890d2a39f38",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 178 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 10 px before the second pass, 3 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -1930,10 +1937,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/detint_outline.py",
-        "sha256_16": "2af06151c58243aa",
-        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "81392fcf1242c239",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 6 px before the second pass, 3 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -1998,11 +2006,11 @@
         "what": "sits on soil; a 33 px straight stretch remains under the middle of the bush"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "8d689549ec64f95a",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "01addc16e8322dd1",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 257 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 11 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2039,11 +2047,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "c6b78e4fd2eb7b19",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 109 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "15b07e017aece652",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 86 px before the second pass, 79 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2115,11 +2123,11 @@
         "what": "roots where the trunk was sawn off; the canopy is still cut flat down its LEFT side, which this pass did not address"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "198ad0aa653ed5f2",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "302deb66ad8ef8b6",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 1288 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 2 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2181,11 +2189,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "d9df5b590e3e80cf",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 305 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "92ef13ab31418280",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 18 px before the second pass, 14 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2347,11 +2355,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "4e1e58d225019698",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "19974ad1deb86b7d",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 141 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 11 px before the second pass, 4 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2388,11 +2396,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "47046ea238cc3024",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "e9f507cff335ae03",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 111 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2537,6 +2545,13 @@
       "qa": {
         "score": 4,
         "notes": "One post-and-rail fence section. The park fence was a row of thin rectangles."
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "a5814726137cf94a",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 4 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2746,11 +2761,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "2755887d4da8fef1",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "128651aa15c018b0",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 59 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2781,11 +2796,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "141e0717f61962b2",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "05a5726d2acd74d3",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 73 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 8 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2806,7 +2821,14 @@
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
-      "facing": "left"
+      "facing": "left",
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "071bee5bc99ddac6",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 3 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
+      }
     },
     {
       "slot": "garage_lights",
@@ -2863,11 +2885,11 @@
       },
       "facing": "left",
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "0b5e215bedfe9fd6",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "a271ea6bf5b96fb3",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 208 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 4 px before the second pass, 3 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -2919,11 +2941,11 @@
       },
       "facing": "left",
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "375b54be79ed8b0d",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 52 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "7f3df36cce6e1c51",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 65 px before the second pass, 31 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3019,11 +3041,11 @@
       },
       "facing": "right",
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "00e5b9e5cd05cd11",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "bddda31190e124fa",
         "kind": "mixed",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 34 purple edge px before, 5 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3074,6 +3096,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "992ca6f27ab038aa",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 16 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3170,11 +3199,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "00913dd971f396f2",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "cc37640a765682d3",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 39 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 27 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3240,11 +3269,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "ad58e81c5be799a0",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "85306bca6b03ca52",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 25 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 7 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3374,10 +3403,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/detint_outline.py",
-        "sha256_16": "8c1014257e773850",
-        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "c55622df34a2d929",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 3 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3500,6 +3530,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "cc997813a59f40cb",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3558,11 +3595,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "de5774fba751fe56",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "95f75707b1e797c2",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 57 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 4 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3619,6 +3656,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "e127237f580d076c",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3787,11 +3831,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "4b4c12417afc83d5",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 20 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "1261765ff57d7281",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 209 px before the second pass, 16 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3879,11 +3923,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "3d800b5e12c5dee1",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "a7054300bf3ab7e6",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 31 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 29 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3935,11 +3979,11 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261128_233000_mine_cart"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "d8a616b2c04e5d2a",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "fcd87a9b63e2549e",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 83 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 25 px before the second pass, 3 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -3961,10 +4005,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/detint_outline.py",
-        "sha256_16": "48521ba9777ddc6e",
-        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "e105a978de4af49d",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 35 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -4023,11 +4068,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "c042ac587cd9c6f3",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 38 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "9b36db0d833e407d",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 13 px before the second pass, 7 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -4122,6 +4167,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "1990494d7bd41aca",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 4 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -4190,6 +4242,13 @@
         "staging": "artifacts/creative/comfyui/bikebrowser/20261129_030000_cut_sprites",
         "reference_use": "own shipped art only: each input image is the project's own sprite. No owner photo or outside image.",
         "what": "the left side and the bottom of the crate, which the image edge cut off; the left edge is a little ragged. 66 magenta key pixels between the slats set to the sprite's darkest colour"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "d9102bfcab081219",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -4250,6 +4309,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "7f08ec9468a43f7c",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 3 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -4766,11 +4832,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "6a920fa9b512eacd",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 450 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "5db2e9451b5984f7",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 88 px before the second pass, 55 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5081,11 +5147,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "75d95858911f6773",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "50bf4316dd1a0e44",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 23 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 3 px before the second pass, 1 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5105,6 +5171,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "6ad6cb373cef663c",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 10 px before the second pass, 3 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5161,11 +5234,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "81a9b75e57b867f6",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "ee31e510f5c9aff1",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 21 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5196,11 +5269,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "83913c90d51b81f9",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "e3916a1983d01d84",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 57 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 14 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5327,11 +5400,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "ed8a6a731310c697",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "079222404908fea3",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 103 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 19 px before the second pass, 4 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5353,11 +5426,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "4b319d93deb5bbbb",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 45 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "6ec095928dbcd5be",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 42 px before the second pass, 16 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5379,11 +5452,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "dc338cd8c4583491",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 75 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "01bbd0da03524e09",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 148 px before the second pass, 74 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5455,11 +5528,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "a9a72b48924c064a",
-        "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 78 purple edge px before, 0 after)"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "422b9e07603a7195",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 30 px before the second pass, 25 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5488,6 +5561,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "d2100fbe40cfb966",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5525,11 +5605,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "81f8cdaef722ad0e",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "ad536ca2ef188cd0",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 1269 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 32 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5584,11 +5664,11 @@
         "notes": "Weathered blank signpost for the Desert Trail puzzle. Was a signpost emoji."
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "245337fa4487d188",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "d1d0954428508d15",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 30 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 5 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -5918,11 +5998,11 @@
         "notes": "Murky spring pool for the Lake Edge puzzle. Was a test-tube emoji."
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "88a67c55f31e0fcf",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "fb3f66788edc4415",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 77 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 3 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6067,10 +6147,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/detint_outline.py",
-        "sha256_16": "1cb6d1fc7be408ac",
-        "what": "purple key residue in the outline recoloured to a warm dark (no pixel removed); separate pieces touching the image border (slices of the neighbouring sprite on the sheet) removed"
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "dde6cd653f828f91",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 16 px before the second pass, 5 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6202,11 +6283,11 @@
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "d7d8a58d05ae7294",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "22e5eb2e8889e2e5",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 101 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 1 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6228,11 +6309,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "79537d8eb3f699d5",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "e479f4874bc8a389",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 28 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 15 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6351,6 +6432,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "c3473d217248eb19",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 62 px before the second pass, 57 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6476,6 +6564,13 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "d7e84cd09ce1990e",
+        "kind": "residue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 6 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6504,6 +6599,13 @@
       "qa": {
         "score": 4,
         "notes": "visual QA on contact sheet: style match to eb Props library, clean alpha, no text"
+      },
+      "outline_cleanup": {
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "2d7f91cd175dbde1",
+        "kind": "blue",
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 8 px before the second pass, 5 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {
@@ -6650,11 +6752,11 @@
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
       },
       "outline_cleanup": {
-        "date": "2026-11-28",
-        "script": "scripts/art/purple_edge_audit.py",
-        "sha256_16": "504894adfffe6120",
+        "date": "2026-11-29",
+        "script": "scripts/art/purple_edge_audit.py (--write, then --lab --write)",
+        "sha256_16": "906394ed5cd6b346",
         "kind": "residue",
-        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed (docs/purple-edge-audit.json: 88 purple edge px before, 0 after)"
+        "what": "purple key residue along the edge recoloured to a warm dark at the same brightness; no pixel added or removed. By CIELAB hue on the outer ring: 8 px before the second pass, 0 after, 0 of them with red in them (docs/purple-ring-lab.json)"
       }
     },
     {

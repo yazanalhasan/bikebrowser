@@ -39,6 +39,7 @@ import numpy as np
 from PIL import Image
 
 import detint_outline as d
+import lab_purple as lp
 
 TABLE = os.path.join(d.REPO, 'docs', 'purple-edge-audit.json')
 THRESHOLD = 15
@@ -144,11 +145,106 @@ def make_list():
              kinds.count('mixed'), kinds.count('residue')))
 
 
+LAB_TABLE = os.path.join(d.REPO, 'docs', 'purple-ring-lab.json')
+RED_LEAN = 6                    # red at least this far above green: key colour, not blue
+LAB_REACH = 3
+
+
+def key_tinted(a):
+    """Lab-purple AND leaning red: the key colour mixed into an outline.
+
+    Lab hue cannot tell violet from navy - pure blue sits at 306
+    degrees, between violet and magenta - so the navy outline of a blue
+    slide, a blue parts bin or a blue badge reads as "purple" too. Key
+    residue is magenta mixed down, and magenta has red in it: these
+    pixels have red above green. A blue thing's outline does not.
+    """
+    r = a[..., 0].astype(int)
+    g = a[..., 1].astype(int)
+    return lp.purple(a) & (r >= g + RED_LEAN)
+
+
+def lab_pass(write):
+    """The second pass (review of 537f25b, MUST 4), by Lab hue on the ring.
+
+    Every sprite that is not marked deliberate: key-tinted pixels
+    within three of the edge take a warm dark hue at the same
+    brightness (no more colourful than they were). Mixed sprites: only
+    the dark ones, within two. Writes docs/purple-ring-lab.json with
+    every file that has any Lab-purple on its ring, before and after.
+    """
+    rows = []
+    recoloured = 0
+    for rel in sprites():
+        a = load(rel)
+        if a.shape[0] * a.shape[1] > MAX_AREA or not (a[..., 3] > 20).any():
+            continue
+        before = lp.ring_purple(a)
+        if not before:
+            continue
+        if rel in DELIBERATE:
+            rows.append({'file': rel, 'kind': 'deliberate', 'note': DELIBERATE[rel],
+                         'ring_purple_before': before, 'ring_purple': before,
+                         'ring_key_tinted': int((key_tinted(a) & lp.ring(a)).sum())})
+            continue
+        if 'zuzu_bike' in rel or '/atlases/' in rel:
+            raise SystemExit('never the bike')
+        mask = key_tinted(a) & lp.ring(a, LAB_REACH)
+        if rel in MIXED:
+            mask &= lp.ring(a, MIXED_REACH) & (a[..., :3].max(axis=2) <= MIXED_MAX_VALUE * 255)
+        out = a.copy()
+        for y, x in zip(*np.where(mask)):
+            r, g, b = (int(v) / 255.0 for v in a[y, x, :3])
+            _h, sat, value = colorsys.rgb_to_hsv(r, g, b)
+            r2, g2, b2 = colorsys.hsv_to_rgb(d.OUTLINE_HUE / 360.0, min(sat, d.OUTLINE_SAT), value)
+            out[y, x, :3] = (round(r2 * 255), round(g2 * 255), round(b2 * 255))
+        if alpha_sha(out) != alpha_sha(a):
+            raise SystemExit('%s: the silhouette would change' % rel)
+        n = int(mask.sum())
+        recoloured += n
+        if write and n:
+            Image.fromarray(out, 'RGBA').save(os.path.join(d.REPO, rel))
+        after = lp.ring_purple(out)
+        tinted = int((key_tinted(out) & lp.ring(out)).sum())
+        kind = 'mixed' if rel in MIXED else ('blue' if after >= 5 else 'residue')
+        rows.append({'file': rel, 'kind': kind,
+                     'note': (MIXED[rel] if rel in MIXED else
+                              'blue or blue-grey in the drawing: what is left has no red in it'
+                              if kind == 'blue' else 'cleaned'),
+                     'ring_purple_before': before, 'ring_purple': after,
+                     'ring_key_tinted': tinted})
+    rows.sort(key=lambda r: -r['ring_purple_before'])
+    if write:
+        with io.open(LAB_TABLE, 'w', encoding='utf-8', newline=chr(10)) as fh:
+            json.dump({
+                'what': 'every sprite with Lab-purple on its outer ring, before and after the '
+                        'second cleaning pass',
+                'purple': 'CIELAB hue %d-%d degrees, chroma >= %d, on opaque pixels touching '
+                          'transparency' % (lp.HUE[0], lp.HUE[1], lp.CHROMA),
+                'key_tinted': 'purple with red at least %d above green' % RED_LEAN,
+                'scope': 'sprite files up to 300x300 under public/assets; backdrops, character '
+                         'sheets and atlases are not in this audit',
+                'rows': rows,
+            }, fh, indent=1)
+            fh.write(chr(10))
+    kinds = [r['kind'] for r in rows]
+    print('%d files, %d px recoloured%s; ring purple %d -> %d (deliberate aside: %d -> %d); '
+          'kinds %s'
+          % (len(rows), recoloured, '' if write else ' (report only)',
+             sum(r['ring_purple_before'] for r in rows), sum(r['ring_purple'] for r in rows),
+             sum(r['ring_purple_before'] for r in rows if r['kind'] != 'deliberate'),
+             sum(r['ring_purple'] for r in rows if r['kind'] != 'deliberate'),
+             {k: kinds.count(k) for k in sorted(set(kinds))}))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--lab', action='store_true', help='the second pass, by Lab hue')
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
+    if args.lab:
+        return lab_pass(args.write)
     if args.list:
         return make_list()
     table = json.load(io.open(TABLE, encoding='utf-8'))
