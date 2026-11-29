@@ -1,5 +1,5 @@
 /**
- * The fish, the food-chain tray and the old crate are whole.
+ * The food-chain tray and the old crate are whole.
  *
  * Review of 51c6d36, item 4: "fish tail, food_chain, old_crate". Each
  * ran into the edge of its own image and stopped in a straight line:
@@ -20,8 +20,9 @@ import { PNG } from 'pngjs';
 
 const root = new URL('../', import.meta.url);
 const manifest = readFileSync(new URL('docs/act1-art-manifest.json', root), 'utf8');
+// The fish was finished this way too, and then redrawn whole at the
+// owner's word (tests/act1-fish-forked-tail.test.mjs).
 const SPRITES = {
-  fish: 'public/assets/game/act1/animals/fish.png',
   food_chain: 'public/assets/game/act1/challenges/food_chain.png',
   old_crate: 'public/assets/game/act1/props/old_crate.png',
 };

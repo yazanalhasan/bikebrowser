@@ -105,7 +105,7 @@ test('a talk sheet is its idle sheet, bobbing', () => {
 // generated before the manifest recorded seeds. That is debt, named
 // here so it can only shrink: a NEW seedless entry fails, and when one
 // of these gets its seed back the count comes down with it.
-const SEEDLESS_DEBT = 88;
+const SEEDLESS_DEBT = 87;
 
 test('no new generated art arrives without a seed', () => {
   const seedless = MANIFEST.entries

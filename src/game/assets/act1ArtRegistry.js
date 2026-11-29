@@ -25,7 +25,7 @@ export const ACT1_ART = Object.freeze({
   "act1.animals.dog_brown": Object.freeze({ key: "act1.animals.dog_brown", path: "assets/game/act1/animals/dog_brown.png", anchor: "ground", width: 56, height: 49, slot: "dog_brown", facing: "right" }),
   "act1.animals.dog_poodle": Object.freeze({ key: "act1.animals.dog_poodle", path: "assets/game/act1/animals/dog_poodle.png", anchor: "ground", width: 50, height: 56, slot: "dog_poodle", facing: "left" }),
   "act1.animals.dog_vest": Object.freeze({ key: "act1.animals.dog_vest", path: "assets/game/act1/animals/dog_vest.png", anchor: "ground", width: 50, height: 56, slot: "dog_vest", facing: "right" }),
-  "act1.animals.fish": Object.freeze({ key: "act1.animals.fish", path: "assets/game/act1/animals/fish.png", anchor: "ground", width: 45, height: 18, slot: "fish", facing: "left" }),
+  "act1.animals.fish": Object.freeze({ key: "act1.animals.fish", path: "assets/game/act1/animals/fish.png", anchor: "ground", width: 89, height: 37, slot: "fish", facing: "left" }),
   "act1.animals.frog": Object.freeze({ key: "act1.animals.frog", path: "assets/game/act1/animals/frog.png", anchor: "ground", width: 40, height: 30, slot: "frog", facing: "left" }),
   "act1.animals.hawk": Object.freeze({ key: "act1.animals.hawk", path: "assets/game/act1/animals/hawk.png", anchor: "ground", width: 96, height: 91, slot: "hawk", facing: "right" }),
   "act1.animals.heron": Object.freeze({ key: "act1.animals.heron", path: "assets/game/act1/animals/heron.png", anchor: "ground", width: 51, height: 64, slot: "heron", facing: "left" }),

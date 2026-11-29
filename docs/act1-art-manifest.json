@@ -2437,58 +2437,89 @@
       "slot": "fish",
       "target_repo_path": "public/assets/game/act1/animals/fish.png",
       "origin": "generated",
-      "source": "gen:animal_fish",
-      "source_path": "/workspace/bb-art-work/gen_selected/animal_fish.png",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_050000_fish",
       "kind": "world_prop",
       "replaces": "🐟",
       "scenes": "SaltRiver",
       "size": [
-        45,
-        18
+        89,
+        37
       ],
       "provenance": {
         "tool": "COMFYUI",
         "host": "i9 C:\\AI\\ComfyUI 0.22.0",
-        "model": null,
-        "workflow": null,
-        "prompt": null,
-        "negative": null,
-        "seed": null,
-        "steps": null,
-        "cfg": null,
-        "sampler": null,
-        "denoise": null,
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_fish.py",
+        "prompt": "pixel art game sprite of one small river trout, exact side view, facing left, olive green back with darker spots, pale silver belly, a deeply forked tail fin with two pointed lobes, one dorsal fin, small fins underneath, the whole fish small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark outline",
+        "negative": "cropped, cut off, two fish, school of fish, water, river, bubbles, plants, hook, fishing line, person, hand, text, border, frame, shadow, purple, magenta, photo, realistic, blurry, watermark, cartoon eyes, shark, goldfish",
+        "seed": 93004,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
         "init_image": null,
-        "picked_file": "animal_fish_00002_.png",
-        "post": "rembg isnet-general-use + largest-component filter (cut.py)",
-        "regeneration": "gen.py jobs file + seed in gen_log.jsonl"
+        "resolution": "1024x1024",
+        "post": "scripts/art/comfy_fish.py: grey ground keyed by flood from the border, 8x nearest downscale, largest shape kept, 24 colours; not mirrored",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_050000_fish",
+        "reference_use": "none: prompts only. No reference image was given to any model",
+        "sha256_16": "1b1ce706c67d4bbf",
+        "gpu_used": 0,
+        "decision": "owner 2026-11-28: redraw the fish with a properly forked tail rather than outpainting it further",
+        "rejected": [
+          {
+            "file": "fish_93001_raw.png",
+            "seed": 93001,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          },
+          {
+            "file": "fish_93002_raw.png",
+            "seed": 93002,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          },
+          {
+            "file": "fish_93003_raw.png",
+            "seed": 93003,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          },
+          {
+            "file": "fish_93005_raw.png",
+            "seed": 93005,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          },
+          {
+            "file": "fish_93006_raw.png",
+            "seed": 93006,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          },
+          {
+            "file": "fish_93007_raw.png",
+            "seed": 93007,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          },
+          {
+            "file": "fish_93008_raw.png",
+            "seed": 93008,
+            "why": "not chosen: swimming at an angle, tail not clearly forked, or larger"
+          }
+        ]
       },
       "qa": {
         "score": 4,
-        "notes": "single fish isolated from multi-fish output (strict largest component)"
+        "notes": "a whole trout facing left with a forked tail; about twice the length of the fish it replaces (the model fills the frame); a thin dark shadow line under the belly came with it"
       },
-      "facing": "left",
-      "outpaint": {
-        "date": "2026-11-28",
-        "script": "scripts/art/outpaint_sprite.py",
-        "seed": 92005,
-        "seeds_tried": [
-          92001,
-          92002,
-          92003,
-          92004,
-          92005,
-          92006,
-          92007,
-          92008,
-          92009
-        ],
-        "sha256_16": "743e692bd7452797",
-        "gpu_used": 0,
-        "staging": "artifacts/creative/comfyui/bikebrowser/20261129_030000_cut_sprites",
-        "reference_use": "own shipped art only: each input image is the project's own sprite. No owner photo or outside image.",
-        "what": "the tail fin is closed with its outline and two fork tips instead of ending on the image edge; eight seeds tried, the others grew a second fin or debris"
-      }
+      "facing": "left"
     },
     {
       "slot": "fishing_spot",

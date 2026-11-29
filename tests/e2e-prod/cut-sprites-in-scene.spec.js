@@ -10,7 +10,7 @@ import { expect, test } from 'playwright/test';
 import { bootToScene, dismissDialogs } from './helpers/touchOnly.js';
 
 const CASES = [
-  { scene: 'SaltRiverScene', key: 'act1.animals.fish', size: [45, 18] },
+  { scene: 'SaltRiverScene', key: 'act1.animals.fish', size: [89, 37] },
   { scene: 'DesertTrailScene', key: 'act1.props.old_crate', size: [71, 63] },
 ];
 
