@@ -46,6 +46,12 @@ const READ = `(scene) => {
         factorY: o.scrollFactorY,
         // Where the layer's left edge lands on the screen right now.
         screenX: (o.x - cam.scrollX * o.scrollFactorX),
+        // Where its two ends are in the WORLD as this camera sees it.
+        // A layer that scrolls slower than the world is displaced by
+        // the camera's scroll, and a zoomed camera has a negative
+        // scroll even when it is showing the world from x 0.
+        worldLeft: o.x + cam.scrollX * (1 - o.scrollFactorX),
+        worldRight: o.x + cam.scrollX * (1 - o.scrollFactorX) + o.width,
       });
     }
   };
@@ -70,6 +76,8 @@ const READ = `(scene) => {
     graphics,
     tileSprites,
     scrollX: cam.scrollX,
+    viewLeft: cam.worldView.x,
+    viewRight: cam.worldView.right,
     camWidth: cam.width,
     zoom: cam.zoom,
     worldWidth: scene.physics?.world?.bounds?.width ?? 0,
@@ -124,6 +132,21 @@ for (const vp of SIZES) {
           .toBeGreaterThanOrEqual(Math.round(visible + want.f * pan));
       }
 
+      // And it actually covers what the camera is showing. The width
+      // check above passed for years of a peaks layer whose right-hand
+      // end stood in the middle of the sky at 1280x720: 946 px is wider
+      // than the 900 the camera shows, but the zoomed camera's scroll
+      // is -189, the layer follows a quarter of that, and so it sat
+      // 142 px to the left of the world it was meant to cover.
+      for (const layer of now.layers) {
+        expect(layer.worldLeft, `${layer.slot} starts at or left of the view`)
+          .toBeLessThanOrEqual(now.viewLeft + 0.5);
+        expect(layer.worldRight,
+          `${layer.slot} ends at world x ${layer.worldRight.toFixed(0)}, and the camera `
+          + `shows as far as ${now.viewRight.toFixed(0)}`)
+          .toBeGreaterThanOrEqual(now.viewRight - 0.5);
+      }
+
       // Depth order back to front.
       const depths = EXPECTED.map((w) => now.layers
         .find((l) => l.slot === w.slot).depth);
@@ -158,6 +181,15 @@ for (const vp of SIZES) {
         // this test compared a 120px request against a camera that
         // had not moved at all.
         seen.push({ scrollX: state.scrollX, state });
+      }
+
+      for (const { state } of seen) {
+        for (const layer of state.layers) {
+          expect(layer.worldLeft, `${layer.slot} covers the left of the view at scrollX ${state.scrollX}`)
+            .toBeLessThanOrEqual(state.viewLeft + 0.5);
+          expect(layer.worldRight, `${layer.slot} covers the right of the view at scrollX ${state.scrollX}`)
+            .toBeGreaterThanOrEqual(state.viewRight - 0.5);
+        }
       }
 
       const base = seen[0].state;

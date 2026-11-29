@@ -11,6 +11,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 
@@ -42,7 +43,11 @@ function share(img, pick) {
   return hit / n;
 }
 
-const magenta = (h, s) => h >= 262 && h <= 345 && s >= 0.25;
+// Magenta proper. It was 262-345 until the owner asked for a little
+// violet back (2026-11-28, decision b): violet now has its own test
+// below, and the cast this guards against is the pink-magenta arc.
+const magenta = (h, s) => h >= 295 && h <= 345 && s >= 0.25;
+const violet = (h, s) => h >= 245 && h < 295 && s >= 0.2;
 
 for (const name of LAYERS) {
   test(`the ${name} layer has no magenta cast`, () => {
@@ -52,6 +57,82 @@ for (const name of LAYERS) {
       `${(got * 100).toFixed(0)}% of the ${name} layer is violet-to-magenta`);
   });
 }
+
+test('the sky has a little violet, in one band near the horizon', () => {
+  // Owner decision b: "ADD a little violet back (a subtle band near
+  // the top or horizon); keep the red-orange as the base."
+  const sky = images.sky;
+  const rows = new Array(sky.height).fill(0);
+  let total = 0;
+  for (let y = 0; y < sky.height; y += 1) {
+    for (let x = 0; x < sky.width; x += 1) {
+      const i = (y * sky.width + x) * 4;
+      if (violet(...hsv(sky.data[i], sky.data[i + 1], sky.data[i + 2]))) { rows[y] += 1; total += 1; }
+    }
+  }
+  const of = total / (sky.width * sky.height);
+  // A little: it was 0% after the last regrade and 60% before it.
+  assert.ok(of >= 0.01, `${(of * 100).toFixed(1)}% of the sky is violet — there is no band`);
+  assert.ok(of <= 0.06, `${(of * 100).toFixed(1)}% of the sky is violet — that is not "a little"`);
+  // One band, just above the summits: rows 358 to 414 of the 720.
+  const inBand = rows.slice(358, 415).reduce((a, b) => a + b, 0);
+  assert.ok(inBand >= total * 0.97, `only ${inBand} of ${total} violet pixels are in the band`);
+  // Where both screens can see it. The scene draws the sky from world
+  // y -260; a phone shows it from about row 140, but a 1280x720 camera
+  // is zoomed and sits low, and its top edge is about row 353. A band
+  // above that is invisible on a desktop (two were tried: see
+  // backdrop_v2_finish.py, and tests/e2e-prod/drywash-violet.spec.js,
+  // which measures the screen itself).
+  const desktop = rows.slice(353, 415).reduce((a, b) => a + b, 0);
+  assert.ok(desktop >= total * 0.9, `only ${desktop} of ${total} violet pixels are low enough for a desktop to show`);
+});
+
+test('the far layers are drawn at the pixel size of the near flat', () => {
+  // Owner decision a: redo the sky, peaks and hills in the v2 style
+  // "so the whole backdrop matches the ground and flat". The near flat
+  // is drawn with pixels two wide; the old peaks and foothills had been
+  // fitted to their width by a fraction and their pixels were five and
+  // six wide. Measured as the share of same-colour runs along a row
+  // that are exactly two long: 32% on the flat, 11% on each of the old
+  // layers.
+  const twos = (img) => {
+    let runs = 0; let two = 0;
+    for (let y = 0; y < img.height; y += 1) {
+      let run = 0; let last = null;
+      for (let x = 0; x <= img.width; x += 1) {
+        const i = (y * img.width + x) * 4;
+        const key = x < img.width && img.data[i + 3]
+          ? (img.data[i] << 16) | (img.data[i + 1] << 8) | img.data[i + 2] : null;
+        if (key === last) { run += 1; continue; }
+        if (last !== null) { runs += 1; if (run === 2) two += 1; }
+        last = key; run = 1;
+      }
+    }
+    return two / runs;
+  };
+  for (const name of ['peaks', 'foothills', 'flat']) {
+    const got = twos(images[name]);
+    assert.ok(got >= 0.25, `only ${(got * 100).toFixed(0)}% of the ${name} layer's runs are two pixels long`);
+  }
+});
+
+test('sky, peaks and foothills are the v2 files the manifest records', () => {
+  const manifest = readFileSync(new URL('docs/act1-art-manifest.json', root), 'utf8');
+  for (const name of ['sky', 'peaks', 'foothills']) {
+    const at = manifest.indexOf(`"slot": "drywash_${name}"`);
+    assert.ok(at > 0, `no manifest entry for the ${name}`);
+    const entry = manifest.slice(at, manifest.indexOf('"slot":', at + 10));
+    assert.ok(entry.includes('bbact1style_v2.safetensors'), `the ${name} is not recorded as v2`);
+    assert.ok(!entry.includes('bbact1style_v1'), `the ${name} entry still names the v1 style`);
+    const sha = createHash('sha256')
+      .update(readFileSync(new URL(`${DIR}drywash_${name}.png`, root))).digest('hex').slice(0, 16);
+    assert.ok(entry.includes(`"sha256_16": "${sha}"`),
+      `drywash_${name}.png hashes to ${sha}, which the manifest does not record`);
+    assert.match(entry, /backdrop_v2_finish\.py/);
+    assert.match(entry, /none: prompts only/);
+    assert.match(entry, new RegExp(`"size": \\[\\s*${images[name].width},\\s*${images[name].height}\\s*\\]`));
+  }
+});
 
 test('the sky is a sunset: mostly red, orange and gold', () => {
   const warm = share(images.sky, (h, s) => (h <= 55 || h >= 345) && s >= 0.2);

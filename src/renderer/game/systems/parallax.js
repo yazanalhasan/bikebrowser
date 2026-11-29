@@ -49,12 +49,19 @@ export const DRYWASH_LAYERS = [
     y: -260,
   },
   {
-    slot: 'drywash_peaks', scrollFactorX: 0.25, depth: -40, height: 208,
+    // The v2 range (owner decision 2026-11-28): 136 rows at the near
+    // flat's pixel size, summits about y 150. The old layer was 208
+    // rows of pixels three times as big and reached nearly to the top
+    // of a desktop screen, which left almost no sky to see.
+    slot: 'drywash_peaks', scrollFactorX: 0.25, depth: -40, height: 136,
     base: HORIZON + 44,
   },
   {
-    slot: 'drywash_foothills', scrollFactorX: 0.50, depth: -30, height: 273,
-    base: HORIZON + 62,
+    // 138 rows: hills in the top half, their sunlit plain below. The
+    // base is under the near flat's ground (its horizon is y 296), so
+    // the hilltops stand about y 205 and the plain meets the flat.
+    slot: 'drywash_foothills', scrollFactorX: 0.50, depth: -30, height: 138,
+    base: HORIZON + 90,
   },
   {
     // Stitched from three panels at half the old pixel size: 1088x106,

@@ -976,7 +976,7 @@
         "post": "scripts/art/backdrop_flat_stitch.py: 4x nearest downscale per panel, sky and far range cut above each horizon keeping only rooted upright plants, panels tone-matched and joined along a least-difference seam; then backdrop_finish.py palette lock; dark olive plant pixels (hue 40-95, value < 0.56) shifted 22 degrees toward green",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
         "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied",
-        "sha256_16": "00e842041748cd07",
+        "sha256_16": "fe289a2d1e7eabda",
         "regrade": {
           "date": "2026-11-28",
           "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
@@ -1005,24 +1005,29 @@
             "why": "streaked, no ground"
           }
         ],
-        "replaces": "seed 70134: one giant saguaro with a hard orange block of sun-glow behind it and a pink ground band (the \"blocky saguaro\")"
+        "replaces": "seed 70134: one giant saguaro with a hard orange block of sun-glow behind it and a pink ground band (the \"blocky saguaro\")",
+        "repalette": {
+          "date": "2026-11-28",
+          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
+          "what": "same stitched art (flat_stitched.png, unchanged); requantised to the shared palette rebuilt with the v2 sky, peaks and foothills"
+        }
       }
     },
     {
       "slot": "drywash_foothills",
       "target_repo_path": "public/assets/game/act1/backdrop/drywash_foothills.png",
       "origin": "generated",
-      "source": "comfyui sdxl + bbact1style_v1 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl, one panel continued into a panorama; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
       "kind": "backdrop",
       "scenes": "DryWash",
       "size": [
         1056,
-        273
+        138
       ],
       "anchor": "backdrop",
       "qa": {
         "score": 4,
-        "notes": "L2 overlapping violet ridgelines with haze; nearest downscale + 48-colour shared palette; reference_use: mood-only, no reference image was given to any model"
+        "notes": "L2 foothills: rounded red-brown hills over a sunlit plain; 2 world px per art pixel; the far mesas in the haze are cut away with the sky; a slight change of tone crosses the plain where two continuation panels meet"
       },
       "provenance": {
         "tool": "COMFYUI",
@@ -1031,35 +1036,57 @@
         "vae": "sdxl_vae.safetensors",
         "loras": [
           {
-            "name": "bbact1style_v1.safetensors",
-            "weight": 0.9
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.5
           },
           {
             "name": "pixel-art-xl.safetensors",
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/comfy_backdrop.py",
-        "prompt": "pixel art, distant rolling desert foothills at sunset, two overlapping low ridgelines, warm red brown and violet silhouettes, hazy atmospheric haze at the base, wide panorama landscape, empty plain sky above the ridge, parallax layer",
-        "negative": "cactus, saguaro, close-up, macro, single plant, tree, foreground object, flowers, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
-        "seed": 70133,
+        "workflow": "scripts/art/comfy_backdrop_v2.py, scripts/art/backdrop_v2_pano.py",
+        "prompt": "pixel art, low rolling desert foothills at sunset seen from far away, two overlapping gentle ridgelines of bare red-brown rock and dry scrub, warm rust and sienna with darker brown folds, fine detailed pixel shading, plain flat pale peach sky above, wide panorama game parallax layer",
+        "negative": "photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters, magenta, hot pink, neon, sun disc, square, block, cactus, saguaro, tree, foreground, close-up, clouds, snow, jagged peaks, purple, violet, blue, lake, river, ",
+        "seed": [
+          71305
+        ],
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "denoise": 1.0,
+        "continuation_denoise": 0.9,
         "init_image": null,
+        "continuation_init_image": null,
         "resolution": "1536x640",
-        "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
-        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied",
-        "sha256_16": "e9ded6b84ff9df6c",
-        "regrade": {
-          "date": "2026-11-28",
-          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
-          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
-          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
-        }
+        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 4x nearest downscale, a 1056-wide window from column 48, rows 22-160; sky flooded away from the top edge and anything not standing on the bottom edge dropped; shared 48-colour palette",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
+        "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied; continuations start from this layer's own generated panel",
+        "sha256_16": "19d988651326abe8",
+        "gpu_used": 0,
+        "decision": "owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so the whole backdrop matches the ground and flat",
+        "rejected": [
+          {
+            "file": "foothills_71301_raw.png",
+            "seed": 71301,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "foothills_71302_raw.png",
+            "seed": 71302,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "foothills_71303_raw.png",
+            "seed": 71303,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "foothills_71304_raw.png",
+            "seed": 71304,
+            "why": "not chosen; see the contact sheets in the stage"
+          }
+        ]
       }
     },
     {
@@ -1085,17 +1112,17 @@
       "slot": "drywash_peaks",
       "target_repo_path": "public/assets/game/act1/backdrop/drywash_peaks.png",
       "origin": "generated",
-      "source": "comfyui sdxl + bbact1style_v1 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl, one panel continued into a panorama; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
       "kind": "backdrop",
       "scenes": "DryWash",
       "size": [
-        946,
-        208
+        1100,
+        136
       ],
       "anchor": "backdrop",
       "qa": {
         "score": 4,
-        "notes": "L1 Four Peaks-style range, snow dusting lit warm, alpha above the ridge and below the base line; nearest downscale + 48-colour shared palette; reference_use: mood-only, no reference image was given to any model"
+        "notes": "L1 far range: snow-capped granite behind rust-brown ridges; 2 world px per art pixel, the same as the near flat; a faint join between continuation panels can be found in the rock if looked for"
       },
       "provenance": {
         "tool": "COMFYUI",
@@ -1104,42 +1131,64 @@
         "vae": "sdxl_vae.safetensors",
         "loras": [
           {
-            "name": "bbact1style_v1.safetensors",
-            "weight": 0.9
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.5
           },
           {
             "name": "pixel-art-xl.safetensors",
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/comfy_backdrop.py",
-        "prompt": "pixel art, jagged layered granite mountain range at sunset, four main summits, light dusting of snow on the upper ridges lit warm by the low sun, violet shadow side, peach and gold rim light, soft haze at the base, flat plain background colour at the top, game parallax layer, no sky details",
-        "negative": "photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
-        "seed": 70122,
+        "workflow": "scripts/art/comfy_backdrop_v2.py, scripts/art/backdrop_v2_pano.py",
+        "prompt": "pixel art, distant jagged granite mountain range at sunset seen from far away across a desert, a long row of rocky summits, a light dusting of snow on the highest ridges, warm red-brown and rust rock lit orange by the low sun, dusky brown shadow side, fine detailed pixel shading, plain flat pale peach sky above, wide panorama game parallax layer",
+        "negative": "photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters, magenta, hot pink, neon, sun disc, square, block, cactus, saguaro, tree, foreground, close-up, clouds, purple, violet, blue, lake, river, ",
+        "seed": [
+          71204
+        ],
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "denoise": 1.0,
+        "continuation_denoise": 0.9,
         "init_image": null,
+        "continuation_init_image": null,
         "resolution": "1536x640",
-        "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
-        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied",
-        "sha256_16": "864dc80716f31f77",
-        "regrade": {
-          "date": "2026-11-28",
-          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
-          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
-          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
-        }
+        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 4x nearest downscale, a 1100-wide window from column 26, rows 4-140; sky flooded away from the top edge and anything not standing on the bottom edge dropped; shared 48-colour palette",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
+        "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied; continuations start from this layer's own generated panel",
+        "sha256_16": "7b6d2434a16ebef6",
+        "gpu_used": 0,
+        "decision": "owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so the whole backdrop matches the ground and flat",
+        "rejected": [
+          {
+            "file": "peaks_71201_raw.png",
+            "seed": 71201,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "peaks_71202_raw.png",
+            "seed": 71202,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "peaks_71203_raw.png",
+            "seed": 71203,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "peaks_71205_raw.png",
+            "seed": 71205,
+            "why": "not chosen; see the contact sheets in the stage"
+          }
+        ]
       }
     },
     {
       "slot": "drywash_sky",
       "target_repo_path": "public/assets/game/act1/backdrop/drywash_sky.png",
       "origin": "generated",
-      "source": "comfyui sdxl + bbact1style_v1 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl, one panel continued into a panorama; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
       "kind": "backdrop",
       "scenes": "DryWash",
       "size": [
@@ -1149,7 +1198,7 @@
       "anchor": "backdrop",
       "qa": {
         "score": 4,
-        "notes": "L0 sunset sky: banded cloud, violet upper sky, glow on the horizon; nearest downscale + 48-colour shared palette; reference_use: mood-only, no reference image was given to any model"
+        "notes": "L0 sunset sky: red-orange with orange and gold cloud, gold streaks low down, and a band of violet dusk between the clouds near the top (owner decision b); 4 world px per art pixel; the bottom 170 rows are behind the other layers"
       },
       "provenance": {
         "tool": "COMFYUI",
@@ -1158,35 +1207,83 @@
         "vae": "sdxl_vae.safetensors",
         "loras": [
           {
-            "name": "bbact1style_v1.safetensors",
-            "weight": 0.9
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.5
           },
           {
             "name": "pixel-art-xl.safetensors",
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/comfy_backdrop.py",
-        "prompt": "pixel art, sonoran desert sunset sky, horizontal bands of red orange and gold cloud, pink and violet upper sky, glowing horizon, thin wispy cirrus, soft sun glow low on the horizon, wide game background, no mountains",
-        "negative": "photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
-        "seed": 70121,
+        "workflow": "scripts/art/comfy_backdrop_v2.py, scripts/art/backdrop_v2_pano.py",
+        "prompt": "pixel art, looking up at a vivid red and orange sunset sky, the whole image is clouds and sky, long thin horizontal streaks of glowing orange and gold cirrus cloud across a deep red-orange sky, brighter gold and peach toward the bottom edge, fine detailed pixel clouds, game background texture",
+        "negative": "photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters, magenta, hot pink, neon, sun disc, square, block, mountains, hills, ground, land, desert, plain, field, horizon, horizon line, landscape, trees, cactus, sea, water, sun, blue sky, daylight, brown, sepia, stars, ",
+        "seed": [
+          71116
+        ],
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "denoise": 1.0,
+        "continuation_denoise": 0.9,
         "init_image": null,
-        "resolution": "1536x768",
-        "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
-        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied",
-        "sha256_16": "821a1a707662c69b",
-        "regrade": {
-          "date": "2026-11-28",
-          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
-          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
-          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
-        }
+        "continuation_init_image": null,
+        "resolution": "1536x1152",
+        "post": "scripts/art/backdrop_v2_pano.py: the hero panel continued sideways 0 times (each continuation keeps 512 px of the picture so far and repaints the rest, started from that picture mirrored, denoise 0.9); scripts/art/backdrop_v2_finish.py: 2x nearest downscale, a 1408-wide window from column 190, rows 0-550; rows below the art filled with its own last rows turned over (hidden behind the other layers); violet band: dark sky pixels (value <= 0.60) in rows 358-414 set to hue 266 by an ordered dither, full strength rows 376-396; shared 48-colour palette with 3 places kept for the violet",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_013000_drywash_backdrop_v2",
+        "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied; continuations start from this layer's own generated panel",
+        "sha256_16": "2f5e9b007d019167",
+        "gpu_used": 0,
+        "decision": "owner decision 2026-11-28 (a): redo the sky, peaks and hills in the v2 style so the whole backdrop matches the ground and flat",
+        "rejected": [
+          {
+            "file": "sky_71101_raw.png",
+            "seed": 71101,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71102_raw.png",
+            "seed": 71102,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71103_raw.png",
+            "seed": 71103,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71104_raw.png",
+            "seed": 71104,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71111_raw.png",
+            "seed": 71111,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71112_raw.png",
+            "seed": 71112,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71113_raw.png",
+            "seed": 71113,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71114_raw.png",
+            "seed": 71114,
+            "why": "not chosen; see the contact sheets in the stage"
+          },
+          {
+            "file": "sky_71115_raw.png",
+            "seed": 71115,
+            "why": "not chosen; see the contact sheets in the stage"
+          }
+        ],
+        "violet_band": "owner decision 2026-11-28 (b): add a little violet back; keep the red-orange as the base"
       }
     },
     {
@@ -5118,14 +5215,22 @@
         32
       ],
       "provenance": {
-        "tool": "Grok Bot GenerateImage (NOT on EB approved-source list - needs review/registration)",
+        "tool": "Grok Bot GenerateImage (not on the EB approved-source list; this asset approved by the owner, see approval)",
         "prompt_summary": "4x3 icon grid: map badges desert/mountain/map/lake/mine/home, padlock, bike, check/question/exclaim badges, sparkle",
         "style_prompt": "16-bit SNES-era detailed pixel art, 3/4 top-down view, warm Arizona palette, dark brown outline, soft top-left light",
         "reference_images": "eb/p0-defect-sweep Props sheets (props_style_ref*.png), Zuzu Native96 sheets, Bike sprite",
         "raw_file": "bb-art-work/gen2/icons.jpg",
         "cell_index": 10,
         "post": "chroma-key magenta + largest component + defringe (key2.py/defringe.py)",
-        "regeneration": "re-run GenerateImage with same prompt/refs (non-deterministic; raw kept)"
+        "regeneration": "re-run GenerateImage with same prompt/refs (non-deterministic; raw kept)",
+        "approval": {
+          "status": "owner-approved",
+          "by": "owner",
+          "date": "2026-11-28",
+          "sha256_16": "3416802253d2a00b",
+          "scope": "this file only (badge_exclaim.png); the other assets from the same tool are not covered",
+          "decision": "owner decision 2026-11-28 (c): badge_exclaim (Grok source): APPROVED by the owner. Record the provenance as owner-approved."
+        }
       },
       "qa": {
         "score": 4,
