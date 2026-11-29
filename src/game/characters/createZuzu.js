@@ -27,7 +27,7 @@ export function createZuzu(scene, x, y, options = {}) {
   if (useAtlas && scene.textures.exists('zuzu_atlas') && hasAtlasFrame(scene, 'zuzu_atlas', ZUZU_FRAMES.down)) {
     // Origin sits on the sheet's feet baseline (y=107 of the 112 px cell),
     // not the frame bottom, so Zuzu's soles land exactly on his world y and
-    // line up with Mariam and Lina, whose sheets use the same convention.
+    // line up with Mariam and Jamilla, whose sheets use the same convention.
     const sprite = scene.add.sprite(x, y, 'zuzu_atlas', ZUZU_FRAMES.down)
       .setOrigin(0.5, ZUZU_FEET_BASELINE_Y / ZUZU_FRAME_H)
       .setDepth(DEPTHS.characters)

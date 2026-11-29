@@ -5,7 +5,7 @@
  *   - Sidewalks, road, driveways
  *   - Zuzu's house exterior
  *   - Mrs. Ramirez + flat tire quest
- *   - Neighbor houses, Mr. Chen, Mariam, Lina
+ *   - Neighbor houses, Mr. Chen, Mariam, Jamilla
  *   - Exit to garage (west)
  *   - Exit to overworld (north)
  *   - Exit to Desert Edge (south)
@@ -675,7 +675,7 @@ export default class StreetBlockScene extends LocalSceneBase {
   }
 
   _drawStreetSign(x, y, text) {
-    // A street sign is a sign: Lina standing at the corner covered 58%
+    // A street sign is a sign: Jamilla standing at the corner covered 58%
     // of "E Trailside" while it sat at depth 8/9 (plan 0.12).
     //
     // The plate and pole are painted now (plan 2.7 p3). The NAME stays

@@ -17,7 +17,7 @@ export const DEPTHS = {
 };
 
 /**
- * On-screen scale for the 96 px character sheets (Zuzu's atlas, Mariam, Lina).
+ * On-screen scale for the 96 px character sheets (Zuzu's atlas, Mariam, Jamilla).
  *
  * The sheets are authored at 96x96 per frame with the figure 72–84 px tall and
  * its feet on a y=91 baseline. Drawing them all at this one scale keeps

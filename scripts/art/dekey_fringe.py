@@ -6,12 +6,13 @@ They are the remains of a magenta background that was keyed out —
 the keyer took the field and left a fringe one pixel wide where the
 field met the subject.
 
-The trap is that some art IS purple. Lina's clothes are violet and
+The trap is that some art IS purple. Jamilla's clothes (her sheets were
+named lina_* until 2026-11-29) are violet and
 the crystal cluster is a purple crystal; a global "remove magenta"
 would eat both. The two cases look completely different once
 measured:
 
-    lina_idle.png        267 magenta-ish px, 2 touching transparency
+    jamilla_idle.png        267 magenta-ish px, 2 touching transparency
     crystal_cluster.png  184 magenta-ish px, 3 touching transparency
     beaker.png            85 magenta-ish px, 69 touching transparency
     zuzu_bike.png         80 magenta-ish px, 77 touching transparency

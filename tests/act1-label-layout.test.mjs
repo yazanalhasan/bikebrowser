@@ -103,14 +103,14 @@ test('a tag is never compared with itself', () => {
 });
 
 test('two walking tags do not both vanish', () => {
-  // Zuzu's tag yields first; Lina's is then checked against what is still
+  // Zuzu's tag yields first; Jamilla's is then checked against what is still
   // showing, so a pile of two never clears the screen of both names.
   const zuzu = labelBox(500, 300, 46, 18);
-  const lina = labelBox(505, 302, 40, 18);
+  const jamilla = labelBox(505, 302, 40, 18);
   const fixed = [];
   const shown = [];
 
-  for (const tag of [zuzu, lina]) {
+  for (const tag of [zuzu, jamilla]) {
     const clear = !firstLabelClash(tag, fixed) && !firstLabelClash(tag, shown);
     if (clear) shown.push(tag);
   }

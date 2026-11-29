@@ -127,7 +127,7 @@ test('every ART slot points at a real registry record', () => {
 test('character sheets are 4x4 of 96px frames with feet on y=91', () => {
   // The four that shipped in November must still be here; the list is
   // open at the top end because Phase 2 adds Pete, Maya and Nita.
-  for (const slot of ['lina_idle', 'lina_walk', 'mariam_idle', 'mariam_talk']) {
+  for (const slot of ['jamilla_idle', 'jamilla_walk', 'mariam_idle', 'mariam_talk']) {
     assert.ok(ACT1_CHARACTER_SHEETS[slot], `${slot} disappeared from the registry`);
   }
   for (const [slot, sheet] of Object.entries(ACT1_CHARACTER_SHEETS)) {

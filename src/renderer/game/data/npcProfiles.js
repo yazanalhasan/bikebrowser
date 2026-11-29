@@ -109,9 +109,9 @@ const NPC_PROFILES = {
   // stay the ones who introduce new words. The earlier note here said she
   // "speaks Spanish and Arabic (decided 2026-11-26 in both briefs)" — the
   // Spanish brief was never approved, and Act 1 Arabic is Modern Standard.
-  lina: {
-    id: 'lina',
-    name: 'Lina',
+  jamilla: {
+    id: 'jamilla',
+    name: 'Jamilla',
     // English, plus the Modern Standard Arabic words Mariam has already
     // taught. No Spanish: that brief is not approved, and this profile
     // feeds npcAiClient, so advertising Spanish here would let the model

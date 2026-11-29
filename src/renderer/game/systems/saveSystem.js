@@ -22,7 +22,7 @@ import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
-const CURRENT_VERSION = 7;
+const CURRENT_VERSION = 8;
 
 /**
  * Map retired scene keys to the live scene that replaced them.
@@ -290,6 +290,27 @@ function migrateV6toV7(data) {
 }
 
 /**
+ * v7 -> v8: the companion called Lina is now called Jamilla, and her id
+ * changed with her name (owner decision, 2026-11-29).
+ *
+ * The only thing a save holds about her is `companions.lina.met`, set
+ * when the child first talks to her on the street. Without this step a
+ * child who had already met her would find she no longer follows into
+ * the desert until they talked to her again. The record moves to
+ * `companions.jamilla`; a save that already has one keeps it. Nothing
+ * else in the save is touched. Safe to run twice.
+ */
+export function migrateV7toV8(data) {
+  const out = { ...data, version: 8 };
+  const companions = data?.companions;
+  if (companions && typeof companions === 'object' && 'lina' in companions) {
+    const { lina, ...rest } = companions;
+    out.companions = 'jamilla' in rest ? rest : { ...rest, jamilla: lina };
+  }
+  return out;
+}
+
+/**
  * A fresh id for a save.
  *
  * Only ever used as a seed, never as a secret, so a timestamp and a
@@ -320,6 +341,7 @@ export function loadGame() {
     if (migrated.version === 4) migrated = migrateV4toV5(migrated);
     if (migrated.version === 5) migrated = migrateV5toV6(migrated);
     if (migrated.version === 6) migrated = migrateV6toV7(migrated);
+    if (migrated.version === 7) migrated = migrateV7toV8(migrated);
 
     // A retired scene key is rewritten at every version, including the
     // current one — see SCENE_MIGRATION. Without this a v7 save written

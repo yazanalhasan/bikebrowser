@@ -2,7 +2,7 @@
 
 Replaces the Act 1 placeholder art — emoji stand-ins, flat colour fills and one
 missing texture — with the delivered production art, and adds the two new
-Act 1 characters, Mariam and Lina.
+Act 1 characters, Mariam and Jamilla.
 
 Companion documents:
 
@@ -25,7 +25,7 @@ derives every card from the canonical `ar_*` rows in `data/languages.js`
 (مرحبا marhaba, ماء maa', إصلاح islaah) instead of keeping its own copy. The
 colloquial Levantine fills that used to be hard-coded here and in
 `data/companions.js` are gone, along with the comments that described them as
-owner-authorised — they were not. Lina's greeting is English; the Southwest
+owner-authorised — they were not. Jamilla's greeting is English; the Southwest
 Spanish brief is still unapproved.
 
 **The neighborhood is two scenes.** One screen carried five houses, four
@@ -62,7 +62,7 @@ darken, so brightening had to be additive. The art plates are untouched.
   ancestor of this one — the copies came from the delivered bundle, so nothing
   else from it rides along.
 - **Generated (83).** New art made for this pass to the style guide, including
-  the four Mariam/Lina character sheets.
+  the four Mariam/Jamilla character sheets.
 
 Counts are asserted by `tests/act1-art-registry.test.mjs`, which reads the
 manifest, so they cannot drift from the files on disk.
@@ -76,7 +76,7 @@ Known-soft art that works today but deserves a second pass:
 | Zuzu-on-bike idle frame (`zuzu.png#zuzu_bike_idle`) | Single pose, painterly-HD source downsampled into the 96x110 cell. QA score 3, the lowest in the bundle. It is also the only atlas frame that fills its cell top to bottom. |
 | Sports court tile (`act1.grounds.sportsfields_court`) | Built by repeating a plain court-green strip. Faint seams, and it reads as grass rather than hardcourt. A hand-authored court with painted lines would be better. QA score 3. |
 | The "3" on the dog's collar tag (`act1.items.dog_collar`) | The tag carries a numeral, which the style guide forbids inside sprites ("No text, letters or logos"). Harmless at play size; repaint the tag blank. |
-| Mirrored side frames for Lina and Mariam | The left/right rows are mirrors of one another, so hair partings and the backpack flip sides as they turn. Zuzu's sheets have the same property. Hand-drawn side frames would fix it. |
+| Mirrored side frames for Jamilla and Mariam | The left/right rows are mirrors of one another, so hair partings and the backpack flip sides as they turn. Zuzu's sheets have the same property. Hand-drawn side frames would fix it. |
 
 ### GenerateImage sourcing
 
@@ -132,7 +132,7 @@ Regenerate with `node scripts/generate-act1-art-registry.mjs`.
   pixels. Scale defaults to 1 — the art is authored at its on-screen size — and
   when a layout asks for a different size the helper snaps the scale to a clean
   fraction so pixels stay square.
-- **Characters.** Zuzu, Mariam and Lina all draw at one shared scale
+- **Characters.** Zuzu, Mariam and Jamilla all draw at one shared scale
   (`CHARACTER_PIXEL_SCALE` in `src/game/art/artConfig.js`) and all anchor on
   their sheet's own feet baseline, so relative heights are the artist's
   decision and every character in a scene stands on the same line.
@@ -158,7 +158,7 @@ Both groups are listed in the handover notes at the end of this document.
 
 ---
 
-## Mariam and Lina
+## Mariam and Jamilla
 
 **Mariam** (`mariam`) is the Act 1 Arabic mentor: a grown-up
 neighbour in her own front yard on Zuzu's street, placed with the same pattern
@@ -167,7 +167,7 @@ one of three Arabic words and changes nothing else. She uses only
 `characters/mariam_idle.png` and `characters/mariam_talk.png` from this bundle;
 no older "Arabic mentor" art is referenced anywhere.
 
-**Lina** (`lina`) is Zuzu's kid companion. She is on the street the first time
+**Jamilla** (`jamilla`) is Zuzu's kid companion. She is on the street the first time
 he steps outside, and once they have met she follows him through the
 neighbourhood and the desert scenes. She is not a second player and not a
 quest-giver: she walks behind Zuzu, and talking to her returns a short line.
@@ -192,7 +192,7 @@ canonical `ar_*` rows in `data/languages.js`:
 
 > **History.** Between the art-integration commit and 2026-11-26 this table
 > listed colloquial Levantine fills (`mar7aba` / `mayy` / `salli7`) and a
-> Spanish greeting for Lina. Both were withdrawn — the colloquial fills were
+> Spanish greeting for Jamilla. Both were withdrawn — the colloquial fills were
 > never owner-authorised, and the Southwest Spanish brief is not approved.
 > See the "Follow-up pass" section at the top of this document. If you are
 > copying a word from anywhere, copy it from `data/languages.js`.
@@ -208,7 +208,7 @@ old placeholder ids still resolve, so saved practice is not lost.
 limits so they cannot be widened by accident:
 
 - Exactly these three terms. The wider 21-term starter deck is **not** added.
-- **No Spanish at all.** The Southwest Spanish brief is not approved, so Lina
+- **No Spanish at all.** The Southwest Spanish brief is not approved, so Jamilla
   greets in English and carries no Spanish vocabulary. A test fails if any
   reappears.
 - No card may carry a script, transliteration or gloss that differs from its

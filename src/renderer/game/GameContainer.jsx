@@ -354,7 +354,7 @@ export default function GameContainer() {
   // True while Zuzu is standing at something he can use. The quest column
   // fades out of the way: in the garage it covered the workbench's own
   // caption and prompt, and the doors to both labs. Same rule the game
-  // already uses for Lina's chip and for the walking name tags — the thing
+  // already uses for Jamilla's chip and for the walking name tags — the thing
   // you walked up to wins.
   const [atProp, setAtProp] = useState(false);
   const [paused, setPaused] = useState(false);

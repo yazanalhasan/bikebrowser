@@ -81,10 +81,10 @@ export const NPC_APPEARANCES = {
     accessory: 'clipboard',
   },
 
-  // Mariam and Lina are drawn from their 4x4 character sheets (see
+  // Mariam and Jamilla are drawn from their 4x4 character sheets (see
   // act1ArtRegistry.js). These entries only matter if a sheet fails to
   // load, so they mirror the sheets: Mariam in a mustard cardigan with
-  // loose dark hair and no head covering; Lina with a brown ponytail,
+  // loose dark hair and no head covering; Jamilla with a brown ponytail,
   // teal tee and purple shorts.
   mariam: {
     skin: 0xd9a47a,
@@ -97,7 +97,7 @@ export const NPC_APPEARANCES = {
     accessory: null,
   },
 
-  lina: {
+  jamilla: {
     skin: 0xd9a47a,
     hair: { color: 0x5b3a21, style: 'ponytail' },
     headgear: null,

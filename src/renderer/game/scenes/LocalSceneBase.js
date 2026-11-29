@@ -414,7 +414,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     // "Slow replay" (review MUST 9).
     if (this.hidesPlayer?.()) this.player.setHidden(true);
 
-    // --- Companions (Lina in the neighborhood and the desert) ---
+    // --- Companions (Jamilla in the neighborhood and the desert) ---
     this._mountCompanions(px, py);
 
     // --- Wire exit zones ---
@@ -1198,7 +1198,7 @@ export default class LocalSceneBase extends Phaser.Scene {
    *
    * Signs stay where they are drawn and the child walks wherever they like,
    * so sooner or later a tag crosses one — "Workshop" and "E Trailside"
-   * both ended up with "Zuzu" printed through them, and Lina parks next to
+   * both ended up with "Zuzu" printed through them, and Jamilla parks next to
    * whatever Zuzu is looking at. A sign is telling the child something;
    * whose feet they belong to is already obvious from the sprite, so the
    * walking tag is what gives way. Checked a few times a second.
