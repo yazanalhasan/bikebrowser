@@ -27,8 +27,9 @@
  */
 
 import QUESTS from '../data/quests.js';
-import { getForageItems, getForageDescription } from '../data/foragePlants.js';
-import { getSceneObstacles } from '../data/obstacles.js';
+import { getForageItems, getForageDescription, getPickLine } from '../data/foragePlants.js';
+import { itemName } from '../data/items.js';
+import { decideForage } from './forageDecision.js';
 import { getNpcProfile } from '../data/npcProfiles.js';
 import { saveGame } from './saveSystem.js';
 import {
@@ -220,27 +221,6 @@ function activeQuestGiverName(state) {
 }
 
 /**
- * Items an unsolved puzzle in this scene still needs.
- *
- * Without this a plant only ever yields what an active quest asked for, and
- * the wilted plant sits in Desert Edge unsolvable: the only quest granting
- * prickly-pear fruit arrives several quests later. A child who picks the
- * fruit because the plant obviously wants water should be able to do that.
- */
-function unsolvedPuzzleItems(scene, state) {
-  const sceneKey = scene.getSceneKey?.() || scene.scene?.key || '';
-  const solved = new Set(state?.solvedObstacles || []);
-  const wanted = new Set();
-  for (const puzzle of getSceneObstacles(sceneKey).puzzles || []) {
-    if (solved.has(puzzle.id)) continue;
-    if (puzzle.solveCondition?.type === 'item' && puzzle.solveCondition.item) {
-      wanted.add(puzzle.solveCondition.item);
-    }
-  }
-  return wanted;
-}
-
-/**
  * Is the step after the current one a conversation with the quest giver?
  *
  * Used to decide whether "bring this back to X" is true. Anything else —
@@ -253,26 +233,15 @@ function nextStepIsGiverTalk(state) {
   return next?.type === 'dialogue' || next?.type === 'complete';
 }
 
-/** The active quest's current step, but only if it is a forage step. */
-function currentForageStep(state) {
-  if (!state.activeQuest) return null;
-  const quest = QUESTS[state.activeQuest.id];
-  if (!quest) return null;
-  const step = quest.steps[state.activeQuest.stepIndex];
-  return step?.type === 'forage' ? step : null;
-}
-
 /**
- * Run a plant interaction: grant an item if a quest wants one, otherwise
- * just tell the player about the plant. Either way the ecology substrate
- * records the interaction.
+ * Run a plant interaction: hand over an item if there is a reason to,
+ * otherwise tell the player about the plant. Either way the ecology
+ * substrate records the interaction.
  *
- * Item-grant gates, unchanged from the original street implementation:
- *   (a) Canonical — the current step is a forage step whose `requiredItem`
- *       this plant produces.
- *   (b) Recovery — the active quest has SOME forage step wanting an item
- *       this plant produces and the player does not have it yet. Catches
- *       saves where an observe step auto-advanced past a gather step.
+ * WHICH item, and why, is decided in `systems/forageDecision.js` (a quest
+ * step, the active quest, an unsolved puzzle in any scene, or a free pick).
+ * This function does the scene's half: inventory, sound, the line Zuzu
+ * says, and the ecology events.
  */
 export function handlePlantInteract(scene, species, label, plantX, plantY) {
   const state = scene.registry.get('gameState');
@@ -281,59 +250,57 @@ export function handlePlantInteract(scene, species, label, plantX, plantY) {
 
   scene.registry.get('mcp')?.emit('FORAGE_AVAILABLE', { species, x: 0, y: 0 });
 
+  const plantKey = `${species}|${plantX}|${plantY}`;
   const ecologyEntity = (typeof plantX === 'number' && typeof plantY === 'number')
-    ? scene._ecologyEntityIndex?.get(`${species}|${plantX}|${plantY}`) ?? null
+    ? scene._ecologyEntityIndex?.get(plantKey) ?? null
     : null;
 
-  const items = getForageItems(species);
   const desc = getForageDescription(species, label);
 
-  let grantedItem = null;
-  const step = state.activeQuest ? currentForageStep(state) : null;
-  if (step && items.includes(step.requiredItem)) {
-    grantedItem = step.requiredItem;
-  }
-  if (!grantedItem && state.activeQuest) {
-    const quest = QUESTS[state.activeQuest.id];
-    if (quest) {
-      grantedItem = items.find((item) =>
-        !state.inventory.includes(item)
-        && quest.steps.some((s) => s.type === 'forage' && s.requiredItem === item),
-      ) || null;
-    }
-  }
+  // Free picks are once per plant per visit. The set lives on the scene
+  // instance, so walking out and back in lets the plant give again.
+  if (!scene._freePicksThisVisit) scene._freePicksThisVisit = new Set();
+  const decision = decideForage({
+    state,
+    species,
+    pickedThisVisit: scene._freePicksThisVisit.has(plantKey),
+  });
 
-  // (c) Puzzle flow — an unsolved puzzle in this scene needs an item this
-  //     plant produces. Independent of any quest, so the wilted plant is
-  //     solvable the moment a child thinks to bring it a juicy fruit.
-  if (!grantedItem) {
-    const puzzleWants = unsolvedPuzzleItems(scene, state);
-    grantedItem = items.find(
-      (item) => puzzleWants.has(item) && !state.inventory.includes(item),
-    ) || null;
-  }
-
-  if (grantedItem) {
-    const advancesCurrentStep = step?.requiredItem === grantedItem;
+  if (decision.item) {
+    const grantedItem = decision.item;
+    const step = decision.advancesStep
+      ? QUESTS[state.activeQuest.id].steps[state.activeQuest.stepIndex]
+      : null;
     const updated = { ...state, inventory: [...state.inventory, grantedItem] };
     scene.registry.set('gameState', updated);
     saveGame(updated);
     audioMgr?.playSfx('item_pickup');
 
-    // Only promise a trip back when the very next thing really is talking
-    // to the giver. It used to say "Bring this back to Mrs. Ramirez" and
-    // then immediately instruct something else ("Mine copper ore..."),
-    // which contradicts itself in the same breath.
-    const giver = advancesCurrentStep && nextStepIsGiverTalk(state)
-      ? activeQuestGiverName(state)
-      : null;
-    const found = `Found ${grantedItem.replace(/_/g, ' ')}! ${desc}`;
+    let text;
+    if (decision.reason === 'free' || decision.reason === 'puzzle') {
+      // Nobody sent him for this: he picked it himself, so say it in a
+      // child's words. (A puzzle elsewhere wanting it is not a quest.)
+      if (decision.reason === 'free') scene._freePicksThisVisit.add(plantKey);
+      text = `You picked ${itemName(grantedItem).toLowerCase()}! ${getPickLine(species, label)}`;
+    } else {
+      // Only promise a trip back when the very next thing really is talking
+      // to the giver. It used to say "Bring this back to Mrs. Ramirez" and
+      // then immediately instruct something else ("Mine copper ore..."),
+      // which contradicts itself in the same breath.
+      const giver = decision.advancesStep && nextStepIsGiverTalk(state)
+        ? activeQuestGiverName(state)
+        : null;
+      const found = `Found ${grantedItem.replace(/_/g, ' ')}! ${desc}`;
+      text = giver ? `${found}
+
+Bring this back to ${giver}.` : found;
+    }
 
     scene.registry.set('dialogEvent', {
       speaker: 'Zuzu',
-      text: giver ? `${found}\n\nBring this back to ${giver}.` : found,
+      text,
       choices: null,
-      step: advancesCurrentStep ? step : null,
+      step,
     });
 
     if (ecologyEntity) {
@@ -343,9 +310,22 @@ export function handlePlantInteract(scene, species, label, plantX, plantY) {
     return;
   }
 
+  // Nothing to hand over. Say why, if the plant does have something.
+  const first = getForageItems(species)[0];
+  let text = desc;
+  if (decision.declined === 'have') {
+    text = `You already have some ${itemName(first).toLowerCase()}.
+
+${desc}`;
+  } else if (decision.declined === 'picked') {
+    text = `You already picked from this one. Let it grow back.
+
+${desc}`;
+  }
+
   scene.registry.set('dialogEvent', {
     speaker: 'Zuzu',
-    text: desc,
+    text,
     choices: null,
     step: null,
   });

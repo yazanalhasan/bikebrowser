@@ -12,9 +12,7 @@
  */
 
 import LocalSceneBase from './LocalSceneBase.js';
-import QUESTS from '../data/quests.js';
-import { saveGame } from '../systems/saveSystem.js';
-import { drawPlant } from '../utils/plantRenderer.js';
+import { mountLayoutFlora } from '../systems/foragingScenery.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { startInteraction } from '../systems/interactionManager.js';
@@ -22,8 +20,6 @@ import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt, faceTravel, hasArt } from '../../../game/assets/act1Art.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
-
-const INTERACTIVE_PLANT_SCALE = 1.65;
 
 export default class DogParkScene extends LocalSceneBase {
   static layoutEditorConfig = {
@@ -198,27 +194,14 @@ export default class DogParkScene extends LocalSceneBase {
       this._dogs.push(sprite);
     }
 
-    // === ECOLOGY PLANTS (drawn with graphics) ===
-    this._ecologyPlants = [];
-
-    const parkPlants = [
-      { species: 'ephedra', label: 'Ephedra (Mormon Tea)', ...this.layout.plant_ephedra },
-      { species: 'yerba_mansa', label: 'Yerba Mansa', ...this.layout.plant_yerba_mansa },
-      { species: 'creosote', label: 'Creosote Bush', ...this.layout.plant_creosote },
-    ];
-
-    for (const p of parkPlants) {
-      const plantContainer = drawPlant(this, p.species, p.x, p.y, {
-        scale: p.visualScale || INTERACTIVE_PLANT_SCALE,
-      });
-      plantContainer.setDepth(4); // background decoration, below player (depth 6)
-      this.addInteractable({
-        x: p.x, y: p.y, label: p.label, icon: '',
-        radius: p.radius,
-        onInteract: () => this._handlePlantInteract(p.species),
-      });
-      this._ecologyPlants.push({ species: p.species, x: p.x, y: p.y });
-    }
+    // === ECOLOGY PLANTS ===
+    // The same flora system as Desert Edge: plants come from the layout's
+    // `plants` array, and what a plant gives is decided in one place
+    // (systems/forageDecision.js). The park used to carry a private copy of
+    // the handler that only gave an item during a matching forage step,
+    // which made Yerba Mansa a prop: no quest asks for its root.
+    this._flora = mountLayoutFlora(this, this.layout.plants, { sceneKey: 'DogParkScene' });
+    this._ecologyPlants = this._flora.plants;
 
     // === WATER BOWL ===
     this.addInteractable({
@@ -284,44 +267,6 @@ export default class DogParkScene extends LocalSceneBase {
       targetScene: 'OverworldScene',
       targetSpawn: 'fromDogPark',
       label: 'Leave Park',
-    });
-  }
-
-  // ── Plant Interaction ──────────────────────────────────────────────────────
-
-  _handlePlantInteract(species) {
-    const state = this.registry.get('gameState');
-    const audioMgr = this.registry.get('audioManager');
-    audioMgr?.playSfx('interaction_ping');
-
-    const PLANT_INFO = {
-      ephedra: { desc: 'Ephedra (Mormon Tea) — a powerful natural stimulant. Boosts energy but stresses the heart. Use with caution!', items: ['ephedra_stems'] },
-      yerba_mansa: { desc: 'Yerba mansa — powerful antimicrobial root found near water. The desert\'s natural antibiotic.', items: ['yerba_mansa_root'] },
-      creosote: { desc: 'Creosote bush — antimicrobial resin. Careful: toxic in large doses.', items: ['creosote_leaves'] },
-    };
-
-    const info = PLANT_INFO[species] || { desc: `A ${species} plant.`, items: [] };
-
-    // Check if active quest needs this item
-    if (state.activeQuest) {
-      const quest = QUESTS[state.activeQuest.id];
-      const step = quest?.steps[state.activeQuest.stepIndex];
-      if (step?.type === 'forage' && info.items.includes(step.requiredItem)) {
-        const updated = { ...state, inventory: [...state.inventory, step.requiredItem] };
-        this.registry.set('gameState', updated);
-        saveGame(updated);
-        audioMgr?.playSfx('item_pickup');
-        this.registry.set('dialogEvent', {
-          speaker: 'Zuzu',
-          text: `Found ${step.requiredItem.replace(/_/g, ' ')}! ${info.desc}`,
-          choices: null, step: null,
-        });
-        return;
-      }
-    }
-
-    this.registry.set('dialogEvent', {
-      speaker: 'Zuzu', text: info.desc, choices: null, step: null,
     });
   }
 }

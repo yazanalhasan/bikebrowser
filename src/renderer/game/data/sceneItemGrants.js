@@ -46,6 +46,12 @@ export const SCENE_ITEM_GRANTS = {
     { itemId: 'ephedra_stems' },
   ],
 
+  // Dog Park plants, from `public/layouts/dog-park.layout.json`. No
+  // condition, and since 2026-11-29 that is true: a free pick gives each
+  // plant's first item with no quest running (systems/forageDecision.js).
+  // Before that the park only gave an item during a matching forage step,
+  // so these three rows claimed grants that did not happen.
+  // tests/dog-park-foraging.test.mjs ties this table to the layouts.
   DogParkScene: [
     { itemId: 'ephedra_stems' },
     { itemId: 'yerba_mansa_root' },
