@@ -191,3 +191,14 @@ test('Zuzu is drawn on whole pixels (at scale 1.1 a fraction of a pixel redraws 
   assert.match(src, /const drawX = INTEGER_ZOOM \? Math\.round\(this\.sprite\.x\) : this\.sprite\.x;/);
   assert.match(src, /this\.container\.setPosition\(drawX, INTEGER_ZOOM \? Math\.round\(drawY\) : drawY\);/);
 });
+
+test('a rig sizes its tap targets from the camera\'s own fit, not from a copy of the arithmetic', () => {
+  // 412x915 over the 400x860 bench is 1.03 by plain division and 1 after
+  // the whole-zoom snap. Targets sized for 1.03 were 42.7 px at 1.
+  const src = read('src/renderer/game/scenes/LabRigBase.js');
+  const body = src.slice(src.indexOf('  _portraitZoom() {'), src.indexOf('  hudLeaveReserve() {'));
+  assert.match(body, /return localCameraFit\(\{[\s\S]*mode: 'contain',[\s\S]*\}\)\.zoom;/);
+  assert.doesNotMatch(body, /Math\.min\(cam\.width \/ g\.world\.w/);
+  const fit = localCameraFit({ camWidth: 412, camHeight: 915, worldWidth: 400, worldHeight: 860, mode: 'contain' });
+  assert.equal(fit.zoom, 1);
+});

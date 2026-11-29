@@ -37,6 +37,7 @@ import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { layoutReadout } from '../utils/readoutLines.js';
+import { localCameraFit } from '../utils/localCameraFit.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -327,7 +328,17 @@ export default class LabRigBase extends LocalSceneBase {
     const cam = this.cameras?.main;
     const g = this._g || RIG_LAYOUTS.landscape;
     if (!cam) return 1;
-    return Math.min(cam.width / g.world.w, cam.height / g.world.h);
+    // The camera's own fit function, not a copy of its arithmetic. A
+    // copy drifted the first time the fit changed: at 412x915 this said
+    // 1.03 while the camera snapped to a whole zoom of 1, so tap targets
+    // sized for 44 px at 1.03 came out 42.7 px on screen.
+    return localCameraFit({
+      camWidth: cam.width,
+      camHeight: cam.height,
+      worldWidth: g.world.w,
+      worldHeight: g.world.h,
+      mode: 'contain',
+    }).zoom;
   }
 
   /**
