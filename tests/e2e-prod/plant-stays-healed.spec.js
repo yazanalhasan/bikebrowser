@@ -88,10 +88,16 @@ test(`the watered plant survives leaving, returning and reloading at ${vp.name}`
     });
     const entry = (scene._obstacles?.puzzles || [])
       .find((p) => p.def?.id === id);
-    return entry ? { x: entry.def.x, y: entry.def.y + 30 } : null;
+    return entry ? { x: entry.def.x, y: entry.def.y } : null;
   }, [SCENE, PUZZLE]);
-  expect(where, 'found the plant to stand at').not.toBeNull();
-  await touchInteractAt(page, SCENE, where.x, where.y);
+  expect(where, 'found the plant').not.toBeNull();
+  // Tap the PLANT, standing 30 px below it. This used to pass the point
+  // 30 px below the plant as the thing to tap, and the helper then stood
+  // Zuzu a further 36 px below that: 66 px from a plant whose reach is
+  // 60. Nothing was in reach, the tap did nothing, and the test failed
+  // at every size on a plant that works (found 2026-11-29; it fails the
+  // same way on 537f25ba, so it was never a regression).
+  await touchInteractAt(page, SCENE, where.x, where.y, { x: where.x, y: where.y + 30 });
   await dismissDialogs(page);
 
   const watered = await plantState(page);
