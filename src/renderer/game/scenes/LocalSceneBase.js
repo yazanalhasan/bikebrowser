@@ -65,6 +65,9 @@ import { faceTravel } from '../../../game/assets/act1Art.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { relativeDelta } from '../systems/tweenDelta.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import {
+  ATMOSPHERE, applyGrade, enableLighting, lightObject, lightScene,
+} from '../systems/atmosphere.js';
 
 // Default world size for local scenes (viewport-scale, not overworld-scale)
 const DEFAULT_WORLD = { width: 800, height: 600 };
@@ -383,6 +386,16 @@ export default class LocalSceneBase extends Phaser.Scene {
     // --- Physics world bounds ---
     this.physics.world.setBounds(0, 0, world.width, world.height);
 
+    // --- Lighting (P3) ---
+    // Before the world is built, so every prop placed through addProp
+    // can be lit as it is made. A scene that is not in ATMOSPHERE, or a
+    // Canvas renderer, gets none and looks as it always did.
+    this._atmosphereLit = false;
+    const atmosphere = ATMOSPHERE[sceneKey];
+    if (atmosphere && typeof atmosphere.ambient === 'number') {
+      enableLighting(this, atmosphere.ambient, atmosphere.ground);
+    }
+
     // --- Build the scene (subclass) ---
     this.createWorld();
     this.time.delayedCall(0, () => {
@@ -419,6 +432,10 @@ export default class LocalSceneBase extends Phaser.Scene {
     // --- Companions (Lina in the neighborhood and the desert) ---
     this._mountCompanions(px, py);
 
+    // Everything painted that is in the room by now takes the room's
+    // light: the floor, the props, Zuzu. Text and the sky do not.
+    lightScene(this);
+
     // --- Wire exit zones ---
     for (const exit of this._exits) {
       this.physics.add.overlap(this.player.sprite, exit.zone, () => {
@@ -450,6 +467,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     this.events.once('shutdown', () => {
       this.scale.off('resize', this._fitLocalCamera, this);
     });
+    applyGrade(this, atmosphere?.grade);
     this.cameras.main.fadeIn(350, 0, 0, 0);
 
     // --- Input ---
@@ -574,7 +592,7 @@ export default class LocalSceneBase extends Phaser.Scene {
    * @see src/game/assets/act1Art.js
    */
   addProp(key, x, y, opts = {}) {
-    return addArt(this, key, x, y, opts);
+    return lightObject(this, addArt(this, key, x, y, opts));
   }
 
   /**

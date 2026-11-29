@@ -37,6 +37,10 @@ import { createTargetPointer } from '../systems/targetPointer.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { addLamp } from '../systems/atmosphere.js';
+
+/** Where along the top wall the painted string of bulbs gives light (fractions of the room's width). */
+const GARAGE_STRING_LIGHTS = Object.freeze([0.14, 0.38, 0.62, 0.86]);
 
 /**
  * Ambient lift for the garage interior (see `_liftInteriorLight`).
@@ -275,6 +279,16 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     // capture). Brightened here in code rather than by regenerating the
     // art, so the plates stay exactly as delivered.
     this._liftInteriorLight(width, height);
+    // The string of bulbs painted along the top wall gives real light
+    // (P3): the bench, the pegboard, the bike and Zuzu warm up as they
+    // near the top wall. The room's ambient stays at full, so this only
+    // adds; nothing gets darker than it was painted. The floor and wall
+    // plates are left out of it (see ATMOSPHERE: they cost too much).
+    for (const fx of GARAGE_STRING_LIGHTS) {
+      addLamp(this, Math.round(width * fx), 36, {
+        color: 0xffd08a, radius: 260, intensity: 0.18, z: 80,
+      });
+    }
 
     // === STRING LIGHTS (ceiling ambience) ===
     // Ambience art from the bundle (slot `garage_lights`) — strung along the

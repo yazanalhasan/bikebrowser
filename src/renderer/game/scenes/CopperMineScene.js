@@ -15,6 +15,7 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { addLamp } from '../systems/atmosphere.js';
 
 const SCENE_KEY = 'CopperMineScene';
 
@@ -58,7 +59,10 @@ export default class CopperMineScene extends BaseSubScene {
     // floor you actually walk on. All three are painted textures.
     {
       const o = this.layout.ground_surface;
-      this.addGroundTexture('ecology.terrain.desert_ground', o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
+      // The desert above the mine is in daylight: it keeps its painted
+      // brightness while the floor below takes the lanterns' light.
+      this.addGroundTexture('ecology.terrain.desert_ground', o.x - o.w / 2, o.y - o.h / 2, o.w, o.h)
+        ?.setData('unlit', true);
     }
     {
       const o = this.layout.ground_entrance;
@@ -144,9 +148,23 @@ export default class CopperMineScene extends BaseSubScene {
     this.addWall(this.layout.mine_cart.x, this.layout.mine_cart.y, 50, 30);
 
     // ── Lanterns ──
+    //
+    // Each lantern is a real light now (P3): the mine is dimmer than
+    // daylight and the floor, the cart and Zuzu brighten as they come
+    // near a flame. Where lights are not available (Canvas), the old
+    // drawn glow disc stays so the lanterns still read as lit.
     for (const l of this.layout.lanterns) {
+      const lantern = this.addProp(ART.lantern, l.x, l.y + 12, { maxPx: 32, depth: 2 });
+      const lamp = addLamp(this, l.x, l.y, {
+        color: 0xffc46a, radius: 180, intensity: 1.35, z: 50, flicker: true,
+      });
+      if (lamp) {
+        // The flame itself is never in shadow.
+        lantern?.setData('unlit', true);
+        lantern?.setLighting(false);
+        continue;
+      }
       const glow = this.add.circle(l.x, l.y, 30, 0xfbbf24, 0.15).setDepth(0);
-      this.addProp(ART.lantern, l.x, l.y + 12, { maxPx: 32, depth: 2 });
       this.tweens.add({
         targets: glow, alpha: 0.08, duration: 2000,
         yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
