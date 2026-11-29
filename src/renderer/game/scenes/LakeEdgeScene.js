@@ -99,22 +99,10 @@ export default class LakeEdgeScene extends LocalSceneBase {
     this.addWall(this.layout.dock_wall_left.x, this.layout.dock_wall_left.y, this.layout.dock_wall_left.w, this.layout.dock_wall_left.h);
     this.addWall(this.layout.dock_wall_right.x, this.layout.dock_wall_right.y, this.layout.dock_wall_right.w, this.layout.dock_wall_right.h);
 
-    if (isRaftDockMode) {
-      this.addProp(
-        ART.rowboat,
-        this.layout.interact_fishing_spot.x,
-        this.layout.interact_fishing_spot.y - 10,
-        { depth: 4 },
-      );
-      this.add.text(this.layout.interact_fishing_spot.x, this.layout.interact_fishing_spot.y + 28, 'Raft Test Dock', {
-        fontSize: '15px',
-        fontFamily: 'sans-serif',
-        color: '#0d47a1',
-        fontStyle: 'bold',
-        stroke: '#ffffff',
-        strokeThickness: 4,
-      }).setOrigin(0.5).setDepth(5);
-    }
+    // The rowboat and its "Raft Test Dock" name are drawn ONCE, by the
+    // interactable at the end of the pier (below). They used to be
+    // drawn here as well - a second boat ten pixels higher and a
+    // second label under it (owner playtest, 2026-11-29).
 
     // === ROCKS ===
     for (const { x: rx, y: ry } of this.layout.rocks) {

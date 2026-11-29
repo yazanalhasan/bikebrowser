@@ -163,6 +163,9 @@ export const SCENE_OBSTACLES = {
         width: 300, height: 50,
         label: 'Deep Water',
         icon: '🌊',
+        // The rail fence across the head of the pier, in place of the
+        // orange box the barrier used to be drawn as.
+        art: ART.fence_rail_h,
         description: 'Deep water blocks the path. You can\'t swim across without a raft.',
         passCondition: { type: 'quest', quest: 'boat_puzzle', message: 'Learn about buoyancy to build a raft.' },
         failMessage: 'The water is too deep to wade through. You need something that floats...',

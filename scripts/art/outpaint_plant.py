@@ -114,7 +114,9 @@ def generate(plant, seed, stage, cards):
     grid[..., :3] = GREY
     ox, oy = OFFSET
     solid = old[..., 3] > 20
-    region = grid[oy:oy + SIZE, ox:ox + SIZE]
+    # The sprite's own size, not SIZE: a plant that has already been
+    # given its base is taller than 128.
+    region = grid[oy:oy + old.shape[0], ox:ox + old.shape[1]]
     region[solid] = old[solid]
     region[solid, 3] = 255
     big = Image.fromarray(grid, 'RGBA').resize((GRID * SCALE, GRID * SCALE), Image.NEAREST)

@@ -61,6 +61,20 @@ export function spawnObstacles(scene) {
       if (!check.passed) {
         const wall = scene.addVisibleWall(obs.x, obs.y, obs.width, obs.height, 0xb45309, 0x92400e);
         wall._obstacleId = obs.id;
+        // A barrier with art is that art in a row, not an orange box.
+        // The box was a stand-in: at Lake Edge it sat across the head
+        // of the pier, 300 px of flat orange with the boat and its
+        // name on top of it (owner playtest, 2026-11-29).
+        const art = obs.art ? getArt(obs.art) : null;
+        if (art && scene.textures.exists(art.key)) {
+          wall.setFillStyle(0xb45309, 0);
+          wall.setStrokeStyle();
+          // One object, a whole number of fence panels long.
+          const count = Math.max(1, Math.round(obs.width / art.width));
+          wall._art = scene.add.tileSprite(
+            obs.x, Math.round(obs.y + obs.height / 2), count * art.width, art.height, art.key,
+          ).setOrigin(0.5, 1).setDepth(wall.depth + 1).setName(`barrier:${obs.id}`);
+        }
 
         // Label
         // The label alone. `icon` is a pictograph in the data, and
