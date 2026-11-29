@@ -785,6 +785,8 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       promptOffset: 52,
       radius: 80,
       onInteract: () => {
+        // His own bike says hello.
+        this.registry.get('audioManager')?.playSfx?.('bike_bell');
         const s = this.registry.get('gameState');
         const upgrades = s?.upgrades || [];
         const bikeStatus = upgrades.length > 0

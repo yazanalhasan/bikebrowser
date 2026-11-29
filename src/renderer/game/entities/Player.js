@@ -30,6 +30,9 @@ const DUST_INTERVAL = 260;     // ms between dust puffs
 
 
 
+/** Milliseconds between footstep sounds while walking. */
+const FOOTSTEP_MS = 330;
+
 export default class Player {
   /**
    * @param {Phaser.Scene} scene
@@ -482,6 +485,19 @@ export default class Player {
 
     // ── Foot-contact dust ──
     if (isMoving) this._emitDust();
+
+    // ── Footsteps ──
+    // One soft step about three times a second while he walks, each a
+    // little different. The first lands as he sets off, not a beat late.
+    if (isMoving) {
+      this._stepClock = (this._stepClock ?? FOOTSTEP_MS) + dt;
+      if (this._stepClock >= FOOTSTEP_MS) {
+        this._stepClock = 0;
+        this.scene.registry?.get?.('audioManager')?.playSfx?.('footstep', { vary: true });
+      }
+    } else {
+      this._stepClock = FOOTSTEP_MS;
+    }
 
     // ── Position sync ──
     // Container (visual) follows physics sprite, with walk bob applied
