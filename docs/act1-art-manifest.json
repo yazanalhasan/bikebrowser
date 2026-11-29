@@ -3741,6 +3741,18 @@
         "post": "scripts/art/replace_atlas_frame.py: edge flood, enclosed-pocket clear (the background shows through the spokes), fringe erosion, nearest downscale to the frame it replaces, quantise to the atlas palette, same baseline",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_144211_parked_bike",
         "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
+      },
+      "final_frame": {
+        "sha256": "aa0586209422e6d7023be09a955961f63536f0c7970eb7a9f1ca64fff851f1b4",
+        "rect": [
+          480,
+          240,
+          160,
+          120
+        ],
+        "recut": "scripts/art/recut_chen_bike.py: generated grey floor and its dither removed, shadow under each wheel",
+        "gpu_used": 0,
+        "staging_manifest": "artifacts/creative/comfyui/bikebrowser/20261128_144211_parked_bike/manifest.json"
       }
     },
     {
