@@ -1298,7 +1298,22 @@ export default class LocalSceneBase extends Phaser.Scene {
     const frame = this.add.graphics();
     frame.setDepth(2000);
     frame.lineStyle(2, biome.accent, 0.85);
-    frame.strokeRect(-1, -1, world.width + 2, world.height + 2);
+    // One line per edge, so a scene can leave an edge open. The Dry
+    // Wash's painted sky carries on above the top of the world, and on
+    // a tall phone - where the camera sees past that edge - the
+    // outline drew a hard line straight across the sunset. That was
+    // the "sky seam at 390x844".
+    const open = new Set(this.getOpenWorldEdges?.() || []);
+    const x0 = -1; const y0 = -1;
+    const x1 = world.width + 1; const y1 = world.height + 1;
+    const edges = {
+      top: [x0, y0, x1, y0], bottom: [x0, y1, x1, y1],
+      left: [x0, y0, x0, y1], right: [x1, y0, x1, y1],
+    };
+    for (const [side, [ax, ay, bx, by]] of Object.entries(edges)) {
+      if (open.has(side)) continue;
+      frame.lineBetween(ax, ay, bx, by);
+    }
     this._viewportFrame = frame;
   }
 

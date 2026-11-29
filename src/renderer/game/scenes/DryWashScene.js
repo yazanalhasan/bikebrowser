@@ -111,6 +111,12 @@ export default class DryWashScene extends LocalSceneBase {
   getSceneKey() { return SCENE_KEY; }
   getWorldSize() { return { width: 900, height: 600 }; }
 
+  /**
+   * The sky is painted well past the top of the world, so the world
+   * outline has no business crossing it: a tall phone sees above y 0.
+   */
+  getOpenWorldEdges() { return ['top']; }
+
   // ── Lifecycle ──────────────────────────────────────────────────────
 
   preload() {

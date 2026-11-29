@@ -32,7 +32,7 @@ export const ACT1_ART = Object.freeze({
   "act1.animals.jackrabbit": Object.freeze({ key: "act1.animals.jackrabbit", path: "assets/game/act1/animals/jackrabbit.png", anchor: "ground", width: 31, height: 34, slot: "jackrabbit", facing: "right" }),
   "act1.animals.javelina": Object.freeze({ key: "act1.animals.javelina", path: "assets/game/act1/animals/javelina.png", anchor: "ground", width: 49, height: 44, slot: "javelina", facing: "left" }),
   "act1.animals.lizard": Object.freeze({ key: "act1.animals.lizard", path: "assets/game/act1/animals/lizard.png", anchor: "ground", width: 48, height: 42, slot: "lizard", facing: "left" }),
-  "act1.backdrop.drywash_flat": Object.freeze({ key: "act1.backdrop.drywash_flat", path: "assets/game/act1/backdrop/drywash_flat.png", anchor: "icon", width: 1186, height: 273, slot: "drywash_flat" }),
+  "act1.backdrop.drywash_flat": Object.freeze({ key: "act1.backdrop.drywash_flat", path: "assets/game/act1/backdrop/drywash_flat.png", anchor: "icon", width: 1088, height: 106, slot: "drywash_flat" }),
   "act1.backdrop.drywash_foothills": Object.freeze({ key: "act1.backdrop.drywash_foothills", path: "assets/game/act1/backdrop/drywash_foothills.png", anchor: "icon", width: 1056, height: 273, slot: "drywash_foothills" }),
   "act1.backdrop.drywash_peaks": Object.freeze({ key: "act1.backdrop.drywash_peaks", path: "assets/game/act1/backdrop/drywash_peaks.png", anchor: "icon", width: 946, height: 208, slot: "drywash_peaks" }),
   "act1.backdrop.drywash_sky": Object.freeze({ key: "act1.backdrop.drywash_sky", path: "assets/game/act1/backdrop/drywash_sky.png", anchor: "icon", width: 1408, height: 720, slot: "drywash_sky" }),

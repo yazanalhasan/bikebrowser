@@ -931,17 +931,17 @@
       "slot": "drywash_flat",
       "target_repo_path": "public/assets/game/act1/backdrop/drywash_flat.png",
       "origin": "generated",
-      "source": "comfyui sdxl + bbact1style_v1 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
+      "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl, three panels stitched; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
       "kind": "backdrop",
       "scenes": "DryWash",
       "size": [
-        1186,
-        273
+        1088,
+        106
       ],
       "anchor": "backdrop",
       "qa": {
         "score": 4,
-        "notes": "L3 near desert flat, saguaro and brittlebush, very low horizon; nearest downscale + 48-colour shared palette; reference_use: mood-only, no reference image was given to any model"
+        "notes": "L3 near desert flat: tan sand, green creosote and slender saguaros standing whole above the horizon; 2 world px per art pixel (was 6); three panels, no repeat"
       },
       "provenance": {
         "tool": "COMFYUI",
@@ -950,18 +950,22 @@
         "vae": "sdxl_vae.safetensors",
         "loras": [
           {
-            "name": "bbact1style_v1.safetensors",
-            "weight": 0.9
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.5
           },
           {
             "name": "pixel-art-xl.safetensors",
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/comfy_backdrop.py",
-        "prompt": "pixel art, flat sonoran desert plain at sunset, warm tan and ochre sandy ground, scattered small creosote bushes and brittlebush, a few small distant saguaro, long soft shadows stretching sideways, very low horizon, wide panorama, parallax layer",
-        "negative": "mountains, cliffs, mesa, canyon, blue sky, daylight, close-up, macro, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
-        "seed": 70134,
+        "workflow": "scripts/art/comfy_backdrop.py (driven inline; recipe in the staging gen_log.jsonl)",
+        "prompt": "pixel art, wide flat sonoran desert plain in warm golden late afternoon light, pale tan and ochre sandy ground, many small round creosote bushes and yellow brittlebush dotted across it, several small slender green saguaro cactus with arms standing far apart, long soft shadows, very low horizon in the lower third, empty plain pale peach sky above, wide panorama game background layer",
+        "negative": "mountains, cliffs, mesa, canyon, blue sky, daylight, close-up, macro, giant cactus, single huge cactus, silhouette, black silhouette, pink ground, magenta, purple ground, sun, sun disc, square, block, photo, photograph, realistic, blurry, text, watermark, signature, people, person, animals, buildings, houses, roads, grid, tile, border, frame, ui, hud, logo, letters",
+        "seed": [
+          70203,
+          70204,
+          70205
+        ],
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
@@ -969,9 +973,39 @@
         "denoise": 1.0,
         "init_image": null,
         "resolution": "1536x640",
-        "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
-        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
+        "post": "scripts/art/backdrop_flat_stitch.py: 4x nearest downscale per panel, sky and far range cut above each horizon keeping only rooted upright plants, panels tone-matched and joined along a least-difference seam; then backdrop_finish.py palette lock; dark olive plant pixels (hue 40-95, value < 0.56) shifted 22 degrees toward green",
+        "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
+        "reference_use": "none: prompts only. No reference image was given to any model, traced, or copied",
+        "sha256_16": "00e842041748cd07",
+        "regrade": {
+          "date": "2026-11-28",
+          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
+          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
+          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
+        },
+        "rejected": [
+          {
+            "file": "flat_70201_raw.png",
+            "seed": 70201,
+            "why": "large foreground shrubs at a different scale"
+          },
+          {
+            "file": "flat_70202_raw.png",
+            "seed": 70202,
+            "why": "saguaro tops merge with lit cloud and cut flat"
+          },
+          {
+            "file": "flat_70206_raw.png",
+            "seed": 70206,
+            "why": "empty grey plain"
+          },
+          {
+            "file": "flat_70207_raw.png",
+            "seed": 70207,
+            "why": "streaked, no ground"
+          }
+        ],
+        "replaces": "seed 70134: one giant saguaro with a hard orange block of sun-glow behind it and a pink ground band (the \"blocky saguaro\")"
       }
     },
     {
@@ -1018,7 +1052,14 @@
         "resolution": "1536x640",
         "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
+        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied",
+        "sha256_16": "e9ded6b84ff9df6c",
+        "regrade": {
+          "date": "2026-11-28",
+          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
+          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
+          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
+        }
       }
     },
     {
@@ -1084,7 +1125,14 @@
         "resolution": "1536x640",
         "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
+        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied",
+        "sha256_16": "864dc80716f31f77",
+        "regrade": {
+          "date": "2026-11-28",
+          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
+          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
+          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
+        }
       }
     },
     {
@@ -1131,7 +1179,14 @@
         "resolution": "1536x768",
         "post": "scripts/art/backdrop_finish.py: nearest downscale to the target size, sky cut to alpha above the skyline (and below the haze slab for the peaks), sliver despeckle, shared 48-colour palette quantise, no pure black or white",
         "staging": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_125901_drywash_backdrop",
-        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied"
+        "reference_use": "mood-only: owner-supplied photos were viewed by people for colour mood; no reference image was given to any model, traced, or copied",
+        "sha256_16": "821a1a707662c69b",
+        "regrade": {
+          "date": "2026-11-28",
+          "stage": "C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261128_213000_drywash_backdrop_s3",
+          "what": "backdrop_finish.warm: the violet-to-magenta arc (235-350 deg) folded to rose/red-orange (338-18 deg) and desaturated per layer; palette rebuilt as the union of per-layer palettes (sky 14, peaks 10, foothills 8, flat 16)",
+          "why": "review of 838f1fe/51c6d36, brief 3: magenta cast"
+        }
       }
     },
     {

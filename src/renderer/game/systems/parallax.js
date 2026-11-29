@@ -24,6 +24,9 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 // far bank (y 300+) covers the last join.
 const HORIZON = 240;
 
+/** The near flat's bottom edge, tucked under the baked far bank. */
+const FLAT_BASE = 350;
+
 // scrollFactorY is 1, not 0. With 0 a layer is pinned to the CAMERA
 // and still scaled by its zoom, so at 1280x720 (zoom 1.42) a 420px
 // layer rendered 597px tall and the near flat covered the sky, the
@@ -39,20 +42,28 @@ export const DRYWASH_LAYERS = [
   {
     slot: 'drywash_sky', scrollFactorX: 0.10, depth: -50, height: 720,
     // High enough that a tall portrait camera, which can see above
-    // the world's top edge, never shows background through it.
-    y: -170,
+    // the world's top edge, never shows background through it: a
+    // 412x915 phone sees 158 px above y 0, and -260 leaves room for a
+    // taller one. The bottom of the image (y 460) is still far below
+    // the near flat's horizon (y 296), which is all that has to hide.
+    y: -260,
   },
   {
     slot: 'drywash_peaks', scrollFactorX: 0.25, depth: -40, height: 208,
-    base: HORIZON,
+    base: HORIZON + 44,
   },
   {
     slot: 'drywash_foothills', scrollFactorX: 0.50, depth: -30, height: 273,
-    base: HORIZON + 18,
+    base: HORIZON + 62,
   },
   {
-    slot: 'drywash_flat', scrollFactorX: 0.75, depth: -20, height: 273,
-    base: HORIZON + 45,
+    // Stitched from three panels at half the old pixel size: 1088x106,
+    // its own horizon 52 rows down. Its base sits under the top of the
+    // baked far bank (y 344), which covers the straight bottom edge;
+    // that puts its horizon at y 296, so the two layers behind it step
+    // down to meet it.
+    slot: 'drywash_flat', scrollFactorX: 0.75, depth: -20, height: 106,
+    base: FLAT_BASE,
   },
 ].map((l) => ({ ...l, y: l.y ?? (l.base - l.height), scrollFactorY: 1 }));
 
