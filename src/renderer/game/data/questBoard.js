@@ -218,6 +218,31 @@ const QUEST_TREE = [
   },
 ];
 
+// ── Quests held back until the thing they need exists ────────────────────────
+
+/**
+ * Quests that are written but cannot be finished yet, so nobody is offered
+ * them: not on the board, not teased as "upcoming", not handed out by the
+ * giver, not announced as unlocked.
+ *
+ * one_sided_forest (the Mobius Cave): its enter_cave and navigate_loop
+ * steps wait for observations nothing records, and there is no cave in the
+ * Mountain to enter or walk round (owner playtest, 2026-11-29). Take it off
+ * this list when the cave ships and records both. (The observation names
+ * are deliberately not spelled out here: the audit in
+ * scripts/audit-quest-observations.mjs is a text search and would take this
+ * comment for a writer.)
+ *
+ * A save that is already on a held-back quest, or has finished it, still
+ * shows it. tests/quest-observations-have-writers.test.mjs keeps this list
+ * honest in both directions.
+ */
+export const HELD_BACK_QUESTS = new Set(['one_sided_forest']);
+
+function isHeldBack(questId, completedIds, activeId) {
+  return HELD_BACK_QUESTS.has(questId) && !completedIds.has(questId) && questId !== activeId;
+}
+
 // ── Locked Content (unlocked by capstone quests) ─────────────────────────────
 
 const LOCKED_SLOTS = [
@@ -256,6 +281,7 @@ export function getQuestBoard(state) {
   for (const entry of QUEST_TREE) {
     const quest = QUESTS[entry.id];
     if (!quest) continue;
+    if (isHeldBack(entry.id, completedIds, activeId)) continue;
 
     const prereqsMet = entry.prerequisites.every((p) => completedIds.has(p));
 
@@ -478,6 +504,7 @@ export function getNextQuestForNPC(npcId, state, options = {}) {
     if ((entry.giver || QUESTS[entry.id]?.giver) !== npcId) continue;
     if (completedIds.has(entry.id)) continue;
     if (entry.id === activeId) continue; // already on it
+    if (HELD_BACK_QUESTS.has(entry.id)) continue; // cannot be finished yet
     const prereqsMet = entry.prerequisites.every((p) => completedIds.has(p));
     if (prereqsMet) return entry.id;
   }
@@ -517,6 +544,7 @@ export function getNewlyUnlocked(completedQuestId, state) {
     .map((id) => {
       const unlocked = QUEST_TREE.find((q) => q.id === id);
       if (!unlocked) return null;
+      if (HELD_BACK_QUESTS.has(id)) return null; // cannot be finished yet
       // Check if this quest's prerequisites are now all met
       const prereqsMet = unlocked.prerequisites.every((p) => completedIds.has(p));
       if (!prereqsMet) return null;
