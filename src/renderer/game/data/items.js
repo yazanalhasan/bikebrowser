@@ -159,7 +159,7 @@ const ITEMS = {
   yerba_mansa_root: {
     id: 'yerba_mansa_root',
     name: 'Yerba Mansa Root',
-    description: 'Powerful antimicrobial root found near water. The desert\'s aspirin.',
+    description: 'Yerba mansa root, gathered near water. Traditionally used on wounds. A mixture, not a single medicine, and not the same thing as aspirin.',
     icon: '🫚',
     category: 'foraged',
     stackable: true,
