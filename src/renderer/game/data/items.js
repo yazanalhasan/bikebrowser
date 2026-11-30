@@ -93,6 +93,25 @@ const ITEMS = {
     stackable: true,
     plantSource: 'creosote',
   },
+  // Made on the molecular biology bench (off until FEATURES.molecularBioBench).
+  // No `icon`: these have no painted icon yet and get no emoji stand-in;
+  // the inventory shows its plain box until one is approved.
+  creosote_crude_extract: {
+    id: 'creosote_crude_extract',
+    name: 'Creosote Crude Extract',
+    description: 'What comes out when creosote leaves are soaked. A mix of many things, not yet sorted.',
+    category: 'crafted',
+    stackable: true,
+    plantSource: 'creosote',
+  },
+  creosote_lignan_fraction: {
+    id: 'creosote_lignan_fraction',
+    name: 'Creosote Lignan Fraction',
+    description: 'One sorted part of the creosote mix, tested on the bench. A little helps; too much is hard on the liver.',
+    category: 'crafted',
+    stackable: true,
+    plantSource: 'creosote',
+  },
   mesquite_pods: {
     id: 'mesquite_pods',
     name: 'Mesquite Pods',
