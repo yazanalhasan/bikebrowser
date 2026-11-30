@@ -48,8 +48,17 @@ const STRING = /('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g;
  * write this file cannot mangle the escape. */
 const NEWLINE = String.fromCharCode(10);
 
-/** Glyph-only strings left in the game, as of 2026-11-28. */
-const KNOWN_ICON_FIELDS = 413;
+/**
+ * Glyph-only strings left in the game.
+ *
+ * 413 on 2026-11-28. 422 on 2026-11-29 (P4): the HUD buttons and toast
+ * marks stopped being glyphs typed into the markup and became named
+ * slots in ui/hudIcons.js (HUD_SLOTS), so 8 lines left the JSX count
+ * below (71 to 63) and the same glyphs are listed here once, as the
+ * stand-in each slot shows until its painted icon is approved. That is
+ * a move, not growth: no new glyph reaches a child.
+ */
+const KNOWN_ICON_FIELDS = 422;
 
 /**
  * Blank out the regex literals in a line, keeping its length.
@@ -210,9 +219,10 @@ test('no label is built by pasting an icon field onto words', () => {
  * sight (the Goals chip, the Zuzubucks coins, the obstacle labels,
  * START TEST) are gone.
  *
- * Pinned, so the number can only come down.
+ * Pinned, so the number can only come down. 71, then 63 on 2026-11-29
+ * when the HUD buttons went through <HudIcon> (see KNOWN_ICON_FIELDS).
  */
-const KNOWN_JSX_GLYPHS = 71;
+const KNOWN_JSX_GLYPHS = 63;
 
 test('no pictograph sits in JSX text', () => {
   const offenders = [];
