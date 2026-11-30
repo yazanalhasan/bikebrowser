@@ -47,10 +47,10 @@ export const RECIPES = {
     ingredients: ['ephedra_stems'],
     processing: 'brewed',
     result: 'stimulant_tea',
-    description: 'Speed boost tea — powerful but risky.',
+    description: 'A mild refreshing tea with a small speed boost. It is not the medicine ephedrine.',
     effectSources: ['ephedra'],
     difficulty: 'intermediate',
-    warningText: 'Use sparingly — stresses the heart.',
+    warningText: 'A mild boost only. This tea is not ephedrine.',
   },
   wound_poultice: {
     id: 'wound_poultice',

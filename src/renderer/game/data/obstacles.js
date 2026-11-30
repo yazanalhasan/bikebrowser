@@ -19,6 +19,8 @@
  *   gate       — NPC or system that requires trust/knowledge to open
  */
 
+import { ART } from '../../../game/assets/act1ArtRegistry.js';
+
 // ── Obstacle Definitions Per Scene ───────────────────────────────────────────
 
 export const SCENE_OBSTACLES = {
@@ -28,25 +30,50 @@ export const SCENE_OBSTACLES = {
       {
         id: 'heat_zone',
         type: 'hazard',
-        x: 650, y: 400,
+        // On the road. At y=400 the slab and its name reached down onto
+        // the roof of the house south of the kerb (owner, 2026-11-29).
+        // At 350 it covers y 310-390 of the road (290-410), which
+        // leaves the north lane and both kerbs to walk round it.
+        x: 650, y: 350,
         width: 120, height: 80,
         label: 'Scorching Pavement',
         icon: '',
         description: 'The pavement is scorching hot. You need protection to cross.',
         damage: { stat: 'health', amount: 0.05, interval: 500 },
-        passCondition: { type: 'item', item: 'sun_balm', message: 'Apply sun balm to resist the heat.' },
-        failMessage: 'Ouch! The pavement burns! You need some kind of heat protection...',
-        successMessage: 'The sun balm protects your skin. You cross the hot zone safely!',
+        // Either protection works. It only accepted sun balm, so a child
+        // carrying the Protective Coating they had just crafted still got
+        // the full-screen flash and "you need some kind of heat
+        // protection".
+        passCondition: {
+          type: 'itemAny',
+          items: ['sun_balm', 'protective_coating'],
+          message: 'Sun balm or a protective coating will get you across.',
+        },
+        failMessage: 'Hot out here! Your tyres need something between them and the pavement.',
+        // One line for two items said "sun balm" to a child who had just
+        // crafted the coating. Keyed by the item actually carried, with
+        // `successMessage` kept as the fallback.
+        successMessage: 'Your heat protection holds. You cross the hot zone safely!',
+        successMessageByItem: {
+          sun_balm: 'The sun balm keeps the heat off. You cross the hot zone safely!',
+          protective_coating:
+            'The coating keeps the heat off your tyres. You cross the hot zone safely!',
+        },
         hintDelay: 2, // show AI hint after 2 failures
         learnSystem: 'crafting',
         unlocksPath: 'south_desert_access',
       },
       {
+        // The gate IS the workshop's door, so it sits on the workshop
+        // (blue_house_door in street-block.layout.json) and is named for the
+        // door. It used to stand at (700,200) in open grass labelled
+        // "Workshop", which printed a second "Workshop" caption 120px from
+        // the building's own label.
         id: 'locked_workshop',
         type: 'gate',
-        x: 700, y: 200,
+        x: 850, y: 225,
         width: 60, height: 60,
-        label: 'Workshop',
+        label: 'Workshop Door',
         icon: '',
         description: 'A locked workshop with tools inside. Someone trusts you to enter.',
         passCondition: { type: 'reputation', threshold: 15, message: 'Earn more reputation by completing quests.' },
@@ -57,17 +84,34 @@ export const SCENE_OBSTACLES = {
         unlocksPath: 'workshop_interior',
       },
     ],
+    // The wilted plant moved to DesertEdgeScene with the rest of the flora
+    // (owner request 2026-11-26). The pavement hazard and the locked
+    // workshop stay here: both are street furniture.
+    puzzles: [],
+  },
+
+  DesertEdgeScene: {
+    obstacles: [],
     puzzles: [
       {
         id: 'wilted_plant',
         type: 'puzzle',
-        x: 350, y: 480,
-        icon: '🥀',
+        // Painted art, not a 28px emoji (plan 2.4). `solvedIcon` is what
+        // it becomes once the child waters it.
+        solvedIcon: ART.recovered_plant,
+        // Just off the trail down from the street gate, so it is the first
+        // thing a child meets in the desert.
+        x: 640, y: 250,
+        icon: ART.wilted_plant,
         label: 'Wilted Plant',
         description: 'A plant that needs water. If you could find some...',
         solveCondition: { type: 'item', item: 'prickly_pear_fruit' },
         failMessage: 'The plant is too dry. It needs water or a hydrating fruit...',
-        successMessage: 'The prickly pear juice revives the plant! It reveals a hidden path.',
+        // No hidden path is opened — the desert is already reachable through
+        // the signed gap in the fence, and promising one sends a child
+        // hunting for something that does not exist.
+        successMessage: 'The prickly pear juice soaks in and the plant perks up. Its leaves go green again!',
+        solvedMessage: 'The plant is green again. It looks much happier.',
         reward: { xp: 15, zuzubucks: 10 },
         learnSystem: 'foraging',
       },
@@ -81,7 +125,7 @@ export const SCENE_OBSTACLES = {
         type: 'hazard',
         x: 400, y: 350,
         width: 200, height: 40,
-        label: '🟤 Muddy Path',
+        label: 'Muddy Path',
         icon: '💦',
         description: 'Deep mud blocks the path. Walking through drains your stamina.',
         damage: { stat: 'stamina', amount: 0.08, interval: 300 },
@@ -98,7 +142,11 @@ export const SCENE_OBSTACLES = {
         id: 'broken_fence',
         type: 'puzzle',
         x: 600, y: 250,
-        icon: '🔨',
+        // fence_broken.png has been in the repo since November; this
+        // was a hammer emoji, which renders differently on every
+        // platform and is not the thing being described (review MUST
+        // 12). The icon is the broken fence, not the tool.
+        icon: ART.fence_broken,
         label: 'Broken Fence',
         description: 'A section of fence is broken. Needs repair.',
         solveCondition: { type: 'item', item: 'wrench' },
@@ -117,8 +165,11 @@ export const SCENE_OBSTACLES = {
         type: 'barrier',
         x: 400, y: 200,
         width: 300, height: 50,
-        label: '🌊 Deep Water',
+        label: 'Deep Water',
         icon: '🌊',
+        // The rail fence across the head of the pier, in place of the
+        // orange box the barrier used to be drawn as.
+        art: ART.fence_rail_h,
         description: 'Deep water blocks the path. You can\'t swim across without a raft.',
         passCondition: { type: 'quest', quest: 'boat_puzzle', message: 'Learn about buoyancy to build a raft.' },
         failMessage: 'The water is too deep to wade through. You need something that floats...',
@@ -133,12 +184,43 @@ export const SCENE_OBSTACLES = {
         id: 'contaminated_spring',
         type: 'puzzle',
         x: 250, y: 350,
-        icon: '🧪',
+        icon: ART.spring_contaminated,
         label: 'Dirty Spring',
         description: 'A natural spring, but the water is contaminated.',
-        solveCondition: { type: 'item', item: 'creosote_leaves' },
-        failMessage: 'The water is murky and contaminated. You need something antimicrobial...',
-        successMessage: 'Creosote resin purifies the water! Now you have a clean water source.',
+        // Any of the three germ-fighters a child can actually come by:
+        // the Dog Park's creosote gives leaves, the desert foraging
+        // walk gives resin, and yerba mansa grows by water. It used to
+        // want the leaves and nothing else, and thanked him for resin
+        // (owner playtest, 2026-11-29).
+        solveCondition: {
+          type: 'itemAny',
+          items: ['creosote_leaves', 'creosote_resin', 'yerba_mansa_root'],
+          message: 'Creosote leaves kill germs. There is a creosote bush in the Dog Park.',
+        },
+        failMessage: 'The water is murky and full of germs. It needs something that kills germs.',
+        // Said from the second try on: what to fetch, and where.
+        hintMessage: 'The water is still dirty. Creosote leaves kill germs. '
+          + 'There is a creosote bush in the Dog Park.',
+        // Jamilla leads this one (owner default, 2026-11-29). When she is
+        // at the lake with Zuzu she says why the water is no good and what
+        // to fetch; the accepted items and the success lines are unchanged.
+        teacher: {
+          id: 'jamilla',
+          name: 'Jamilla',
+          failMessage: 'See how cloudy it is, Zuzu? That is germs. Don’t drink it. '
+            + 'We need something that fights germs.',
+          hintMessage: 'Still cloudy. Creosote leaves fight germs, and there is a '
+            + 'creosote bush in the Dog Park. Let’s go and get some.',
+        },
+        successMessage: 'The water runs clear! Now you have a clean water source.',
+        successMessageByItem: {
+          creosote_leaves: 'You used your creosote leaves. They kill the germs, '
+            + 'and the water runs clear! Now you have a clean water source.',
+          creosote_resin: 'You used your creosote resin. It kills the germs, '
+            + 'and the water runs clear! Now you have a clean water source.',
+          yerba_mansa_root: 'You used your yerba mansa root. It fights the germs, '
+            + 'and the water runs clear! Now you have a clean water source.',
+        },
         reward: { xp: 20, zuzubucks: 15 },
         learnSystem: 'ecology',
       },
@@ -152,7 +234,7 @@ export const SCENE_OBSTACLES = {
         type: 'barrier',
         x: 400, y: 150,
         width: 200, height: 40,
-        label: '⛰️ Steep Cliff',
+        label: 'Steep Cliff',
         icon: '🧗',
         description: 'A steep cliff blocks the mountain path. You need strong rope.',
         passCondition: { type: 'item', item: 'agave_fiber', message: 'Agave fiber is strong enough for rope.' },
@@ -167,7 +249,7 @@ export const SCENE_OBSTACLES = {
         type: 'hazard',
         x: 400, y: 100,
         width: 300, height: 60,
-        label: '❄️ Freezing Altitude',
+        label: 'Freezing Altitude',
         icon: '🥶',
         description: 'The air is freezing at this altitude.',
         damage: { stat: 'health', amount: 0.03, interval: 800 },
@@ -189,12 +271,12 @@ export const SCENE_OBSTACLES = {
         type: 'hazard',
         x: 400, y: 300,
         width: 400, height: 200,
-        label: '🏜️ Scorching Desert',
+        label: 'Scorching Desert',
         icon: '☀️',
         description: 'Open desert with no shade. Hydration drops fast.',
         damage: { stat: 'hydration', amount: 0.04, interval: 600 },
         passCondition: { type: 'item', item: 'hydration_jelly', message: 'Craft cactus water jelly for sustained hydration.' },
-        failMessage: 'The desert sun is relentless! Your water is running out...',
+        failMessage: 'Hot out here! Sip your water and find some shade.',
         successMessage: 'The cactus jelly keeps you hydrated through the desert crossing!',
         hintDelay: 2,
         learnSystem: 'crafting',
@@ -206,7 +288,7 @@ export const SCENE_OBSTACLES = {
         id: 'ancient_signpost',
         type: 'puzzle',
         x: 300, y: 150,
-        icon: '🪧',
+        icon: ART.signpost_ancient,
         label: 'Ancient Signpost',
         description: 'A weathered signpost with writing you can\'t read... yet.',
         solveCondition: { type: 'languageRank', region: 'levant', rank: 2 },
@@ -225,7 +307,7 @@ export const SCENE_OBSTACLES = {
         id: 'clogged_filter',
         type: 'puzzle',
         x: 500, y: 300,
-        icon: '🔧',
+        icon: ART.pool_filter_unit,
         label: 'Clogged Pool Filter',
         description: 'The pool filter is clogged with grime.',
         solveCondition: { type: 'item', item: 'yucca_root' },
@@ -244,7 +326,7 @@ export const SCENE_OBSTACLES = {
         id: 'broken_scoreboard',
         type: 'puzzle',
         x: 600, y: 200,
-        icon: '📟',
+        icon: ART.scoreboard_dead,
         label: 'Broken Scoreboard',
         description: 'The electronic scoreboard is dead. Needs power.',
         solveCondition: { type: 'quest', quest: 'chain_repair' },
@@ -281,6 +363,21 @@ export function checkObstacleCondition(obstacle, gameState) {
         passed: gameState.inventory?.includes(cond.item),
         reason: cond.message || `Need item: ${cond.item}`,
       };
+
+    // Any one of several items will do — a hazard you can cross with
+    // whichever protection you happen to have made.
+    case 'itemAny': {
+      const options = Array.isArray(cond.items) ? cond.items : [];
+      // Report WHICH item matched: the success line is written per item,
+      // because "the sun balm protects you" is wrong when the child used
+      // the coating they just made.
+      const matched = options.find((id) => gameState.inventory?.includes(id)) || null;
+      return {
+        passed: Boolean(matched),
+        matchedItem: matched,
+        reason: cond.message || `Need one of: ${options.join(', ')}`,
+      };
+    }
     case 'quest':
       return {
         passed: gameState.completedQuests?.includes(cond.quest),

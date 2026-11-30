@@ -2,6 +2,7 @@ import { getCurrentStep, getActiveQuest, advanceQuest } from './questSystem.js';
 import { saveGame } from './saveSystem.js';
 import { getExplainer } from '../data/explainers/index.js';
 import { getCognitiveQuest } from '../data/cognitiveQuests/index.js';
+import { shownChoices } from './quiz/quizOrder.js';
 
 const EXPLAINER_SCENE_KEY = 'ExplainerScene';
 const COGNITIVE_SCENE_KEY = 'CognitiveQuestScene';
@@ -44,7 +45,7 @@ export function completeInteractiveExplainer(scene, data = {}) {
   const completionDialog = nextStep ? {
     speaker: nextStep.type === 'quiz' ? 'Zuzu (thinking)' : explainer?.speaker || getActiveQuest(state)?.giver || 'Guide',
     text: nextStep.text,
-    choices: nextStep.type === 'quiz' ? nextStep.choices : null,
+    choices: nextStep.type === 'quiz' ? shownChoices(nextStep) : null,
     step: nextStep,
   } : null;
 

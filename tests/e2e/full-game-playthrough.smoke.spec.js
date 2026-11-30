@@ -7,7 +7,7 @@
 // produced: required inventory items, observations, crafted recipes, and the
 // correct quiz choice.
 
-import { test, expect } from 'playwright/test';
+import { test, expect } from '../quietTest.js';
 import { waitForGameBoot } from './helpers/gameBoot.js';
 
 const DEFAULT_REQUIRED_ITEMS = [

@@ -291,7 +291,7 @@ export function combineMaterials(matIdA, matIdB, ratioA = 0.5) {
     `Strength: ${r(composite.structural.strength * 100)}% ` +
     `(${matA.label}: ${r(matA.structural.strength * 100)}%, ${matB.label}: ${r(matB.structural.strength * 100)}%)\n` +
     `Weight: ${r(composite.physical.density * 100)}% density\n` +
-    (synergy.bonus > 0 ? `✨ Synergy: ${synergy.explanation}` : 'No special synergy between these materials.');
+    (synergy.bonus > 0 ? `Synergy: ${synergy.explanation}` : 'No special synergy between these materials.');
 
   return { composite, explanation, synergy };
 }
@@ -489,7 +489,7 @@ export function computeBuoyancy(objectMaterialId, objectVolume, fluidDensity, ca
       `Buoyancy = displaced fluid weight. To float, object density must be less than fluid density (Archimedes' principle).`;
   } else if (capsizeRisk > 0.7) {
     explanation = `Object floats but is dangerously unstable! Tilt: ${r(tiltAngle)}°. ` +
-      `Uneven cargo shifts the center of gravity away from the center of buoyancy → capsizing risk.`;
+      `Uneven cargo shifts the center of gravity away from the center of buoyancy, then capsizing risk.`;
   } else {
     explanation = `Object floats at ${r(submersion * 100)}% submersion. ` +
       `Object density (${r(objectDensity)}) < fluid density (${r(fluidDensity)}). Archimedes: the buoyant force equals the weight of displaced fluid.`;

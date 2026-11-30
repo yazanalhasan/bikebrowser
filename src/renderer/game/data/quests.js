@@ -47,7 +47,7 @@ const QUESTS = {
         explainerId: 'flat_tire',
         text: 'Let\'s look closely at the tire and fix it together.',
         legacyText:
-          '📖 Quick tip: A bicycle tire has two parts — the outer tire ' +
+          'Quick tip: A bicycle tire has two parts — the outer tire' +
           '(the tough rubber that touches the road) and the inner tube ' +
           '(a softer tube filled with air inside the tire). When a nail ' +
           'pokes through both layers, the air leaks out of the inner tube ' +
@@ -69,7 +69,7 @@ const QUESTS = {
         choices: [
           { label: 'A hole lets the air out', correct: true },
           { label: 'The wheel is too heavy', correct: false },
-          { label: 'The sun made the tire sleepy 😴', correct: false },
+          { label: 'The sun made the tire sleepy', correct: false },
         ],
       },
       {
@@ -86,7 +86,7 @@ const QUESTS = {
           'The tire is fixed! Mrs. Ramirez is so happy.\n\n' +
           '"Thank you so much, Zuzu! You\'re a real bike mechanic! ' +
           'Here, take this pump — every mechanic needs one."\n\n' +
-          '🎉 You earned: Basic Pump!',
+          'You earned: Basic Pump!',
       },
     ],
     reward: {
@@ -124,7 +124,7 @@ const QUESTS = {
         id: 'reading',
         type: 'dialogue',
         text:
-          '📖 Quick tip: A bike chain connects the pedals to the rear wheel. ' +
+          'Quick tip: A bike chain connects the pedals to the rear wheel.' +
           'When you pedal, the chain pulls the rear sprocket and makes the ' +
           'wheel spin. If the chain is too loose or the derailleur is bent, ' +
           'the chain can jump off the gears.',
@@ -143,9 +143,9 @@ const QUESTS = {
           'Quick question before we finish!\n\n' +
           'What does the chain do on a bicycle?',
         choices: [
+          { label: 'It makes the brakes work', correct: false },
           { label: 'It connects the pedals to the rear wheel to make it spin', correct: true },
           { label: 'It holds the handlebars in place', correct: false },
-          { label: 'It makes the brakes work', correct: false },
         ],
       },
       {
@@ -162,7 +162,7 @@ const QUESTS = {
           'The chain is back on and running perfectly!\n\n' +
           '"Wonderful work! You really know your way around a bike. ' +
           'Here — take this multi-tool. Every serious mechanic needs one."\n\n' +
-          '🎉 You earned: Multi-Tool!',
+          'You earned: Multi-Tool!',
       },
     ],
     reward: {
@@ -179,18 +179,15 @@ const QUESTS = {
     id: 'desert_healer',
     title: 'Desert Healer',
     description:
-      'Mrs. Ramirez scraped her arm fixing her bike. ' +
-      'Learn about desert plants that can help with wounds!',
-    giver: 'mrs_ramirez',
+      'Mrs. Ramirez scraped her arm fixing her bike. Jamilla knows which desert plants can help. Go with her and make a healing salve!',
+    giver: 'jamilla',
     category: 'ecology',
     steps: [
       {
         id: 'talk_healer',
         type: 'dialogue',
         text:
-          'Ouch! I scraped my arm on a spoke while adjusting the wheel. ' +
-          'Zuzu, I heard creosote bushes have healing properties. ' +
-          'Could you find some nearby?',
+          'Zuzu, Mrs. Ramirez scraped her arm on a spoke. I know a plant that can help: creosote. Come on, let\'s find a bush and pick some leaves.',
       },
       {
         id: 'find_creosote',
@@ -203,14 +200,13 @@ const QUESTS = {
         id: 'learn_creosote',
         type: 'dialogue',
         text:
-          '📖 Creosote is one of the oldest plants in the desert — some bushes are thousands of years old! ' +
-          'The resin in the leaves fights inflammation and infection. ' +
-          'But be careful: too much can be hard on the liver.',
+          'Smell that? That\'s creosote. Some of these bushes are thousands of years old! The sticky resin on the leaves fights swelling and germs. Here\'s the rule, though: a little, never a lot. Too much is hard on the liver.',
       },
       {
         id: 'find_agave',
         type: 'forage',
-        text: 'Now find some agave fiber to make a proper bandage.',
+        text:
+          'Now we need agave fiber to make a proper bandage.',
         requiredItem: 'agave_fiber',
         hint: 'Agave plants grow in drier areas. Their fibers make strong bandages.',
       },
@@ -224,6 +220,10 @@ const QUESTS = {
       {
         id: 'use_salve',
         type: 'use_item',
+        // The patient, not the quest giver: Jamilla gives and teaches this
+        // quest, but the treatment goes on Mrs. Ramirez, so she is the one
+        // who has to be standing there.
+        requiresNpc: 'mrs_ramirez',
         text: 'Apply the healing salve to help Mrs. Ramirez\'s arm.',
         requiredItem: 'healing_salve',
         hint: 'Use the salve you just crafted.',
@@ -233,19 +233,18 @@ const QUESTS = {
         type: 'quiz',
         text: 'What risk comes with using too much creosote?',
         choices: [
-          { label: 'It can be toxic to the liver', correct: true },
           { label: 'It makes you sneeze', correct: false },
           { label: 'It turns your skin green', correct: false },
+          { label: 'It can be toxic to the liver', correct: true },
         ],
       },
       {
         id: 'complete_healer',
         type: 'complete',
+        // Finished at the patient's side.
+        requiresNpc: 'mrs_ramirez',
         text:
-          'Mrs. Ramirez\'s arm feels much better!\n\n' +
-          '"You\'re not just a bike mechanic — you\'re a desert healer too! ' +
-          'Here, take some Zuzubucks for your help."\n\n' +
-          '🌿 You learned: Creosote healing (with caution!)',
+          'Mrs. Ramirez\'s arm feels much better!\n\n"Thank you, both of you. Here, take some Zuzubucks for your help."\n\nJamilla grins: "You\'re not just a bike mechanic, Zuzu. You\'re a desert healer too."\n\nYou learned: Creosote healing (with caution!)',
       },
     ],
     reward: {
@@ -261,18 +260,15 @@ const QUESTS = {
     id: 'food_chain_tracker',
     title: 'Follow the Food Chain',
     description:
-      'Mr. Chen wants to understand the desert ecosystem near his house. ' +
-      'Track the connections between plants, prey, and predators!',
-    giver: 'mr_chen',
+      'Jamilla has been watching the animals near the street. Track the connections between plants, prey, and predators with her!',
+    giver: 'jamilla',
     category: 'ecology',
     steps: [
       {
         id: 'talk_tracker',
         type: 'dialogue',
         text:
-          'Zuzu! I\'ve been noticing animals in the neighborhood. ' +
-          'There must be a food chain connecting them to the plants. ' +
-          'Can you help me figure it out? Start by finding mesquite trees.',
+          'Zuzu, have you noticed all the animals around here? They\'re connected to the plants, like links in a chain. Help me work it out. First we need to find a mesquite tree.',
       },
       {
         id: 'find_mesquite',
@@ -285,9 +281,7 @@ const QUESTS = {
         id: 'learn_mesquite_ecology',
         type: 'dialogue',
         text:
-          '📖 Mesquite pods are a food source for javelinas, rabbits, and quail. ' +
-          'Where herbivores gather, predators follow. ' +
-          'This is the desert food web in action!',
+          'Mesquite pods feed javelinas, rabbits, and quail. And where the plant-eaters gather, the hunters follow. That\'s the desert food web, right in front of us.',
       },
       {
         id: 'observe_prey',
@@ -300,14 +294,12 @@ const QUESTS = {
         id: 'learn_predator',
         type: 'dialogue',
         text:
-          '📖 Javelinas are prey for coyotes. In the desert, every animal is part of a chain: ' +
-          'plants feed herbivores, herbivores feed predators. ' +
-          'Remove one link and the whole system changes.',
+          'Javelinas are prey for coyotes. Every animal out here is a link: plants feed the plant-eaters, and the plant-eaters feed the predators. Take one link away and the whole chain changes.',
       },
       {
         id: 'quiz_chain',
         type: 'quiz',
-        text: 'In the desert food chain: mesquite → javelina → ???\n\nWhat comes next?',
+        text: 'In the desert food chain: mesquite, then javelina, then???\n\nWhat comes next?',
         choices: [
           { label: 'Coyote (predator)', correct: true },
           { label: 'Saguaro (plant)', correct: false },
@@ -325,10 +317,7 @@ const QUESTS = {
         id: 'complete_tracker',
         type: 'complete',
         text:
-          'Mr. Chen is impressed with your ecology knowledge!\n\n' +
-          '"You followed the food chain from plant to predator. ' +
-          'That\'s real science! Here — you\'ve earned this."\n\n' +
-          '🔬 You learned: Desert food web tracking',
+          'Jamilla is impressed with how you tracked it!\n\n"You followed the food chain from plant to predator. That\'s real science. Here, you\'ve earned this."\n\nYou learned: Desert food web tracking',
       },
     ],
     reward: {
@@ -345,16 +334,14 @@ const QUESTS = {
     description:
       'Learn how to find water and energy from desert plants — ' +
       'essential knowledge for any desert adventurer!',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'ecology',
     steps: [
       {
         id: 'talk_survival',
         type: 'dialogue',
         text:
-          'Zuzu, the desert is beautiful but dangerous. ' +
-          'Do you know how to find water and food from plants? ' +
-          'Let me teach you the basics!',
+          'Zuzu, the desert is beautiful, but it can be dangerous. Do you know how to get water and food from plants out here? Stick with me and I\'ll show you the basics.',
       },
       {
         id: 'find_prickly_pear',
@@ -367,9 +354,7 @@ const QUESTS = {
         id: 'learn_hydration',
         type: 'dialogue',
         text:
-          '📖 Prickly pear fruit contains water and natural sugars. ' +
-          'Desert peoples have used it for hydration for thousands of years. ' +
-          'The pads (nopalitos) can be cooked and eaten too!',
+          'Prickly pear fruit is full of water and natural sugar. People who live in the desert have used it to stay hydrated for thousands of years. You can even cook and eat the pads!',
       },
       {
         id: 'find_barrel',
@@ -382,8 +367,7 @@ const QUESTS = {
         id: 'learn_risk',
         type: 'dialogue',
         text:
-          '📖 Barrel cactus pulp has moisture but it\'s acidic and can cause stomach cramps. ' +
-          'Only use it in a real emergency! The prickly pear is much safer.',
+          'Barrel cactus pulp has some moisture, but it\'s sour and it can give you stomach cramps. It is for a real emergency only! Prickly pear is much safer.',
       },
       {
         id: 'craft_jelly',
@@ -397,19 +381,16 @@ const QUESTS = {
         type: 'quiz',
         text: 'Which desert plant is the SAFEST source of hydration?',
         choices: [
+          { label: 'Creosote leaves (not for drinking)', correct: false },
           { label: 'Prickly pear fruit', correct: true },
           { label: 'Barrel cactus pulp (risky — causes cramps)', correct: false },
-          { label: 'Creosote leaves (not for drinking)', correct: false },
         ],
       },
       {
         id: 'complete_survival',
         type: 'complete',
         text:
-          'You now know desert survival basics!\n\n' +
-          '"Knowing which plants help and which are risky — ' +
-          'that\'s the difference between an adventurer and a tourist!"\n\n' +
-          '🏜️ You learned: Desert hydration and plant safety',
+          'You now know desert survival basics!\n\nJamilla nods: "Knowing which plants help and which are risky. That\'s the difference between an adventurer and a tourist!"\n\nYou learned: Desert hydration and plant safety',
       },
     ],
     reward: {
@@ -425,9 +406,8 @@ const QUESTS = {
     id: 'medicine_balance',
     title: 'Balance the Medicine',
     description:
-      'Learn the art of desert pharmacology — powerful effects come with risks. ' +
-      'Can you use plant medicine wisely without overdoing it?',
-    giver: 'mrs_ramirez',
+      'Desert plants that help can also harm. Learn with Jamilla how to use plant medicine wisely, without overdoing it.',
+    giver: 'jamilla',
     category: 'ecology',
     prerequisite: 'desert_healer',
     steps: [
@@ -435,14 +415,13 @@ const QUESTS = {
         id: 'talk_balance',
         type: 'dialogue',
         text:
-          'Zuzu, remember how creosote can help but also hurt? ' +
-          'The same is true for many desert medicines. ' +
-          'Let\'s learn about balance.',
+          'Zuzu, remember how creosote can help but also hurt? Lots of desert plants are like that. Let\'s learn about balance.',
       },
       {
         id: 'find_ephedra',
         type: 'forage',
-        text: 'Find ephedra (Mormon Tea) — a powerful but risky stimulant plant.',
+        text:
+          'Find ephedra, also called Mormon tea, and compare it with what you already know about desert plants.',
         requiredItem: 'ephedra_stems',
         hint: 'Ephedra is rare. Look in dry, elevated areas.',
       },
@@ -450,10 +429,7 @@ const QUESTS = {
         id: 'learn_ephedra',
         type: 'dialogue',
         text:
-          '📖 Ephedra contains natural stimulants. ' +
-          'It was used for energy and as a decongestant. ' +
-          'But it can stress the heart — modern medicine even restricts it. ' +
-          'Dose matters: a little helps, too much hurts.',
+          'Ephedra in this desert is sometimes called Mormon tea. People have brewed the stems for a long time. A close relative that grows in Asia is the plant chemists use to make the medicine ephedrine. Tests of the North American plants find little or no ephedrine. The lesson: two related plants can look alike and still make different compounds. Dose still matters for every plant we use.',
       },
       {
         id: 'craft_tea',
@@ -472,7 +448,8 @@ const QUESTS = {
       {
         id: 'craft_calm',
         type: 'craft',
-        text: 'Brew a Lavender Focus Tea — the gentle opposite of stimulant tea.',
+        text:
+          'Brew a Lavender Focus Tea — the gentle opposite of Mormon tea.',
         requiredRecipe: 'calming_tea',
         hint: 'Brew the desert lavender flowers.',
       },
@@ -481,19 +458,16 @@ const QUESTS = {
         type: 'quiz',
         text: 'What\'s the most important principle of plant medicine?',
         choices: [
-          { label: 'Dose matters — a little helps, too much hurts', correct: true },
           { label: 'More medicine is always better', correct: false },
           { label: 'Only use one plant at a time', correct: false },
+          { label: 'Dose matters — a little helps, too much hurts', correct: true },
         ],
       },
       {
         id: 'complete_balance',
         type: 'complete',
         text:
-          'You understand the balance of desert medicine!\n\n' +
-          '"Stimulant AND calming. Healing AND risk. ' +
-          'Real knowledge means knowing both sides."\n\n' +
-          '⚗️ You learned: Pharmacology — effects AND risks',
+          'You understand the balance of desert medicine!\n\nJamilla says: "A little lift AND calming. Healing AND risk. Real knowledge means knowing both sides."\n\nYou learned: Plant medicine — effects AND risks',
       },
     ],
     reward: {
@@ -513,7 +487,7 @@ const QUESTS = {
     description:
       'Learn to extract DNA from desert plants. ' +
       'Discover the molecular instructions inside every living cell!',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'biology',
     steps: [
       {
@@ -535,7 +509,7 @@ const QUESTS = {
         id: 'learn_dna',
         type: 'dialogue',
         text:
-          '📖 DNA is a double-stranded molecule shaped like a twisted ladder. ' +
+          'DNA is a double-stranded molecule shaped like a twisted ladder.' +
           'Each "rung" is a pair of chemical bases — A pairs with T, G pairs with C. ' +
           'The sequence of these bases is the code — like binary is the code for computers.',
       },
@@ -563,7 +537,7 @@ const QUESTS = {
           'You extracted DNA from a living plant!\n\n' +
           '"Now you can read nature\'s source code. Every gene is an instruction ' +
           'for building a protein — and proteins do everything."\n\n' +
-          '🧬 You learned: DNA — The Blueprint',
+          'You learned: DNA — The Blueprint',
       },
     ],
     reward: {
@@ -578,9 +552,9 @@ const QUESTS = {
     id: 'understand_expression',
     title: 'From Code to Machine',
     description:
-      'Simulate gene expression: DNA → RNA → Protein. ' +
+      'Simulate gene expression: DNA, then RNA, then Protein.' +
       'Understand how genetic information becomes function.',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'biology',
     prerequisite: 'extract_dna',
     steps: [
@@ -590,7 +564,7 @@ const QUESTS = {
         text:
           'Now that you have DNA, let\'s see how cells read it. ' +
           'The cell copies DNA into RNA (transcription), then RNA is read ' +
-          'to build a protein (translation). DNA → RNA → Protein!',
+          'to build a protein (translation). DNA, then RNA, then Protein!',
       },
       {
         id: 'extract_rna_step',
@@ -603,7 +577,7 @@ const QUESTS = {
         id: 'learn_rna',
         type: 'dialogue',
         text:
-          '📖 RNA is the messenger. It carries a copy of one gene\'s instructions ' +
+          'RNA is the messenger. It carries a copy of one gene\'s instructions' +
           'from the DNA to the ribosome — the cell\'s protein factory. ' +
           'RNA is single-stranded and degrades within minutes. ' +
           'That\'s why it\'s harder to extract than DNA!',
@@ -611,7 +585,7 @@ const QUESTS = {
       {
         id: 'simulate_expression',
         type: 'observe',
-        text: 'Run a gene expression simulation: pick a gene and watch DNA → RNA → Protein.',
+        text: 'Run a gene expression simulation: pick a gene and watch DNA, then RNA, then Protein.',
         requiredObservation: 'expression_simulated',
         hint: 'Use the biology workbench to simulate expression of a gene from your DNA.',
       },
@@ -620,9 +594,9 @@ const QUESTS = {
         type: 'quiz',
         text: 'What is the correct order of gene expression?',
         choices: [
-          { label: 'DNA → RNA → Protein', correct: true },
-          { label: 'RNA → DNA → Protein', correct: false },
-          { label: 'Protein → RNA → DNA', correct: false },
+          { label: 'Protein, then RNA, then DNA', correct: false },
+          { label: 'DNA, then RNA, then Protein', correct: true },
+          { label: 'RNA, then DNA, then Protein', correct: false },
         ],
       },
       {
@@ -630,9 +604,9 @@ const QUESTS = {
         type: 'complete',
         text:
           'You simulated gene expression!\n\n' +
-          '"DNA → RNA → Protein. That\'s the central dogma of biology. ' +
+          '"DNA, then RNA, then Protein. That\'s the central dogma of biology.' +
           'Now you understand how cells turn code into function."\n\n' +
-          '🔬 You learned: Gene Expression',
+          'You learned: Gene Expression',
       },
     ],
     reward: {
@@ -649,7 +623,7 @@ const QUESTS = {
     description:
       'Insert a gene into bacteria and make them produce useful materials. ' +
       'This is real genetic engineering!',
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
     category: 'biology',
     prerequisite: 'understand_expression',
     steps: [
@@ -672,7 +646,7 @@ const QUESTS = {
         id: 'learn_engineering',
         type: 'dialogue',
         text:
-          '📖 Genetic engineering: cut DNA at a precise location and paste in a new gene. ' +
+          'Genetic engineering: cut DNA at a precise location and paste in a new gene.' +
           'The host organism reads the new gene and produces the new protein. ' +
           'Bacteria are ideal first hosts — they double every 20 minutes. ' +
           'One cell becomes billions overnight!',
@@ -696,9 +670,9 @@ const QUESTS = {
         type: 'quiz',
         text: 'Why are bacteria good for genetic engineering?',
         choices: [
-          { label: 'They grow fast and have simple genetics', correct: true },
           { label: 'They are the largest organisms', correct: false },
           { label: 'They don\'t need food', correct: false },
+          { label: 'They grow fast and have simple genetics', correct: true },
         ],
       },
       {
@@ -708,7 +682,7 @@ const QUESTS = {
           'You engineered living bacteria!\n\n' +
           '"You just created a biological factory. These bacteria will multiply ' +
           'and produce materials — feeding into our chemistry pipeline!"\n\n' +
-          '🦠 You learned: Genetic Engineering + Organism Design',
+          'You learned: Genetic Engineering + Organism Design',
       },
     ],
     reward: {
@@ -724,8 +698,8 @@ const QUESTS = {
     title: 'Biology Meets Engineering',
     description:
       'Use bio-produced materials to enhance your battery system. ' +
-      'The ultimate integration: biology → chemistry → energy!',
-    giver: 'mr_chen',
+      'The ultimate integration: biology, then chemistry, then energy!',
+    giver: 'jamilla',
     category: 'biology',
     prerequisite: 'engineer_bacteria',
     steps: [
@@ -748,7 +722,7 @@ const QUESTS = {
         id: 'learn_integration',
         type: 'dialogue',
         text:
-          '📖 Engineered bacteria with ion transport genes produce proteins ' +
+          'Engineered bacteria with ion transport genes produce proteins' +
           'that create channels for ion movement — like tiny tunnels in the electrolyte. ' +
           'This can boost conductivity beyond what plant chemistry alone achieves. ' +
           'Biology + chemistry + engineering = the full pipeline.',
@@ -768,10 +742,10 @@ const QUESTS = {
         type: 'complete',
         text:
           'You connected biology to engineering!\n\n' +
-          '"Plants → biology → chemistry → battery → e-bike. ' +
+          '"Plants, then biology, then chemistry, then battery, then e-bike.' +
           'You\'ve built the full pipeline from desert plants to electric power. ' +
           'That\'s real systems thinking!"\n\n' +
-          '⚡ You mastered: The Full Pipeline',
+          'You mastered: The Full Pipeline',
       },
     ],
     reward: {
@@ -805,7 +779,7 @@ const QUESTS = {
         id: 'learn_fluid',
         type: 'dialogue',
         text:
-          '📖 Non-Newtonian fluids change viscosity based on force. ' +
+          'Non-Newtonian fluids change viscosity based on force.' +
           'Oobleck (cornstarch + water) becomes solid when you hit it hard, ' +
           'but flows like liquid when you\'re gentle. Desert clay mixed with ' +
           'plant secretions creates the same effect naturally!',
@@ -829,9 +803,9 @@ const QUESTS = {
         type: 'quiz',
         text: 'Why does the ground become solid when you sprint across it?',
         choices: [
+          { label: 'Your shoes have special grip', correct: false },
           { label: 'High-speed force makes the fluid resist flow (shear thickening)', correct: true },
           { label: 'Running heats the ground and dries it', correct: false },
-          { label: 'Your shoes have special grip', correct: false },
         ],
       },
       {
@@ -842,7 +816,7 @@ const QUESTS = {
           '"Shear-thickening fluids resist deformation under force. ' +
           'The faster you push, the harder they resist. ' +
           'That\'s why running works but walking doesn\'t!"\n\n' +
-          '💧 You learned: Non-Newtonian Fluid Physics',
+          'You learned: Non-Newtonian Fluid Physics',
       },
     ],
     reward: { items: [], xp: 70, zuzubucks: 35, reputation: 20 },
@@ -852,26 +826,21 @@ const QUESTS = {
     id: 'desert_infection',
     title: 'Desert Infection',
     description:
-      'An NPC ate contaminated food. Use the right antimicrobial plant ' +
-      'to treat the infection — but the wrong choice makes it worse!',
-    giver: 'mrs_ramirez',
+      'Mrs. Ramirez ate berries off the ground and feels sick. Help Jamilla find the right germ-fighting plant — the wrong choice will not help!',
+    giver: 'jamilla',
     category: 'science',
     steps: [
       {
         id: 'talk_infection',
         type: 'dialogue',
         text:
-          'Zuzu! I ate some berries I found on the ground and now I feel terrible. ' +
-          'My stomach hurts and I have a fever. I think they were contaminated!',
+          'Zuzu, Mrs. Ramirez isn\'t feeling well. She ate some berries she found on the ground, and now her stomach hurts and she has a fever. I think the berries had germs on them.',
       },
       {
         id: 'learn_contamination',
         type: 'dialogue',
         text:
-          '📖 Food contamination happens when bacteria multiply on food. ' +
-          'Ground contact, moisture, and heat accelerate bacterial growth. ' +
-          'The "5-second rule" is a myth — bacteria transfer instantly! ' +
-          'Treatment: antimicrobial plants that kill bacteria.',
+          'Here\'s what happened. Tiny germs called bacteria grow on food. Food that is on the ground, damp, and warm? They grow fast. And the "five-second rule" is a myth: germs get on right away! Some plants can fight bacteria. We need one of those.',
       },
       {
         id: 'find_antimicrobial',
@@ -885,14 +854,18 @@ const QUESTS = {
         type: 'quiz',
         text: 'What factor does NOT increase food contamination?',
         choices: [
-          { label: 'Storing food in a dry, cool place', correct: true },
           { label: 'Leaving food on moist ground', correct: false },
           { label: 'Exposing food to heat', correct: false },
+          { label: 'Storing food in a dry, cool place', correct: true },
         ],
       },
       {
         id: 'treat_infection',
         type: 'use_item',
+        // The patient, not the quest giver: Jamilla gives and teaches this
+        // quest, but the treatment goes on Mrs. Ramirez, so she is the one
+        // who has to be standing there.
+        requiresNpc: 'mrs_ramirez',
         text: 'Apply creosote\'s antimicrobial compounds to treat the infection.',
         requiredItem: 'creosote_leaves',
         hint: 'Use the creosote leaves you harvested.',
@@ -900,12 +873,10 @@ const QUESTS = {
       {
         id: 'complete_infection',
         type: 'complete',
+        // Finished at the patient's side.
+        requiresNpc: 'mrs_ramirez',
         text:
-          'Mrs. Ramirez is feeling better!\n\n' +
-          '"The antimicrobial compounds in creosote killed the bacteria. ' +
-          'But remember — creosote is toxic in high doses. ' +
-          'The dose makes the poison!"\n\n' +
-          '🦠 You learned: Contamination + Antimicrobial Treatment',
+          'Mrs. Ramirez is feeling better!\n\nJamilla explains: "The creosote fought the bacteria. But remember, too much creosote is harmful too. The dose makes the poison!"\n\nYou learned: Contamination + Antimicrobial Treatment',
       },
     ],
     reward: { items: [], xp: 80, zuzubucks: 40, reputation: 25 },
@@ -932,7 +903,7 @@ const QUESTS = {
         id: 'learn_topology',
         type: 'dialogue',
         text:
-          '📖 A Möbius strip is a surface with only ONE side. ' +
+          'A Möbius strip is a surface with only ONE side.' +
           'Take a strip of paper, twist one end 180°, and tape the ends together. ' +
           'Now trace a line along the surface — you\'ll cover "both sides" ' +
           'without lifting your pen! This cave has similar geometry.',
@@ -942,7 +913,7 @@ const QUESTS = {
         type: 'observe',
         text: 'Enter the Möbius Cave zone in the mountain area.',
         requiredObservation: 'topology_zone_entered',
-        hint: 'The cave entrance is in the upper-right mountain area. Watch for the 🔄 marker.',
+        hint: 'The cave entrance is in the upper-right mountain area. Watch for the marker.',
       },
       {
         id: 'navigate_loop',
@@ -969,7 +940,7 @@ const QUESTS = {
           '"Topology studies shapes and how they connect — ' +
           'not size or angle, but structure. A Möbius strip, a donut, ' +
           'and a coffee mug are all \'the same\' to a topologist!"\n\n' +
-          '🔄 You learned: Topology — The Math of Shape',
+          'You learned: Topology — The Math of Shape',
       },
     ],
     reward: { items: [], xp: 90, zuzubucks: 45, reputation: 30 },
@@ -979,10 +950,8 @@ const QUESTS = {
     id: 'toxic_knowledge',
     title: 'Toxic Knowledge',
     description:
-      'Learn the most important principle of pharmacology: ' +
-      'the dose makes the poison. Misuse a plant, experience the ' +
-      'consequences, then find the right balance.',
-    giver: 'mrs_ramirez',
+      'Learn the most important rule of medicine with Jamilla: the dose makes the poison. Too little does nothing, the right amount helps, too much harms.',
+    giver: 'jamilla',
     category: 'science',
     prerequisite: 'desert_healer',
     steps: [
@@ -990,14 +959,13 @@ const QUESTS = {
         id: 'talk_dose',
         type: 'dialogue',
         text:
-          'Zuzu, I\'ve been studying desert medicine. ' +
-          'Everything has a dose curve — too little does nothing, ' +
-          'the right amount heals, too much harms. Let\'s experiment carefully.',
+          'Zuzu, I\'ve been reading about desert medicine. Everything has a right amount: too little does nothing, the right amount helps, too much harms. Let\'s look at it carefully.',
       },
       {
         id: 'forage_ephedra',
         type: 'forage',
-        text: 'Find ephedra (Mormon Tea) — a powerful stimulant plant.',
+        text:
+          'Find ephedra, also called Mormon tea. Notice how a related plant can be a different medicine.',
         requiredItem: 'ephedra_stems',
         hint: 'Ephedra is rare. Look in dry, elevated areas.',
       },
@@ -1005,40 +973,29 @@ const QUESTS = {
         id: 'learn_dose',
         type: 'dialogue',
         text:
-          '📖 Paracelsus (1493–1541) said: "The dose makes the poison." ' +
-          'Water can kill you if you drink too much (hyponatremia). ' +
-          'Snake venom can heal in tiny amounts (anticoagulants). ' +
-          'Every substance has a therapeutic window — the range where ' +
-          'benefit outweighs risk.',
+          'A doctor named Paracelsus said it about five hundred years ago: "The dose makes the poison." Even water can make you feel ill if you drink far too much at once, so sip steadily. Snake venom, in a tiny measured amount, is used in medicines that stop blood from clotting. Everything has a safe range: the amount where it helps instead of harms.',
       },
       {
         id: 'quiz_dose',
         type: 'quiz',
         text: 'What is the "therapeutic window"?',
         choices: [
+          { label: 'A window you open to let fresh air heal you', correct: false },
           { label: 'The dose range where medicine helps more than it hurts', correct: true },
           { label: 'The time of day when medicine works best', correct: false },
-          { label: 'A window you open to let fresh air heal you', correct: false },
         ],
       },
       {
         id: 'learn_overdose',
         type: 'dialogue',
         text:
-          '📖 At high doses of ephedra: heart rate spikes, blood pressure rises, ' +
-          'the body overheats. The same compounds that give energy at low doses ' +
-          'become dangerous stimulants at high doses. ' +
-          'This is why pharmacology is a science, not guesswork.',
+          'Think about any tea made from a plant. One cup can be pleasant. Far too much of almost anything can make you feel sick. Same plant, different amount. That\'s why people measure medicine instead of guessing.',
       },
       {
         id: 'complete_dose',
         type: 'complete',
         text:
-          'You understand dose-response relationships!\n\n' +
-          '"Low dose = mild effect. Medium = therapeutic. High = toxic. ' +
-          'The curve applies to everything — medicine, food, even exercise. ' +
-          'Knowing the curve is what separates a healer from a poisoner."\n\n' +
-          '⚗️ You learned: Pharmacology — The Dose Makes the Poison',
+          'You understand how the amount changes everything!\n\nJamilla says: "A little does a little. The right amount helps. Far too much harms. That holds for everything — medicine, food, even how far you ride in one go. Knowing the right amount is what makes medicine safe."\n\nYou learned: The Dose Makes the Poison',
       },
     ],
     reward: { items: [], xp: 100, zuzubucks: 50, reputation: 30 },
@@ -1066,7 +1023,7 @@ const QUESTS = {
         id: 'learn_memory',
         type: 'dialogue',
         text:
-          '📖 "Digital amnesia" is when we forget things because we rely ' +
+          '"Digital amnesia" is when we forget things because we rely' +
           'on devices to remember for us. GPS replaced our sense of direction. ' +
           'Contacts replaced phone numbers. Search replaced knowledge. ' +
           'But in the desert, only what\'s in your head can save you.',
@@ -1090,9 +1047,9 @@ const QUESTS = {
         type: 'quiz',
         text: 'What is "digital amnesia"?',
         choices: [
-          { label: 'Forgetting information because devices remember it for us', correct: true },
           { label: 'When your phone\'s memory is full', correct: false },
           { label: 'A computer virus that deletes files', correct: false },
+          { label: 'Forgetting information because devices remember it for us', correct: true },
         ],
       },
       {
@@ -1103,7 +1060,7 @@ const QUESTS = {
           '"Your brain built a map from exploration — mesquite near water, ' +
           'creosote in dry zones, the lake to the northeast. ' +
           'That knowledge can\'t be deleted or run out of battery."\n\n' +
-          '🧠 You learned: Cognitive Ecology — Memory vs. Technology',
+          'You learned: Cognitive Ecology — Memory vs. Technology',
       },
     ],
     reward: { items: [], xp: 110, zuzubucks: 55, reputation: 35 },
@@ -1135,7 +1092,7 @@ const QUESTS = {
         id: 'learn_stress',
         type: 'dialogue',
         text:
-          '📖 Stress = Force ÷ Area. It tells you how hard the material is working. ' +
+          'Stress = Force ÷ Area. It tells you how hard the material is working.' +
           'Strain = how much it stretches. Below the yield point, it springs back. ' +
           'Above it — permanent damage. Beyond the fracture point — snap!',
       },
@@ -1177,9 +1134,18 @@ const QUESTS = {
       {
         id: 'collect_steel',
         type: 'use_item',
-        text: 'Grab a steel bracket from the garage toolbox.',
+        // The toolbox is scenery. What a child has to tap is the
+        // WORKBENCH, which is what grants the bracket (owner report
+        // 2026-11-28: "it is not clear where the child gets the STEEL
+        // sample"). Name the place and the thing, in that order.
+        text: "Go into Zuzu's Garage and tap the workbench. "
+          + 'A steel bracket is lying on it.',
         requiredItem: 'steel_sample',
-        hint: 'Check the garage workbench — Mr. Chen keeps spare brackets.',
+        // The world map has no garage on it. The first version of this
+        // hint sent a child to look for one "up and to the right".
+        hint: "Zuzu's Garage is the door at the west end of Home Street. "
+          + 'Inside, the workbench is the long bench along the left wall. '
+          + 'Follow the badge to the steel bracket.',
       },
 
       // --- Act 3: Weigh and Measure ---
@@ -1191,9 +1157,23 @@ const QUESTS = {
           'Weight matters for a bridge — too heavy and the supports can\'t hold it up."',
       },
       {
+        // Chen says "let's weigh them" and the quiz followed immediately,
+        // so a child who had never opened the lab was shown "You weighed
+        // each sample. (no measurements yet)" and asked which was
+        // lightest. This mirrors `test_material` before the strength
+        // quiz: the lab already records 'masses_measured' once all three
+        // are on the scale.
+        id: 'weigh_samples',
+        type: 'observe',
+        text: 'Weigh all three samples on the lab scale.',
+        requiredObservation: 'masses_measured',
+        hint: 'The scale is in the Materials Lab, through the garage door.',
+        scene: 'MaterialLabScene',
+      },
+      {
         id: 'quiz_weight',
         type: 'quiz',
-        // Template tokens resolved by NeighborhoodScene._emitEnrichedDialog
+        // Template tokens resolved by questDialog's enrichment pass
         // via systems/questTemplating.js. {massTable} pulls from
         // state.materialLog so the readout reflects the *player's* scale
         // measurements, not a canonical literal. Choices unchanged so
@@ -1203,10 +1183,10 @@ const QUESTS = {
           'Which is lightest per cm³?',
         templateVars: ['massTable'],
         choices: [
-          { label: 'Mesquite wood (0.83 g/cm³)', correct: true },
-          { label: 'Copper (8.9 g/cm³)', correct: false },
-          { label: 'Steel (7.8 g/cm³)', correct: false },
+          { label: 'Copper (8.96 g/cm3)', correct: false },
+          { label: 'Steel (7.85 g/cm3)', correct: false },
           { label: 'They all weigh the same', correct: false },
+          { label: 'Mesquite wood (0.85 g/cm3)', correct: true },
         ],
       },
 
@@ -1237,11 +1217,24 @@ const QUESTS = {
           'Load test results: {strengthTable}\n\n' +
           'Which holds up best?',
         templateVars: ['strengthTable'],
+        // No percentages in the labels. They used to read 85/55/35, taken
+        // from `data/materials.js` `structural.strength`, while the table
+        // above is built from `systems/materials/materialDatabase.js`
+        // `ultimateStrengthMPa` and reads 17/75/42. Two sources, two sets of
+        // numbers, and by the printed table copper beat mesquite while the
+        // choices said otherwise. The table is what the child is asked to
+        // read, so the labels now just name the material and the table
+        // supplies the figures — they cannot disagree again.
+        //
+        // `materialId` ties each choice to its row so a test can assert the
+        // choice marked correct really is the strongest material in the load
+        // test (owner decision 2026-11-27: steel or mesquite is fine, but the
+        // lab numbers, the choices and the correct flag must all agree).
         choices: [
-          { label: 'Steel (85% strength)', correct: true },
-          { label: 'Mesquite wood (55% strength)', correct: false },
-          { label: 'Copper (35% strength)', correct: false },
-          { label: 'They\'re all the same under load', correct: false },
+          { label: 'Mesquite wood', materialId: 'mesquite_wood', correct: false },
+          { label: 'Copper', materialId: 'copper', correct: false },
+          { label: 'They are all the same under load', correct: false },
+          { label: 'Steel', materialId: 'structural_steel', correct: true },
         ],
       },
 
@@ -1250,10 +1243,10 @@ const QUESTS = {
         id: 'tradeoff_lesson',
         type: 'dialogue',
         text:
-          '📖 Here\'s the engineer\'s dilemma:\n' +
-          '  Steel: strongest (85%) but very heavy (7.8 g/cm³)\n' +
-          '  Mesquite: medium strength (55%) and light (0.83 g/cm³)\n' +
-          '  Copper: weakest (35%) and heavy (8.9 g/cm³) — worst of both!\n\n' +
+          'Here\'s the engineer\'s dilemma:\n' +
+          '  Steel: strongest (75%) but very heavy (7.85 g/cm3)\n' +
+          '  Mesquite: least strong (17%) but far the lightest (0.85 g/cm3)\n' +
+          '  Copper: in between for strength (42%) and the heaviest (8.96 g/cm3) - worst of both!\n\n' +
           'Strength-to-weight ratio tells the real story.',
       },
       {
@@ -1264,10 +1257,14 @@ const QUESTS = {
           'A heavy bridge needs stronger supports. ' +
           'Given the data, which is the BEST choice for this bridge?',
         choices: [
-          { label: 'Mesquite — strong enough (55%) and 10× lighter than steel', correct: true },
-          { label: 'Steel — strongest, weight doesn\'t matter', correct: false },
-          { label: 'Copper — good conductor so it must be strong', correct: false },
+          // No figures in the labels: the dilemma step above quotes the
+          // lab's own numbers, and two sets of percentages is exactly how
+          // this contradicted itself. Mesquite wins on strength per weight
+          // (100MPa / 0.85 = 118, vs steel 57 and copper 28).
           { label: 'Mix all three together', correct: false },
+          { label: 'Mesquite - strong enough, and about 9x lighter than steel', materialId: 'mesquite_wood', correct: true },
+          { label: 'Steel - strongest, but weight does matter here', materialId: 'structural_steel', correct: false },
+          { label: 'Copper - good conductor so it must be strong', materialId: 'copper', correct: false },
         ],
       },
 
@@ -1290,8 +1287,8 @@ const QUESTS = {
           '"You didn\'t pick the strongest material — you picked the RIGHT one. ' +
           'You collected, weighed, tested, and compared. ' +
           'That\'s materials engineering."\n\n' +
-          '🔩 You learned: Stress, Strain, Density, and Material Selection\n' +
-          '⛏️ Mining unlocked — explore Arizona\'s resources!',
+          'You learned: Stress, Strain, Density, and Material Selection\n' +
+          'Mining unlocked — explore Arizona\'s resources!',
       },
     ],
     reward: {
@@ -1323,19 +1320,19 @@ const QUESTS = {
         id: 'learn_thermal',
         type: 'dialogue',
         text:
-          '📖 Heat gives atoms energy to vibrate. More vibration = weaker bonds. ' +
+          'Heat gives atoms energy to vibrate. More vibration = weaker bonds.' +
           'Materials expand when heated — different materials expand at different rates. ' +
           'When steel bolts hold a plastic case, heat makes the plastic grow ' +
-          'faster than the steel → cracks at the joint.',
+          'faster than the steel, then cracks at the joint.',
       },
       {
         id: 'quiz_thermal',
         type: 'quiz',
         text: 'Why do joints fail when two different materials are heated together?',
         choices: [
-          { label: 'They expand at different rates, creating stress at the connection', correct: true },
           { label: 'Heat makes both materials shrink equally', correct: false },
           { label: 'Temperature has no effect on solid materials', correct: false },
+          { label: 'They expand at different rates, creating stress at the connection', correct: true },
         ],
       },
       {
@@ -1350,7 +1347,7 @@ const QUESTS = {
         id: 'learn_solution',
         type: 'dialogue',
         text:
-          '📖 Solutions: (1) Use materials with similar expansion rates. ' +
+          'Solutions: (1) Use materials with similar expansion rates.' +
           '(2) Add thermal insulation between dissimilar materials. ' +
           '(3) Use flexible joints that allow movement. ' +
           '(4) Choose materials with high melting/char points for hot environments.',
@@ -1362,7 +1359,7 @@ const QUESTS = {
           'You understand thermal material failure!\n\n' +
           '"In the desert, heat isn\'t just uncomfortable — ' +
           'it\'s an engineering constraint. Every material has a temperature limit."\n\n' +
-          '🌡️ You learned: Thermal Expansion and Material Limits',
+          'You learned: Thermal Expansion and Material Limits',
       },
     ],
     reward: { items: [], xp: 85, zuzubucks: 40, reputation: 20 },
@@ -1391,7 +1388,7 @@ const QUESTS = {
         id: 'learn_composite',
         type: 'dialogue',
         text:
-          '📖 A composite combines two materials to get properties ' +
+          'A composite combines two materials to get properties' +
           'neither has alone. Fiberglass = glass fiber (strong, brittle) + ' +
           'resin (flexible, weak). Together: strong AND flexible. ' +
           'The fiber carries load, the matrix holds the fibers in place.',
@@ -1437,7 +1434,7 @@ const QUESTS = {
           '"Fiber + resin = the same principle as carbon fiber, fiberglass, ' +
           'and reinforced concrete. Nature figured this out long ago: ' +
           'bone is a composite of collagen fiber + mineral matrix!"\n\n' +
-          '🔀 You learned: Composite Materials — Stronger Together',
+          'You learned: Composite Materials — Stronger Together',
       },
     ],
     reward: { items: [], xp: 100, zuzubucks: 50, reputation: 30 },
@@ -1449,8 +1446,9 @@ const QUESTS = {
     id: 'boat_puzzle',
     title: 'The Floating Challenge',
     description:
-      'Build a raft to cross the lake. Choose wrong materials → sink. ' +
-      'Load cargo unevenly → capsize. Learn buoyancy, density, and stability.',
+      'Build a raft to cross the lake. Pick the wrong materials and it '
+      + 'sinks. Load the cargo unevenly and it tips over. Learn buoyancy, '
+      + 'density and stability.',
     giver: 'mr_chen',
     category: 'materials',
     steps: [
@@ -1466,7 +1464,7 @@ const QUESTS = {
         id: 'learn_buoyancy',
         type: 'dialogue',
         text:
-          '📖 Archimedes\' Principle: an object floats if it displaces enough water ' +
+          'Archimedes\' Principle: an object floats if it displaces enough water' +
           'to equal its own weight. Density is the key — materials denser than water sink. ' +
           'Steel (7.8 g/cm³) sinks. Wood (0.83 g/cm³) floats. ' +
           'But a steel SHIP floats because its hollow shape displaces more water than its weight!',
@@ -1476,9 +1474,9 @@ const QUESTS = {
         type: 'quiz',
         text: 'Why does wood float but steel sinks?',
         choices: [
+          { label: 'Steel is magnetic and water repels it', correct: false },
           { label: 'Wood is less dense than water, steel is more dense', correct: true },
           { label: 'Wood is lighter because it has air holes', correct: false },
-          { label: 'Steel is magnetic and water repels it', correct: false },
         ],
       },
       {
@@ -1494,8 +1492,8 @@ const QUESTS = {
         id: 'learn_stability',
         type: 'dialogue',
         text:
-          '📖 Stability: even if a boat floats, uneven cargo shifts the center of gravity ' +
-          'away from the center of buoyancy. Result: tilt → capsize. ' +
+          'Stability: even if a boat floats, uneven cargo shifts the center of gravity' +
+          'away from the center of buoyancy. It tilts, and then it tips over.' +
           'Wider hulls and lower cargo = more stable.',
       },
       {
@@ -1505,7 +1503,7 @@ const QUESTS = {
           'Your raft crossed the lake!\n\n' +
           '"Density, displacement, and stability — three concepts that kept sailors ' +
           'alive for 10,000 years. And you just learned them by building a raft!"\n\n' +
-          '🚣 You learned: Buoyancy & Stability',
+          'You learned: Buoyancy & Stability',
       },
     ],
     reward: { items: [], xp: 90, zuzubucks: 45, reputation: 25 },
@@ -1532,7 +1530,7 @@ const QUESTS = {
         id: 'learn_surfactant',
         type: 'dialogue',
         text:
-          '📖 Surfactants are molecules with two personalities: one end loves water, ' +
+          'Surfactants are molecules with two personalities: one end loves water,' +
           'the other loves oil. At the oil-water boundary, they wedge in between, ' +
           'breaking the oil into tiny droplets that wash away. ' +
           'This is why soap works — and yucca root has been used as soap for millennia.',
@@ -1549,9 +1547,9 @@ const QUESTS = {
         type: 'quiz',
         text: 'How do surfactants remove oil from surfaces?',
         choices: [
-          { label: 'They wedge between oil and water, breaking oil into washable droplets', correct: true },
           { label: 'They dissolve the metal surface under the oil', correct: false },
           { label: 'They heat up the oil until it evaporates', correct: false },
+          { label: 'They wedge between oil and water, breaking oil into washable droplets', correct: true },
         ],
       },
       {
@@ -1569,7 +1567,7 @@ const QUESTS = {
           '"Interfacial chemistry — the science of boundaries between phases. ' +
           'Surfactants, capillary action, wetting — all happen at interfaces. ' +
           'The desert provides natural surfactants that work as well as synthetic soap!"\n\n' +
-          '🧴 You learned: Surfactants & Interfacial Chemistry',
+          'You learned: Surfactants & Interfacial Chemistry',
       },
     ],
     reward: { items: [], xp: 85, zuzubucks: 40, reputation: 20 },
@@ -1598,7 +1596,7 @@ const QUESTS = {
         id: 'learn_coating',
         type: 'dialogue',
         text:
-          '📖 Coatings protect by creating a barrier between a material and its environment. ' +
+          'Coatings protect by creating a barrier between a material and its environment.' +
           'Reflective coatings bounce heat. Hydrophobic coatings repel water. ' +
           'Antimicrobial coatings prevent biological fouling. ' +
           'Coverage must be complete — even a small gap lets damage in.\n\n' +
@@ -1645,7 +1643,7 @@ const QUESTS = {
           '"A coating doesn\'t add strength — it adds protection. ' +
           'Like sunscreen for materials: blocks UV, reflects heat, repels water. ' +
           'Nature has been doing this for millions of years — every leaf has a coating."\n\n' +
-          '🛡️ You learned: Protective Coatings',
+          'You learned: Protective Coatings',
       },
     ],
     reward: { items: [], xp: 80, zuzubucks: 40, reputation: 20 },

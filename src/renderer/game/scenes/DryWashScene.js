@@ -8,7 +8,7 @@
  *      Broken bridge remnants visible. Mr. Chen nudges the player toward
  *      the testing flow. No construction available.
  *
- *   2. Build phase — bridge_collapse active and stepIndex === BUILD_STEP_INDEX
+ *   2. Build phase — bridge_collapse active and on the 'build_bridge' step
  *      and !state.bridgeBuilt. Mounts the ConstructionSystem with the
  *      mesquite blueprint. Player clicks ghost beams to place them.
  *      After the last beam is placed the host runs a load-test bike
@@ -24,6 +24,7 @@
  */
 
 import LocalSceneBase from './LocalSceneBase.js';
+import { bridgeCameraTarget } from '../systems/construction/bridgeCamera.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { getCurrentStep } from '../systems/questSystem.js';
 import { ConstructionSystem } from '../systems/construction/constructionSystem.js';
@@ -35,14 +36,38 @@ import {
   performSeamlessTransition,
 } from '../systems/seamlessTraversal.js';
 import { loadLayout } from '../utils/loadLayout.js';
+import { transitionTo } from '../systems/sceneTransition.js';
+import { addDryWashBackdrop } from '../systems/parallax.js';
+import {
+  bakeDryWash, STRIP_H,
+} from '../systems/groundBake.js';
+import { DECAL_DEPTH, dryWashScatter } from './dryWashScatter.js';
+import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
+import {
+  describeLoadTest, runLoadTest, sagPixels,
+} from '../systems/construction/loadTest.js';
+import { CALLOUT_TEXT_DEPTH } from '../systems/labelLayout.js';
+import { ART } from '../../../game/assets/act1ArtRegistry.js';
+import { groundDepth, hasArt } from '../../../game/assets/act1Art.js';
+import { isOnStep } from '../systems/questSteps.js';
+import { addSceneTitle } from '../ui/sceneTitle.js';
 
 const SCENE_KEY = 'DryWashScene';
 
-// Step in bridge_collapse.steps where build_bridge sits (id: 'build_bridge').
-// Indexed against the canonical quests.js steps array. If the order shifts,
-// update this constant — there's no automatic lookup because we want the
-// behavior gate to stay deterministic even if quests.js changes shape.
-const BUILD_STEP_INDEX = 14;
+/**
+ * How far above the rig's origin the bike's wheels sit.
+ *
+ * `zuzu_bike_idle` is drawn at (0, 20) with a (0.5, 1) origin,
+ * so the wheels are 20px below the rig's y. Seating the rider on
+ * a deck means putting the rig 20px above the deck's top — the
+ * old code used a flat -42 and left him floating (review MUST 18).
+ */
+const BIKE_BASE_OFFSET = 20;
+
+// The build phase is found by step id, never by number. The number used to
+// be 14; inserting `weigh_samples` into bridge_collapse moved build_bridge
+// to 15 and this scene silently fell back to its first-visit line, so Act 1
+// could not be finished at all. See systems/questSteps.js.
 
 // Wash channel geometry — kept at module scope so the construction system's
 // blueprint coords (also y≈400) and the broken-bridge remnant decals stay
@@ -51,6 +76,23 @@ const WASH_Y = 400;
 const WASH_HALF_HEIGHT = 40;
 const LIVING_BASIN_MIN_SPEED = 220;
 const LIVING_BASIN_CROSS_MS = 650;
+
+/**
+ * How long the test ride takes, in milliseconds.
+ *
+ * It was 2500 at a constant speed, which the owner found too fast
+ * to follow. Five seconds with an ease in and out is about three
+ * times as long to watch, and the plank dip follows the bike's x so
+ * it slows down with him.
+ */
+
+export const RIDE_MS = 7000;
+
+/** Painted ground, banks, pebbles, stones and twigs (TexturePacker). */
+const DRYWASH_ATLAS = 'drywash_atlas';
+
+/** Puddle decals are muted: the brief caps them at 0.6. */
+const PUDDLE_ALPHA = 0.55;
 
 export default class DryWashScene extends LocalSceneBase {
   static layoutEditorConfig = {
@@ -69,6 +111,12 @@ export default class DryWashScene extends LocalSceneBase {
 
   getSceneKey() { return SCENE_KEY; }
   getWorldSize() { return { width: 900, height: 600 }; }
+
+  /**
+   * The sky is painted well past the top of the world, so the world
+   * outline has no business crossing it: a tall phone sees above y 0.
+   */
+  getOpenWorldEdges() { return ['top']; }
 
   // ── Lifecycle ──────────────────────────────────────────────────────
 
@@ -95,13 +143,24 @@ export default class DryWashScene extends LocalSceneBase {
    *   1. Apply any seamless-entry payload (repositions player to the
    *      entry edge, restores velocity + facing). No-op when entered via
    *      world-map travel.
-   *   2. Attach the cardinal edge sensors so walking off the west edge
-   *      transitions back to NeighborhoodScene.
+   *   2. Attach the cardinal edge sensors. West is the way home: it goes
+   *      through the same door as the south exit (MUST 0.15 — it used to
+   *      drop the player into the retired NeighborhoodScene).
    */
   create() {
     super.create();
     applySeamlessEntry(this, this._initData);
+    // After super.create(): the scatter keeps clear of the player's
+    // spawn and of every interactable, and both exist only now.
+    this._mountGroundProps();
     attachEdgeSensor(this, this.player, (edge) => {
+      // The west bank is the way home. It takes the same door as the
+      // south exit zone, so a child who wanders off that edge lands on
+      // the world map instead of in a retired scene (MUST 0.15).
+      if (edge === 'west') {
+        transitionTo(this, 'WorldMapScene', 'fromDryWash');
+        return;
+      }
       performSeamlessTransition(this, edge, this.player);
     });
   }
@@ -120,29 +179,53 @@ export default class DryWashScene extends LocalSceneBase {
       saveGame(updated);
     }
 
-    // ── Sky / background ──
-    this.add.rectangle(this.layout.sky.x, this.layout.sky.y, this.layout.sky.w, this.layout.sky.h, 0xf2c98f);
-    // ── Sandy near-side ground ──
-    this.add.rectangle(this.layout.ground_near.x, this.layout.ground_near.y, this.layout.ground_near.w, this.layout.ground_near.h, 0xc8a274);
-    // ── Far-side ground (slightly different tone to read as "across") ──
-    this.add.rectangle(this.layout.ground_far.x, this.layout.ground_far.y, this.layout.ground_far.w, this.layout.ground_far.h, 0xb89368);
+    // ── Sonoran parallax backdrop (brief section 3) ──
+    //
+    // What was here: the world map's daytime sky PNG squashed into
+    // this scene's sky rectangle, and the canyon wall as a repeated
+    // tileSprite. A squashed sky and a repeated wall are both visible
+    // the moment the camera moves, and the owner saw both.
+    //
+    // Four painted layers now, back to front, at the brief's scroll
+    // factors (0.10 / 0.25 / 0.50 / 0.75). One Image each, no tiling.
+    this._backdrop = addDryWashBackdrop(this);
+    // ── The wash and the playable ground, baked once (brief §4) ──
+    //
+    // What was here, in order: one 82x92 tile repeated as a
+    // tileSprite with a puddle painted into it; then eight tiles of
+    // procedural noise, which met every number in the brief and were
+    // not painted ground; and a wash channel made of three Graphics
+    // rectangles with a fillRect edge and fillCircle pebbles.
+    //
+    // Now: painted cracked earth, mud and bank strips from the
+    // `drywash` atlas, placed by a seeded plan and baked into ONE
+    // texture at integer pixels. Nothing tiles at runtime and nothing
+    // in the ground is a Graphics shape.
+    {
+      const wash = this.layout.wash_channel;
+      // The far bank strip's boundary sits half a strip down, so the
+      // bake starts that far above the top of the wash.
+      const top = wash.y - wash.half_height - STRIP_H / 2;
+      const area = { x: 0, y: top, w: width, h: height - top };
+      const baked = bakeDryWash(this, area, { atlas: DRYWASH_ATLAS, depth: 0 });
+      if (!baked) {
+        // The atlas is not loaded: fall back to the old bank texture
+        // rather than leaving a hole in the world.
+        const o = this.layout.ground_far;
+        this.addGroundTexture(ART.drywash_bank, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
+      }
+    }
 
-    // ── Wash channel (jagged tan-brown arroyo at y≈400) ──
-    this._renderWashChannel(width);
     this._renderLivingBasin();
 
-    // ── Distant mesa silhouette ──
-    const mesa = this.add.graphics();
-    mesa.fillStyle(0x9b7958, 0.6);
-    mesa.fillTriangle(this.layout.mesa_1.x1, this.layout.mesa_1.y1, this.layout.mesa_1.x2, this.layout.mesa_1.y2, this.layout.mesa_1.x3, this.layout.mesa_1.y3);
-    mesa.fillTriangle(this.layout.mesa_2.x1, this.layout.mesa_2.y1, this.layout.mesa_2.x2, this.layout.mesa_2.y2, this.layout.mesa_2.x3, this.layout.mesa_2.y3);
-    mesa.fillTriangle(this.layout.mesa_3.x1, this.layout.mesa_3.y1, this.layout.mesa_3.x2, this.layout.mesa_3.y2, this.layout.mesa_3.x3, this.layout.mesa_3.y3);
+    // The three fillTriangle "mesas" are gone: the painted peaks and
+    // foothills layers are the distance now (brief section 3.4).
 
     // ── Decorative cacti / brush ──
-    this.add.text(this.layout.cactus_left.x, this.layout.cactus_left.y, '🌵', { fontSize: '34px' }).setOrigin(0.5).setDepth(2);
-    this.add.text(this.layout.cactus_right.x, this.layout.cactus_right.y, '🌵', { fontSize: '28px' }).setOrigin(0.5).setDepth(2);
-    this.add.text(this.layout.brush_right.x, this.layout.brush_right.y, '🌿', { fontSize: '22px' }).setOrigin(0.5).setDepth(2);
-    this.add.text(this.layout.brush_left.x, this.layout.brush_left.y, '🌿', { fontSize: '18px' }).setOrigin(0.5).setDepth(2);
+    this.addProp(ART.saguaro, this.layout.cactus_left.x, this.layout.cactus_left.y + 22, { depth: 2 });
+    this.addProp(ART.saguaro, this.layout.cactus_right.x, this.layout.cactus_right.y + 18, { maxPx: 76, depth: 2 });
+    this.addProp(ART.desert_shrub, this.layout.brush_right.x, this.layout.brush_right.y + 12, { maxPx: 40, depth: 2 });
+    this.addProp(ART.desert_shrub, this.layout.brush_left.x, this.layout.brush_left.y + 10, { maxPx: 32, depth: 2 });
 
     // ── Monsoon warning sign ──
     this._renderMonsoonSign(this.layout.monsoon_sign.x, this.layout.monsoon_sign.y);
@@ -157,19 +240,20 @@ export default class DryWashScene extends LocalSceneBase {
 
     // ── Mr. Chen NPC on the near side ──
     this._chenLastInteract = 0;
+    // Same painted frame as the Home Street Chen. Without it `Npc` falls back
+    // to `_buildHumanoid`, a box-and-circle placeholder, so the same person
+    // looked like two different characters depending on the scene.
     this.addNpc({
       id: 'mr_chen',
       name: 'Mr. Chen',
       x: this.layout.mr_chen_npc.x, y: this.layout.mr_chen_npc.y,
       color: 0x6b3410,
+      atlasFrame: 'npc_mr_chen_idle',
       onInteract: () => this._onMrChenInteract(),
     });
 
     // ── Scene title ──
-    this.add.text(this.layout.scene_title.x, this.layout.scene_title.y, '🏜️ Dry Wash', {
-      fontSize: '18px', fontFamily: 'sans-serif', fontStyle: 'bold',
-      color: '#7c2d12', stroke: '#fef3c7', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(10).setScrollFactor(0);
+    addSceneTitle(this, 'Dry Wash', { color: '#7c2d12', stroke: '#fef3c7' });
 
     // ── Exit back to world map ──
     this.addExit({
@@ -177,7 +261,7 @@ export default class DryWashScene extends LocalSceneBase {
       width: this.layout.exit_zone_south.w, height: this.layout.exit_zone_south.h,
       targetScene: 'WorldMapScene',
       targetSpawn: 'fromDryWash',
-      label: '← World Map',
+      label: 'Back to World Map',
     });
 
     // ── Phase routing — visit / build / post-build ──
@@ -191,46 +275,54 @@ export default class DryWashScene extends LocalSceneBase {
   // ── Visual subroutines ─────────────────────────────────────────────
 
   /**
-   * Tan-brown jagged channel cutting horizontally across the scene with
-   * darker shading at the bottom. Drawn entirely with Phaser Graphics so
-   * we don't need any image assets.
+   * Everything loose on the ground: shrubs, cacti, stones, gravel,
+   * twigs, the pebbles and dirt clumps along the banks, and the damp
+   * patches in the low spots.
+   *
+   * Seeded, on its own layer, never in a path (brief §4.3). The
+   * positions come from `dryWashScatter()`, which is pure, so the test
+   * asks it the same question the scene does.
    * @private
    */
-  _renderWashChannel(width) {
-    const washY = this.layout.wash_channel.y;
-    const washHalf = this.layout.wash_channel.half_height;
-    const g = this.add.graphics();
-    // Floor of the channel
-    g.fillStyle(0x8b6940, 1);
-    g.fillRect(0, washY - washHalf, width, washHalf * 2);
-    // Darker shading at the very bottom
-    g.fillStyle(0x6b4d2a, 1);
-    g.fillRect(0, washY + 10, width, washHalf - 10);
-    // Jagged top edge
-    g.fillStyle(0xc8a274, 1);
-    let x = 0;
-    while (x < width) {
-      const dx = 18 + Math.floor(Math.random() * 14);
-      const dy = -4 - Math.floor(Math.random() * 8);
-      g.fillTriangle(x, washY - washHalf, x + dx, washY - washHalf, x + dx / 2, washY - washHalf + dy);
-      x += dx;
+  _mountGroundProps() {
+    if (!this.textures.exists(DRYWASH_ATLAS)) return;
+    const { width, height } = this.getWorldSize();
+    const spawn = this.player?.sprite
+      ? { x: this.player.sprite.x, y: this.player.sprite.y } : null;
+    const interactables = (this._interactables || [])
+      .map((i) => ({ x: i.x, y: i.y, r: i.radius || 60 }));
+    const plan = dryWashScatter({
+      layout: this.layout, width, height, spawn, interactables,
+    });
+    this._groundProps = [];
+
+    // Damp patches, only where the layout says the ground is low.
+    for (const spot of plan.puddles) {
+      const img = this.add.image(spot.x, spot.y, DRYWASH_ATLAS, spot.frame)
+        .setOrigin(0.5).setAlpha(PUDDLE_ALPHA).setDepth(DECAL_DEPTH)
+        .setScale(spot.scale || 1).setName(`decal:${spot.frame}`);
+      this._groundProps.push(img);
     }
-    // Jagged bottom edge
-    x = 0;
-    while (x < width) {
-      const dx = 22 + Math.floor(Math.random() * 16);
-      const dy = 4 + Math.floor(Math.random() * 6);
-      g.fillStyle(0xb89368, 1);
-      g.fillTriangle(x, washY + washHalf, x + dx, washY + washHalf, x + dx / 2, washY + washHalf + dy);
-      x += dx;
-    }
-    // Pebbles on the wash floor
-    const pebbles = this.add.graphics();
-    pebbles.fillStyle(0x4a3520, 0.6);
-    for (let i = 0; i < 28; i++) {
-      const px = 20 + Math.random() * (width - 40);
-      const py = washY - 18 + Math.random() * 50;
-      pebbles.fillCircle(px, py, 2 + Math.random() * 2);
+
+    for (const p of [...plan.props, ...plan.banks]) {
+      let obj;
+      if (p.art) {
+        // A plant that already ships: same art, same helper, same
+        // feet-on-the-line anchor as every other scene.
+        obj = this.addProp(ART[p.art], p.x, p.y, {
+          maxPx: p.maxPx, depth: groundDepth(p.y),
+        });
+      } else {
+        obj = this.add.image(p.x, p.y, DRYWASH_ATLAS, p.frame)
+          .setOrigin(0.5, p.decal ? 0.5 : 1)
+          .setDepth(p.decal ? DECAL_DEPTH : groundDepth(p.y));
+        if (p.maxPx) {
+          const k = p.maxPx / Math.max(obj.width, obj.height);
+          obj.setScale(k);
+        }
+      }
+      obj?.setName?.(`${p.decal ? 'decal' : 'prop'}:${p.id}`);
+      if (obj) this._groundProps.push(obj);
     }
   }
 
@@ -267,7 +359,7 @@ export default class DryWashScene extends LocalSceneBase {
       x: basin.x,
       y: basin.y,
       label: 'Living Basin',
-      icon: '💧',
+      icon: ART.living_basin,
       radius: basin.interactionRadius || 140,
       metadata: { questObservation: 'fluid_zone_found' },
       onInteract: () => this._handleLivingBasinInteract(),
@@ -437,16 +529,19 @@ export default class DryWashScene extends LocalSceneBase {
    * @private
    */
   _renderMonsoonSign(x, y) {
-    // Post
-    this.add.rectangle(x, y + 30, 6, 60, 0x6b4423).setDepth(2);
-    // Sign face
-    const sign = this.add.rectangle(x, y, 64, 36, 0x8b6234).setStrokeStyle(2, 0x4a2e16).setDepth(2);
-    sign.setOrigin(0.5);
-    this.add.text(x, y - 4, '⚠', { fontSize: '14px' }).setOrigin(0.5).setDepth(3);
+    // The painted monsoon sign carries the post, the board and the warning
+    // mark; the UI still writes the word so it stays legible and localisable.
+    this.addProp(ART.warning_sign, x, y + 60, { displayHeight: 96, depth: 2 });
+    // 10px, not 7: on a phone the world draws at zoom 1, so 7px is
+    // 7 CSS px and the warning on the flood sign cannot be read at all
+    // (plan 0.5's floor for a label is 10).
+    // In the sign band, so the per-frame HUD dodge can move it:
+    // at depth 3 it was below the band and sat 47% under the Back
+    // button at 844x390 with nothing watching.
     this.add.text(x, y + 9, 'MONSOON', {
-      fontSize: '7px', fontFamily: 'sans-serif',
+      fontSize: '10px', fontFamily: 'sans-serif',
       fontStyle: 'bold', color: '#fef3c7',
-    }).setOrigin(0.5).setDepth(3);
+    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
   }
 
   /** Faint outline of a far-side trail with a 🔒 icon. @private */
@@ -458,8 +553,8 @@ export default class DryWashScene extends LocalSceneBase {
     g.lineTo(this.layout.locked_trail_mid.x, this.layout.locked_trail_mid.y);
     g.lineTo(this.layout.locked_trail_end.x, this.layout.locked_trail_end.y);
     g.strokePath();
-    this.add.text(this.layout.locked_trail_lock_icon.x, this.layout.locked_trail_lock_icon.y, '🔒', { fontSize: '20px' })
-      .setOrigin(0.5).setDepth(3).setAlpha(0.85);
+    this.addProp(ART.trail_lock, this.layout.locked_trail_lock_icon.x,
+      this.layout.locked_trail_lock_icon.y + 12, { maxPx: 34, depth: 3, alpha: 0.85 });
     this.add.text(this.layout.locked_trail_label.x, this.layout.locked_trail_label.y, 'Far Trail', {
       fontSize: '10px', fontFamily: 'sans-serif',
       color: '#4a3520', fontStyle: 'bold',
@@ -476,8 +571,7 @@ export default class DryWashScene extends LocalSceneBase {
       this._renderFinishedBridgeOnly();
       return;
     }
-    const aq = state.activeQuest;
-    const onBuildStep = aq?.id === 'bridge_collapse' && (aq.stepIndex || 0) === BUILD_STEP_INDEX;
+    const onBuildStep = isOnStep(state, 'bridge_collapse', 'build_bridge');
     if (onBuildStep) {
       this._mountConstruction();
     }
@@ -502,11 +596,13 @@ export default class DryWashScene extends LocalSceneBase {
       autoCompleteAfterAllPlaced: false,
     });
     this._construction.mount();
+    this._frameBridgeForBuild();
 
     // Hint banner so the player knows what to do.
     this.time.delayedCall(400, () => {
       const audioMgr = this.registry.get('audioManager');
-      audioMgr?.playSfx?.('ui_open');
+      // 'ui_open' was never a key; the panel sound is 'ui_panel_open'.
+      audioMgr?.playSfx?.('ui_panel_open');
       this.registry.set('mcpAlert', {
         id: 'dry_wash_build_intro',
         message: 'Click each ghost beam to place a mesquite plank across the wash.',
@@ -537,6 +633,22 @@ export default class DryWashScene extends LocalSceneBase {
   _drawGhostBeam(slot, layer) {
     const w = slot.w || 130;
     const h = slot.h || 18;
+    // The ghost is the plank itself at a third alpha: "a plank goes
+    // here", drawn in the thing it is asking for. It was a transparent
+    // rectangle with Graphics hatching over it (review MUST 13).
+    if (hasArt(this, ART.bridge_plank)) {
+      const ghost = layer.add.image(slot.x, slot.y, ART.bridge_plank)
+        .setDisplaySize(w, h + 6)
+        .setAlpha(0.33)
+        .setDepth(5);
+      const frame = layer.add.rectangle(slot.x, slot.y, w, h + 6)
+        .setStrokeStyle(2, 0xfbbf24, 0.9)
+        .setDepth(5);
+      ghost.once('destroy', () => {
+        try { frame.destroy(); } catch { /* swallow */ }
+      });
+      return ghost;
+    }
     // Use a Rectangle as the click target — it has a built-in hit area.
     const ghost = layer.add.rectangle(slot.x, slot.y, w, h, 0xffffff, 0)
       .setStrokeStyle(2, 0xfacc15, 0.85)
@@ -572,6 +684,19 @@ export default class DryWashScene extends LocalSceneBase {
   _drawPlacedBeam(slot, layer) {
     const w = slot.w || 130;
     const h = slot.h || 18;
+    // A painted mesquite plank (review MUST 13). It was a rectangle
+    // with two Graphics lines scratched across it for grain.
+    if (hasArt(this, ART.bridge_plank)) {
+      const plank = layer.add.image(slot.x, slot.y, ART.bridge_plank)
+        .setDisplaySize(w, h + 6)
+        .setDepth(6);
+      // The load test bends the deck, so each plank has to know where
+      // it rests.
+      plank.setData('homeY', slot.y);
+      if (!this._placedBeamSprites) this._placedBeamSprites = [];
+      this._placedBeamSprites.push(plank);
+      return plank;
+    }
     const beam = layer.add.rectangle(slot.x, slot.y, w, h, 0x8b5a2b)
       .setStrokeStyle(2, 0x4a2e16)
       .setDepth(3);
@@ -606,6 +731,8 @@ export default class DryWashScene extends LocalSceneBase {
       audioMgr?.playSfx?.('ui_error');
       return false;
     }
+    // Once the plank is recorded, look at the next empty slot.
+    scene.time.delayedCall(250, () => this._aimBridgeCamera());
     return true;
   }
 
@@ -618,22 +745,91 @@ export default class DryWashScene extends LocalSceneBase {
   _onAllPlaced(scene, system) {
     return new Promise((resolve) => {
       const audioMgr = scene.registry.get('audioManager');
-      audioMgr?.playSfx?.('ui_success');
 
-      const slots = BRIDGE_MESQUITE_BLUEPRINT.slots;
+      const blueprint = BRIDGE_MESQUITE_BLUEPRINT;
+      const slots = blueprint.slots;
       const left = Math.min(...slots.map((slot) => slot.x - slot.w / 2));
       const right = Math.max(...slots.map((slot) => slot.x + slot.w / 2));
       const bridgeY = slots.reduce((sum, slot) => sum + slot.y, 0) / slots.length;
-      const bike = this._createLoadedBikeTestRig(scene, left - 56, bridgeY - 42);
+      const deckH = slots[0].h || 18;
+
+      // What the bridge actually does under 100 kg, from what it is
+      // made of (review MUST 18). This used to be an animation with
+      // no outcome: the bike rolled across whatever the deck was.
+      const result = runLoadTest({ materialId: blueprint.material });
+      this._lastLoadTest = result;
+      audioMgr?.playSfx?.(result.held ? 'ui_success' : 'ui_error');
+
+      // Seated on the deck, not hovering over it. The rig sat at
+      // bridgeY - 42 with the bike drawn at +20 from a (0.5, 1)
+      // origin, which left its wheels 13px above a deck top at
+      // bridgeY - deckH/2.
+      const deckTop = bridgeY - deckH / 2;
+      const bike = this._createLoadedBikeTestRig(
+        scene, left - 56, deckTop - BIKE_BASE_OFFSET,
+      );
+
+      const dip = sagPixels(result);
+      const planks = this._placedBeamSprites || [];
+
+      // One Zuzu on screen at a time. The test rider IS Zuzu, so the
+      // player standing at the bank while a second Zuzu rides past
+      // reads as a bug to a child (owner report, 2026-11-28). He goes
+      // away for the ride and comes back at whichever end the test
+      // leaves him at.
+      this._hidePlayerForRide();
+      // The scene times its own ride. The first version of the e2e
+      // set these itself, which made the measurement a statement
+      // about the test rather than about the game.
+      this._rideStartedAt = (typeof performance !== 'undefined'
+        && performance.now) ? performance.now() : 0;
+      this._rideEndedAt = null;
+      this._bridgeRideActive = true;
 
       scene.tweens.add({
         targets: bike,
+        // Three times as long, and eased, because a child has to be
+        // able to WATCH this: it is the moment the chapter pays off
+        // and it went by in 2.5 seconds at a constant speed.
         x: right + 56,
-        duration: 2500,
-        ease: 'Linear',
+        duration: RIDE_MS,
+        ease: 'Sine.easeInOut',
+        onUpdate: (tween) => {
+          // The deck bends under the wheel: each plank dips by how
+          // close the load is to it, so the sag travels with the bike.
+          const bx = bike.x;
+          for (const plank of planks) {
+            if (!plank.scene) continue;
+            const home = plank.getData('homeY');
+            if (home == null) continue;
+            const span = (plank.displayWidth || 130) * 1.1;
+            const near = Math.max(0, 1 - Math.abs(plank.x - bx) / span);
+            plank.y = home + dip * near;
+          }
+          if (!result.held && tween.progress > 0.45) {
+            // It did not hold. Stop in the middle and drop.
+            tween.stop();
+            this._failLoadTest(scene, bike, planks, result, resolve);
+          }
+        },
         onComplete: () => {
-          scene.time.delayedCall(300, () => {
-            try { bike.destroy(); } catch { /* swallow */ }
+          for (const plank of planks) {
+            const home = plank.getData('homeY');
+            if (plank.scene && home != null) plank.y = home;
+          }
+          this._showLoadTestResult(scene, bridgeY, result);
+          // The rider goes BEFORE the player comes back. Restoring
+          // first and destroying the bike 1.2s later put two Zuzus on
+          // screen for those 1.2 seconds — the thing the hide was for
+          // (review of fd194ce, item 2).
+          try { bike.destroy(); } catch { /* swallow */ }
+          this._rideEndedAt = (typeof performance !== 'undefined'
+            && performance.now) ? performance.now() : 0;
+          this._bridgeRideActive = false;
+          // It held: he is on the far bank now.
+          this._restorePlayerAfterRide(right + 40, deckTop);
+          scene.time.delayedCall(1200, () => {
+            this._releaseBridgeCamera();
             // Explicitly call completeBuild — autoCompleteAfterAllPlaced is false.
             try { system.completeBuild(); } catch (e) {
               // eslint-disable-next-line no-console
@@ -646,39 +842,241 @@ export default class DryWashScene extends LocalSceneBase {
     });
   }
 
+  /**
+   * Keep the work on screen while the bridge is being built.
+   *
+   * The four slots span 520 world units. Where the whole span fits the
+   * screen at the room's own zoom (every landscape size), the camera
+   * centres on the bridge. Where it does not (a portrait phone shows
+   * about 390), the camera stays at the room's zoom and looks at the
+   * NEXT EMPTY SLOT, moving on each time a plank goes down.
+   *
+   * Two things this replaces, both found at 390x844 on 2026-11-29:
+   *   - it used to zoom OUT to fit the span (0.65 on that phone). That
+   *     shrank a 44 px plank to a 12 px sliver, opened dark bands above
+   *     and below the room and a strip of sky under the horizon, and
+   *     broke the rule that a walking room never drops below zoom 1;
+   *   - and the pan never happened at all: the base scene re-frames the
+   *     camera on Zuzu every update while it is in 'follow' mode, so the
+   *     view snapped back to him and the fourth slot stayed off the
+   *     right-hand edge (the carried drywash-bridge failure: 3 of 4
+   *     beams by touch). The camera is HELD for the build, which stops
+   *     that re-framing, and handed back afterwards.
+   *
+   * @private
+   */
+  _frameBridgeForBuild() {
+    const cam = this.cameras?.main;
+    const slots = BRIDGE_MESQUITE_BLUEPRINT.slots;
+    if (!cam || !slots?.length) return;
+
+    if (!this._cameraBeforeBuild) {
+      this._cameraBeforeBuild = { mode: this._cameraMode };
+    }
+    // Any value but 'follow' stops LocalSceneBase.update re-framing.
+    this._cameraMode = 'held';
+    cam.stopFollow();
+    this._aimBridgeCamera();
+  }
+
+  /**
+   * Point the held camera at the bridge, or at the next empty slot when
+   * the bridge is wider than the screen. Called when the build opens,
+   * after each plank, and after a resize.
+   * @private
+   */
+  _aimBridgeCamera({ instant = false } = {}) {
+    const cam = this.cameras?.main;
+    if (!cam || !this._cameraBeforeBuild) return;
+    const target = bridgeCameraTarget({
+      slots: BRIDGE_MESQUITE_BLUEPRINT.slots,
+      placedIds: (this.registry.get('gameState') || {}).bridgeBuiltSlots || [],
+      viewWidth: cam.width / cam.zoom,
+      worldWidth: this.getWorldSize().width,
+    });
+    // Sideways only: the room's own framing already chose the height.
+    const y = cam.midPoint.y;
+    if (instant) cam.centerOn(target.x, y);
+    else cam.pan(target.x, y, 350, 'Sine.easeInOut', true);
+  }
+
+  /** A resize re-fits the room; the build takes the camera back. */
+  _fitLocalCamera() {
+    super._fitLocalCamera();
+    if (this._cameraBeforeBuild) {
+      this._cameraMode = 'held';
+      this._aimBridgeCamera({ instant: true });
+    }
+  }
+
+  /**
+   * Give the camera back to the player once the build is over.
+   * @private
+   */
+  _releaseBridgeCamera() {
+    const cam = this.cameras?.main;
+    const before = this._cameraBeforeBuild;
+    if (!cam || !before) return;
+    this._cameraBeforeBuild = null;
+    cam.panEffect?.reset?.();
+    // The base scene's own fit puts back the zoom, the mode and the
+    // framing on Zuzu, exactly as on entering the room.
+    super._fitLocalCamera();
+  }
+
+  /**
+   * The deck did not hold: it drops, the bike goes with it, and Mr
+   * Chen says what the numbers were. The build does NOT complete —
+   * a bridge that failed its load test is not a bridge.
+   * @private
+   */
+  _failLoadTest(scene, bike, planks, result, resolve) {
+    scene.tweens.add({
+      targets: [bike, ...planks],
+      y: '+=46',
+      angle: 6,
+      duration: 650,
+      ease: 'Quad.easeIn',
+      onComplete: () => {
+        this._showLoadTestResult(scene, bike.y, result);
+        scene.registry.set('dialogEvent', {
+          speaker: 'Mr. Chen',
+          text: `${describeLoadTest(result)}\n\nBack to the lab — the `
+            + 'numbers were there before we built it.',
+          choices: null,
+          step: null,
+        });
+        // The rider goes first here too.
+        try { bike.destroy(); } catch { /* swallow */ }
+        this._rideEndedAt = (typeof performance !== 'undefined'
+          && performance.now) ? performance.now() : 0;
+        this._bridgeRideActive = false;
+        // It did not hold, so he never crossed: he is back where he
+        // started, not on the far bank.
+        this._restorePlayerAfterRide();
+        scene.time.delayedCall(900, () => {
+          this._releaseBridgeCamera();
+          resolve();
+        });
+      },
+    });
+  }
+
+  /**
+   * The reading, where the child is already looking.
+   * @private
+   */
+  _showLoadTestResult(scene, y, result) {
+    const cam = scene.cameras.main;
+    const text = scene.add.text(cam.worldView.centerX, y - 64,
+      describeLoadTest(result), {
+        fontSize: '13px',
+        fontFamily: 'sans-serif',
+        fontStyle: 'bold',
+        color: result.held ? '#14532d' : '#7f1d1d',
+        backgroundColor: '#fef3c7',
+        padding: { x: 8, y: 5 },
+        align: 'center',
+        wordWrap: { width: Math.min(360, cam.worldView.width - 32) },
+      }).setOrigin(0.5).setDepth(CALLOUT_TEXT_DEPTH);
+    this._loadTestReadout = text;
+    scene.time.delayedCall(5200, () => {
+      try { text.destroy(); } catch { /* swallow */ }
+    });
+  }
+
   // ── NPC interaction ───────────────────────────────────────────────
+
+  /**
+   * Take the player off the screen for the test ride.
+   *
+   * The rider is Zuzu. Two of him is the kind of thing a child notices
+   * immediately and an adult stops seeing. `setHidden` already takes
+   * the sprite, the name tag and the shadow together, and stops him
+   * answering the keyboard while he is away.
+   */
+  _hidePlayerForRide() {
+    if (!this.player || this._playerHiddenForRide) return;
+    this._playerHiddenForRide = {
+      x: this.player.sprite?.x ?? 0,
+      y: this.player.sprite?.y ?? 0,
+    };
+    this.player.setHidden(true);
+  }
+
+  /**
+   * Put him back, at the end of the bridge the test left him at.
+   *
+   * @param {number} x
+   * @param {number} y
+   */
+  _restorePlayerAfterRide(x, y) {
+    if (!this.player || !this._playerHiddenForRide) return;
+    const home = this._playerHiddenForRide;
+    this._playerHiddenForRide = null;
+    const toX = Number.isFinite(x) ? x : home.x;
+    const toY = Number.isFinite(y) ? y : home.y;
+    this.player.sprite?.setPosition(toX, toY);
+    this.player.container?.setPosition(toX, toY);
+    this.player.setHidden(false);
+  }
 
   _createLoadedBikeTestRig(scene, x, y) {
     const rig = scene.add.container(x, y).setDepth(8);
-    const bike = scene.add.graphics();
 
-    bike.lineStyle(5, 0x2563eb, 1);
-    bike.strokeCircle(-24, 16, 15);
-    bike.strokeCircle(24, 16, 15);
-    bike.lineStyle(4, 0x0f172a, 1);
-    bike.lineBetween(-24, 16, -6, -6);
-    bike.lineBetween(-6, -6, 10, 16);
-    bike.lineBetween(10, 16, -24, 16);
-    bike.lineBetween(10, 16, 24, 16);
-    bike.lineBetween(-6, -6, 24, 16);
-    bike.lineBetween(24, 16, 30, -6);
-    bike.lineBetween(22, -8, 34, -12);
-    bike.lineBetween(-6, -6, -12, -16);
-    bike.lineStyle(3, 0x111827, 1);
-    bike.lineBetween(-16, -16, -3, -16);
+    // Zuzu on his bike, from the one frame in the atlas that draws
+    // exactly that — `zuzu_bike_idle` (plan 2.6 row e / 3.1).
+    //
+    // It has been in the repo since the atlas landed and nothing ever
+    // showed it. What rolled across the finished bridge instead was a
+    // bicycle made of eleven Graphics lines with `zuzu_idle_down`
+    // squashed from 96x112 into a 26x30 box on top of it — a standing
+    // boy, flattened, hovering over a wire-frame bike, at the moment
+    // the chapter pays off.
+    const riding = scene.textures.exists('zuzu_atlas')
+      && scene.textures.get('zuzu_atlas').has('zuzu_bike_idle');
+    let bike;
+    if (riding) {
+      bike = scene.add.image(0, 20, 'zuzu_atlas', 'zuzu_bike_idle')
+        .setOrigin(0.5, 1);
+    } else {
+      // Dev fallback: the old wire bike, so a missing atlas still shows
+      // something rolling.
+      bike = scene.add.graphics();
+      bike.lineStyle(5, 0x2563eb, 1);
+      bike.strokeCircle(-24, 16, 15);
+      bike.strokeCircle(24, 16, 15);
+      bike.lineStyle(4, 0x0f172a, 1);
+      bike.lineBetween(-24, 16, -6, -6);
+      bike.lineBetween(-6, -6, 10, 16);
+      bike.lineBetween(10, 16, -24, 16);
+      bike.lineBetween(10, 16, 24, 16);
+      bike.lineBetween(-6, -6, 24, 16);
+      bike.lineBetween(24, 16, 30, -6);
+      bike.lineBetween(22, -8, 34, -12);
+      bike.lineBetween(-6, -6, -12, -16);
+    }
 
-    bike.fillStyle(0xf59e0b, 1);
-    bike.fillRoundedRect(-37, -12, 18, 16, 3);
-    bike.fillRoundedRect(15, -18, 18, 18, 3);
-    bike.lineStyle(2, 0x78350f, 1);
-    bike.strokeRoundedRect(-37, -12, 18, 16, 3);
-    bike.strokeRoundedRect(15, -18, 18, 18, 3);
-
-    const rider = scene.add.text(-4, -33, '🧒', {
-      fontSize: '30px',
-      stroke: '#1f2937',
-      strokeThickness: 2,
-    }).setOrigin(0.5);
+    // The 100 kg load, strapped on: two painted panniers either side.
+    // They were four rounded rectangles (review MUST 18).
+    const load = [];
+    if (hasArt(scene, ART.bike_pannier)) {
+      const rear = scene.add.image(-34, -6, ART.bike_pannier)
+        .setDisplaySize(22, 22);
+      const front = scene.add.image(34, -12, ART.bike_pannier)
+        .setDisplaySize(22, 22)
+        .setFlipX(true);
+      load.push(rear, front);
+    } else {
+      const g = scene.add.graphics();
+      g.fillStyle(0xf59e0b, 1);
+      g.fillRoundedRect(-44, -14, 18, 16, 3);
+      g.fillRoundedRect(26, -20, 18, 18, 3);
+      g.lineStyle(2, 0x78350f, 1);
+      g.strokeRoundedRect(-44, -14, 18, 16, 3);
+      g.strokeRoundedRect(26, -20, 18, 18, 3);
+      load.push(g);
+    }
 
     const label = scene.add.text(0, 42, '100 kg load test', {
       fontSize: '13px',
@@ -689,7 +1087,7 @@ export default class DryWashScene extends LocalSceneBase {
       strokeThickness: 3,
     }).setOrigin(0.5);
 
-    rig.add([bike, rider, label]);
+    rig.add([bike, ...load, label]);
     return rig;
   }
 
@@ -744,8 +1142,7 @@ export default class DryWashScene extends LocalSceneBase {
       });
       return;
     }
-    const aq = state.activeQuest;
-    const onBuildStep = aq?.id === 'bridge_collapse' && (aq.stepIndex || 0) === BUILD_STEP_INDEX;
+    const onBuildStep = isOnStep(state, 'bridge_collapse', 'build_bridge');
     if (onBuildStep) {
       this.registry.set('dialogEvent', {
         speaker: 'Mr. Chen',

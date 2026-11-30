@@ -2,7 +2,7 @@
  * Verify the ecology asset pack:
  *   1. manifest.json parses
  *   2. every entry references a file that exists on disk
- *   3. every PNG is 128x128 with alpha
+ *   3. every PNG is 128 wide and 128 to 150 tall, with alpha
  */
 
 const fs = require('fs');
@@ -32,7 +32,11 @@ async function main() {
         continue;
       }
       const meta = await sharp(file).metadata();
-      if (meta.width !== 128 || meta.height !== 128) {
+      // 128 wide, and 128 tall or a little more. Six plants were cut
+      // off flat at the base in their source art; they were given the
+      // base back (scripts/art/outpaint_plant.py), which adds rows
+      // below the old cut line rather than squeezing the plant.
+      if (meta.width !== 128 || meta.height < 128 || meta.height > 150) {
         errors.push(`wrong size ${meta.width}x${meta.height}: ${entry.file}`);
       }
       if (!meta.hasAlpha) {

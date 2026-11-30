@@ -1,0 +1,687 @@
+{
+ "what": "every sprite with 15 or more purple pixels within 3 px of its edge, and whether that purple is the drawing or key residue",
+ "purple": "hue 262-345 degrees, saturation >= 0.28",
+ "scope": "sprite files up to 300x300 under public/assets; backdrops, character sheets and atlases are not in this audit",
+ "rows": [
+  {
+   "file": "public/assets/game/act1/props/zuzu_bike.png",
+   "kind": "deliberate",
+   "note": "Zuzu's bike: the spokes STAY PURPLE (owner decision)",
+   "purple_edge_before": 1520,
+   "purple_edge_after": 1520,
+   "alpha_sha256_16": "8ca77899c633b8c6"
+  },
+  {
+   "file": "public/assets/ecology/plants/mesquite.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 1288,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "efeac56a6d92eeb7"
+  },
+  {
+   "file": "public/assets/game/act1/plants/cottonwood.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 1269,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "c2aa35d56d76b38e"
+  },
+  {
+   "file": "public/assets/game/act1/props/bleachers.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 663,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "9097a08cc0fa8148"
+  },
+  {
+   "file": "public/assets/ecology/plants/prickly_pear.png",
+   "kind": "mixed",
+   "note": "red-magenta fruit; only the dark purple outline is residue",
+   "purple_edge_before": 476,
+   "purple_edge_after": 280,
+   "alpha_sha256_16": "0abaf9e5a5725f46"
+  },
+  {
+   "file": "public/assets/game/act1/props/pool_slide.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 450,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "3df3041f6da0c611"
+  },
+  {
+   "file": "public/assets/game/act1/props/diving_board.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 362,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "bfdb6d85a288cbfa"
+  },
+  {
+   "file": "public/assets/ecology/plants/palo_verde.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 349,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "67fa80a0e9f38c68"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/conductivity.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 310,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "f75fc78525bdc598"
+  },
+  {
+   "file": "public/assets/ecology/plants/pinyon.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 305,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "d04a568ac1e5af8b"
+  },
+  {
+   "file": "public/assets/ecology/plants/desert_lavender.png",
+   "kind": "deliberate",
+   "note": "violet flowers; redone from the owner photo 2026-11-28, counts are of the new sprite",
+   "purple_edge_before": 413,
+   "purple_edge_after": 413,
+   "alpha_sha256_16": "bb905d7d836b7e01"
+  },
+  {
+   "file": "public/assets/game/act1/plants/ponderosa_pine.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 261,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "d38c119e8082169e"
+  },
+  {
+   "file": "public/assets/ecology/plants/jojoba.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 257,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "0b2cab9ee8902812"
+  },
+  {
+   "file": "public/assets/ecology/plants/agave.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 251,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "8e14a799e364af10"
+  },
+  {
+   "file": "public/assets/game/act1/animals/bighorn_sheep.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 208,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "2eeddaacb2be440e"
+  },
+  {
+   "file": "public/assets/ecology/plants/yucca.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 203,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "42951794bda8919e"
+  },
+  {
+   "file": "public/assets/ecology/animals/elk.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 178,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "eeb3fa3e3f260445"
+  },
+  {
+   "file": "public/assets/game/act1/items/crystal_cluster.png",
+   "kind": "deliberate",
+   "note": "a purple crystal",
+   "purple_edge_before": 154,
+   "purple_edge_after": 154,
+   "alpha_sha256_16": "440591b2d40c06ef"
+  },
+  {
+   "file": "public/assets/ecology/animals/rabbit.png",
+   "kind": "mixed",
+   "note": "pink inside the ears; only the dark purple outline is residue",
+   "purple_edge_before": 146,
+   "purple_edge_after": 87,
+   "alpha_sha256_16": "6378ab6945151fa9"
+  },
+  {
+   "file": "public/assets/ecology/plants/saguaro.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 141,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "41a00ede286e7023"
+  },
+  {
+   "file": "public/assets/game/act1/grounds/drywash_bank.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 141,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "06f1f040fc036fea"
+  },
+  {
+   "file": "public/assets/ecology/plants/ephedra.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 136,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "7aa7bec35398aa7b"
+  },
+  {
+   "file": "public/assets/game/act1/props/lifeguard_chair.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 131,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "a0c6da4e102e691b"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/plant_ratio.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 112,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "e71d0cf7f9b11b96"
+  },
+  {
+   "file": "public/assets/ecology/terrain/dry_wash.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 111,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "a9502ad86824c84e"
+  },
+  {
+   "file": "public/assets/ecology/plants/barrel_cactus.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 109,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "a1e3fef1fe5ea6e7"
+  },
+  {
+   "file": "public/assets/ecology/plants/juniper.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 109,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "57612bc3b86aed82"
+  },
+  {
+   "file": "public/assets/game/act1/items/deep_copper_ore.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 108,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "2405d084382c794a"
+  },
+  {
+   "file": "public/assets/game/act1/plants/saguaro.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 103,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "9bb6e90d4b1c4857"
+  },
+  {
+   "file": "public/assets/game/act1/props/filing_cabinet.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 102,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "159eafff6c80efee"
+  },
+  {
+   "file": "public/assets/game/act1/props/towel_rack.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 101,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "82f406979a487166"
+  },
+  {
+   "file": "public/assets/ecology/animals/kangaroo_rat.png",
+   "kind": "mixed",
+   "note": "pink inside the ears; only the dark purple outline is residue",
+   "purple_edge_before": 100,
+   "purple_edge_after": 15,
+   "alpha_sha256_16": "ff5bb99caac29ab6"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/food_chain.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 88,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "0e719e4833791421"
+  },
+  {
+   "file": "public/assets/game/act1/props/multi_tool.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 88,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "3ad987b318cbded7"
+  },
+  {
+   "file": "public/assets/game/act1/props/mine_cart.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 83,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "9aeb49832e3d15a0"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/water_math.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 80,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "5e963955e9cbb3fa"
+  },
+  {
+   "file": "public/assets/game/act1/props/hex_key_set.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 78,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "52ec40f085537e10"
+  },
+  {
+   "file": "public/assets/game/act1/props/mailbox.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 78,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "fbc6d460b964be9f"
+  },
+  {
+   "file": "public/assets/game/act1/props/spring_contaminated.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 77,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "8379c450a31c114b"
+  },
+  {
+   "file": "public/assets/game/act1/grounds/saltriver_water.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 75,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "6f245b7289589b4f"
+  },
+  {
+   "file": "public/assets/game/act1/props/drinking_fountain.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 73,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "4e12902c144f798b"
+  },
+  {
+   "file": "public/assets/game/act1/props/fence_rail_h.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 60,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "75222915696201f4"
+  },
+  {
+   "file": "public/assets/game/act1/props/fence_rail_v.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 60,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "24e64c03e6e8bcc4"
+  },
+  {
+   "file": "public/assets/game/act1/props/cave_entrance.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 59,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "5b4f14faeb039328"
+  },
+  {
+   "file": "public/assets/game/act1/props/fishing_rod.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 59,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "20330458d19b6b95"
+  },
+  {
+   "file": "public/assets/game/act1/props/basketball_hoop.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 58,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "ca69a351c3090813"
+  },
+  {
+   "file": "public/assets/game/act1/items/creosote_resin.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 57,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "1e93c85cbd50ced1"
+  },
+  {
+   "file": "public/assets/game/act1/map/icon_lock.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 57,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "f323de67d32630f3"
+  },
+  {
+   "file": "public/assets/game/act1/animals/heron.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 52,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "8a74926363ab776c"
+  },
+  {
+   "file": "public/assets/game/act1/props/rowboat.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 52,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "5dc2937497f0ae75"
+  },
+  {
+   "file": "public/assets/game/act1/props/driftwood.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 46,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "e383e9c562f2b1b3"
+  },
+  {
+   "file": "public/assets/game/act1/grounds/saltriver_bank.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 45,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "a1771935a3e32a37"
+  },
+  {
+   "file": "public/assets/game/act1/props/living_basin.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 43,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "5559fb0d6a418f12"
+  },
+  {
+   "file": "public/assets/game/act1/props/parts_bin.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 43,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "630b1bc042a5b553"
+  },
+  {
+   "file": "public/assets/game/act1/grounds/drywash_ground.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 40,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "515f5ffd1e8fa49e"
+  },
+  {
+   "file": "public/assets/game/act1/props/lantern.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 39,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "58f7e2657b1d8bfb"
+  },
+  {
+   "file": "public/assets/game/act1/props/mountain_spring.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 38,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "758aec178da3ceb9"
+  },
+  {
+   "file": "public/assets/game/act1/props/park_bench.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 38,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "e71c97dd7442c032"
+  },
+  {
+   "file": "public/assets/game/act1/animals/jackrabbit.png",
+   "kind": "mixed",
+   "note": "pink inside the ears; only the dark purple outline is residue",
+   "purple_edge_before": 34,
+   "purple_edge_after": 5,
+   "alpha_sha256_16": "ef718ec92cc2e704"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/irrigation.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 31,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "b7e6886a8d480cf3"
+  },
+  {
+   "file": "public/assets/game/act1/items/microbial_sample_jar.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 31,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "4f121788c9fed0c1"
+  },
+  {
+   "file": "public/assets/game/act1/props/signpost_ancient.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 30,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "53f5e7c8568366db"
+  },
+  {
+   "file": "public/assets/game/act1/props/trail_marker.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 30,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "148a493e91c67f04"
+  },
+  {
+   "file": "public/assets/game/act1/props/trail_lock_marker.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 28,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "3331cb0fbbf5299a"
+  },
+  {
+   "file": "public/assets/game/act1/items/agave_fiber.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 26,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "09dab5de1c39fb51"
+  },
+  {
+   "file": "public/assets/game/act1/props/clipboard.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 26,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "ca2c9ead5982c90f"
+  },
+  {
+   "file": "public/assets/ecology/animals/roadrunner.png",
+   "kind": "mixed",
+   "note": "violet-blue in the crest and eye patch; only the dark purple outline is residue",
+   "purple_edge_before": 25,
+   "purple_edge_after": 4,
+   "alpha_sha256_16": "145512087d202687"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/flow_rate.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 25,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "5faa70b49c591990"
+  },
+  {
+   "file": "public/assets/game/act1/items/wire_spool.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 25,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "820b181c7960e020"
+  },
+  {
+   "file": "public/assets/game/act1/props/garage_lamp.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 25,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "0a4574f62ed82e47"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/depth_marker.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 24,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "2944d3cda09d5721"
+  },
+  {
+   "file": "public/assets/game/act1/props/telescope.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 24,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "d19cddd9723be7f0"
+  },
+  {
+   "file": "public/assets/ecology/animals/gila_monster.png",
+   "kind": "mixed",
+   "note": "dark beaded skin with violet in it; only the dark purple outline is residue",
+   "purple_edge_before": 23,
+   "purple_edge_after": 1,
+   "alpha_sha256_16": "b6abba56252a733b"
+  },
+  {
+   "file": "public/assets/game/act1/items/reed_fiber.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 23,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "1cc834cafe2189bc"
+  },
+  {
+   "file": "public/assets/game/act1/props/burner_flame.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 23,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "55c6a96576a42194"
+  },
+  {
+   "file": "public/assets/game/act1/challenges/thermometer.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 21,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "89d325c3c1dcfec6"
+  },
+  {
+   "file": "public/assets/game/act1/items/barrel_cactus_water.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 21,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "4524c1d5a83454da"
+  },
+  {
+   "file": "public/assets/game/act1/props/patio_umbrella.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 21,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "a2d5c196666d28fc"
+  },
+  {
+   "file": "public/assets/game/act1/animals/dog_brown.png",
+   "kind": "mixed",
+   "note": "pink tongue, red collar; only the dark purple outline is residue",
+   "purple_edge_before": 20,
+   "purple_edge_after": 10,
+   "alpha_sha256_16": "2b80334816480ecc"
+  },
+  {
+   "file": "public/assets/game/act1/items/dog_water_bowl.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 20,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "813e53c29be6bbb4"
+  },
+  {
+   "file": "public/assets/game/act1/props/beaker.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 20,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "a6acfcfdb1bd6c74"
+  },
+  {
+   "file": "public/assets/game/act1/props/fence_broken.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 20,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "f8e1a3d49a5e0897"
+  },
+  {
+   "file": "public/assets/game/act1/props/race_start_flag.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 19,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "e0fddb04e0b2599f"
+  },
+  {
+   "file": "public/assets/game/act1/map/icon_desert.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 15,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "6718ddfddc8c5312"
+  },
+  {
+   "file": "public/assets/game/act1/props/bike_pannier.png",
+   "kind": "residue",
+   "note": "nothing in this sprite is purple by design",
+   "purple_edge_before": 15,
+   "purple_edge_after": 0,
+   "alpha_sha256_16": "4189a59f6dd03334"
+  }
+ ]
+}

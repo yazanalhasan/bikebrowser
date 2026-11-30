@@ -5,13 +5,16 @@
  * and then persists the result via saveSystem.
  */
 
+import { isQuestStartable } from '../data/questAvailability.js';
 import QUESTS from '../data/quests.js';
+import { shownChoices } from './quiz/quizOrder.js';
 import { addItem, hasItem } from './inventorySystem.js';
 import { onRegionDiscovered } from './discoverySystem.js';
 import DISCOVERY_UNLOCKS from '../data/discoveryUnlocks.js';
 import { revealLocationsByQuestId } from './discoveryBridge.js';
 import { runProgressionReachabilityAudit } from './progressionReachabilityAudit.js';
 import { stampAct1 } from './act1Progress.js';
+import { withStepId } from './questSteps.js';
 
 // ── Discovery → Quest Bridge ─────────────────────────────────────────────────
 
@@ -45,13 +48,13 @@ export function initDiscoveryQuestBridge() {
     if (!questId) return;
     if (!QUESTS[questId]) {
       // eslint-disable-next-line no-console
-      console.warn(`[discovery→quest] quest "${questId}" not found in QUESTS — skipping`);
+      console.warn(`[discovery, then quest] quest "${questId}" not found in QUESTS — skipping`);
       return;
     }
     if (!_pendingDiscoveryUnlocks.includes(questId)) {
       _pendingDiscoveryUnlocks.push(questId);
       // eslint-disable-next-line no-console
-      console.log(`[discovery→quest] queued unlock for quest "${questId}" (region: ${regionId})`);
+      console.log(`[discovery, then quest] queued unlock for quest "${questId}" (region: ${regionId})`);
     }
   });
 }
@@ -100,6 +103,9 @@ export function startQuest(state, questId) {
 
   const quest = QUESTS[questId];
   if (!quest) return null;
+  // Written but not playable yet (data/questAvailability.js): whatever
+  // asked - the board, a giver, a discovery - the answer is no.
+  if (!isQuestStartable(questId)) return null;
 
   // Reverse discovery bridge — reveal any world-map locations associated
   // with this quest in DISCOVERY_UNLOCKS so the player can find their way.
@@ -119,7 +125,10 @@ export function startQuest(state, questId) {
   // but does NOT abort the quest start (signal, not gate).
   if (import.meta.env.DEV) {
     try {
-      const postState = { ...state, activeQuest: { id: questId, stepIndex: 0 } };
+      const postState = {
+        ...state,
+        activeQuest: withStepId({ id: questId, stepIndex: 0 }),
+      };
       runProgressionReachabilityAudit(postState, { silent: false });
     } catch (e) {
       // eslint-disable-next-line no-console
@@ -129,10 +138,12 @@ export function startQuest(state, questId) {
 
   return {
     ...state,
-    activeQuest: { id: questId, stepIndex: 0 },
+    // The id travels with the number so a later insert into the step
+    // list can be migrated without guessing.
+    activeQuest: withStepId({ id: questId, stepIndex: 0 }),
     journal: [
       ...state.journal,
-      `📋 New quest: ${quest.title}`,
+      `New quest: ${quest.title}`,
     ],
   };
 }
@@ -214,7 +225,10 @@ export function advanceQuest(state, choiceIndex) {
     if (choiceIndex === undefined || choiceIndex === null) {
       return { state, ok: false, message: 'Pick an answer first.' };
     }
-    const choice = step.choices[choiceIndex];
+    // The order the child was SHOWN, which is not the order in the
+    // file: questDialog publishes a seeded shuffle, and indexing the
+    // file here scored a correct answer as wrong.
+    const choice = shownChoices(step)[choiceIndex];
     if (!choice?.correct) {
       return { state, ok: false, message: 'Hmm, not quite — try again!' };
     }
@@ -231,7 +245,7 @@ export function advanceQuest(state, choiceIndex) {
   return {
     state: {
       ...state,
-      activeQuest: { ...state.activeQuest, stepIndex: nextIndex },
+      activeQuest: withStepId({ ...state.activeQuest, stepIndex: nextIndex }),
     },
     ok: true,
     message: null,
@@ -255,11 +269,11 @@ function finishQuest(state, quest) {
   const earnedRep = quest.reward?.reputation || 0;
 
   const journalEntries = [
-    `✅ Quest complete: ${quest.title}`,
-    ...(quest.reward?.items || []).map((id) => `🎁 Received: ${id}`),
+    `Quest complete: ${quest.title}`,
+    ...(quest.reward?.items || []).map((id) => `Received: ${id}`),
   ];
-  if (earnedBucks > 0) journalEntries.push(`💰 Earned ${earnedBucks} Zuzubucks!`);
-  if (earnedRep > 0) journalEntries.push(`⭐ Reputation +${earnedRep}`);
+  if (earnedBucks > 0) journalEntries.push(`Earned ${earnedBucks} Zuzubucks!`);
+  if (earnedRep > 0) journalEntries.push(`Reputation +${earnedRep}`);
 
   return {
     state: stampAct1({

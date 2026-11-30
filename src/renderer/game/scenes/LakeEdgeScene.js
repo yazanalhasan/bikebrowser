@@ -18,6 +18,10 @@ import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { advanceQuest, getCurrentStep } from '../systems/questSystem.js';
 import { saveGame } from '../systems/saveSystem.js';
+import { ART } from '../../../game/assets/act1ArtRegistry.js';
+import { groundDepth } from '../../../game/assets/act1Art.js';
+import { addSceneTitle } from '../ui/sceneTitle.js';
+import { shownChoices } from '../systems/quiz/quizOrder.js';
 
 function isBoatPuzzleDockMode(state, step) {
   if (state?.activeQuest?.id !== 'boat_puzzle') return false;
@@ -52,27 +56,22 @@ export default class LakeEdgeScene extends LocalSceneBase {
     const isRaftDockMode = isBoatPuzzleDockMode(state, currentStep);
 
     // === GROUND ===
-    // Grass (southern half)
-    this.add.rectangle(this.layout.ground_grass.x, this.layout.ground_grass.y, this.layout.ground_grass.w, this.layout.ground_grass.h, 0x7cb342);
-    // Sand/tan strip (middle)
-    this.add.rectangle(this.layout.ground_sand.x, this.layout.ground_sand.y, this.layout.ground_sand.w, this.layout.ground_sand.h, 0xe8d5a3);
-    // Water (northern portion)
-    this.add.rectangle(this.layout.water.x, this.layout.water.y, this.layout.water.w, this.layout.water.h, 0x42a5f5);
-
-    // Shoreline edge detail
-    const shoreGfx = this.add.graphics();
-    shoreGfx.fillStyle(0xc8b88a, 0.5);
-    for (let x = 0; x < width; x += 60) {
-      shoreGfx.fillEllipse(x + 30, this.layout.shore_ripple_y.y, 70, 20);
+    // Grass, shoreline sand and the painted lake plate. The ripple and
+    // shoreline graphics are gone — that detail is in the art.
+    {
+      const o = this.layout.ground_grass;
+      this.addGroundTexture(ART.lakeedge_grass, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
     }
-
-    // Water ripples (decorative)
-    const waterGfx = this.add.graphics();
-    waterGfx.lineStyle(1, 0x90caf9, 0.4);
-    for (let y = 40; y < 190; y += 30) {
-      for (let x = 50; x < width; x += 120) {
-        waterGfx.strokeEllipse(x, y, 40, 8);
-      }
+    {
+      const o = this.layout.ground_sand;
+      this.addGroundTexture('ecology.terrain.sand', o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
+    }
+    {
+      // The lake plate is a horizon painting (open water receding to a far
+      // shore), so it is stretched across the water band rather than tiled —
+      // tiling would repeat its sky corner over the whole lake.
+      const o = this.layout.water;
+      this.addBackdropTexture(ART.lakeedge_water_backdrop, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h);
     }
 
     // === WATER COLLISION (top zone) ===
@@ -100,36 +99,25 @@ export default class LakeEdgeScene extends LocalSceneBase {
     this.addWall(this.layout.dock_wall_left.x, this.layout.dock_wall_left.y, this.layout.dock_wall_left.w, this.layout.dock_wall_left.h);
     this.addWall(this.layout.dock_wall_right.x, this.layout.dock_wall_right.y, this.layout.dock_wall_right.w, this.layout.dock_wall_right.h);
 
-    if (isRaftDockMode) {
-      this.add.text(this.layout.interact_fishing_spot.x, this.layout.interact_fishing_spot.y - 34, '🚣', {
-        fontSize: '34px',
-        stroke: '#ffffff',
-        strokeThickness: 3,
-      }).setOrigin(0.5).setDepth(4);
-      this.add.text(this.layout.interact_fishing_spot.x, this.layout.interact_fishing_spot.y + 28, 'Raft Test Dock', {
-        fontSize: '15px',
-        fontFamily: 'sans-serif',
-        color: '#0d47a1',
-        fontStyle: 'bold',
-        stroke: '#ffffff',
-        strokeThickness: 4,
-      }).setOrigin(0.5).setDepth(5);
-    }
+    // The rowboat and its "Raft Test Dock" name are drawn ONCE, by the
+    // interactable at the end of the pier (below). They used to be
+    // drawn here as well - a second boat ten pixels higher and a
+    // second label under it (owner playtest, 2026-11-29).
 
     // === ROCKS ===
     for (const { x: rx, y: ry } of this.layout.rocks) {
-      this.add.text(rx, ry, '🪨', { fontSize: '24px' }).setOrigin(0.5).setDepth(3);
+      this.addProp(ART.rock_boulder, rx, ry + 12, { maxPx: 36, depth: groundDepth(ry) });
       this.addWall(rx, ry, 22, 18);
     }
 
     // === REEDS ===
     for (const { x: rx, y: ry } of this.layout.reeds) {
-      this.add.text(rx, ry, '🌾', { fontSize: '20px' }).setOrigin(0.5).setDepth(3);
+      this.addProp(ART.reeds, rx, ry + 12, { maxPx: 40, depth: groundDepth(ry) });
     }
 
     // === TREES ===
     for (const { x: tx, y: ty } of this.layout.trees) {
-      this.add.text(tx, ty, '🌳', { fontSize: '32px' }).setOrigin(0.5).setDepth(3);
+      this.addProp(ART.shade_tree, tx, ty + 20, { maxPx: 96, depth: groundDepth(ty) });
       this.addWall(tx, ty, 20, 20);
     }
 
@@ -144,7 +132,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
     this.addInteractable({
       x: this.layout.interact_fishing_spot.x, y: this.layout.interact_fishing_spot.y,
       label: isRaftDockMode ? 'Raft Test Dock' : 'Fishing Spot',
-      icon: isRaftDockMode ? '🚣' : '🎣',
+      icon: isRaftDockMode ? ART.rowboat : ART.fishing_spot,
       radius: isRaftDockMode ? 95 : 55,
       metadata: { questObservation: 'buoyancy_test_passed' },
       onInteract: () => {
@@ -156,7 +144,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
             text:
               "This dock is where we'll test the raft once the density lesson is done.\n\n" +
               (step?.text || 'Talk with Mr. Chen to continue the boat challenge.'),
-            choices: step?.type === 'quiz' ? step.choices : null,
+            choices: step?.type === 'quiz' ? shownChoices(step) : null,
             step: step || null,
           });
           return;
@@ -206,7 +194,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
               "The raft test worked!\n\n" +
               "Mesquite wood stayed below water's density, so the hull floated. When the cargo was centered, the raft stayed level instead of tipping." +
               (nextStep?.text ? `\n\n${nextStep.text}` : ''),
-            choices: nextStep?.type === 'quiz' ? nextStep.choices : null,
+            choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
             step: nextStep || null,
           });
           return;
@@ -252,7 +240,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
     this.addInteractable({
       x: this.layout.interact_cave_entrance.x, y: this.layout.interact_cave_entrance.y,
       label: 'Cave Entrance',
-      icon: '🕳️',
+      icon: ART.cave_entrance,
       radius: 55,
       onInteract: () => {
         startInteraction(this, {
@@ -261,9 +249,9 @@ export default class LakeEdgeScene extends LocalSceneBase {
           knowledgeId: 'concept:thermal_mass',
           prompt: 'The cave mouth is cooler than the sunny rocks. Why?',
           choices: [
+            { label: 'The sun cannot shine anywhere in the desert', correct: false },
             { label: 'Rock is slow to heat, so the inside stays cool', correct: true },
             { label: 'Caves make their own ice', correct: false },
-            { label: 'The sun cannot shine anywhere in the desert', correct: false },
           ],
           success: 'Rock holds heat slowly. That is the same idea the thermal rig tests on metal.',
         });
@@ -274,7 +262,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
     this.addInteractable({
       x: this.layout.interact_seashell.x, y: this.layout.interact_seashell.y,
       label: 'Seashell',
-      icon: '🐚',
+      icon: ART.seashell,
       radius: 50,
       onInteract: () => {
         this.registry.set('dialogEvent', {
@@ -286,10 +274,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
     });
 
     // === SCENE TITLE ===
-    this.add.text(this.layout.scene_title.x, this.layout.scene_title.y, '🏞️ Lake Edge', {
-      fontSize: '20px', fontFamily: 'sans-serif', color: '#1b5e20',
-      fontStyle: 'bold', stroke: '#ffffff', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(5);
+    addSceneTitle(this, 'Lake Edge', { color: '#1b5e20', stroke: '#ffffff' });
 
     // === EXIT (south → overworld) ===
     this.addExit({
@@ -297,7 +282,7 @@ export default class LakeEdgeScene extends LocalSceneBase {
       width: this.layout.exit_south.w, height: this.layout.exit_south.h,
       targetScene: 'OverworldScene',
       targetSpawn: 'fromLakeEdge',
-      label: '🗺️ Leave Lake ⬇',
+      label: 'Leave Lake',
     });
   }
 }

@@ -272,7 +272,7 @@ export function assemblePlantCell(electrode, electrolyte, separator) {
     `This is lower than a lithium cell (3.7V, 2500mAh) because plant-derived ` +
     `electrolytes have lower ionic conductivity. ` +
     `But it works — and you made it from desert plants!` +
-    (warnings.length > 0 ? ` ⚠️ ${warnings.length} warning(s).` : '');
+    (warnings.length > 0 ? `${warnings.length} warning(s).` : '');
 
   return { cell, explanation, warnings };
 }

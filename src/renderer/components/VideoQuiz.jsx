@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import confetti from "canvas-confetti";
 import { getVideoQuiz, VIDEO_QUIZ_PASSING_SCORE, VIDEO_QUIZ_REWARD_AMOUNT } from "../data/videoQuizzes.js";
 import { awardVideoQuizReward, getVideoRewardStatus } from "../spellingTrainer/videoRewards.js";
+import { orderFor } from "../game/systems/quiz/quizOrder.js";
 
 function formatMoney(amount) {
   return `$${Number(amount || 0).toFixed(2)}`;
@@ -22,8 +23,24 @@ function VideoQuiz({ videoId, videoTitle }) {
     setMessage("");
   }, [initialRewardStatus, videoId]);
 
-  const score = quiz.questions.reduce((total, question, index) => (
-    answers[index] === question.correctIndex ? total + 1 : total
+  // The order the child is shown, and the only thing scored against.
+  //
+  // This bank stores a `correctIndex` and 51 of its questions put the
+  // answer first or second, so a child could pass the three-question
+  // check by tapping the top answer. The shuffle is the same seeded
+  // one the game's own quizzes use, and the correct answer is found
+  // by its flag — never by an index into the file (owner's MUST,
+  // 2026-11-28).
+  const shownChoices = useMemo(() => quiz.questions.map((question) => orderFor(
+    null,
+    question.choices.map((label, i) => ({
+      label,
+      correct: i === question.correctIndex,
+    })),
+  )), [quiz]);
+
+  const score = quiz.questions.reduce((total, _question, index) => (
+    shownChoices[index]?.[answers[index]]?.correct ? total + 1 : total
   ), 0);
   const answeredCount = Object.keys(answers).length;
   const passed = score >= VIDEO_QUIZ_PASSING_SCORE;
@@ -100,9 +117,10 @@ function VideoQuiz({ videoId, videoTitle }) {
               {questionIndex + 1}. {question.prompt}
             </legend>
             <div className="mt-3 grid gap-2">
-              {question.choices.map((choice, choiceIndex) => {
+              {shownChoices[questionIndex].map((option, choiceIndex) => {
+                const choice = option.label;
                 const selected = answers[questionIndex] === choiceIndex;
-                const correct = question.correctIndex === choiceIndex;
+                const correct = option.correct;
                 const revealCorrect = submitted && correct;
                 const revealWrong = submitted && selected && !correct;
 

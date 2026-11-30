@@ -168,7 +168,7 @@ export function recordEvidence(state, termId, evidenceType, now) {
 
   let message = null;
   if (leveledUp) {
-    message = `"${vocab.script}" (${vocab.englishGloss}) → ${MASTERY_STAGES.find((s) => s.id === newStage)?.label}!`;
+    message = `"${vocab.script}" (${vocab.englishGloss}), then ${MASTERY_STAGES.find((s) => s.id === newStage)?.label}!`;
   }
 
   return { state: updated, leveledUp, newStage, xpGained, message };

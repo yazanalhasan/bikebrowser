@@ -24,6 +24,14 @@ import { saveGame } from './saveSystem.js';
 import { createWorldLabel } from '../../../game/ui/WorldLabel.js';
 import { createInteractionMarker } from '../../../game/ui/InteractionMarker.js';
 import { createScorchingPavementPlaceholder } from '../../../game/art/placeholderFactories.js';
+import { NARRATOR } from './questDialog.js';
+import { WORLD_SIGN_DEPTH } from './labelLayout.js';
+import { ACT1_ART } from '../../../game/assets/act1ArtRegistry.js';
+
+/** The art record behind a texture key, or null. */
+function getArt(key) {
+  return ACT1_ART[key] || null;
+}
 
 // ── Per-session failure tracking (resets on app restart) ─────────────────────
 const _failureCounts = new Map();
@@ -53,12 +61,31 @@ export function spawnObstacles(scene) {
       if (!check.passed) {
         const wall = scene.addVisibleWall(obs.x, obs.y, obs.width, obs.height, 0xb45309, 0x92400e);
         wall._obstacleId = obs.id;
+        // A barrier with art is that art in a row, not an orange box.
+        // The box was a stand-in: at Lake Edge it sat across the head
+        // of the pier, 300 px of flat orange with the boat and its
+        // name on top of it (owner playtest, 2026-11-29).
+        const art = obs.art ? getArt(obs.art) : null;
+        if (art && scene.textures.exists(art.key)) {
+          wall.setFillStyle(0xb45309, 0);
+          wall.setStrokeStyle();
+          // One object, a whole number of fence panels long.
+          const count = Math.max(1, Math.round(obs.width / art.width));
+          wall._art = scene.add.tileSprite(
+            obs.x, Math.round(obs.y + obs.height / 2), count * art.width, art.height, art.key,
+          ).setOrigin(0.5, 1).setDepth(wall.depth + 1).setName(`barrier:${obs.id}`);
+        }
 
         // Label
-        scene.add.text(obs.x, obs.y - obs.height / 2 - 16, `${obs.icon} ${obs.label}`, {
+        // The label alone. `icon` is a pictograph in the data, and
+        // concatenating it here is how "Deep Water" reached the
+        // screen as a glyph long after the labels were cleaned: a
+        // census of string literals cannot see a template that
+        // glues two fields together.
+        scene.add.text(obs.x, obs.y - obs.height / 2 - 16, obs.label, {
           fontSize: '11px', fontFamily: 'sans-serif', color: '#92400e',
           fontStyle: 'bold', stroke: '#fef3c7', strokeThickness: 2,
-        }).setOrigin(0.5).setDepth(5);
+        }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
 
         spawned.obstacles.push({ def: obs, wall, solved: false });
       }
@@ -85,7 +112,11 @@ export function spawnObstacles(scene) {
         repeat: -1,
       });
 
-      createWorldLabel(scene, obs.x, obs.y - obs.height / 2 - 14, obs.label, {
+      // Below the hazard, not above it. Above, the Scorching Pavement's
+      // name reached into the band where Mrs. Ramirez stands and the two
+      // names touched at 1024x484 and on a phone. The road below it is
+      // empty.
+      createWorldLabel(scene, obs.x, obs.y + obs.height / 2 + 14, obs.label, {
         fontSize: 10,
         maxWidth: 140,
         depth: 700,
@@ -117,7 +148,21 @@ export function spawnObstacles(scene) {
 
   // Spawn puzzles (interactable objects)
   for (const puzzle of data.puzzles || []) {
-    if (solvedIds.has(puzzle.id)) continue;
+    if (solvedIds.has(puzzle.id)) {
+      // Already solved. If solving it CHANGED something — the wilted
+      // plant becomes a green one — that change is part of the world
+      // now and has to be drawn on every later visit. Skipping the
+      // whole puzzle skipped its art too, so a child who watered the
+      // plant came back to bare sand (review MUST 8).
+      const solvedArt = puzzle.solvedIcon && getArt(puzzle.solvedIcon);
+      if (solvedArt && scene.textures?.exists?.(solvedArt.key)) {
+        const prop = scene.addProp?.(puzzle.solvedIcon, puzzle.x, puzzle.y, {
+          anchor: 'ground',
+        });
+        spawned.puzzles.push({ def: puzzle, interactable: null, solved: true, prop });
+      }
+      continue;
+    }
 
     const interactable = scene.addInteractable({
       x: puzzle.x,
@@ -125,7 +170,7 @@ export function spawnObstacles(scene) {
       label: puzzle.label,
       icon: puzzle.icon,
       radius: 60,
-      onInteract: () => _handlePuzzleInteract(scene, puzzle),
+      onInteract: () => _handlePuzzleInteract(scene, puzzle, interactable),
     });
 
     spawned.puzzles.push({ def: puzzle, interactable, solved: false });
@@ -152,8 +197,8 @@ function _handleHazardContact(scene, obstacle) {
     if (!_failureCounts.has(`success_${obstacle.id}`)) {
       _failureCounts.set(`success_${obstacle.id}`, true);
       scene.registry.set('dialogEvent', {
-        speaker: 'System',
-        text: obstacle.successMessage,
+        speaker: NARRATOR,
+        text: successLineFor(obstacle, check.matchedItem),
         choices: null, step: null,
       });
       _markSolved(scene, obstacle.id);
@@ -165,13 +210,16 @@ function _handleHazardContact(scene, obstacle) {
   const count = (_failureCounts.get(obstacle.id) || 0) + 1;
   _failureCounts.set(obstacle.id, count);
 
-  // Visual feedback — flash red
-  scene.cameras.main.flash(200, 255, 100, 100, false);
+  // A shimmer over the hazard itself, not a full-screen red flash. The
+  // Scorching Pavement sits on the natural route to the Workshop and the
+  // GPS, so a child walking that way got the whole screen flashed red
+  // over and over. This marks the thing that stopped them instead.
+  _shimmerHazard(scene, obstacle);
 
   // Show fail message on first contact
   if (count === 1) {
     scene.registry.set('dialogEvent', {
-      speaker: 'System',
+      speaker: NARRATOR,
       text: obstacle.failMessage,
       choices: null, step: null,
     });
@@ -200,7 +248,7 @@ function _handleGateInteract(scene, obstacle) {
 
   if (check.passed) {
     scene.registry.set('dialogEvent', {
-      speaker: 'System',
+      speaker: NARRATOR,
       text: obstacle.successMessage,
       choices: null, step: null,
     });
@@ -210,7 +258,7 @@ function _handleGateInteract(scene, obstacle) {
     _failureCounts.set(obstacle.id, count);
 
     scene.registry.set('dialogEvent', {
-      speaker: 'System',
+      speaker: NARRATOR,
       text: obstacle.failMessage,
       choices: null, step: null,
     });
@@ -232,34 +280,77 @@ function _handleGateInteract(scene, obstacle) {
 
 // ── Puzzle Interaction Handler ────────────────────────────────────────────────
 
-function _handlePuzzleInteract(scene, puzzle) {
+/**
+ * The companion a puzzle names as its teacher, if she is in this scene.
+ * @returns {{id: string, name: string}|null}
+ */
+export function puzzleTeacherHere(scene, puzzle) {
+  const id = puzzle?.teacher?.id;
+  if (!id) return null;
+  const here = scene?._companions?.find((c) => c.id === id);
+  return here ? { id, name: here.name || puzzle.teacher.name || id } : null;
+}
+
+function _handlePuzzleInteract(scene, puzzle, interactable = null) {
   const state = scene.registry.get('gameState') || {};
+
+  // Already solved. `spawnObstacles` skips solved puzzles on entry, but
+  // within a single visit the hotspot stayed live after a solve: pressing E
+  // again with a second fruit re-solved it, paid the reward a second time and
+  // ate the fruit. The solve removes the hotspot now; this guard covers a
+  // press that was already queued, and gives the child a sensible line.
+  if ((state.solvedObstacles || []).includes(puzzle.id)) {
+    scene.registry.set('dialogEvent', {
+      speaker: 'Zuzu',
+      text: puzzle.solvedMessage || 'Already done — nothing more to do here.',
+      choices: null, step: null,
+    });
+    return;
+  }
+
   const check = checkObstacleCondition(puzzle, state);
 
   if (check.passed) {
     scene.registry.set('dialogEvent', {
-      speaker: 'System',
-      text: puzzle.successMessage,
+      speaker: NARRATOR,
+      // The line for the thing he actually used, which also tells him
+      // that it WAS used: the bag just got lighter and nothing said so.
+      text: successLineFor(puzzle, check.matchedItem || puzzle.solveCondition?.item || null),
       choices: null, step: null,
     });
-    _markSolved(scene, puzzle.id);
-
-    // Grant rewards
-    if (puzzle.reward) {
-      const updated = { ...state };
-      if (puzzle.reward.xp) updated.reputation = (updated.reputation || 0) + (puzzle.reward.reputation || 0);
-      if (puzzle.reward.zuzubucks) updated.zuzubucks = (updated.zuzubucks || 0) + puzzle.reward.zuzubucks;
-      scene.registry.set('gameState', updated);
-
-      saveGame(updated);
+    _solvePuzzle(scene, puzzle, state, check.matchedItem || null);
+    if (puzzle.solvedIcon && interactable?.text?.setTexture) {
+      // The plant recovers in front of the child. Deleting the hotspot
+      // and leaving a dead plant on screen told them nothing happened
+      // (plan 2.4). The prompt and the caption still go.
+      const art = getArt(puzzle.solvedIcon);
+      if (art && scene.textures.exists(art.key)) {
+        interactable.text.setTexture(art.key);
+        interactable.text.setDisplaySize(art.width, art.height);
+      }
+      interactable.prompt?.destroy?.();
+      interactable.nameLabel?.destroy?.();
+      const at = scene._interactables?.indexOf(interactable);
+      if (at != null && at !== -1) scene._interactables.splice(at, 1);
+    } else {
+      // Spent: take the hotspot away so the prompt stops inviting a press.
+      scene.removeInteractable?.(interactable);
     }
   } else {
     const count = (_failureCounts.get(puzzle.id) || 0) + 1;
     _failureCounts.set(puzzle.id, count);
 
+    // A puzzle can name a teacher. When that companion is here, she is
+    // the one who explains what is wrong and what to fetch, in her words;
+    // when she is not, the notebook says it as before.
+    const teacher = puzzleTeacherHere(scene, puzzle);
+    const lines = teacher ? { ...puzzle, ...puzzle.teacher } : puzzle;
     scene.registry.set('dialogEvent', {
-      speaker: 'System',
-      text: puzzle.failMessage,
+      speaker: teacher ? teacher.name : NARRATOR,
+      // From the second try, say what to fetch and where. "You need
+      // something antimicrobial..." was all the Dirty Spring ever said,
+      // however many times a child came back to it.
+      text: (count >= (puzzle.hintAfter || 2) && lines.hintMessage) || lines.failMessage,
       choices: null, step: null,
     });
 
@@ -280,6 +371,103 @@ function _handlePuzzleInteract(scene, puzzle) {
 }
 
 // ── Solve Persistence ────────────────────────────────────────────────────────
+
+/**
+ * Solve a puzzle: record it, spend whatever solved it, and pay the reward —
+ * in ONE state write.
+ *
+ * This used to be two writes. `_markSolved` saved `solvedObstacles`, then the
+ * reward block rebuilt the state from the *pre-solve* copy captured at the top
+ * of the handler and saved that over the top, wiping `solvedObstacles` in
+ * memory and on disk. The puzzle therefore never persisted: every return to
+ * the scene re-spawned it and paid the reward again, so the wilted plant was a
+ * Zuzubucks tap a child could hold down.
+ *
+ * @returns {object} the state that was written
+ */
+function _solvePuzzle(scene, puzzle, state, matchedItem = null) {
+  const solved = new Set(state.solvedObstacles || []);
+  solved.add(puzzle.id);
+  const updated = { ...state, solvedObstacles: [...solved] };
+
+  // Spend the thing that solved it. Only for puzzles (`solveCondition`), not
+  // for obstacles you merely need to be carrying something to pass
+  // (`passCondition`) — sun balm is protection you keep, not a key you burn.
+  const cond = puzzle.solveCondition;
+  // One of them, the one that matched - not every germ-fighter he owns.
+  const spent = cond?.type === 'item' ? cond.item
+    : (cond?.type === 'itemAny' ? matchedItem : null);
+  if (spent) {
+    const inventory = [...(updated.inventory || [])];
+    const at = inventory.indexOf(spent);
+    if (at !== -1) {
+      inventory.splice(at, 1);
+      updated.inventory = inventory;
+    }
+  }
+
+  // Each reward field is guarded on itself. The old code tested `reward.xp`
+  // and then added `reward.reputation`, so a reward of `{ xp, zuzubucks }`
+  // added `undefined || 0` reputation and granted nothing for the xp.
+  //
+  // `reward.xp` has no home in the save (gameState carries `reputation` and
+  // `zuzubucks`; the xp counters belong to the physics and language systems).
+  // It is deliberately not granted here rather than being quietly mapped onto
+  // reputation — see the review reply in bikebrowser-handoff.
+  const reward = puzzle.reward || {};
+  if (reward.reputation) {
+    updated.reputation = (updated.reputation || 0) + reward.reputation;
+  }
+  if (reward.zuzubucks) {
+    updated.zuzubucks = (updated.zuzubucks || 0) + reward.zuzubucks;
+  }
+
+  scene.registry.set('gameState', updated);
+  saveGame(updated);
+  return updated;
+}
+
+/**
+ * A short warm pulse over the obstacle, replacing a camera-wide flash.
+ *
+ * @param {object} scene
+ * @param {{x?: number, y?: number, width?: number, height?: number}} obstacle
+ */
+/**
+ * The success line for the item the child actually used.
+ *
+ * Falls back to the obstacle's single `successMessage` when it has no
+ * per-item lines, so obstacles with one solution are unchanged.
+ *
+ * @param {{successMessage?: string, successMessageByItem?: object}} obstacle
+ * @param {string|null} itemId
+ */
+function successLineFor(obstacle, itemId) {
+  const byItem = obstacle?.successMessageByItem;
+  if (itemId && byItem && byItem[itemId]) return byItem[itemId];
+  return obstacle?.successMessage || '';
+}
+
+function _shimmerHazard(scene, obstacle) {
+  const cam = scene.cameras?.main;
+  if (!cam || !scene.add) return;
+
+  const x = Number.isFinite(obstacle?.x) ? obstacle.x : cam.scrollX + cam.width / 2;
+  const y = Number.isFinite(obstacle?.y) ? obstacle.y : cam.scrollY + cam.height / 2;
+  const w = Number.isFinite(obstacle?.width) ? obstacle.width : 120;
+  const h = Number.isFinite(obstacle?.height) ? obstacle.height : 80;
+
+  const pulse = scene.add.rectangle(x, y, w + 16, h + 16, 0xf97316, 0.42).setDepth(14);
+  scene.tweens?.add({
+    targets: pulse,
+    alpha: 0,
+    scaleX: 1.08,
+    scaleY: 1.08,
+    duration: 420,
+    ease: 'Quad.easeOut',
+    onComplete: () => pulse.destroy(),
+  });
+}
 
 function _markSolved(scene, obstacleId) {
   const state = scene.registry.get('gameState') || {};

@@ -60,7 +60,7 @@ const TEMPLATES = {
       },
       builder: {
         spokenLine: "There's a nail embedded in the tire tread. It penetrated through the outer tire and punctured the inner tube, causing all the air pressure to escape.",
-        captionLine: "Nail in the tread → punctured inner tube → air escaped.",
+        captionLine: "Nail in the tread, then punctured inner tube, then air escaped.",
         hintLine: "The inner tube holds the air. The outer tire protects it, but sharp objects can get through.",
         explanationLine: "The outer tire is tough rubber that grips the road. Inside it, the softer inner tube holds air under pressure. When the nail pierced both layers, the pressurized air escaped through the hole.",
         encouragementLine: "Solid diagnosis!",
@@ -91,14 +91,14 @@ const TEMPLATES = {
       },
       builder: {
         spokenLine: "A bicycle tire is a two-layer system. The outer tire — also called the casing — provides grip and protection. The inner tube is a sealed rubber chamber that holds compressed air. Punctures compromise the tube's seal, and air pressure differential forces the air out through the hole.",
-        captionLine: "Two-layer system: outer casing (grip + protection) → inner tube (sealed air chamber). Puncture breaks the seal.",
+        captionLine: "Two-layer system: outer casing (grip + protection), then inner tube (sealed air chamber). Puncture breaks the seal.",
         hintLine: "Air moves from high pressure inside the tube to low pressure outside — that's why it goes flat.",
         explanationLine: "The air inside the tube is at higher pressure than the atmosphere. Physics tells us gases flow from high to low pressure. A puncture creates a path for that flow.",
         encouragementLine: "You're thinking like an engineer!",
       },
       advanced: {
         spokenLine: "A bicycle tire is a pneumatic system. The outer casing provides structural integrity and road grip through its tread pattern and rubber compound. The inner tube, typically made of butyl rubber for its low gas permeability, maintains air pressure. Standard road tire pressure is 80 to 130 PSI — significantly above atmospheric pressure. A puncture creates a pressure differential path, and air escapes until equilibrium is reached.",
-        captionLine: "Pneumatic system: casing (structure + grip) → butyl tube (low gas permeability, 80-130 PSI). Puncture → pressure equalization → flat.",
+        captionLine: "Pneumatic system: casing (structure + grip), then butyl tube (low gas permeability, 80-130 PSI). Puncture, then pressure equalization, then flat.",
         hintLine: "Consider why tire pressure is measured in PSI and what that unit tells you about the forces involved.",
         explanationLine: "PSI means pounds per square inch — the force the compressed air exerts on every square inch of the tube's inner wall. At 100 PSI, that's significant force pushing outward, which is why a small hole can drain a tire quickly.",
         encouragementLine: "You're understanding the physics behind the mechanics!",
@@ -108,7 +108,7 @@ const TEMPLATES = {
     use_lever: {
       starter: {
         spokenLine: "Use the tire lever to pull the tire off!",
-        captionLine: "Use tire lever → pull tire off rim.",
+        captionLine: "Use tire lever, then pull tire off rim.",
         hintLine: "The tire lever helps you pry it off.",
         encouragementLine: "You got this!",
       },
@@ -120,7 +120,7 @@ const TEMPLATES = {
       },
       builder: {
         spokenLine: "Insert the tire lever between the tire bead and the rim. The lever gives you mechanical advantage to unseat the bead. Work your way around the rim until one side of the tire is free, then pull out the inner tube.",
-        captionLine: "Lever under bead → mechanical advantage → unseat bead → work around rim → free tube.",
+        captionLine: "Lever under bead, then mechanical advantage, then unseat bead, then work around rim, then free tube.",
         hintLine: "Mechanical advantage means the lever multiplies your force. A small push becomes enough to unseat a tight bead.",
         encouragementLine: "Great mechanical reasoning!",
       },
@@ -162,19 +162,19 @@ const TEMPLATES = {
     use_patch: {
       starter: {
         spokenLine: "Put the patch on the hole to fix it!",
-        captionLine: "Put patch on hole → fixed!",
+        captionLine: "Put the patch on the hole and it is fixed!",
         hintLine: "The patch covers the hole so air can't get out.",
         encouragementLine: "Almost done!",
       },
       guided: {
         spokenLine: "Use the patch kit to seal the hole in the inner tube. Clean the area first, then apply glue and press the patch firmly.",
-        captionLine: "Clean area → apply glue → press patch firmly → seal the hole.",
+        captionLine: "Clean area, then apply glue, then press patch firmly, then seal the hole.",
         hintLine: "The glue helps the patch bond to the rubber for an airtight seal.",
         encouragementLine: "Perfect patching!",
       },
       builder: {
         spokenLine: "Before applying the patch, rough up the area around the puncture with the sandpaper from the kit. This creates a better bonding surface. Apply a thin layer of vulcanizing cement, wait until it's tacky, then press the patch firmly and hold for 30 seconds.",
-        captionLine: "Sand area → apply vulcanizing cement → wait until tacky → press patch 30 seconds.",
+        captionLine: "Sand area, then apply vulcanizing cement, then wait until tacky, then press patch 30 seconds.",
         hintLine: "Vulcanizing cement chemically bonds the patch rubber to the tube rubber — it's not just glue.",
         encouragementLine: "Professional repair technique!",
       },
@@ -199,12 +199,12 @@ const TEMPLATES = {
       },
       builder: {
         spokenLine: "Excellent work! You've successfully diagnosed a puncture, removed the tire, patched the tube, and restored the tire to working condition. Mrs. Ramirez is impressed by your systematic approach.",
-        captionLine: "Diagnosis → removal → patch → restore. Systematic repair complete!",
+        captionLine: "Diagnosis, then removal, then patch, then restore. Systematic repair complete!",
         encouragementLine: "Your repair skills are really developing!",
       },
       advanced: {
         spokenLine: "Outstanding repair, Zuzu! You demonstrated the complete flat tire repair workflow: visual inspection, root cause identification, proper tool selection, tire removal technique, surface preparation, vulcanizing patch application, and reassembly. Mrs. Ramirez couldn't have gotten a better job at a bike shop.",
-        captionLine: "Complete workflow: inspect → diagnose → tool select → remove → prep → vulcanize → reassemble. Shop-quality repair!",
+        captionLine: "Complete workflow: inspect, then diagnose, then tool select, then remove, then prep, then vulcanize, then reassemble. Shop-quality repair!",
         encouragementLine: "You're operating at professional mechanic level!",
       },
     },

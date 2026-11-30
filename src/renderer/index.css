@@ -158,3 +158,29 @@ body {
     transform: translateY(0) scale(1);
   }
 }
+
+/* Game toasts ("Collected: ...", heat warnings).
+ *
+ * Only WHERE they sit lives here. How they look and how long they
+ * last is game/ui/toastStyle.js and game/GameToast.jsx - and it is
+ * deliberately not a CSS animation: .bb-reduced-motion * ends every
+ * animation at once, which showed the toast for no time at all. */
+.game-toast-stack {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 11rem;
+  z-index: 25;
+}
+
+/* A short landscape screen (a phone on its side, a 1024x486 window):
+ * 11rem up from the bottom is the middle of the play area, right above
+ * the d-pad. Up to the top centre instead, under the scene heading. */
+@media (max-height: 500px) {
+  .game-toast-stack {
+    bottom: auto;
+    top: 3.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+  }
+}

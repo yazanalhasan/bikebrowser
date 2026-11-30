@@ -289,7 +289,7 @@ export default class LayoutEditorOverlayScene extends Phaser.Scene {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `HTTP ${res.status}`);
       }
-      this._flashSaveBtn('Saved ✓', true);
+      this._flashSaveBtn('Saved', true);
       // Update Phaser cache so a scene restart sees the saved positions.
       this.cache.json.add(this._cfg.layoutAssetKey, JSON.parse(JSON.stringify(this._workingCopy)));
       // Restart underlying scene so it re-reads the layout from cache.

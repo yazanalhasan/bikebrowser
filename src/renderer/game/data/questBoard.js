@@ -23,6 +23,12 @@
  */
 
 import QUESTS from './quests.js';
+import {
+  HELD_BACK_QUESTS,
+  COMING_LATER_QUESTS,
+  COMING_LATER_LABEL,
+  isQuestStartable,
+} from './questAvailability.js';
 
 const CAPSTONE_QUEST_ID = 'bio_battery_integration';
 
@@ -58,7 +64,7 @@ const QUEST_TREE = [
     prerequisites: ['flat_tire_repair'],
     unlocks: ['desert_survival', 'medicine_balance', 'toxic_knowledge'],
     systemsUsed: ['ecology', 'foraging', 'crafting'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'food_chain_tracker',
@@ -66,7 +72,7 @@ const QUEST_TREE = [
     prerequisites: ['chain_repair'],
     unlocks: ['the_living_fluid', 'invisible_map', 'extract_dna'],
     systemsUsed: ['ecology'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'desert_infection',
@@ -74,7 +80,7 @@ const QUEST_TREE = [
     prerequisites: ['flat_tire_repair'],
     unlocks: ['toxic_knowledge'],
     systemsUsed: ['ecology', 'chemistry'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'bridge_collapse',
@@ -110,7 +116,7 @@ const QUEST_TREE = [
     prerequisites: ['desert_healer'],
     unlocks: ['medicine_balance', 'extract_dna'],
     systemsUsed: ['ecology', 'foraging', 'crafting', 'playerStats'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'medicine_balance',
@@ -118,7 +124,7 @@ const QUEST_TREE = [
     prerequisites: ['desert_healer'],
     unlocks: ['toxic_knowledge'],
     systemsUsed: ['crafting', 'pharmacology', 'playerStats'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'the_living_fluid',
@@ -134,7 +140,7 @@ const QUEST_TREE = [
     prerequisites: ['desert_healer'],
     unlocks: ['engineer_bacteria'],
     systemsUsed: ['pharmacology', 'crafting'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'invisible_map',
@@ -190,7 +196,7 @@ const QUEST_TREE = [
     prerequisites: ['food_chain_tracker'],
     unlocks: ['understand_expression'],
     systemsUsed: ['biology', 'chemistry'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'understand_expression',
@@ -198,7 +204,7 @@ const QUEST_TREE = [
     prerequisites: ['extract_dna'],
     unlocks: ['engineer_bacteria'],
     systemsUsed: ['biology'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'engineer_bacteria',
@@ -206,7 +212,7 @@ const QUEST_TREE = [
     prerequisites: ['understand_expression'],
     unlocks: ['bio_battery_integration'],
     systemsUsed: ['biology', 'genetics', 'chemistry'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'bio_battery_integration',
@@ -214,9 +220,21 @@ const QUEST_TREE = [
     prerequisites: ['engineer_bacteria'],
     unlocks: [],  // capstone quest — unlocks locked content
     systemsUsed: ['biology', 'chemistry', 'battery', 'engineering'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
 ];
+
+// ── Quests that cannot be played yet ─────────────────────────────────────────
+//
+// The lists live in data/questAvailability.js. A held-back quest is not
+// shown at all; a coming-later quest is shown as locked with its label.
+// Neither is offered, handed out or announced. A save that is already on
+// one, or has finished it, still shows it.
+export { HELD_BACK_QUESTS, COMING_LATER_QUESTS, COMING_LATER_LABEL };
+
+function isHeldBack(questId, completedIds, activeId) {
+  return HELD_BACK_QUESTS.has(questId) && !completedIds.has(questId) && questId !== activeId;
+}
 
 // ── Locked Content (unlocked by capstone quests) ─────────────────────────────
 
@@ -251,11 +269,25 @@ export function getQuestBoard(state) {
   const completed = [];
   const available = [];
   const upcoming = [];
+  const comingLater = [];
   let active = null;
 
   for (const entry of QUEST_TREE) {
     const quest = QUESTS[entry.id];
     if (!quest) continue;
+    if (isHeldBack(entry.id, completedIds, activeId)) continue;
+    if (COMING_LATER_QUESTS.has(entry.id) && !completedIds.has(entry.id) && entry.id !== activeId) {
+      comingLater.push({
+        id: entry.id,
+        title: quest.title,
+        tier: entry.tier,
+        track: entry.track,
+        type: entry.type,
+        hint: COMING_LATER_LABEL,
+        status: 'coming_later',
+      });
+      continue;
+    }
 
     const prereqsMet = entry.prerequisites.every((p) => completedIds.has(p));
 
@@ -348,6 +380,7 @@ export function getQuestBoard(state) {
     active,
     completed,
     upcoming: upcoming.slice(0, 8),
+    comingLater,
     unlocked: contentSlots.filter((slot) => slot.status === 'unlocked'),
     locked: contentSlots.filter((slot) => slot.status === 'locked'),
     capstone: {
@@ -455,15 +488,30 @@ export function getQuestUnlocks(questId) {
   return entry?.unlocks || [];
 }
 
-/** Get the next available quest for an NPC. */
-export function getNextQuestForNPC(npcId, state) {
+/**
+ * Get the next available quest for an NPC.
+ *
+ * By default an NPC offers nothing while any quest is running. Pass
+ * `{ ignoreActive: true }` to ask the different question "what would you
+ * offer if I were free?" — which is what the switch/park flow needs. Without
+ * it, an NPC holding the only remaining main quest answered "nothing new"
+ * forever as soon as the child had accepted a side quest from someone else,
+ * and the switch path could never fire.
+ *
+ * @param {string} npcId
+ * @param {object} state
+ * @param {{ ignoreActive?: boolean }} [options]
+ */
+export function getNextQuestForNPC(npcId, state, options = {}) {
   const completedIds = new Set(state?.completedQuests || []);
   const activeId = state?.activeQuest?.id || null;
-  if (activeId) return null;
+  if (activeId && !options.ignoreActive) return null;
 
   for (const entry of QUEST_TREE) {
     if ((entry.giver || QUESTS[entry.id]?.giver) !== npcId) continue;
     if (completedIds.has(entry.id)) continue;
+    if (entry.id === activeId) continue; // already on it
+    if (!isQuestStartable(entry.id)) continue; // cannot be finished yet
     const prereqsMet = entry.prerequisites.every((p) => completedIds.has(p));
     if (prereqsMet) return entry.id;
   }
@@ -503,6 +551,7 @@ export function getNewlyUnlocked(completedQuestId, state) {
     .map((id) => {
       const unlocked = QUEST_TREE.find((q) => q.id === id);
       if (!unlocked) return null;
+      if (!isQuestStartable(id)) return null; // cannot be finished yet
       // Check if this quest's prerequisites are now all met
       const prereqsMet = unlocked.prerequisites.every((p) => completedIds.has(p));
       if (!prereqsMet) return null;
