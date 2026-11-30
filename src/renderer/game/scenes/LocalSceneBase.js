@@ -66,7 +66,7 @@ import { hudReservedRects } from '../ui/safeZones.js';
 import { relativeDelta } from '../systems/tweenDelta.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import {
-  ATMOSPHERE, applyGrade, enableLighting, lightObject, lightScene,
+  ATMOSPHERE, applyGrade, enableLighting, lightObject, lightScene, watchFrameTime,
 } from '../systems/atmosphere.js';
 
 // Default world size for local scenes (viewport-scale, not overworld-scale)
@@ -467,7 +467,11 @@ export default class LocalSceneBase extends Phaser.Scene {
     this.events.once('shutdown', () => {
       this.scale.off('resize', this._fitLocalCamera, this);
     });
+    this._atmosphereGrade = null;
     applyGrade(this, atmosphere?.grade);
+    // Lights and the grade come off by themselves if this device
+    // cannot keep up with them (see systems/atmosphere.js).
+    watchFrameTime(this);
     this.cameras.main.fadeIn(350, 0, 0, 0);
 
     // --- Input ---

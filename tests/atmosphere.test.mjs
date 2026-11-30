@@ -7,8 +7,9 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
-  ATMOSPHERE, MAX_SCENE_LIGHTS, addLamp, addWaterGlints, applyGrade, canLight,
-  enableLighting, lightObject, lightScene, sparkleBurst, takesLight,
+  ATMOSPHERE, FRAME_WATCH, LOW_FX_KEY, MAX_SCENE_LIGHTS, addLamp, addWaterGlints, applyGrade,
+  canLight, dropAtmosphere, enableLighting, lightObject, lightScene, lowFx, makeFrameWatch,
+  sparkleBurst, takesLight, watchFrameTime,
 } from '../src/renderer/game/systems/atmosphere.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -171,4 +172,105 @@ test('the scenes are wired: lighting before the world is built, lamps in the min
   const layout = JSON.parse(read('public/layouts/copper-mine.layout.json'));
   const lanterns = (layout.objects || layout).lanterns;
   assert.ok(lanterns.length <= MAX_SCENE_LIGHTS, `${lanterns.length} lanterns, ${MAX_SCENE_LIGHTS} lights at most`);
+});
+
+// ---- The low-effects switch (review of ea3a8bf) ----
+
+function registry() {
+  const m = new Map();
+  return { get: (k) => m.get(k), set: (k, v) => { m.set(k, v); } };
+}
+
+test('a slow device loses its lights: a window of frames over the limit says so, once', () => {
+  const watch = makeFrameWatch();
+  let fired = 0;
+  // 49 ms a frame is the software-rendered mine.
+  for (let i = 0; i < 400; i += 1) if (watch(49)) fired += 1;
+  assert.equal(fired, 1);
+});
+
+test('a device that keeps up keeps its lights, and a single hitch does not count', () => {
+  const watch = makeFrameWatch();
+  let fired = 0;
+  for (let i = 0; i < 2000; i += 1) {
+    if (watch(i === 700 ? 4000 : 16.7)) fired += 1;
+  }
+  assert.equal(fired, 0);
+  // The warm-up is not judged: slow frames while the room loads are ignored.
+  const warm = makeFrameWatch();
+  let early = 0;
+  for (let i = 0; i < 12; i += 1) if (warm(100)) early += 1;
+  for (let i = 0; i < 500; i += 1) if (warm(16.7)) early += 1;
+  assert.equal(early, 0);
+  assert.equal(FRAME_WATCH.limitMs, 20);
+});
+
+test('once lights are dropped, no scene puts them back on', () => {
+  const scene = fakeScene();
+  scene.registry = registry();
+  assert.equal(canLight(scene), true);
+  scene.registry.set(LOW_FX_KEY, true);
+  assert.equal(lowFx(scene), true);
+  assert.equal(canLight(scene), false);
+  assert.equal(enableLighting(scene, 0xb4a698), false);
+  assert.equal(addLamp(scene, 1, 1), null);
+  assert.equal(applyGrade(scene, { saturate: 0.1 }), null);
+});
+
+test('?lowfx in the address turns lights off from the start', () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  Object.defineProperty(globalThis, 'location', { value: { search: '?lowfx' }, configurable: true });
+  try {
+    assert.equal(canLight(fakeScene()), false);
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'location', had); else delete globalThis.location;
+  }
+  assert.equal(canLight(fakeScene()), true);
+});
+
+test('dropping takes the light off every picture, turns the lights off and removes the grade', () => {
+  const scene = fakeScene();
+  scene.registry = registry();
+  scene.lights.disable = function disable() { this.enabled = false; return this; };
+  const removed = [];
+  scene.cameras = { main: { filters: { internal: {
+    addColorMatrix: () => ({ colorMatrix: { saturate() {}, brightness() {} } }),
+    remove: (f, destroy) => removed.push([f, destroy]),
+  } } } };
+  const a = fakeObject('Image');
+  const b = fakeObject('Sprite');
+  scene.children.list.push(a, { type: 'Container', list: [b] });
+  enableLighting(scene, 0xb4a698);
+  lightScene(scene);
+  const grade = applyGrade(scene, { saturate: 0.1 });
+  assert.equal(a.lit && b.lit, true);
+
+  const handlers = {};
+  scene.events = {
+    on: (k, fn) => { handlers[k] = fn; },
+    off: (k) => { delete handlers[k]; },
+    once: () => {},
+  };
+  scene.scene = { key: 'CopperMineScene' };
+  const info = console.info;
+  console.info = () => {};
+  try {
+    watchFrameTime(scene);
+    for (let i = 0; i < 400 && handlers.update; i += 1) handlers.update(0, 49);
+  } finally {
+    console.info = info;
+  }
+  assert.equal(handlers.update, undefined, 'the watch stops once it has acted');
+  assert.equal(a.lit, false);
+  assert.equal(b.lit, false);
+  assert.equal(scene.lights.enabled, false);
+  assert.deepEqual(removed, [[grade, true]]);
+  assert.equal(scene.registry.get(LOW_FX_KEY), true);
+  assert.equal(dropAtmosphere(null), false);
+});
+
+test('a scene with no lights and no grade is not watched', () => {
+  assert.equal(watchFrameTime({ events: { on() { throw new Error('watched'); } } }), null);
+  const base = read('src/renderer/game/scenes/LocalSceneBase.js');
+  assert.match(base, /watchFrameTime\(this\);/);
 });

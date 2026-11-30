@@ -2,9 +2,22 @@
  * Lighting and atmosphere (Phaser 4, WebGL only).
  *
  * Everything here is optional dressing over finished art. On a Canvas
- * renderer, or if a call is missing, each helper returns null and the
- * scene looks the way it did before; nothing in the game may depend on
- * a light or a filter being there.
+ * renderer, with the low-effects switch on, or if a call is missing,
+ * the lights, lamps and colour grade return null and the scene looks
+ * the way it did before; nothing in the game may depend on a light or
+ * a filter being there. The water glints and the pickup sparkles are
+ * plain painted sprites, not lights, so they draw on every renderer.
+ *
+ * The low-effects switch. Lights are not free: on a software renderer
+ * the Copper Mine at 1280x720 went from about 17 ms a frame to about
+ * 49 ms with its five lanterns. So lights turn themselves off:
+ *   - `?lowfx` in the address turns them off from the start;
+ *   - a lit scene watches its own frame time, and if the average over
+ *     `FRAME_WATCH.frames` frames stays above `FRAME_WATCH.limitMs` the
+ *     lights and the grade are taken off there and then, and stay off
+ *     for the rest of the visit to the game.
+ * A screen that is itself held to 30 frames a second also trips this.
+ * That is the safe side: the game looks as it did before P3.
  *
  * Rules this file keeps (overnight brief, P3):
  *   - Lights are Phaser 4 lights with an explicit z, on objects that
@@ -51,10 +64,99 @@ export const ATMOSPHERE = Object.freeze({
   LakeEdgeScene: Object.freeze({ grade: Object.freeze({ saturate: 0.1, brightness: 1.02 }) }),
 });
 
+/** When a lit scene gives its lights up (see the top of this file). */
+export const FRAME_WATCH = Object.freeze({ limitMs: 20, frames: 120, warmupMs: 1500, hitchMs: 250 });
+
+/** Registry key: true once lights were turned off for being too slow. */
+export const LOW_FX_KEY = 'lowFx';
+
+/** True when lights and grades are switched off (address or frame time). */
+export function lowFx(scene) {
+  if (scene?.registry?.get?.(LOW_FX_KEY)) return true;
+  try {
+    const search = globalThis.location?.search;
+    return Boolean(search && new URLSearchParams(search).has('lowfx'));
+  } catch {
+    return false;
+  }
+}
+
 /** True when this scene can draw lights and filters at all. */
 export function canLight(scene) {
   const renderer = scene?.sys?.game?.renderer;
-  return Boolean(renderer && renderer.type === WEBGL && scene.lights);
+  return Boolean(renderer && renderer.type === WEBGL && scene.lights) && !lowFx(scene);
+}
+
+/**
+ * A frame-time judge with no Phaser in it. Feed it each frame's
+ * milliseconds; it answers true once, when a whole window of frames
+ * after the warm-up averaged over the limit. Long hitches (a tab that
+ * was hidden, a load) are not counted.
+ */
+export function makeFrameWatch(opts = {}) {
+  const { limitMs, frames, warmupMs, hitchMs } = { ...FRAME_WATCH, ...opts };
+  let elapsed = 0;
+  let sum = 0;
+  let n = 0;
+  let done = false;
+  return (delta) => {
+    if (done || !(delta > 0) || delta > hitchMs) return false;
+    elapsed += delta;
+    if (elapsed < warmupMs) return false;
+    sum += delta;
+    n += 1;
+    if (n < frames) return false;
+    const mean = sum / n;
+    sum = 0;
+    n = 0;
+    if (mean <= limitMs) return false;
+    done = true;
+    return true;
+  };
+}
+
+/**
+ * Take this scene's lights and grade off, now, and remember it so the
+ * next scene does not put them on. The art is then drawn as painted.
+ */
+export function dropAtmosphere(scene) {
+  scene?.registry?.set?.(LOW_FX_KEY, true);
+  if (!scene) return false;
+  const walk = (list) => {
+    for (const obj of list || []) {
+      if (obj.type === 'Container' && Array.isArray(obj.list)) walk(obj.list);
+      else if (typeof obj.setLighting === 'function') obj.setLighting(false);
+    }
+  };
+  if (scene._atmosphereLit) {
+    walk(scene.children?.list);
+    scene.lights?.disable?.();
+    scene._atmosphereLit = false;
+  }
+  if (scene._atmosphereGrade) {
+    scene.cameras?.main?.filters?.internal?.remove?.(scene._atmosphereGrade, true);
+    scene._atmosphereGrade = null;
+  }
+  return true;
+}
+
+/**
+ * Watch a scene that has lights or a grade, and drop them if it runs
+ * slow. Does nothing for a scene with neither.
+ */
+export function watchFrameTime(scene, opts) {
+  if (!scene?._atmosphereLit && !scene?._atmosphereGrade) return null;
+  const tooSlow = makeFrameWatch(opts);
+  const onUpdate = (_time, delta) => {
+    if (!tooSlow(delta)) return;
+    scene.events.off('update', onUpdate);
+    dropAtmosphere(scene);
+    // eslint-disable-next-line no-console
+    console.info(`[${scene.scene?.key}] lights off: frames were averaging over ${(opts?.limitMs ?? FRAME_WATCH.limitMs)} ms`);
+  };
+  scene.events.on('update', onUpdate);
+  scene.events.once('shutdown', () => scene.events.off('update', onUpdate));
+  return onUpdate;
 }
 
 /** Should this object take light? Pictures yes; text, shapes and the sky no. */
@@ -137,6 +239,7 @@ export function applyGrade(scene, grade) {
   const list = scene.cameras?.main?.filters?.internal;
   if (!list || typeof list.addColorMatrix !== 'function') return null;
   const filter = list.addColorMatrix();
+  scene._atmosphereGrade = filter;
   const matrix = filter.colorMatrix;
   if (!matrix) return filter;
   if (typeof grade.saturate === 'number') matrix.saturate(grade.saturate, true);
