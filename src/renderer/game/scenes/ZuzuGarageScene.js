@@ -38,6 +38,7 @@ import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { addLamp } from '../systems/atmosphere.js';
+import { mountShowcase } from '../systems/driveTrainRig.js';
 
 /** Where along the top wall the painted string of bulbs gives light (fractions of the room's width). */
 const GARAGE_STRING_LIGHTS = Object.freeze([0.14, 0.38, 0.62, 0.86]);
@@ -771,7 +772,21 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     // Bike
     {
       const o = this.layout.bike_glyph;
-      this.addProp(ART.zuzu_bike, o.x, o.y + 40, { depth: 3 });
+      const rackBike = this.addProp(ART.zuzu_bike, o.x, o.y + 40, { depth: 3 });
+      // The showcase (overnight plan, step 3): the same bike on the
+      // orange rear-wheel lift stand, with pedals that turn the chain
+      // and the chain that spins the raised wheel. It mounts only when
+      // it is asked for (`?showcase`) AND all of its art is loaded.
+      // None of that art exists yet, so today this is null and the rack
+      // bike above is what a child sees. No stand-in is drawn.
+      this._showcase = mountShowcase(this, { x: o.x, floorY: o.y + 40, depth: 3 });
+      if (this._showcase) {
+        rackBike?.setVisible(false);
+        // A warm key light from the top left, on the bike and stand.
+        [this._showcase.stand, this._showcase.bike, ...Object.values(this._showcase.parts)]
+          .forEach((part) => part.setLighting?.(Boolean(this._atmosphereLit)));
+        addLamp(this, o.x - 70, o.y - 50, { color: 0xffd9a0, radius: 170, intensity: 0.5, z: 90 });
+      }
     }
     // Glow
     const bikeGlow = this.add.graphics();
@@ -808,6 +823,9 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       promptOffset: 52,
       radius: 80,
       onInteract: () => {
+        // On the stand, a tap turns the pedals twice: the chain runs
+        // and the raised wheel spins, then coasts.
+        this._showcase?.pedal(2, 1200);
         const s = this.registry.get('gameState');
         const upgrades = s?.upgrades || [];
         const bikeStatus = upgrades.length > 0
