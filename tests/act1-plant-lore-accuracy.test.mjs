@@ -46,12 +46,13 @@ test('no copy of the old claims is left anywhere under src', () => {
   assert.deepEqual(hits, []);
 });
 
-test('ephedra is Mormon tea with little or no ephedrine, in both places a child reads it', () => {
+test('ephedra is Mormon tea with little or no ephedrine, in both places a child reads it', async () => {
   const effects = read('src/renderer/game/data/plantEffects.js');
   assert.ok(effects.includes('A traditional desert tea plant. Its chemistry is not the same as Asian ephedra.'));
   assert.ok(effects.includes('North American Mormon tea has been used as a traditional beverage.'));
   assert.ok(effects.includes('Tests of the American plants find little or no ephedrine.'));
-  const forage = read('src/renderer/game/data/foragePlants.js');
+  // The value, not the source: the sentence may be split across lines there.
+  const forage = (await import('../src/renderer/game/data/foragePlants.js')).FORAGE_PLANTS.ephedra.desc;
   assert.ok(forage.includes('Ephedra, also called Mormon tea.'));
   assert.ok(forage.includes('North American Mormon tea has little or none of that compound.'));
 });
