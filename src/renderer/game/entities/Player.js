@@ -74,7 +74,7 @@ export default class Player {
 
     // Name label, just under the feet — the same relationship `Npc.js`
     // uses (FEET_OFFSET + 10). At +42 it floated clear of the sprite and
-    // landed on other labels, Lina's among them.
+    // landed on other labels, Jamilla's among them.
     this.label = scene.add.text(x, y + this._labelOffset, 'Zuzu', {
       fontSize: '13px',
       fontFamily: 'sans-serif',

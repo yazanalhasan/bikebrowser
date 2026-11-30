@@ -1,10 +1,16 @@
 /**
- * Companions — friends who travel with the player.
+ * Companions — the people who travel with the player.
+ *
+ * Jamilla is Zuzu's older sister (family brief approved by the owner,
+ * 2026-11-29). They are a mixed Levantine family, separate from Mariam's
+ * household; parents stay off-screen and there is no last name or age.
+ * She is also the kid biologist of Act 1: the quests she gives are in
+ * `data/quests.js` (`giver: 'jamilla'`), not here.
  *
  * Canonical data for `systems/companionSystem.js`. Adding a companion is a
  * row here plus their character sheets in the art registry; no code change.
  *
- * Cultural scope. Lina only ever repeats a word Mariam has already taught,
+ * Cultural scope. Jamilla only ever repeats a word Mariam has already taught,
  * and Act 1 teaches Modern Standard Arabic (owner decision, 2026-11-26).
  * Her word lines therefore carry a `{term}` placeholder that is filled from
  * the canonical `ar_*` row in `./languages.js` — no word is spelled out
@@ -12,25 +18,27 @@
  * colloquial forms this file used to hard-code (mar7aba / mayy / salli7)
  * were not owner-authorised and have been removed.
  *
- * Her greeting is English. The Southwest Spanish brief is NOT approved, so
- * there is no Spanish here; adding Spanish, new Arabic, or Indigenous or
- * religious content needs owner sign-off first. Lina never introduces a
- * word Mariam or Mrs. Ramirez has not already taught.
+ * Her greeting is English. She has no Spanish (the approved street-words
+ * addendum leaves open whether she may ever repeat one); adding Spanish,
+ * new Arabic, or Indigenous or religious content needs owner sign-off
+ * first. Jamilla never introduces a word Mariam has not already taught.
+ * Her four lines are the approved sister wording, word for word.
  */
 
 import { getVocabItem } from './languages.js';
 
 export const COMPANIONS = {
-  lina: {
-    id: 'lina',
-    name: 'Lina',
-    walkSheet: 'lina_walk',
-    idleSheet: 'lina_idle',
+  jamilla: {
+    id: 'jamilla',
+    name: 'Jamilla',
+    walkSheet: 'jamilla_walk',
+    idleSheet: 'jamilla_idle',
     /**
-     * Scenes Lina appears in: the neighborhood and the desert, per the
-     * brief ("she can appear beside him in neighborhood and desert
-     * scenes"). She is absent from interiors and instrument rigs, where a
-     * follower would just crowd the apparatus.
+     * Scenes Jamilla appears in: the neighborhood, the desert and the
+     * lake. She is absent from the instrument rigs (UTM, thermal), where a
+     * follower would just crowd the apparatus. The family garage is
+     * allowed by the quest brief for when the bench ships; she is not
+     * mounted there yet.
      */
     scenes: [
       'StreetBlockScene',
@@ -39,6 +47,8 @@ export const COMPANIONS = {
       'DesertTrailScene',
       'DesertForagingScene',
       'DryWashScene',
+      // She leads the Dirty Spring puzzle here (owner default, 2026-11-29).
+      'LakeEdgeScene',
     ],
     /**
      * Where Zuzu meets her. She is on the street from the first time he
@@ -49,28 +59,28 @@ export const COMPANIONS = {
     meetScene: 'StreetBlockScene',
     /**
      * Short lines for when Zuzu talks to her. `requiresCard` gates a line
-     * on Mariam having taught that term first, so Lina never gets there
+     * on Mariam having taught that term first, so Jamilla never gets there
      * ahead of the mentor.
      */
     lines: [
       {
-        id: 'lina_greet',
-        text: 'Come on, Zuzu! Let’s go see what’s down the street.',
+        id: 'jamilla_greet',
+        text: 'Come on, Zuzu. I’ll go with you — let’s see what’s down the street.',
       },
       {
-        id: 'lina_hello',
+        id: 'jamilla_hello',
         requiresCard: 'ar_hello',
-        text: '{term}! That’s the one Mariam taught us. Did I say it right?',
+        text: '{term}! That’s the one Mariam taught us. You try it too.',
       },
       {
-        id: 'lina_water',
+        id: 'jamilla_water',
         requiresCard: 'ar_water',
-        text: '{term}. That’s the word for water. Take some before we ride — it’s hot out here.',
+        text: '{term}. That’s the word for water. Take some before we ride — it’s hot out here, and I’m not letting you forget.',
       },
       {
-        id: 'lina_repair',
+        id: 'jamilla_repair',
         requiresCard: 'ar_fix',
-        text: '{term}! You fixed it. Mariam’s word for making something work again.',
+        text: '{term}! You fixed it. That’s Mariam’s word for making something work again. I knew you could.',
       },
     ],
   },
@@ -115,7 +125,7 @@ function resolveLineTerm(line) {
 }
 
 /**
- * Pick Lina's next line: prefer a word she has seen Mariam teach (so she is
+ * Pick Jamilla's next line: prefer a word she has seen Mariam teach (so she is
  * practising, not introducing), else her plain greeting.
  */
 export function pickCompanionLine(companion, state) {

@@ -179,18 +179,15 @@ const QUESTS = {
     id: 'desert_healer',
     title: 'Desert Healer',
     description:
-      'Mrs. Ramirez scraped her arm fixing her bike. ' +
-      'Learn about desert plants that can help with wounds!',
-    giver: 'mrs_ramirez',
+      'Mrs. Ramirez scraped her arm fixing her bike. Jamilla knows which desert plants can help. Go with her and make a healing salve!',
+    giver: 'jamilla',
     category: 'ecology',
     steps: [
       {
         id: 'talk_healer',
         type: 'dialogue',
         text:
-          'Ouch! I scraped my arm on a spoke while adjusting the wheel. ' +
-          'Zuzu, I heard creosote bushes have healing properties. ' +
-          'Could you find some nearby?',
+          'Zuzu, Mrs. Ramirez scraped her arm on a spoke. I know a plant that can help: creosote. Come on, let\'s find a bush and pick some leaves.',
       },
       {
         id: 'find_creosote',
@@ -203,14 +200,13 @@ const QUESTS = {
         id: 'learn_creosote',
         type: 'dialogue',
         text:
-          'Creosote is one of the oldest plants in the desert — some bushes are thousands of years old!' +
-          'The resin in the leaves fights inflammation and infection. ' +
-          'But be careful: too much can be hard on the liver.',
+          'Smell that? That\'s creosote. Some of these bushes are thousands of years old! The sticky resin on the leaves fights swelling and germs. Here\'s the rule, though: a little, never a lot. Too much is hard on the liver.',
       },
       {
         id: 'find_agave',
         type: 'forage',
-        text: 'Now find some agave fiber to make a proper bandage.',
+        text:
+          'Now we need agave fiber to make a proper bandage.',
         requiredItem: 'agave_fiber',
         hint: 'Agave plants grow in drier areas. Their fibers make strong bandages.',
       },
@@ -224,8 +220,10 @@ const QUESTS = {
       {
         id: 'use_salve',
         type: 'use_item',
-        // Needs the patient present: the salve goes on Mrs. Ramirez's arm.
-        requiresGiver: true,
+        // The patient, not the quest giver: Jamilla gives and teaches this
+        // quest, but the treatment goes on Mrs. Ramirez, so she is the one
+        // who has to be standing there.
+        requiresNpc: 'mrs_ramirez',
         text: 'Apply the healing salve to help Mrs. Ramirez\'s arm.',
         requiredItem: 'healing_salve',
         hint: 'Use the salve you just crafted.',
@@ -243,11 +241,10 @@ const QUESTS = {
       {
         id: 'complete_healer',
         type: 'complete',
+        // Finished at the patient's side.
+        requiresNpc: 'mrs_ramirez',
         text:
-          'Mrs. Ramirez\'s arm feels much better!\n\n' +
-          '"You\'re not just a bike mechanic — you\'re a desert healer too! ' +
-          'Here, take some Zuzubucks for your help."\n\n' +
-          'You learned: Creosote healing (with caution!)',
+          'Mrs. Ramirez\'s arm feels much better!\n\n"Thank you, both of you. Here, take some Zuzubucks for your help."\n\nJamilla grins: "You\'re not just a bike mechanic, Zuzu. You\'re a desert healer too."\n\nYou learned: Creosote healing (with caution!)',
       },
     ],
     reward: {
@@ -263,18 +260,15 @@ const QUESTS = {
     id: 'food_chain_tracker',
     title: 'Follow the Food Chain',
     description:
-      'Mr. Chen wants to understand the desert ecosystem near his house. ' +
-      'Track the connections between plants, prey, and predators!',
-    giver: 'mr_chen',
+      'Jamilla has been watching the animals near the street. Track the connections between plants, prey, and predators with her!',
+    giver: 'jamilla',
     category: 'ecology',
     steps: [
       {
         id: 'talk_tracker',
         type: 'dialogue',
         text:
-          'Zuzu! I\'ve been noticing animals in the neighborhood. ' +
-          'There must be a food chain connecting them to the plants. ' +
-          'Can you help me figure it out? Start by finding mesquite trees.',
+          'Zuzu, have you noticed all the animals around here? They\'re connected to the plants, like links in a chain. Help me work it out. First we need to find a mesquite tree.',
       },
       {
         id: 'find_mesquite',
@@ -287,9 +281,7 @@ const QUESTS = {
         id: 'learn_mesquite_ecology',
         type: 'dialogue',
         text:
-          'Mesquite pods are a food source for javelinas, rabbits, and quail.' +
-          'Where herbivores gather, predators follow. ' +
-          'This is the desert food web in action!',
+          'Mesquite pods feed javelinas, rabbits, and quail. And where the plant-eaters gather, the hunters follow. That\'s the desert food web, right in front of us.',
       },
       {
         id: 'observe_prey',
@@ -302,9 +294,7 @@ const QUESTS = {
         id: 'learn_predator',
         type: 'dialogue',
         text:
-          'Javelinas are prey for coyotes. In the desert, every animal is part of a chain:' +
-          'plants feed herbivores, herbivores feed predators. ' +
-          'Remove one link and the whole system changes.',
+          'Javelinas are prey for coyotes. Every animal out here is a link: plants feed the plant-eaters, and the plant-eaters feed the predators. Take one link away and the whole chain changes.',
       },
       {
         id: 'quiz_chain',
@@ -327,10 +317,7 @@ const QUESTS = {
         id: 'complete_tracker',
         type: 'complete',
         text:
-          'Mr. Chen is impressed with your ecology knowledge!\n\n' +
-          '"You followed the food chain from plant to predator. ' +
-          'That\'s real science! Here — you\'ve earned this."\n\n' +
-          'You learned: Desert food web tracking',
+          'Jamilla is impressed with how you tracked it!\n\n"You followed the food chain from plant to predator. That\'s real science. Here, you\'ve earned this."\n\nYou learned: Desert food web tracking',
       },
     ],
     reward: {
@@ -347,16 +334,14 @@ const QUESTS = {
     description:
       'Learn how to find water and energy from desert plants — ' +
       'essential knowledge for any desert adventurer!',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'ecology',
     steps: [
       {
         id: 'talk_survival',
         type: 'dialogue',
         text:
-          'Zuzu, the desert is beautiful but dangerous. ' +
-          'Do you know how to find water and food from plants? ' +
-          'Let me teach you the basics!',
+          'Zuzu, the desert is beautiful, but it can be dangerous. Do you know how to get water and food from plants out here? Stick with me and I\'ll show you the basics.',
       },
       {
         id: 'find_prickly_pear',
@@ -369,9 +354,7 @@ const QUESTS = {
         id: 'learn_hydration',
         type: 'dialogue',
         text:
-          'Prickly pear fruit contains water and natural sugars.' +
-          'Desert peoples have used it for hydration for thousands of years. ' +
-          'The pads (nopalitos) can be cooked and eaten too!',
+          'Prickly pear fruit is full of water and natural sugar. People who live in the desert have used it to stay hydrated for thousands of years. You can even cook and eat the pads!',
       },
       {
         id: 'find_barrel',
@@ -384,8 +367,7 @@ const QUESTS = {
         id: 'learn_risk',
         type: 'dialogue',
         text:
-          'Barrel cactus pulp has moisture but it\'s acidic and can cause stomach cramps.' +
-          'Only use it in a real emergency! The prickly pear is much safer.',
+          'Barrel cactus pulp has some moisture, but it\'s sour and it can give you stomach cramps. It is for a real emergency only! Prickly pear is much safer.',
       },
       {
         id: 'craft_jelly',
@@ -408,10 +390,7 @@ const QUESTS = {
         id: 'complete_survival',
         type: 'complete',
         text:
-          'You now know desert survival basics!\n\n' +
-          '"Knowing which plants help and which are risky — ' +
-          'that\'s the difference between an adventurer and a tourist!"\n\n' +
-          'You learned: Desert hydration and plant safety',
+          'You now know desert survival basics!\n\nJamilla nods: "Knowing which plants help and which are risky. That\'s the difference between an adventurer and a tourist!"\n\nYou learned: Desert hydration and plant safety',
       },
     ],
     reward: {
@@ -427,9 +406,8 @@ const QUESTS = {
     id: 'medicine_balance',
     title: 'Balance the Medicine',
     description:
-      'Learn the art of desert pharmacology — powerful effects come with risks. ' +
-      'Can you use plant medicine wisely without overdoing it?',
-    giver: 'mrs_ramirez',
+      'Desert plants that help can also harm. Learn with Jamilla how to use plant medicine wisely, without overdoing it.',
+    giver: 'jamilla',
     category: 'ecology',
     prerequisite: 'desert_healer',
     steps: [
@@ -437,14 +415,13 @@ const QUESTS = {
         id: 'talk_balance',
         type: 'dialogue',
         text:
-          'Zuzu, remember how creosote can help but also hurt? ' +
-          'The same is true for many desert medicines. ' +
-          'Let\'s learn about balance.',
+          'Zuzu, remember how creosote can help but also hurt? Lots of desert plants are like that. Let\'s learn about balance.',
       },
       {
         id: 'find_ephedra',
         type: 'forage',
-        text: 'Find ephedra (Mormon Tea) — a powerful but risky stimulant plant.',
+        text:
+          'Find ephedra, also called Mormon tea, and compare it with what you already know about desert plants.',
         requiredItem: 'ephedra_stems',
         hint: 'Ephedra is rare. Look in dry, elevated areas.',
       },
@@ -452,10 +429,7 @@ const QUESTS = {
         id: 'learn_ephedra',
         type: 'dialogue',
         text:
-          'Ephedra contains natural stimulants.' +
-          'It was used for energy and as a decongestant. ' +
-          'But it can stress the heart — modern medicine even restricts it. ' +
-          'Dose matters: a little helps, too much hurts.',
+          'Ephedra in this desert is sometimes called Mormon tea. People have brewed the stems for a long time. A close relative that grows in Asia is the plant chemists use to make the medicine ephedrine. Tests of the North American plants find little or no ephedrine. The lesson: two related plants can look alike and still make different compounds. Dose still matters for every plant we use.',
       },
       {
         id: 'craft_tea',
@@ -474,7 +448,8 @@ const QUESTS = {
       {
         id: 'craft_calm',
         type: 'craft',
-        text: 'Brew a Lavender Focus Tea — the gentle opposite of stimulant tea.',
+        text:
+          'Brew a Lavender Focus Tea — the gentle opposite of Mormon tea.',
         requiredRecipe: 'calming_tea',
         hint: 'Brew the desert lavender flowers.',
       },
@@ -492,10 +467,7 @@ const QUESTS = {
         id: 'complete_balance',
         type: 'complete',
         text:
-          'You understand the balance of desert medicine!\n\n' +
-          '"Stimulant AND calming. Healing AND risk. ' +
-          'Real knowledge means knowing both sides."\n\n' +
-          'You learned: Pharmacology — effects AND risks',
+          'You understand the balance of desert medicine!\n\nJamilla says: "A little lift AND calming. Healing AND risk. Real knowledge means knowing both sides."\n\nYou learned: Plant medicine — effects AND risks',
       },
     ],
     reward: {
@@ -515,7 +487,7 @@ const QUESTS = {
     description:
       'Learn to extract DNA from desert plants. ' +
       'Discover the molecular instructions inside every living cell!',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'biology',
     steps: [
       {
@@ -582,7 +554,7 @@ const QUESTS = {
     description:
       'Simulate gene expression: DNA, then RNA, then Protein.' +
       'Understand how genetic information becomes function.',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'biology',
     prerequisite: 'extract_dna',
     steps: [
@@ -651,7 +623,7 @@ const QUESTS = {
     description:
       'Insert a gene into bacteria and make them produce useful materials. ' +
       'This is real genetic engineering!',
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
     category: 'biology',
     prerequisite: 'understand_expression',
     steps: [
@@ -727,7 +699,7 @@ const QUESTS = {
     description:
       'Use bio-produced materials to enhance your battery system. ' +
       'The ultimate integration: biology, then chemistry, then energy!',
-    giver: 'mr_chen',
+    giver: 'jamilla',
     category: 'biology',
     prerequisite: 'engineer_bacteria',
     steps: [
@@ -854,26 +826,21 @@ const QUESTS = {
     id: 'desert_infection',
     title: 'Desert Infection',
     description:
-      'An NPC ate contaminated food. Use the right antimicrobial plant ' +
-      'to treat the infection — but the wrong choice makes it worse!',
-    giver: 'mrs_ramirez',
+      'Mrs. Ramirez ate berries off the ground and feels sick. Help Jamilla find the right germ-fighting plant — the wrong choice will not help!',
+    giver: 'jamilla',
     category: 'science',
     steps: [
       {
         id: 'talk_infection',
         type: 'dialogue',
         text:
-          'Zuzu! I ate some berries I found on the ground and now I feel terrible. ' +
-          'My stomach hurts and I have a fever. I think they were contaminated!',
+          'Zuzu, Mrs. Ramirez isn\'t feeling well. She ate some berries she found on the ground, and now her stomach hurts and she has a fever. I think the berries had germs on them.',
       },
       {
         id: 'learn_contamination',
         type: 'dialogue',
         text:
-          'Food contamination happens when bacteria multiply on food.' +
-          'Ground contact, moisture, and heat accelerate bacterial growth. ' +
-          'The "5-second rule" is a myth — bacteria transfer instantly! ' +
-          'Treatment: antimicrobial plants that kill bacteria.',
+          'Here\'s what happened. Tiny germs called bacteria grow on food. Food that is on the ground, damp, and warm? They grow fast. And the "five-second rule" is a myth: germs get on right away! Some plants can fight bacteria. We need one of those.',
       },
       {
         id: 'find_antimicrobial',
@@ -895,8 +862,10 @@ const QUESTS = {
       {
         id: 'treat_infection',
         type: 'use_item',
-        // Needs the patient present: the creosote treats a person, not an object.
-        requiresGiver: true,
+        // The patient, not the quest giver: Jamilla gives and teaches this
+        // quest, but the treatment goes on Mrs. Ramirez, so she is the one
+        // who has to be standing there.
+        requiresNpc: 'mrs_ramirez',
         text: 'Apply creosote\'s antimicrobial compounds to treat the infection.',
         requiredItem: 'creosote_leaves',
         hint: 'Use the creosote leaves you harvested.',
@@ -904,12 +873,10 @@ const QUESTS = {
       {
         id: 'complete_infection',
         type: 'complete',
+        // Finished at the patient's side.
+        requiresNpc: 'mrs_ramirez',
         text:
-          'Mrs. Ramirez is feeling better!\n\n' +
-          '"The antimicrobial compounds in creosote killed the bacteria. ' +
-          'But remember — creosote is toxic in high doses. ' +
-          'The dose makes the poison!"\n\n' +
-          'You learned: Contamination + Antimicrobial Treatment',
+          'Mrs. Ramirez is feeling better!\n\nJamilla explains: "The creosote fought the bacteria. But remember, too much creosote is harmful too. The dose makes the poison!"\n\nYou learned: Contamination + Antimicrobial Treatment',
       },
     ],
     reward: { items: [], xp: 80, zuzubucks: 40, reputation: 25 },
@@ -983,10 +950,8 @@ const QUESTS = {
     id: 'toxic_knowledge',
     title: 'Toxic Knowledge',
     description:
-      'Learn the most important principle of pharmacology: ' +
-      'the dose makes the poison. Misuse a plant, experience the ' +
-      'consequences, then find the right balance.',
-    giver: 'mrs_ramirez',
+      'Learn the most important rule of medicine with Jamilla: the dose makes the poison. Too little does nothing, the right amount helps, too much harms.',
+    giver: 'jamilla',
     category: 'science',
     prerequisite: 'desert_healer',
     steps: [
@@ -994,14 +959,13 @@ const QUESTS = {
         id: 'talk_dose',
         type: 'dialogue',
         text:
-          'Zuzu, I\'ve been studying desert medicine. ' +
-          'Everything has a dose curve — too little does nothing, ' +
-          'the right amount heals, too much harms. Let\'s experiment carefully.',
+          'Zuzu, I\'ve been reading about desert medicine. Everything has a right amount: too little does nothing, the right amount helps, too much harms. Let\'s look at it carefully.',
       },
       {
         id: 'forage_ephedra',
         type: 'forage',
-        text: 'Find ephedra (Mormon Tea) — a powerful stimulant plant.',
+        text:
+          'Find ephedra, also called Mormon tea. Notice how a related plant can be a different medicine.',
         requiredItem: 'ephedra_stems',
         hint: 'Ephedra is rare. Look in dry, elevated areas.',
       },
@@ -1009,12 +973,7 @@ const QUESTS = {
         id: 'learn_dose',
         type: 'dialogue',
         text:
-          'Paracelsus (1493–1541) said: "The dose makes the poison."' +
-          'Even water can make you feel ill if you drink far too much at ' +
-          'once, so sip steadily. Snake venom, in a tiny measured amount, ' +
-          'is used in medicines that stop blood from clotting. Every ' +
-          'substance has a safe range — the amount where it helps instead ' +
-          'of harms.',
+          'A doctor named Paracelsus said it about five hundred years ago: "The dose makes the poison." Even water can make you feel ill if you drink far too much at once, so sip steadily. Snake venom, in a tiny measured amount, is used in medicines that stop blood from clotting. Everything has a safe range: the amount where it helps instead of harms.',
       },
       {
         id: 'quiz_dose',
@@ -1030,21 +989,13 @@ const QUESTS = {
         id: 'learn_overdose',
         type: 'dialogue',
         text:
-          'At high doses of ephedra: heart rate spikes, blood pressure rises,' +
-          'the body overheats. The same compounds that give energy at low doses ' +
-          'become dangerous stimulants at high doses. ' +
-          'This is why pharmacology is a science, not guesswork.',
+          'Think about any tea made from a plant. One cup can be pleasant. Far too much of almost anything can make you feel sick. Same plant, different amount. That\'s why people measure medicine instead of guessing.',
       },
       {
         id: 'complete_dose',
         type: 'complete',
         text:
-          'You understand dose-response relationships!\n\n' +
-          '"A little does a little. The right amount helps. Far too much ' +
-          'harms. That holds for everything — medicine, food, even how far ' +
-          'you ride in one go. Knowing the right amount is what makes ' +
-          'medicine safe."\n\n' +
-          'You learned: Pharmacology — The Dose Makes the Poison',
+          'You understand how the amount changes everything!\n\nJamilla says: "A little does a little. The right amount helps. Far too much harms. That holds for everything — medicine, food, even how far you ride in one go. Knowing the right amount is what makes medicine safe."\n\nYou learned: The Dose Makes the Poison',
       },
     ],
     reward: { items: [], xp: 100, zuzubucks: 50, reputation: 30 },

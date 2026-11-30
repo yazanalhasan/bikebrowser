@@ -85,7 +85,7 @@ def clean(a):
 #
 #   * the colour test is the one the unit test counts by - green at or
 #     under 12, red and blue both 40 or more and close together. That
-#     is saturated dark magenta and nothing else: Lina's shorts
+#     is saturated dark magenta and nothing else: Jamilla's shorts (sheets formerly named lina_*)
 #     (110, 70, 190) and the crystal are nowhere near it;
 #   * at most two layers come off. A halo is one. A third layer would
 #     mean it had started eating something that was drawn;
@@ -101,7 +101,7 @@ HALO_FILES = [
     'act1/challenges/flow_rate.png', 'act1/challenges/food_chain.png',
     'act1/challenges/load_weight.png', 'act1/challenges/plant_ratio.png',
     'act1/challenges/thermometer.png', 'act1/challenges/water_math.png',
-    'act1/characters/lina_idle.png', 'act1/characters/lina_walk.png',
+    'act1/characters/jamilla_idle.png', 'act1/characters/jamilla_walk.png',
     'act1/characters/mariam_idle.png', 'act1/characters/mariam_talk.png',
     'act1/characters/ramirez_idle.png', 'act1/characters/ramirez_talk.png',
     'act1/grounds/drywash_bank.png', 'act1/grounds/drywash_ground.png',

@@ -150,7 +150,7 @@ const ITEMS = {
   ephedra_stems: {
     id: 'ephedra_stems',
     name: 'Ephedra Stems',
-    description: 'Dried stems for Mormon Tea. Powerful stimulant — use carefully!',
+    description: 'Dried stems for Mormon tea. A traditional desert tea plant, not a source of the medicine ephedrine.',
     icon: '🪵',
     category: 'foraged',
     stackable: true,
@@ -242,7 +242,7 @@ const ITEMS = {
   stimulant_tea: {
     id: 'stimulant_tea',
     name: 'Mormon Tea',
-    description: 'Brewed ephedra stems — boosts speed but watch your heart!',
+    description: 'A mild refreshing Mormon tea brewed from North American ephedra. It gives a small speed boost. It is not the medicine ephedrine, which comes from a related Asian plant.',
     icon: '🍵',
     category: 'crafted',
     stackable: true,

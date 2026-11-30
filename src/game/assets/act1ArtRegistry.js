@@ -199,8 +199,8 @@ export const ACT1_ART = Object.freeze({
 
 /** Character sheets (4x4 of 96px frames, feet baseline y=91). */
 export const ACT1_CHARACTER_SHEETS = Object.freeze({
-  "lina_idle": Object.freeze({ key: "char.lina_idle", path: "assets/game/act1/characters/lina_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,right,left,up (Zuzu idle order); right = mirrored left" }),
-  "lina_walk": Object.freeze({ key: "char.lina_walk", path: "assets/game/act1/characters/lina_walk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up (Zuzu walk order); right = mirrored left" }),
+  "jamilla_idle": Object.freeze({ key: "char.jamilla_idle", path: "assets/game/act1/characters/jamilla_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,right,left,up (Zuzu idle order); right = mirrored left" }),
+  "jamilla_walk": Object.freeze({ key: "char.jamilla_walk", path: "assets/game/act1/characters/jamilla_walk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up (Zuzu walk order); right = mirrored left" }),
   "mariam_idle": Object.freeze({ key: "char.mariam_idle", path: "assets/game/act1/characters/mariam_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up (MrsRamirez order); right = mirrored left" }),
   "mariam_talk": Object.freeze({ key: "char.mariam_talk", path: "assets/game/act1/characters/mariam_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; side rows from 3/4 talk frames (left mirrored)" }),
   "maya_idle": Object.freeze({ key: "char.maya_idle", path: "assets/game/act1/characters/maya_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; one pose per row, repeated across the 4 columns" }),

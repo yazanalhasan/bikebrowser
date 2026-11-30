@@ -69,8 +69,10 @@ export const FORAGE_PLANTS = {
   ephedra: {
     pick: 'The stems make a strong tea. Grown-ups use it with care.',
     items: ['ephedra_stems'],
-    desc: 'Ephedra (Mormon Tea) — a powerful natural stimulant. '
-      + 'Boosts energy but stresses the heart. Use with caution!',
+    desc: 'Ephedra, also called Mormon tea. People in the Southwest have brewed the stems as a tea '
+      + 'for a long time. This desert plant is a cousin of Asian ephedra, but it is not the same '
+      + 'chemistry. Asian ephedra is the source of the medicine ephedrine. North American Mormon '
+      + 'tea has little or none of that compound.',
   },
   yerba_mansa: {
     pick: 'It fights germs.',

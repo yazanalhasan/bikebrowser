@@ -45,7 +45,7 @@ export const ASSET_MANIFEST = {
     tileWidth: t.tileWidth,
     tileHeight: t.tileHeight,
   })),
-  // Mariam and Lina ship as 4x4 sheets of 96px frames (feet baseline y=91),
+  // Mariam and Jamilla ship as 4x4 sheets of 96px frames (feet baseline y=91),
   // the same spec as Zuzu's Native96 sheets.
   spritesheets: Object.values(ACT1_CHARACTER_SHEETS).map((s) => ({
     key: s.key,

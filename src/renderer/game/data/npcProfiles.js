@@ -93,7 +93,14 @@ const NPC_PROFILES = {
   mariam: {
     id: 'mariam',
     name: 'Mariam',
-    role: 'Neighbor on Zuzu’s street; the first person who speaks Arabic with him',
+    // Approved brief, 2026-11-29: a first-generation American, born and
+    // raised on this street, with a mixed Levantine family. English is her
+    // everyday language; Arabic is the family language she is glad to
+    // share (Modern Standard in Act 1). A neighbor first — not a visitor,
+    // a tour guide or a classroom teacher. Spanish is not her family's
+    // language: she knows a few street words, as everyone here does.
+    role: 'Neighbor on Zuzu’s street, born and raised here in a mixed Levantine family; the first person who speaks Arabic with him',
+    languages: ['english', 'arabic_msa'],
     tone: 'warm',
     ageStyle: 'talks to kids like a trusted neighbor — one idea per line, a little teasing, never lecturing',
     teachingStyle: 'everyday and useful — a greeting at the gate, water before a hot ride, a hand on a bike that needs fixing',
@@ -104,26 +111,29 @@ const NPC_PROFILES = {
     voicePreference: { rate: 0.9, pitch: 1.05 },
   },
 
-  // Zuzu's kid companion. A friend, not a mentor and not a quest-giver.
-  // She models short lines and cheers Zuzu on, but Mariam and Mrs. Ramirez
-  // stay the ones who introduce new words. The earlier note here said she
-  // "speaks Spanish and Arabic (decided 2026-11-26 in both briefs)" — the
-  // Spanish brief was never approved, and Act 1 Arabic is Modern Standard.
-  lina: {
-    id: 'lina',
-    name: 'Lina',
+  // Zuzu's older sister, and the kid biologist of Act 1 (briefs approved
+  // by the owner, 2026-11-29): she gives and teaches the plant and
+  // living-world quests. A mixed Levantine family, separate from Mariam's
+  // household; no age, no last name, parents off-screen. Mariam stays the
+  // one who introduces Arabic words. The earlier note here said she
+  // "speaks Spanish and Arabic (decided 2026-11-26 in both briefs)" — that
+  // was never approved for her, and Act 1 Arabic is Modern Standard.
+  jamilla: {
+    id: 'jamilla',
+    name: 'Jamilla',
     // English, plus the Modern Standard Arabic words Mariam has already
-    // taught. No Spanish: that brief is not approved, and this profile
-    // feeds npcAiClient, so advertising Spanish here would let the model
-    // produce it even though her scripted lines are clean.
-    role: 'Zuzu’s friend who rides and learns with him; repeats the Arabic words Mariam teaches',
+    // taught. No Spanish: the street-words addendum (approved 2026-11-29)
+    // leaves open whether Jamilla may ever repeat one, so she does not. This
+    // profile feeds npcAiClient, so advertising Spanish here would let
+    // the model produce it even though her scripted lines are clean.
+    role: 'Zuzu’s older sister; she rides with him, looks out for him, and is the kid who teaches the plant and living-world lessons.',
     tone: 'bright and game',
-    ageStyle: 'about Zuzu’s age — short excited sentences, notices things out loud',
-    teachingStyle: 'practises alongside Zuzu and asks him what a word means so he explains it',
+    ageStyle: 'older than Zuzu — a big sister’s short, clear sentences, encouraging, not lecturing.',
+    teachingStyle: 'shows Zuzu the plant or the animal first, says one clear thing about it, then lets him try',
     vocabularyLevelBias: 'starter',
     patienceStyle: 'cheerfully tries again after a wrong guess',
-    encouragementStyle: 'kid-to-kid cheering',
-    topics: ['greetings', 'water', 'bike_repair'],
+    encouragementStyle: 'a big sister’s cheering: proud of him, never talking down',
+    topics: ['greetings', 'water', 'bike_repair', 'desert_plants', 'food_chains', 'plant_safety'],
     languages: ['english', 'arabic_msa'],
     voicePreference: { rate: 1.0, pitch: 1.2 },
   },

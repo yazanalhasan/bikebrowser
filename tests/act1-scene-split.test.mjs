@@ -183,10 +183,10 @@ test('every Act 1 forage step can still be satisfied after the split', () => {
   assert.deepEqual(missing, [], 'no forage step may require an ungrantable item');
 });
 
-test('Lina follows Zuzu into the desert', () => {
-  assert.ok(COMPANIONS.lina.scenes.includes('DesertEdgeScene'));
+test('Jamilla follows Zuzu into the desert', () => {
+  assert.ok(COMPANIONS.jamilla.scenes.includes('DesertEdgeScene'));
   // She only tags along once they have met on the street.
   assert.deepEqual(getCompanionsForScene('DesertEdgeScene', {}), []);
-  const met = { companions: { lina: { met: true } } };
+  const met = { companions: { jamilla: { met: true } } };
   assert.equal(getCompanionsForScene('DesertEdgeScene', met).length, 1);
 });

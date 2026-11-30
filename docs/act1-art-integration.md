@@ -2,7 +2,7 @@
 
 Replaces the Act 1 placeholder art — emoji stand-ins, flat colour fills and one
 missing texture — with the delivered production art, and adds the two new
-Act 1 characters, Mariam and Lina.
+Act 1 characters, Mariam and Jamilla.
 
 Companion documents:
 
@@ -25,8 +25,9 @@ derives every card from the canonical `ar_*` rows in `data/languages.js`
 (مرحبا marhaba, ماء maa', إصلاح islaah) instead of keeping its own copy. The
 colloquial Levantine fills that used to be hard-coded here and in
 `data/companions.js` are gone, along with the comments that described them as
-owner-authorised — they were not. Lina's greeting is English; the Southwest
-Spanish brief is still unapproved.
+owner-authorised — they were not. Jamilla's greeting is English. (On 2026-11-29
+the owner approved a short neighbourhood-Spanish addendum; see "Mariam's
+approved lines" below. Jamilla still has no Spanish.)
 
 **The neighborhood is two scenes.** One screen carried five houses, four
 neighbours, two bikes, the road, eleven plants and three animals, which is too
@@ -62,7 +63,7 @@ darken, so brightening had to be additive. The art plates are untouched.
   ancestor of this one — the copies came from the delivered bundle, so nothing
   else from it rides along.
 - **Generated (83).** New art made for this pass to the style guide, including
-  the four Mariam/Lina character sheets.
+  the four Mariam/Jamilla character sheets.
 
 Counts are asserted by `tests/act1-art-registry.test.mjs`, which reads the
 manifest, so they cannot drift from the files on disk.
@@ -76,7 +77,7 @@ Known-soft art that works today but deserves a second pass:
 | Zuzu-on-bike idle frame (`zuzu.png#zuzu_bike_idle`) | Single pose, painterly-HD source downsampled into the 96x110 cell. QA score 3, the lowest in the bundle. It is also the only atlas frame that fills its cell top to bottom. |
 | Sports court tile (`act1.grounds.sportsfields_court`) | Built by repeating a plain court-green strip. Faint seams, and it reads as grass rather than hardcourt. A hand-authored court with painted lines would be better. QA score 3. |
 | The "3" on the dog's collar tag (`act1.items.dog_collar`) | The tag carries a numeral, which the style guide forbids inside sprites ("No text, letters or logos"). Harmless at play size; repaint the tag blank. |
-| Mirrored side frames for Lina and Mariam | The left/right rows are mirrors of one another, so hair partings and the backpack flip sides as they turn. Zuzu's sheets have the same property. Hand-drawn side frames would fix it. |
+| Mirrored side frames for Jamilla and Mariam | The left/right rows are mirrors of one another, so hair partings and the backpack flip sides as they turn. Zuzu's sheets have the same property. Hand-drawn side frames would fix it. |
 
 ### GenerateImage sourcing
 
@@ -132,7 +133,7 @@ Regenerate with `node scripts/generate-act1-art-registry.mjs`.
   pixels. Scale defaults to 1 — the art is authored at its on-screen size — and
   when a layout asks for a different size the helper snaps the scale to a clean
   fraction so pixels stay square.
-- **Characters.** Zuzu, Mariam and Lina all draw at one shared scale
+- **Characters.** Zuzu, Mariam and Jamilla all draw at one shared scale
   (`CHARACTER_PIXEL_SCALE` in `src/game/art/artConfig.js`) and all anchor on
   their sheet's own feet baseline, so relative heights are the artist's
   decision and every character in a scene stands on the same line.
@@ -158,21 +159,35 @@ Both groups are listed in the handover notes at the end of this document.
 
 ---
 
-## Mariam and Lina
+## Mariam and Jamilla
 
 **Mariam** (`mariam`) is the Act 1 Arabic mentor: a grown-up
 neighbour in her own front yard on Zuzu's street, placed with the same pattern
-as Mrs. Ramirez. She is a mentor, not a quest-giver — talking to her teaches
-one of three Arabic words and changes nothing else. She uses only
+as Mrs. Ramirez. She is a first-generation American, born and raised on this
+street, with a mixed Levantine family; English is her everyday language and
+Arabic is the family language she is glad to share (character brief approved
+by the owner, 2026-11-29). She is a mentor, not a quest-giver — talking to her
+teaches three Arabic words in order, then she says her approved lines, and
+nothing else changes. Her look is approved as it is. She uses only
 `characters/mariam_idle.png` and `characters/mariam_talk.png` from this bundle;
 no older "Arabic mentor" art is referenced anywhere.
 
-**Lina** (`lina`) is Zuzu's kid companion. She is on the street the first time
-he steps outside, and once they have met she follows him through the
-neighbourhood and the desert scenes. She is not a second player and not a
-quest-giver: she walks behind Zuzu, and talking to her returns a short line.
-She is mounted by `systems/companionSystem.js` from `data/companions.js`, so
-adding a later companion is a data row.
+**Jamilla** (`jamilla`) is Zuzu's older sister (family and quest briefs
+approved by the owner, 2026-11-29; she was called Lina until that day). She is
+on the street the first time he steps outside, and once they have met she
+follows him through the neighbourhood, the desert scenes and to the lake. She
+is not a second player. She is the kid biologist of Act 1: she gives and
+teaches Desert Healer, Follow the Food Chain, Desert Survival Basics, Desert
+Infection, Balance the Medicine and Toxic Knowledge, and she leads the Dirty
+Spring puzzle at Lake Edge. Mrs. Ramirez is the patient in Desert Healer and
+Desert Infection: those steps carry `requiresNpc: 'mrs_ramirez'`. The four
+Act 2 biology quests name her as giver and stay locked ("Coming in Act 2").
+She is mounted by `systems/companionSystem.js` from `data/companions.js`;
+what talking to her does is `systems/companionQuestTurn.js`.
+
+Art still needed for her (nothing was stubbed): a talk sheet `jamilla_talk`
+(4x4, 96 px, feet at y=91, matching her idle sheet). Until it exists she
+speaks through the dialogue box with her idle and walk sheets.
 
 **Dr. Maya** (`river_biologist`) is untouched — same name, same art, same role.
 
@@ -192,14 +207,14 @@ canonical `ar_*` rows in `data/languages.js`:
 
 > **History.** Between the art-integration commit and 2026-11-26 this table
 > listed colloquial Levantine fills (`mar7aba` / `mayy` / `salli7`) and a
-> Spanish greeting for Lina. Both were withdrawn — the colloquial fills were
+> Spanish greeting for Jamilla. Both were withdrawn — the colloquial fills were
 > never owner-authorised, and the Southwest Spanish brief is not approved.
 > See the "Follow-up pass" section at the top of this document. If you are
 > copying a word from anywhere, copy it from `data/languages.js`.
 
-Mariam says the word itself and then its English caption — which is all the
-MSA decision sanctions her saying. Script, transliteration and caption are
-shown together: rank 1 never hides the script. The cards appear in Zuzu's
+Mariam says the word itself and then her approved English line for it.
+Script, transliteration and caption are shown together: rank 1 never hides
+the script. The cards appear in Zuzu's
 notebook in `GameContainer.jsx` under "Words Mariam taught", with the Arabic
 set `dir="rtl"`, and practice counts come from `state.languagePractice`. The
 old placeholder ids still resolve, so saved practice is not lost.
@@ -208,13 +223,54 @@ old placeholder ids still resolve, so saved practice is not lost.
 limits so they cannot be widened by accident:
 
 - Exactly these three terms. The wider 21-term starter deck is **not** added.
-- **No Spanish at all.** The Southwest Spanish brief is not approved, so Lina
-  greets in English and carries no Spanish vocabulary. A test fails if any
-  reappears.
+- **No Spanish cards, and none for Jamilla.** Jamilla greets in English and carries
+  no Spanish vocabulary. A test fails if any reappears. The only Spanish in
+  the game is the approved street-word list below.
 - No card may carry a script, transliteration or gloss that differs from its
   `data/languages.js` row — that file is the only source.
 - No Indigenous lore was added or changed.
 - No `cultural:` knowledge ids are marked from the language layer.
+
+### Mariam's approved lines and the street words (2026-11-29)
+
+Two briefs approved by the owner on 2026-11-29 (10:27 and 10:31 AM MST):
+`mariam-brief-v2-approved.md` and
+`spanish-neighbourhood-addendum-v1-approved.md`, both in the handoff folder.
+Everything they allow is in `systems/languageLayer.js`, word for word, and
+`tests/mariam-approved-lines.test.mjs` compares whole strings so no line
+can be reworded without a new approval.
+
+**What a child hears, in order, one line per talk:**
+
+1. مرحبا / Marhaba — *Marhaba means hello. I grew up on this street. My family
+   still says it at the door, so I do too.*
+2. ماء / Maa' — *Maa' means water. Here in the Sonoran, and in the dry land my
+   family talks about, this is the word you learn first.*
+3. إصلاح / Islaah — *Islaah means to fix something so it works again. A bike,
+   a gate, a loose chain — same idea.*
+
+Then, round and round: her identity line, the bigger-map line (nothing
+unlocks and no travel opens), the plant parallel, **Hola**, a Marhaba
+refresher, **Sombra**, a Maa' refresher, an Islaah refresher.
+
+**Street words.** The approved list is seven: Hola, Gracias, Por favor, Agua,
+Sombra, Bici, Adiós. Each is shown as the word, a kid-friendly pronunciation,
+then the English meaning (`STREET_SPANISH`). Mariam offers two of them, Hola
+and Sombra, as "a word people use on this street". The other five are
+approved for ambient use and nobody says them yet.
+
+**Limits the tests hold:**
+
+- Spanish is neighbourhood speech. It is not Mariam's family language, it is
+  not a deck (nothing is recorded as practised), and the three Arabic cards
+  are still the only cards.
+- No other named character says a Spanish word, and no profile claims a
+  Spanish-speaking or Hispanic/Latino background for anyone. Jamilla neither
+  introduces nor repeats one.
+- The scene authors no line of its own; Mariam starts no quest, gives no
+  item and opens no travel.
+- Nothing here is Act 2. "The Levant is a sub-area of the Arabian Region" is
+  design intent only: no region data, map, scene or dialect line was added.
 
 ---
 

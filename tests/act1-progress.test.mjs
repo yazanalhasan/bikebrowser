@@ -120,9 +120,9 @@ test('every LANGUAGE_CARDS entry matches its data/languages.js row', () => {
   }
 });
 
-test('Lina repeats the card word from languages.js, never a hard-coded one', () => {
+test('Jamilla repeats the card word from languages.js, never a hard-coded one', () => {
   // Her stored lines keep a placeholder, so no word is spelled out in data.
-  for (const line of COMPANIONS.lina.lines.filter((l) => l.requiresCard)) {
+  for (const line of COMPANIONS.jamilla.lines.filter((l) => l.requiresCard)) {
     assert.match(line.text, /\{term\}/, `${line.id} must use the {term} placeholder`);
   }
   // Resolved lines carry the MSA word and no leftover placeholder.
@@ -135,21 +135,21 @@ test('Lina repeats the card word from languages.js, never a hard-coded one', () 
         ar_fix: { practiced: 1 + i },
       },
     };
-    const line = pickCompanionLine(COMPANIONS.lina, state);
+    const line = pickCompanionLine(COMPANIONS.jamilla, state);
     assert.doesNotMatch(line.text, /\{term\}/, 'placeholder must be filled');
     seen.add(line.id);
   }
   assert.ok(seen.size >= 2, 'she should rotate through the words she has heard');
-  // No colloquial fill and no unapproved Spanish anywhere in her lines.
-  const allText = JSON.stringify(COMPANIONS.lina.lines);
+  // No colloquial fill and no Spanish anywhere in her lines.
+  const allText = JSON.stringify(COMPANIONS.jamilla.lines);
   for (const withdrawn of ['mar7aba', 'mayy', 'salli7', 'Vamos']) {
     assert.doesNotMatch(allText, new RegExp(withdrawn, 'i'), `${withdrawn} must be gone`);
   }
 });
 
-test('Lina greets in English - the Spanish brief is not approved', () => {
-  const greet = pickCompanionLine(COMPANIONS.lina, {});
-  assert.equal(greet.id, 'lina_greet');
+test('Jamilla greets in English - the street-words addendum gives her no Spanish', () => {
+  const greet = pickCompanionLine(COMPANIONS.jamilla, {});
+  assert.equal(greet.id, 'jamilla_greet');
   assert.doesNotMatch(greet.text, /[¡¿]/, 'no Spanish punctuation');
   assert.doesNotMatch(greet.text, /Vamos/i);
   assert.doesNotMatch(greet.text, /[؀-ۿ]/, 'the plain greeting carries no Arabic');
@@ -168,7 +168,8 @@ test('the three Act 1 cards are Arabic-slotted and name Mariam as mentor', () =>
 
 test('the scope limit holds: exactly three cards, no Spanish track', () => {
   // Act 1 teaches only hello / water / repair. The wider 21-term starter
-  // deck, and any Spanish cards, need a further owner sign-off.
+  // deck needs a further owner sign-off, and the approved Spanish street
+  // words are not cards (see tests/mariam-approved-lines.test.mjs).
   assert.equal(LANGUAGE_CARDS.length, 3);
   assert.equal(LANGUAGE_CARDS.some((c) => c.languageSlot === 'es'), false);
 });

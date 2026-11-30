@@ -64,7 +64,7 @@ const QUEST_TREE = [
     prerequisites: ['flat_tire_repair'],
     unlocks: ['desert_survival', 'medicine_balance', 'toxic_knowledge'],
     systemsUsed: ['ecology', 'foraging', 'crafting'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'food_chain_tracker',
@@ -72,7 +72,7 @@ const QUEST_TREE = [
     prerequisites: ['chain_repair'],
     unlocks: ['the_living_fluid', 'invisible_map', 'extract_dna'],
     systemsUsed: ['ecology'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'desert_infection',
@@ -80,7 +80,7 @@ const QUEST_TREE = [
     prerequisites: ['flat_tire_repair'],
     unlocks: ['toxic_knowledge'],
     systemsUsed: ['ecology', 'chemistry'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'bridge_collapse',
@@ -116,7 +116,7 @@ const QUEST_TREE = [
     prerequisites: ['desert_healer'],
     unlocks: ['medicine_balance', 'extract_dna'],
     systemsUsed: ['ecology', 'foraging', 'crafting', 'playerStats'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'medicine_balance',
@@ -124,7 +124,7 @@ const QUEST_TREE = [
     prerequisites: ['desert_healer'],
     unlocks: ['toxic_knowledge'],
     systemsUsed: ['crafting', 'pharmacology', 'playerStats'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'the_living_fluid',
@@ -140,7 +140,7 @@ const QUEST_TREE = [
     prerequisites: ['desert_healer'],
     unlocks: ['engineer_bacteria'],
     systemsUsed: ['pharmacology', 'crafting'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'invisible_map',
@@ -196,7 +196,7 @@ const QUEST_TREE = [
     prerequisites: ['food_chain_tracker'],
     unlocks: ['understand_expression'],
     systemsUsed: ['biology', 'chemistry'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'understand_expression',
@@ -204,7 +204,7 @@ const QUEST_TREE = [
     prerequisites: ['extract_dna'],
     unlocks: ['engineer_bacteria'],
     systemsUsed: ['biology'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
   {
     id: 'engineer_bacteria',
@@ -212,7 +212,7 @@ const QUEST_TREE = [
     prerequisites: ['understand_expression'],
     unlocks: ['bio_battery_integration'],
     systemsUsed: ['biology', 'genetics', 'chemistry'],
-    giver: 'mrs_ramirez',
+    giver: 'jamilla',
   },
   {
     id: 'bio_battery_integration',
@@ -220,7 +220,7 @@ const QUEST_TREE = [
     prerequisites: ['engineer_bacteria'],
     unlocks: [],  // capstone quest — unlocks locked content
     systemsUsed: ['biology', 'chemistry', 'battery', 'engineering'],
-    giver: 'mr_chen',
+    giver: 'jamilla',
   },
 ];
 
