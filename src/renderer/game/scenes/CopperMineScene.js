@@ -91,16 +91,12 @@ export default class CopperMineScene extends BaseSubScene {
       this.add.rectangle(b.x, b.y - 40, 80, 10, beamColor).setDepth(1);
     }
 
-    // ── Copper veins (visual) ──
-    const veins = this.add.graphics();
-    veins.lineStyle(3, 0xc87533, 0.7);
-    // Vein 1
-    veins.beginPath(); veins.moveTo(100, 450); veins.lineTo(180, 470); veins.lineTo(250, 455); veins.stroke();
-    // Vein 2
-    veins.beginPath(); veins.moveTo(600, 500); veins.lineTo(720, 520); veins.lineTo(800, 510); veins.stroke();
-    // Vein 3
-    veins.beginPath(); veins.moveTo(300, 680); veins.lineTo(400, 700); veins.lineTo(480, 690); veins.stroke();
-    // Sparkle on veins
+    // ── Glints on the ore ──
+    // There used to be three orange lines drawn across the floor here
+    // as "copper veins". They read as stray wires (owner, 2026-11-29),
+    // and they were drawn shapes standing in for art. They are gone.
+    // The sparkles stay, and each one sits on a painted ore pile
+    // (tests/outdoor-layout-clear.test.mjs holds that).
     for (const s of this.layout.sparkles) {
       const sparkle = this.addProp(ART.sparkle, s.x, s.y, { maxPx: 20, depth: 2, alpha: 0.6 });
       if (!sparkle) continue;
