@@ -48,11 +48,12 @@ import {
   advanceMariamRound,
 } from '../systems/languageLayer.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
-import { hasArt } from '../../../game/assets/act1Art.js';
+import { addArt, hasArt } from '../../../game/assets/act1Art.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { hasAtlasFrame } from '../../../game/assets/createAtlasSprite.js';
 import { WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { chenBikeChainTurn } from '../systems/parkedBikeTurn.js';
 
 const NEIGHBORHOOD_ATLAS = 'neighborhood_atlas';
 
@@ -290,24 +291,26 @@ export default class StreetBlockScene extends LocalSceneBase {
     const chenMotorCleaningActive =
       state.activeQuest?.id === 'engine_cleaning'
       && getCurrentStep(state)?.id === 'clean_motor';
-    // A badge only when a quest needs one: OIL during the motor-cleaning
-    // step, FIX while the chain job is open, and nothing at all once it is
-    // done (the old "OK" badge was decoration).
-    const chenBikeIcon = chenMotorCleaningActive
-      ? 'OIL'
-      : chenQuestDone
-        ? ''
-        : 'FIX';
+    // A badge only when a job is open on this bike: while the chain
+    // job is not done, and again during the motor-cleaning step. Nothing
+    // at all once it is done (the old "OK" badge was decoration).
+    //
+    // The badge is the painted badge_exclaim.png, the same approved
+    // one Mrs. Ramirez's bike carries. It used to be the words "FIX"
+    // and "OIL" set in red type: a typography stand-in for art, and a
+    // word on a tile (repair-scenes brief, section 3.2).
+    const chenBikeOpenJob = chenMotorCleaningActive || !chenQuestDone;
     {
       const o = this.layout.chen_bike_icon;
       this._drawBike(o.x, o.y, { color: 0xef4444, accent: 0x111827, depth: groundDepth(o.y) });
-      this._chenBike = chenBikeIcon
-        // Further out to the side: at x+44 the badge clipped the right
-        // edge of the interact prompt, and dropping it instead put it on
-        // Zuzu's name tag.
-        ? this._drawBikeBadge(o.x + 62, o.y - 7, chenBikeIcon, chenQuestDone)
+      // Beside the bike, not on it: a hotspot's own icon is drawn at
+      // the hotspot, which here is the middle of the bike. Out at x+62
+      // it clears the interact prompt and Zuzu's name tag (the place
+      // the old type badge was moved to for the same two reasons).
+      this._chenBike = chenBikeOpenJob && hasArt(this, ART.ui_exclaim)
+        ? addArt(this, ART.ui_exclaim, o.x + 62, o.y - 7, { anchor: 'icon', depth: 45, maxPx: 30 })
         : null;
-      this.addInteractable({
+      this._chenBikeHotspot = this.addInteractable({
         x: o.x,
         y: o.y,
         label: 'Mr. Chen Bike',
@@ -766,16 +769,11 @@ export default class StreetBlockScene extends LocalSceneBase {
     gfx.fillRoundedRect(x - 21, y - 28, 22, 6, 3);
   }
 
-  _drawBikeBadge(x, y, text, complete = false) {
-    const color = complete ? '#16a34a' : '#dc2626';
-    return this.add.text(x, y, text, {
-      fontFamily: 'sans-serif',
-      fontSize: '31px',
-      fontStyle: 'bold',
-      color,
-      stroke: '#ffffff',
-      strokeThickness: 5,
-    }).setOrigin(0.5).setDepth(45);
+  /** Take the open-job badge off Mr. Chen's bike. */
+  _clearChenBikeBadge() {
+    if (!this._chenBike) return;
+    this._chenBike.destroy();
+    this._chenBike = null;
   }
 
   _drawFireHydrant(x, y) {
@@ -1212,12 +1210,9 @@ ${line.caption}`;
       }
 
       audioMgr?.playSfx('ui_success');
-      // The OIL badge has done its job; the motor is clean. No "OK" badge
+      // The badge has done its job; the motor is clean. No "OK" badge
       // replaces it — a finished bike just looks finished.
-      if (this._chenBike) {
-        this._chenBike.destroy();
-        this._chenBike = null;
-      }
+      this._clearChenBikeBadge();
       this.registry.set('dialogEvent', {
         speaker: 'Zuzu',
         text:
@@ -1225,6 +1220,14 @@ ${line.caption}`;
         choices: null,
         step,
       });
+      return;
+    }
+
+    // The chain job can be worked on at the bike it is about, the way
+    // Mrs. Ramirez's flat can (systems/parkedBikeTurn.js).
+    const turn = chenBikeChainTurn(state, step);
+    if (turn) {
+      this._chenBikeChainTurn(turn, state, step, audioMgr);
       return;
     }
 
@@ -1243,6 +1246,65 @@ ${line.caption}`;
       text: "This is Mr. Chen's bike. If his motor needs cleaning, this is where I should apply the yucca surfactant.",
       choices: null,
       step: null,
+    });
+  }
+
+  /**
+   * Act on one tap of Mr. Chen's bike during the chain job.
+   * @private
+   */
+  _chenBikeChainTurn(turn, state0, step, audioMgr) {
+    let state = state0;
+    const say = (speaker, text, shown = null) => this.registry.set('dialogEvent', {
+      speaker,
+      text,
+      choices: shown?.type === 'quiz' ? shownChoices(shown) : null,
+      step: shown,
+    });
+    const showStep = (next) => say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', next.text, next);
+
+    if (turn.kind === 'ask_first') {
+      say('Zuzu', turn.line);
+      return;
+    }
+    if (turn.kind === 'explainer') {
+      startInteractiveExplainer(this, turn.explainerId);
+      return;
+    }
+    if (turn.kind === 'show_step') {
+      showStep(step);
+      return;
+    }
+
+    const advanced = advanceQuest(state);
+    if (!advanced.ok) {
+      audioMgr?.playSfx('ui_error');
+      say('Zuzu', advanced.message, step);
+      return;
+    }
+    state = advanced.state;
+    this.registry.set('gameState', state);
+    saveGame(state);
+    const next = getCurrentStep(state);
+
+    if (turn.kind === 'advance') {
+      if (next?.type === 'explainer' && next.explainerId) {
+        startInteractiveExplainer(this, next.explainerId);
+        return;
+      }
+      if (next) showStep(next);
+      return;
+    }
+
+    // use_tool: say what the tool did, then carry on with the job.
+    audioMgr?.playSfx(turn.sfx, { vary: true });
+    say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', turn.line);
+    this.time.delayedCall(650, () => {
+      if (!next) {
+        this.registry.set('dialogEvent', null);
+        return;
+      }
+      showStep(next);
     });
   }
 
@@ -1292,9 +1354,11 @@ ${line.caption}`;
       hotspot.text?.destroy?.();
       hotspot.text = null;
     }
-    if (state.completedQuests?.includes('chain_repair') && this._chenBike) {
-      this._chenBike.destroy();
-      this._chenBike = null;
+    const motorStepOpen = state.activeQuest?.id === 'engine_cleaning'
+      && getCurrentStep(state)?.id === 'clean_motor'
+      && !state.observations?.includes('motor_cleaned');
+    if (state.completedQuests?.includes('chain_repair') && !motorStepOpen) {
+      this._clearChenBikeBadge();
     }
   }
 
