@@ -51,7 +51,7 @@ test('every character sheet has pixels in it', () => {
   // A fully transparent sheet loads, draws nothing, and raises nothing:
   // the game would show an invisible NPC and every count would still
   // add up. This is the positive assertion that absence cannot pass.
-  for (const name of NAMES.concat(['lina'])) {
+  for (const name of NAMES.concat(['jamilla'])) {
     for (const kind of ['idle', 'talk', 'walk']) {
       const file = `public/assets/game/act1/characters/${name}_${kind}.png`;
       if (!existsSync(new URL(file, root))) continue;
@@ -128,7 +128,7 @@ test('the character sheets can all be regenerated', () => {
   // another sheet, not from a model.
   // Three sheets predate the manifest recording seeds. Named, so a
   // NEW sheet without one fails, and so nobody thinks these are fine.
-  const NO_SEED_YET = new Set(['lina_idle', 'lina_walk', 'mariam_idle']);
+  const NO_SEED_YET = new Set(['jamilla_idle', 'jamilla_walk', 'mariam_idle']);
   const missing = [];
   for (const entry of MANIFEST.entries) {
     if (entry.kind !== 'character_sheet') continue;

@@ -159,7 +159,7 @@ test('starting and advancing a quest stamps the step id', () => {
 
 test('the save migration runs and records the quest-data version', () => {
   const save = read('src/renderer/game/systems/saveSystem.js');
-  assert.match(save, /const CURRENT_VERSION = 7;/);
+  assert.match(save, /const CURRENT_VERSION = 8;/);
   assert.match(save, /migrated\.version === 6\) migrated = migrateV6toV7/);
   assert.match(save, /questDataVersion: QUEST_DATA_VERSION/);
 });

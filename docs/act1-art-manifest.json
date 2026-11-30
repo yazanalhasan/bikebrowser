@@ -3277,8 +3277,8 @@
       }
     },
     {
-      "slot": "lina_idle",
-      "target_repo_path": "public/assets/game/act1/characters/lina_idle.png",
+      "slot": "jamilla_idle",
+      "target_repo_path": "public/assets/game/act1/characters/jamilla_idle.png",
       "origin": "generated",
       "kind": "character_sheet",
       "new_character": true,
@@ -3296,20 +3296,21 @@
       },
       "provenance": {
         "tool": "Grok Bot GenerateImage (NOT on EB approved-source list - needs review/registration)",
-        "prompt_summary": "Lina idle 4x4; 16-bit SNES pixel art matching Zuzu Native96; magenta bg",
+        "prompt_summary": "Jamilla idle 4x4; 16-bit SNES pixel art matching Zuzu Native96; magenta bg",
         "character_brief": "8-yr-old girl, brown high ponytail, teal star tee, purple shorts, orange backpack",
         "reference_images": "Zuzu Native96 walk/idle raw sheets; MrsRamirez idle/talk raw sheets",
         "raw_file": "bb-art-work/gen2/lina_idle_raw.jpg",
+        "rename_note": "The character was called Lina until 2026-11-29. The in-repo sheet was renamed from lina_idle.png to jamilla_idle.png, same pixels; the raw file keeps its old name.",
         "post": "chars.py: chroma key, uniform per-sheet scale, premultiplied box downsample, feet at y=91, defringe"
       },
       "qa": {
         "score": 4,
-        "notes": "style/size match Zuzu Native96 (Lina 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
+        "notes": "style/size match Zuzu Native96 (Jamilla 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
       }
     },
     {
-      "slot": "lina_walk",
-      "target_repo_path": "public/assets/game/act1/characters/lina_walk.png",
+      "slot": "jamilla_walk",
+      "target_repo_path": "public/assets/game/act1/characters/jamilla_walk.png",
       "origin": "generated",
       "kind": "character_sheet",
       "new_character": true,
@@ -3327,15 +3328,16 @@
       },
       "provenance": {
         "tool": "Grok Bot GenerateImage (NOT on EB approved-source list - needs review/registration)",
-        "prompt_summary": "Lina (kid companion) walk 4x4; 16-bit SNES pixel art matching Zuzu Native96; magenta bg",
+        "prompt_summary": "Jamilla (kid companion) walk 4x4; 16-bit SNES pixel art matching Zuzu Native96; magenta bg",
         "character_brief": "8-yr-old girl, brown high ponytail, teal star tee, purple shorts, orange backpack",
         "reference_images": "Zuzu Native96 walk/idle raw sheets; MrsRamirez idle/talk raw sheets",
         "raw_file": "bb-art-work/gen2/lina_walk_raw.jpg",
+        "rename_note": "The character was called Lina until 2026-11-29. The in-repo sheet was renamed from lina_walk.png to jamilla_walk.png, same pixels; the raw file keeps its old name.",
         "post": "chars.py: chroma key, uniform per-sheet scale, premultiplied box downsample, feet at y=91, defringe"
       },
       "qa": {
         "score": 4,
-        "notes": "style/size match Zuzu Native96 (Lina 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
+        "notes": "style/size match Zuzu Native96 (Jamilla 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
       }
     },
     {
@@ -3740,7 +3742,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "style/size match Zuzu Native96 (Lina 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
+        "notes": "style/size match Zuzu Native96 (Jamilla 80px tall, Mariam 84px). Talk side rows reuse 2 frames."
       }
     },
     {
@@ -3870,7 +3872,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Lina and Mariam at 96px."
+        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
       }
     },
     {
@@ -4107,7 +4109,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Lina and Mariam at 96px."
+        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
       }
     },
     {
@@ -4350,7 +4352,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Lina and Mariam at 96px."
+        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
       }
     },
     {
@@ -5040,7 +5042,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Lina and Mariam at 96px."
+        "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
       }
     },
     {

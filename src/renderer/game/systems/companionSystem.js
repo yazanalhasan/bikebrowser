@@ -1,11 +1,13 @@
 /**
- * Companion system — a friend who walks with the player.
+ * Companion system — someone who walks with the player.
  *
- * Today: Lina, Zuzu's kid companion in Act 1. She appears beside him in the
- * neighborhood and the desert, comments on what he finds, and can be talked
- * to for a hint. She is NOT a second controllable character, NOT a
- * quest-giver, and she does not fight, fetch, or replace the bike, the lab
- * or the quest engine. Her lines live in `data/companions.js`.
+ * Today: Jamilla, Zuzu's older sister in Act 1. She appears beside him in
+ * the neighborhood, the desert and at the lake, and can be talked to. She
+ * is NOT a second controllable character, and she does not fight, fetch,
+ * or replace the bike, the lab or the quest engine. Her lines live in
+ * `data/companions.js`. She does give quests (the Act 1 biology ones), but
+ * not from here: this module only mounts and moves her, and what happens
+ * when the child talks to her is `systems/companionQuestTurn.js`.
  *
  * Scales to: any later travelling companion. The follow behaviour, the
  * sheet-driven sprite and the save record are companion-agnostic; who is
@@ -41,8 +43,8 @@ const MOVING_SPEED = 12;
 /** Walk-cycle frames per second. */
 const WALK_FPS = 7;
 
-// Sheet row order for the Act 1 companion sheets. lina_walk is in Zuzu's
-// walk order (down, left, right, up); lina_idle is in Zuzu's idle order
+// Sheet row order for the Act 1 companion sheets. jamilla_walk is in Zuzu's
+// walk order (down, left, right, up); jamilla_idle is in Zuzu's idle order
 // (down, right, left, up).
 const WALK_ROWS = { down: 0, left: 1, right: 2, up: 3 };
 const IDLE_ROWS = { down: 0, right: 1, left: 2, up: 3 };
@@ -55,7 +57,7 @@ const IDLE_ROWS = { down: 0, right: 1, left: 2, up: 3 };
  *
  * @param {Phaser.Scene} scene
  * @param {object} config
- * @param {string} config.id            companion id (e.g. 'lina')
+ * @param {string} config.id            companion id (e.g. 'jamilla')
  * @param {string} config.name          display name
  * @param {string} config.walkSheet     character-sheet slot for walking
  * @param {string} config.idleSheet     character-sheet slot for idling

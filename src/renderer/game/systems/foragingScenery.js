@@ -291,9 +291,14 @@ export function handlePlantInteract(scene, species, label, plantX, plantY) {
         ? activeQuestGiverName(state)
         : null;
       const found = `Found ${grantedItem.replace(/_/g, ' ')}! ${desc}`;
+      // A giver who walks with Zuzu (Jamilla) is not somewhere to go back
+      // to: she is beside him.
+      const giverId = QUESTS[state?.activeQuest?.id]?.giver;
+      const besideHim = Boolean(scene._companions?.some((c) => c.id === giverId));
+      const send = besideHim ? `Show ${giver}.` : `Bring this back to ${giver}.`;
       text = giver ? `${found}
 
-Bring this back to ${giver}.` : found;
+${send}` : found;
     }
 
     scene.registry.set('dialogEvent', {

@@ -95,7 +95,10 @@ test('MUST2: an NPC can still offer while another quest runs', () => {
   // The switch path asks the other question, and must get an answer.
   const offer = getNextQuestForNPC('mr_chen', state, { ignoreActive: true });
   assert.ok(offer, 'Mr. Chen has something to offer');
-  assert.equal(offer, 'food_chain_tracker');
+  // His next quest is the bridge now: Follow the Food Chain is Jamilla's
+  // (owner decision, 2026-11-29), so he no longer offers it.
+  assert.equal(offer, 'bridge_collapse');
+  assert.equal(getNextQuestForNPC('jamilla', state, { ignoreActive: true }), 'food_chain_tracker');
 });
 
 test('MUST2: the offer reads as a swap and parks the other quest', () => {
@@ -225,10 +228,13 @@ test('SHOULD: a treatment cannot be applied away from the patient', () => {
   ]) {
     const step = QUESTS[questId].steps.find((s) => s.id === stepId);
     assert.ok(step, `${questId}/${stepId} exists`);
-    assert.equal(step.requiresGiver, true, `${stepId} must need the patient`);
+    // The patient, by name. Jamilla gives these quests now, so
+    // `requiresGiver` would ask for the wrong person.
+    assert.equal(step.requiresNpc, 'mrs_ramirez', `${stepId} must need the patient`);
+    assert.notEqual(step.requiresGiver, true);
 
     const away = dialogForStep(step, { activeQuest: { id: questId, stepIndex: 0 } },
-      'Mrs. Ramirez', { giverPresent: false });
+      'Jamilla', { giverPresent: true, npcPresent: false, npcName: 'Mrs. Ramirez' });
     assert.equal(away.step, null, `${stepId} must not be completable away`);
     assert.equal(away.objective, true);
   }

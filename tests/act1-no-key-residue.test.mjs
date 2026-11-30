@@ -8,15 +8,15 @@
  * the art match a magenta-ish test, and they fall into two groups
  * that do not look alike at all:
  *
- *   lina_idle.png        267 magenta-ish, 2 of them touching transparency
- *   lina_walk.png        383 magenta-ish, 2 touching transparency
+ *   jamilla_idle.png        267 magenta-ish, 2 of them touching transparency
+ *   jamilla_walk.png        383 magenta-ish, 2 touching transparency
  *   crystal_cluster.png  184 magenta-ish, 3 touching transparency
  *   beaker.png            85 magenta-ish, 69 touching transparency
  *   zuzu_bike.png         80 magenta-ish, 77 touching transparency
  *
  * Key residue sits on the silhouette, because that is where the
  * background was. Drawn purple sits inside the shape — and rendering
- * those pixels bright green showed exactly what they are: Lina's
+ * those pixels bright green showed exactly what they are: Jamilla's
  * shorts and a purple crystal. The ~880 in the review is very close
  * to the 863 interior pixels, so the count was almost certainly
  * counting the shorts and the crystal.
@@ -369,7 +369,7 @@ test('the mine cart is one object, not a cart and a sliver of its neighbour', ()
 });
 
 test('the de-key script only ever touches the edge', () => {
-  // The protection for Lina's shorts and the crystal is that the
+  // The protection for Jamilla's shorts and the crystal is that the
   // script requires adjacency to transparency. If that condition is
   // ever dropped, 856 drawn-purple pixels go with it.
   const src = readFileSync(new URL('scripts/art/dekey_fringe.py', root), 'utf8');
