@@ -136,6 +136,8 @@ export default class LakeEdgeScene extends LocalSceneBase {
       radius: isRaftDockMode ? 95 : 55,
       metadata: { questObservation: 'buoyancy_test_passed' },
       onInteract: () => {
+        // The water at the end of the pier.
+        this.registry.get('audioManager')?.playSfx?.('splash');
         let state = this.registry.get('gameState');
         const step = getCurrentStep(state);
         if (state?.activeQuest?.id === 'boat_puzzle' && step?.id !== 'test_raft') {

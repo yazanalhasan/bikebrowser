@@ -779,6 +779,13 @@ export default function GameContainer() {
 
     // Listen for dialog events from scenes
     game.registry.events.on('changedata-dialogEvent', (_parent, value) => {
+      // A tiny blip when a new line appears. Quiet (see the manifest), and
+      // only for a line that is actually new: closing the box, or the same
+      // line written again, makes no sound.
+      const before = lastDialogRef.current;
+      if (value?.text && value.text !== before?.text) {
+        game.registry.get('audioManager')?.playSfx?.('dialog_blip');
+      }
       lastDialogRef.current = value ?? null;
       setDialog(value);
     });

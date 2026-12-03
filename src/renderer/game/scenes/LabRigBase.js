@@ -441,6 +441,11 @@ export default class LabRigBase extends LocalSceneBase {
 
   create() {
     super.create();
+    // The labs have no ambience of their own; a soft bubbling on the way
+    // in says "this is the lab". Once per visit, a little after the fade.
+    this.time.delayedCall(500, () => {
+      this.registry.get('audioManager')?.playSfx?.('lab_bubbling');
+    });
     // Every control is built by now, including the ones a subclass
     // mounts, so this is the point where a finger-sized hit area can be
     // given to the ones that need it (plan 0.5).
