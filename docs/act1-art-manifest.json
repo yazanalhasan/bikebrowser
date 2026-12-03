@@ -5899,7 +5899,7 @@
       "source_path": "/workspace/bb-art-work/gen_selected/ui_sparkle.png",
       "kind": "world_prop",
       "replaces": "✨",
-      "scenes": "CopperMine",
+      "scenes": "all",
       "size": [
         23,
         24

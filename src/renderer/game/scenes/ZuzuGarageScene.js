@@ -12,6 +12,7 @@
  * World size: 800×600 (viewport-scale, no scrolling needed)
  */
 
+import { INTEGER_ZOOM } from '../../../game/art/artConfig.js';
 import Phaser from 'phaser';
 
 import LocalSceneBase from './LocalSceneBase.js';
@@ -36,6 +37,10 @@ import { createTargetPointer } from '../systems/targetPointer.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { addLamp } from '../systems/atmosphere.js';
+
+/** Where along the top wall the painted string of bulbs gives light (fractions of the room's width). */
+const GARAGE_STRING_LIGHTS = Object.freeze([0.14, 0.38, 0.62, 0.86]);
 
 /**
  * Ambient lift for the garage interior (see `_liftInteriorLight`).
@@ -130,11 +135,19 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     this.addWall(o.x, o.y, o.w, o.h);
     // tileSprite (not a stretched image) so the plate is sampled at native
     // resolution and the stucco grain keeps its scale in a thin band.
-    this.addGroundTexture(
+    const band = this.addGroundTexture(
       ART.zuzugarage_wall_backdrop,
       o.x - o.w / 2, o.y - o.h / 2, o.w, o.h,
       { depth: 1 },
     );
+    // The bands carry on past the room (a wide window sees the wall
+    // beyond it), so they all sample the plate at the same place: by
+    // world position. Each sampling from its own corner showed five
+    // different pieces of the painting meeting at hard joins.
+    if (band && INTEGER_ZOOM) {
+      band.tilePositionX = band.x;
+      band.tilePositionY = band.y;
+    }
   }
 
   /**
@@ -266,6 +279,16 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     // capture). Brightened here in code rather than by regenerating the
     // art, so the plates stay exactly as delivered.
     this._liftInteriorLight(width, height);
+    // The string of bulbs painted along the top wall gives real light
+    // (P3): the bench, the pegboard, the bike and Zuzu warm up as they
+    // near the top wall. The room's ambient stays at full, so this only
+    // adds; nothing gets darker than it was painted. The floor and wall
+    // plates are left out of it (see ATMOSPHERE: they cost too much).
+    for (const fx of GARAGE_STRING_LIGHTS) {
+      addLamp(this, Math.round(width * fx), 36, {
+        color: 0xffd08a, radius: 260, intensity: 0.18, z: 80,
+      });
+    }
 
     // === STRING LIGHTS (ceiling ambience) ===
     // Ambience art from the bundle (slot `garage_lights`) — strung along the

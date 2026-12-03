@@ -289,8 +289,6 @@ export function planDryWash(width, height, seedText = 'dry_wash_fg_v1') {
   };
 }
 
-/** Phaser.Textures.FilterMode.NEAREST, by value: no Phaser import here. */
-const NEAREST = 1;
 
 /**
  * Bake the plan into one texture and return the Image showing it.
@@ -318,17 +316,31 @@ export function bakeDryWash(scene, area, opts = {}) {
   const rt = scene.make.renderTexture({
     width: plan.width, height: plan.height, add: false,
   });
+  // The stamps are kept until the texture has been rendered: in
+  // Phaser 4 draw() only queues the stamp, so destroying it straight
+  // away (as the Phaser 3 code did) leaves the queue pointing at nothing.
+  const stamps = [];
   for (const d of plan.draws) {
     const img = scene.make.image({ key: atlas, frame: d.slot, add: false })
       .setOrigin(0, 0);
     // Integer positions: a tile on a half pixel is where the dark
     // seams at fractional zoom come from.
     rt.draw(img, Math.round(d.x), Math.round(d.y));
-    img.destroy();
+    stamps.push(img);
   }
 
+  // Phaser 4 buffers draw commands; nothing is in the texture until
+  // render() runs them. Without this the saved texture is blank and the
+  // Dry Wash has no ground. (Phaser 3 drew at once and has no render().)
+  if (typeof rt.render === 'function') rt.render();
+  for (const img of stamps) img.destroy();
   rt.saveTexture(key);
-  scene.textures.get(key).setFilter(NEAREST);
+  // No setFilter() here. In Phaser 4, setting a filter on a texture that
+  // was rendered into (a DynamicTexture) leaves it blank: the Dry Wash had
+  // no ground at all after the upgrade, and taking this one call away
+  // brought it back (probed 2026-11-29: same bake, with and without).
+  // The game config sets pixelArt, so the texture samples NEAREST anyway;
+  // tests/e2e-prod/drywash-ground.spec.js looks at the pixels on screen.
 
   const shown = scene.add.image(Math.round(area.x), Math.round(area.y), key)
     .setOrigin(0, 0)
