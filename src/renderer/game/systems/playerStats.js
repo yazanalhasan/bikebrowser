@@ -85,7 +85,7 @@ export function applyPlantEffect(stats, plantEffect, source, now, qualityMultipl
       case 'cardiac_stress':
         next = modifyStat(next, 'toxicity', riskDelta * 0.8);
         next = modifyStat(next, 'health', -riskDelta * 0.1);
-        messages.push(`Heart strain — use sparingly`);
+        messages.push(`Use sparingly`);
         break;
       case 'gastrointestinal':
         next = modifyStat(next, 'stamina', -riskDelta);

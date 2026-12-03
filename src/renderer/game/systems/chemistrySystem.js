@@ -39,7 +39,9 @@ export function extractChemicals(plantId, partKey, skillLevel = 1) {
 
   for (const compoundId of part.chemistry) {
     const compound = COMPOUNDS[compoundId];
-    if (!compound) continue;
+    // `pipeline: false` marks a record the molecular biology bench
+    // names but this battery pipeline never extracted.
+    if (!compound || compound.pipeline === false) continue;
 
     // Merge properties: part properties influence extraction quality
     const extractedProps = {};

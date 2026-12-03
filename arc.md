@@ -435,15 +435,42 @@ one-off hazard.
 
 ### Chemistry Lab
 
-Today: plants, minerals, solvents, dyes, medicinal extracts,
-simple reactions.
+Chemistry is a data substrate, not a second room in Act 1. Compound
+ids, plant-to-compound maps, solvent classes, and dose-response
+parameters live in `src/renderer/game/data/` and are shared with the
+biology workbench. The child does not visit a separate chemistry lab
+to isolate a medicine.
 
-Scales to: plant extraction, dose-response medicine, smelting/
-refining, alloy creation, battery chemistry, fuel/propellant
+Today: plants, minerals, solvent classes, medicinal extracts, and
+simple reactions, expressed as data.
+
+Scales to: plant extraction, dose-response medicine, smelting /
+refining, alloy creation, battery chemistry, fuel / propellant
 concepts, soil and atmosphere analysis, terraforming chemistry.
 
 Discipline: every recipe teaches a principle. Avoid recipe-list
-gameplay.
+gameplay. Extraction, assay, and equation-balancing instruments
+are stations on the single portable workbench (see Biology
+Workbench). Solvents are named as classes (water, oil,
+alcohol-like), never as a real laboratory shopping list.
+
+**Equation balancing (UTM pattern, owner t122u).** A station on
+the same bench, not a second room. The child sets a coefficient
+in front of each molecule, by tapping or dragging, until every
+element's atom count matches on both sides. A live counter shows
+each element's atoms on the left and on the right, and a balance
+scale levels when the equation is balanced. Feedback names the
+unbalanced atom in kid-friendly words, for example "There is more
+oxygen on the left than on the right." Reactions are data, tied
+to the game world. Act 1 starts with rust on the bridge steel
+(4 Fe + 3 O2 → 2 Fe2O3), a simple fuel fire (CH4 + 2 O2 → CO2 +
+2 H2O), photosynthesis in his plants (6 CO2 + 6 H2O → C6H12O6 +
+6 O2; sunlight is a condition, not a molecule to balance), and
+copper from the mine darkening (2 Cu + O2 → 2 CuO). Later acts
+add harder redox: bio-battery, smelting, and refining. Every
+equation in the data must be verified. Formulas in this station
+are equation notation; they do not add names to the ten-compound
+on-screen allow-list.
 
 ### Biology Workbench
 
@@ -469,6 +496,62 @@ the last. Each mode is unlocked by demonstrating competence in
 the previous one. The player does not switch tools — the tool
 deepens.
 
+**Molecular instrument suite (UTM pattern).** The workbench hosts a
+small set of instruments the way the Universal Testing Machine and
+the thermal rig already do: pick a sample, press start, watch a
+visible process, read a chart drawn from data. In Act 1 (Stage 1)
+those instruments are: grind and solvent extraction, paper or column
+chromatography, stylized fingerprint matching, a dose-response
+assay, and equation balancing. The assay is the UTM analog for
+dose — the same compound can help or harm, and the useful window
+is visible. Equation balancing is the UTM analog for reactions —
+atoms are conserved, and the child sees it on a scale. In Act 2
+(Stage 2, designed now, not built in the first implementation) the
+same bench adds DNA extraction, PCR, gel electrophoresis, a
+biosynthesis pathway puzzle, a metabolism / half-life view, and
+harder redox equations (bio-battery, smelting, refining). In Act 3 (Stage 3) the same bench,
+now portable in a habitat, runs the ecosystem check already specified
+below. Furniture is one workbench; chemistry and biology remain two
+data systems that share plant and compound ids.
+
+The first Act 1 hook is desert healer (`desert_healer`): after
+foraging creosote, Zuzu runs a creosote fraction on the assay and
+must see the useful window versus liver risk before crafting the
+salve. The Dirty Spring puzzle at the lake (`contaminated_spring` in
+`src/renderer/game/data/obstacles.js`) first accepts either raw
+creosote leaves or a tested creosote lignan fraction from the bench,
+so the puzzle is never blocked while the bench is still unlocking.
+Once the Act 1 stations have shipped and are reachable, a follow-up
+switches the spring so it requires the tested fraction only. Raw
+leaves then fail with a hint to use the bench. Saves that already
+solved the spring stay solved.
+
+North American ephedra (Mormon tea) stays in the world and may
+still grant a mild refreshing speed boost. The bench does not
+isolate ephedrine from it, and the game must not claim that modern
+ephedrine comes from this desert plant, or that the speed boost is
+ephedrine.
+
+At most about ten real compound names appear on screen, each with
+its chemical structure, drawn from data (see the allow-list in the
+build brief). Other mixtures stay unnamed.
+
+**Act 2 engineered fibre composite (designed now, not built in the
+first implementation).** Zuzu strengthens yucca leaf fibres by
+boosting the plant's cellulose and lignin pathways, then expresses
+the jojoba wax-ester pathway as a matrix and water seal: fatty
+acyl-CoA reductase (FAR) makes fatty alcohols, and wax synthase
+(WS) joins them to fatty acyl-CoA to make a wax ester. Jojoba wax
+alone does not make a fibre stiff; stiffness comes from the
+cellulose and lignin, and the wax is the binder, the way a
+composite is fibre plus matrix. He tests a sample on the Universal
+Testing Machine against wood, aluminium, steel, and carbon fibre.
+The plant composite is lighter and renewable, stronger than wood,
+and does not beat steel or carbon fibre. That trade-off is the
+lesson. Uses: spacecraft greenhouse module or rover panels in
+Act 2; grown in the habitat in Act 3. This is a kid-level gene-tile
+puzzle, not a realistic genetic-engineering simulation.
+
 #### Stage 1 — Recipe Biology (introduced Act 1, dominant Act 1–early Act 2)
 
 The UTM analog: place known inputs, observe known outputs.
@@ -478,6 +561,15 @@ The player combines:
 - Seed + water + light + soil → plant growth.
 - Microbe + nutrient + temperature → bacterial culture.
 - Plant extract + solvent + dose → tincture.
+
+Act 1 also exposes the extract path as visible instruments
+(extraction, chromatography, fingerprint matching, dose-response
+assay) and an equation-balancing station for world-tied reactions
+(rust, a fuel fire, photosynthesis, copper oxidation). Failure
+modes stay diagnosable: wrong solvent class, smeared bands, a mixed
+fingerprint, a dose that does nothing, a dose that crosses into
+harm, or an equation whose oxygen (or another named atom) does not
+yet match on both sides.
 
 The workbench shows the inputs as discrete items dropped into
 named slots, runs a visible process (germination timeline,
@@ -1137,3 +1229,18 @@ Future carry-forward substrate documents must include an equivalent
   their primitive integration per §8.1. Existing arc.md prose is
   preserved verbatim except for these additive references and
   status markers.
+- v1.5 — 2026-11-29 — Molecular instrument suite added to the
+  Biology Workbench: Act 1 stations (extraction, chromatography,
+  fingerprint matching, dose-response assay) as the UTM-pattern
+  deepening of Stage 1, plus an equation-balancing station on the
+  same bench; Act 2 gene, metabolism, engineered yucca/jojoba
+  fibre-composite, and harder redox-equation stations designed but
+  not built; Chemistry Lab clarified as a shared data substrate
+  rather than a second Act 1 room. Ephedra lore corrected: North American Mormon
+  tea is not the source of pharmaceutical ephedrine, but a mild
+  refreshing speed boost may remain. Dirty Spring will later require
+  the tested bench fraction. On-screen named compounds capped at
+  about ten, each with a structure. Yerba mansa claims softened to
+  traditional use and a variable mixture. Owner approved adding the
+  bench to this document, and recorded the follow-up decisions on
+  2026-11-29.
