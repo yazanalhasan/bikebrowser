@@ -1,0 +1,543 @@
+{
+    "id": "c9edd00f-f8ef-4149-a4e6-ebd639ad1e74",
+    "sceneType": "SCENE",
+    "settings": {
+        "compilerInsertSpaces": true,
+        "compilerTabSize": 2,
+        "exportClass": true,
+        "autoImport": true,
+        "importFileExtension": true,
+        "preloadPackFiles": [],
+        "createMethodName": "editorCreate",
+        "sceneKey": "TrainingGarage"
+    },
+    "displayList": [
+        {
+            "type": "Layer",
+            "id": "062d668c-819e-4fc0-8b81-352b844e4595",
+            "label": "ground_floor",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "e9cac88b-5978-47dc-bcd3-2384897aa99e",
+                    "label": "ground_floor_1",
+                    "texture": {
+                        "key": "act1.grounds.zuzugarage_floor"
+                    },
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 800,
+                    "height": 600
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "1f6c638d-d131-4dd9-bfd7-58152d266b71",
+            "label": "walls",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "536adc7d-b902-4496-a52b-091fa8bb8ed6",
+                    "label": "walls_1",
+                    "texture": {
+                        "key": "act1.grounds.zuzugarage_wall_backdrop"
+                    },
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 800,
+                    "height": 40
+                },
+                {
+                    "type": "TileSprite",
+                    "id": "c68fa571-9845-46cf-b5aa-c63abd516119",
+                    "label": "walls_2",
+                    "texture": {
+                        "key": "act1.grounds.zuzugarage_wall_backdrop"
+                    },
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 40,
+                    "height": 600
+                },
+                {
+                    "type": "TileSprite",
+                    "id": "03da3686-dc29-40f3-b0b4-92a1f93e0e30",
+                    "label": "walls_3",
+                    "texture": {
+                        "key": "act1.grounds.zuzugarage_wall_backdrop"
+                    },
+                    "x": 760,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 40,
+                    "height": 600,
+                    "tilePositionX": 760
+                },
+                {
+                    "type": "TileSprite",
+                    "id": "6357a63c-a967-450e-974a-88a633e838a1",
+                    "label": "walls_4",
+                    "texture": {
+                        "key": "act1.grounds.zuzugarage_wall_backdrop"
+                    },
+                    "y": 560,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 300,
+                    "height": 40,
+                    "tilePositionY": 560
+                },
+                {
+                    "type": "TileSprite",
+                    "id": "2eae3355-15da-46ce-8fc6-bc2601c37b60",
+                    "label": "walls_5",
+                    "texture": {
+                        "key": "act1.grounds.zuzugarage_wall_backdrop"
+                    },
+                    "x": 500,
+                    "y": 560,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 300,
+                    "height": 40,
+                    "tilePositionX": 500,
+                    "tilePositionY": 560
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "d798c8e5-6fd0-447c-9c43-b29c956ca90a",
+            "label": "pegboard",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "65d27efa-762f-493b-8c3a-5d11e2adc011",
+                    "label": "pegboard_1",
+                    "texture": {
+                        "key": "act1.props.pegboard"
+                    },
+                    "x": 400,
+                    "y": 64,
+                    "scaleX": 3,
+                    "scaleY": 3,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "557c2aa1-0450-4d6d-bee3-ea01c86b4c48",
+            "label": "workbench",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "c51f58ae-4418-4327-b698-0110da7ad93c",
+                    "label": "workbench_1",
+                    "texture": {
+                        "key": "act1.props.workbench"
+                    },
+                    "x": 141,
+                    "y": 155,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "ec260204-35bb-4067-9c32-c0c6e71b996e",
+            "label": "station_markers_thermometer",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "c0f51086-6952-49cf-ac68-c958f615f775",
+                    "label": "station_markers_thermometer_1",
+                    "texture": {
+                        "key": "act1.challenges.thermometer"
+                    },
+                    "x": 55,
+                    "y": 293,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "e2d4d169-8bb9-4a56-98cd-a135f64c517c",
+            "label": "station_markers_icon_bike",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "1827f1f4-d823-4d07-a3b3-bde0bddff41f",
+                    "label": "station_markers_icon_bike_1",
+                    "texture": {
+                        "key": "act1.map.icon_bike"
+                    },
+                    "x": 67,
+                    "y": 415,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75
+                },
+                {
+                    "type": "Image",
+                    "id": "f963895b-0792-453e-9d87-cde4bbc06dd4",
+                    "label": "station_markers_icon_bike_2",
+                    "texture": {
+                        "key": "act1.map.icon_bike"
+                    },
+                    "x": 64,
+                    "y": 458,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "e3287716-7691-41c9-beb1-654baf7882c3",
+            "label": "parts_bin",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "9c7c75f3-87be-47f0-a55b-67ad7b9b6e22",
+                    "label": "parts_bin_1",
+                    "texture": {
+                        "key": "act1.props.parts_bin"
+                    },
+                    "x": 66,
+                    "y": 370,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "9b8dfd7b-443b-4900-9266-97b6ddbbb7fc",
+                    "label": "parts_bin_2",
+                    "texture": {
+                        "key": "act1.props.parts_bin"
+                    },
+                    "x": 174,
+                    "y": 100,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "07c98d3b-7f92-415b-b965-79f78a555172",
+            "label": "hex_key_set",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "9bb6c53f-195f-4a6d-9888-98797eb7f36d",
+                    "label": "hex_key_set_1",
+                    "texture": {
+                        "key": "act1.props.hex_key_set"
+                    },
+                    "x": 67,
+                    "y": 508,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "2705ac33-f0e3-4f68-9f9f-5bdca8881f51",
+                    "label": "hex_key_set_2",
+                    "texture": {
+                        "key": "act1.props.hex_key_set"
+                    },
+                    "x": 214,
+                    "y": 124,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "e42e4621-16b9-489f-9b09-a94c6f956da6",
+            "label": "items_water_bottle",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "5bee28bd-96da-4b0d-a5f5-baabf74f6d17",
+                    "label": "items_water_bottle_1",
+                    "texture": {
+                        "key": "act1.items.water_bottle"
+                    },
+                    "x": 748,
+                    "y": 420
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "c2a100a7-63d1-4fb9-a108-20e7fb1440db",
+            "label": "multi_tool",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "702d99e7-45a0-4846-9720-64aef28fee1c",
+                    "label": "multi_tool_1",
+                    "texture": {
+                        "key": "act1.props.multi_tool"
+                    },
+                    "x": 141,
+                    "y": 125,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "0c8ec0ad-c744-438f-a96f-1cd86ef55f3f",
+            "label": "toolbox",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "a4fa79a9-4b1a-4541-ad29-2e8e8d683cac",
+                    "label": "toolbox_1",
+                    "texture": {
+                        "key": "act1.props.toolbox"
+                    },
+                    "x": 217,
+                    "y": 85,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "9d2b7a9c-e581-4074-8f08-3a64e18fa94f",
+            "label": "beaker",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "0e82b22e-50ad-4061-87c7-0f96ef429a31",
+                    "label": "beaker_1",
+                    "texture": {
+                        "key": "act1.props.beaker"
+                    },
+                    "x": 60,
+                    "y": 249,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "f5009569-caa8-488c-b317-b7cbd1250b66",
+            "label": "zuzu_bike",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "14477d84-35e8-4a40-8914-0f4e49fe58a0",
+                    "label": "zuzu_bike_1",
+                    "texture": {
+                        "key": "act1.props.zuzu_bike"
+                    },
+                    "x": 400,
+                    "y": 215,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "bf4c01b3-860d-4876-99f6-5e0ce28381ea",
+            "label": "items_notebook",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "18e7791f-774b-4087-a9b6-ac4b7ff022b8",
+                    "label": "items_notebook_1",
+                    "texture": {
+                        "key": "act1.items.notebook"
+                    },
+                    "x": 640,
+                    "y": 152
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "2e2b2bb7-04bd-4b2b-8629-55fbadce9a1b",
+            "label": "items_pencil",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "cff0b1a8-9347-4330-89c1-e1a3748cf363",
+                    "label": "items_pencil_1",
+                    "texture": {
+                        "key": "act1.items.pencil"
+                    },
+                    "x": 680,
+                    "y": 152
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "f126f8ed-14c7-4951-807e-ff6552297e15",
+            "label": "slot_repair_stand",
+            "list": [
+                {
+                    "type": "Container",
+                    "id": "5d57e6d9-6009-407c-80cf-d4929322d438",
+                    "label": "repair_stand_slot",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -80,
+                    "hitArea.y": -70,
+                    "hitArea.width": 160,
+                    "hitArea.height": 140,
+                    "x": 520,
+                    "y": 330
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "c621f834-e4ad-4205-8245-ece33431430c",
+            "label": "slot_exit_door",
+            "list": [
+                {
+                    "type": "Container",
+                    "id": "46359301-260e-4d97-9ce7-1d164955e71e",
+                    "label": "exit_door_slot",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -100,
+                    "hitArea.y": -22,
+                    "hitArea.width": 200,
+                    "hitArea.height": 44,
+                    "x": 400,
+                    "y": 580
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "34f451c3-1ea7-46ad-93d7-74365ac0f4f3",
+            "label": "lamps_string_lights",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "96c4a277-58be-4e3b-8acd-28d3b8eb1101",
+                    "label": "lamps_string_lights_1",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 64,
+                    "y": 46,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "c50d9573-09e0-45e2-af4e-95d946bb3781",
+                    "label": "lamps_string_lights_2",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 192,
+                    "y": 46,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "d270726f-2d82-4436-8ed6-c3f038c45d5b",
+                    "label": "lamps_string_lights_3",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 320,
+                    "y": 46,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "c45f789c-8eac-46e4-98c1-b7779a886c27",
+                    "label": "lamps_string_lights_4",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 448,
+                    "y": 46,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "14cbfa6b-e696-47b7-9378-09f32ea4601e",
+                    "label": "lamps_string_lights_5",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 576,
+                    "y": 46,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "31b9a66c-d740-40d9-a8cf-0181430e53b8",
+                    "label": "lamps_string_lights_6",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 704,
+                    "y": 46,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "47e2bb59-f323-4e8c-8d15-2644b486521c",
+                    "label": "lamps_string_lights_7",
+                    "texture": {
+                        "key": "act1.props.string_lights"
+                    },
+                    "x": 832,
+                    "y": 46,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "f48db1d3-9d60-4dc4-932f-ac528b97f159",
+            "label": "zuzu",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "11aa736c-5716-487e-aef1-09a0001c2585",
+                    "label": "zuzu_spawn",
+                    "texture": {
+                        "key": "zuzu_atlas",
+                        "frame": "zuzu_idle_down"
+                    },
+                    "x": 400,
+                    "y": 350,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 1
+                }
+            ]
+        }
+    ],
+    "plainObjects": [],
+    "meta": {
+        "app": "Phaser Editor - Scene Editor",
+        "url": "https://phaser.io/editor",
+        "contentType": "phasereditor2d.core.scene.SceneContentType",
+        "version": 5
+    }
+}

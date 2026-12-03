@@ -40,6 +40,8 @@ import {
 import { companionTurn } from '../systems/companionQuestTurn.js';
 import { getPhysicsState, wireCameraToMCP } from '../systems/physicsbridge.js';
 import { localCameraFit, localCameraCenter } from '../utils/localCameraFit.js';
+import { groundApron, mirrorPlacement } from '../utils/groundApron.js';
+import { INTEGER_ZOOM, GROUND_APRON_PX } from '../../../game/art/artConfig.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import { preloadEcologyAssets } from '../systems/ecology/ecologyAssetManifest.js';
 import { addArt, addGround, addBackdrop, hasArt } from '../../../game/assets/act1Art.js';
@@ -664,14 +666,124 @@ export default class LocalSceneBase extends Phaser.Scene {
     return addArt(this, key, x, y, opts);
   }
 
-  /** Tile a seamless scene-ground texture over a rectangle (top-left anchored). */
+  /**
+   * Tile a seamless scene-ground texture over a rectangle (top-left anchored).
+   *
+   * A rectangle that reaches an edge of the room is carried on past that
+   * edge (see `groundApron`): at a whole-number zoom the window is
+   * usually wider than the room, and what shows beside it has to be the
+   * room's own ground, not a flat band. Pass `apron: false` for a patch
+   * that must stop where it was drawn.
+   */
   addGroundTexture(key, x, y, w, h, opts = {}) {
-    return addGround(this, key, x, y, w, h, opts);
+    const world = this.getWorldSize();
+    const grown = (INTEGER_ZOOM && opts.apron !== false && this.usesGroundApron())
+      ? groundApron({ x, y, w, h }, world, GROUND_APRON_PX)
+      : null;
+    if (!grown || (!grown.padLeft && !grown.padTop && grown.w === w && grown.h === h)) {
+      return addGround(this, key, x, y, w, h, opts);
+    }
+    const tile = addGround(this, key, grown.x, grown.y, grown.w, grown.h, opts);
+    // Keep the pattern where it was: the tile under world (x, y) must be
+    // the same tile as before the rectangle grew up and to the left.
+    if (tile) {
+      tile.tilePositionX -= grown.padLeft;
+      tile.tilePositionY -= grown.padTop;
+      this._hasGroundApron = true;
+    }
+    return tile;
+  }
+
+  /** Whether this room's ground carries on past its edges. */
+  usesGroundApron() {
+    return true;
+  }
+
+  /**
+   * Carry a painted image on past the room's edges by mirroring it.
+   *
+   * A painting cannot be tiled the way a ground texture can, but its
+   * mirror image meets it without a seam: the column of pixels either
+   * side of the join is the same column. So on each edge of the room the
+   * image touches, a flipped copy is laid beside it (and in the corner
+   * between two such edges). Used for the lake's water plate and the Dry
+   * Wash's baked ground. The copies are the same production art; nothing
+   * is drawn.
+   *
+   * Above the room is the exception. The top of a painting is sky, and
+   * sky mirrored upward is a landscape hanging upside down over the
+   * lake. There the painting's top row of pixels is carried straight up
+   * instead, which is just more of the same sky.
+   *
+   * @param {Phaser.GameObjects.Image} img origin (0, 0)
+   * @returns {Phaser.GameObjects.Image[]} the copies
+   */
+  addMirrorApron(img) {
+    if (!INTEGER_ZOOM || !img || !this.usesGroundApron()) return [];
+    const world = this.getWorldSize();
+    const sx = img.scaleX; const sy = img.scaleY;
+    const texW = img.frame.width; const texH = img.frame.height;
+    const crop = img.isCropped
+      ? { x: img._crop.x, y: img._crop.y, w: img._crop.width, h: img._crop.height }
+      : { x: 0, y: 0, w: texW, h: texH };
+    // What the image actually shows, in world space.
+    const shown = {
+      x: img.x + crop.x * sx, y: img.y + crop.y * sy, w: crop.w * sx, h: crop.h * sy,
+    };
+    const grown = groundApron(shown, world, 1);
+    const xs = [grown.padLeft ? -1 : null, 0, grown.padRight ? 1 : null];
+    const ys = [grown.padTop ? -1 : null, 0, grown.padBottom ? 1 : null];
+
+    // A cropped image shows part of its texture. The copies use a frame
+    // that IS that part, so they need no crop of their own: a crop on a
+    // flipped image is measured from the other end, and the left-hand
+    // copies simply did not draw.
+    let frameName = img.frame.name;
+    if (img.isCropped) {
+      frameName = `apron:${crop.x},${crop.y},${crop.w},${crop.h}`;
+      if (!img.texture.has(frameName)) {
+        img.texture.add(
+          frameName, img.frame.sourceIndex,
+          img.frame.cutX + crop.x, img.frame.cutY + crop.y, crop.w, crop.h,
+        );
+      }
+    }
+
+    // The top row of the painting, as a frame of its own (see above).
+    const topRow = `apron-top:${crop.x},${crop.y},${crop.w}`;
+    if (grown.padTop && !img.texture.has(topRow)) {
+      img.texture.add(
+        topRow, img.frame.sourceIndex,
+        img.frame.cutX + crop.x, img.frame.cutY + crop.y, crop.w, 1,
+      );
+    }
+
+    const copies = [];
+    for (const dx of xs) {
+      for (const dy of ys) {
+        if (dx === null || dy === null || (dx === 0 && dy === 0)) continue;
+        const place = mirrorPlacement(shown, dx, dy);
+        const above = dy < 0;
+        const copy = this.add.image(
+          place.x, above ? shown.y - GROUND_APRON_PX : place.y,
+          img.texture.key, above ? topRow : frameName,
+        )
+          .setOrigin(0, 0).setScale(sx, above ? GROUND_APRON_PX : sy).setDepth(img.depth)
+          .setScrollFactor(img.scrollFactorX, img.scrollFactorY)
+          .setAlpha(img.alpha).setName(above ? 'apron:sky' : 'apron:mirror');
+        copy.setFlip(place.flipX, above ? false : place.flipY);
+        copies.push(copy);
+      }
+    }
+    if (copies.length) this._hasGroundApron = true;
+    return copies;
   }
 
   /** Stretch a painted backdrop plate over a rectangle (top-left anchored). */
   addBackdropTexture(key, x, y, w, h, opts = {}) {
-    return addBackdrop(this, key, x, y, w, h, opts);
+    const img = addBackdrop(this, key, x, y, w, h, opts);
+    if (img && opts.apron !== false) this.addMirrorApron(img);
+    return img;
   }
 
   /** True when an Act 1 texture is loaded in this scene. */
@@ -1366,6 +1478,10 @@ export default class LocalSceneBase extends Phaser.Scene {
     }
 
     const biome = SCENE_BIOMES[this.getSceneKey()] || DEFAULT_BIOME;
+
+    // No outline round a room whose ground carries on past its edges:
+    // it would be a box drawn across open grass.
+    if (this._hasGroundApron) return;
 
     // World-space edge: scrollFactor stays 1, so zoom moves it with the room.
     const frame = this.add.graphics();

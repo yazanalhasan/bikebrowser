@@ -16,7 +16,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Phaser from 'phaser';
-import { attachLayoutEditor, createGameConfig } from './config.js';
+import { attachLayoutEditor, attachTrainingLevels, createGameConfig } from './config.js';
 import { loadGame, saveGame, resetGame, hasSave } from './systems/saveSystem.js';
 import { getQuestSummary, getInventoryDisplay, getJournalEntries } from './ui/gameHud.js';
 import { TOAST_LIFE_MS } from './ui/toastStyle.js';
@@ -605,6 +605,8 @@ export default function GameContainer() {
     // your console doesn't already have it in scope).
     // Dev layout editor, in a dev build only (see attachLayoutEditor).
     attachLayoutEditor(game).catch(() => {});
+    // Editor-built training levels, dev server only: /play?training=<name>.
+    if (import.meta.env.DEV) attachTrainingLevels(game).catch(() => {});
 
     if (E2E_HANDLE_ENABLED) {
       window.__phaserGame = game;

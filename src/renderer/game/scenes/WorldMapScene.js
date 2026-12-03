@@ -109,6 +109,33 @@ function computeBiomeWeights(tx, ty, anchors, k) {
   return top;
 }
 
+/**
+ * Show `target` only inside a rectangle given in world coordinates.
+ *
+ * Phaser 3 did this with a GeometryMask. In Phaser 4 a GeometryMask only
+ * works on the Canvas renderer, which the game no longer uses by default,
+ * so on WebGL the map's terrain and landmarks spilled over the parchment
+ * border. WebGL uses the Mask filter: the rectangle is drawn into a
+ * texture through the scene's main camera and the target is shown only
+ * where that texture is opaque. The Canvas fallback keeps the old mask.
+ *
+ * The shape never changes after it is drawn, so the filter does not
+ * re-render it every frame.
+ */
+export function clipToRect(scene, target, x, y, w, h) {
+  const shape = scene.make.graphics({ x: 0, y: 0, add: false });
+  shape.fillStyle(0xffffff, 1);
+  shape.fillRect(x, y, w, h);
+  if (scene.sys.game.renderer.type === Phaser.WEBGL) {
+    target.enableFilters();
+    const mask = target.filters.external.addMask(shape, false, scene.cameras.main, 'world');
+    target.once('destroy', () => shape.destroy());
+    return mask;
+  }
+  target.setMask(shape.createGeometryMask());
+  return null;
+}
+
 export default class WorldMapScene extends Phaser.Scene {
   constructor() {
     super({ key: SCENE_KEY });
@@ -997,10 +1024,7 @@ export default class WorldMapScene extends Phaser.Scene {
 
     // Mask the terrain to the parchment rectangle so tiles at the grid
     // edges never spill onto the dark border outside the map.
-    const mask = this.make.graphics({ x: 0, y: 0, add: false });
-    mask.fillStyle(0xffffff, 1);
-    mask.fillRect(mapLeft, mapTop, mapW, mapH);
-    g.setMask(mask.createGeometryMask());
+    clipToRect(this, g, mapLeft, mapTop, mapW, mapH);
 
     container.add(g);
 
@@ -1391,10 +1415,7 @@ export default class WorldMapScene extends Phaser.Scene {
 
     // Mask landmarks to the parchment rectangle so shapes at tile edges never
     // spill onto the dark map border (same pattern as terrain mask).
-    const mask = this.make.graphics({ x: 0, y: 0, add: false });
-    mask.fillStyle(0xffffff, 1);
-    mask.fillRect(mapLeft, mapTop, mapW, mapH);
-    g.setMask(mask.createGeometryMask());
+    clipToRect(this, g, mapLeft, mapTop, mapW, mapH);
 
     container.add(g);
 

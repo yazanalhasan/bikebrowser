@@ -12,6 +12,7 @@
  * World size: 800×600 (viewport-scale, no scrolling needed)
  */
 
+import { INTEGER_ZOOM } from '../../../game/art/artConfig.js';
 import Phaser from 'phaser';
 
 import LocalSceneBase from './LocalSceneBase.js';
@@ -130,11 +131,19 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     this.addWall(o.x, o.y, o.w, o.h);
     // tileSprite (not a stretched image) so the plate is sampled at native
     // resolution and the stucco grain keeps its scale in a thin band.
-    this.addGroundTexture(
+    const band = this.addGroundTexture(
       ART.zuzugarage_wall_backdrop,
       o.x - o.w / 2, o.y - o.h / 2, o.w, o.h,
       { depth: 1 },
     );
+    // The bands carry on past the room (a wide window sees the wall
+    // beyond it), so they all sample the plate at the same place: by
+    // world position. Each sampling from its own corner showed five
+    // different pieces of the painting meeting at hard joins.
+    if (band && INTEGER_ZOOM) {
+      band.tilePositionX = band.x;
+      band.tilePositionY = band.y;
+    }
   }
 
   /**

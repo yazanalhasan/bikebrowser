@@ -86,9 +86,12 @@ test('MUST5: contain fit holds at short and phone sizes too', () => {
 });
 
 test('MUST5: walking rooms still use cover fit', () => {
-  const fit = localCameraFit({ camWidth: 1280, camHeight: 720, ...STREET });
+  // The fill-the-width fit (INTEGER_ZOOM off). With whole-number zoom on,
+  // the same room is still 'cover'; tests/integer-zoom.test.mjs pins that.
+  const fit = localCameraFit({ camWidth: 1280, camHeight: 720, ...STREET, integerZoom: false });
   assert.equal(fit.mode, 'cover');
   assert.equal(fit.fillsWidth, true);
+  assert.equal(localCameraFit({ camWidth: 1280, camHeight: 720, ...STREET }).mode, 'cover');
 });
 
 test('MUST4: no walking room is ever shrunk below 1x', () => {

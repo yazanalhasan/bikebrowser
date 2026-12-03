@@ -37,6 +37,7 @@ import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { layoutReadout } from '../utils/readoutLines.js';
+import { localCameraFit } from '../utils/localCameraFit.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -327,7 +328,17 @@ export default class LabRigBase extends LocalSceneBase {
     const cam = this.cameras?.main;
     const g = this._g || RIG_LAYOUTS.landscape;
     if (!cam) return 1;
-    return Math.min(cam.width / g.world.w, cam.height / g.world.h);
+    // The camera's own fit function, not a copy of its arithmetic. A
+    // copy drifted the first time the fit changed: at 412x915 this said
+    // 1.03 while the camera snapped to a whole zoom of 1, so tap targets
+    // sized for 44 px at 1.03 came out 42.7 px on screen.
+    return localCameraFit({
+      camWidth: cam.width,
+      camHeight: cam.height,
+      worldWidth: g.world.w,
+      worldHeight: g.world.h,
+      mode: 'contain',
+    }).zoom;
   }
 
   /**
@@ -561,14 +572,14 @@ export default class LabRigBase extends LocalSceneBase {
     const w = this._worldDim.w, h = this._worldDim.h;
     // Painted lab wall and bench floor. The faint instrument grid stays on
     // top — it is rig chrome that helps read the apparatus, not scenery.
-    if (!addGround(this, ART.materiallab_wall_backdrop, 0, 0, w, h, { depth: -1 })) {
+    if (!this.addGroundTexture(ART.materiallab_wall_backdrop, 0, 0, w, h, { depth: -1 })) {
       this.add.rectangle(w / 2, h / 2, w, h, COL_BG);
     }
     const grid = this.add.graphics();
     grid.lineStyle(1, COL_GRID, 0.25);
     for (let x = 0; x <= w; x += 40) grid.lineBetween(x, 60, x, h - 40);
     for (let y = 60; y <= h - 40; y += 40) grid.lineBetween(0, y, w, y);
-    if (!addGround(this, ART.materiallab_floor, 0, h - 55, w, 55, { depth: 0 })) {
+    if (!this.addGroundTexture(ART.materiallab_floor, 0, h - 55, w, 55, { depth: 0 })) {
       this.add.rectangle(w / 2, h - 30, w, 50, COL_FLOOR).setDepth(0);
     }
   }
