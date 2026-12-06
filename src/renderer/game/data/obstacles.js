@@ -30,7 +30,11 @@ export const SCENE_OBSTACLES = {
       {
         id: 'heat_zone',
         type: 'hazard',
-        x: 650, y: 400,
+        // On the road. At y=400 the slab and its name reached down onto
+        // the roof of the house south of the kerb (owner, 2026-11-29).
+        // At 350 it covers y 310-390 of the road (290-410), which
+        // leaves the north lane and both kerbs to walk round it.
+        x: 650, y: 350,
         width: 120, height: 80,
         label: 'Scorching Pavement',
         icon: '',

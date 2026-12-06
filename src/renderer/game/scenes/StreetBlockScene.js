@@ -564,7 +564,10 @@ export default class StreetBlockScene extends LocalSceneBase {
       this.add.image(body.x, body.y + body.h / 2, NEIGHBORHOOD_ATLAS, atlasFrame)
         .setOrigin(0.5, 1)
         .setDisplaySize(body.w, facadeH)
-        .setDepth(3);
+        .setDepth(3)
+        // A building: nothing else may stand on it
+        // (tests/e2e-prod/outdoor-layout-clear.spec.js).
+        .setData('layoutRole', 'building');
       // Depth 10 put the nameplate inside the character band and under
       // its own facade: "Zuzu's House" was 17% behind the roof art.
       if (label) {
