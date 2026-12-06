@@ -33,6 +33,7 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
 import { challengeIdFor } from '../systems/challengeIds.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { sparkleBurst } from '../systems/atmosphere.js';
 
 export default class BaseSubScene extends LocalSceneBase {
   constructor(sceneKey) {
@@ -517,6 +518,8 @@ ${config.explanation}`,
         });
         const audioMgr = this.registry.get('audioManager');
         audioMgr?.playSfx('item_pickup');
+        // A few painted sparkles fly out from where the thing was (P3).
+        sparkleBurst(this, ART.sparkle, config.x, config.y);
 
         // Optional scene-specific post-collect hook. Safe — wraps in try/catch so
         // scene-specific logic can't break generic resource collection.

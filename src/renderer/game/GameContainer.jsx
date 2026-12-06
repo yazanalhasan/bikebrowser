@@ -35,6 +35,8 @@ import { completeFieldLesson } from './systems/interactionManager.js';
 import { evaluateAct1 } from './systems/act1Progress.js';
 import ITEMS from './data/items.js';
 import MaterialLogEntry from './components/MaterialLogEntry.jsx';
+import HudIcon from './components/HudIcon.jsx';
+import { itemSlot, shopSlot } from './ui/hudIcons.js';
 import {
   autoSpeak, speak, speakAsNpc, replay as replaySpeech, cancelSpeech, resetLastSpoken,
   isSpeechAvailable, isSpeechEnabled, setSpeechEnabled,
@@ -1488,7 +1490,7 @@ export default function GameContainer() {
               className={HUD_BUTTON_CLASS}
               title="Home"
               aria-label="Home"
-            >🏠</button>
+            ><HudIcon slot="hud:home" /></button>
             <button
               onClick={() => navigate(-1)}
               className={HUD_BUTTON_CLASS}
@@ -1571,37 +1573,39 @@ export default function GameContainer() {
                 onClick={() => toggleGamePanel('quest', !showQuestBoard)}
                 className={HUD_BUTTON_CLASS}
                 title="Quest Board"
-              >📋</button>
+              ><HudIcon slot="hud:quests" /></button>
               <button
                 onClick={() => toggleGamePanel('shop', !showShop)}
                 className={HUD_BUTTON_CLASS}
                 title="Shop"
-              >🏪</button>
+              ><HudIcon slot="hud:shop" /></button>
               <button
                 onClick={() => toggleGamePanel('inventory', !showInventory, !showInventory ? 'ui_panel_open' : 'ui_panel_close')}
                 className={HUD_BUTTON_CLASS}
                 title="Inventory"
-              >🎒</button>
+              ><HudIcon slot="hud:inventory" /></button>
               <button
                 onClick={() => toggleGamePanel('notebook', !showNotebook, !showNotebook ? 'ui_notebook_open' : 'ui_panel_close')}
                 className={HUD_BUTTON_CLASS}
                 title="Notebook"
-              >📓</button>
+              ><HudIcon slot="hud:notebook" /></button>
               <button
                 onClick={() => toggleGamePanel('crafting', !showCrafting)}
                 className={`${HUD_BUTTON_CLASS} ${showCrafting ? 'bg-amber-400 text-white hover:bg-amber-400' : ''}`}
                 title="Crafting (C)"
-              >⚗️</button>
+              ><HudIcon slot="hud:crafting" /></button>
               <button
                 onClick={() => toggleGamePanel('milestones', !showMilestones)}
                 className={`${HUD_BUTTON_CLASS} ${showMilestones ? 'bg-purple-400 text-white hover:bg-purple-400' : ''}`}
                 title="Milestones"
-              >🏆</button>
+              ><HudIcon slot="hud:milestones" /></button>
               <button
                 onClick={() => toggleGamePanel('audio', !showAudioSettings)}
                 className={HUD_BUTTON_CLASS}
                 title="Audio Settings"
-              >{audioSettings?.masterMute ? '🔇' : '🔊'}</button>
+              >{audioSettings?.masterMute
+                ? <HudIcon slot="hud:sound_off" />
+                : <HudIcon slot="hud:sound_on" />}</button>
               <button
                 onClick={() => toggleGamePanel('assistant', !showAssistant)}
                 className={`${HUD_BUTTON_CLASS} ${
@@ -1612,7 +1616,7 @@ export default function GameContainer() {
                   ''
                 }`}
                 title="AI Assistant"
-              >🧠</button>
+              ><HudIcon slot="hud:assistant" /></button>
               {GAMEPLAY_REPORTS_ENABLED && (
               <button
                 onClick={() => toggleGamePanel('report', !showReportPanel)}
@@ -1624,7 +1628,9 @@ export default function GameContainer() {
                 onClick={togglePause}
                 className={HUD_BUTTON_CLASS}
                 title={paused ? 'Resume' : 'Pause'}
-              >{paused ? '▶️' : '⏸️'}</button>
+              >{paused
+                ? <HudIcon slot="hud:resume" />
+                : <HudIcon slot="hud:pause" />}</button>
             </div>
           </div>
         </div>
@@ -1649,7 +1655,7 @@ export default function GameContainer() {
           )}
           {inventory.map((item) => (
             <div key={item.id} className="flex items-center gap-2 py-1 text-xs">
-              <span className="text-lg">{item.icon}</span>
+              <span className="text-lg"><HudIcon slot={itemSlot(item.id)} glyph={item.icon} /></span>
               <div>
                 <div className="font-semibold">{item.name}{item.count > 1 ? ` ×${item.count}` : ''}</div>
                 <div className="text-gray-500">{item.description}</div>
@@ -2231,9 +2237,9 @@ export default function GameContainer() {
       {phase === 'playing' && !dialog && aiToasts.length > 0 && (
         <div className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
           {aiToasts.map((toast) => {
-            const icon = toast.severity === 'critical' ? '🚨'
-              : toast.severity === 'warning' ? '⚠️'
-              : '💡';
+            const icon = toast.severity === 'critical' ? <HudIcon slot="toast:critical" />
+              : toast.severity === 'warning' ? <HudIcon slot="toast:warning" />
+              : <HudIcon slot="toast:info" />;
             // Solid ground, whole for its entire life, then a short
             // fade to nothing: see GameToast and ui/toastStyle.js.
             return (
@@ -2408,7 +2414,7 @@ function CraftingPanel({ state, craftResult, onCraft, onClose }) {
               {foragedItems.map((item) => (
                 <div key={item.id} className="bg-green-50 border border-green-200 rounded-lg px-2 py-1 text-xs flex items-center gap-1"
                   title={item.name}>
-                  <span>{item.icon}</span>
+                  <span><HudIcon slot={itemSlot(item.id)} glyph={item.icon} size={16} /></span>
                   <span className="text-gray-700">{item.name.split(' ')[0]}</span>
                   {item.count > 1 && <span className="text-green-600 font-bold">×{item.count}</span>}
                 </div>
@@ -2424,7 +2430,7 @@ function CraftingPanel({ state, craftResult, onCraft, onClose }) {
             <div className="flex flex-wrap gap-1">
               {craftedItems.map((item) => (
                 <div key={item.id} className="bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 text-xs flex items-center gap-1">
-                  <span>{item.icon}</span>
+                  <span><HudIcon slot={itemSlot(item.id)} glyph={item.icon} size={16} /></span>
                   <span className="text-gray-700">{item.name.split(' ')[0]}</span>
                   {item.count > 1 && <span className="text-amber-600 font-bold">×{item.count}</span>}
                 </div>
@@ -2450,7 +2456,7 @@ function CraftingPanel({ state, craftResult, onCraft, onClose }) {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-xs font-bold text-gray-800">
-                      {resultItem?.icon || '📦'} {recipe.name}
+                      <HudIcon slot={itemSlot(recipe.result)} glyph={resultItem?.icon || '📦'} size={16} /> {recipe.name}
                     </div>
                     <div className="text-[10px] text-gray-500 mt-0.5">
                       {ingredientNames.join(' + ')} → {resultItem?.name || recipe.result}
@@ -3234,7 +3240,7 @@ function ShopPanel({ state, onBuy, onClose }) {
           'bg-gray-50 border-gray-100 opacity-60'
         }`}>
           <div className="flex items-center gap-2">
-            <span className="text-xl">{item.icon}</span>
+            <span className="text-xl"><HudIcon slot={shopSlot(item.id)} glyph={item.icon} /></span>
             <div className="flex-1 min-w-0">
               <div className="text-sm font-bold text-gray-800 truncate">{item.name}</div>
               <div className="text-xs text-gray-500">{item.description}</div>

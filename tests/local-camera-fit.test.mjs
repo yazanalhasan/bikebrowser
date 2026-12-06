@@ -27,6 +27,11 @@ import {
   MIN_PORTRAIT_ZOOM,
 } from '../src/renderer/game/utils/localCameraFit.js';
 
+// These tests pin the fill-the-width fit: what the camera does with
+// INTEGER_ZOOM off (artConfig). The whole-number fit that is on by
+// default has its own file, tests/integer-zoom.test.mjs.
+const fillFit = (size) => localCameraFit({ ...size, integerZoom: false });
+
 const GARAGE = { worldWidth: 800, worldHeight: 600 };
 const STREET = { worldWidth: 1000, worldHeight: 700 };
 const DESERT = { worldWidth: 1000, worldHeight: 700 };
@@ -47,7 +52,7 @@ for (const [label, size] of [
 ]) {
   for (const [room, world] of [['garage', GARAGE], ['Home Street', STREET], ['Desert Edge', DESERT]]) {
     test(`${room} fills the width at ${label} — no side bands`, () => {
-      const fit = localCameraFit({ ...size, ...world });
+      const fit = fillFit({ ...size, ...world });
       assert.equal(fit.fillsWidth, true, 'the width zoom must not be capped here');
       assert.equal(
         sideBandPx(size.camWidth, fit, world.worldWidth), 0,
@@ -61,7 +66,7 @@ for (const [label, size] of [
 
 test('a portrait phone zooms in and follows instead of shrinking the room', () => {
   for (const [name, world] of [['garage', GARAGE], ['Home Street', STREET]]) {
-    const fit = localCameraFit({ camWidth: 390, camHeight: 844, ...world });
+    const fit = fillFit({ camWidth: 390, camHeight: 844, ...world });
     assert.equal(fit.portrait, true, `${name}: 390x844 is a portrait phone`);
     assert.ok(
       fit.zoom >= MIN_PORTRAIT_ZOOM,
@@ -74,7 +79,7 @@ test('a portrait phone zooms in and follows instead of shrinking the room', () =
 });
 
 test('a portrait phone keeps Zuzu in view and never shows past a wall', () => {
-  const fit = localCameraFit({ camWidth: 390, camHeight: 844, ...STREET });
+  const fit = fillFit({ camWidth: 390, camHeight: 844, ...STREET });
   for (let x = 0; x <= STREET.worldWidth; x += 50) {
     const { centerX } = localCameraCenter({
       fit, worldWidth: STREET.worldWidth, worldHeight: STREET.worldHeight,
@@ -99,7 +104,7 @@ test('a tablet in portrait is treated as a phone, a laptop is not', () => {
 
 test('a phone in landscape goes back to the full-width fit', () => {
   // Turning the phone sideways is a landscape screen and gets landscape rules.
-  const fit = localCameraFit({ camWidth: 844, camHeight: 390, ...STREET });
+  const fit = fillFit({ camWidth: 844, camHeight: 390, ...STREET });
   assert.equal(fit.portrait, false);
   assert.equal(fit.fillsWidth, true);
 });
@@ -107,14 +112,14 @@ test('a phone in landscape goes back to the full-width fit', () => {
 // ── Wide/short windows follow vertically, clamped ───────────────────────────
 
 test('a wide window follows Zuzu vertically instead of banding', () => {
-  const fit = localCameraFit({ camWidth: 1280, camHeight: 720, ...GARAGE });
+  const fit = fillFit({ camWidth: 1280, camHeight: 720, ...GARAGE });
   assert.ok(Math.abs(fit.zoom - 1280 / 800) < 1e-9, 'zoom fills the width');
   assert.equal(fit.followY, true, 'the room is taller than the view, so follow');
   assert.ok(fit.viewHeight < GARAGE.worldHeight);
 });
 
 test('a short window follows vertically and never shows past the walls', () => {
-  const fit = localCameraFit({ camWidth: 1024, camHeight: 484, ...GARAGE });
+  const fit = fillFit({ camWidth: 1024, camHeight: 484, ...GARAGE });
   assert.equal(fit.followY, true);
 
   const half = fit.viewHeight / 2;
@@ -130,7 +135,7 @@ test('a short window follows vertically and never shows past the walls', () => {
 });
 
 test('vertical follow keeps the player inside the view at every height', () => {
-  const fit = localCameraFit({ camWidth: 1280, camHeight: 720, ...STREET });
+  const fit = fillFit({ camWidth: 1280, camHeight: 720, ...STREET });
   for (let y = 0; y <= STREET.worldHeight; y += 25) {
     const { centerY } = localCameraCenter({
       fit, worldWidth: STREET.worldWidth, worldHeight: STREET.worldHeight,
@@ -148,7 +153,7 @@ test('vertical follow keeps the player inside the view at every height', () => {
 // ── The zoom cap ────────────────────────────────────────────────────────────
 
 test('a very large display is capped and then centred, not stretched forever', () => {
-  const fit = localCameraFit({ camWidth: 4000, camHeight: 2000, ...GARAGE });
+  const fit = fillFit({ camWidth: 4000, camHeight: 2000, ...GARAGE });
   assert.equal(fit.zoom, MAX_FIT_ZOOM);
   assert.equal(fit.fillsWidth, false, 'this is the one case bands are accepted');
   const { centerX } = localCameraCenter({
@@ -160,7 +165,7 @@ test('a very large display is capped and then centred, not stretched forever', (
 });
 
 test('degenerate sizes do not divide by zero', () => {
-  const fit = localCameraFit({ camWidth: 0, camHeight: 0, worldWidth: 0, worldHeight: 0 });
+  const fit = fillFit({ camWidth: 0, camHeight: 0, worldWidth: 0, worldHeight: 0 });
   assert.ok(Number.isFinite(fit.zoom) && fit.zoom > 0);
   const c = localCameraCenter({
     fit, worldWidth: 0, worldHeight: 0, focusX: 0, focusY: 0,
@@ -176,7 +181,7 @@ test('the room lands on screen — the scroll-convention trap stays fixed', () =
   // checks the room actually covers the screen.
   const camWidth = 1920;
   const camHeight = 911;
-  const fit = localCameraFit({ camWidth, camHeight, ...STREET });
+  const fit = fillFit({ camWidth, camHeight, ...STREET });
   const { centerX } = localCameraCenter({
     fit, worldWidth: STREET.worldWidth, worldHeight: STREET.worldHeight,
     focusX: 500, focusY: 350,

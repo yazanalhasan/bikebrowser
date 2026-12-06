@@ -22,6 +22,12 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { addWaterGlints } from '../systems/atmosphere.js';
+
+/** Where the lake glints, as fractions of the water rectangle (open water only). */
+const LAKE_GLINTS = Object.freeze([
+  [0.16, 0.62], [0.31, 0.72], [0.44, 0.58], [0.58, 0.7], [0.72, 0.6], [0.86, 0.74],
+]);
 
 function isBoatPuzzleDockMode(state, step) {
   if (state?.activeQuest?.id !== 'boat_puzzle') return false;
@@ -103,6 +109,14 @@ export default class LakeEdgeScene extends LocalSceneBase {
     // interactable at the end of the pier (below). They used to be
     // drawn here as well - a second boat ten pixels higher and a
     // second label under it (owner playtest, 2026-11-29).
+
+    // === GLINTS ON THE WATER (P3) ===
+    // The painted sparkle, coming and going at fixed spots on the lake.
+    {
+      const o = this.layout.water;
+      addWaterGlints(this, ART.sparkle,
+        { x: o.x - o.w / 2, y: o.y - o.h / 2, w: o.w, h: o.h }, LAKE_GLINTS);
+    }
 
     // === ROCKS ===
     for (const { x: rx, y: ry } of this.layout.rocks) {
