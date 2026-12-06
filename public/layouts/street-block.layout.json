@@ -211,41 +211,44 @@
     },
     "trees": [
       {
-        "x": 70,
-        "y": 120,
-        "_note": "Was (30,340): feet in the west lane, and a quarter of the canopy off the west edge of the world. North-west lawn beside Zuzu's house now, clear of the ← Garage exit (y 260-340)."
-      },
-      {
-        "x": 260,
-        "y": 140
+        "x": 280,
+        "y": 140,
+        "_note": "Owner, 2026-11-29: nothing stands on a house. Houses fill x 40-220, 460-640, 770-930 north of the road and x 270-430, 620-780 south of it. Was (260,140), touching Zuzu's house. The lawn between Zuzu's and the Ramirez house holds two trees: this one spans x 224-336."
       },
       {
         "x": 400,
         "y": 140
       },
       {
-        "x": 700,
-        "y": 140
+        "x": 705,
+        "y": 140,
+        "_note": "Was x=700. Centred in the gap between the Ramirez house and the Workshop (x 640-770): spans 649-761."
       },
       {
-        "x": 935,
-        "y": 200,
-        "_note": "Was (950,340): feet in the east lane, across the road below the Workshop. Beside the Workshop on the lawn; canopy reads as behind the roof."
+        "x": 48,
+        "y": 540,
+        "scale": 0.8,
+        "_note": "Was (70,120), across the front of Zuzu's house. South-west lawn now, west of Mr. Chen's bike; smaller so it fits the 95 px beside the bike."
       },
       {
-        "x": 80,
-        "y": 545,
-        "_note": "Was (200,500): feet on the lawn but the canopy lay over the south kerb, under the toast strip. South-west corner, west of Mr. Chen's bike."
-      },
-      {
-        "x": 240,
+        "x": 60,
         "y": 650,
-        "_note": "Moved west out of the Desert Edge path (was 500,620)."
+        "_note": "Was (80,545), where Mr. Chen's bike now stands. Below the bike (the bike ends at y=555; this starts at 564)."
       },
       {
-        "x": 900,
-        "y": 545,
-        "_note": "Was (900,500): canopy over the south kerb. Clear of the yellow house (x 620-780)."
+        "x": 190,
+        "y": 650,
+        "_note": "Was (240,650), reaching under the green house. Spans x 134-246."
+      },
+      {
+        "x": 838,
+        "y": 600,
+        "_note": "Was (935,200), across the Workshop. South-east lawn, east of the yellow house (starts at x=782) and below Mariam and her name."
+      },
+      {
+        "x": 944,
+        "y": 560,
+        "_note": "Was (900,545). Moved east so the two south-east trees stand side by side (888-1000)."
       }
     ],
     "plants": [],
@@ -281,14 +284,15 @@
     },
     "npc_mr_chen": {
       "x": 313,
-      "y": 402
+      "y": 385,
+      "_note": "Was y=402. His feet are drawn 25 px below this point, which put them, and his name under them, on the top edge of the green house (y 395-600). At 385 his feet are on the south edge of the road and his name is on the kerb."
     },
     "chen_bike_icon": {
-      "x": 250,
+      "x": 175,
       "y": 525,
       "fontSize": "44px",
       "interactionRadius": 115,
-      "_note": "Was (440,420): feet below the south kerb but the 120px body stood up through the travel lane — this is the bike in the middle of the road. In the yard south of the kerb now (body 435-555), a few steps from Mr. Chen at (313,402)."
+      "_note": "Was (440,420): feet below the south kerb but the 120px body stood up through the travel lane — this is the bike in the middle of the road. In the yard south of the kerb now (body 435-555), a few steps from Mr. Chen at (313,402). Moved 2026-11-29 from x=250: the 160 px bike reached under the green house (x 270-430). At x=175 it spans 95-255, clear of the house, with Mr. Chen a few steps away."
     },
     "exit_zone_west": {
       "x": 14,
@@ -324,9 +328,9 @@
     },
     "animals": [],
     "npc_mariam": {
-      "x": 700,
-      "y": 470,
-      "_note": "Mariam, the Act 1 Arabic mentor (Modern Standard, per data/languages.js); born and raised on this street, mixed Levantine family (brief approved 2026-11-29). Stands in her front yard between the south sidewalk (y=420) and the yellow house (y=550), clear of Mrs. Ramirez (550,310) and Mr. Chen (313,402)."
+      "x": 840,
+      "y": 440,
+      "_note": "Mariam, the Act 1 Arabic mentor (Modern Standard, per data/languages.js); born and raised on this street, mixed Levantine family (brief approved 2026-11-29). Stands in her front yard between the south sidewalk (y=420) and the yellow house (y=550), clear of Mrs. Ramirez (550,310) and Mr. Chen (313,402). Moved 2026-11-29 from (700,470), where she stood on the roof of the yellow house (x 620-780, y 395-600). On the south kerb just east of that house now."
     },
     "plants_note": "Desert flora moved to desert-edge.layout.json (owner request 2026-11-26: the street was too crowded for a young child). Kept as an empty array so the scene's layout contract is unchanged and a plant can be added back by data alone.",
     "animals_note": "Desert fauna moved to desert-edge.layout.json. See plants_note.",
