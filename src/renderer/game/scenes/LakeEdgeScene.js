@@ -147,8 +147,11 @@ export default class LakeEdgeScene extends LocalSceneBase {
       x: this.layout.interact_fishing_spot.x, y: this.layout.interact_fishing_spot.y,
       label: isRaftDockMode ? 'Raft Test Dock' : 'Fishing Spot',
       icon: isRaftDockMode ? ART.rowboat : ART.fishing_spot,
-      radius: isRaftDockMode ? 95 : 55,
-      metadata: { questObservation: 'buoyancy_test_passed' },
+      radius: 95,
+      metadata: {
+        questObservation: 'buoyancy_test_passed',
+        questObservations: ['buoyancy_test_passed', 'water_found_blind'],
+      },
       onInteract: () => {
         // The water at the end of the pier.
         this.registry.get('audioManager')?.playSfx?.('splash');
@@ -218,21 +221,28 @@ export default class LakeEdgeScene extends LocalSceneBase {
 
         if (state?.activeQuest?.id === 'invisible_map' && step?.id === 'find_water_blind') {
           if (!state.observations?.includes('water_found_blind')) {
-            state = {
+            let updated = {
               ...state,
               observations: [...(state.observations || []), 'water_found_blind'],
             };
+            const advanced = advanceQuest(updated);
+            if (advanced.ok) {
+              updated = advanced.state;
+            }
+            state = updated;
             this.registry.set('gameState', state);
             saveGame(state);
           }
+          const nextStep = getCurrentStep(state);
           const audioMgr = this.registry.get('audioManager');
           audioMgr?.playSfx?.('ui_success');
           this.registry.set('dialogEvent', {
             speaker: 'Zuzu',
             text:
-              'Found water from memory! The lake dock was right where I remembered it. I did not need the GPS route to get here.',
-            choices: null,
-            step,
+              'Found water from memory! The lake dock was right where I remembered it. I did not need the GPS route to get here.' +
+              (nextStep?.text ? `\n\n${nextStep.text}` : ''),
+            choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
+            step: nextStep || step,
           });
           return;
         }

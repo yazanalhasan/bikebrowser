@@ -1393,6 +1393,22 @@ ${line.caption}`;
     }
   }
 
+  _pickCelebrationY(preferred, camHeight, phonePortrait, avoidBands = []) {
+    const overlapsAny = (y) => {
+      const top = y - 22;
+      const bottom = y + 54;
+      return avoidBands.some((b) => top < b.bottom && bottom > b.top);
+    };
+    if (!overlapsAny(preferred)) return preferred;
+    const candidates = phonePortrait
+      ? [preferred, Math.round(camHeight * 0.74), Math.round(camHeight * 0.58), Math.round(camHeight * 0.22)]
+      : [104, 136, Math.round(camHeight * 0.80), Math.round(camHeight * 0.72)];
+    for (const y of candidates) {
+      if (!overlapsAny(y)) return y;
+    }
+    return preferred;
+  }
+
   _showRewardCelebration(state, earned = {}) {
     // Guard: scene may be mid-shutdown when a quest-completion celebration is
     // triggered (e.g. final dialog handler runs after a scene transition has
@@ -1414,11 +1430,20 @@ ${line.caption}`;
     const viewW = typeof window !== 'undefined' ? window.innerWidth : cam.width;
     const viewH = typeof window !== 'undefined' ? window.innerHeight : cam.height;
     const phonePortrait = viewW <= 640 && viewH > 500;
+    const avoidBands = [];
+    for (const npc of Object.values(this._npcs || {})) {
+      const ny = npc?.container?.y ?? npc?.y;
+      if (typeof ny !== 'number') continue;
+      const screenY = (ny - cam.scrollY) * (cam.zoom || 1);
+      // Cover sprite head (~84px above feet) down through name label (~42px below)
+      avoidBands.push({ top: screenY - 88, bottom: screenY + 46 });
+    }
     const cy = phonePortrait
       ? Math.round(cam.height * 0.68)
       : Math.max(104, Math.min(136, Math.round(cam.height * 0.17)));
+    const safeCy = this._pickCelebrationY(cy, cam.height, phonePortrait, avoidBands);
 
-    const rewardText = this.add.text(cx, cy, 'Quest Complete!', {
+    const rewardText = this.add.text(cx, safeCy, 'Quest Complete!', {
       fontSize: '28px', fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#ffffff', stroke: '#1e40af', strokeThickness: 4,
     }).setOrigin(0.5).setScrollFactor(0).setDepth(100);
@@ -1430,7 +1455,7 @@ ${line.caption}`;
     const line = gained > 0
       ? `+${gained} Zuzubucks! (Total: ${bucks})`
       : `Total: ${bucks} Zuzubucks`;
-    const bucksText = this.add.text(cx, cy + 34, line, {
+    const bucksText = this.add.text(cx, safeCy + 34, line, {
       fontSize: '18px', fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#fbbf24', stroke: '#78350f', strokeThickness: 3,
     }).setOrigin(0.5).setScrollFactor(0).setDepth(100);

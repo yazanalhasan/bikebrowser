@@ -38,7 +38,7 @@ import { formatInteractPrompt } from '../ui/interactPrompt.js';
 /** How far behind the player the companion settles, in pixels. */
 export const COMPANION_FOLLOW_DISTANCE = 96;
 /** Minimum personal-space separation so she never stands on top of Zuzu. */
-export const COMPANION_MIN_SEPARATION = 64;
+export const COMPANION_MIN_SEPARATION = 76;
 /** Deliberate talk-prompt radius (strictly tighter than follow distance so trailing never spams Talk). */
 export const COMPANION_TALK_PROMPT_RADIUS = 86;
 /** Quiet window after closing a companion chat before Talk reappears. */
@@ -71,35 +71,54 @@ const WALK_FPS = 7;
  * Maintains comfortable spacing behind the player and gently steps away if
  * the player walks directly onto the companion.
  */
-export function stepCompanionPosition(pos, target, delta) {
+export function stepCompanionPosition(pos, target, delta, avoidHotspots = []) {
   const dx = target.x - pos.x;
   const dy = target.y - pos.y;
   const dist = Math.hypot(dx, dy);
+
+  let nextX = pos.x;
+  let nextY = pos.y;
+  let moving = false;
 
   if (dist < COMPANION_MIN_SEPARATION) {
     const ux = dist > 0.5 ? -dx / dist : -0.94;
     const uy = dist > 0.5 ? -dy / dist : 0.34;
     const step = (95 * delta) / 1000;
     const travel = Math.min(step, COMPANION_MIN_SEPARATION - dist);
-    return {
-      x: pos.x + ux * travel,
-      y: pos.y + uy * travel,
-      moving: travel > (MOVING_SPEED * delta) / 1000,
-    };
+    nextX = pos.x + ux * travel;
+    nextY = pos.y + uy * travel;
+    moving = travel > (MOVING_SPEED * delta) / 1000;
+  } else if (dist > FOLLOW_DISTANCE) {
+    const speed = dist > CATCH_UP_DISTANCE ? 150 : 95;
+    const step = (speed * delta) / 1000;
+    const travel = Math.min(step, dist - FOLLOW_DISTANCE);
+    nextX = pos.x + (dx / dist) * travel;
+    nextY = pos.y + (dy / dist) * travel;
+    moving = travel > (MOVING_SPEED * delta) / 1000;
   }
 
-  if (dist <= FOLLOW_DISTANCE) {
-    return { x: pos.x, y: pos.y, moving: false };
+  // Keep companion clear of interactable hotspots (GPS posts, docks, signs, exits)
+  // so she never stands on top of a prop or steals its prompt area.
+  if (Array.isArray(avoidHotspots) && avoidHotspots.length > 0) {
+    for (const obs of avoidHotspots) {
+      if (!obs || typeof obs.x !== 'number' || typeof obs.y !== 'number') continue;
+      const clearance = Math.max(56, obs.radius || 65);
+      const odx = nextX - obs.x;
+      const ody = nextY - obs.y;
+      const odist = Math.hypot(odx, ody);
+      if (odist < clearance) {
+        // Prefer stepping away from the hotspot (and slightly south/left if centered)
+        const ux = odist > 0.5 ? odx / odist : -0.78;
+        const uy = odist > 0.5 ? ody / odist : 0.62;
+        const nudge = Math.min((120 * delta) / 1000, clearance - odist);
+        nextX += ux * nudge;
+        nextY += uy * nudge;
+        if (nudge > (MOVING_SPEED * delta) / 1000) moving = true;
+      }
+    }
   }
 
-  const speed = dist > CATCH_UP_DISTANCE ? 150 : 95;
-  const step = (speed * delta) / 1000;
-  const travel = Math.min(step, dist - FOLLOW_DISTANCE);
-  return {
-    x: pos.x + (dx / dist) * travel,
-    y: pos.y + (dy / dist) * travel,
-    moving: travel > (MOVING_SPEED * delta) / 1000,
-  };
+  return { x: nextX, y: nextY, moving };
 }
 
 // Sheet row order for the Act 1 companion sheets. jamilla_walk is in Zuzu's
@@ -183,7 +202,7 @@ export function mountCompanion(scene, config) {
      * @param {{x:number,y:number}} target the player sprite
      * @param {number} delta ms since the last frame
      */
-    update(target, delta) {
+    update(target, delta, avoidHotspots = []) {
       if (!target) return;
       const dx = target.x - sprite.x;
       const dy = target.y - sprite.y;
@@ -203,7 +222,8 @@ export function mountCompanion(scene, config) {
       // exit wins, E takes the exit, so her "Talk" chip must not promise
       // a talk that E will not perform (LocalSceneBase sets
       // exitPromptVisible when the winning target is an exit).
-      const otherPrompting = registry?.get?.('propPromptVisible') === true
+      const otherPrompting = registry?.get?.('worldTargetNearby') === true
+        || registry?.get?.('propPromptVisible') === true
         || registry?.get?.('npcPromptVisible') === true
         || registry?.get?.('exitPromptVisible') === true;
       prompt.setVisible(this._nearby && !otherPrompting);
@@ -218,7 +238,7 @@ export function mountCompanion(scene, config) {
         prompt.setVisible(false);
       }
 
-      const nextPos = stepCompanionPosition(sprite, target, delta);
+      const nextPos = stepCompanionPosition(sprite, target, delta, avoidHotspots);
       sprite.x = nextPos.x;
       sprite.y = nextPos.y;
       this._setState(nextPos.moving ? 'walk' : 'idle');

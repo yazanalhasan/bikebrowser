@@ -127,9 +127,10 @@
     },
     "ramirez_house_collision": {
       "x": 550,
-      "y": 180,
+      "y": 170,
       "w": 180,
-      "h": 120
+      "h": 100,
+      "_note": "Trimmed south edge from y=240 to y=220 so Zuzu has a 60px clear north walkway past Mrs. Ramirez and her parked bike."
     },
     "blue_house_body": {
       "x": 850,
@@ -277,11 +278,11 @@
       "y": 322
     },
     "ramirez_bike_icon": {
-      "x": 400,
-      "y": 238,
+      "x": 375,
+      "y": 232,
       "fontSize": "46px",
       "interactionRadius": 95,
-      "_note": "Was (417.97,277.99): feet at y=308, in the north lane, body across the kerb. In Mrs. Ramirez's front yard now — feet at 268, just above the kerb, clear of her door at x=550."
+      "_note": "Shifted west to x=375 (spans 295..455) so it fully clears Ramirez House (460..640) and leaves a clean north walkway."
     },
     "npc_mr_chen": {
       "x": 313,

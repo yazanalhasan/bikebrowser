@@ -451,9 +451,26 @@ export default class MCPSystem {
 
     // Only outdoors. It was firing in the garage, the Materials Lab and
     // inside the copper mine.
-    if (environment.temperature > 0.7 && this.lastTick > 15000 && !this._hintedHeat
-        && isOutdoorScene(this.scene?.getSceneKey?.() || this.scene?.scene?.key)) {
-      this._pushAlert('heat_warning', 'Extreme heat! Seek shade or hydrate.', 'warning');
+    const outdoorNow = isOutdoorScene(this.scene?.getSceneKey?.() || this.scene?.scene?.key);
+    const heatWarningActive = outdoorNow && environment.temperature > 0.7;
+    const waterPct = Math.round(Math.max(0, Math.min(1, player.hydration ?? 0.8)) * 100);
+    const heatHudSig = `${outdoorNow ? 1 : 0}:${heatWarningActive ? 1 : 0}:${waterPct}:${Math.round((environment.temperature || 0) * 10)}`;
+    if (heatHudSig !== this._lastHeatHudSig) {
+      this._lastHeatHudSig = heatHudSig;
+      this.scene?.registry?.set?.('heatHud', {
+        temperature: environment.temperature || 0,
+        hydration: player.hydration ?? 0.8,
+        waterPct,
+        outdoor: outdoorNow,
+        warning: heatWarningActive,
+      });
+    }
+    if (heatWarningActive && this.lastTick > 15000 && !this._hintedHeat) {
+      this._pushAlert(
+        'heat_warning',
+        `Extreme heat (${waterPct}% water)! Step into tree shade, go indoors, or use Prickly Pear / Hydration Jelly in Pack.`,
+        'warning',
+      );
       this._hintedHeat = true;
     }
     if (environment.temperature < 0.5) this._hintedHeat = false;
