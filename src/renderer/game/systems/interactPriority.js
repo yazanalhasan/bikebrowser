@@ -7,8 +7,8 @@
  * so a follower standing behind Zuzu never hijacks E from a neighbor, bike,
  * plant, or door. Between NPCs and props, the closest one wins.
  *
- * @param {Array<{kind: 'npc'|'prop'|'companion', target: object, dist: number}>} candidates
- * @returns {{kind: 'npc'|'prop'|'companion', target: object, dist: number}|null}
+ * @param {Array<{kind: 'npc'|'prop'|'exit'|'companion', target: object, dist: number}>} candidates
+ * @returns {{kind: 'npc'|'prop'|'exit'|'companion', target: object, dist: number}|null}
  */
 export function pickNearestInteractTarget(candidates) {
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
@@ -17,3 +17,4 @@ export function pickNearestInteractTarget(candidates) {
   if (pool.length === 0) return null;
   return [...pool].sort((a, b) => a.dist - b.dist)[0];
 }
+

@@ -1612,14 +1612,14 @@ const QUESTS = {
         type: 'forage',
         text: 'Harvest creosote leaves — their resin is the sealing ingredient for heat and UV protection.',
         requiredItem: 'creosote_leaves',
-        hint: 'Find a Creosote Bush. Its leaves provide the resin half of the protective coating recipe.',
+        hint: 'Walk south from Home Street into Desert Edge (past the south gate). Creosote Bushes grow on the north-west and south-east sides.',
       },
       {
         id: 'gather_wax',
         type: 'forage',
         text: 'Harvest jojoba seeds — their wax is the moisture-barrier ingredient.',
         requiredItem: 'jojoba_seeds',
-        hint: 'Find a Jojoba Shrub. Its seeds provide the wax half of the protective coating recipe.',
+        hint: 'Walk south from Home Street into Desert Edge. Look for the Jojoba Shrub on the east side of the sandy trail (right side of Desert Edge).',
       },
       {
         id: 'apply_coating',
@@ -1628,7 +1628,7 @@ const QUESTS = {
           'Now make the heat protection: go to Zuzu\'s garage workbench and mix ' +
           'creosote resin + jojoba wax into a protective coating, then apply it to the bike parts.',
         requiredObservation: 'coating_applied',
-        hint: 'Go to Zuzu\'s garage and use the workbench. You need creosote leaves plus jojoba seeds.',
+        hint: 'Return to Zuzu\'s Garage and use the Garage Workbench (top-left bench — not the Crafting Bench button) to mix Creosote Leaves + Jojoba Seeds into Protective Coating.',
       },
       {
         id: 'quiz_coating',
@@ -1656,3 +1656,4 @@ const QUESTS = {
 };
 
 export default QUESTS;
+

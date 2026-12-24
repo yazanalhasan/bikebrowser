@@ -49,6 +49,7 @@ import { gameplayReportsEnabled } from './utils/gameplayReports.js';
 import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWithInventory } from './systems/questSystem.js';
 
 import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
+import { resolveInGameBackAction } from './systems/backNavigation.js';
 import { describeCondition } from './systems/milestoneText.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
@@ -1600,7 +1601,28 @@ export default function GameContainer() {
               aria-label="Home"
             ><HudIcon slot="hud:home" /></button>
             <button
-              onClick={() => navigate(-1)}
+              onClick={() => {
+                const game = gameRef.current;
+                const activeScenes = game?.scene?.getScenes?.(true) || [];
+                const activeScene = activeScenes[0] || null;
+                const sceneHistory = game?.registry?.get?.('sceneHistory') || [];
+                const action = resolveInGameBackAction({
+                  hasOpenPanel: anyPanelOpen,
+                  activeScene: activeScene?.scene?.key || null,
+                  sceneHistory,
+                });
+                if (action.type === 'close_panel') {
+                  closeGamePanels();
+                  return;
+                }
+                if (action.type === 'scene' && activeScene) {
+                  game?.registry?.set?.('sceneHistory', action.remainingHistory);
+                  transitionTo(activeScene, action.targetScene, action.spawn, { isBack: true });
+                  return;
+                }
+                if (audio) audio.stopAll();
+                navigate(action.to || '/');
+              }}
               className={HUD_BUTTON_CLASS}
               title="Back"
               aria-label="Back"
@@ -2547,6 +2569,9 @@ function CraftingPanel({ state, craftResult, onCraft, onClose }) {
       </div>
 
       <div className="flex-1 overflow-y-auto px-3 py-2">
+        <div className="rounded-lg bg-amber-50 border border-amber-200 px-2 py-1.5 mb-2 text-[11px] text-amber-900 leading-snug">
+          Crafts plant remedies (Desert Sun Balm, Healing Salve). For quest gear like Protective Coating or Plant Composite, use the Garage Workbench.
+        </div>
         {/* Craft result feedback */}
         {craftResult && (
           <div className={`rounded-lg p-2 mb-2 text-xs font-semibold text-center transition-all ${
@@ -3495,3 +3520,4 @@ function ShopPanel({ state, onBuy, onClose }) {
     </div>
   );
 }
+

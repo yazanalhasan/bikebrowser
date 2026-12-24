@@ -179,8 +179,13 @@ export function mountCompanion(scene, config) {
       // NPCs first, then props, then her. Two "Talk" chips on screen told
       // the child E would reach either one.
       const registry = scene.registry;
+      // ...and to an exit/door: exits are E candidates too, and when an
+      // exit wins, E takes the exit, so her "Talk" chip must not promise
+      // a talk that E will not perform (LocalSceneBase sets
+      // exitPromptVisible when the winning target is an exit).
       const otherPrompting = registry?.get?.('propPromptVisible') === true
-        || registry?.get?.('npcPromptVisible') === true;
+        || registry?.get?.('npcPromptVisible') === true
+        || registry?.get?.('exitPromptVisible') === true;
       prompt.setVisible(this._nearby && !otherPrompting);
 
       const nextPos = stepCompanionPosition(sprite, target, delta);
@@ -235,3 +240,4 @@ export function mountCompanion(scene, config) {
 
   return companion;
 }
+

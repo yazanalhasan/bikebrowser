@@ -10,6 +10,7 @@
 import { saveGame } from './saveSystem.js';
 import { SCENE_MAP, getSpawn, isSceneUnlocked } from './sceneRegistry.js';
 import { NARRATOR } from './questDialog.js';
+import { pushSceneHistory } from './backNavigation.js';
 
 const FADE_MS = 350;
 
@@ -42,6 +43,13 @@ export function transitionTo(currentScene, targetSceneKey, spawnName = 'default'
       step: null,
     });
     return;
+  }
+
+  // Record in-game scene history so the top-left Back button stays safely in-game
+  if (!opts.isBack) {
+    const fromKey = currentScene.scene?.key || null;
+    const prevHistory = currentScene.registry.get('sceneHistory') || [];
+    currentScene.registry.set('sceneHistory', pushSceneHistory(prevHistory, fromKey, targetSceneKey));
   }
 
   // Play transition SFX
@@ -79,3 +87,4 @@ export function transitionTo(currentScene, targetSceneKey, spawnName = 'default'
 export function getSceneInfo(sceneKey) {
   return SCENE_MAP[sceneKey] || null;
 }
+

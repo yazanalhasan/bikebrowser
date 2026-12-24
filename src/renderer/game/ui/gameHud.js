@@ -26,6 +26,10 @@ export function getQuestSummary(state) {
   let stepHint = null;
   if (step?.type === 'use_item') {
     stepHint = `Need: ${ITEMS[step.requiredItem]?.icon || ''} ${ITEMS[step.requiredItem]?.name || step.requiredItem}`;
+  } else if (step?.type === 'forage' && step?.requiredItem) {
+    stepHint = `Forage: ${ITEMS[step.requiredItem]?.icon || ''} ${ITEMS[step.requiredItem]?.name || step.requiredItem}`;
+  } else if (step?.type === 'observe') {
+    stepHint = step.hint ? 'Next step ready' : 'Try it out!';
   } else if (step?.type === 'quiz') {
     stepHint = 'Answer the question!';
   } else if (step?.type === 'dialogue') {
@@ -36,10 +40,11 @@ export function getQuestSummary(state) {
     stepHint = 'Almost done!';
   }
 
-  // Where to go for it. A step's hint used to surface only as a
-  // toast, after a tap that could not advance; the card said "Need:
-  // Steel Bracket" and nothing about where one is.
-  const where = step?.type === 'use_item' ? (step.hint || null) : null;
+  // Where to go for it. Surface step hints for use_item, forage, and observe
+  // steps so the child can always tap "Where do I find it?" for directions.
+  const where = (step?.type === 'use_item' || step?.type === 'forage' || step?.type === 'observe')
+    ? (step.hint || null)
+    : null;
 
   return { title: quest.title, progress, stepHint, where };
 }
@@ -76,9 +81,49 @@ function fallbackItem(id) {
   };
 }
 
-/** Build journal entries for the notebook panel. */
+/** Build deduplicated journal entries for the notebook panel. */
 export function getJournalEntries(state) {
-  const journal = [...(state?.journal || [])];
+  const raw = [...(state?.journal || [])];
+  const seenQuestEvents = new Set();
+  const journal = [];
+  let skipDuplicateRewards = false;
+
+  const isRewardLine = (line) =>
+    typeof line === 'string' && (
+      line.startsWith('Received: ')
+      || /^Earned \d+ Zuzubucks!$/.test(line)
+      || /^Reputation \+\d+$/.test(line)
+    );
+
+  for (const entry of raw) {
+    if (typeof entry === 'string') {
+      if (entry.startsWith('Quest complete: ')) {
+        if (seenQuestEvents.has(entry)) {
+          skipDuplicateRewards = true;
+          continue;
+        }
+        seenQuestEvents.add(entry);
+        skipDuplicateRewards = false;
+      } else if (skipDuplicateRewards && isRewardLine(entry)) {
+        continue;
+      } else {
+        skipDuplicateRewards = false;
+      }
+
+      if (entry.startsWith('New quest: ')) {
+        if (seenQuestEvents.has(entry)) continue;
+        seenQuestEvents.add(entry);
+      }
+
+      if (journal.length > 0 && journal[journal.length - 1] === entry) {
+        continue;
+      }
+    } else {
+      skipDuplicateRewards = false;
+    }
+    journal.push(entry);
+  }
+
   const recipeNotes = getKnownWorkbenchRecipes(state).map(formatWorkbenchRecipeNote);
 
   for (const note of recipeNotes) {
@@ -87,3 +132,4 @@ export function getJournalEntries(state) {
 
   return journal.reverse();
 }
+

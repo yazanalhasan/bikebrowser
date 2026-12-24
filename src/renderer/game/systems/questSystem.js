@@ -123,7 +123,7 @@ export function startQuest(state, questId) {
 
   // DEV-only: post-activation reachability audit. Logs soft-lock candidates
   // but does NOT abort the quest start (signal, not gate).
-  if (import.meta.env.DEV) {
+  if (import.meta.env?.DEV) {
     try {
       const postState = {
         ...state,
@@ -136,15 +136,16 @@ export function startQuest(state, questId) {
     }
   }
 
+  const startLine = `New quest: ${quest.title}`;
+  const existingJournal = Array.isArray(state.journal) ? state.journal : [];
   return {
     ...state,
     // The id travels with the number so a later insert into the step
     // list can be migrated without guessing.
     activeQuest: withStepId({ id: questId, stepIndex: 0 }),
-    journal: [
-      ...state.journal,
-      `New quest: ${quest.title}`,
-    ],
+    journal: existingJournal.includes(startLine)
+      ? existingJournal
+      : [...existingJournal, startLine],
   };
 }
 
@@ -254,6 +255,37 @@ export function advanceQuest(state, choiceIndex) {
 
 /** Internal — complete the quest, grant rewards, clear active quest. */
 function finishQuest(state, quest) {
+  const existingJournal = Array.isArray(state.journal) ? state.journal : [];
+  const completeLine = `Quest complete: ${quest.title}`;
+  const completedQuests = Array.isArray(state.completedQuests) ? state.completedQuests : [];
+  if (completedQuests.includes(quest.id)) {
+    // Already recorded as completed: never pay or log the completion twice.
+    return {
+      state: stampAct1({
+        ...state,
+        activeQuest: null,
+      }),
+      ok: true,
+      message: 'Quest complete!',
+    };
+  }
+
+  if (existingJournal.includes(completeLine)) {
+    // Old save: the journal already says "Quest complete" but the quest was
+    // never recorded in completedQuests. Record it now (so unlocks and
+    // follow-on quests see it) without logging or paying the completion
+    // a second time.
+    return {
+      state: stampAct1({
+        ...state,
+        completedQuests: [...completedQuests, quest.id],
+        activeQuest: null,
+      }),
+      ok: true,
+      message: 'Quest complete!',
+    };
+  }
+
   let inventory = [...state.inventory];
   const upgrades = [...state.upgrades];
 
@@ -308,3 +340,4 @@ export function syncForageStepWithInventory(state) {
   }
   return next;
 }
+
