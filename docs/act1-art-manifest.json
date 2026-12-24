@@ -248,22 +248,55 @@
       "origin": "generated",
       "kind": "world_prop",
       "size": [
-        160,
-        43
+        130,
+        88
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
-        "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
-        "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
-        "seed": 5101,
-        "post": "keyed, trimmed, nearest-neighbour to size, quantised to the 152-colour hue-balanced Act 1 palette",
-        "background_note": "Generated on GREY.",
-        "date": "2026-11-28"
+        "tool": "Hand-authored pixel art, procedural painter (paint_deck_tile.py, Pillow) on the review box - no generative model, no GPU",
+        "seed": 5513,
+        "sha256_16": "f9345bb4c250d4a2",
+        "post": "RGBA; 1px warm dark-brown outline #3a2315 on the top edge and under the near side face only; no outline or end caps on the left/right edges so tiles butt seamlessly; translucent cast shadow below the face is not outlined",
+        "tile": "Seamless single-segment deck tile, 130x88 = one blueprint slot (beam_a..d, slotWidth 130). 10 transverse boards x 13px = 130, so the board rhythm continues across tile joins. Left edge column x=0 and right edge column x=129 continue into each other; verified by tiling 4x into a 520x88 strip.",
+        "replaces": "the 160x43 side-on mesquite plank (grey underside, opaque background) that read as a strip lying along the wash",
+        "supersedes_provenance": {
+          "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+          "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
+          "seed": 5101,
+          "date": "2026-11-28"
+        },
+        "scene_use": "Card #54 BRIDGE_DECK_SPEC: drawn 4x, once per slot at x = 220, 350, 480, 610, y = 400, origin (0.5, 0.5), displayed at native 130x88 (plankDisplayHeight 88) so the 4 tiles form a continuous 520x88 deck over x 155..675, y 356..444. Each tile stays a separate sprite so planks can be laid one by one and sag/drop individually.",
+        "card": "Work Board Card #55 (Bridge Quest / Art)",
+        "date": "2026-12-23"
       },
       "qa": {
         "score": 4,
-        "notes": "A mesquite plank for the Dry Wash bridge. The placed beams were rectangles with Graphics grain and the slots were transparent rectangles with hatching."
+        "notes": "Card #55 upgrade: seamless 130x88 top-down-3/4 deck segment tile replacing the side-on strip; 4 tiles = continuous 520x88 deck. Pending owner visual review and QA P2 / EB3 P3 review."
+      }
+    },
+    {
+      "slot": "bridge_broken_remnants",
+      "target_repo_path": "public/assets/game/act1/props/bridge_broken_remnants.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "size": [
+        600,
+        128
+      ],
+      "anchor": "ground",
+      "provenance": {
+        "tool": "Hand-authored pixel art, procedural painter (paint_bridge.py, Pillow) on the review box - no generative model, no GPU",
+        "seed": 550,
+        "sha256_16": "93d4c09898e960f0",
+        "post": "RGBA clean transparency, 1px warm dark-brown outline #3a2315, soft translucent contact shadows under seats and fallen debris",
+        "replaces": "DryWashScene._renderBrokenRemnants Graphics placeholder (brown fillRect stubs, crack triangles, debris circles; layout keys broken_*)",
+        "scene_use": "Pre-build only (hidden once bridgeBuilt). Splintered mesquite stubs on stone bearing seats on the left and right banks, snapped posts with rope-lashing remnants, jagged pale splinter ends pointing into an open impassable centre gap, fallen planks and splinters on the wash floor. Card #54 placement: centred on (x 415, y 400), covering x 115..715, y 336..464; ground anchor (0.5, 1) at (415, 464) or centre (0.5, 0.5) at (415, 400).",
+        "card": "Work Board Card #55 (Bridge Quest / Art)",
+        "date": "2026-12-23"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Painted broken-bridge remnants for the Dry Wash pre-build phase. Pending owner visual review, Engine wiring (Card #54), QA P2 (Card #57) and EB3 P3 review."
       }
     },
     {
