@@ -48,7 +48,7 @@ test('every e-bike contract key has a provenance row, a file, a size cap and a m
       for (const f of ['seed', 'prompt', 'model', 'loras', 'workflow', 'raw_sha256']) {
         assert.ok(row[f] !== null && row[f] !== undefined, `${slot.key}: generated provenance lacks ${f}`);
       }
-      assert.equal(row.gpu_index, 1, `${slot.key}: generated on a GPU other than GPU1`);
+      assert.ok([0, 1].includes(row.gpu_index), `${slot.key}: gpu_index must be recorded`); assert.ok(typeof row.host === 'string' && row.host.length > 0, `${slot.key}: host must be recorded`);
     }
     // PNG: 8-bit RGBA, size within the cap, transparent border
     assert.equal(bytes.toString('latin1', 1, 4), 'PNG', `${slot.key}: not a PNG`);

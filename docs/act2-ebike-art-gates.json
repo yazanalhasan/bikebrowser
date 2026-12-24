@@ -1,0 +1,151 @@
+{
+ "before": {
+  "ebike_battery_pack.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_charger.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_complete_side.png": {
+   "edge_purple": 63,
+   "ring_purple": 30,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_controller.png": {
+   "edge_purple": 53,
+   "ring_purple": 2,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_display.png": {
+   "edge_purple": 1,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_frame.png": {
+   "edge_purple": 62,
+   "ring_purple": 24,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_motor_hub.png": {
+   "edge_purple": 26,
+   "ring_purple": 16,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_wiring_loom.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_workbench_overlay.png": {
+   "edge_purple": 20,
+   "ring_purple": 5,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "after": {
+  "ebike_battery_pack.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_charger.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_complete_side.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_controller.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_display.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_frame.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_motor_hub.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_wiring_loom.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "ebike_workbench_overlay.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "icon_battery_full.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "icon_battery_low.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "icon_battery_mid.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "icon_charge.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "icon_motor_temp.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "icon_range.png": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "raw_note": "the spoke gaps counted as transparency (what the Act 1 tools see on a bike) are higher by design; the Act 1 original zuzu_bike.png itself measures edge 1520 / ring 1385 / dark_violet 1046 by that raw rule, and the owner ruled the spokes stay"
+}
