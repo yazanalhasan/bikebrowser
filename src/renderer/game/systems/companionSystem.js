@@ -33,11 +33,31 @@ import { CHARACTER_PIXEL_SCALE } from '../../../game/art/artConfig.js';
 import {
   COMPANION_LABEL_DEPTH, COMPANION_PROMPT_DEPTH,
 } from './labelLayout.js';
+import { formatInteractPrompt } from '../ui/interactPrompt.js';
 
 /** How far behind the player the companion settles, in pixels. */
-export const COMPANION_FOLLOW_DISTANCE = 80;
+export const COMPANION_FOLLOW_DISTANCE = 96;
 /** Minimum personal-space separation so she never stands on top of Zuzu. */
-export const COMPANION_MIN_SEPARATION = 60;
+export const COMPANION_MIN_SEPARATION = 64;
+/** Deliberate talk-prompt radius (strictly tighter than follow distance so trailing never spams Talk). */
+export const COMPANION_TALK_PROMPT_RADIUS = 86;
+/** Quiet window after closing a companion chat before Talk reappears. */
+export const COMPANION_PROMPT_COOLDOWN_MS = 3500;
+
+/**
+ * Pure check for whether the companion's floating Talk chip should show.
+ */
+export function shouldShowCompanionPrompt({
+  dist,
+  otherPrompting = false,
+  now = 0,
+  lastTalkedAt = 0,
+}) {
+  if (otherPrompting) return false;
+  if (!(dist < COMPANION_TALK_PROMPT_RADIUS)) return false;
+  if (lastTalkedAt && now - lastTalkedAt < COMPANION_PROMPT_COOLDOWN_MS) return false;
+  return true;
+}
 const FOLLOW_DISTANCE = COMPANION_FOLLOW_DISTANCE;
 /** Beyond this, she hurries to catch up. */
 const CATCH_UP_DISTANCE = 190;
@@ -130,7 +150,7 @@ export function mountCompanion(scene, config) {
     padding: { x: 5, y: 2 },
   }).setOrigin(0.5, 0).setDepth(COMPANION_LABEL_DEPTH);
 
-  const prompt = scene.add.text(config.x, config.y - 70, 'Talk', {
+  const prompt = scene.add.text(config.x, config.y - 70, formatInteractPrompt('Talk', { scene }), {
     fontSize: '12px',
     fontFamily: 'sans-serif',
     color: '#ffffff',
@@ -187,6 +207,16 @@ export function mountCompanion(scene, config) {
         || registry?.get?.('npcPromptVisible') === true
         || registry?.get?.('exitPromptVisible') === true;
       prompt.setVisible(this._nearby && !otherPrompting);
+      const talkedMap = registry?.get?.('companionTalkedAt') || {};
+      const lastTalkedAt = talkedMap[config.id] || 0;
+      if (prompt.visible && !shouldShowCompanionPrompt({
+        dist,
+        otherPrompting,
+        now: Date.now(),
+        lastTalkedAt,
+      })) {
+        prompt.setVisible(false);
+      }
 
       const nextPos = stepCompanionPosition(sprite, target, delta);
       sprite.x = nextPos.x;

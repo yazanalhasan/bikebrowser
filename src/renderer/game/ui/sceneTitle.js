@@ -59,6 +59,10 @@ export function titleFloorPx(zoom) {
  * @returns {Phaser.GameObjects.Text}
  */
 export function addSceneTitle(scene, text, style = {}) {
+  // The crisp React HUD zone badge ([data-testid="zone-label"]) owns the
+  // single top-center title slot across every scene so there is never a
+  // duplicate canvas title overlapping it. Keep the Phaser Text object at
+  // alpha 0 so sizing/layout helpers and tests remain intact.
   const label = scene.add.text(0, 0, text, {
     fontSize: `${MAX_FONT_PX}px`,
     fontFamily: 'sans-serif',
@@ -69,7 +73,8 @@ export function addSceneTitle(scene, text, style = {}) {
   })
     .setOrigin(0.5)
     .setScrollFactor(0)
-    .setDepth(PANEL_TEXT_DEPTH);
+    .setDepth(PANEL_TEXT_DEPTH)
+    .setAlpha(0);
 
   const place = () => {
     const cam = scene.cameras.main;

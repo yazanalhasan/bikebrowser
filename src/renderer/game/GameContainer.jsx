@@ -53,6 +53,8 @@ import { resolveInGameBackAction } from './systems/backNavigation.js';
 import { describeCondition } from './systems/milestoneText.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
+import { getZoneLabel } from './ui/zoneLabel.js';
+import { getNpcKnowledgeCards } from './systems/npcKnowledge.js';
 import { interpolateStepText } from './systems/questTemplating.js';
 import { shownChoices } from './systems/quiz/quizOrder.js';
 import { triggerQuestRevealsForState } from './systems/discoveryBridge.js';
@@ -1177,6 +1179,7 @@ export default function GameContainer() {
           text: baseText,
           baseText,
           quizFeedback: 'Not quite — try the other idea!',
+          quizFeedbackTone: 'wrong',
           quizHint: attempts >= 2
             ? (dialog.step?.hint || 'Hint: Think about what you just observed and try another choice!')
             : null,
@@ -1193,6 +1196,8 @@ export default function GameContainer() {
       game.registry.set('dialogEvent', {
         speaker: 'Zuzu',
         text: dialog.step.success || 'That matches how the world works.',
+        quizFeedback: 'Correct! Nice thinking, Zuzu!',
+        quizFeedbackTone: 'correct',
         choices: null,
         step: null,
       });
@@ -1590,6 +1595,26 @@ export default function GameContainer() {
       {/* Phaser canvas container */}
       <div ref={containerRef} key={bootKey} className="w-full h-full" />
 
+      {/* ---- On-screen zone badge (top-center band, clear of nav, rail, quest card & toasts) ---- */}
+      {phase === 'playing' && !overlayOpen && getZoneLabel(activeSceneKey) && (
+        <div
+          className="absolute z-10 pointer-events-none flex justify-center sm:justify-start"
+          style={{
+            top: 'calc(max(0.5rem, env(safe-area-inset-top)) + 0.35rem)',
+            left: 'calc(max(0.5rem, env(safe-area-inset-left)) + 6.5rem)',
+            right: 'calc(max(0.5rem, env(safe-area-inset-right)) + 3.5rem)',
+          }}
+        >
+          <div
+            data-hud-card="zone"
+            data-testid="zone-label"
+            className="bg-white/90 backdrop-blur-sm border border-amber-200/90 rounded-full px-3 py-1 shadow-sm text-xs sm:text-sm font-bold text-slate-800 truncate max-w-full"
+          >
+            {getZoneLabel(activeSceneKey)}
+          </div>
+        </div>
+      )}
+
       {/* ---- Floating nav overlay (replaces removed header) ---- */}
       {phase === 'playing' && (
         <div className="absolute z-20 pointer-events-none" style={{ top: 'max(0.5rem, env(safe-area-inset-top))', left: 'max(0.5rem, env(safe-area-inset-left))' }}>
@@ -1812,6 +1837,26 @@ export default function GameContainer() {
             }
             return null;
           })}
+
+          {/* ---- People Met (NPC Knowledge Cards) ---- */}
+          {(() => {
+            const npcCards = getNpcKnowledgeCards(gameState);
+            if (!npcCards.length) return null;
+            return (
+              <div className="mt-3 pt-2 border-t border-gray-200" data-testid="notebook-npc-cards">
+                <div className="font-bold text-gray-700 mb-1 text-xs">
+                  People Met
+                </div>
+                {npcCards.map((card) => (
+                  <div key={card.id} data-testid={`npc-card-${card.id}`} className="py-1 border-b border-gray-100 last:border-0">
+                    <div className="text-xs font-semibold text-gray-800">{card.name}</div>
+                    <div className="text-[11px] text-gray-600">{card.role}</div>
+                    <div className="text-[10px] text-blue-700">Knowledge: {card.knowledge}</div>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
 
           {/* ---- Words Mariam taught (Act 1 Modern Standard Arabic) ----
               Script, transliteration and English caption all stay visible:
@@ -2190,7 +2235,12 @@ export default function GameContainer() {
             {dialog.quizFeedback && (
               <div
                 data-testid="quiz-feedback"
-                className="text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-1.5 text-xs font-semibold mb-2"
+                data-feedback-tone={dialog.quizFeedbackTone || 'wrong'}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold mb-2 border ${
+                  dialog.quizFeedbackTone === 'correct'
+                    ? 'text-emerald-800 bg-emerald-50 border-emerald-200'
+                    : 'text-rose-700 bg-rose-50 border-rose-200'
+                }`}
               >
                 {dialog.quizFeedback}
               </div>

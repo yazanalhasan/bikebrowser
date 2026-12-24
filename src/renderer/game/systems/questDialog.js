@@ -384,10 +384,22 @@ export function buildQuizRetryDialog(step, state, message = 'Hmm, not quite — 
     text: baseText,
     baseText,
     quizFeedback: message || 'Hmm, not quite — try again!',
+    quizFeedbackTone: 'wrong',
     quizHint: gentleHint,
     quizAttempts: attempts,
     choices: step?.choices ? shownChoices(step) : null,
     step,
     questId,
+  };
+}
+
+/**
+ * Build immediate positive per-question feedback when a quiz answer is right.
+ */
+export function buildQuizCorrectFeedback(step, _state = null) {
+  const detail = step?.explanation ? ` ${step.explanation}` : '';
+  return {
+    quizFeedback: `Correct! Nice thinking, Zuzu!${detail}`,
+    quizFeedbackTone: 'correct',
   };
 }

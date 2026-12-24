@@ -19,6 +19,8 @@ import Player from '../entities/Player.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { transitionTo } from '../systems/sceneTransition.js';
 import { getLocalScenes, isSceneUnlocked, getSpawn } from '../systems/sceneRegistry.js';
+import { sceneHasActiveQuestTarget } from '../systems/questZoneHints.js';
+import { formatInteractPrompt } from '../ui/interactPrompt.js';
 import {
   WORLD, BOUNDARY_PADDING, CAMERA, remapLegacyPosition,
 } from '../data/neighborhoodLayout.js';
@@ -90,6 +92,7 @@ export default class OverworldScene extends Phaser.Scene {
   create() {
     this.layout = loadLayout(this, 'overworldLayout');
     this._transitioning = false;
+    this.registry.set('activeSceneKey', SCENE_KEY);
     const state = this.registry.get('gameState');
 
     // --- Physics world bounds ---
@@ -141,7 +144,7 @@ export default class OverworldScene extends Phaser.Scene {
       // Enter prompt (hidden) OR lock hint
       let prompt;
       if (unlocked) {
-        prompt = this.add.text(x, y + this.layout.marker_prompt.y_offset, 'Enter', {
+        prompt = this.add.text(x, y + this.layout.marker_prompt.y_offset, formatInteractPrompt('Enter', { scene: this }), {
           fontSize: '13px', fontFamily: 'sans-serif',
           fontStyle: 'bold', color: '#ffffff',
           backgroundColor: '#1e40af',
@@ -385,18 +388,7 @@ export default class OverworldScene extends Phaser.Scene {
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   _hasQuestAt(sceneKey, state) {
-    // Check if any active or available quest is tied to a scene's NPCs
-    const questMap = {
-      StreetBlockScene: ['flat_tire_repair'],
-      ZuzuGarageScene: [],
-      DogParkScene: [],
-    };
-    const questIds = questMap[sceneKey] || [];
-    for (const qid of questIds) {
-      if (state?.activeQuest?.id === qid) return true;
-      if (!state?.completedQuests?.includes(qid)) return true;
-    }
-    return false;
+    return sceneHasActiveQuestTarget(sceneKey, state);
   }
 
   _resolveSpawnName(state) {

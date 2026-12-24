@@ -454,18 +454,28 @@ ${config.explanation}`,
       this.registry.set('gameState', updated);
       saveGame(updated);
 
-      this.registry.set('mcpAlert', {
-        id: `challenge_${challengeId}`,
-        message: `Correct! ${challenge.explanation} ${challenge.reward?.zuzubucks ? `(+${challenge.reward.zuzubucks} Zuzubucks)` : ''}`,
-        severity: 'info',
+      const rewardText = challenge.reward?.zuzubucks ? ` (+${challenge.reward.zuzubucks} Zuzubucks)` : '';
+      this.registry.set('dialogEvent', {
+        speaker: NARRATOR,
+        text: `${challenge.explanation}${rewardText}`,
+        quizFeedback: 'Correct! Nice thinking, Zuzu!',
+        quizFeedbackTone: 'correct',
+        choices: null,
+        step: null,
       });
       const audioMgr = this.registry.get('audioManager');
       audioMgr?.playSfx('ui_success');
     } else {
-      this.registry.set('mcpAlert', {
-        id: `challenge_fail_${challengeId}`,
-        message: `Not quite! ${challenge.explanation}`,
-        severity: 'warning',
+      this.registry.set('dialogEvent', {
+        speaker: NARRATOR,
+        text: challenge.question,
+        quizFeedback: 'Not quite — try again!',
+        quizFeedbackTone: 'wrong',
+        quizHint: challenge.concept
+          ? `Hint: Think about ${challenge.concept} and try another choice!`
+          : 'Hint: Take another look at the clues and try again!',
+        choices: shown,
+        step: { type: 'challenge', challengeId },
       });
       const audioMgr = this.registry.get('audioManager');
       audioMgr?.playSfx('ui_error');
@@ -492,9 +502,24 @@ ${config.explanation}`,
     const collected = state.inventory?.includes(config.itemId);
 
     if (collected) {
-      // Show collected marker
+      // Show collected marker and keep a clear explanation if interacted with
       addArt(this, ART.ui_check, config.x, config.y, {
         anchor: 'icon', maxPx: 22, depth: 4, alpha: 0.5,
+      });
+      this.addInteractable({
+        x: config.x,
+        y: config.y,
+        icon: null,
+        label: config.label,
+        radius: 56,
+        onInteract: () => {
+          this.registry.set('dialogEvent', {
+            speaker: 'Zuzu',
+            text: `You already gathered ${config.label}! Use it in a recipe or challenge, and you can collect more anytime.`,
+            choices: null,
+            step: null,
+          });
+        },
       });
       return;
     }

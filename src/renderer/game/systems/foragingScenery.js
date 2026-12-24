@@ -29,7 +29,7 @@
 import QUESTS from '../data/quests.js';
 import { getForageItems, getForageDescription, getPickLine } from '../data/foragePlants.js';
 import { itemName } from '../data/items.js';
-import { decideForage } from './forageDecision.js';
+import { decideForage, describeForageDecline } from './forageDecision.js';
 import { syncForageStepWithInventory } from './questSystem.js';
 import { getNpcProfile } from '../data/npcProfiles.js';
 import { saveGame } from './saveSystem.js';
@@ -289,7 +289,9 @@ export function handlePlantInteract(scene, species, label, plantX, plantY) {
       // Nobody sent him for this: he picked it himself, so say it in a
       // child's words. (A puzzle elsewhere wanting it is not a quest.)
       if (decision.reason === 'free') scene._freePicksThisVisit.add(plantKey);
-      text = `You picked ${itemName(grantedItem).toLowerCase()}! ${getPickLine(species, label)}`;
+      text = decision.retried
+        ? `Careful around the sharp spines — nice retry! You picked ${itemName(grantedItem).toLowerCase()}. ${getPickLine(species, label)}`
+        : `You picked ${itemName(grantedItem).toLowerCase()}! ${getPickLine(species, label)}`;
     } else {
       // Only promise a trip back when the very next thing really is talking
       // to the giver. It used to say "Bring this back to Mrs. Ramirez" and
@@ -323,18 +325,17 @@ ${send}` : found;
     return;
   }
 
-  // Nothing to hand over. Say why, if the plant does have something.
+  // Nothing to hand over. Say why clearly in kid-safe words.
   const first = getForageItems(species)[0];
-  let text = desc;
-  if (decision.declined === 'have') {
-    text = `You already have some ${itemName(first).toLowerCase()}.
-
-${desc}`;
-  } else if (decision.declined === 'picked') {
-    text = `You already picked from this one. Let it grow back.
-
-${desc}`;
-  }
+  const text = decision.declined
+    ? describeForageDecline({
+      species,
+      label,
+      declined: decision.declined,
+      firstItemName: itemName(first),
+      desc,
+    })
+    : desc;
 
   scene.registry.set('dialogEvent', {
     speaker: 'Zuzu',
