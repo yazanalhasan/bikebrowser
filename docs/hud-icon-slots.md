@@ -1,12 +1,12 @@
 # HUD icon slots (P4 hookup)
 
-> **Status verified 2026-12-24** (main @ 63b95522): `HUD_ICON_ART` in `src/renderer/game/ui/hudIcons.js` has **97 entries** and `pendingHudIcons()` returns **0**; `public/assets/game/ui/icons/` holds 97 files and the manifest lists 97 `hud_icon` entries. The switch is **still off by default**: `hudIconsEnabled()` is true only with `?hudicons` in the URL or localStorage `bikebrowser_hud_icons` = `1`; the consumer is `components/HudIcon.jsx` used from `GameContainer.jsx`. Turning it on by default is an open owner decision (audit item 4). The sentence below saying "once art exists" is historical: art exists. Not re-verified in a browser in this docs pass.
+> **Status verified 2026-12-24** (main @ 63b95522): `HUD_ICON_ART` in `src/renderer/game/ui/hudIcons.js` has **97 entries** and `pendingHudIcons()` returns **0**; `public/assets/game/ui/icons/` holds 97 files and the manifest lists 97 `hud_icon` entries. The switch is **still off by default**: `hudIconsEnabled()` is true only with `?hudicons` in the URL or localStorage `bikebrowser_hud_icons` = `1`; the consumer is `components/HudIcon.jsx` used from `GameContainer.jsx`. Turning it on by default is an open owner decision (audit item 4). Not re-verified in a browser in this docs pass.
 
 Generated from `src/renderer/game/ui/hudIcons.js`. A test fails if a slot is missing here.
 
 The HUD and inventory still show emoji. Each row below is a slot where a painted 32 x 32 icon (or a 16 x 16 icon drawn at 2x) can be plugged in. **The owner approved the painted 32 x 32 look for all 97 slots (Card #44, 2026-12-23), and every slot now has art in `HUD_ICON_ART`.** The switch is still off by default, so the emoji shows until `?hudicons` is added or the saved setting is on.
 
-To see painted icons once art exists: add `?hudicons` to the address, or set localStorage `bikebrowser_hud_icons` to `1`. With the switch off, or for a slot with no art, the emoji shows exactly as before.
+To see painted icons (art exists for all 97 slots): add `?hudicons` to the address, or set localStorage `bikebrowser_hud_icons` to `1`. With the switch off, or for a slot with no art, the emoji shows exactly as before.
 
 To add an approved icon: put the file under `public/`, add it to `docs/act1-art-manifest.json` with its provenance, and add `'<slot>': '/path/to/file.png'` to `HUD_ICON_ART`.
 

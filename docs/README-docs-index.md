@@ -1,6 +1,6 @@
 # BikeBrowser docs index
 
-Status of every markdown/doc file, as of **2026-12-24** against `main` @ 63b95522 (docs-refresh pass, WS-D). Status key: **current** = the claims named in the row were checked against the code (a "current except..." row says what was not); **stale** = partly out of date, still useful as history (a banner or note was added to the file only where its row says "banner added" or "note added"; every other stale row is an index-only judgement and the file itself is untouched); **superseded** = replaced by a newer doc; **unverified** = not checked in this pass (no status claimed). The governing design doc is `arc.md` (not edited by this pass; its s8.5 text calling `knowledgeState` unbuilt is stale because the module `src/renderer/game/systems/knowledgeState/index.js` exists and `src/renderer/game/systems/interactionManager.js` imports it).
+Status of every markdown/doc file, as of **2026-12-24** against `main` @ 63b95522 (docs-refresh pass, WS-D). Status key: **current** = the claims named in the row were checked against the code (a "current except..." row says what was not); **stale** = partly out of date, still useful as history (a banner or note was added to the file only where its row says "banner added" or "note added"; every other stale row is an index-only judgement and the file itself is untouched); **superseded** = replaced by a newer doc; **unverified** = not checked in this pass (no status claimed). The governing design doc is `arc.md` (not edited by this pass; s8.5 also contains a gating clause, and lifting it is the owner's decision, not a docs call; its s8.5 text calling `knowledgeState` unbuilt is stale because the module `src/renderer/game/systems/knowledgeState/index.js` exists and `src/renderer/game/systems/interactionManager.js` imports it).
 
 ## Start here
 
@@ -23,7 +23,7 @@ Status of every markdown/doc file, as of **2026-12-24** against `main` @ 63b9552
 | `GETTING_STARTED.md`, `SETUP.md`, `QUICKSTART.md` | stale (banner added) | Install/run guides written for April; not re-run. |
 | `DEVELOPMENT.md` | stale (banner added) | MVP development notes (ranking pipeline, roadmap). |
 | `API_INTEGRATION.md`, `API_QUICK_REFERENCE.md` | stale (unverified; banner added) | External API (YouTube, eBay, etc.) integration notes. |
-| `UX_SAFETY_SYSTEM.md`, `UX_SAFETY_CHECKLIST.md` | stale (unverified; banner added) | UX-safety rules/audit hook for the browser shell; `uxSafety.js` and `useUXAudit.js` still exist. Not the child-safety lockdown (parent PIN etc.), which is unbuilt per `docs/act1-gap-analysis.md`. |
+| `UX_SAFETY_SYSTEM.md`, `UX_SAFETY_CHECKLIST.md` | stale (unverified; banner added) | UX-safety rules/audit hook for the browser shell; `uxSafety.js` and `useUXAudit.js` still exist. Not the child-safety lockdown (parent PIN etc.), which `docs/act1-gap-analysis.md` lists as "not in this branch" (not verified here as unbuilt on main). |
 | `OPTIMIZATION_SUMMARY.md`, `OPTIMIZATION_QUICK_START.md`, `PERFORMANCE_OPTIMIZATION_GUIDE.md` | stale - **unmeasured claims** (banner added) | April performance work; no benchmark in the repo backs the numbers. |
 
 ## docs/

@@ -11,12 +11,12 @@ BikeBrowser is a child-friendly desktop app for learning about bikes through vid
 | Mode | Command | What starts |
 |------|---------|-------------|
 | **Web dev (recommended)** | `npm run dev:web` | Vite + API server (concurrently) |
-| Electron dev | `npm run dev` | Vite + Electron (API auto-starts in main process) |
+| Electron dev | `npm run dev` | `scripts/dev-start.js`: kills stale dev processes, **auto-starts `cloudflared tunnel run bikebrowser` on Windows** (warns "bike-browser.com will be unavailable" if cloudflared is missing), then runs `dev:stack` = Vite + Electron (API auto-starts in main process) |
 | Vite only | `npm run dev:react` | Vite renderer only (no search/shopping) |
 | API server only | `npm run server` | Express API on :3001 |
 | Production build | `npm run build` | Vite production build |
 | Rebuild native modules | `npm run rebuild:native` | Recompiles better-sqlite3 for Electron ABI |
-| Dev tunnel | `npm run tunnel` | `cloudflared tunnel run bikebrowser` for private/dev hostnames only. NOT production (production = Cloudflare Pages, see below) |
+| Dev tunnel | `npm run tunnel` | `cloudflared tunnel run bikebrowser` (dev/LAN use; also auto-started by `npm run dev`). NOT production (production = Cloudflare Pages, see below) |
 | Health check | `npm run check:health` | Verifies all services, native modules, tunnel |
 
 ## Native Modules
@@ -35,9 +35,9 @@ This runs `@electron/rebuild -f -w better-sqlite3` against the project's Electro
 
 **Production (`bike-browser.com`) is Cloudflare Pages, built from GitHub `main`** by `.github/workflows/deploy-cloudflare-pages.yml` (`npm ci`, `npm run build`, output dir `build`, see `wrangler.toml`). Server-side routes run as Pages Functions in `functions/api/` (`health`, `profile`, `rank`, `search`, `spelling-ocr`, `videos`) `functions/assets/[[path]].js` and `functions/game/[[path]].js`. The full procedure and deploy-verification steps are in `docs/DEPLOYMENT.md`.
 
-**Never route the public production host to a local Vite server via a Cloudflare Tunnel.** The earlier version of this document described exactly that (`bike-browser.com` -> `localhost:5173`); that setup is retired and `docs/DEPLOYMENT.md` forbids it.
+**Never route the public production host to a local Vite server via a Cloudflare Tunnel.** The earlier version of this document described exactly that (`bike-browser.com` -> `localhost:5173`); production has moved to Pages and `docs/DEPLOYMENT.md` forbids it. The startup scripts still launch that tunnel, though (next paragraph).
 
-`npm run tunnel` (`cloudflared tunnel run bikebrowser`) still exists in `package.json` but is for private/dev hostnames only (for example `private.bike-browser.com`). `npm run check:health` and `npm run check:production-routing` verify services and routing. Whether the dev tunnel is currently configured on any machine was **not verified** in this pass.
+`npm run tunnel` (`cloudflared tunnel run bikebrowser`) still exists in `package.json`, and the tunnel is still started automatically: `npm run dev` does it via `scripts/dev-start.js` (lines ~175-215, Windows only, reuses a running cloudflared) and `scripts/start-all.ps1` (~line 176-200, with retries). Treat it as a dev/LAN convenience, not production; which hostnames it serves was not checked (the `private.bike-browser.com` example is unverified). `npm run check:health` reports a missing `cloudflared` process (`scripts/check-health.js` ~84-97) and blames the tunnel if the public site is unreachable, which no longer matches production being on Pages; `npm run check:production-routing` verifies routing. Whether the dev tunnel is currently configured on any machine was **not verified** in this pass.
 
 ## Service Dependencies
 
@@ -108,7 +108,7 @@ src/
 │   │   ├── scenes/     # 24 files (scenes, base classes, helpers); 19 scenes registered in config.js SCENE_LIST
 │   │   ├── prefabs/    # Reusable object prefabs
 │   │   ├── entities/   # Player, Npc
-│   │   ├── systems/    # Quest, inventory, save, ebike/battery, knowledgeState, ...
+│   │   ├── systems/    # Quest, inventory, save, knowledgeState, ... (`ebikeSystem.js`/`batterySystem.js` exist but have no scene caller on main)
 │   │   ├── audio/      # AudioManager, manifest, procedural
 │   │   ├── data/       # Quests, items definitions
 │   │   └── ui/         # HUD helpers (hudIcons.js)
