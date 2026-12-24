@@ -169,8 +169,27 @@ function walk(dir, out = []) {
 
 const norm = (p) => p.split(path.sep).join('/');
 
+/** Comment ranges from the parser, which knows a "//" inside a regex literal is not one; null if unparsable. */
+function parsedComments(src) {
+  if (!babelParser) return null;
+  for (const plugins of [['jsx'], ['typescript', 'jsx'], ['typescript']]) {
+    try { return babelParser.parse(src, { sourceType: 'unambiguous', plugins }).comments; } catch { /* next dialect */ }
+  }
+  return null;
+}
+
 /** Remove comments from JS-like source, keeping string contents and newlines. */
 export function stripComments(src) {
+  const comments = parsedComments(src);
+  if (comments) {
+    let kept = '';
+    let from = 0;
+    for (const c of comments) {
+      kept += src.slice(from, c.start) + c.value.replace(/[^\n]/g, '');
+      from = c.end;
+    }
+    return kept + src.slice(from);
+  }
   let out = '';
   let i = 0;
   const n = src.length;

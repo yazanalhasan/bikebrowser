@@ -899,3 +899,13 @@ for (const [region, places] of [
     });
   }
 }
+
+test('R4 regex literal: "//" inside a regex does not hide the rest of the line', () => {
+  const re = '/https?:' + BS + '/' + BS + '//';
+  const line = 'export const R = ' + re + "; export const regionKey = 'x'; export const pakistanPin = 1; // malay note";
+  const out = stripComments(line);
+  assert.ok(out.includes('pakistanPin'), out);
+  assert.ok(!out.includes('malay'), out);
+  flags({ [LAB]: line + '\n' }, line, 'pakistan', 'gated-region');
+  flags({ [SYS + 'vehicles/planner.js']: 'export const R = ' + re + "; export const s = () => import('../../scenes/W.js');\n" }, 'scene import after regex', null, 'systems-scene-import');
+});
