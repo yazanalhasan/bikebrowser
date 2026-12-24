@@ -1,0 +1,221 @@
+{
+  "scene": "EbikeBenchScene",
+  "version": 1,
+  "designWidth": 800,
+  "designHeight": 600,
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves.",
+  "objects": {
+    "panel": {
+      "x": 16,
+      "y": 12,
+      "w": 768,
+      "h": 576
+    },
+    "title": {
+      "x": 96,
+      "y": 24
+    },
+    "close": {
+      "x": 748,
+      "y": 42,
+      "r": 20
+    },
+    "hud": {
+      "x": 36,
+      "y": 66,
+      "w": 728,
+      "h": 52,
+      "cols": 4,
+      "stacked": false
+    },
+    "tabs": {
+      "x": 36,
+      "y": 126,
+      "w": 728,
+      "h": 38
+    },
+    "body": {
+      "x": 36,
+      "y": 172,
+      "w": 728,
+      "h": 354
+    },
+    "footer": {
+      "x": 36,
+      "y": 534,
+      "w": 728,
+      "h": 44,
+      "buttonW": 200,
+      "buttonH": 40,
+      "stacked": false
+    },
+    "a_choices": {
+      "x": 36,
+      "y": 172,
+      "w": 452,
+      "h": 354,
+      "rowH": 58,
+      "labelW": 104
+    },
+    "a_preview": {
+      "x": 500,
+      "y": 172,
+      "w": 264,
+      "h": 166
+    },
+    "a_sheet": {
+      "x": 500,
+      "y": 346,
+      "w": 264,
+      "h": 180
+    },
+    "b_info": {
+      "x": 36,
+      "y": 172,
+      "w": 330,
+      "h": 354
+    },
+    "b_readings": {
+      "x": 380,
+      "y": 172,
+      "w": 384,
+      "h": 354
+    },
+    "c_plan": {
+      "x": 36,
+      "y": 172,
+      "w": 728,
+      "h": 152,
+      "rowH": 38,
+      "nameW": 216,
+      "chipW": 62,
+      "stacked": false
+    },
+    "c_chart": {
+      "x": 36,
+      "y": 332,
+      "w": 436,
+      "h": 194
+    },
+    "c_results": {
+      "x": 484,
+      "y": 332,
+      "w": 280,
+      "h": 194
+    },
+    "subtitle": {
+      "x": 40,
+      "y": 50,
+      "show": true
+    }
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 860,
+    "objects": {
+      "panel": {
+        "x": 6,
+        "y": 6,
+        "w": 388,
+        "h": 848
+      },
+      "title": {
+        "x": 106,
+        "y": 18
+      },
+      "close": {
+        "x": 364,
+        "y": 36,
+        "r": 20
+      },
+      "hud": {
+        "x": 14,
+        "y": 62,
+        "w": 372,
+        "h": 70,
+        "cols": 4,
+        "stacked": true
+      },
+      "tabs": {
+        "x": 14,
+        "y": 140,
+        "w": 372,
+        "h": 44
+      },
+      "body": {
+        "x": 14,
+        "y": 192,
+        "w": 372,
+        "h": 570
+      },
+      "footer": {
+        "x": 14,
+        "y": 768,
+        "w": 372,
+        "h": 80,
+        "buttonW": 372,
+        "buttonH": 40,
+        "stacked": true
+      },
+      "a_choices": {
+        "x": 14,
+        "y": 192,
+        "w": 372,
+        "h": 348,
+        "rowH": 58,
+        "labelW": 84
+      },
+      "a_preview": {
+        "x": 14,
+        "y": 546,
+        "w": 372,
+        "h": 90
+      },
+      "a_sheet": {
+        "x": 14,
+        "y": 642,
+        "w": 372,
+        "h": 120
+      },
+      "b_info": {
+        "x": 14,
+        "y": 192,
+        "w": 372,
+        "h": 190
+      },
+      "b_readings": {
+        "x": 14,
+        "y": 388,
+        "w": 372,
+        "h": 374
+      },
+      "c_plan": {
+        "x": 14,
+        "y": 192,
+        "w": 372,
+        "h": 300,
+        "rowH": 74,
+        "nameW": 372,
+        "chipW": 54,
+        "stacked": true
+      },
+      "c_chart": {
+        "x": 14,
+        "y": 498,
+        "w": 372,
+        "h": 112
+      },
+      "c_results": {
+        "x": 14,
+        "y": 616,
+        "w": 372,
+        "h": 146
+      },
+      "subtitle": {
+        "x": 20,
+        "y": 46,
+        "show": false
+      }
+    }
+  }
+}

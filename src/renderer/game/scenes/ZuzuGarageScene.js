@@ -39,6 +39,7 @@ import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { addLamp } from '../systems/atmosphere.js';
 import { mountShowcase } from '../systems/driveTrainRig.js';
+import { mountEbikeBench, EBIKE_GARAGE_LAYOUT_KEY, EBIKE_GARAGE_LAYOUT_PATH } from './ebikeGarageBench.js';
 
 /** Where along the top wall the painted string of bulbs gives light (fractions of the room's width). */
 const GARAGE_STRING_LIGHTS = Object.freeze([0.14, 0.38, 0.62, 0.86]);
@@ -124,6 +125,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
   preload() {
     super.preload?.();
     this.load.json('zuzuGarageLayout', 'layouts/zuzu-garage.layout.json');
+    this.load.json(EBIKE_GARAGE_LAYOUT_KEY, EBIKE_GARAGE_LAYOUT_PATH);
   }
 
   /**
@@ -873,6 +875,11 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         });
       },
     });
+
+    // === E-BIKE BENCH (Act 2 Build 2) ===
+    // Local, optional, and never a gate: the neighborhood milestone does
+    // not wait for it (arc.md s2).
+    this._ebikeBench = mountEbikeBench(this, loadLayout(this, EBIKE_GARAGE_LAYOUT_KEY));
 
     // === CENTER AREA DECORATIONS ===
     // Oil stain

@@ -73,8 +73,8 @@ export const MOTORS = Object.freeze(Object.entries(MOTOR_EXTRA).map(([variant, e
   return Object.freeze({
     id: extra.id,
     variant,
-    label: v.label.replace(' Hub Motor', ''),
-    short: `${v.power} W · ${v.ratedVoltage} V`,
+    label: `${v.power} W`,
+    short: `${v.ratedVoltage} V rated`,
     powerW: v.power,
     ratedV: v.ratedVoltage,
     maxCurrentA: v.maxCurrent,
@@ -94,12 +94,12 @@ export const PACK_VOLTAGES = Object.freeze([
 
 export const CHEMISTRIES = Object.freeze([
   Object.freeze({
-    id: 'nmc', label: 'NMC', short: 'more energy, runs warm',
+    id: 'nmc', label: 'NMC', short: 'more energy',
     cellV: 3.7, fullCellV: 4.2, cellAh: 2.5, cellKg: 0.045, cellRohm: 0.06,
     tempLimitC: 60, vSag: 0.12, description: 'Lithium nickel-manganese-cobalt cells: the most energy for the weight, but they dislike heat.',
   }),
   Object.freeze({
-    id: 'lfp', label: 'LFP', short: 'tolerates heat, heavier',
+    id: 'lfp', label: 'LFP', short: 'heat tolerant',
     cellV: 3.2, fullCellV: 3.65, cellAh: 1.5, cellKg: 0.042, cellRohm: 0.045,
     tempLimitC: 70, vSag: 0.04, description: 'Lithium iron-phosphate cells: less energy for the weight, but steady voltage and a higher heat limit.',
   }),
@@ -531,7 +531,7 @@ export function simulateTrial(design, plan) {
   const faults = [];
   if (ended?.code === 'flat_battery') faults.push({ code: 'flat_battery', text: 'The pack ran flat before the route ended.' });
   if (!ended && timeS > TIME_LIMIT_S) faults.push({ code: 'too_slow', text: 'The route took longer than the morning allows.' });
-  if (events.some((e) => e.code.endsWith('_overtemp'))) faults.push({ code: 'thermal_cutback', text: 'A part passed its temperature limit and assist cut back.' });
+  if (events.some((e) => e.code.endsWith('_overtemp'))) faults.push({ code: 'thermal_cutback', text: 'A part passed its temperature limit; assist cut back.' });
   if (finished && reserve < RESERVE_REQUIRED) faults.push({ code: 'low_reserve', text: `Only ${Math.round(reserve * 100)}% charge left; the route needs ${Math.round(RESERVE_REQUIRED * 100)}% in reserve.` });
   if (peaks.controllerC > LIMITS.controllerC) faults.push({ code: 'controller_over_limit', text: `The controller reached ${peaks.controllerC} °C (limit ${LIMITS.controllerC} °C).` });
 
