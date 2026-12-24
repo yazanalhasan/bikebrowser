@@ -222,3 +222,15 @@ export function getWorldMapStatus(state) {
     regionUnlocked: isRegionUnlocked(loc.region, state),
   }));
 }
+
+// ── Act 2 (Wave 1) ──────────────────────────────────────────────────────────
+// Region-neutral Act 2 regions and pins live in their own file so the Act 1
+// REGIONS / WORLD_LOCATIONS tables above (which WorldMapScene draws) stay
+// exactly as they are. Re-exported here so map code can read Act 2 data from
+// the same module later. Gate logic: systems/act2WiderEarthGate.js.
+export {
+  ACT2_REGIONS,
+  ACT2_PINS,
+  ACT2_ENTRY_GATE_ID,
+  getAct2PinsByRegion,
+} from './act2WorldMapData.js';
