@@ -826,7 +826,10 @@ export default function GameContainer() {
     }
 
     bridgeRegistry('mcpAlert', (_parent, value) => {
-      if (!value) return;
+      if (!value) {
+        setAiToasts([]);
+        return;
+      }
 
       // Toast notification (ephemeral)
       // One at a time. Three stacked toasts at the top centre covered Zuzu,
@@ -2203,7 +2206,9 @@ export default function GameContainer() {
       {/* ---- Dialog overlay (quest steps) ---- */}
       {dialog && (
         <div
-          className="absolute inset-x-0 bottom-0 z-30 p-2 sm:p-4 pointer-events-auto"
+          className={`absolute inset-x-0 z-30 p-2 sm:p-4 pointer-events-auto ${
+            dialog.placement === 'top' ? 'bottom-0 sm:top-14 sm:bottom-auto' : 'bottom-0'
+          }`}
           onPointerDown={(e) => e.stopPropagation()}
           onPointerUp={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}

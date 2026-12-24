@@ -159,3 +159,18 @@ export function sagPixels(result, maxPx = 14) {
   const visible = Math.min(maxPx, result.deflectionMm * 1.2);
   return result.held ? visible : maxPx;
 }
+
+/**
+ * Encouraging, kid-friendly retry dialog shown when a steel or copper
+ * bridge fails the load test and collapses safely.
+ *
+ * @param {{held:boolean, reason:string, deflectionMm:number, plankKg:number, stressMPa:number, strengthMPa:number, materialName:string}} result
+ * @returns {string}
+ */
+export function buildFailureRetryMessage(result) {
+  return (
+    `${describeLoadTest(result)}\n\n`
+    + "Good thing we tested it! Heavy metal planks weigh the bridge down. "
+    + "Let's clear the wash and try a lighter material — you've got this!"
+  );
+}

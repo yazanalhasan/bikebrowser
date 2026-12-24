@@ -465,7 +465,10 @@ export default class MCPSystem {
         warning: heatWarningActive,
       });
     }
-    if (heatWarningActive && this.lastTick > 15000 && !this._hintedHeat) {
+    // Only outdoors, and suppressed during the Dry Wash bridge payoff ride
+    // so an alert toast never steals focus from the load-test celebration.
+    if (heatWarningActive && this.lastTick > 15000 && !this._hintedHeat
+        && !shouldSuppressHeatAlert(this.scene)) {
       this._pushAlert(
         'heat_warning',
         `Extreme heat (${waterPct}% water)! Step into tree shade, go indoors, or use Prickly Pear / Hydration Jelly in Pack.`,
@@ -584,4 +587,15 @@ export default class MCPSystem {
       recentEvents: this.debug.recentEvents.slice(-10).map((e) => e.event),
     };
   }
+}
+
+/**
+ * Whether ambient heat-warning toasts should be suppressed right now
+ * (e.g. during the Dry Wash bridge load-test payoff ride).
+ * @param {any} scene
+ * @returns {boolean}
+ */
+export function shouldSuppressHeatAlert(scene) {
+  if (!scene) return false;
+  return Boolean(scene._bridgeRideActive || scene.registry?.get?.('bridgePayoffActive'));
 }

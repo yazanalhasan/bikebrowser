@@ -551,6 +551,7 @@ export class ConstructionSystem {
         text: completion.dialogText,
         choices: null,
         step: matchesQuest ? aq : null,
+        ...(completion.dialogPlacement ? { placement: completion.dialogPlacement } : {}),
       });
     }
   }
