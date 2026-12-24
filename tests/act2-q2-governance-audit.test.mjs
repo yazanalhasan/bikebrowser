@@ -938,3 +938,15 @@ test('R5 ceremony code flags stay allowed, parsed or not', () => {
   passes({ [ACT2_JSON]: '{ "ceremony": true }\n' }, 'JSON key');
   flags({ [LAB]: "export const L = 'Join the ceremony.';\nexport const = ;\n" }, 'unparsed prose', 'ceremony');
 });
+
+for (const [label, line] of [
+  ['escaped quote', "export const L = 'The Tohono O\\'odham people';"],
+  ['curly quote', "export const L = 'The Tohono O\u2019odham people';"],
+  ['modifier apostrophe', "export const L = 'O\u02bcodham';"],
+  ['no apostrophe', "export const L = 'Tohono Oodham';"],
+  ['identifier', 'export const oodhamVillage = 1;'],
+]) {
+  test('R5 people: O\'odham with ' + label + ' is flagged', () => {
+    flags({ [LAB]: line + '\n' }, label, "o'odham", 'unbriefed-culture-content');
+  });
+}

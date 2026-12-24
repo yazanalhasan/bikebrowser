@@ -112,7 +112,7 @@ export const CULTURE_TERMS = Object.freeze({
     'anatolia', 'anatolian', 'turkish', 'turkic', 'zagros', 'iran', 'iranian', 'persian', 'kurdish',
     'kurd', 'swahili', 'kenya', 'kenyan', 'tanzania', 'yunnan', 'xishuangbanna', 'mandarin',
     'chinese', 'navajo', 'hopi', 'hindi', 'india', 'indian',
-    'indigenous', 'native american', 'tribe', 'tribal', 'levantine', 'bedouin',
+    'indigenous', 'native american', 'tribe', 'tribal', 'levantine', 'bedouin', "o'odham",
   ],
   language: [
     'language', 'languages', 'greeting', 'greetings', 'hola', 'salaam', 'salam', 'marhaba',
@@ -228,7 +228,9 @@ export function stripComments(src) {
 }
 
 function termRegex(term) {
-  const esc = term.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+  const esc = term.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')
+    // O'odham: straight, curly, modifier-letter, escaped or omitted apostrophe.
+    .replace(/'/g, "(?:\\\\?['\\u2018\\u2019\\u02BB\\u02BC`\\u00B4])?");
   // "ceremony" also has to match "ceremonies".
   const forms = /[^aeiou]y$/.test(esc) ? esc.slice(0, -1) + '(y|ys|ies)' : esc + '(s|es)?';
   return new RegExp('(^|[^a-z0-9])' + forms + '($|[^a-z0-9])', 'i');
