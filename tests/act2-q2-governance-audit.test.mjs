@@ -663,6 +663,67 @@ test('R3 textLines returns player-facing text only', () => {
   assert.doesNotMatch(line, /temple|legend|mosque/);
 });
 
+test('R3 allow: closed neutrality declarations used by sibling Act 2 provenance files', () => {
+  passes({
+    'public/game/act2/audio/PROVENANCE.md': '- No cultural or regional music, no instruments tied to a culture, no voice\n  lines, no language words, no regional content.\n',
+    'public/game/act2/audio/manifest.json': '{ "culture_gate": "neutral engineering art; no flags, brand logos, national emblems, lettering, or cultural motifs" }\n',
+  }, 'declarations');
+});
+
+test('R3 bypass: an earlier "no" or "not" never hides a later banned term', () => {
+  for (const [line, term] of [
+    ["export const A = 'Do not miss the cultural music show';", 'cultural'],
+    ["export const A = 'There is no better culture than theirs';", 'culture'],
+    ["export const A = 'No homework today, enjoy cultural music';", 'cultural music'],
+    ["export const A = 'No, really, learn their language words';", 'language'],
+    ["export const A = 'There is no doubt, their culture is rich';", 'culture'],
+  ]) flags({ [LAB]: line + '\n' }, line, term);
+});
+
+test('R3 bypass: .svg, .csv, .txt and .json under public/game/act2 are scanned', () => {
+  for (const [rel, text] of [
+    ['public/game/act2/map/pin.svg', '<svg><text>Pakistan</text></svg>\n'],
+    ['public/game/act2/data/regions.csv', 'id,label\n1,Pakistan\n'],
+    ['public/game/act2/audio/line01.txt', 'salaam from Pakistan\n'],
+    ['public/assets/game/act2/data/lines.txt', 'salaam from Pakistan\n'],
+    ['public/game/act2/data/lines.json', '{ "line": "salaam from Pakistan" }\n'],
+  ]) {
+    flags({ [rel]: text }, rel, 'pakistan');
+    const { dir } = gitFixture();
+    put(dir, rel, text);
+    assert.equal(audit(dir).code, 1, rel + ' with a git baseline');
+  }
+});
+
+test('R3 bypass: banned terms in file names are flagged, whatever the file type', () => {
+  for (const rel of ['public/game/act2/npcs/malay_elder.png', 'public/game/act2/npcs/malay_elder.json', 'public/assets/game/act2/templeGate.webp']) {
+    flags({ [rel]: '{}\n' }, rel, null, rel.includes('malay') ? 'gated-region' : 'unbriefed-culture-content');
+  }
+  const { dir } = gitFixture();
+  put(dir, 'public/game/sprites/pakistan_pin.png', 'x');
+  const { code, report } = audit(dir);
+  assert.equal(code, 1, 'new binary outside act2 folders');
+  assert.deepEqual(report.findings.map((f) => [f.term, f.file, f.line]), [['pakistan', 'public/game/sprites/pakistan_pin.png', 0]]);
+});
+
+test('R3 bypass s8.2: ordered and string act comparisons are carve-outs', () => {
+  for (const line of [
+    'if (act >= 2) plan();',
+    "if (act === 'act3') plan();",
+    'if (state.currentAct > 1) plan();',
+    "if ('act2' === state.act) plan();",
+    'if (2 <= actNumber) plan();',
+    'if (actId !== "act_2") plan();',
+  ]) flags({ [SYS + 'vehicles/planner.js']: 'export function f() { ' + line + ' }\n' }, line, null, 'act-specific-carve-out');
+  passes({ [SYS + 'vehicles/planner.js']: 'export const f = (items) => items.map((act) => 1);\nexport const g = (state) => state.impact >= 2 && state.actions > 1;\n' }, 'not act comparisons');
+});
+
+test('R3 bypass s4: template-literal dynamic import and require of a scene', () => {
+  for (const line of ['const a = await import(`../../scenes/W.js`);', 'const a = (n) => import(`../../scenes/${n}.js`);', 'const a = require(`../scenes/x.js`);']) {
+    flags({ [SYS + 'vehicles/planner.js']: line + '\n' }, line, null, 'systems-scene-import');
+  }
+});
+
 // pre-push runs every tests/**/*.test.mjs, so no test there may audit this repository's tree.
 // Proof: run this file from a sandbox that holds only the files it is about, plus a tree full of
 // violations and no .git. Any read of the surrounding tree would turn a test red.

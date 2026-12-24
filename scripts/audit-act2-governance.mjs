@@ -33,7 +33,9 @@
  *     i.e. string / template / JSX text in JS-like files, values (not keys) in
  *     JSON, and the whole of .md/.txt/.csv/.svg. Molecular-biology
  *     "translation" and Tailwind / CSS translate utilities are not culture.
- * If
+ *   - File names of Act 2 and newly added files are matched against all terms.
+ * A negation never hides a later term. Only the closed neutrality declarations
+ * in NEUTRAL_PATTERNS are masked; anything else needs an approved brief. If
  * @babel/parser is unavailable or cannot parse a file, all of its
  * non-comment code is treated as text (fails closed).
  *
@@ -41,6 +43,7 @@
  *   - Full scan: every file under those roots whose path names Act 2 or
  *     spacecraft ("act2", "act_2", "spacecraft"), everything under
  *     public/game/act2/ and public/assets/game/act2/, and docs/act2*.
+ *     .svg/.csv/.txt are read under the two public act2 folders.
  *   - Full scan: every file that is NEW relative to the baseline (added in
  *     commits, staged, or untracked), whatever its name, e.g.
  *     scenes/GlobalMapScene.js or systems/vehicles/vehicleTierPlanner.js.
@@ -119,8 +122,14 @@ const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0
 const TEXT_ONLY = new Set(['language', 'practice_story_architecture_music']);
 const CODE_EXT = /\.(c|m)?(js|ts)x?$/i;
 const PUBLIC_ACT2 = /^public\/(assets\/)?game\/act[-_]?2\//i;
+const ACT2_TEXT_EXT = new Set(['.svg', '.csv', '.txt']);
 const SCAN_EXT = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.json', '.md']);
 const ACT2_PATH = /(^|[\/_-])act[-_]?2|spacecraft/i;
+
+function isScannable(rel) {
+  const ext = path.extname(rel).toLowerCase();
+  return SCAN_EXT.has(ext) || (ACT2_TEXT_EXT.has(ext) && PUBLIC_ACT2.test(rel));
+}
 
 function arg(argv, name) {
   const i = argv.indexOf(name);
@@ -297,8 +306,9 @@ function changedSince(root, base) {
     if (code[0] === 'A' || code[0] === 'C') added.add(rel); else modified.add(rel);
   }
   for (const rel of splitZ(git(root, ['ls-files', '--others', '--exclude-standard', '-z']))) added.add(rel);
-  const ok = (rel) => CONTENT_ROOT.test(rel) && SCAN_EXT.has(path.extname(rel).toLowerCase()) && existsSync(path.join(root, rel));
-  return { added: [...added].filter(ok), modified: [...modified].filter((r) => ok(r) && !added.has(r)) };
+  const present = (rel) => CONTENT_ROOT.test(rel) && existsSync(path.join(root, rel));
+  const ok = (rel) => present(rel) && isScannable(rel);
+  return { added: [...added].filter(ok), modified: [...modified].filter((r) => ok(r) && !added.has(r)), addedNames: [...added].filter(present) };
 }
 
 /** Line numbers a modified file gained versus base; null when no diff is available. */
@@ -331,10 +341,14 @@ const NEUTRAL_PATTERNS = [
   /culture[\s_-]*neutral/gi,
   /culture[\s_-]*free/gi,
   /culture[\s_-]*(gate|review|policy|check|audit)s?/gi,
-  /\b(zero|no|non|not|without)[\s_-]+(culture|cultural)([\s_-]+specific)?/gi,
-  /\b(no|zero|without)\s+(culturally|culture)[\s_-]*specific/gi,
-  /\b(no|zero|without)\s+([a-z]+\s+){0,4}?(cultural|culturally|culture)\b/gi,
-  /\b(no|zero|without)\s+([a-z]+\s+){0,3}?language\s+(words|lines|lessons)\b/gi,
+  // Closed neutrality declarations. The negation must sit directly on the
+  // cultural phrase, so it can never hide a term later in the line.
+  /\b(zero|no|non|not|without)[\s_-]+(culture|culturally)[\s_-]*specific\b/gi,
+  /\b(zero|no|non|without)[\s_-]+cultural([\s_-]+or[\s_-]+regional)?[\s_-]+(content|symbols?|motifs?|markers?|music|instruments?|specifics)\b/gi,
+  /\b(no|zero|without)\s+language\s+(words|lines|lessons)\b/gi,
+  /\bno\s+instruments\s+tied\s+to\s+a\s+culture\b/gi,
+  // Art-provenance list "no flags, ..., or cultural symbols": only these items.
+  /\bno\s+(?:(?:flags|brand\s+logos|(?:national\s+)?emblems|landmarks|script\/lettering|lettering|dress),\s*)+(?:or\s+)?cultural\s+(?:symbols|motifs)\b/gi,
   // Code and UI uses of banned words.
   /-?\btranslate-[xyz]-(?:\d|\[|px\b|full\b)[\w\/.\[\]%-]*/g,
   /\btranslate(?:X|Y|Z|3d)?\(/g,
@@ -358,10 +372,6 @@ const CEREMONY_IDENTIFIER = /\bceremony(Text|Title|Shown|Seen|Done)?\b(?=\s*[:=)
 
 function maskNeutral(line) {
   let out = line;
-  // Governance prose that negates culture ("no flags, ..., or cultural symbols") is masked
-  // only when a negation word appears earlier on the same line.
-  out = out.replace(/\b(cultural|culturally)\s+(content|symbols?|motifs?|specific|markers?|music|instruments?)\b/gi,
-    (m, _a, _b, off) => (/\b(no|zero|without|none|not)\b/i.test(out.slice(0, off)) ? ' '.repeat(m.length) : m));
   for (const re of NEUTRAL_PATTERNS) out = out.replace(re, (m) => ' '.repeat(m.length));
   out = out.replace(CEREMONY_IDENTIFIER, (m) => ' '.repeat(m.length));
   return out;
@@ -452,8 +462,15 @@ function scanText(rel, src, briefs, findings, notes, onlyLines = null) {
   }
 }
 
+/** A banned term in a file name is content too, whatever the file type. */
+function scanFileName(rel, briefs, findings) {
+  for (const hit of matchTerms(rel, maskNeutral(plain(rel)), briefs, () => true)) {
+    findings.push({ ...hit, file: rel, line: 0, excerpt: 'file name' });
+  }
+}
+
 const SYSTEMS_DIR = 'src/renderer/game/systems/';
-const IMPORT_SPEC = /(?:\bimport\s*\(\s*|\brequire\s*\(\s*|(?:^|[\s;}])import\s+(?:[^'"();]*?\s+from\s+)?|(?:^|[\s;}])export\s+(?:\*(?:\s+as\s+[\w$]+)?|\{[^}]*\}|[\w$]+(?:\s*,\s*\{[^}]*\})?)\s+from\s+)['"]([^'"]+)['"]/g;
+const IMPORT_SPEC = /(?:\bimport\s*\(\s*|\brequire\s*\(\s*|(?:^|[\s;}])import\s+(?:[^'"();]*?\s+from\s+)?|(?:^|[\s;}])export\s+(?:\*(?:\s+as\s+[\w$]+)?|\{[^}]*\}|[\w$]+(?:\s*,\s*\{[^}]*\})?)\s+from\s+)['"`]([^'"`]+)['"`]/g;
 const SCENE_SPEC = /(^|\/)scenes\/|Scene(\.(c|m)?(js|ts)x?)?$/;
 
 /** arc.md section 4: carry-forward systems in systems/ have no scene imports. */
@@ -475,9 +492,12 @@ function checkSystemsSceneImports(root, findings) {
 }
 
 /** arc.md section 8.2: no act-specific carve-outs in portable systems/data. */
+const ACT_VAR = String.raw`(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?`;
+const ACT_OP = String.raw`(?:===?|!==?|>=?|<=?)`;
+const ACT_VALUE = String.raw`(?:act[-_ ]?)?\d+`;
 const CARVE_OUTS = [
-  { name: 'act compared to a literal act number', re: /\b(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\s*(?:===?|!==?)\s*['"`]?\d+\b/i },
-  { name: 'literal act number compared to act', re: /\b\d+\s*(?:===?|!==?)\s*(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\b/i },
+  { name: 'act compared to a literal act number', re: new RegExp(String.raw`\b${ACT_VAR}\s*${ACT_OP}\s*['"\x60]?${ACT_VALUE}\b`, 'i') },
+  { name: 'literal act number compared to act', re: new RegExp(String.raw`(?:\b|['"\x60])${ACT_VALUE}['"\x60]?\s*${ACT_OP}\s*(?:[\w$]+\??\.)*${ACT_VAR}\b`, 'i') },
   { name: 'act-only identifier', re: /\b(?:is_?)?act_?\d+_?only\b/i },
   { name: 'actOnly identifier', re: /\b(?:is)?act_?only\b/i },
   { name: 'actSpecific identifier', re: /\bact_?specific\b/i },
@@ -569,16 +589,18 @@ export async function runAudit(options = {}) {
     ({ base, mode: baseMode, fullTree } = defaultBase(root, options.pinnedBaseline ?? ACT2_BASELINE));
   }
 
-  const all = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'public')), ...walk(path.join(root, 'docs'))]
-    .map((p) => norm(path.relative(root, p)))
-    .filter((rel) => SCAN_EXT.has(path.extname(rel).toLowerCase()));
+  const everyFile = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'public')), ...walk(path.join(root, 'docs'))]
+    .map((p) => norm(path.relative(root, p)));
+  const all = everyFile.filter(isScannable);
   const act2Named = (rel) => ACT2_PATH.test(rel) || /^public\/(assets\/)?game\/act[-_]?2\//i.test(rel) || /^docs\/act[-_]?2/i.test(rel);
   const fullScan = new Set(all.filter((rel) => act2Named(rel) || (fullTree && rel !== LEGACY_REGIONS)));
 
   const changedAdded = [];
   const changedModified = [];
+  let addedNames = [];
   if (base) {
     const ch = changedSince(root, base);
+    addedNames = ch.addedNames;
     for (const rel of ch.added) if (!fullScan.has(rel)) { fullScan.add(rel); changedAdded.push(rel); }
     for (const rel of ch.modified) if (!fullScan.has(rel)) changedModified.push(rel);
   }
@@ -614,6 +636,9 @@ export async function runAudit(options = {}) {
     act2Texts[rel] = stripComments(text.split('\n').filter((_, i) => added.has(i + 1)).join('\n'));
     scanText(rel, text, briefs, findings, notes, added);
   }
+  const named = new Set([...everyFile.filter((rel) => fullTree || act2Named(rel)), ...act2Files, ...addedNames]);
+  for (const rel of [...named].sort()) scanFileName(rel, briefs, findings);
+
   checkSystemsSceneImports(root, findings);
   const systemsFiles = walk(path.join(root, SYSTEMS_DIR)).map((p) => norm(path.relative(root, p)));
   const carveScope = new Set([...systemsFiles, ...act2Files, ...changed].filter((rel) => /^(src|public|docs)\//.test(rel)));
