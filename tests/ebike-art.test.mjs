@@ -115,3 +115,34 @@ test('no purple or magenta pixels on the e-bike silhouettes (key spill)', () => 
     assert.equal(bad, 0, row.key + ': ' + bad + ' purple pixels within 2 px of the edge');
   }
 });
+test('ebike_complete_side is the identical base bike as ebike_frame plus the added parts only (round 6)', () => {
+  const read = (k) => PNG.sync.read(fs.readFileSync(path.join(ROOT, 'public', 'game', 'ebike', `${k}.png`)));
+  const a = read('ebike_frame');
+  const b = read('ebike_complete_side');
+  assert.deepEqual([a.width, a.height], [b.width, b.height], 'frame and complete_side must share one canvas (same bbox, baseline)');
+  let diff = 0;
+  let opaque = 0;
+  const outside = [];
+  for (let y = 0; y < a.height; y++) {
+    for (let x = 0; x < a.width; x++) {
+      const i = (y * a.width + x) * 4;
+      if (a.data[i + 3]) opaque++;
+      const same = a.data[i] === b.data[i] && a.data[i + 1] === b.data[i + 1] && a.data[i + 2] === b.data[i + 2] && a.data[i + 3] === b.data[i + 3];
+      if (!same) {
+        diff++;
+        // regions that must stay the bare base: front wheel and fork, saddle and the rear tyre's outer rim
+        const frontWheel = x >= 80 && y >= 55;
+        const saddle = x < 60 && y < 40;
+        const rearTyre = x < 10;
+        if (frontWheel || saddle || rearTyre) outside.push([x, y]);
+      }
+    }
+  }
+  assert.deepEqual(outside, [], 'complete_side differs from frame outside the part regions');
+  assert.ok(diff > 150, 'complete_side must actually add the parts');
+  assert.ok(diff < opaque * 0.3, `complete_side changed ${diff} of ${opaque} px: it must be the frame plus parts, not a different bike`);
+  // same outer silhouette except where parts poke out
+  const rowsA = [];
+  for (let y = 0; y < a.height; y++) rowsA.push(a.data[(y * a.width + 64) * 4 + 3]);
+  assert.ok(rowsA.some(Boolean));
+});

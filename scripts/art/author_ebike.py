@@ -335,42 +335,42 @@ def icon_canvas():
 
 
 def icon_battery(level):
+    """One shared shell for every charge state (round 6): only the fill colour and the number of lit cells change;
+    the empty cells stay visible as dim slots so full / mid / low read as the same battery."""
     cv = icon_canvas()
     body = (58, 126, 178)
     cv.part(lambda d: d.rectangle([3, 9, 25, 22]), body, outline=ICON_OUTLINE, hi=1.25, lo=0.8)
     cv.part(lambda d: d.rectangle([26, 13, 28, 18]), (192, 198, 206), outline=ICON_OUTLINE)
     cv.paint(lambda d: d.rectangle([5, 11, 23, 20]), (30, 52, 70))
     col = {4: (92, 206, 108), 2: (246, 208, 68), 1: (222, 70, 60)}[level]
-    for i in range(level):
+    for i in range(4):
         x = 6 + i * 5
-        cv.paint(lambda d, x=x: d.rectangle([x, 12, x + 3, 19]), col)
-        cv.paint(lambda d, x=x: d.line([(x, 12), (x + 3, 12)], fill=255), shade(col, 1.3))
+        if i < level:
+            cv.paint(lambda d, x=x: d.rectangle([x, 12, x + 3, 19]), col)
+            cv.paint(lambda d, x=x: d.line([(x, 12), (x + 3, 12)], fill=255), shade(col, 1.3))
+        else:
+            cv.paint(lambda d, x=x: d.rectangle([x, 12, x + 3, 19]), (44, 70, 92))
     return cv.image()
 
 
 def icon_charge():
-    """A plug with a lightning bolt."""
+    """A single clear lightning bolt (power) on a dark round plate."""
     cv = icon_canvas()
-    cv.part(lambda d: d.rectangle([9, 14, 22, 24]), (74, 80, 90), outline=ICON_OUTLINE, hi=1.35, lo=0.75)
-    cv.part(lambda d: d.rectangle([11, 7, 13, 14]), (192, 198, 206), outline=ICON_OUTLINE)
-    cv.part(lambda d: d.rectangle([18, 7, 20, 14]), (192, 198, 206), outline=ICON_OUTLINE)
-    cv.part(lambda d: d.rectangle([14, 25, 17, 29]), (40, 36, 44), outline=ICON_OUTLINE)
-    bolt = [(17, 11), (11, 20), (15, 20), (13, 28), (21, 17), (17, 17), (20, 11)]
-    cv.part(lambda d: d.polygon(bolt), (246, 208, 68), outline=ICON_OUTLINE, hi=1.12, lo=0.85)
+    cv.part(lambda d: d.ellipse([2, 2, 29, 29]), (52, 62, 78), outline=ICON_OUTLINE, hi=1.25, lo=0.8)
+    bolt = [(18, 5), (8, 18), (14, 18), (11, 27), (23, 13), (17, 13), (21, 5)]
+    cv.part(lambda d: d.polygon(bolt), (250, 214, 70), outline=ICON_OUTLINE, hi=1.15, lo=0.85)
     return cv.image()
 
 
 def icon_range():
-    """The road ahead, a distance marker post and an arrow."""
+    """The road ahead running to a pennant flag on the horizon (distance / range)."""
     cv = icon_canvas()
-    cv.part(lambda d: d.polygon([(13, 10), (19, 10), (29, 29), (3, 29)]), (96, 100, 110),
+    cv.part(lambda d: d.polygon([(14, 12), (18, 12), (29, 29), (3, 29)]), (96, 100, 110),
             outline=ICON_OUTLINE, hi=1.2, lo=0.8)
-    for y0, y1, x in ((12, 13, 16), (17, 19, 16), (23, 26, 16)):
+    for y0, y1, x in ((15, 16, 15), (19, 21, 15), (24, 27, 15)):
         cv.paint(lambda d, y0=y0, y1=y1, x=x: d.rectangle([x, y0, x + 1, y1]), (246, 208, 68))
-    cv.part(lambda d: d.rectangle([25, 8, 27, 20]), (240, 236, 224), outline=ICON_OUTLINE)
-    cv.paint(lambda d: d.rectangle([25, 11, 27, 13]), (222, 70, 60))
-    cv.part(lambda d: d.polygon([(16, 2), (11, 8), (14, 8), (14, 10), (18, 10), (18, 8), (21, 8)]),
-            (92, 206, 108), outline=ICON_OUTLINE, hi=1.2, lo=0.8)
+    cv.part(lambda d: d.rectangle([15, 2, 16, 12]), (240, 236, 224), outline=ICON_OUTLINE)
+    cv.part(lambda d: d.polygon([(17, 2), (26, 5), (17, 9)]), (92, 206, 108), outline=ICON_OUTLINE, hi=1.2, lo=0.8)
     return cv.image()
 
 
@@ -383,14 +383,14 @@ def icon_motor_temp():
     cv.paint(lambda d: d.line([(9, 8), (9, 20)], fill=255), (250, 130, 110))
     for y in (6, 10, 14):
         cv.paint(lambda d, y=y: d.line([(15, y), (17, y)], fill=255), ICON_OUTLINE)
-    # small motor gear
+    # motor gear: light steel so it reads on the dark garage (round 6: was near-black)
     gx, gy = 23, 20
     teeth = []
     for i in range(8):
         a = i * math.pi / 4
         teeth.append((gx + 8 * math.cos(a), gy + 8 * math.sin(a)))
     cv.part(lambda d: [d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=255) for x, y in teeth] and d.ellipse([gx - 6, gy - 6, gx + 6, gy + 6], fill=255),
-            DARK, outline=ICON_OUTLINE, hi=1.35, lo=0.75)
+            (176, 184, 196), outline=ICON_OUTLINE, hi=1.2, lo=0.7)
     cv.paint(lambda d: d.ellipse([gx - 2, gy - 2, gx + 2, gy + 2]), (30, 36, 44))
     return cv.image()
 
