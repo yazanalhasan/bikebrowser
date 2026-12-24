@@ -229,7 +229,9 @@ export function stripComments(src) {
 
 function termRegex(term) {
   const esc = term.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
-  return new RegExp('(^|[^a-z0-9])' + esc + '(s|es)?($|[^a-z0-9])', 'i');
+  // "ceremony" also has to match "ceremonies".
+  const forms = /[^aeiou]y$/.test(esc) ? esc.slice(0, -1) + '(y|ys|ies)' : esc + '(s|es)?';
+  return new RegExp('(^|[^a-z0-9])' + forms + '($|[^a-z0-9])', 'i');
 }
 const TERM_LIST = Object.entries(CULTURE_TERMS).flatMap(([category, terms]) =>
   terms.map((term) => ({ category, term, re: termRegex(term) })));
@@ -405,13 +407,16 @@ const NEUTRAL_PATTERNS = [
   /\bindian\s+ocean\b/gi,
 ];
 
-/** Code identifiers/properties named ceremony (worldMapData wider_earth_gate celebration flag), not prose. */
-const CEREMONY_IDENTIFIER = /\bceremony(Text|Title|Shown|Seen|Done)?\b(?=\s*[:=)\]}.,;?|&]|\s*$)|\.\s*ceremony\w*\b|\bceremony\w*(?=\s*\()/gi;
+/**
+ * The wider_earth_gate celebration flag (worldMapData) as a property key or member access. Applied only to code that
+ * could not be parsed, where identifiers are scanned as text; never to extracted player-facing text, where
+ * "ceremony." or "ceremony," is prose.
+ */
+const CEREMONY_IDENTIFIER = /(?<=(?:^|[{,])\s*)ceremony(Text|Title|Shown|Seen|Done)?(?=\s*:)|(?<=[\w$\])]\??\.)ceremony(Text|Title|Shown|Seen|Done)?\b/g;
 
 function maskNeutral(line) {
   let out = line;
   for (const re of NEUTRAL_PATTERNS) out = out.replace(re, (m) => ' '.repeat(m.length));
-  out = out.replace(CEREMONY_IDENTIFIER, (m) => ' '.repeat(m.length));
   return out;
 }
 
@@ -484,7 +489,10 @@ function scanText(rel, src, briefs, findings, notes, onlyLines = null) {
   const isCode = CODE_EXT.test(rel);
   const code = isCode ? stripComments(src) : src;
   let text = textLines(rel, src);
-  if (text === null) { notes.push(rel + ': not parsed; all non-comment code scanned as text'); text = code.split('\n'); }
+  if (text === null) {
+    notes.push(rel + ': not parsed; all non-comment code scanned as text');
+    text = code.split('\n').map((l) => l.replace(CEREMONY_IDENTIFIER, (m) => ' '.repeat(m.length)));
+  }
   const srcLines = src.split('\n');
   const codeLines = code.split('\n');
   for (let idx = 0; idx < Math.max(codeLines.length, text.length); idx++) {

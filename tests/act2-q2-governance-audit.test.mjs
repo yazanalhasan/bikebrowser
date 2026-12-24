@@ -909,3 +909,32 @@ test('R4 regex literal: "//" inside a regex does not hide the rest of the line',
   flags({ [LAB]: line + '\n' }, line, 'pakistan', 'gated-region');
   flags({ [SYS + 'vehicles/planner.js']: 'export const R = ' + re + "; export const s = () => import('../../scenes/W.js');\n" }, 'scene import after regex', null, 'systems-scene-import');
 });
+
+const ACT2_JSON = 'public/game/act2/data/lines.json';
+for (const [label, extra] of [
+  ['full stop', { [LAB]: "export const L = 'Join the harvest ceremony.';\n" }],
+  ['comma', { [LAB]: "export const L = 'Sit with the elder for the tea ceremony, then bow.';\n" }],
+  ['question mark', { [LAB]: "export const L = 'Will you join the wedding ceremony?';\n" }],
+  ['O\'odham sentence', { [LAB]: "export const L = 'The Tohono O\\'odham harvest saguaro fruit every summer for ceremony.';\n" }],
+  ['JSON value', { [ACT2_JSON]: '{ "line": "Join the tea ceremony." }\n' }],
+  ['JSX end of line', { [PANEL]: 'export const P = () => (\n  <p>\n    Join the tea ceremony\n  </p>\n);\n' }],
+  ['plural', { [LAB]: "export const L = 'Watch the ceremonies';\n" }],
+  ['plural with full stop', { [ACT2_JSON]: '{ "line": "Two ceremonies." }\n' }],
+  ['text file', { 'public/game/act2/data/lines.txt': 'Join the ceremony.\n' }],
+  ['csv file', { 'public/game/act2/data/lines.csv': 'id,ceremony,1\n' }],
+  ['svg file', { 'public/game/act2/map/sign.svg': '<svg><text>Join the ceremony.</text></svg>\n' }],
+  ['markdown file', { 'docs/act2-script.md': 'Narrator: join the ceremony.\n' }],
+  ['file name', { 'public/game/act2/map/harvest-ceremony.svg': '<svg/>\n' }],
+]) {
+  test('R5 ceremony prose: ' + label + ' is flagged', () => {
+    flags(extra, label, 'ceremony', 'unbriefed-culture-content');
+  });
+}
+
+test('R5 ceremony code flags stay allowed, parsed or not', () => {
+  const flag = "export const G = { ceremony: true, ceremonyText: 'You opened the gate!' };\nexport const f = (loc) => loc.ceremony\n  ? loc?.ceremonyText : null;\n";
+  passes({ [LAB]: flag }, 'parsed');
+  passes({ [LAB]: flag + 'export const = ;\n' }, 'unparsed file');
+  passes({ [ACT2_JSON]: '{ "ceremony": true }\n' }, 'JSON key');
+  flags({ [LAB]: "export const L = 'Join the ceremony.';\nexport const = ;\n" }, 'unparsed prose', 'ceremony');
+});
