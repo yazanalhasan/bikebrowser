@@ -28,21 +28,7 @@ import {
   validateGraph,
   setInstalled,
 } from '../systemGraph.js';
-import {
-  createBikeGraph,
-  installFullBike,
-  simulateBike,
-  createEbikeGraph,
-  installElectrical,
-  simulateEbike,
-} from '../ebikeSystem.js';
-import {
-  createBatteryGraph,
-  installAllCells,
-  installInfrastructure,
-  validateBattery,
-} from '../batterySystem.js';
-import { isBikeRideable, isBatterySafe } from '../simulationEngine.js';
+import { MATERIAL_MAP } from '../../data/materials.js';
 import {
   VEHICLE_ERA_ORDER,
   VEHICLE_LADDER_SPECS,
@@ -67,6 +53,8 @@ export const PRIMITIVE_DECLARATION = Object.freeze({
 });
 
 const SAVE_SCHEMA_VERSION = 1;
+
+const roundMetric = (value) => Number(value.toFixed(3));
 
 function extractCompletedMilestoneSet(stateOrMilestones) {
   if (stateOrMilestones instanceof Set) return stateOrMilestones;
@@ -341,10 +329,7 @@ export function createVehicleEngineeringPlanner(initialState = null) {
     };
   }
 
-  function getTierBuildGraph(eraOrVehicleId) {
-    const spec = getVehicleTierSpec(eraOrVehicleId);
-    if (!spec) return null;
-
+  function buildTierGraph(spec, isInstalled) {
     const nodes = spec.modules.map((mod) => ({
       id: mod.id,
       type: 'module',
@@ -360,9 +345,8 @@ export function createVehicleEngineeringPlanner(initialState = null) {
     }
 
     let graph = buildGraphFromDefinition(nodes, edges);
-    const materialCheck = certifyTierMaterials(spec, assignments[spec.eraId] || {});
     for (const mod of spec.modules) {
-      if (materialCheck.moduleResults[mod.id]?.passed) {
+      if (isInstalled(mod)) {
         graph = setInstalled(graph, mod.id, true);
       }
     }
@@ -375,47 +359,74 @@ export function createVehicleEngineeringPlanner(initialState = null) {
     };
   }
 
+  function getTierBuildGraph(eraOrVehicleId) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) return null;
+
+    const materialCheck = certifyTierMaterials(spec, assignments[spec.eraId] || {});
+    return buildTierGraph(spec, (mod) => Boolean(materialCheck.moduleResults[mod.id]?.passed));
+  }
+
+  // Simulates what the player has actually fitted. Every tier runs through this
+  // one path; a module is installed once a known material is assigned to it,
+  // whether or not that material passes its tests.
   function runTierSystemSimulation(eraOrVehicleId) {
     const spec = getVehicleTierSpec(eraOrVehicleId);
     if (!spec) return null;
 
-    const buildGraph = getTierBuildGraph(spec.eraId);
-    const adapters = {
-      bicycle: () => {
-        const bikeGraph = installFullBike(createBikeGraph());
-        const sim = simulateBike(bikeGraph);
-        return {
-          adapter: 'ebikeSystem.simulateBike',
-          rideable: isBikeRideable(bikeGraph),
-          simulation: sim,
-        };
-      },
-      ebike: () => {
-        const ebikeGraph = installElectrical(
-          installFullBike(createEbikeGraph()),
-          ['motor', 'controller', 'throttle', 'pedal_sensor', 'display']
-        );
-        const batteryGraph = installInfrastructure(installAllCells(createBatteryGraph(13, 4)));
-        const batteryValidation = validateBattery(batteryGraph);
-        const sim = simulateEbike(ebikeGraph, batteryGraph);
-        return {
-          adapter: 'ebikeSystem.simulateEbike+batterySystem',
-          batterySafe: isBatterySafe(batteryGraph),
-          batteryValid: batteryValidation.success,
-          simulation: sim,
-        };
-      },
-    };
+    const assigned = assignments[spec.eraId] || {};
+    const materialCheck = certifyTierMaterials(spec, assigned);
+    const modules = spec.modules.map((mod) => {
+      const materialId = assigned[mod.id] || null;
+      const result = materialCheck.moduleResults[mod.id];
+      const tests = result ? [...result.passedTests, ...result.failedTests] : [];
+      const margins = {};
+      for (const test of tests) {
+        if (typeof test.actual !== 'number') continue;
+        const headroom = [];
+        if (test.min !== null) headroom.push(test.actual - test.min);
+        if (test.max !== null) headroom.push(test.max - test.actual);
+        if (headroom.length > 0) margins[test.testId] = roundMetric(Math.min(...headroom));
+      }
+      return {
+        moduleId: mod.id,
+        materialId,
+        installed: Boolean(MATERIAL_MAP[materialId]),
+        passed: Boolean(result?.passed),
+        failedTestIds: result ? result.failedTests.map((test) => test.testId) : [],
+        margins,
+      };
+    });
 
-    const runAdapter = adapters[spec.primaryVehicle];
+    const installed = modules.filter((m) => m.installed);
+    const installedIds = new Set(installed.map((m) => m.moduleId));
+    const assembly = buildTierGraph(spec, (mod) => installedIds.has(mod.id));
+    const allMargins = installed.flatMap((m) => Object.values(m.margins));
+    const densities = installed
+      .map((m) => MATERIAL_MAP[m.materialId].physical?.density)
+      .filter((density) => typeof density === 'number');
+    const graphValid = assembly.validation.errors.length === 0;
+
     return {
       eraId: spec.eraId,
       primaryVehicle: spec.primaryVehicle,
-      buildOrder: buildGraph.buildOrder,
-      graphValid: buildGraph.validation.errors.length === 0,
-      systemSimulation: runAdapter
-        ? runAdapter()
-        : { adapter: 'systemGraph.validateGraph', valid: buildGraph.validation.errors.length === 0 },
+      buildOrder: assembly.buildOrder,
+      graphValid,
+      systemSimulation: {
+        adapter: 'assignedMaterials+systemGraph',
+        operational: graphValid && materialCheck.allCertified,
+        installedModuleIds: installed.map((m) => m.moduleId),
+        passedModuleIds: modules.filter((m) => m.passed).map((m) => m.moduleId),
+        failedModuleIds: materialCheck.failedModuleIds,
+        missingModuleIds: materialCheck.missingModuleIds,
+        weakestMargin: allMargins.length > 0 ? Math.min(...allMargins) : null,
+        meanDensity:
+          densities.length > 0
+            ? roundMetric(densities.reduce((sum, d) => sum + d, 0) / densities.length)
+            : null,
+        assemblyErrors: assembly.validation.errors,
+        modules,
+      },
     };
   }
 
