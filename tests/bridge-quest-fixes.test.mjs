@@ -133,3 +133,107 @@ test('6. Heat alert suppressed during payoff ride, phone readout stays unclipped
   const gcSrc = fs.readFileSync(path.join(ROOT, 'src/renderer/game/GameContainer.jsx'), 'utf8');
   assert.match(gcSrc, /dialog\.placement === 'top' \? 'bottom-0 sm:top-14 sm:bottom-auto' : 'bottom-0'/);
 });
+
+test('7. Load-test failure branch actually invokes _failLoadTest', () => {
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const start = dryWash.indexOf('  _onAllPlaced(scene, system) {');
+  const end = dryWash.indexOf('  _frameBridgeForBuild() {');
+  assert.ok(start > 0 && end > start, 'locate _onAllPlaced body');
+  const body = dryWash.slice(start, end);
+  assert.match(body, /if \(!result\.held && tween\.progress > 0\.45\) \{[\s\S]*?this\._failLoadTest\(scene, bike, planks, result, resolve\);/,
+    'a bridge that does not hold must call this._failLoadTest');
+  assert.match(dryWash, /\n  _failLoadTest\(scene, bike, planks, result, resolve\) \{/, '_failLoadTest must be defined');
+});
+
+function loadHelper(src, name, prelude = '') {
+  const re = new RegExp('export function ' + name + '\\([\\s\\S]*?\\n\\}\\n');
+  const m = src.match(re);
+  assert.ok(m, name + ' helper must exist');
+  return new Function(prelude + '\n' + m[0].replace('export ', '') + '\nreturn ' + name + ';')();
+}
+
+test('8. Narrow-viewport material selector sits below the phone HUD stack and left of the right rail', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  assert.match(src, /hudStackBottom: this\._measureHudStackBottom\(\)/);
+  assert.doesNotMatch(src, /const y = cam\.width < 640 \? 118 : 88;/);
+  const fn = loadHelper(src, 'computeMaterialPickerLayout');
+
+  const phone = fn({ camWidth: 390, camHeight: 844, hudStackBottom: 170 });
+  assert.ok(phone.y - phone.pillH / 2 >= 170 + 6, 'row top ' + (phone.y - phone.pillH / 2) + ' must clear HUD stack bottom 170');
+  assert.ok(phone.y + phone.pillH / 2 < 844 * 0.36, 'row must stay above the plank band');
+  assert.ok(phone.left >= 8, 'row must not clip left');
+  assert.ok(phone.right <= 390 - 64, 'row right ' + phone.right + ' must stay left of right HUD rail');
+  assert.equal(phone.centers.length, 3);
+
+  const fallback = fn({ camWidth: 390, camHeight: 844 });
+  assert.ok(fallback.y - fallback.pillH / 2 >= 150);
+
+  for (const [w, h] of [[1024, 768], [1280, 720]]) {
+    const wide = fn({ camWidth: w, camHeight: h, hudStackBottom: 170 });
+    assert.equal(wide.y, 88);
+    assert.ok(wide.left >= 0 && wide.right <= w);
+  }
+});
+
+test('9. Narrow-viewport completion camera frames the finished bridge, not the far bank', async () => {
+  const bp = await import('../src/renderer/game/data/blueprints/bridgeBlueprint.js');
+  const spec = bp.BRIDGE_DECK_SPEC;
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const mid = (spec.spanX0 + spec.spanX1) / 2;
+  const fn = loadHelper(src, 'computeCompletionCameraFrame',
+    'const BRIDGE_DECK_SPEC = { spanX0: ' + spec.spanX0 + ', spanX1: ' + spec.spanX1 + ' };');
+
+  const phone = fn({ camWidth: 390, viewWidth: 390, worldWidth: 900 });
+  assert.equal(phone.hold, true);
+  assert.equal(phone.x, mid);
+  const viewLeft = phone.x - 195;
+  const viewRight = phone.x + 195;
+  // The 520-wide span cannot fully fit a 390-wide phone view, so require it
+  // to be centred with most of the deck on screen (it was ~80% off-screen).
+  const visible = Math.min(spec.spanX1, viewRight) - Math.max(spec.spanX0, viewLeft);
+  assert.ok(visible / spec.totalSpanWidth >= 0.7,
+    'at least 70% of the finished bridge must be on screen, got ' + (visible / spec.totalSpanWidth).toFixed(2));
+  const oldFarBankView = [715 - 195, 715 + 195];
+  const oldVisible = Math.min(spec.spanX1, oldFarBankView[1]) - Math.max(spec.spanX0, oldFarBankView[0]);
+  assert.ok(visible > oldVisible, 'must show more of the bridge than following Zuzu to the far bank');
+
+  assert.equal(fn({ camWidth: 1280, viewWidth: 1280, worldWidth: 900 }).hold, false);
+  assert.match(src, /if \(!this\._frameFinishedBridgeForCompletion\(\)\) \{\s*this\._releaseBridgeCamera\(\);/);
+});
+
+test('10. Heat alerts stay suppressed through the whole bridge build and retry phase', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const mount = src.slice(src.indexOf('  _mountConstruction(materialId) {'), src.indexOf('  selectBridgeMaterial(materialId) {'));
+  assert.match(mount, /this\.registry\.set\('bridgePayoffActive', true\);/, 'build phase start must suppress heat');
+  const fail = src.slice(src.indexOf('  _failLoadTest(scene, bike, planks, result, resolve) {'), src.indexOf('  _resetBridgeAfterCollapse() {'));
+  assert.doesNotMatch(fail, /set\('bridgePayoffActive', false\)/, 'collapse/retry must not lift heat suppression');
+});
+
+test('11. Collapse reset clears placed planks, saved slots, and remounts fresh outlines', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const m = src.match(/\n  _resetBridgeAfterCollapse\(\) \{[\s\S]*?\n  \}\n/);
+  assert.ok(m, '_resetBridgeAfterCollapse must exist');
+  const fail = src.slice(src.indexOf('  _failLoadTest(scene, bike, planks, result, resolve) {'), src.indexOf('  _resetBridgeAfterCollapse() {'));
+  assert.match(fail, /this\._resetBridgeAfterCollapse\(\);/, '_failLoadTest must reset the collapsed bridge');
+
+  const obj = new Function('saveGame', 'return ({' + m[0] + '});')(() => {});
+  let state = { bridgeBuiltSlots: ['beam_a', 'beam_b', 'beam_c', 'beam_d'], bridgeMaterialChoice: 'structural_steel' };
+  const destroyed = [];
+  let unmounted = 0;
+  const remounts = [];
+  const scene = {
+    registry: { get: () => state, set: (_k, v) => { state = v; } },
+    _construction: { unmount() { unmounted += 1; } },
+    _placedBeamSprites: [0, 1, 2, 3].map((i) => ({ destroy() { destroyed.push(i); } })),
+    _activeBlueprint: { material: 'structural_steel' },
+    _mountConstruction(material) { remounts.push(material); },
+  };
+  obj._resetBridgeAfterCollapse.call(scene);
+
+  assert.deepEqual(state.bridgeBuiltSlots, [], 'saved placed slots must be cleared');
+  assert.deepEqual(destroyed, [0, 1, 2, 3], 'every placed plank sprite must be destroyed');
+  assert.deepEqual(scene._placedBeamSprites, [], 'placed plank list must be emptied');
+  assert.equal(unmounted, 1, 'old construction system must be unmounted');
+  assert.equal(scene._construction, null);
+  assert.deepEqual(remounts, ['structural_steel'], 'fresh outlines must be remounted for retry');
+});

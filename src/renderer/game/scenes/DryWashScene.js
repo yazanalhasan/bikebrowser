@@ -123,6 +123,68 @@ export function computeReadoutScreenPos({ camWidth, camHeight, rightRailPx = 64 
   return { x, y, wrapWidth };
 }
 
+
+/**
+ * Screen-fixed layout for the Mesquite / Steel / Copper selector.
+ *
+ * On a narrow (portrait phone) viewport the top-left HUD stack — Goals,
+ * the quest card and Zuzubucks — reaches well below y=118, so the old
+ * fixed row sat underneath the quest card and only Copper could be tapped
+ * (QA P2 on PR #33). On narrow screens the row is placed just below the
+ * measured bottom of that HUD stack (fallback 172 when the DOM is not
+ * measurable), and centred in the strip left of the right HUD rail.
+ *
+ * @param {{camWidth:number, camHeight:number, hudStackBottom?:number|null, rightRailPx?:number}} opts
+ * @returns {{narrow:boolean, y:number, pillW:number, pillH:number, gap:number,
+ *            centers:number[], left:number, right:number}}
+ */
+export function computeMaterialPickerLayout({
+  camWidth, camHeight, hudStackBottom = null, rightRailPx = 64,
+} = {}) {
+  const narrow = camWidth < 640;
+  const pillW = camWidth < 460 ? 78 : 92;
+  const pillH = 28;
+  const gap = camWidth < 460 ? 6 : 8;
+  const totalW = 3 * pillW + 2 * gap;
+  const leftPad = 12;
+  const rightLimit = narrow ? camWidth - rightRailPx - 8 : camWidth - 12;
+  let left = (leftPad + rightLimit) / 2 - totalW / 2;
+  left = Math.max(leftPad, Math.min(left, rightLimit - totalW));
+
+  let y;
+  if (narrow) {
+    const stackBottom = Number.isFinite(hudStackBottom) ? hudStackBottom : 172;
+    y = stackBottom + 10 + pillH / 2;
+    // Never drift down into the plank outlines / bridge crossing band.
+    y = Math.min(y, Math.max(stackBottom + pillH / 2 + 4, camHeight * 0.34));
+  } else {
+    y = 88;
+  }
+  const centers = [0, 1, 2].map((i) => left + pillW / 2 + i * (pillW + gap));
+  return { narrow, y, pillW, pillH, gap, centers, left, right: left + totalW };
+}
+
+/**
+ * Where the camera should look while the completion dialog is showing.
+ *
+ * On a narrow phone the view is ~390 world units wide. Following Zuzu to
+ * the far bank (x ~= 715) pushed the finished bridge (x 155..675) ~80%
+ * off the left edge (QA P2 on PR #33). On narrow screens, frame the
+ * finished bridge span instead; wider screens already show the whole room.
+ *
+ * @param {{camWidth:number, viewWidth:number, worldWidth:number, bridgeMidX?:number}} opts
+ * @returns {{hold:boolean, x:number|null}}
+ */
+export function computeCompletionCameraFrame({
+  camWidth, viewWidth, worldWidth,
+  bridgeMidX = (BRIDGE_DECK_SPEC.spanX0 + BRIDGE_DECK_SPEC.spanX1) / 2,
+} = {}) {
+  if (!(camWidth < 640) || !(viewWidth < worldWidth)) return { hold: false, x: null };
+  const half = viewWidth / 2;
+  const x = Math.min(Math.max(bridgeMidX, half), worldWidth - half);
+  return { hold: true, x };
+}
+
 // The build phase is found by step id, never by number. The number used to
 // be 14; inserting `weigh_samples` into bridge_collapse moved build_bridge
 // to 15 and this scene silently fell back to its first-visit line, so Act 1
@@ -683,6 +745,10 @@ export default class DryWashScene extends LocalSceneBase {
    */
   _mountConstruction(materialId) {
     this._buildPhaseActive = true;
+    // Keep "Extreme heat!" away for the whole build + retry phase, not only
+    // the ride (QA P2 NICE 2 on PR #33). Cleared when the bridge completes
+    // or the scene shuts down.
+    this.registry.set('bridgePayoffActive', true);
     const state = this.registry.get('gameState') || {};
     const chosen = materialId || state.bridgeMaterialChoice || 'mesquite_wood';
     this._activeBlueprint = getBridgeBlueprint(chosen);
@@ -761,17 +827,16 @@ export default class DryWashScene extends LocalSceneBase {
       { id: 'structural_steel', label: 'Steel', fill: 0x475569 },
       { id: 'copper', label: 'Copper', fill: 0xb45309 },
     ];
-    const pillW = cam.width < 460 ? 78 : 92;
-    const pillH = 28;
-    const gap = 8;
-    const totalW = options.length * pillW + (options.length - 1) * gap;
-    const rightOffset = cam.width < 640 ? 28 : 0;
-    const startX = Math.max(16 + pillW / 2, (cam.width - rightOffset) / 2 - totalW / 2 + pillW / 2);
-    const y = cam.width < 640 ? 118 : 88;
+    const layout = computeMaterialPickerLayout({
+      camWidth: cam.width,
+      camHeight: cam.height,
+      hudStackBottom: this._measureHudStackBottom(),
+    });
+    const { pillW, pillH, y } = layout;
 
     const objs = [];
     options.forEach((opt, idx) => {
-      const x = startX + idx * (pillW + gap);
+      const x = layout.centers[idx];
       const selected = opt.id === activeId;
       const bg = this.add.rectangle(x, y, pillW, pillH, selected ? opt.fill : 0x1e293b, selected ? 0.96 : 0.78)
         .setStrokeStyle(selected ? 2.5 : 1.5, selected ? 0xfde047 : 0x94a3b8, 1)
@@ -794,6 +859,28 @@ export default class DryWashScene extends LocalSceneBase {
       objs.push(bg, txt);
     });
     this._materialPickerObjects = objs;
+  }
+
+  /**
+   * Bottom (in camera/CSS px) of the top-left HUD stack (Goals, quest card,
+   * Zuzubucks), or null when it cannot be measured.
+   * @private
+   */
+  _measureHudStackBottom() {
+    try {
+      if (typeof document === 'undefined') return null;
+      const canvas = this.game?.canvas;
+      const stack = document.querySelector('[data-hud-fades-at-prop]');
+      if (!canvas || !stack) return null;
+      const c = canvas.getBoundingClientRect();
+      const r = stack.getBoundingClientRect();
+      if (!c.height || !r.height) return null;
+      const cam = this.cameras?.main;
+      const scale = cam ? cam.height / c.height : 1;
+      return (r.bottom - c.top) * scale;
+    } catch {
+      return null;
+    }
   }
 
   _setMaterialPickerVisible(visible) {
@@ -1051,13 +1138,16 @@ export default class DryWashScene extends LocalSceneBase {
           this._rideEndedAt = (typeof performance !== 'undefined'
             && performance.now) ? performance.now() : 0;
           this._bridgeRideActive = false;
-          scene.registry.set('bridgePayoffActive', false);
           this._destroyMaterialPicker();
           this._clearLockedTrail();
           this._clearBrokenRemnants();
           this._restorePlayerAfterRide(right + 40, BRIDGE_DECK_SPEC.rideSurfaceY);
           scene.time.delayedCall(1200, () => {
-            this._releaseBridgeCamera();
+            // The bridge is built: ambient heat hints may return.
+            scene.registry.set('bridgePayoffActive', false);
+            if (!this._frameFinishedBridgeForCompletion()) {
+              this._releaseBridgeCamera();
+            }
             try { system.completeBuild(); } catch (e) {
               // eslint-disable-next-line no-console
               console.warn('[DryWashScene] completeBuild threw', e);
@@ -1098,13 +1188,69 @@ export default class DryWashScene extends LocalSceneBase {
 
   _fitLocalCamera() {
     super._fitLocalCamera();
-    if (this._cameraBeforeBuild) {
+    if (this._completionFrameActive) {
+      this._frameFinishedBridgeForCompletion();
+    } else if (this._cameraBeforeBuild) {
       this._cameraMode = 'held';
       this._aimBridgeCamera({ instant: true });
     }
     if (this._buildPhaseActive && !this._bridgeRideActive) {
       this._renderMaterialPicker();
     }
+  }
+
+  /**
+   * On narrow screens, keep the camera held on the finished bridge while the
+   * completion dialog is showing, then hand it back to Zuzu once the dialog
+   * closes. Returns true when the narrow framing was applied.
+   * @private
+   */
+  _frameFinishedBridgeForCompletion() {
+    const cam = this.cameras?.main;
+    if (!cam) return false;
+    const frame = computeCompletionCameraFrame({
+      camWidth: cam.width,
+      viewWidth: cam.width / cam.zoom,
+      worldWidth: this.getWorldSize().width,
+    });
+    if (!frame.hold) return false;
+    if (!this._cameraBeforeBuild) {
+      this._cameraBeforeBuild = { mode: this._cameraMode };
+    }
+    this._cameraMode = 'held';
+    cam.stopFollow();
+    cam.panEffect?.reset?.();
+    cam.centerOn(frame.x, cam.midPoint.y);
+    this._completionFrameActive = true;
+    this._completionDialogSeen = Boolean(this.registry.get('dialogEvent'));
+    if (!this._completionDialogWatch) {
+      this._completionDialogWatch = (_parent, value) => {
+        if (!this._completionFrameActive) return;
+        if (value) {
+          this._completionDialogSeen = true;
+          return;
+        }
+        if (!this._completionDialogSeen) return;
+        this._releaseCompletionFrame();
+      };
+      this.registry.events.on('changedata-dialogEvent', this._completionDialogWatch);
+      this.events.once('shutdown', () => this._stopCompletionDialogWatch());
+    }
+    return true;
+  }
+
+  _releaseCompletionFrame() {
+    if (!this._completionFrameActive) return;
+    this._completionFrameActive = false;
+    this._completionDialogSeen = false;
+    this._stopCompletionDialogWatch();
+    this._releaseBridgeCamera();
+  }
+
+  _stopCompletionDialogWatch() {
+    if (!this._completionDialogWatch) return;
+    try { this.registry?.events?.off?.('changedata-dialogEvent', this._completionDialogWatch); } catch { /* swallow */ }
+    this._completionDialogWatch = null;
   }
 
   _releaseBridgeCamera() {
@@ -1146,7 +1292,8 @@ export default class DryWashScene extends LocalSceneBase {
         this._rideEndedAt = (typeof performance !== 'undefined'
           && performance.now) ? performance.now() : 0;
         this._bridgeRideActive = false;
-        scene.registry.set('bridgePayoffActive', false);
+        // Retry phase: keep heat hints suppressed (build phase still active).
+        scene.registry.set('bridgePayoffActive', Boolean(this._buildPhaseActive));
         this._restorePlayerAfterRide();
 
         // Reset the failed bridge cleanly so the player can retry immediately.
