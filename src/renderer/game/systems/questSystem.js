@@ -5,7 +5,12 @@
  * and then persists the result via saveSystem.
  */
 
-import { isQuestStartable } from '../data/questAvailability.js';
+import {
+  isQuestStartable,
+  COMING_LATER_QUESTS,
+  isAct2BiologyUnlocked,
+  areAct2BiologyPrerequisitesMet,
+} from '../data/questAvailability.js';
 import QUESTS from '../data/quests.js';
 import { shownChoices } from './quiz/quizOrder.js';
 import { addItem, hasItem } from './inventorySystem.js';
@@ -105,7 +110,13 @@ export function startQuest(state, questId) {
   if (!quest) return null;
   // Written but not playable yet (data/questAvailability.js): whatever
   // asked - the board, a giver, a discovery - the answer is no.
-  if (!isQuestStartable(questId)) return null;
+  if (!isQuestStartable(questId, state)) return null;
+  // Act 2 biology chain: once unlocked, still only in prerequisite order.
+  if (
+    COMING_LATER_QUESTS.has(questId)
+    && isAct2BiologyUnlocked(state)
+    && !areAct2BiologyPrerequisitesMet(questId, state)
+  ) return null;
 
   // Reverse discovery bridge — reveal any world-map locations associated
   // with this quest in DISCOVERY_UNLOCKS so the player can find their way.

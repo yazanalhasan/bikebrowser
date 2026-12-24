@@ -28,6 +28,7 @@ import {
   COMING_LATER_QUESTS,
   COMING_LATER_LABEL,
   isQuestStartable,
+  isComingLaterLocked,
 } from './questAvailability.js';
 
 const CAPSTONE_QUEST_ID = 'bio_battery_integration';
@@ -278,7 +279,9 @@ export function getQuestBoard(state) {
     const quest = QUESTS[entry.id];
     if (!quest) continue;
     if (isHeldBack(entry.id, completedIds, activeId)) continue;
-    if (COMING_LATER_QUESTS.has(entry.id) && !completedIds.has(entry.id) && entry.id !== activeId) {
+    // Locked "Coming in Act 2" only while Act 1 is still in progress; once
+    // Act 2 is reached the biology chain follows the normal board rules.
+    if (isComingLaterLocked(entry.id, state) && !completedIds.has(entry.id) && entry.id !== activeId) {
       comingLater.push({
         id: entry.id,
         title: quest.title,
@@ -521,7 +524,7 @@ export function getNextQuestForNPC(npcId, state, options = {}) {
     if ((entry.giver || QUESTS[entry.id]?.giver) !== npcId) continue;
     if (completedIds.has(entry.id)) continue;
     if (entry.id === activeId) continue; // already on it
-    if (!isQuestStartable(entry.id)) continue; // cannot be finished yet
+    if (!isQuestStartable(entry.id, state)) continue; // cannot be finished yet
     const prereqsMet = entry.prerequisites.every((p) => completedIds.has(p));
     if (prereqsMet) return entry.id;
   }
@@ -561,7 +564,7 @@ export function getNewlyUnlocked(completedQuestId, state) {
     .map((id) => {
       const unlocked = QUEST_TREE.find((q) => q.id === id);
       if (!unlocked) return null;
-      if (!isQuestStartable(id)) return null; // cannot be finished yet
+      if (!isQuestStartable(id, state)) return null; // cannot be finished yet
       // Check if this quest's prerequisites are now all met
       const prereqsMet = unlocked.prerequisites.every((p) => completedIds.has(p));
       if (!prereqsMet) return null;
@@ -596,7 +599,7 @@ export function getQuestRowGuidance(questRow, state = {}) {
   const giverInfo = GIVER_GUIDANCE[giverId] || null;
   const completed = Array.isArray(state?.completedQuests) && state.completedQuests.includes(questRow?.id);
   const isActive = state?.activeQuest?.id === questRow?.id;
-  const isLocked = Boolean(questRow?.hint && !isActive && !completed && !isQuestStartable(questRow?.id));
+  const isLocked = Boolean(questRow?.hint && !isActive && !completed && !isQuestStartable(questRow?.id, state));
   const currentStep = isActive && def?.steps ? def.steps[state.activeQuest.stepIndex] : null;
 
   let whereText = giverInfo?.where || 'Explore the neighborhood to start this quest.';
@@ -613,7 +616,7 @@ export function getQuestRowGuidance(questRow, state = {}) {
     && def
     && !completed
     && !isActive
-    && isQuestStartable(questRow.id)
+    && isQuestStartable(questRow.id, state)
     && (!questRow.hint || questRow.available !== false)
   );
 

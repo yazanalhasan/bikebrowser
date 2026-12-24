@@ -50,14 +50,22 @@ test('no startable quest has a step that waits for an observation nothing writes
   assert.deepEqual(startableDeadEnds, []);
 });
 
-test('the audit still finds the eight steps (so the lists are not hiding a blind audit)', () => {
-  assert.equal(orphans.length, 8);
-  assert.deepEqual(unfinishable, [...BIOLOGY, 'one_sided_forest'].sort());
+test('the audit still finds the cave steps (so the lists are not hiding a blind audit)', () => {
+  // Card #73 (owner approval 2026-12-24, t26u): the six biology lab steps now
+  // have a writer (systems/biology/act2BiologyLab.js). Only the cave is left.
+  assert.equal(orphans.length, 2);
+  assert.deepEqual(unfinishable, ['one_sided_forest']);
 });
 
 test('nothing playable is locked away: every unstartable quest is one the audit cannot finish', () => {
-  for (const id of [...HELD_BACK_QUESTS, ...COMING_LATER_QUESTS]) {
+  for (const id of [...HELD_BACK_QUESTS]) {
     assert.ok(unfinishable.includes(id), `${id} is unstartable but every step has a writer`);
+    assert.ok(QUESTS[id], `${id} is a real quest`);
+  }
+  // The biology chain is locked only during Act 1 ("Coming in Act 2"); once
+  // Act 2 is reached it is startable, and every one of its steps has a writer.
+  for (const id of [...COMING_LATER_QUESTS]) {
+    assert.ok(!unfinishable.includes(id), `${id} is unlocked in Act 2 but a step has no writer`);
     assert.ok(QUESTS[id], `${id} is a real quest`);
   }
   assert.deepEqual([...COMING_LATER_QUESTS].sort(), BIOLOGY);
