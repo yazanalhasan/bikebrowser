@@ -243,6 +243,11 @@ export default class LabRigBase extends LocalSceneBase {
   // ─────────────────────────────────────────────────────────────────────
 
   createWorld() {
+    // The labs have no ambience of their own; a soft bubbling on the way
+    // in says "this is the lab". Once per visit, a little after the fade.
+    this.time.delayedCall(500, () => {
+      this.registry.get('audioManager')?.playSfx?.('lab_bubbling');
+    });
     const state = this.registry.get('gameState') || {};
     const world = this.getWorldSize();
     this._worldDim = { w: world.width, h: world.height };
