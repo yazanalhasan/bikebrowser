@@ -281,8 +281,17 @@ const NEUTRAL_PATTERNS = [
   /\b(no|zero|without)\s+(culturally|culture)[\s_-]*specific/gi,
   /\b(no|zero|without)\s+([a-z]+\s+){0,4}?(cultural|culturally|culture)\b/gi,
   /\b(no|zero|without)\s+([a-z]+\s+){0,3}?language\s+(words|lines|lessons)\b/gi,
-  /\b(bacterial|bacteria|cell|lab|laboratory|agar|microbial|microbe|yeast|tissue|starter)\s+cultures?\b/gi,
-  /\bcultures?\s+(plates?|medium|media|dish|dishes|flask|broth)\b/gi,
+  /\b(bacterial|bacteria|bacterium|cell|lab|laboratory|agar|microbial|microbe|yeast|tissue|starter|organism|fungal|algae|algal|sterile|liquid|overnight|batch|coli)[\s_-]+cultures?\b/gi,
+  /\bcultures?[\s_-]+(plates?|medium|media|dish|dishes|flask|broth|tubes?|vials?|contamination|density)\b/gi,
+  // Microbiology sentences with no lab modifier. Only the word "culture" is
+  // masked (never "cultural"), and only next to a physical lab predicate, so
+  // the rest of the line is still scanned.
+  /(?<=\b(?:the|your|this|that|each|a)\s+)cultures?(?=\s+(?:runs?|ran|will\s+run)\s+out\s+of\s+(?:food|nutrients?|oxygen|sugar|glucose)\b)/gi,
+  /(?<=\b(?:the|your|this|that|each|a)\s+)cultures?(?=\s+(?:is|was|gets|got|becomes)\s+contaminated\b)/gi,
+  /(?<=\bincubat(?:e|es|ed|ing)\s+(?:the|your|this|a|each)\s+)cultures?\b/gi,
+  /(?<=\b(?:easy|hard|difficult)\s+to\s+)culture\b/gi,
+  /(?<=\bto\s+)culture(?=\s+(?:the\s+)?(?:bacteria|cells|yeast|microbes)\b)/gi,
+  /(?<=\b(?:cells?|bacteria|microbes?|yeast|organisms?)\s+grown\s+in\s+)culture\b/gi,
   /\bindian\s+ocean\b/gi,
 ];
 

@@ -515,3 +515,32 @@ test('R2 scope: without any git baseline, public/game/act2, public/assets/game/a
     assert.equal(report.base, null, rel);
   }
 });
+
+test('biology "culture" sentences pass (PR #47 wording and lab phrases)', () => {
+  for (const line of [
+    "export const A = 'Too long: the culture runs out of food and production falls. Use a shorter incubation.';",
+    "export const B = 'Your culture is contaminated. Start again.';",
+    "export const C = 'Incubate the culture overnight.';",
+    "export const D = 'Hardy desert bacteria. Fast-growing, easy to culture.';",
+    "export const E = { source: 'yeast_culture', label: 'Organism Culture' };",
+    "export const F = 'Insect cells grown in culture need a sterile culture tube.';",
+  ]) {
+    const { code, report } = audit(fixture({ act2: CLEAN_ACT2 + line + '\n' }));
+    assert.equal(code, 0, line + ' ' + JSON.stringify(report?.findings));
+  }
+});
+
+test('cultural content is still flagged, including next to biology "culture" wording', () => {
+  for (const [line, term] of [
+    ["export const A = 'Learn about the culture of the people who live here.';", 'culture'],
+    ["export const B = 'The local culture runs out of food in the old story.';", 'culture'],
+    ["export const C = 'Their cultural traditions include a harvest dance.';", 'cultural'],
+    ["export const D = 'Many cultures share this recipe.';", 'culture'],
+    ["export const E = 'The culture runs out of food, so visit the temple festival.';", 'temple'],
+    ["export const F = 'Incubate the culture like a Persian baker.';", 'persian'],
+  ]) {
+    const { code, report } = audit(fixture({ act2: CLEAN_ACT2 + line + '\n' }));
+    assert.equal(code, 1, line);
+    assert.ok(terms(report).includes(term), line + ' ' + terms(report));
+  }
+});
