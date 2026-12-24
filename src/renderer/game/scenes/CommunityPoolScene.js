@@ -136,6 +136,7 @@ export default class CommunityPoolScene extends LocalSceneBase {
       icon: '🤿',
       radius: 55,
       onInteract: () => {
+        this.registry.get('audioManager')?.playSfx?.('splash');
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
           text: "The diving board bounces when I step on it. Looks like it goes over the deep end!\n\n(Diving mini-game coming soon!)",

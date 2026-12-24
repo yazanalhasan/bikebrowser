@@ -29,6 +29,22 @@ const DUCK_RESTORE_MS = 800;     // time to restore music after duck
 const SFX_COOLDOWN_MS = 80;      // min ms between repeated SFX of same key
 const PITCH_VARIATION = 0.06;    // ±6% for repeated mechanic sounds
 const VOL_VARIATION = 0.08;      // ±8% variation
+/**
+ * The formats tried, in order. Every file ships as .ogg with an .mp3
+ * beside it (Safari), and tests/audio-files-present.test.mjs fails if
+ * either is missing, so nothing is requested that is not there.
+ */
+export const AUDIO_EXTENSIONS = Object.freeze(['.ogg', '.mp3']);
+
+/**
+ * The extensions to ask for, for one manifest entry: none for a
+ * procedural key (there is no file), the entry's own list when it ships
+ * in one format only, otherwise both.
+ */
+export function formatsFor(asset) {
+  if (!asset || asset.procedural) return [];
+  return Array.isArray(asset.formats) && asset.formats.length ? asset.formats : AUDIO_EXTENSIONS;
+}
 
 // ---------------------------------------------------------------------------
 // AudioManager class
@@ -88,6 +104,18 @@ export default class AudioManager {
    */
   unlock() {
     if (this._unlocked && this.ctx) return false;
+
+    // A muted iPhone stays quiet. By default iOS lets Web Audio (every
+    // effect here) play with the ring/silent switch off while streamed
+    // music obeys it, so a child with the phone on silent got clicks and
+    // dings but no music. 'ambient' is the audio session a game should
+    // ask for: all of it follows the switch, and it mixes with other
+    // audio. Safari 16.4+; older browsers have no such property.
+    try {
+      if (typeof navigator !== 'undefined' && navigator.audioSession) {
+        navigator.audioSession.type = 'ambient';
+      }
+    } catch { /* not supported: nothing to do */ }
 
     this.ctx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -185,12 +213,17 @@ export default class AudioManager {
 
     this._loading.add(key);
     try {
-      // Try each format; skip empty/missing files (0-byte placeholders)
-      const exts = ['.ogg', '.mp3', '.wav'];
+      // A procedural key has no file; asking for one would only 404.
+      const exts = formatsFor(asset);
       for (const ext of exts) {
         try {
           const resp = await fetch(asset.path + ext);
           if (!resp.ok) continue;
+          // A missing file can come back as the app's HTML page with a
+          // 200. That is not audio; do not hand it to the decoder.
+          const ctype = (resp.headers?.get?.('content-type') || '').toLowerCase();
+          if (ctype && !ctype.startsWith('audio/') && !ctype.startsWith('application/ogg')
+            && !ctype.startsWith('application/octet-stream')) continue;
           const arrayBuf = await resp.arrayBuffer();
           if (arrayBuf.byteLength === 0) continue;
           const audioBuf = await this.ctx.decodeAudioData(arrayBuf);
@@ -249,7 +282,8 @@ export default class AudioManager {
     keys.push('ui_tap', 'ui_panel_open', 'ui_panel_close', 'ui_notebook_open',
       'ui_quest_accept', 'ui_quest_complete', 'ui_error', 'ui_success',
       'interaction_ping', 'item_pickup', 'reward_stinger',
-      'reward_tarabi_stinger', 'upgrade_unlock_hybrid');
+      'reward_tarabi_stinger', 'upgrade_unlock_hybrid',
+      'dialog_blip', 'footstep');
     await this.preloadKeys(keys);
   }
 
@@ -523,8 +557,7 @@ export default class AudioManager {
   async _findAssetUrl(key) {
     const asset = ASSET_MAP[key];
     if (!asset) return null;
-    const exts = ['.ogg', '.mp3', '.wav'];
-    for (const ext of exts) {
+    for (const ext of formatsFor(asset)) {
       try {
         const resp = await fetch(asset.path + ext, { method: 'HEAD' });
         if (!resp.ok) continue;
