@@ -1,0 +1,57 @@
+[
+ {
+  "file": "sfx/world/bridge_plank_thud",
+  "kind": "sfx",
+  "seconds": 0.38,
+  "lufs": -19.54,
+  "mp3_lufs": -19.81,
+  "true_peak_dbtp": -1.5,
+  "ogg_bytes": 5397,
+  "mp3_bytes": 5373,
+  "what": "a hollow mesquite plank laid across the beams, with a gentle settle click"
+ },
+ {
+  "file": "sfx/world/bridge_wood_creak",
+  "kind": "sfx",
+  "seconds": 0.88,
+  "lufs": -20.68,
+  "mp3_lufs": -21.07,
+  "true_peak_dbtp": -1.8,
+  "ogg_bytes": 13642,
+  "mp3_bytes": 11328,
+  "what": "warm timber flex and creak as the loaded bike rolls onto the deck"
+ },
+ {
+  "file": "sfx/bike/bridge_bike_roll",
+  "kind": "sfx",
+  "seconds": 1.85,
+  "lufs": -17.79,
+  "mp3_lufs": -18.14,
+  "true_peak_dbtp": -1.7,
+  "ogg_bytes": 14831,
+  "mp3_bytes": 22927,
+  "what": "tyre roll with a cheerful wooden plank clatter as the bike crosses the deck"
+ },
+ {
+  "file": "sfx/world/bridge_comic_collapse",
+  "kind": "sfx",
+  "seconds": 1.5,
+  "lufs": -18.39,
+  "mp3_lufs": -18.79,
+  "true_peak_dbtp": -2.0,
+  "ogg_bytes": 12060,
+  "mp3_bytes": 18852,
+  "what": "playful wood clatter, a soft descending slide-whistle and a light bouncy splash when the bridge does not hold"
+ },
+ {
+  "file": "sfx/world/bridge_hold_chime",
+  "kind": "sfx",
+  "seconds": 1.65,
+  "lufs": -15.91,
+  "mp3_lufs": -16.38,
+  "true_peak_dbtp": -1.5,
+  "ogg_bytes": 13659,
+  "mp3_bytes": 20733,
+  "what": "warm marimba and harp C-major sparkle when the bridge holds"
+ }
+]

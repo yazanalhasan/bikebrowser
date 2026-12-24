@@ -200,3 +200,31 @@ test('the approved defaults, and a muted iPhone stays quiet', () => {
   const at = mgr.indexOf("navigator.audioSession.type = 'ambient'");
   assert.ok(at > 0 && at < mgr.indexOf('this.ctx = new (window.AudioContext'), 'set before the context is made');
 });
+
+test('the five Bridge Quest effects are keys with both files, credited, and played by DryWashScene', () => {
+  const scene = read('src/renderer/game/scenes/DryWashScene.js');
+  const report = JSON.parse(read('scripts/audio/bridge_quest_sfx_report.json'));
+  const keys = ['bridge_plank_thud', 'bridge_wood_creak', 'bridge_bike_roll', 'bridge_comic_collapse', 'bridge_hold_chime'];
+  assert.deepEqual(report.map((r) => r.file.split('/').pop()).sort(), [...keys].sort());
+  for (const key of keys) {
+    const asset = ASSET_MAP[key];
+    assert.ok(asset, `${key} is a manifest key`);
+    assert.deepEqual(asset.formats, ['.ogg', '.mp3'], `${key} ships .ogg and .mp3`);
+    assert.equal(asset.loop, false, `${key} is a one-shot`);
+    for (const ext of ['.ogg', '.mp3']) {
+      const f = fileFor(asset, ext);
+      assert.ok(existsSync(f) && statSync(f).size > 1000, `${key}${ext} exists`);
+      assert.ok(looksLikeAudio(f), `${key}${ext} is audio`);
+    }
+    // Played either directly or through the scene's safe helper.
+    // Directly, or queued as a ride cue: cue(ms, 'key').
+    assert.ok(scene.includes(`_playBridgeSfx(scene, '${key}')`) || scene.includes(`cue(`) && scene.includes(`'${key}')`), `${key} is played in DryWashScene`);
+  }
+  for (const r of report) {
+    assert.ok(r.true_peak_dbtp <= -1.3, `${r.file} peaks at ${r.true_peak_dbtp} dBTP`);
+    assert.ok(r.seconds < 2.0, `${r.file} is ${r.seconds}s`);
+    assert.ok(r.lufs <= -13.0, `${r.file} is ${r.lufs} LUFS`);
+  }
+  // Every cue goes through the helper, which never throws when audio is missing.
+  assert.match(scene, /_playBridgeSfx\(scene, key\) \{[\s\S]{0,40}try \{/);
+});

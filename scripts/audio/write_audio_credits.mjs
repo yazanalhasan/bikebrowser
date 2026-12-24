@@ -7,7 +7,7 @@
 // it builds the files, so a credit cannot name a source the file was not
 // made from. The music rows are written out here, from the files' own
 // tags and the owner's statement about how they were made.
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -61,6 +61,17 @@ for (const file of ORIGINAL_LOOPS) {
     'original, made with Python (`scripts/generate-audio.py`: tones written sample by sample) and encoded with FFmpeg',
     'made for this game', '`scripts/generate-audio.py`']);
 }
+// Bridge Quest effects (Card #56), from scripts/audio/bridge_quest_sfx_report.json.
+const bridgeReportPath = join(root, 'scripts', 'audio', 'bridge_quest_sfx_report.json');
+const bridge = existsSync(bridgeReportPath) ? JSON.parse(readFileSync(bridgeReportPath, 'utf8')) : [];
+for (const r of bridge) {
+  for (const ext of ['.ogg', '.mp3']) {
+    rows.push([`${r.file}${ext}`,
+      'original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled)',
+      'CC0 1.0 (made for this game)', '`scripts/audio/build_bridge_quest_sfx.py`']);
+  }
+}
+
 rows.push(['music/desert_discovery.ogg',
   'an empty placeholder (0 bytes), kept because this pull request may not delete music. It is not audio and no scene plays it; the key is played by the built-in synthesizer.',
   'n/a', 'n/a']);
@@ -88,6 +99,40 @@ if (missingRow.length || missingFile.length) {
 const kinds = { sfx: 'effect', ambient: 'ambient loop', stinger: 'stinger' };
 const levels = report.map((r) => `| \`${r.file}\` | ${kinds[r.kind]} | ${r.seconds.toFixed(2)} s | ${r.lufs.toFixed(1)} | ${r.true_peak_dbtp.toFixed(1)} | ${r.what} |`);
 
+
+const BRIDGE_WHEN = {
+  'sfx/world/bridge_plank_thud': 'a mesquite plank is placed (`_onPlaceBeam`)',
+  'sfx/world/bridge_wood_creak': 'the loaded bike rolls onto the deck, and again before a deck gives way (`_onAllPlaced`)',
+  'sfx/bike/bridge_bike_roll': 'the test ride starts, repeated along the 7 s crossing (`_onAllPlaced`)',
+  'sfx/world/bridge_comic_collapse': 'the deck does not hold and drops (`_failLoadTest`)',
+  'sfx/world/bridge_hold_chime': 'the bike reaches the far side and the bridge held (`_onAllPlaced` ride complete)',
+};
+function BRIDGE_SECTION(bridge) {
+  const lines = bridge.map((r) => `| \`${r.file}\` | effect | ${r.seconds.toFixed(2)} s | ${r.lufs.toFixed(1)} / ${r.mp3_lufs.toFixed(1)} | ${r.true_peak_dbtp.toFixed(1)} | ${r.what} | ${BRIDGE_WHEN[r.file]} |`);
+  return `
+## Bridge Quest sound effects (23 Dec 2026, BikeBrowser Audio & Voice, Work Board Card #56)
+
+Five original effects for the dry-wash bridge quest, made on the CPU with Python, NumPy and SciPy by \`scripts/audio/build_bridge_quest_sfx.py\` (physical modelling and layered foley: decaying modal resonances for wood, stick-slip friction through plank bending modes for the creak, filtered noise for tyres and water, marimba and harp tones for the chime). Nothing is sampled and no model output is used. Licence: CC0 1.0 (made for this game).
+
+Masters were rendered at 48 kHz, faded in (2-20 ms) and out (40-120 ms) so they cannot click, levelled towards the -14 LUFS effect target with the true-peak limit winning, resampled to 44.1 kHz mono and written as \`.ogg\` (Vorbis \`-q:a 4\`) plus \`.mp3\` (LAME 96 kbps), the same as the other effects. Loudness is measured on the shipped file repeated end to end (as in the table above); true peak is the higher of the \`.ogg\` and the \`.mp3\` (FFmpeg \`ebur128=peak=true\`). The short, peaky wood sounds sit below -14 LUFS because they cannot get louder without passing the peak limit.
+
+| File | Kind | Length | LUFS (.ogg / .mp3) | True peak (dBTP) | What it is | Played when |
+|---|---|---|---|---|---|---|
+${lines.join('\n')}
+`;
+}
+
+// Sections added by hand after the sound pass (the 23 Dec 2026
+// post-processing notes) are kept as they are when this is re-run.
+const creditsPath = join(audio, 'AUDIO_CREDITS.md');
+const previous = existsSync(creditsPath) ? readFileSync(creditsPath, 'utf8') : '';
+const postAt = previous.indexOf('\n## Post-processing after the sound pass');
+let post = '';
+if (postAt >= 0) {
+  const bridgeAt = previous.indexOf('\n## Bridge Quest sound effects', postAt);
+  post = '\n' + previous.slice(postAt + 1, bridgeAt >= 0 ? bridgeAt : undefined).replace(/\s+$/, '') + '\n';
+}
+
 const out = `# Audio credits
 
 Every audio file in the game, where it came from, and its licence. A file that is not in this list must not ship; \`tests/audio-files-present.test.mjs\` fails if a file here is missing or a file on disk is not here.
@@ -114,6 +159,7 @@ Measured on the shipped \`.ogg\` (true peak is the higher of the \`.ogg\` and th
 ${levels.join('\n')}
 
 The music and the five older original files were not re-levelled: this pass makes no music changes.
-`;
+${post}${bridge.length ? BRIDGE_SECTION(bridge) : ''}`;
+
 writeFileSync(join(audio, 'AUDIO_CREDITS.md'), out);
 console.log(`AUDIO_CREDITS.md: ${rows.length} files`);

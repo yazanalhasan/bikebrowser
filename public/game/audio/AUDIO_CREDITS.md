@@ -9,7 +9,7 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 - **Suno** tracks: the owner, Dr. Yazan Al-Hasan, confirmed on 29 Nov 2026 that all eight were made on a **paid** Suno plan. Title, artist, date and song id are from each file's own tags.
 - No file here came from Freesound, a hosted generator, or a GPU model.
 
-## Files (90)
+## Files (100)
 
 | File (under `public/game/audio/`) | Source | Licence | URL |
 |---|---|---|---|
@@ -37,6 +37,8 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 | `sfx/bike/bike_stop.ogg` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
 | `sfx/bike/brake_tap.mp3` | Kenney, "RPG Audio" pack, file `metalClick.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
 | `sfx/bike/brake_tap.ogg` | Kenney, "RPG Audio" pack, file `metalClick.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
+| `sfx/bike/bridge_bike_roll.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/bike/bridge_bike_roll.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
 | `sfx/bike/chain_click.mp3` | Kenney, "RPG Audio" pack, file `metalLatch.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
 | `sfx/bike/chain_click.ogg` | Kenney, "RPG Audio" pack, file `metalLatch.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
 | `sfx/bike/freewheel_tick.mp3` | Kenney, "Interface Sounds" pack, file `tick_001.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
@@ -81,6 +83,14 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 | `sfx/ui/success.ogg` | Kenney, "Interface Sounds" pack, file `confirmation_002.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
 | `sfx/ui/tap.mp3` | Kenney, "UI Audio" pack, file `click1.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/ui-audio |
 | `sfx/ui/tap.ogg` | Kenney, "UI Audio" pack, file `click1.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/ui-audio |
+| `sfx/world/bridge_comic_collapse.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_comic_collapse.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_hold_chime.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_hold_chime.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_plank_thud.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_plank_thud.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_wood_creak.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
+| `sfx/world/bridge_wood_creak.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
 | `sfx/world/checkpoint_ping.mp3` | Kenney, "Interface Sounds" pack, file `bong_001.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
 | `sfx/world/checkpoint_ping.ogg` | Kenney, "Interface Sounds" pack, file `bong_001.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
 | `sfx/world/collectible_pickup.mp3` | Kenney, "RPG Audio" pack, file `handleCoins.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
@@ -164,3 +174,17 @@ No new recordings or generated audio were added. These existing files were only 
   - `music/pyramid_sandwalk.mp3`: turned down by 1.0 dB and re-encoded at 192 kbps, with the original title, artist, Suno comment, lyrics tag and cover art kept. True peak -0.5 -> -1.8 dBTP. Loudness -13.7 -> -14.9 LUFS. Length unchanged (151.7 s).
   - `stingers/upgrade_unlock_hybrid.ogg`: turned down by 0.7 dB and re-encoded with libvorbis (`-q:a 4`, 44.1 kHz stereo, as before). True peak -0.8 -> -1.6 dBTP. Loudness -16.2 -> -16.9 LUFS. Length unchanged (2.6 s).
 - After this trim, every audio file under `public/game/audio/` measures at or below -1.0 dBTP (FFmpeg `ebur128=peak=true`), except `music/desert_discovery.ogg`, which is the 0-byte placeholder and is never requested.
+
+## Bridge Quest sound effects (23 Dec 2026, BikeBrowser Audio & Voice, Work Board Card #56)
+
+Five original effects for the dry-wash bridge quest, made on the CPU with Python, NumPy and SciPy by `scripts/audio/build_bridge_quest_sfx.py` (physical modelling and layered foley: decaying modal resonances for wood, stick-slip friction through plank bending modes for the creak, filtered noise for tyres and water, marimba and harp tones for the chime). Nothing is sampled and no model output is used. Licence: CC0 1.0 (made for this game).
+
+Masters were rendered at 48 kHz, faded in (2-20 ms) and out (40-120 ms) so they cannot click, levelled towards the -14 LUFS effect target with the true-peak limit winning, resampled to 44.1 kHz mono and written as `.ogg` (Vorbis `-q:a 4`) plus `.mp3` (LAME 96 kbps), the same as the other effects. Loudness is measured on the shipped file repeated end to end (as in the table above); true peak is the higher of the `.ogg` and the `.mp3` (FFmpeg `ebur128=peak=true`). The short, peaky wood sounds sit below -14 LUFS because they cannot get louder without passing the peak limit.
+
+| File | Kind | Length | LUFS (.ogg / .mp3) | True peak (dBTP) | What it is | Played when |
+|---|---|---|---|---|---|---|
+| `sfx/world/bridge_plank_thud` | effect | 0.38 s | -19.5 / -19.8 | -1.5 | a hollow mesquite plank laid across the beams, with a gentle settle click | a mesquite plank is placed (`_onPlaceBeam`) |
+| `sfx/world/bridge_wood_creak` | effect | 0.88 s | -20.7 / -21.1 | -1.8 | warm timber flex and creak as the loaded bike rolls onto the deck | the loaded bike rolls onto the deck, and again before a deck gives way (`_onAllPlaced`) |
+| `sfx/bike/bridge_bike_roll` | effect | 1.85 s | -17.8 / -18.1 | -1.7 | tyre roll with a cheerful wooden plank clatter as the bike crosses the deck | the test ride starts, repeated along the 7 s crossing (`_onAllPlaced`) |
+| `sfx/world/bridge_comic_collapse` | effect | 1.50 s | -18.4 / -18.8 | -2.0 | playful wood clatter, a soft descending slide-whistle and a light bouncy splash when the bridge does not hold | the deck does not hold and drops (`_failLoadTest`) |
+| `sfx/world/bridge_hold_chime` | effect | 1.65 s | -15.9 / -16.4 | -1.5 | warm marimba and harp C-major sparkle when the bridge holds | the bike reaches the far side and the bridge held (`_onAllPlaced` ride complete) |

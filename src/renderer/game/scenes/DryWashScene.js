@@ -999,6 +999,29 @@ export default class DryWashScene extends LocalSceneBase {
     return beam;
   }
 
+  // ── Bridge Quest sounds ───────────────────────────────────────────
+
+  /**
+   * Play one Bridge Quest sound through the scene's audio manager.
+   * Best-effort, like every other sound call here: muted, locked or
+   * headless audio (no manager, no AudioContext) simply plays nothing.
+   * @private
+   */
+  _playBridgeSfx(scene, key) {
+    try {
+      const audioMgr = (scene || this).registry?.get('audioManager');
+      audioMgr?.playSfx?.(key);
+    } catch { /* swallow */ }
+  }
+
+  /** Cancel the creak / roll cues still queued for the test ride. @private */
+  _clearBridgeRideCues() {
+    for (const cue of this._bridgeRideCues || []) {
+      try { cue.remove(false); } catch { /* swallow */ }
+    }
+    this._bridgeRideCues = [];
+  }
+
   // ── ConstructionSystem callbacks ──────────────────────────────────
 
   /**
@@ -1032,6 +1055,8 @@ export default class DryWashScene extends LocalSceneBase {
       audioMgr?.playSfx?.('ui_error');
       return false;
     }
+    // The plank lands: a hollow wooden thud as it seats on the beams.
+    this._playBridgeSfx(scene, 'bridge_plank_thud');
     // Once the plank is recorded, look at the next empty slot.
     scene.time.delayedCall(250, () => this._aimBridgeCamera());
     return true;
@@ -1097,6 +1122,23 @@ export default class DryWashScene extends LocalSceneBase {
         cam.centerOn(startCamX, cam.midPoint.y);
       }
 
+      // Sound of the test ride. The bike rolls onto the deck and the
+      // timber flexes (creak), then the wheels clatter over the planks
+      // while it crosses. The ride is eased and lasts RIDE_MS (7 s), so
+      // the 1.85 s roll is played a few times along the way. A bridge
+      // that will not hold creaks sooner and harder. Every cue is
+      // cancelled when the ride ends or the deck gives way.
+      this._clearBridgeRideCues();
+      this._bridgeRideCues = [];
+      const cue = (ms, key) => {
+        this._bridgeRideCues.push(scene.time.delayedCall(ms, () => this._playBridgeSfx(scene, key)));
+      };
+      this._playBridgeSfx(scene, 'bridge_bike_roll');
+      cue(result.held ? 450 : 250, 'bridge_wood_creak');
+      const rideEnd = result.held ? RIDE_MS : RIDE_MS * 0.45;
+      for (let at = 1750; at + 1850 <= rideEnd + 100; at += 1750) cue(at, 'bridge_bike_roll');
+      if (!result.held) cue(Math.max(0, rideEnd - 900), 'bridge_wood_creak');
+
       scene.tweens.add({
         targets: bike,
         x: right + 44,
@@ -1129,6 +1171,9 @@ export default class DryWashScene extends LocalSceneBase {
           }
         },
         onComplete: () => {
+          this._clearBridgeRideCues();
+          // It held, with Zuzu across: a warm celebratory chime.
+          if (result.held) this._playBridgeSfx(scene, 'bridge_hold_chime');
           for (const plank of planks) {
             const home = plank.getData('homeY');
             if (plank.scene && home != null) plank.y = home;
@@ -1270,6 +1315,10 @@ export default class DryWashScene extends LocalSceneBase {
    * @private
    */
   _failLoadTest(scene, bike, planks, result, resolve) {
+    this._clearBridgeRideCues();
+    // Safe and silly, never scary: planks clatter, a soft slide-whistle
+    // "womp" and a light splash as the deck and bike drop.
+    this._playBridgeSfx(scene, 'bridge_comic_collapse');
     planks.forEach((plank, idx) => {
       scene.tweens.add({
         targets: plank,

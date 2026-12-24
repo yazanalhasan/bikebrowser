@@ -355,6 +355,8 @@ export const SFX_BIKE = [
   { key: 'toolbox_close', path: '/game/audio/sfx/bike/toolbox_close', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'item_pickup', path: '/game/audio/sfx/bike/item_pickup', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
   { key: 'upgrade_install', path: '/game/audio/sfx/bike/upgrade_install', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
+  // Bridge Quest (Card #56): the loaded bike crossing the test deck.
+  { key: 'bridge_bike_roll', path: '/game/audio/sfx/bike/bridge_bike_roll', formats: ['.ogg', '.mp3'], category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride', description: 'Tyre roll and wooden plank clatter as the bike crosses the bridge deck' },
   { key: 'bike_bell', path: '/game/audio/sfx/bike/bike_bell', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride' },
 ];
 
@@ -387,6 +389,11 @@ export const SFX_WORLD = [
   { key: 'checkpoint_ping', path: '/game/audio/sfx/world/checkpoint_ping', category: 'sfx_world', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'splash', path: '/game/audio/sfx/world/splash', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'lab_bubbling', path: '/game/audio/sfx/world/lab_bubbling', category: 'sfx_world', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'world' },
+  // Bridge Quest (Card #56): building and testing the dry-wash bridge.
+  { key: 'bridge_plank_thud', path: '/game/audio/sfx/world/bridge_plank_thud', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'world', description: 'A hollow mesquite plank laid across the bridge beams, with a gentle settle click' },
+  { key: 'bridge_wood_creak', path: '/game/audio/sfx/world/bridge_wood_creak', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'quest', description: 'Warm timber flex and creak as the loaded bike rolls onto the deck' },
+  { key: 'bridge_comic_collapse', path: '/game/audio/sfx/world/bridge_comic_collapse', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'quest', description: 'Playful wood clatter, soft slide-whistle and a light splash when the bridge does not hold' },
+  { key: 'bridge_hold_chime', path: '/game/audio/sfx/world/bridge_hold_chime', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'reward', description: 'Warm marimba and harp C-major sparkle when the bridge holds' },
 ];
 
 // ---------------------------------------------------------------------------
