@@ -31,11 +31,12 @@ import {
 import { SCENE_MAP, getSpawn } from '../systems/sceneRegistry.js';
 import MCPSystem from '../systems/MCPSystem.js';
 import { spawnObstacles } from '../systems/obstacleSystem.js';
-import { advanceQuest, getCurrentStep } from '../systems/questSystem.js';
+import { advanceQuest, getCurrentStep, syncForageStepWithInventory } from '../systems/questSystem.js';
+import { pickNearestInteractTarget } from '../systems/interactPriority.js';
 import { interpolateStepText } from '../systems/questTemplating.js';
 import {
   dialogForStep, listenerOpenedDialog, sfxForStep, NARRATOR,
-  questOfferDialog, requiredNpcFor, resumeParkedQuest, buildQuizRetryDialog } from '../systems/questDialog.js';
+  questOfferDialog, requiredNpcFor, resumeParkedQuest, buildQuizRetryDialog, shouldOfferQuestSwitch } from '../systems/questDialog.js';
 import { companionTurn } from '../systems/companionQuestTurn.js';
 import { getPhysicsState, wireCameraToMCP } from '../systems/physicsbridge.js';
 import { localCameraFit, localCameraCenter } from '../utils/localCameraFit.js';
@@ -216,7 +217,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     this._quizAttempts = null;
 
     const zuzubucksBefore = state?.zuzubucks || 0;
-    state = result.state;
+    state = syncForageStepWithInventory(result.state);
     const zuzubucksGained = (state?.zuzubucks || 0) - zuzubucksBefore;
 
     // Writing gameState runs every `changedata-gameState` listener
@@ -355,7 +356,16 @@ export default class LocalSceneBase extends Phaser.Scene {
         return;
       }
     }
-    if (turn.kind === 'offer') {
+    const declinedOffers = this.registry.get('declinedQuestOffers') || null;
+    if (
+      turn.kind === 'offer'
+      && shouldOfferQuestSwitch({
+        npcId: def.id,
+        offerQuestId: turn.questId,
+        activeQuestId: turn.activeId || null,
+        declinedOffers,
+      })
+    ) {
       const quest = QUESTS[turn.questId];
       const active = turn.activeId ? QUESTS[turn.activeId] : null;
       if (quest) {
@@ -363,6 +373,7 @@ export default class LocalSceneBase extends Phaser.Scene {
           { id: turn.questId, title: quest.title },
           def.name,
           active ? { id: turn.activeId, title: active.title || turn.activeId } : null,
+          def.id,
         ));
         return;
       }
@@ -995,8 +1006,8 @@ export default class LocalSceneBase extends Phaser.Scene {
         // Clear of the spawn point: at (-44, +10) she overlapped Zuzu on
         // arrival, which on Home Street put her on top of him and the
         // flat-tyre bike at once.
-        x: px - 62,
-        y: py + 26,
+        x: px - 80,
+        y: py + 24,
         onInteract: () => this._handleCompanionInteract(def),
       });
       if (companion) this._companions.push(companion);
@@ -1303,9 +1314,7 @@ export default class LocalSceneBase extends Phaser.Scene {
         kind: 'companion', target: companion, dist: Math.hypot(px - cx, py - cy),
       });
     }
-    if (!candidates.length) return null;
-    candidates.sort((a, b) => a.dist - b.dist);
-    return candidates[0];
+    return pickNearestInteractTarget(candidates);
   }
 
   _handleActionKey() {

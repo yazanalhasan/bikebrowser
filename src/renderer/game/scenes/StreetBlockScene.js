@@ -25,7 +25,7 @@
 import LocalSceneBase from './LocalSceneBase.js';
 import { startQuest, getCurrentStep, advanceQuest } from '../systems/questSystem.js';
 import {
-  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText,
+  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText, shouldOfferQuestSwitch,
 } from '../systems/questDialog.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { NPC_PLACEMENTS } from '../data/neighborhoodLayout.js';
@@ -963,18 +963,33 @@ ${line.caption}`;
       const offer = getNextQuestForNPC(npcId, state, { ignoreActive: true })
         || (!state.completedQuests?.includes(primaryQuestId) ? primaryQuestId : null);
       const offered = offer && offer !== state.activeQuest.id ? QUESTS[offer] : null;
-      if (offered) {
+      const declinedOffers = this.registry.get('declinedQuestOffers') || null;
+      if (
+        offered
+        && shouldOfferQuestSwitch({
+          npcId,
+          offerQuestId: offer,
+          activeQuestId: state.activeQuest.id,
+          declinedOffers,
+        })
+      ) {
         this.registry.set('dialogEvent', questOfferDialog(
           { id: offer, title: offered.title },
           npcName,
           { id: state.activeQuest.id, title: activeQuest?.title || state.activeQuest.id },
+          npcId,
         ));
         return;
       }
 
+      const waitingText = (npcId === 'mrs_ramirez' && (state.activeQuest.id === 'desert_infection' || state.activeQuest.id === 'desert_healer'))
+        ? "Take your time, Zuzu — I'll rest right here while you and Jamilla get the desert plant ready!"
+        : (offered
+          ? "Take your time with your current quest, Zuzu — come talk to me whenever you're ready to switch!"
+          : "I don't have anything new for you yet — finish what you're on and come back!");
       this.registry.set('dialogEvent', {
         speaker: npcName,
-        text: "I don't have anything new for you yet — finish what you're on and come back!",
+        text: waitingText,
         choices: null, step: null,
       });
       return;
@@ -1031,7 +1046,7 @@ ${line.caption}`;
     const offeredQuest = QUESTS[questToStart];
     if (offeredQuest) {
       this.registry.set('dialogEvent', questOfferDialog(
-        { id: questToStart, title: offeredQuest.title }, npcName, null,
+        { id: questToStart, title: offeredQuest.title }, npcName, null, npcId,
       ));
       return;
     }

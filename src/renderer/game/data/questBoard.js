@@ -574,3 +574,53 @@ export function getNewlyUnlocked(completedQuestId, state) {
     })
     .filter(Boolean);
 }
+
+const GIVER_GUIDANCE = {
+  mrs_ramirez: { name: 'Mrs. Ramirez', where: 'Talk to Mrs. Ramirez on Home Street.' },
+  mr_chen: { name: 'Mr. Chen', where: 'Talk to Mr. Chen on Home Street.' },
+  jamilla: { name: 'Jamilla', where: 'Talk to Jamilla (she walks with you outside!).' },
+  ranger_nita: { name: 'Ranger Nita', where: 'Talk to Ranger Nita at the Desert Foraging Grounds.' },
+  mariam: { name: 'Mariam', where: 'Talk to Mariam on Home Street.' },
+};
+
+/**
+ * Pure guidance summary for a Quest Board row click.
+ * Returns where to go, description, and whether the player can start/track it directly.
+ */
+export function getQuestRowGuidance(questRow, state = {}) {
+  const def = QUESTS[questRow?.id] || null;
+  const giverId = questRow?.giver || def?.giver || null;
+  const giverInfo = GIVER_GUIDANCE[giverId] || null;
+  const completed = Array.isArray(state?.completedQuests) && state.completedQuests.includes(questRow?.id);
+  const isActive = state?.activeQuest?.id === questRow?.id;
+  const isLocked = Boolean(questRow?.hint && !isActive && !completed && !isQuestStartable(questRow?.id));
+  const currentStep = isActive && def?.steps ? def.steps[state.activeQuest.stepIndex] : null;
+
+  let whereText = giverInfo?.where || 'Explore the neighborhood to start this quest.';
+  if (isActive && currentStep?.text) {
+    whereText = currentStep.hint || currentStep.text;
+  } else if (completed) {
+    whereText = 'Quest completed! Great job, Zuzu.';
+  } else if (questRow?.hint && (isLocked || (!def?.steps?.length))) {
+    whereText = questRow.hint;
+  }
+
+  const canStart = Boolean(
+    questRow?.id
+    && def
+    && !completed
+    && !isActive
+    && isQuestStartable(questRow.id)
+    && (!questRow.hint || questRow.available !== false)
+  );
+
+  return {
+    giverName: giverInfo?.name || null,
+    description: def?.description || questRow?.description || '',
+    whereText,
+    canStart,
+    isSwitch: Boolean(canStart && state?.activeQuest?.id),
+    isActive,
+    completed,
+  };
+}

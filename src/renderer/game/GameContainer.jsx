@@ -24,7 +24,7 @@ import GameToast from './GameToast.jsx';
 import useGameAudio from './audio/useGameAudio.js';
 import { useLearningStore } from '../learning/learningStore.js';
 import { BAKED_TEXTURE_KEYS } from './systems/groundBake.js';
-import { getQuestBoard, getNewlyUnlocked } from './data/questBoard.js';
+import { getQuestBoard, getQuestRowGuidance, getNewlyUnlocked } from './data/questBoard.js';
 import { getShopItems } from './data/shop.js';
 import { addItem, removeItem, hasItem } from './systems/inventorySystem.js';
 import { processEvent as processKnowledgeEvent } from './systems/knowledgeSystem.js';
@@ -46,8 +46,8 @@ import { clearDialogueCache } from './services/npcAiClient.js';
 import { setBusy, recordQuestionDismissed } from './systems/gameplayArbiter.js';
 import { runRuntimeAudit } from './systems/runtimeAudit.js';
 import { gameplayReportsEnabled } from './utils/gameplayReports.js';
-import { getCurrentStep, initDiscoveryQuestBridge, startQuest } from './systems/questSystem.js';
-import { acceptQuestOffer, dialogForStep } from './systems/questDialog.js';
+import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWithInventory } from './systems/questSystem.js';
+import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
 import { describeCondition } from './systems/milestoneText.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
@@ -993,6 +993,14 @@ export default function GameContainer() {
   // Sync React state → gameplay arbiter busy flags
   // ------------------------------------------------------------------
   useEffect(() => { setBusy('inDialogue', !!dialog); }, [dialog]);
+  // Auto-close open panels (Crafting Bench, Quest Board, Shop, etc.) whenever
+  // a dialogue opens so no panel can remain stuck open behind an NPC conversation.
+  useEffect(() => {
+    if (!dialog) return;
+    closeGamePanels();
+    setShowGameSettings(false);
+    setShowWhere(false);
+  }, [dialog, closeGamePanels]);
   useEffect(() => { setBusy('crafting', showCrafting); }, [showCrafting]);
   useEffect(() => { setBusy('paused', paused); }, [paused]);
   useEffect(() => { setBusy('inMenu', showQuestBoard || showShop || showInventory || showNotebook || showCrafting || showMilestones || showAssistant || showReportPanel || showAudioSettings); },
@@ -1085,7 +1093,9 @@ export default function GameContainer() {
     if (dialog?.questOffer) {
       if (choiceIndex === 0) {
         const before = game.registry?.get?.('gameState') || {};
-        const after = acceptQuestOffer(before, dialog.questOffer.questId, startQuest);
+        const after = syncForageStepWithInventory(
+          acceptQuestOffer(before, dialog.questOffer.questId, startQuest),
+        );
         game.registry.set('gameState', after);
         saveGame(after);
         audio?.playSfx?.('ui_quest_accept');
@@ -1095,6 +1105,19 @@ export default function GameContainer() {
           ? dialogForStep(first, after, (giver && getNpcProfile(giver)?.name) || null)
           : null);
         return;
+      }
+      if (dialog.questOffer.npcId) {
+        let declined = game.registry?.get?.('declinedQuestOffers');
+        if (!(declined instanceof Set)) {
+          declined = new Set();
+          game.registry?.set?.('declinedQuestOffers', declined);
+        }
+        recordDeclinedQuestOffer(
+          declined,
+          dialog.questOffer.npcId,
+          dialog.questOffer.questId,
+          dialog.questOffer.swapsFrom || null,
+        );
       }
       setDialog(null);
       game.registry?.set?.('dialogEvent', null);
@@ -1277,8 +1300,8 @@ export default function GameContainer() {
       e.preventDefault();
       audio?.playSfx?.('ui_tap');
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [
     confirmNewGame, showAudioSettings, showGameSettings, showWhere,
     showQuestBoard, showShop, showInventory, showNotebook, showCrafting,
@@ -1965,7 +1988,31 @@ export default function GameContainer() {
 
       {/* ---- Quest Board panel ---- */}
       {showQuestBoard && gameState && (
-        <QuestBoardPanel state={gameState} onClose={() => setShowQuestBoard(false)} />
+        <QuestBoardPanel
+          state={gameState}
+          onClose={() => setShowQuestBoard(false)}
+          onStartQuest={(questId) => {
+            const game = gameRef.current;
+            if (!game || !questId) return;
+            const before = game.registry?.get?.('gameState') || gameState;
+            const after = syncForageStepWithInventory(
+              acceptQuestOffer(before, questId, startQuest),
+            );
+            if (!after || after === before) return;
+            game.registry.set('gameState', after);
+            saveGame(after);
+            audio?.playSfx?.('ui_quest_accept');
+            setShowQuestBoard(false);
+            const first = getCurrentStep(after);
+            const giver = QUEST_DEFS[after?.activeQuest?.id]?.giver;
+            if (first) {
+              game.registry.set(
+                'dialogEvent',
+                dialogForStep(first, after, (giver && getNpcProfile(giver)?.name) || null),
+              );
+            }
+          }}
+        />
       )}
 
       {/* ---- Milestones panel ---- */}
@@ -3146,10 +3193,40 @@ function MilestonesPanel({ state, onClose }) {
 // ---------------------------------------------------------------------------
 // QuestBoardPanel — shows available, active, completed, and locked quests
 // ---------------------------------------------------------------------------
-function QuestBoardPanel({ state, onClose }) {
+function QuestBoardPanel({ state, onClose, onStartQuest }) {
   const board = getQuestBoard(state);
+  const [selectedId, setSelectedId] = useState(board.active?.id || null);
   const trackIcons = { repair: '🔧', ecology: '🌿', science: '🔬', materials: '🔩', biology: '🧬', language: '🗣️' };
   const tierLabels = { 1: 'Survival', 2: 'Understanding', 3: 'Application', 4: 'Engineering', 5: 'Mastery' };
+
+  const renderGuidance = (questRow) => {
+    if (!questRow || selectedId !== questRow.id) return null;
+    const g = getQuestRowGuidance(questRow, state);
+    return (
+      <div
+        data-testid={`quest-board-guidance-${questRow.id}`}
+        className="mt-1.5 pt-1.5 border-t border-black/10 text-[11px] text-gray-700 space-y-1"
+      >
+        {g.description && <div className="leading-snug">{g.description}</div>}
+        <div className="font-medium text-amber-800">Next: {g.whereText}</div>
+        {g.canStart && typeof onStartQuest === 'function' && (
+          <button
+            type="button"
+            data-testid={`quest-board-start-${questRow.id}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onStartQuest(questRow.id);
+            }}
+            className="mt-1 inline-flex items-center gap-1 rounded-md bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 text-[11px] shadow-sm cursor-pointer"
+          >
+            {g.isSwitch ? 'Switch & Track Quest' : 'Start & Track Quest'}
+          </button>
+        )}
+      </div>
+    );
+  };
+
+  const toggleSelect = (id) => setSelectedId((prev) => (prev === id ? null : id));
 
   return (
       <div className="absolute top-14 z-20 bg-white/85 backdrop-blur-sm rounded-xl shadow-lg p-3 w-[min(20rem,calc(100vw-4rem))] max-h-[calc(100vh-5rem)] overflow-y-auto" style={HUD_PANEL_STYLE}>
@@ -3177,12 +3254,21 @@ function QuestBoardPanel({ state, onClose }) {
       {/* Active quest */}
       {board.active && (
         <div className="rounded-lg bg-blue-50 border-2 border-blue-300 p-2 mb-2">
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs">{trackIcons[board.active.track] || '📋'}</span>
-            <span className="font-semibold text-blue-700 text-xs">Active · T{board.active.tier}</span>
-          </div>
-          <div className="text-sm font-bold text-gray-800 mt-0.5">{board.active.title}</div>
-          <div className="text-xs text-gray-500">Step {board.active.stepIndex + 1}/{board.active.totalSteps} · {tierLabels[board.active.tier] || ''}</div>
+          <button
+            type="button"
+            data-testid={`quest-board-row-${board.active.id}`}
+            onClick={() => toggleSelect(board.active.id)}
+            className="w-full text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs">{trackIcons[board.active.track] || '📋'}</span>
+              <span className="font-semibold text-blue-700 text-xs">Active · T{board.active.tier}</span>
+              <span className="text-[10px] text-blue-500 ml-auto">{selectedId === board.active.id ? '▾' : '▸'}</span>
+            </div>
+            <div className="text-sm font-bold text-gray-800 mt-0.5">{board.active.title}</div>
+            <div className="text-xs text-gray-500">Step {board.active.stepIndex + 1}/{board.active.totalSteps} · {tierLabels[board.active.tier] || ''}</div>
+          </button>
+          {renderGuidance(board.active)}
         </div>
       )}
 
@@ -3191,15 +3277,24 @@ function QuestBoardPanel({ state, onClose }) {
         <div className="mb-2">
           <div className="font-semibold text-green-700 text-xs mb-1">⭐ Suggested ({board.suggested.length})</div>
           {board.suggested.map((q) => (
-            <div key={q.id} className="rounded-lg bg-green-50 border border-green-200 p-2 mb-1">
-              <div className="flex items-center gap-1.5">
-                <span className="text-xs">{trackIcons[q.track] || '📋'}</span>
-                <span className="text-sm font-bold text-gray-800">{q.title}</span>
-                {q.type === 'main' && <span className="text-[9px] bg-green-200 text-green-700 px-1 rounded">main</span>}
-              </div>
-              <div className="text-xs text-gray-500 mt-0.5">
-                T{q.tier} {tierLabels[q.tier]} · {q.track} · {q.reward?.zuzubucks || 0} ZB
-              </div>
+            <div key={q.id} className="rounded-lg bg-green-50 border border-green-200 hover:border-green-400 p-2 mb-1 transition-colors">
+              <button
+                type="button"
+                data-testid={`quest-board-row-${q.id}`}
+                onClick={() => toggleSelect(q.id)}
+                className="w-full text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs">{trackIcons[q.track] || '📋'}</span>
+                  <span className="text-sm font-bold text-gray-800">{q.title}</span>
+                  {q.type === 'main' && <span className="text-[9px] bg-green-200 text-green-700 px-1 rounded">main</span>}
+                  <span className="text-[10px] text-green-600 ml-auto">{selectedId === q.id ? '▾' : '▸'}</span>
+                </div>
+                <div className="text-xs text-gray-500 mt-0.5">
+                  T{q.tier} {tierLabels[q.tier]} · {q.track} · {q.reward?.zuzubucks || 0} ZB
+                </div>
+              </button>
+              {renderGuidance(q)}
             </div>
           ))}
         </div>
@@ -3212,11 +3307,20 @@ function QuestBoardPanel({ state, onClose }) {
           {board.available
             .filter((q) => !board.suggested?.some((s) => s.id === q.id))
             .map((q) => (
-            <div key={q.id} className="rounded-lg bg-green-50/50 border border-green-100 p-1.5 mb-1">
-              <div className="flex items-center gap-1">
-                <span className="text-[10px]">{trackIcons[q.track] || '📋'}</span>
-                <span className="text-xs font-semibold text-gray-700">{q.title}</span>
-              </div>
+            <div key={q.id} className="rounded-lg bg-green-50/50 border border-green-100 hover:border-green-300 p-1.5 mb-1 transition-colors">
+              <button
+                type="button"
+                data-testid={`quest-board-row-${q.id}`}
+                onClick={() => toggleSelect(q.id)}
+                className="w-full text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-1">
+                  <span className="text-[10px]">{trackIcons[q.track] || '📋'}</span>
+                  <span className="text-xs font-semibold text-gray-700">{q.title}</span>
+                  <span className="text-[10px] text-green-600 ml-auto">{selectedId === q.id ? '▾' : '▸'}</span>
+                </div>
+              </button>
+              {renderGuidance(q)}
             </div>
           ))}
         </div>
@@ -3227,11 +3331,20 @@ function QuestBoardPanel({ state, onClose }) {
         <div className="mb-2">
           <div className="font-semibold text-gray-500 text-xs mb-1">✅ Completed ({board.completed.length})</div>
           {board.completed.map((q) => (
-            <div key={q.id} className="rounded-lg bg-gray-50 border border-gray-200 p-1.5 mb-1 opacity-60">
-              <div className="flex items-center gap-1">
-                <span className="text-[10px]">{trackIcons[q.track] || '📋'}</span>
-                <span className="text-xs text-gray-500">{q.title}</span>
-              </div>
+            <div key={q.id} className="rounded-lg bg-gray-50 border border-gray-200 p-1.5 mb-1 opacity-75">
+              <button
+                type="button"
+                data-testid={`quest-board-row-${q.id}`}
+                onClick={() => toggleSelect(q.id)}
+                className="w-full text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-1">
+                  <span className="text-[10px]">{trackIcons[q.track] || '📋'}</span>
+                  <span className="text-xs text-gray-500">{q.title}</span>
+                  <span className="text-[10px] text-gray-400 ml-auto">{selectedId === q.id ? '▾' : '▸'}</span>
+                </div>
+              </button>
+              {renderGuidance(q)}
             </div>
           ))}
         </div>
@@ -3242,13 +3355,21 @@ function QuestBoardPanel({ state, onClose }) {
         <div className="mb-2">
           <div className="font-semibold text-purple-600 text-xs mb-1">🔮 Upcoming</div>
           {board.upcoming.map((q) => (
-            <div key={q.id} className="rounded-lg bg-purple-50 border border-purple-200 p-1.5 mb-1 opacity-80">
-              <div className="flex items-center gap-1">
-                <span className="text-[10px]">{trackIcons[q.track] || q.icon}</span>
-                <span className="text-xs font-semibold text-purple-700">{q.title}</span>
-                <span className="text-[9px] text-purple-400 ml-auto">T{q.tier}</span>
-              </div>
-              <div className="text-[10px] text-purple-400">{q.hint}</div>
+            <div key={q.id} className="rounded-lg bg-purple-50 border border-purple-200 p-1.5 mb-1 opacity-85">
+              <button
+                type="button"
+                data-testid={`quest-board-row-${q.id}`}
+                onClick={() => toggleSelect(q.id)}
+                className="w-full text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-1">
+                  <span className="text-[10px]">{trackIcons[q.track] || q.icon}</span>
+                  <span className="text-xs font-semibold text-purple-700">{q.title}</span>
+                  <span className="text-[9px] text-purple-400 ml-auto">T{q.tier}</span>
+                </div>
+                <div className="text-[10px] text-purple-400">{q.hint}</div>
+              </button>
+              {renderGuidance(q)}
             </div>
           ))}
         </div>

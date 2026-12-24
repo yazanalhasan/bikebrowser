@@ -544,19 +544,35 @@ export default class LabRigBase extends LocalSceneBase {
     // anything about this rig's layout (see leaveOwnedScene in
     // GameContainer). A rig hides the d-pad, so the walk-in zone below
     // is not by itself a way out for a child on a phone.
+    const rawReturn = this.registry.get('labReturnTarget');
+    const returnTarget = rawReturn?.forScene === this.getSceneKey?.() ? rawReturn : null;
+    const returnScene = returnTarget?.scene || 'ZuzuGarageScene';
+    const returnSpawn = returnTarget?.spawn || this.getExitSpawnName();
+    const returnLabel = returnTarget?.label || 'Back to Garage';
+
     this.leaveScene = () => {
       if (this._transitioning) return false;
-      transitionTo(this, 'ZuzuGarageScene', this.getExitSpawnName(),
+      if (returnTarget?.pos) {
+        const st = this.registry.get('gameState');
+        if (st) {
+          const updated = { ...st, player: { ...(st.player || {}), scene: returnScene, x: returnTarget.pos.x, y: returnTarget.pos.y } };
+          this.registry.set('gameState', updated);
+          saveGame(updated);
+        }
+      }
+      this.registry.set('labReturnTarget', null);
+      transitionTo(this, returnScene, returnSpawn,
         { sfx: 'door_interact' });
       return true;
     };
     this.leaveSceneLabel = 'Back to Garage';
+    if (returnTarget?.label) this.leaveSceneLabel = returnTarget.label;
 
     this.addExit({
       x: world.width / 2, y: world.height - 18,
       width: 200, height: 28,
-      targetScene: 'ZuzuGarageScene',
-      targetSpawn: this.getExitSpawnName(),
+      targetScene: returnScene,
+      targetSpawn: returnSpawn,
       // No world label. The way out of a rig is the HUD control above,
       // which is on the screen at every size and cannot be covered by a
       // chart or a takeaway card; a second "Back to Garage" painted into

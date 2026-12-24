@@ -290,3 +290,21 @@ function finishQuest(state, quest) {
     message: 'Quest complete!',
   };
 }
+
+/**
+ * Immediately advance any active 'forage' step whose requiredItem is already
+ * in the player's inventory so the HUD tracker never lags behind pickups or
+ * asks for items the child already collected.
+ */
+export function syncForageStepWithInventory(state) {
+  let next = state;
+  for (let i = 0; i < 6; i++) {
+    const step = getCurrentStep(next);
+    if (!step || step.type !== 'forage' || !step.requiredItem) break;
+    if (!hasItem(next.inventory, step.requiredItem)) break;
+    const res = advanceQuest(next);
+    if (!res.ok) break;
+    next = res.state;
+  }
+  return next;
+}

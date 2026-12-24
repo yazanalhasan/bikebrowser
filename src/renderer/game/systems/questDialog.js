@@ -248,7 +248,21 @@ export function sfxForStep(step) {
  * @param {{ id: string, title: string }|null} [active] the quest already running
  * @returns {object} a `dialogEvent` payload carrying `questOffer`
  */
-export function questOfferDialog(quest, npcName, active = null) {
+export function questOfferDeclineKey(npcId, offerQuestId, activeQuestId = null) {
+  return `${npcId || 'npc'}:${offerQuestId || ''}:${activeQuestId || 'none'}`;
+}
+
+export function recordDeclinedQuestOffer(declinedOffers, npcId, offerQuestId, activeQuestId = null) {
+  if (!declinedOffers || typeof declinedOffers.add !== 'function') return;
+  declinedOffers.add(questOfferDeclineKey(npcId, offerQuestId, activeQuestId));
+}
+
+export function shouldOfferQuestSwitch({ npcId, offerQuestId, activeQuestId = null, declinedOffers = null }) {
+  if (!offerQuestId || !declinedOffers || typeof declinedOffers.has !== 'function') return true;
+  return !declinedOffers.has(questOfferDeclineKey(npcId, offerQuestId, activeQuestId));
+}
+
+export function questOfferDialog(quest, npcName, active = null, npcId = null) {
   const swapping = Boolean(active && active.id !== quest.id);
   const asking = offerPhrase(quest.title, npcName);
   const text = swapping
@@ -264,7 +278,7 @@ export function questOfferDialog(quest, npcName, active = null) {
       { label: 'Not right now' },
     ],
     step: null,
-    questOffer: { questId: quest.id, swapsFrom: swapping ? active.id : null },
+    questOffer: { questId: quest.id, swapsFrom: swapping ? active.id : null, npcId: npcId || null },
   };
 }
 
