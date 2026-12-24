@@ -27,6 +27,16 @@
  * files an approved brief lists; gated regions only when an approved brief
  * lists the region id.
  *
+ * What each term group is matched against:
+ *   - gated_region, region_or_people: all code (identifiers included) and text.
+ *   - language, practice_story_architecture_music: player-facing text only,
+ *     i.e. string / template / JSX text in JS-like files, values (not keys) in
+ *     JSON, and the whole of .md/.txt/.csv/.svg. Molecular-biology
+ *     "translation" and Tailwind / CSS translate utilities are not culture.
+ * If
+ * @babel/parser is unavailable or cannot parse a file, all of its
+ * non-comment code is treated as text (fails closed).
+ *
  * Scope (Round 2). Content roots are src/, public/ and docs/.
  *   - Full scan: every file under those roots whose path names Act 2 or
  *     spacecraft ("act2", "act_2", "spacecraft"), everything under
@@ -62,6 +72,11 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+
+/** Installed with the app toolchain (@vitejs/plugin-react); optional at run time. */
+let babelParser = null;
+try { babelParser = createRequire(import.meta.url)('@babel/parser'); } catch { /* fail closed, see textLines */ }
 
 export const APPROVED_ACT2_BIOLOGY_QUESTS = Object.freeze([
   'extract_dna',
@@ -98,7 +113,12 @@ export const CULTURE_TERMS = Object.freeze({
 });
 
 const HUMAN_APPROVER = /yazan/i;
-const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{FE0F}]/u;
+// Plain arrows (U+2190-21FF, "DNA -> RNA") are punctuation; emoji arrows still carry U+FE0F.
+const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
+/** Categories matched only against player-facing text and file names. */
+const TEXT_ONLY = new Set(['language', 'practice_story_architecture_music']);
+const CODE_EXT = /\.(c|m)?(js|ts)x?$/i;
+const PUBLIC_ACT2 = /^public\/(assets\/)?game\/act[-_]?2\//i;
 const SCAN_EXT = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.json', '.md']);
 const ACT2_PATH = /(^|[\/_-])act[-_]?2|spacecraft/i;
 
@@ -281,12 +301,16 @@ function changedSince(root, base) {
   return { added: [...added].filter(ok), modified: [...modified].filter((r) => ok(r) && !added.has(r)) };
 }
 
-/** Added lines of a modified file versus base; null when no diff is available. */
+/** Line numbers a modified file gained versus base; null when no diff is available. */
 function addedLines(root, base, rel) {
   if (!base) return null;
   try {
     const diff = git(root, ['diff', '-U0', base, '--', rel]);
-    return diff.split(/\r?\n/).filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1)).join('\n');
+    const lines = new Set();
+    for (const [, start, count] of diff.matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)) {
+      for (let i = 0; i < Number(count ?? 1); i++) lines.add(Number(start) + i);
+    }
+    return lines;
   } catch {
     return null;
   }
@@ -311,6 +335,10 @@ const NEUTRAL_PATTERNS = [
   /\b(no|zero|without)\s+(culturally|culture)[\s_-]*specific/gi,
   /\b(no|zero|without)\s+([a-z]+\s+){0,4}?(cultural|culturally|culture)\b/gi,
   /\b(no|zero|without)\s+([a-z]+\s+){0,3}?language\s+(words|lines|lessons)\b/gi,
+  // Code and UI uses of banned words.
+  /-?\btranslate-[xyz]-(?:\d|\[|px\b|full\b)[\w\/.\[\]%-]*/g,
+  /\btranslate(?:X|Y|Z|3d)?\(/g,
+  /\b(map|chart|graph)[\s_-]+legends?\b/gi,
   /\b(bacterial|bacteria|bacterium|cell|lab|laboratory|agar|microbial|microbe|yeast|tissue|starter|organism|fungal|algae|algal|sterile|liquid|overnight|batch|coli)[\s_-]+cultures?\b/gi,
   /\bcultures?[\s_-]+(plates?|medium|media|dish|dishes|flask|broth|tubes?|vials?|contamination|density)\b/gi,
   // Microbiology sentences with no lab modifier. Only the word "culture" is
@@ -339,38 +367,89 @@ function maskNeutral(line) {
   return out;
 }
 
-function scanText(rel, text, briefs, findings, isJson) {
-  const isMd = rel.toLowerCase().endsWith('.md');
-  const code = (isJson || isMd) ? text : stripComments(text);
-  code.split('\n').forEach((rawLine, idx) => {
-    if (!rawLine.trim()) return;
-    const decoded = decodeEscapes(rawLine).normalize('NFD').replace(/\p{M}/gu, '');
-    const line = maskNeutral(decoded);
-    const hayWords = words(line).toLowerCase();
-    const hayRaw = line.toLowerCase();
-    const seen = new Set();
-    for (const { category, term, re } of TERM_LIST) {
-      if (!re.test(hayWords) && !re.test(hayRaw)) continue;
-      if (seen.has(term)) continue;
-      seen.add(term);
-      const gated = category === 'gated_region';
-      const regionId = /malay|batik|kampung|borneo|melayu/.test(term) ? 'malay' : 'pakistan';
-      if (gated && briefs.regions.includes(regionId)) continue;
-      if (!gated && briefAllowsTerm(briefs, rel, term)) continue;
-      findings.push({
-        rule: gated ? 'gated-region' : 'unbriefed-culture-content',
-        category,
-        term,
-        file: rel,
-        line: idx + 1,
-        excerpt: rawLine.trim().slice(0, 160),
-      });
+const MOLECULAR_CUE = /\b(proteins?|ribosomes?|[mt]?rna|dna|codons?|amino\s+acids?|polypeptides?|genes?|transcription)\b/i;
+const LANGUAGE_CUE = /\b(languages?|greetings?|phrases?|vocabulary|words?|speak|spoken|say|says|sentences?|hello|hola|salaam|salam|marhaba|shukran|gracias)\b/i;
+
+/** "translation" in a protein-synthesis sentence is biology, not a language lesson. */
+function maskMolecular(line) {
+  if (!MOLECULAR_CUE.test(line) || LANGUAGE_CUE.test(line)) return line;
+  return line.replace(/\btranslat(?:ions?|es?|ed|ing)\b/gi, (m) => ' '.repeat(m.length));
+}
+
+/**
+ * Player-facing text of a file, one entry per source line: string, template and
+ * JSX text for JS-like files, values for JSON, everything for other formats.
+ * null when a JS-like file cannot be parsed (the caller then scans all code).
+ */
+export function textLines(rel, src) {
+  if (rel.toLowerCase().endsWith('.json')) return src.replace(/"(?:\\.|[^"\\\n])*"(?=\s*:)/g, '""').split('\n');
+  if (!CODE_EXT.test(rel)) return src.split('\n');
+  if (!babelParser) return null;
+  let ast;
+  try {
+    ast = babelParser.parse(src, {
+      sourceType: 'unambiguous',
+      plugins: /\.(c|m)?tsx?$/i.test(rel) ? ['typescript', 'jsx'] : ['jsx'],
+    });
+  } catch { return null; }
+  const lines = src.split('\n').map(() => '');
+  const add = (node) => {
+    src.slice(node.start, node.end).split('\n').forEach((part, i) => { lines[node.loc.start.line - 1 + i] += ' ' + part; });
+  };
+  const visit = (node) => {
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (!node || typeof node.type !== 'string') return;
+    if (node.type === 'StringLiteral' || node.type === 'TemplateElement' || node.type === 'JSXText') add(node);
+    const moduleSource = /^(Import|Export)\w*Declaration$/.test(node.type) ? node.source : null;
+    for (const [key, child] of Object.entries(node)) {
+      if (key === 'leadingComments' || key === 'trailingComments' || key === 'innerComments') continue;
+      if (child && typeof child === 'object' && child !== moduleSource) visit(child);
     }
-    const pic = decoded.match(PICTOGRAPH);
-    if (pic) {
-      findings.push({ rule: 'pictograph', category: 'pictograph', term: pic[0], file: rel, line: idx + 1, excerpt: rawLine.trim().slice(0, 160) });
-    }
-  });
+  };
+  visit(ast.program);
+  return lines;
+}
+
+const plain = (s) => decodeEscapes(s).normalize('NFD').replace(/\p{M}/gu, '');
+
+/** Terms found in one line that no approved brief covers. */
+function matchTerms(rel, line, briefs, categoryFilter) {
+  const hayWords = words(line).toLowerCase();
+  const hayRaw = line.toLowerCase();
+  const seen = new Set();
+  const hits = [];
+  for (const { category, term, re } of TERM_LIST) {
+    if (!categoryFilter(category) || seen.has(term)) continue;
+    if (!re.test(hayWords) && !re.test(hayRaw)) continue;
+    seen.add(term);
+    const gated = category === 'gated_region';
+    const regionId = /malay|batik|kampung|borneo|melayu/.test(term) ? 'malay' : 'pakistan';
+    if (gated && briefs.regions.includes(regionId)) continue;
+    if (!gated && briefAllowsTerm(briefs, rel, term)) continue;
+    hits.push({ rule: gated ? 'gated-region' : 'unbriefed-culture-content', category, term });
+  }
+  return hits;
+}
+
+/** onlyLines (1-based line numbers) limits findings to the lines a change added. */
+function scanText(rel, src, briefs, findings, notes, onlyLines = null) {
+  const isCode = CODE_EXT.test(rel);
+  const code = isCode ? stripComments(src) : src;
+  let text = textLines(rel, src);
+  if (text === null) { notes.push(rel + ': not parsed; all non-comment code scanned as text'); text = code.split('\n'); }
+  const srcLines = src.split('\n');
+  const codeLines = code.split('\n');
+  for (let idx = 0; idx < Math.max(codeLines.length, text.length); idx++) {
+    if (onlyLines && !onlyLines.has(idx + 1)) continue;
+    const excerpt = (srcLines[idx] ?? '').trim().slice(0, 160);
+    const at = { file: rel, line: idx + 1, excerpt };
+    const decoded = plain(codeLines[idx] ?? '');
+    const said = plain(text[idx] ?? '');
+    for (const hit of matchTerms(rel, maskNeutral(decoded), briefs, (c) => !TEXT_ONLY.has(c))) findings.push({ ...hit, ...at });
+    for (const hit of matchTerms(rel, maskMolecular(maskNeutral(said)), briefs, (c) => TEXT_ONLY.has(c))) findings.push({ ...hit, ...at });
+    const pic = (decoded + ' ' + said).match(PICTOGRAPH);
+    if (pic) findings.push({ rule: 'pictograph', category: 'pictograph', term: pic[0], ...at });
+  }
 }
 
 const SYSTEMS_DIR = 'src/renderer/game/systems/';
@@ -520,23 +599,21 @@ export async function runAudit(options = {}) {
 
   const act2Files = [...fullScan].sort();
   const act2Texts = {};
+  const read = (rel) => readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
   for (const rel of act2Files) {
-    const text = readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
+    const text = read(rel);
     act2Texts[rel] = stripComments(text);
-    scanText(rel, text, briefs, findings, rel.endsWith('.json'));
+    scanText(rel, text, briefs, findings, notes);
   }
-  for (const rel of alwaysFull) {
-    scanText(rel, readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n'), briefs, findings, rel.endsWith('.json'));
-  }
+  for (const rel of alwaysFull) scanText(rel, read(rel), briefs, findings, notes);
   const changed = [...changedModified].sort();
   for (const rel of changed) {
     const added = addedLines(root, base, rel);
     if (added === null) { notes.push(rel + ': skipped; pass --base REF so only the lines Act 2 added are scanned'); continue; }
-    const text = added.replace(/\r\n/g, '\n');
-    act2Texts[rel] = stripComments(text);
-    scanText(rel, text, briefs, findings, rel.endsWith('.json'));
+    const text = read(rel);
+    act2Texts[rel] = stripComments(text.split('\n').filter((_, i) => added.has(i + 1)).join('\n'));
+    scanText(rel, text, briefs, findings, notes, added);
   }
-
   checkSystemsSceneImports(root, findings);
   const systemsFiles = walk(path.join(root, SYSTEMS_DIR)).map((p) => norm(path.relative(root, p)));
   const carveScope = new Set([...systemsFiles, ...act2Files, ...changed].filter((rel) => /^(src|public|docs)\//.test(rel)));

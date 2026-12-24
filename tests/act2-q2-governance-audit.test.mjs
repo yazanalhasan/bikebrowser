@@ -20,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
 import { fileURLToPath } from 'node:url';
 
-import { stripComments, runAudit, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS, ACT2_BASELINE } from '../scripts/audit-act2-governance.mjs';
+import { stripComments, textLines, runAudit, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS, ACT2_BASELINE } from '../scripts/audit-act2-governance.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SCRIPT = path.join(ROOT, 'scripts', 'audit-act2-governance.mjs');
@@ -592,6 +592,75 @@ test('hook environment safety: GIT_DIR/GIT_WORK_TREE exported by git hooks never
   const cfg = execFileSync('git', ['--git-dir', sentinel, 'config', '--list'], { encoding: 'utf8', env: CLEAN_ENV });
   assert.equal(refs, '', 'sentinel repo got refs: a scratch git command leaked into it');
   assert.doesNotMatch(cfg, /audit@example\.com|user\.name=audit/, 'sentinel repo config was polluted');
+});
+
+// ---------------------------------------------------------------------------
+// Round 3 (QA audit of 61031b3b)
+// ---------------------------------------------------------------------------
+const passes = (extra, label) => {
+  const { code, report } = audit(fixture({ extra }));
+  assert.equal(code, 0, label + ' ' + JSON.stringify(report?.findings));
+};
+const flags = (extra, label, term, rule) => {
+  const { code, report } = audit(fixture({ extra }));
+  assert.equal(code, 1, label + ' ' + JSON.stringify(report?.findings));
+  if (term) assert.ok(terms(report).includes(term), label + ' ' + terms(report));
+  if (rule) assert.ok(rules(report).has(rule), label);
+};
+const LAB = SYS + 'biology/act2BiologyLab.js';
+const PANEL = 'src/renderer/game/ui/Act2Panel.jsx';
+
+test('R3 allow: molecular-biology translation in approved text', () => {
+  passes({ [LAB]: "export const A = 'The cell copies DNA into RNA (transcription), then RNA is read ' +\n  'to build a protein (translation). DNA, then RNA, then Protein!';\n" }, 'quests.js wording');
+  passes({ [LAB]: 'export const B = (p) => `Ribosomes translate mRNA: ${p}% translation success`;\n' }, 'template');
+  passes({ 'public/game/act2/data/bio.json': '{ "text": "Translation turns RNA into protein." }\n' }, 'json');
+});
+
+test('R3 allow: translate utilities, canvas and CSS translate, legend keys, arrows', () => {
+  passes({ [PANEL]: [
+    'export function Panel({ ctx, x, y }) {',
+    '  ctx.translate(x, y);',
+    '  const legend = { legend: \'Map key\', title: \'Map legend\' };',
+    '  const style = { transform: \'translate(-50%)\' };',
+    '  const move = `translate(${x}px, ${y}px) translateX(2px)`;',
+    '  const flow = \'DNA -> RNA\';',
+    '  const flow2 = \'DNA \u2192 RNA\';',
+    '  return <div className="left-1/2 -translate-x-1/2 -translate-y-0.5 translate-y-[72%]" style={style}>{move}{flow}{flow2}{legend.legend}</div>;',
+    '}',
+    '',
+  ].join('\n') }, 'ui code');
+  passes({ 'public/game/act2/ui/key.json': '{ "legend": "Map key" }\n' }, 'json key');
+  passes({ 'public/game/act2/ui/key.svg': '<svg><g transform="translate(4 4)"><text>Map key</text></g></svg>\n' }, 'svg');
+});
+
+test('R3 still flagged: real language and culture content, in every kind of text', () => {
+  for (const [line, term] of [
+    ["export const A = 'Translate the greeting.';", 'translate'],
+    ["export const A = 'A translation exercise for the villagers.';", 'translation'],
+    ["export const A = 'Learn these words: translation of protein';", 'translation'],
+    ["export const A = `Join the ${1} festival`;", 'festival'],
+    ["export const A = { legend: 'An old legend of the river' };", 'legend'],
+  ]) flags({ [LAB]: line + '\n' }, line, term);
+  flags({ [PANEL]: 'export const P = () => <p>\n  Visit the temple\n</p>;\n' }, 'jsx text', 'temple');
+  flags({ [PANEL]: 'export const P = () => <img alt="village elder" />;\n' }, 'jsx attribute', 'village elder');
+  flags({ [LAB]: "export const broken = 'temple';\nexport const = ;\n" }, 'unparsable code fails closed', 'temple');
+  flags({ [LAB]: "export const x = 1;\nexport const = temple;\n" }, 'unparsable identifiers fail closed', 'temple');
+});
+
+test('R3 modified files: only added lines are reported, with their real line numbers', () => {
+  const rel = DATA + 'worldMapData.js';
+  const { dir, git } = gitFixture({ extra: { [rel]: "export const OLD = 'temple';\n" } });
+  git('commit', '-q', '--allow-empty', '-m', 'feature work'); // merge-base differs from HEAD
+  put(dir, rel, "export const OLD = 'temple';\n/*\n */\nexport const NEW = [\n  'mosque',\n];\n");
+  const { code, report } = audit(dir);
+  assert.equal(code, 1);
+  assert.deepEqual(report.findings.map((f) => [f.term, f.line]), [['mosque', 5]]);
+});
+
+test('R3 textLines returns player-facing text only', () => {
+  const [line] = textLines('a.jsx', "import x from './temple'; const legend = f('hi'); // mosque");
+  assert.match(line, /'hi'/);
+  assert.doesNotMatch(line, /temple|legend|mosque/);
 });
 
 // pre-push runs every tests/**/*.test.mjs, so no test there may audit this repository's tree.
