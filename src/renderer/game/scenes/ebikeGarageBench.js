@@ -11,6 +11,7 @@ import { groundDepth } from '../../../game/assets/act1Art.js';
 import { ebikeArtKey } from '../data/ebikeArt.js';
 import { getEbikeState } from '../systems/ebikeBench.js';
 import { startEbikeBench } from './EbikeBenchScene.js';
+import { setBusy } from '../systems/gameplayArbiter.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 
 export const EBIKE_GARAGE_LAYOUT_KEY = 'ebikeGarageLayout';
@@ -137,7 +138,7 @@ function drawProceduralBench(scene, o, stand, proven) {
  * the bench when the proving run is logged.
  */
 export function mountEbikeBench(scene, layout) {
-  const { bench, bench_collision: coll, bench_label: label, interact_ebike: hot, bike_stand: stand } = layout;
+  const { bench, bench_collision: coll, bench_label: label, interact_ebike: hot, bike_stand: stand, bike_hero: heroAt, bench_zone: zone } = layout;
   const baseY = bench.y + bench.h / 2;
   const handle = { objects: [], drawnProven: null };
 
@@ -154,7 +155,7 @@ export function mountEbikeBench(scene, layout) {
       if (img) handle.objects.push(img);
       const heroTex = ebikeArtKey(proven ? 'ebike_complete_side' : 'ebike_frame', scene);
       if (heroTex) {
-        const hero = scene.addProp(heroTex, stand.x, bench.y - bench.h / 2 + 18, { maxPx: 88, depth: groundDepth(baseY) + 0.1 });
+        const hero = scene.addProp(heroTex, heroAt.x, heroAt.y, { depth: groundDepth(baseY) + 0.1 });
         if (hero) handle.objects.push(hero);
       }
     } else {
@@ -162,10 +163,28 @@ export function mountEbikeBench(scene, layout) {
     }
   };
   draw();
-  scene.events.on('resume', () => {
+  const onResume = () => {
     const proven = getEbikeState(scene.registry.get('gameState')).proven;
     if (proven !== handle.drawnProven) draw();
+  };
+  scene.events.on('resume', onResume);
+  // The garage scene object is reused between visits: take the listener off when it stops,
+  // and never leave the "at the bench" flag set behind.
+  scene.events.once('shutdown', () => {
+    scene.events.off('resume', onResume);
+    setBusy('crafting', false);
   });
+
+  // While Zuzu stands at the bench, the idle physics quiz stays away.
+  handle.update = () => {
+    const p = scene.player?.sprite;
+    if (!p) return;
+    const near = Math.hypot(p.x - zone.x, p.y - zone.y) < zone.r;
+    if (near !== handle.atBench) {
+      handle.atBench = near;
+      setBusy('crafting', near);
+    }
+  };
 
   scene.addWall(coll.x, coll.y, coll.w, coll.h);
 

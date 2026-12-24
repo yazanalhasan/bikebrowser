@@ -258,6 +258,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
 
   onUpdate(delta) {
     this._steelMarker?.update(delta);
+    this._ebikeBench?.update?.();
   }
 
   createWorld() {

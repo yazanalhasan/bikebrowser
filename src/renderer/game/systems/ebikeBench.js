@@ -651,7 +651,10 @@ export function setAssistChoice(gameState, segmentIndex, assistId) {
   const cur = getEbikeState(gameState);
   const plan = [...cur.plan];
   plan[segmentIndex] = assistId;
-  return withEbikeState(gameState, { plan: normalizePlan(plan) });
+  const nextPlan = normalizePlan(plan);
+  // A ride belongs to the plan it was ridden with: a different plan has not been ridden.
+  const changed = nextPlan.some((p, k) => p !== cur.plan[k]);
+  return withEbikeState(gameState, { plan: nextPlan, ...(changed ? { trial: null } : {}) });
 }
 
 export function recordBench(gameState, now = Date.now()) {
@@ -667,9 +670,26 @@ export function recordBench(gameState, now = Date.now()) {
  * Run the proving ride. A ride on a design that has not passed the bench
  * test is refused: the stand test comes first.
  */
+/**
+ * The bench test counts only if one was run for this exact design AND the rules
+ * pass it today. The saved `passed` flag is never believed: it is re-derived.
+ */
+function benchPassedFor(cur) {
+  if (!cur.bench || cur.bench.designKey !== designKey(cur.design)) return false;
+  return runBenchTest(cur.design).passed;
+}
+
+/** A ride was recorded for exactly the current design and the current plan. */
+export function savedTrialMatches(cur) {
+  const t = cur.trial;
+  if (!t || t.designKey !== designKey(cur.design)) return false;
+  if (!Array.isArray(t.plan) || t.plan.length !== cur.plan.length) return false;
+  return t.plan.every((p, k) => p === cur.plan[k]);
+}
+
 export function recordTrial(gameState, now = Date.now()) {
   const cur = getEbikeState(gameState);
-  if (!cur.bench || cur.bench.designKey !== designKey(cur.design) || !cur.bench.passed) {
+  if (!benchPassedFor(cur)) {
     return { ok: false, reason: 'bench_first', state: gameState, trial: null };
   }
   const trial = simulateTrial(cur.design, cur.plan);
@@ -690,8 +710,8 @@ export function recordTrial(gameState, now = Date.now()) {
  * Log the proving run: the player marks the segment where the controller
  * ran closest to its limit. Completion needs, all re-derived here and never
  * taken on trust from the caller:
- *   1. the bench test passed on this exact design,
- *   2. the ride passed on this exact design and plan,
+ *   1. the bench test, re-run here, passes on this exact design,
+ *   2. a ride was recorded for this exact design and plan, and the rules pass it,
  *   3. the marked segment is the one the telemetry shows.
  * On success: state.builds.ebike is written, the milestone engine runs
  * (completing ms_ebike_proving_run) and the proof is recorded.
@@ -699,8 +719,12 @@ export function recordTrial(gameState, now = Date.now()) {
 export function completeProvingRun(gameState, markedSegment, now = Date.now()) {
   const cur = getEbikeState(gameState);
   const key = designKey(cur.design);
-  if (!cur.bench || cur.bench.designKey !== key || !cur.bench.passed) {
+  if (!benchPassedFor(cur)) {
     return { ok: false, reason: 'bench_first', state: gameState, newlyCompleted: [] };
+  }
+  // The ride must have been ridden: a saved trial for exactly this design AND plan.
+  if (!savedTrialMatches(cur)) {
+    return { ok: false, reason: 'ride_first', state: gameState, newlyCompleted: [] };
   }
   const trial = simulateTrial(cur.design, cur.plan);
   if (!trial.passed) {
