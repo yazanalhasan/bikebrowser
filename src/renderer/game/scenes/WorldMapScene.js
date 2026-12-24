@@ -185,6 +185,7 @@ export default class WorldMapScene extends Phaser.Scene {
   }
 
   create() {
+    this.registry.set('activeSceneKey', SCENE_KEY);
     const state = this.registry.get('gameState');
     const { width, height } = this.cameras.main;
 

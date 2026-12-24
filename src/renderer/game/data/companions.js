@@ -26,6 +26,7 @@
  */
 
 import { getVocabItem } from './languages.js';
+import QUESTS from './quests.js';
 
 export const COMPANIONS = {
   jamilla: {
@@ -138,6 +139,38 @@ export function pickCompanionLine(companion, state) {
     return resolveLineTerm(practised[turn % practised.length]);
   }
   return (companion.lines || []).find((line) => !line.requiresCard) || null;
+}
+
+/**
+ * Pick a quest-grounded companion line so post-quest and mid-quest chatter
+ * stays on topic instead of drifting onto unrelated lines.
+ * Falls back to `pickCompanionLine` when no quest context is present.
+ */
+export function pickCompanionQuestLine(companion, state) {
+  const activeId = state?.activeQuest?.id;
+  if (activeId && QUESTS[activeId]) {
+    const quest = QUESTS[activeId];
+    const step = quest.steps?.[state.activeQuest.stepIndex ?? 0];
+    const hint = step?.hint ? ` ${step.hint}` : '';
+    return {
+      id: `companion_active_${activeId}`,
+      text: `We're working on ${quest.title} right now, Zuzu.${hint}`,
+    };
+  }
+
+  const completed = Array.isArray(state?.completedQuests) ? state.completedQuests : [];
+  if (completed.length > 0) {
+    const lastId = completed[completed.length - 1];
+    const lastQuest = QUESTS[lastId];
+    if (lastQuest) {
+      return {
+        id: `companion_post_${lastId}`,
+        text: `Nice job finishing ${lastQuest.title}, Zuzu! Ready to check the Quest Board for what's next?`,
+      };
+    }
+  }
+
+  return pickCompanionLine(companion, state);
 }
 
 export default COMPANIONS;

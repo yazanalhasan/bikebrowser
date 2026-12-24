@@ -99,6 +99,32 @@ export function decideForage({ state, species, pickedThisVisit = false }) {
 
   const first = items[0];
   if (inventory.includes(first)) return { ...none, declined: 'have' };
+  // Barrel cactus has sharp spines, so players should be able to retry
+  // harvesting carefully instead of being locked out for the rest of the day.
+  if (pickedThisVisit && species === 'barrel_cactus') {
+    return { item: first, reason: 'free', advancesStep: false, declined: null, retried: true };
+  }
   if (pickedThisVisit) return { ...none, declined: 'picked' };
   return { item: first, reason: 'free', advancesStep: false, declined: null };
+}
+
+/**
+ * Format a clear, kid-safe explanation when a plant does not hand over an
+ * item (never a bare warning symbol without guidance).
+ */
+export function describeForageDecline({ species, label, declined, firstItemName, desc }) {
+  const itemLabel = (firstItemName || label || 'this plant').toLowerCase();
+  if (species === 'barrel_cactus') {
+    if (declined === 'have') {
+      return `Careful around the sharp spines! You already have ${itemLabel} in your bag — use or craft with it first, then you can try harvesting again anytime.\n\n${desc}`;
+    }
+    return `Watch out for the sharp spines on the barrel cactus! Take a slow breath and try harvesting carefully again.\n\n${desc}`;
+  }
+  if (declined === 'have') {
+    return `You already have some ${itemLabel}.\n\n${desc}`;
+  }
+  if (declined === 'picked') {
+    return `You already picked from this one. Let it grow back.\n\n${desc}`;
+  }
+  return desc;
 }

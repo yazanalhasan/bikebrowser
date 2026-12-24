@@ -19,6 +19,7 @@ import { ACT1_CHARACTER_SHEETS, sheetFrame } from '../../../game/assets/act1Art.
 import { hasAtlasFrame } from '../../../game/assets/createAtlasSprite.js';
 import { CHARACTER_PIXEL_SCALE } from '../../../game/art/artConfig.js';
 import { NPC_LABEL_DEPTH, NPC_PROMPT_DEPTH } from '../systems/labelLayout.js';
+import { formatInteractPrompt } from '../ui/interactPrompt.js';
 
 const NEIGHBORHOOD_ATLAS = 'neighborhood_atlas';
 
@@ -92,7 +93,7 @@ export default class Npc {
     }).setOrigin(0.5);
 
     // Floating interaction prompt (above head, hidden by default)
-    this.prompt = scene.add.text(config.x, config.y - 46, 'Talk', {
+    this.prompt = scene.add.text(config.x, config.y - 46, formatInteractPrompt('Talk', { scene }), {
       fontSize: '14px',
       fontFamily: 'sans-serif',
       color: '#ffffff',

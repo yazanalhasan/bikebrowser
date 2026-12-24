@@ -428,7 +428,7 @@ const QUESTS = {
         text:
           'Find ephedra, also called Mormon tea, and compare it with what you already know about desert plants.',
         requiredItem: 'ephedra_stems',
-        hint: 'Ephedra is rare. Look in dry, elevated areas.',
+        hint: 'Ephedra is rare. Check Desert Edge (south of Home Street) or Dog Park.',
       },
       {
         id: 'learn_ephedra',
@@ -448,7 +448,7 @@ const QUESTS = {
         type: 'forage',
         text: 'Now find desert lavender — a calming counterbalance.',
         requiredItem: 'desert_lavender_flowers',
-        hint: 'Desert lavender has purple flowers. Look near moderate-moisture areas.',
+        hint: 'Desert lavender has purple flowers. Check Desert Edge (south of Home Street).',
       },
       {
         id: 'craft_calm',

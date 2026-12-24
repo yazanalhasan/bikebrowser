@@ -8,6 +8,7 @@
 
 import QUESTS from '../data/quests.js';
 import ITEMS from '../data/items.js';
+import { formatZoneHintForItem } from '../systems/questZoneHints.js';
 import {
   formatWorkbenchRecipeNote,
   getKnownWorkbenchRecipes,
@@ -42,9 +43,12 @@ export function getQuestSummary(state) {
 
   // Where to go for it. Surface step hints for use_item, forage, and observe
   // steps so the child can always tap "Where do I find it?" for directions.
-  const where = (step?.type === 'use_item' || step?.type === 'forage' || step?.type === 'observe')
+  const rawWhere = (step?.type === 'use_item' || step?.type === 'forage' || step?.type === 'observe')
     ? (step.hint || null)
     : null;
+  const where = (step?.type === 'use_item' || step?.type === 'forage') && step?.requiredItem
+    ? formatZoneHintForItem(step.requiredItem, rawWhere)
+    : rawWhere;
 
   return { title: quest.title, progress, stepHint, where };
 }

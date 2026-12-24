@@ -36,7 +36,7 @@ import { pickNearestInteractTarget } from '../systems/interactPriority.js';
 import { interpolateStepText } from '../systems/questTemplating.js';
 import {
   dialogForStep, listenerOpenedDialog, sfxForStep, NARRATOR,
-  questOfferDialog, requiredNpcFor, resumeParkedQuest, buildQuizRetryDialog, shouldOfferQuestSwitch } from '../systems/questDialog.js';
+  questOfferDialog, requiredNpcFor, resumeParkedQuest, buildQuizRetryDialog, buildQuizCorrectFeedback, shouldOfferQuestSwitch } from '../systems/questDialog.js';
 import { companionTurn } from '../systems/companionQuestTurn.js';
 import { getPhysicsState, wireCameraToMCP } from '../systems/physicsbridge.js';
 import { localCameraFit, localCameraCenter } from '../utils/localCameraFit.js';
@@ -48,10 +48,13 @@ import { addArt, addGround, addBackdrop, hasArt } from '../../../game/assets/act
 import { mountCompanion } from '../systems/companionSystem.js';
 import { startInteractiveExplainer } from '../systems/interactiveExplainerSystem.js';
 import { getNpcProfile } from '../data/npcProfiles.js';
+import { recordNpcTalked } from '../systems/npcKnowledge.js';
+import { formatInteractPrompt } from '../ui/interactPrompt.js';
 import QUESTS from '../data/quests.js';
 import {
   getCompanionsForScene,
   pickCompanionLine,
+  pickCompanionQuestLine,
   markCompanionMet,
 } from '../data/companions.js';
 import {
@@ -189,6 +192,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     }
 
     const audioMgr = this.registry.get('audioManager');
+    const answeredStep = getCurrentStep(state);
     const result = advanceQuest(state, choiceIndex);
 
     if (!result.ok) {
@@ -252,18 +256,34 @@ export default class LocalSceneBase extends Phaser.Scene {
       return;
     }
 
+    const correctQuizFeedback = answeredStep?.type === 'quiz'
+      ? buildQuizCorrectFeedback(answeredStep, state)
+      : null;
+
     // Carry the conversation on. `systems/questDialog.js` decides what the
     // box should say; this method only writes it.
     const followOn = dialogForStep(nextStep, state, this._activeQuestGiverName(state),
       this._stepPeople(state, nextStep));
     if (followOn) {
-      this.registry.set('dialogEvent', followOn);
+      this.registry.set('dialogEvent', correctQuizFeedback
+        ? { ...followOn, ...correctQuizFeedback }
+        : followOn);
       return;
     }
 
     // Nothing follows. Leave a dialog a listener opened during the state
     // write above rather than wiping it.
     if (listenerKeptDialog) return;
+    if (correctQuizFeedback) {
+      this.registry.set('dialogEvent', {
+        speaker: 'Zuzu',
+        text: answeredStep?.explanation || 'You got it right!',
+        ...correctQuizFeedback,
+        choices: null,
+        step: null,
+      });
+      return;
+    }
     this.registry.set('dialogEvent', null);
   }
 
@@ -326,9 +346,12 @@ export default class LocalSceneBase extends Phaser.Scene {
       companionId: def.id, state, justOffered: Boolean(offeredMap[def.id]),
     });
     this.registry.set('companionOffered', { ...offeredMap, [def.id]: turn.kind === 'offer' });
+    const talkedMap = this.registry.get('companionTalkedAt') || {};
+    this.registry.set('companionTalkedAt', { ...talkedMap, [def.id]: Date.now() });
 
-    // Meeting her is what lets her follow Zuzu out of the neighborhood.
-    const met = markCompanionMet(state, def.id);
+    // Meeting her is what lets her follow Zuzu out of the neighborhood, and
+    // unlocks her knowledge card in Zuzu's Notebook.
+    const met = recordNpcTalked(markCompanionMet(state, def.id), def.id);
     if (met !== state) {
       state = met;
       this.registry.set('gameState', state);
@@ -379,7 +402,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       }
     }
 
-    const line = pickCompanionLine(def, state);
+    const line = pickCompanionQuestLine(def, state);
     if (!line) return;
     this.registry.set('dialogEvent', {
       speaker: def.name,
@@ -1109,8 +1132,24 @@ export default class LocalSceneBase extends Phaser.Scene {
    * @param {object} config — same as Npc constructor config + questId
    * @returns {Npc}
    */
+  _wrapNpcInteract(config) {
+    const rawOnInteract = config.onInteract;
+    return {
+      ...config,
+      onInteract: () => {
+        const cur = this.registry?.get?.('gameState');
+        const next = recordNpcTalked(cur, config.id);
+        if (next && next !== cur) {
+          this.registry.set('gameState', next);
+          saveGame(next);
+        }
+        return rawOnInteract?.();
+      },
+    };
+  }
+
   addNpc(config) {
-    const npc = new Npc(this, config);
+    const npc = new Npc(this, this._wrapNpcInteract(config));
     this._npcs[config.id] = npc;
 
     // Tappable. No NPC in the game was interactive at all: on a phone
@@ -1226,7 +1265,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       : null;
 
     // Prompt (hidden by default)
-    const prompt = this.add.text(x, y + promptOffset, 'Interact', {
+    const prompt = this.add.text(x, y + promptOffset, formatInteractPrompt('Interact', { scene: this }), {
       fontSize: '12px', fontFamily: 'sans-serif', color: '#ffffff',
       backgroundColor: '#1e293b', padding: { x: 4, y: 2 },
       // Above the characters (depth 6). At depth 5 the child's own sprite
@@ -1508,6 +1547,14 @@ export default class LocalSceneBase extends Phaser.Scene {
       const clear = !firstLabelClash(box, fixed) && !firstLabelClash(box, shown);
       tag.setVisible(clear);
       if (clear) shown.push(box);
+    }
+    for (const comp of (this._companions || [])) {
+      if (comp?.prompt?.visible && comp.prompt.scene) {
+        const pBox = comp.prompt.getBounds();
+        if (firstLabelClash(pBox, fixed)) {
+          comp.prompt.setVisible(false);
+        }
+      }
     }
   }
 
