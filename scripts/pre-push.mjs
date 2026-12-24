@@ -46,7 +46,6 @@ const CHECKS = [
   },
   { name: 'check-game-scenes', cmd: 'node', args: ['scripts/check-game-scenes.mjs'] },
   { name: 'check-save-system', cmd: 'node', args: ['scripts/check-save-system.mjs'] },
-  { name: 'act2 governance audit', cmd: 'node', args: ['scripts/audit-act2-governance.mjs'] },
   // Builds, serves and opens the game. ~25s, and it is the only check
   // here that would have caught the boot crash of 2026-11-28: a const
   // used before its definition is valid JavaScript, so the build was

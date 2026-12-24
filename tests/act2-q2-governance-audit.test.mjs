@@ -577,8 +577,8 @@ test('when merge-base is HEAD and the pinned baseline is in history, changes sin
   assert.equal(code, 1);
 });
 
-test('the audit is wired into package.json and the pre-push checks', () => {
+test('the audit is runnable from package.json (deliberately NOT in pre-push: unrelated pushes would trip its term scan)', () => {
   const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.scripts['audit:act2-governance'], 'node scripts/audit-act2-governance.mjs');
-  assert.match(readFileSync(path.join(ROOT, 'scripts', 'pre-push.mjs'), 'utf8'), /args: \['scripts\/audit-act2-governance\.mjs'\]/);
+  assert.doesNotMatch(readFileSync(path.join(ROOT, 'scripts', 'pre-push.mjs'), 'utf8'), /audit-act2-governance/);
 });
