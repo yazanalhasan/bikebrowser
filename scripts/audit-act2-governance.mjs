@@ -233,7 +233,8 @@ function termRegex(term) {
     .replace(/'/g, "(?:\\\\?['\\u2018\\u2019\\u02BB\\u02BC`\\u00B4])?");
   // "ceremony" also has to match "ceremonies".
   const forms = /[^aeiou]y$/.test(esc) ? esc.slice(0, -1) + '(y|ys|ies)' : esc + '(s|es)?';
-  return new RegExp('(^|[^a-z0-9])' + forms + '($|[^a-z0-9])', 'i');
+  // Only letters extend a word: "pakistan1" is still "pakistan".
+  return new RegExp('(^|[^a-z])' + forms + '($|[^a-z])', 'i');
 }
 const TERM_LIST = Object.entries(CULTURE_TERMS).flatMap(([category, terms]) =>
   terms.map((term) => ({ category, term, re: termRegex(term) })));

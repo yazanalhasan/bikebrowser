@@ -950,3 +950,14 @@ for (const [label, line] of [
     flags({ [LAB]: line + '\n' }, label, "o'odham", 'unbriefed-culture-content');
   });
 }
+
+for (const [line, term] of [
+  ["export const L = 'pakistan1';", 'pakistan'],
+  ['export const pakistan2 = 1;', 'pakistan'],
+  ["export const L = '3malay';", 'malay'],
+  ["export const L = 'temple2';", 'temple'],
+]) {
+  test('R5 digits next to a banned word do not hide it: ' + line, () => {
+    flags({ [LAB]: line + '\n' }, line, term);
+  });
+}
