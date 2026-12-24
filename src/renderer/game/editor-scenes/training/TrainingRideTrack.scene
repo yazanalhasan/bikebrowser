@@ -1,0 +1,181 @@
+{
+    "id": "12fd7936-ec4e-463c-a327-06700f0d098a",
+    "sceneType": "SCENE",
+    "settings": {
+        "compilerInsertSpaces": true,
+        "compilerTabSize": 2,
+        "exportClass": true,
+        "autoImport": true,
+        "importFileExtension": true,
+        "preloadPackFiles": [],
+        "createMethodName": "editorCreate",
+        "sceneKey": "TrainingRideTrack",
+        "borderWidth": 1280,
+        "borderHeight": 640
+    },
+    "displayList": [
+        {
+            "type": "EditableTilemapLayer",
+            "id": "9119bbd7-45b9-4287-8456-6815670491e0",
+            "label": "ground",
+            "tilemapId": "eda21f17-198e-4565-8880-f7890eb8b15c"
+        },
+        {
+            "type": "EditableTilemapLayer",
+            "id": "020767c2-2c41-4883-a496-150c017af69d",
+            "label": "track",
+            "tilemapId": "eda21f17-198e-4565-8880-f7890eb8b15c"
+        },
+        {
+            "type": "Layer",
+            "id": "760a654c-e1ca-4f63-8abc-46940badf1f8",
+            "label": "slot_ramps",
+            "list": [
+                {
+                    "type": "Container",
+                    "id": "f6cbce47-01d3-4218-a8fb-cfeb4bb1df7d",
+                    "label": "ramp_slot_1",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -64,
+                    "hitArea.y": -32,
+                    "hitArea.width": 128,
+                    "hitArea.height": 64,
+                    "x": 416,
+                    "y": 160
+                },
+                {
+                    "type": "Container",
+                    "id": "a579fdc8-0f8a-416c-b5f5-fd35906be9f0",
+                    "label": "ramp_slot_2",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -64,
+                    "hitArea.y": -32,
+                    "hitArea.width": 128,
+                    "hitArea.height": 64,
+                    "x": 864,
+                    "y": 480
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "afdaa6ba-23b4-4c8b-9a6e-6f48ac4e8df5",
+            "label": "slot_berms",
+            "list": [
+                {
+                    "type": "Container",
+                    "id": "cba68bb3-4a7b-45c1-a664-599cdc8714f8",
+                    "label": "berm_slot_nw",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -64,
+                    "hitArea.y": -64,
+                    "hitArea.width": 128,
+                    "hitArea.height": 128,
+                    "x": 192,
+                    "y": 160
+                },
+                {
+                    "type": "Container",
+                    "id": "de4da0d4-8baa-4015-8da1-d2a9e1ad921f",
+                    "label": "berm_slot_ne",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -64,
+                    "hitArea.y": -64,
+                    "hitArea.width": 128,
+                    "hitArea.height": 128,
+                    "x": 1088,
+                    "y": 160
+                },
+                {
+                    "type": "Container",
+                    "id": "2db6fb36-d4b0-45c6-95e0-2862a03c136a",
+                    "label": "berm_slot_sw",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -64,
+                    "hitArea.y": -64,
+                    "hitArea.width": 128,
+                    "hitArea.height": 128,
+                    "x": 192,
+                    "y": 480
+                },
+                {
+                    "type": "Container",
+                    "id": "5e312569-6b69-4dcc-a44a-fd6a51ded437",
+                    "label": "berm_slot_se",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -64,
+                    "hitArea.y": -64,
+                    "hitArea.width": 128,
+                    "hitArea.height": 128,
+                    "x": 1088,
+                    "y": 480
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "3b5d6ca6-8b9e-49e4-8346-a4cc17e53e27",
+            "label": "slot_start_line",
+            "list": [
+                {
+                    "type": "Container",
+                    "id": "ee0bda94-f8b7-4bef-abef-bee93a7fa265",
+                    "label": "start_line_slot",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -32,
+                    "hitArea.y": -64,
+                    "hitArea.width": 64,
+                    "hitArea.height": 128,
+                    "x": 640,
+                    "y": 160
+                }
+            ]
+        }
+    ],
+    "plainObjects": [
+        {
+            "id": "eda21f17-198e-4565-8880-f7890eb8b15c",
+            "type": "EditableTilemap",
+            "label": "ride_track_map",
+            "width": 20,
+            "height": 10,
+            "tileWidth": 64,
+            "tileHeight": 64,
+            "tilesets": [
+                {
+                    "name": "sonoran_tiles",
+                    "imageKey": "sonoran_tiles",
+                    "tileWidth": 64,
+                    "tileHeight": 64,
+                    "tileMargin": 0,
+                    "tileSpacing": 0
+                }
+            ],
+            "paintLayerId": "9119bbd7-45b9-4287-8456-6815670491e0",
+            "layers": [
+                {
+                    "name": "ground",
+                    "data": "[2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2]",
+                    "width": 20,
+                    "height": 10,
+                    "tileWidth": 64,
+                    "tileHeight": 64
+                },
+                {
+                    "name": "track",
+                    "data": "[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0,0,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,7,7,0,0,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,7,7,0,0,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,7,7,0,0,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,7,7,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+                    "width": 20,
+                    "height": 10,
+                    "tileWidth": 64,
+                    "tileHeight": 64
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Phaser Editor - Scene Editor",
+        "url": "https://phaser.io/editor",
+        "contentType": "phasereditor2d.core.scene.SceneContentType",
+        "version": 5
+    }
+}

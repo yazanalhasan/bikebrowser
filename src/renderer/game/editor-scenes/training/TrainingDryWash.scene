@@ -1,0 +1,2054 @@
+{
+    "id": "93688870-0826-444c-99a8-1487074fb769",
+    "sceneType": "SCENE",
+    "settings": {
+        "compilerInsertSpaces": true,
+        "compilerTabSize": 2,
+        "exportClass": true,
+        "autoImport": true,
+        "importFileExtension": true,
+        "preloadPackFiles": [],
+        "createMethodName": "editorCreate",
+        "sceneKey": "TrainingDryWash",
+        "borderWidth": 900
+    },
+    "displayList": [
+        {
+            "type": "Layer",
+            "id": "f2f486cf-7d24-4f3b-af58-91ebde45953d",
+            "label": "backdrop_sky",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "c20e84e3-3ad7-490e-a014-562c94a39e3e",
+                    "label": "backdrop_sky_1",
+                    "texture": {
+                        "key": "act1.backdrop.drywash_sky"
+                    },
+                    "x": -19,
+                    "y": -384,
+                    "scaleX": 1.25,
+                    "scaleY": 1.25,
+                    "originX": 0,
+                    "originY": 0
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "c403c0c6-229f-4464-a94e-d3ba4eb25ca4",
+            "label": "backdrop_peaks",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "f15443f5-442d-41a8-a074-01d27424bb78",
+                    "label": "backdrop_peaks_1",
+                    "texture": {
+                        "key": "act1.backdrop.drywash_peaks"
+                    },
+                    "x": -47,
+                    "y": 114,
+                    "scaleX": 1.25,
+                    "scaleY": 1.25,
+                    "originX": 0,
+                    "originY": 0
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "1df3187d-ae8a-4185-9554-e204f85af468",
+            "label": "backdrop_foothills",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "fc060048-e51f-4a3a-8d5d-8ea41142af5a",
+                    "label": "backdrop_foothills_1",
+                    "texture": {
+                        "key": "act1.backdrop.drywash_foothills"
+                    },
+                    "x": -95,
+                    "y": 158,
+                    "scaleX": 1.25,
+                    "scaleY": 1.25,
+                    "originX": 0,
+                    "originY": 0
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "5f7d2e52-d47b-41eb-863b-e214970d291c",
+            "label": "backdrop_flat",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "33549046-7e25-48db-9b83-1d2a692ac982",
+                    "label": "backdrop_flat_1",
+                    "texture": {
+                        "key": "act1.backdrop.drywash_flat"
+                    },
+                    "x": -142,
+                    "y": 218,
+                    "scaleX": 1.25,
+                    "scaleY": 1.25,
+                    "originX": 0,
+                    "originY": 0
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "6e0ac22e-0b8e-4bf0-b00f-d89e981ac9fc",
+            "label": "ground_baked_tiles",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "6d3adcc5-266c-4b0c-8862-9bfbd3b915a3",
+                    "label": "ground_baked_tiles_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_6"
+                    },
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "4aa6d819-349d-4e11-b74c-ca0463696ec6",
+                    "label": "ground_baked_tiles_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "37058ec0-af66-4b9d-8fa1-a050b3a6825f",
+                    "label": "ground_baked_tiles_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_4"
+                    },
+                    "x": 64,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "5913b02e-bce8-45e2-9e64-a187e3d8ebae",
+                    "label": "ground_baked_tiles_4",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_6"
+                    },
+                    "x": 64,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "83a45035-bdda-4878-ae16-233c18a93981",
+                    "label": "ground_baked_tiles_5",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_5"
+                    },
+                    "x": 128,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "5c82efea-dba4-4041-84ab-ae9f94f0b056",
+                    "label": "ground_baked_tiles_6",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "x": 128,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "ba92a6fd-55d0-4ae7-b82a-819d46c5133b",
+                    "label": "ground_baked_tiles_7",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_6"
+                    },
+                    "x": 192,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "197f3ecd-18d8-4e5e-a72c-53f2fc0868a2",
+                    "label": "ground_baked_tiles_8",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_4"
+                    },
+                    "x": 192,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "f793611d-05b1-4166-a902-39cb05b79f64",
+                    "label": "ground_baked_tiles_9",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "x": 256,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "b6e5f17c-f512-4dc5-b8d6-187226986f99",
+                    "label": "ground_baked_tiles_10",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_5"
+                    },
+                    "x": 256,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "699de7e7-f749-472e-b5d2-7efb0798eade",
+                    "label": "ground_baked_tiles_11",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_3"
+                    },
+                    "x": 320,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "1de5a211-99fb-4b16-b439-ba5355b96aa6",
+                    "label": "ground_baked_tiles_12",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_6"
+                    },
+                    "x": 320,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "a8e4de7b-a7bc-46e8-b8d7-15e902e837be",
+                    "label": "ground_baked_tiles_13",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_5"
+                    },
+                    "x": 384,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "d8ee474b-b373-4941-9c46-3c964082a1c1",
+                    "label": "ground_baked_tiles_14",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_2"
+                    },
+                    "x": 384,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "afb95c92-bf38-40ce-a199-9e8d8ccdbb98",
+                    "label": "ground_baked_tiles_15",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_2"
+                    },
+                    "x": 448,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "69dcae24-af21-4d1c-8287-c71e56eb419f",
+                    "label": "ground_baked_tiles_16",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "x": 448,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "75c25705-aceb-4aa5-8065-f7b3589026a6",
+                    "label": "ground_baked_tiles_17",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_3"
+                    },
+                    "x": 512,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "b7d6e1c5-d773-4643-80be-c3975c691055",
+                    "label": "ground_baked_tiles_18",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_2"
+                    },
+                    "x": 512,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "e1fcbf60-bad2-4a47-81e0-0f76a0850a4d",
+                    "label": "ground_baked_tiles_19",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_5"
+                    },
+                    "x": 576,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "b9a45e04-4501-499d-83a6-d397f2a957e1",
+                    "label": "ground_baked_tiles_20",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_6"
+                    },
+                    "x": 576,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "2fad2d14-ce2f-43e2-90bd-7e8f80f8744c",
+                    "label": "ground_baked_tiles_21",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_4"
+                    },
+                    "x": 640,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "b875a5ef-054e-4dfd-9e66-db044eb1f907",
+                    "label": "ground_baked_tiles_22",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "x": 640,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "fc91483b-3f05-420e-a231-1a26792ca444",
+                    "label": "ground_baked_tiles_23",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "x": 704,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "f46e5c2f-8349-4499-b460-eb4decbfa582",
+                    "label": "ground_baked_tiles_24",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_3"
+                    },
+                    "x": 704,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "5064e7fe-c2df-4c9a-b9c7-16ee396be9b5",
+                    "label": "ground_baked_tiles_25",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_3"
+                    },
+                    "x": 768,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "387b38e8-6854-4f6b-9cd2-77267743cbba",
+                    "label": "ground_baked_tiles_26",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_1"
+                    },
+                    "x": 768,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "afaff90b-dbc6-4c42-bd45-a3adc8f0834e",
+                    "label": "ground_baked_tiles_27",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_2"
+                    },
+                    "x": 832,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "3feebaec-6f40-464c-8919-6146fa396266",
+                    "label": "ground_baked_tiles_28",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_5"
+                    },
+                    "x": 832,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "8d17f6f1-6d25-47fd-a555-130a0597b42d",
+                    "label": "ground_baked_tiles_29",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_3"
+                    },
+                    "x": 896,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "d4212ff0-bb8e-414b-a4d4-adf302f1465e",
+                    "label": "ground_baked_tiles_30",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_4"
+                    },
+                    "x": 896,
+                    "y": 408,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "2e6dfdb4-27ab-4286-b86e-b0a2e3074b85",
+                    "label": "ground_baked_tiles_31",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_3"
+                    },
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "1a8c8c7e-9acc-4c58-b432-f17cf0857315",
+                    "label": "ground_baked_tiles_32",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_6"
+                    },
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "330ea995-3e52-43f8-a53e-a62e195cc852",
+                    "label": "ground_baked_tiles_33",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_5"
+                    },
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "a1b61370-5b10-4c35-b682-3e91f5bc8805",
+                    "label": "ground_baked_tiles_34",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_9"
+                    },
+                    "x": 64,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "3a343ace-f2a1-4b2b-a8b1-6ce970351192",
+                    "label": "ground_baked_tiles_35",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_11"
+                    },
+                    "x": 64,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "c5b2ebb9-6123-4ff1-a585-1a707adf8b4c",
+                    "label": "ground_baked_tiles_36",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_4"
+                    },
+                    "x": 64,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "35dc64d9-f8bc-4312-a2b4-37518d6a5da8",
+                    "label": "ground_baked_tiles_37",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_4"
+                    },
+                    "x": 128,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "0dbcf122-17a7-4c70-bae6-172e056931cf",
+                    "label": "ground_baked_tiles_38",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_cracks_1"
+                    },
+                    "x": 128,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "80c7cab3-6533-4c3f-8db5-15c5ad36b292",
+                    "label": "ground_baked_tiles_39",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_12"
+                    },
+                    "x": 128,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "2fa61054-9b6a-4941-840f-7c776ac75103",
+                    "label": "ground_baked_tiles_40",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_2"
+                    },
+                    "x": 192,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "10e42d56-0c1d-47c1-8940-cc661d1ad2c0",
+                    "label": "ground_baked_tiles_41",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_10"
+                    },
+                    "x": 192,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "93e8028f-a1c3-48be-a0e6-6cfa8af0b2dc",
+                    "label": "ground_baked_tiles_42",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_1"
+                    },
+                    "x": 192,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "f02f2c38-5783-489c-a7f3-5ec0a188f96e",
+                    "label": "ground_baked_tiles_43",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_5"
+                    },
+                    "x": 256,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "96214c30-78c7-4c51-9bcf-93ed85f1f92d",
+                    "label": "ground_baked_tiles_44",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_3"
+                    },
+                    "x": 256,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "866dc5af-96f8-4e84-83b7-35b9d0a9a389",
+                    "label": "ground_baked_tiles_45",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_2"
+                    },
+                    "x": 256,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "840a7d48-78b7-419a-8595-8e5ff55944d3",
+                    "label": "ground_baked_tiles_46",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_2"
+                    },
+                    "x": 320,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "143847df-2b3c-4ba8-bb5d-513a3fb1f0c3",
+                    "label": "ground_baked_tiles_47",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_cracks_2"
+                    },
+                    "x": 320,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "8ec366e7-8cbd-4a99-b927-32ee449c2b7d",
+                    "label": "ground_baked_tiles_48",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_7"
+                    },
+                    "x": 320,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "dbe01857-2577-41b6-a0bb-8595fbf4db0d",
+                    "label": "ground_baked_tiles_49",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_4"
+                    },
+                    "x": 384,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "1707900b-d08e-40d1-b7a7-2a1fae2a72e9",
+                    "label": "ground_baked_tiles_50",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_9"
+                    },
+                    "x": 384,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "ffbdaa86-6d4e-4d21-8747-d74e82e2b9be",
+                    "label": "ground_baked_tiles_51",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_5"
+                    },
+                    "x": 384,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "bfd54919-89e0-41a9-8257-b916f888abda",
+                    "label": "ground_baked_tiles_52",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_7"
+                    },
+                    "x": 448,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "59e938bf-c27c-4503-887a-807ea4d8e814",
+                    "label": "ground_baked_tiles_53",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_6"
+                    },
+                    "x": 448,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "fd690716-473c-4bd7-b6d0-e6edcb1d55dd",
+                    "label": "ground_baked_tiles_54",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_2"
+                    },
+                    "x": 448,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "42732b52-b8f1-4f7a-a472-ffef41016370",
+                    "label": "ground_baked_tiles_55",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_1"
+                    },
+                    "x": 512,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "e9aa7826-3dbd-4264-89e3-fa27eaa8f9f8",
+                    "label": "ground_baked_tiles_56",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_8"
+                    },
+                    "x": 512,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "b5b63be3-becd-441f-af89-221598d4d800",
+                    "label": "ground_baked_tiles_57",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_3"
+                    },
+                    "x": 512,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "1aeb8a20-f53d-4989-b70c-b6cc035148af",
+                    "label": "ground_baked_tiles_58",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_10"
+                    },
+                    "x": 576,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "d9fbcac2-0fc9-4b0d-96a2-4bb21441d6d6",
+                    "label": "ground_baked_tiles_59",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_3"
+                    },
+                    "x": 576,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "2638b16e-b27c-457b-95db-d562f060a49f",
+                    "label": "ground_baked_tiles_60",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_1"
+                    },
+                    "x": 576,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "31c249c3-a507-4d52-be46-6abea98ba4f8",
+                    "label": "ground_baked_tiles_61",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_12"
+                    },
+                    "x": 640,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "8cef512f-374e-4e24-86f1-f818f164a40c",
+                    "label": "ground_baked_tiles_62",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_7"
+                    },
+                    "x": 640,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "162c52a5-bca0-44dc-b13f-40249a973b93",
+                    "label": "ground_baked_tiles_63",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_4"
+                    },
+                    "x": 640,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "8ec39117-0923-4c91-b055-650d9e27cafa",
+                    "label": "ground_baked_tiles_64",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_1"
+                    },
+                    "x": 704,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "bae0e65c-106a-4ddd-9b86-ef95f691e42b",
+                    "label": "ground_baked_tiles_65",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_1"
+                    },
+                    "x": 704,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "7dd4edbb-e78c-4b1d-ae36-ca99b75dcc66",
+                    "label": "ground_baked_tiles_66",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_cracks_1"
+                    },
+                    "x": 704,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "457f53a7-b84f-40ce-8e47-fcf755614039",
+                    "label": "ground_baked_tiles_67",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_3"
+                    },
+                    "x": 768,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "a1149b1f-516f-4c46-89d4-276da77442fe",
+                    "label": "ground_baked_tiles_68",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_2"
+                    },
+                    "x": 768,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "42f75cc1-b550-4ef6-91c0-28075000e466",
+                    "label": "ground_baked_tiles_69",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_8"
+                    },
+                    "x": 768,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "88d2ed68-791c-42b2-845d-085dd4faa0f8",
+                    "label": "ground_baked_tiles_70",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_8"
+                    },
+                    "x": 832,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "eb01a6a9-6226-4eca-a724-6dc1f6646025",
+                    "label": "ground_baked_tiles_71",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_4"
+                    },
+                    "x": 832,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "f27a3a3d-dba7-44ec-89ce-a73a083acaf3",
+                    "label": "ground_baked_tiles_72",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_11"
+                    },
+                    "x": 832,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "369ffb21-7be7-4b00-a00b-3b01b694d620",
+                    "label": "ground_baked_tiles_73",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_pebbles_2"
+                    },
+                    "x": 896,
+                    "y": 456,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "fd2be4f3-75de-4ad3-b8db-7ec4c2491796",
+                    "label": "ground_baked_tiles_74",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_11"
+                    },
+                    "x": 896,
+                    "y": 520,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "dc22f4a9-0a48-411e-b1de-134b015eccb9",
+                    "label": "ground_baked_tiles_75",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_plain_3"
+                    },
+                    "x": 896,
+                    "y": 584,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "5af525ec-35de-41e9-b979-a54873330002",
+                    "label": "ground_baked_tiles_76",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_2"
+                    },
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "17ef63f6-5ca8-49fa-9ffe-2ee5f7009366",
+                    "label": "ground_baked_tiles_77",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_5"
+                    },
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "9ea59daf-b843-4655-85f4-4f2b575377cb",
+                    "label": "ground_baked_tiles_78",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_1"
+                    },
+                    "x": 64,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "d173a949-0eb8-4a05-b4ed-34636c5f8617",
+                    "label": "ground_baked_tiles_79",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_3"
+                    },
+                    "x": 64,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "4c73c60d-70be-47f0-b1e3-9c983d88baab",
+                    "label": "ground_baked_tiles_80",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_5"
+                    },
+                    "x": 128,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "b146299d-43c7-4ebc-bfa6-c1c4c4d8528b",
+                    "label": "ground_baked_tiles_81",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_6"
+                    },
+                    "x": 128,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "124c89a6-8a86-43f8-857f-6e58da794a25",
+                    "label": "ground_baked_tiles_82",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_4"
+                    },
+                    "x": 192,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "cfb32ba8-8f5a-4dc0-86bc-184578096fee",
+                    "label": "ground_baked_tiles_83",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_2"
+                    },
+                    "x": 192,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "dcb5ead0-4c37-4346-80de-81f8d020611a",
+                    "label": "ground_baked_tiles_84",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_6"
+                    },
+                    "x": 256,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "6da0c27e-f720-434f-a859-38420ace1874",
+                    "label": "ground_baked_tiles_85",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_4"
+                    },
+                    "x": 256,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "f7dfa6ff-c7bc-4372-83fc-c09e0385c179",
+                    "label": "ground_baked_tiles_86",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_3"
+                    },
+                    "x": 320,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "9151f459-c589-4517-9bc0-85209a8677ad",
+                    "label": "ground_baked_tiles_87",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_1"
+                    },
+                    "x": 320,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "865e4a60-45d7-4c28-935b-fa28052599af",
+                    "label": "ground_baked_tiles_88",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_2"
+                    },
+                    "x": 384,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "449e4799-f8b0-44f8-abd2-61b85460e673",
+                    "label": "ground_baked_tiles_89",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_4"
+                    },
+                    "x": 384,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "14a1d19b-0cc9-4459-a114-efeff32ae551",
+                    "label": "ground_baked_tiles_90",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_5"
+                    },
+                    "x": 448,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "a7d80e96-570b-47a4-8f45-1b0bbd2513bd",
+                    "label": "ground_baked_tiles_91",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_6"
+                    },
+                    "x": 448,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "2def052d-eb5e-4a73-806d-005dc0b4f912",
+                    "label": "ground_baked_tiles_92",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_6"
+                    },
+                    "x": 512,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "0095ba9a-592a-4fc2-9249-71e8cb06342a",
+                    "label": "ground_baked_tiles_93",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_1"
+                    },
+                    "x": 512,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "7a062f12-189e-429e-966d-6c5858bfac87",
+                    "label": "ground_baked_tiles_94",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_3"
+                    },
+                    "x": 576,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "09288819-aa69-40a8-9bc6-8655fdec37e3",
+                    "label": "ground_baked_tiles_95",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_5"
+                    },
+                    "x": 576,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "eb193187-6de3-4cab-b578-b1c63a3da34a",
+                    "label": "ground_baked_tiles_96",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_4"
+                    },
+                    "x": 640,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "6e840678-efbb-40f6-9e9f-99612292148a",
+                    "label": "ground_baked_tiles_97",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_2"
+                    },
+                    "x": 640,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "47a4600e-1105-49a7-b3b0-3f8f49a77f94",
+                    "label": "ground_baked_tiles_98",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_1"
+                    },
+                    "x": 704,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "dac45280-97e0-4d23-9292-4c3776f4cd51",
+                    "label": "ground_baked_tiles_99",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_3"
+                    },
+                    "x": 704,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "c8e9d838-8ea2-4652-9fb6-8a3c76268ce1",
+                    "label": "ground_baked_tiles_100",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_2"
+                    },
+                    "x": 768,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "578e4be9-7085-47ae-89ec-bee71eea87a0",
+                    "label": "ground_baked_tiles_101",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_1"
+                    },
+                    "x": 768,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "26e409e9-1a48-49c2-bdd6-79f0ce5c30ab",
+                    "label": "ground_baked_tiles_102",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_5"
+                    },
+                    "x": 832,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "2ba5c533-d226-4e39-9084-dcc40e905dd9",
+                    "label": "ground_baked_tiles_103",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_2"
+                    },
+                    "x": 832,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "9bf82655-ec0a-406c-8f93-68f7798467a2",
+                    "label": "ground_baked_tiles_104",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_sand_to_mud_3"
+                    },
+                    "x": 896,
+                    "y": 344,
+                    "originX": 0,
+                    "originY": 0
+                },
+                {
+                    "type": "Image",
+                    "id": "d039eb7b-f405-499f-be37-096150fc249c",
+                    "label": "ground_baked_tiles_105",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "drywash_mud_to_sand_5"
+                    },
+                    "x": 896,
+                    "y": 424,
+                    "originX": 0,
+                    "originY": 0
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "dfe69dc2-ca7f-43a8-a19a-e91d54d300e8",
+            "label": "scatter_puddles",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "9d91d693-e465-4cd4-8d83-25ee787cfd93",
+                    "label": "scatter_puddles_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_puddle_01"
+                    },
+                    "x": 96,
+                    "y": 412,
+                    "alpha": 0.55
+                },
+                {
+                    "type": "Image",
+                    "id": "76441696-7a91-4a46-82e4-05b83874e397",
+                    "label": "scatter_puddles_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_puddle_02"
+                    },
+                    "x": 640,
+                    "y": 384,
+                    "alpha": 0.55
+                },
+                {
+                    "type": "Image",
+                    "id": "42c2655a-b252-4410-bd68-203c13844f3d",
+                    "label": "scatter_puddles_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_puddle_03"
+                    },
+                    "x": 806,
+                    "y": 418,
+                    "alpha": 0.55
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "ed86a8b5-44a0-4134-9c1a-d66df47a6387",
+            "label": "scatter_twigs",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "9ba4bf2a-0025-4e8f-986b-8658cb210906",
+                    "label": "scatter_twigs_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_twig_02"
+                    },
+                    "x": 668,
+                    "y": 308
+                },
+                {
+                    "type": "Image",
+                    "id": "15a63e34-aa7c-424f-a4c3-acdda8bd8058",
+                    "label": "scatter_twigs_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_twig_01"
+                    },
+                    "x": 523,
+                    "y": 546
+                },
+                {
+                    "type": "Image",
+                    "id": "a6b43397-de3a-42ad-b327-9d2946ec8f47",
+                    "label": "scatter_twigs_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_twig_06"
+                    },
+                    "x": 256,
+                    "y": 567
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "fd5c7088-3e15-4cf6-b78b-a268632a3d95",
+            "label": "scatter_gravel",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "1e7c031e-af11-4d43-8eec-f149516c5afc",
+                    "label": "scatter_gravel_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_gravel_03"
+                    },
+                    "x": 348,
+                    "y": 546
+                },
+                {
+                    "type": "Image",
+                    "id": "09dfcfc2-a652-49f5-aa3e-9d06471ef041",
+                    "label": "scatter_gravel_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_gravel_01"
+                    },
+                    "x": 64,
+                    "y": 549
+                },
+                {
+                    "type": "Image",
+                    "id": "785d2643-3a0f-4a7c-bb0f-0c492ea4bdbc",
+                    "label": "scatter_gravel_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_gravel_03"
+                    },
+                    "x": 268,
+                    "y": 551
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "160a8508-f387-4db4-912a-2ba3f02ac4be",
+            "label": "scatter_pebbles",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "6a07fa73-6586-43f0-900f-0a31c4dff2b7",
+                    "label": "scatter_pebbles_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_cluster_01"
+                    },
+                    "x": 742,
+                    "y": 371
+                },
+                {
+                    "type": "Image",
+                    "id": "852cc0f8-b93b-4bc7-b921-936ee9528d96",
+                    "label": "scatter_pebbles_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_cluster_02"
+                    },
+                    "x": 202,
+                    "y": 375
+                },
+                {
+                    "type": "Image",
+                    "id": "7e530015-5f64-48d2-ba5e-baba35375df3",
+                    "label": "scatter_pebbles_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_cluster_03"
+                    },
+                    "x": 54,
+                    "y": 378
+                },
+                {
+                    "type": "Image",
+                    "id": "a336957a-c955-49da-83ec-c19932f5dd8c",
+                    "label": "scatter_pebbles_4",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_cluster_04"
+                    },
+                    "x": 707,
+                    "y": 422
+                },
+                {
+                    "type": "Image",
+                    "id": "7a9065c7-ff7c-489f-939e-ed9207b7dcad",
+                    "label": "scatter_pebbles_5",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_cluster_02"
+                    },
+                    "x": 200,
+                    "y": 423
+                },
+                {
+                    "type": "Image",
+                    "id": "284952e0-28b8-4f54-83fa-1cdebc9ff80f",
+                    "label": "scatter_pebbles_6",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_16"
+                    },
+                    "x": 813,
+                    "y": 424
+                },
+                {
+                    "type": "Image",
+                    "id": "f8835a19-4820-40f3-90b7-c07bad69156e",
+                    "label": "scatter_pebbles_7",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_16"
+                    },
+                    "x": 643,
+                    "y": 429
+                },
+                {
+                    "type": "Image",
+                    "id": "4eebf68a-696a-450d-aca4-98557a553314",
+                    "label": "scatter_pebbles_8",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_pebble_02"
+                    },
+                    "x": 272,
+                    "y": 430
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "487389be-3046-4371-8ae9-72e3f91250ef",
+            "label": "scatter_clump",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "53c1bdb9-72ac-49ea-b7cc-80cb7a2dabc7",
+                    "label": "scatter_clump_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_clump_02"
+                    },
+                    "x": 859,
+                    "y": 372
+                },
+                {
+                    "type": "Image",
+                    "id": "36771b4f-09db-47c3-bc03-d60346520fc3",
+                    "label": "scatter_clump_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_clump_02"
+                    },
+                    "x": 810,
+                    "y": 376
+                },
+                {
+                    "type": "Image",
+                    "id": "9736bee2-d77e-4eae-9aaa-26100f232a02",
+                    "label": "scatter_clump_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_clump_03"
+                    },
+                    "x": 866,
+                    "y": 426
+                },
+                {
+                    "type": "Image",
+                    "id": "2ac2105f-50cb-4db2-b32e-fa755afe8d6e",
+                    "label": "scatter_clump_4",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_clump_02"
+                    },
+                    "x": 55,
+                    "y": 431
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "032eef83-aae9-42fa-89a9-0630ac3d0b8a",
+            "label": "plants_saguaro",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "2489fd04-0a3e-4143-9263-6acfb8d9e262",
+                    "label": "plants_saguaro_1",
+                    "texture": {
+                        "key": "act1.plants.saguaro"
+                    },
+                    "x": 60,
+                    "y": 322,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "9b38a432-c936-43b6-95c2-a52f4a88dea0",
+                    "label": "plants_saguaro_2",
+                    "texture": {
+                        "key": "act1.plants.saguaro"
+                    },
+                    "x": 820,
+                    "y": 338,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "b232cca8-16c3-4975-b626-9c96f530e21f",
+            "label": "plants_desert_shrub",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "2113f9e4-275a-4b93-9f41-a495e611b866",
+                    "label": "plants_desert_shrub_1",
+                    "texture": {
+                        "key": "act1.plants.desert_shrub"
+                    },
+                    "x": 850,
+                    "y": 212,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "8ed62cd0-b811-454f-9112-c9d3ce694520",
+                    "label": "plants_desert_shrub_2",
+                    "texture": {
+                        "key": "act1.plants.desert_shrub"
+                    },
+                    "x": 140,
+                    "y": 230,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "0dc32027-1909-4c1c-904c-9663dd9f84d3",
+            "label": "signs",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "26c4a41b-d73d-4d19-9cad-b8f4d7b83620",
+                    "label": "signs_1",
+                    "texture": {
+                        "key": "act1.props.monsoon_warning_sign"
+                    },
+                    "x": 60,
+                    "y": 260,
+                    "scaleX": 2,
+                    "scaleY": 2,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "734fd457-6833-4592-8e12-fa07265170ee",
+            "label": "trail_lock_marker",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "24c9dede-d5eb-433a-8204-bfa49a721092",
+                    "label": "trail_lock_marker_1",
+                    "texture": {
+                        "key": "act1.props.trail_lock_marker"
+                    },
+                    "x": 870,
+                    "y": 472,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1,
+                    "alpha": 0.85
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "90bba1b2-4903-4037-98d0-8eb8a1dc6cf0",
+            "label": "living_basin",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "c1082c83-e725-4557-a197-069008c5c22f",
+                    "label": "living_basin_1",
+                    "texture": {
+                        "key": "act1.props.living_basin"
+                    },
+                    "x": 450,
+                    "y": 400
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "4516473f-897d-4767-994b-22ac923eec8c",
+            "label": "plants_brittlebush",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "04ac1b81-3b48-41f2-84c2-7f1e66209cb3",
+                    "label": "plants_brittlebush_1",
+                    "texture": {
+                        "key": "act1.plants.desert_shrub"
+                    },
+                    "x": 315,
+                    "y": 296,
+                    "scaleX": 0.5,
+                    "scaleY": 0.5,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "585ba80f-57a4-4bf1-b5fa-a8ad5a90a5ee",
+            "label": "plants_prickly_pear",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "2c4bf04b-be02-4373-8292-4f263a270fc9",
+                    "label": "plants_prickly_pear_1",
+                    "texture": {
+                        "key": "ecology.plant.prickly_pear"
+                    },
+                    "x": 871,
+                    "y": 300,
+                    "scaleX": 0.25,
+                    "scaleY": 0.25,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "e66fbed6-cb8f-49f8-bdbb-bd3f2722ca68",
+                    "label": "plants_prickly_pear_2",
+                    "texture": {
+                        "key": "ecology.plant.prickly_pear"
+                    },
+                    "x": 605,
+                    "y": 314,
+                    "scaleX": 0.25,
+                    "scaleY": 0.25,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "3146e09a-e34e-4b97-8613-686a243b990a",
+            "label": "plants_creosote",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "2106c95b-63eb-4576-852a-6f477bf79cfb",
+                    "label": "plants_creosote_1",
+                    "texture": {
+                        "key": "ecology.plant.creosote"
+                    },
+                    "x": 751,
+                    "y": 315,
+                    "scaleX": 0.25,
+                    "scaleY": 0.25,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "12ce81cc-2324-420a-a814-4381e561083c",
+            "label": "mr_chen",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "f02004ce-2131-489c-91b0-4105f238f5a9",
+                    "label": "mr_chen_1",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "npc_mr_chen_idle"
+                    },
+                    "x": 200,
+                    "y": 322,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 0.98
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "7bf4774b-a612-4101-91d0-56482715796b",
+            "label": "zuzu",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "1de8bb5b-1df8-4731-a91b-e48a22074be5",
+                    "label": "zuzu_spawn",
+                    "texture": {
+                        "key": "zuzu_atlas",
+                        "frame": "zuzu_idle_down"
+                    },
+                    "x": 100,
+                    "y": 480,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "f589d092-a877-4992-a0a1-853d25d8df74",
+            "label": "rocks",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "70480ad7-d13a-4e96-991c-7b631aa44c8d",
+                    "label": "rocks_1",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_stone_03"
+                    },
+                    "x": 878,
+                    "y": 532,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "9dff7d8a-a7bd-476e-94cf-7a86fad17a25",
+                    "label": "rocks_2",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_stone_08"
+                    },
+                    "x": 620,
+                    "y": 553,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "13e728ab-9db2-4acd-b5a9-55740f7bf61e",
+                    "label": "rocks_3",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_stone_03"
+                    },
+                    "x": 811,
+                    "y": 555,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "a1540087-65f4-427c-a3d7-39c0028e5871",
+                    "label": "rocks_4",
+                    "texture": {
+                        "key": "drywash_atlas",
+                        "frame": "dw_stone_06"
+                    },
+                    "x": 753,
+                    "y": 557,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "0a14d993-d33f-45b0-bb60-edf71f117cfa",
+            "label": "plants_barrel_cactus",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "dd7d6507-6c48-41ab-b819-7a81ad7e69c5",
+                    "label": "plants_barrel_cactus_1",
+                    "texture": {
+                        "key": "ecology.plant.barrel_cactus"
+                    },
+                    "x": 156,
+                    "y": 560,
+                    "scaleX": 0.25,
+                    "scaleY": 0.25,
+                    "originY": 1
+                }
+            ]
+        }
+    ],
+    "plainObjects": [],
+    "meta": {
+        "app": "Phaser Editor - Scene Editor",
+        "url": "https://phaser.io/editor",
+        "contentType": "phasereditor2d.core.scene.SceneContentType",
+        "version": 5
+    }
+}

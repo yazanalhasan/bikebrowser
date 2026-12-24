@@ -1,0 +1,568 @@
+{
+    "id": "20363a27-29a8-4947-a33a-53cfb3522bad",
+    "sceneType": "SCENE",
+    "settings": {
+        "compilerInsertSpaces": true,
+        "compilerTabSize": 2,
+        "exportClass": true,
+        "autoImport": true,
+        "importFileExtension": true,
+        "preloadPackFiles": [],
+        "createMethodName": "editorCreate",
+        "sceneKey": "TrainingStreet",
+        "borderWidth": 1000,
+        "borderHeight": 700
+    },
+    "displayList": [
+        {
+            "type": "Layer",
+            "id": "d0ff9ee7-e87d-4ab4-a67d-082f01058e58",
+            "label": "ground_grass",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "bc18f0ae-c453-4833-9722-ad732fdf915e",
+                    "label": "ground_grass_1",
+                    "texture": {
+                        "key": "act1.grounds.lakeedge_grass"
+                    },
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 700
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "76b6c6a0-fde0-4f0e-afd3-3d8dd9995d8a",
+            "label": "ground_road",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "87d5aba2-cb8c-481d-97cc-e7658f07cee4",
+                    "label": "ground_road_1",
+                    "texture": {
+                        "key": "act1.grounds.streetblock_road"
+                    },
+                    "y": 290,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 120
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "8018036c-86f2-4012-bc6e-dbf7a5e46348",
+            "label": "ground_sidewalk",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "f08fb87c-5aa8-468c-b48c-a4b7c41565e5",
+                    "label": "ground_sidewalk_1",
+                    "texture": {
+                        "key": "act1.grounds.streetblock_sidewalk"
+                    },
+                    "y": 270,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 20
+                },
+                {
+                    "type": "TileSprite",
+                    "id": "80f29914-1985-43f4-97cb-922932342957",
+                    "label": "ground_sidewalk_2",
+                    "texture": {
+                        "key": "act1.grounds.streetblock_sidewalk"
+                    },
+                    "y": 410,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 20
+                },
+                {
+                    "type": "TileSprite",
+                    "id": "b2c59cb7-cd27-446b-b1e9-4c920feafaac",
+                    "label": "ground_sidewalk_3",
+                    "texture": {
+                        "key": "act1.grounds.streetblock_sidewalk"
+                    },
+                    "x": 100,
+                    "y": 254,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 60,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "89ab8f82-753c-48be-a760-eb046afcbba0",
+            "label": "houses",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "b566b12d-bdf6-44e3-9daf-23b58112e838",
+                    "label": "houses_1",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "house_zuzu"
+                    },
+                    "x": 130,
+                    "y": 240,
+                    "scaleX": 1.13,
+                    "scaleY": 2,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "43292cc4-3b93-4735-abfe-d4f9b8c07f21",
+                    "label": "houses_2",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "house_ramirez"
+                    },
+                    "x": 550,
+                    "y": 240,
+                    "scaleX": 1.13,
+                    "scaleY": 2,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "047e8d2f-1cef-4485-98cf-ad5c3250d4fa",
+                    "label": "houses_3",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "building_workshop"
+                    },
+                    "x": 850,
+                    "y": 235,
+                    "scaleY": 1.83,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "3f0f60ed-7cac-45d5-a62c-974e311c1010",
+                    "label": "houses_4",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "house_ramirez"
+                    },
+                    "x": 350,
+                    "y": 600,
+                    "scaleY": 1.71,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "d367ccfe-1aec-44aa-b8e8-64973923f794",
+                    "label": "houses_5",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "house_zuzu"
+                    },
+                    "x": 700,
+                    "y": 600,
+                    "scaleY": 1.71,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "89502eda-c6a5-416e-a615-2f568adb5a83",
+            "label": "bike_gps",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "6b8600dd-7150-44c9-897f-f51216b90ec8",
+                    "label": "bike_gps_1",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "prop_bike_gps"
+                    },
+                    "x": 510,
+                    "y": 560,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "1887f3f0-ca12-48e5-8187-8fbc8af3f084",
+            "label": "scorching_pavement",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "45e4b8ef-cdcb-4c6a-b63c-d6d45faa4f27",
+                    "label": "scorching_pavement_1",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "prop_scorching_pavement"
+                    },
+                    "x": 650,
+                    "y": 400
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "571fa5fe-b61f-4db8-83be-a13dc7b980a8",
+            "label": "plants_cottonwood",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "441c30d6-964a-4fec-8207-874394f2e665",
+                    "label": "plants_cottonwood_1",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 70,
+                    "y": 144,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "8fb91cf6-862a-4952-b403-3785d8c0acf0",
+                    "label": "plants_cottonwood_2",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 260,
+                    "y": 164,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "f891a128-033f-4342-b28f-4406f2fcb458",
+                    "label": "plants_cottonwood_3",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 400,
+                    "y": 164,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "39bc2799-3dfd-417c-8100-6d677d8f2c0f",
+                    "label": "plants_cottonwood_4",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 700,
+                    "y": 164,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "2b745a80-2d5b-41a1-b920-167febc530fe",
+                    "label": "plants_cottonwood_5",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 935,
+                    "y": 224,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "0272926e-7c6a-4bfd-ba30-b028feeb47ae",
+                    "label": "plants_cottonwood_6",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 80,
+                    "y": 569,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "78a37428-a280-4bca-95b0-28bb26d0c071",
+                    "label": "plants_cottonwood_7",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 900,
+                    "y": 569,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "06c904ce-9f53-4cbc-985c-a94a420d9529",
+                    "label": "plants_cottonwood_8",
+                    "texture": {
+                        "key": "act1.plants.cottonwood"
+                    },
+                    "x": 240,
+                    "y": 674,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "691536f5-979b-4d7b-8e25-4dc0c44d4431",
+            "label": "parked_bikes",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "a9391818-e51c-4888-9608-c6517deec813",
+                    "label": "parked_bikes_1",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "prop_flat_tire_bike"
+                    },
+                    "x": 400,
+                    "y": 268,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "1ca85fa4-d475-40b2-adfa-f37f37003239",
+                    "label": "parked_bikes_2",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "prop_mr_chen_bike"
+                    },
+                    "x": 250,
+                    "y": 555,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "f480150e-3a52-4dd7-adae-fbb739401d4c",
+            "label": "mailbox",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "8149bc26-7167-4545-853b-3ee0c7151257",
+                    "label": "mailbox_1",
+                    "texture": {
+                        "key": "act1.props.mailbox"
+                    },
+                    "x": 190,
+                    "y": 292,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "8768f747-b4c3-4cd2-b0f1-1f6ed1eb1aba",
+                    "label": "mailbox_2",
+                    "texture": {
+                        "key": "act1.props.mailbox"
+                    },
+                    "x": 665,
+                    "y": 292,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "37fe40df-7a33-4f92-903b-af754f81faad",
+            "label": "fire_hydrant",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "563354fa-d7f8-415d-84a3-26f6fc9dc32b",
+                    "label": "fire_hydrant_1",
+                    "texture": {
+                        "key": "act1.props.fire_hydrant"
+                    },
+                    "x": 250,
+                    "y": 285,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "c2655b65-104a-42b3-b6d6-9c7a1758533e",
+            "label": "zuzu",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "94a71d73-95ac-4ffb-b1e3-d568ccd733ff",
+                    "label": "zuzu_spawn",
+                    "texture": {
+                        "key": "zuzu_atlas",
+                        "frame": "zuzu_idle_down"
+                    },
+                    "x": 400,
+                    "y": 300,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "a4d0a761-2345-4af2-988e-36733564a102",
+            "label": "lina",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "f2f8dcab-edd4-49af-af7b-cefbad63302a",
+                    "label": "lina_1",
+                    "texture": {
+                        "key": "char.lina_idle",
+                        "frame": 4
+                    },
+                    "x": 348.3599853515625,
+                    "y": 321.6600036621094,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 0.95
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "53680e19-e828-4378-b571-392674abfce2",
+            "label": "mrs_ramirez",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "72d30289-4369-46e1-aa5a-4fe65093e5b4",
+                    "label": "mrs_ramirez_1",
+                    "texture": {
+                        "key": "char.ramirez_idle",
+                        "frame": 0
+                    },
+                    "x": 550,
+                    "y": 332,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 0.95
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "fbb405ee-6664-4cca-b918-51495c8ef958",
+            "label": "mr_chen",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "463e8ac7-ff65-4d2c-a0e3-f65e63366917",
+                    "label": "mr_chen_1",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "npc_mr_chen_idle"
+                    },
+                    "x": 313,
+                    "y": 424,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 0.98
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "628edeae-231a-45f8-9305-8a9b217b3ba0",
+            "label": "mariam",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "4a0f310f-f68c-4546-896a-1259349b95ce",
+                    "label": "mariam_1",
+                    "texture": {
+                        "key": "char.mariam_idle",
+                        "frame": 0
+                    },
+                    "x": 700,
+                    "y": 492,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 0.95
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "666cdd80-b976-4749-826e-7a516f463cdc",
+            "label": "shadows",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "fedba916-c033-4010-aa1e-7160116321e4",
+                    "label": "shadows_1",
+                    "texture": {
+                        "key": "shadow_soft_small"
+                    },
+                    "x": 49,
+                    "y": 318,
+                    "scaleX": 0.47,
+                    "scaleY": 0.36,
+                    "alpha": 0.24
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "2132162d-9a7c-4828-bad3-27c068e9ac9b",
+            "label": "signs",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "5d1dde2f-04c3-4f4f-8cbf-ad0582cb864b",
+                    "label": "signs_1",
+                    "texture": {
+                        "key": "act1.props.street_sign_blank"
+                    },
+                    "x": 300,
+                    "y": 343,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "299ec84e-a830-40b8-a12b-91f46257417f",
+                    "label": "signs_2",
+                    "texture": {
+                        "key": "neighborhood_atlas",
+                        "frame": "sign_garage_left"
+                    },
+                    "x": 49,
+                    "y": 306,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        }
+    ],
+    "plainObjects": [],
+    "meta": {
+        "app": "Phaser Editor - Scene Editor",
+        "url": "https://phaser.io/editor",
+        "contentType": "phasereditor2d.core.scene.SceneContentType",
+        "version": 5
+    }
+}

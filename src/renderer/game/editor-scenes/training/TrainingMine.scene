@@ -1,0 +1,490 @@
+{
+    "id": "ec361a15-12b6-4d95-98bc-27ee1f02a38a",
+    "sceneType": "SCENE",
+    "settings": {
+        "compilerInsertSpaces": true,
+        "compilerTabSize": 2,
+        "exportClass": true,
+        "autoImport": true,
+        "importFileExtension": true,
+        "preloadPackFiles": [],
+        "createMethodName": "editorCreate",
+        "sceneKey": "TrainingMine",
+        "borderWidth": 1000,
+        "borderHeight": 900
+    },
+    "displayList": [
+        {
+            "type": "Layer",
+            "id": "6231bfd2-5810-403e-b12e-5a3c8c4dddfd",
+            "label": "ground_desert_ground",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "57f279df-3cbe-4aef-be0b-f5dd42788273",
+                    "label": "ground_desert_ground_1",
+                    "texture": {
+                        "key": "ecology.terrain.desert_ground"
+                    },
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 240
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "4385e919-359d-4b64-a5a9-394742fe4f16",
+            "label": "walls",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "a2e64f35-0df1-41e3-8e06-50a8d1c17446",
+                    "label": "walls_1",
+                    "texture": {
+                        "key": "act1.grounds.coppermine_wall_backdrop"
+                    },
+                    "y": 240,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 120
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "3b042417-a2f4-486d-bfeb-c746621b0825",
+            "label": "ground_floor",
+            "list": [
+                {
+                    "type": "TileSprite",
+                    "id": "79428dcb-ebe2-48eb-9bc6-746d9a9af0d4",
+                    "label": "ground_floor_1",
+                    "texture": {
+                        "key": "act1.grounds.coppermine_floor"
+                    },
+                    "y": 300,
+                    "originX": 0,
+                    "originY": 0,
+                    "width": 1000,
+                    "height": 600
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "6010a1b8-f0f0-48fb-9dae-f83024b5a7dd",
+            "label": "fx_sparkle",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "eb1d68bd-a01f-4f07-8321-65bbacf7113e",
+                    "label": "fx_sparkle_1",
+                    "texture": {
+                        "key": "act1.fx.sparkle"
+                    },
+                    "x": 180,
+                    "y": 468,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "alpha": 0.59
+                },
+                {
+                    "type": "Image",
+                    "id": "94b2d9b1-9e48-4ec9-8f67-162b76e644d7",
+                    "label": "fx_sparkle_2",
+                    "texture": {
+                        "key": "act1.fx.sparkle"
+                    },
+                    "x": 720,
+                    "y": 518,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "alpha": 0.59
+                },
+                {
+                    "type": "Image",
+                    "id": "ee72eeb1-9348-458e-a1fa-c8be8c6a70e4",
+                    "label": "fx_sparkle_3",
+                    "texture": {
+                        "key": "act1.fx.sparkle"
+                    },
+                    "x": 400,
+                    "y": 698,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "alpha": 0.59
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "8652380d-5119-4536-860e-7a766ee1de2b",
+            "label": "lamps_lanterns",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "1d46b03c-b29a-4188-8133-4590fc237729",
+                    "label": "lamps_lanterns_1",
+                    "texture": {
+                        "key": "act1.props.lantern"
+                    },
+                    "x": 200,
+                    "y": 392,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "fc0d6b61-5afa-44b0-ac7b-f908840af14a",
+                    "label": "lamps_lanterns_2",
+                    "texture": {
+                        "key": "act1.props.lantern"
+                    },
+                    "x": 500,
+                    "y": 392,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "f187cbda-2a9a-4c09-876c-9ddffa8421d8",
+                    "label": "lamps_lanterns_3",
+                    "texture": {
+                        "key": "act1.props.lantern"
+                    },
+                    "x": 800,
+                    "y": 392,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "f0a89c56-d18c-4a96-bf15-583bf2aec906",
+                    "label": "lamps_lanterns_4",
+                    "texture": {
+                        "key": "act1.props.lantern"
+                    },
+                    "x": 300,
+                    "y": 592,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "ceb1ac0f-263a-4ef1-8b7f-25cc88d9aaf1",
+                    "label": "lamps_lanterns_5",
+                    "texture": {
+                        "key": "act1.props.lantern"
+                    },
+                    "x": 650,
+                    "y": 592,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "20bfff15-3d2b-49a0-84aa-720cf08e0d90",
+            "label": "slot_light_sources",
+            "list": [
+                {
+                    "type": "Container",
+                    "id": "6e4810a7-20db-4d09-ab97-d9a320f1c4e1",
+                    "label": "light_slot_1",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -24,
+                    "hitArea.y": -24,
+                    "hitArea.width": 48,
+                    "hitArea.height": 48,
+                    "x": 200,
+                    "y": 362
+                },
+                {
+                    "type": "Container",
+                    "id": "492754fd-fb24-427d-a05c-a2b0785d4182",
+                    "label": "light_slot_2",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -24,
+                    "hitArea.y": -24,
+                    "hitArea.width": 48,
+                    "hitArea.height": 48,
+                    "x": 500,
+                    "y": 362
+                },
+                {
+                    "type": "Container",
+                    "id": "9f97703e-d410-4c3c-a739-68af5097481c",
+                    "label": "light_slot_3",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -24,
+                    "hitArea.y": -24,
+                    "hitArea.width": 48,
+                    "hitArea.height": 48,
+                    "x": 800,
+                    "y": 362
+                },
+                {
+                    "type": "Container",
+                    "id": "385ff704-39f7-4ec8-88a0-02168916b241",
+                    "label": "light_slot_4",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -24,
+                    "hitArea.y": -24,
+                    "hitArea.width": 48,
+                    "hitArea.height": 48,
+                    "x": 300,
+                    "y": 562
+                },
+                {
+                    "type": "Container",
+                    "id": "ca3fcd2e-4655-4e07-a81d-b30d0d462dd8",
+                    "label": "light_slot_5",
+                    "hitArea.shape": "RECTANGLE",
+                    "hitArea.x": -24,
+                    "hitArea.y": -24,
+                    "hitArea.width": 48,
+                    "hitArea.height": 48,
+                    "x": 650,
+                    "y": 562
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "7b6ce665-974f-4478-a9b6-45a2e8106f3d",
+            "label": "mine_cart",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "eba460af-9da6-4b1a-a87e-d9c1456d56fc",
+                    "label": "mine_cart_1",
+                    "texture": {
+                        "key": "act1.props.mine_cart"
+                    },
+                    "x": 600,
+                    "y": 400,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "9fc5972c-c90d-4061-9882-c7a8acad04b7",
+            "label": "items_surface_copper",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "cbc72927-9fd0-4a95-ae48-7c303aa57f1d",
+                    "label": "items_surface_copper_1",
+                    "texture": {
+                        "key": "act1.items.surface_copper"
+                    },
+                    "x": 180,
+                    "y": 470
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "be4ee7ee-e6a8-451f-97db-d76a4639a433",
+            "label": "items_deep_copper_ore",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "e6aa92db-d05e-4829-b97e-61312b5549ed",
+                    "label": "items_deep_copper_ore_1",
+                    "texture": {
+                        "key": "act1.items.deep_copper_ore"
+                    },
+                    "x": 720,
+                    "y": 520
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "9f498bf5-cecd-4856-862d-b48b784a595c",
+            "label": "items_wire_spool",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "f8538540-7873-41b6-9cf7-c8c092797187",
+                    "label": "items_wire_spool_1",
+                    "texture": {
+                        "key": "act1.items.wire_spool"
+                    },
+                    "x": 400,
+                    "y": 700
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "255e66d3-ba90-4c41-a933-4a705fcabddb",
+            "label": "station_markers_conductivity",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "531904f5-347b-4309-963f-3f72ed6329bf",
+                    "label": "station_markers_conductivity_1",
+                    "texture": {
+                        "key": "act1.challenges.conductivity"
+                    },
+                    "x": 150,
+                    "y": 550
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "6892da15-1dbf-4d9a-8b4f-1dd9fa43da3d",
+            "label": "station_markers_load_weight",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "169dbf2b-3b79-4573-be53-a4cb1d50242b",
+                    "label": "station_markers_load_weight_1",
+                    "texture": {
+                        "key": "act1.challenges.load_weight"
+                    },
+                    "x": 700,
+                    "y": 650
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "fdc494c0-34ff-4fa2-ad59-911edc2bd9c7",
+            "label": "station_markers_depth_marker",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "7d44936a-74b5-460c-b39a-117ad2369461",
+                    "label": "station_markers_depth_marker_1",
+                    "texture": {
+                        "key": "act1.challenges.depth_marker"
+                    },
+                    "x": 450,
+                    "y": 820
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "b1b6bb92-22ad-4d2f-83b8-2ed75d0cc1f9",
+            "label": "zuzu",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "5831d8d1-1152-4192-a4b1-70a834edcc3f",
+                    "label": "zuzu_spawn",
+                    "texture": {
+                        "key": "zuzu_atlas",
+                        "frame": "zuzu_idle_down"
+                    },
+                    "x": 500,
+                    "y": 300,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "ae8ef541-452f-4d23-89b5-7ede30a5112a",
+            "label": "rock_boulder",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "76670565-72ae-47d9-a77f-b1009fe99094",
+                    "label": "rock_boulder_1",
+                    "texture": {
+                        "key": "act1.props.rock_boulder"
+                    },
+                    "x": 700,
+                    "y": 450,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "dddedae3-5759-4465-a6f5-0f33e5078626",
+                    "label": "rock_boulder_2",
+                    "texture": {
+                        "key": "act1.props.rock_boulder"
+                    },
+                    "x": 350,
+                    "y": 500,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "0e78344f-9bc0-44d3-9536-d080b7c76b5e",
+                    "label": "rock_boulder_3",
+                    "texture": {
+                        "key": "act1.props.rock_boulder"
+                    },
+                    "x": 200,
+                    "y": 680,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                },
+                {
+                    "type": "Image",
+                    "id": "35c255f5-847d-4587-a46c-617f9b0d4b83",
+                    "label": "rock_boulder_4",
+                    "texture": {
+                        "key": "act1.props.rock_boulder"
+                    },
+                    "x": 800,
+                    "y": 700,
+                    "scaleX": 0.75,
+                    "scaleY": 0.75,
+                    "originY": 1
+                }
+            ]
+        },
+        {
+            "type": "Layer",
+            "id": "527fd981-4628-4ac1-a7d3-6e0c6253df30",
+            "label": "old_miner_pete",
+            "list": [
+                {
+                    "type": "Image",
+                    "id": "5186d182-11be-48f8-8aed-ed45cb6b12de",
+                    "label": "old_miner_pete_1",
+                    "texture": {
+                        "key": "char.pete_idle",
+                        "frame": 0
+                    },
+                    "x": 500,
+                    "y": 522,
+                    "scaleX": 1.1,
+                    "scaleY": 1.1,
+                    "originY": 0.95
+                }
+            ]
+        }
+    ],
+    "plainObjects": [],
+    "meta": {
+        "app": "Phaser Editor - Scene Editor",
+        "url": "https://phaser.io/editor",
+        "contentType": "phasereditor2d.core.scene.SceneContentType",
+        "version": 5
+    }
+}
