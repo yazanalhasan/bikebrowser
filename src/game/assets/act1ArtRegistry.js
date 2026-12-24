@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":343};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":358};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -267,6 +267,21 @@ export const ACT1_ART = Object.freeze({
   "act1.ui.badge_exclaim": Object.freeze({ key: "act1.ui.badge_exclaim", path: "assets/game/act1/ui/badge_exclaim.png", anchor: "icon", width: 32, height: 32, slot: "ui_exclaim" }),
   "act1.ui.badge_question": Object.freeze({ key: "act1.ui.badge_question", path: "assets/game/act1/ui/badge_question.png", anchor: "icon", width: 32, height: 32, slot: "ui_question" }),
   "act1.ui.star": Object.freeze({ key: "act1.ui.star", path: "assets/game/act1/ui/star.png", anchor: "icon", width: 24, height: 24, slot: "ui_star" }),
+  "ebike.ebike_battery_pack": Object.freeze({ key: "ebike.ebike_battery_pack", path: "game/ebike/ebike_battery_pack.png", anchor: "icon", width: 62, height: 58, slot: "ebike_battery_pack" }),
+  "ebike.ebike_charger": Object.freeze({ key: "ebike.ebike_charger", path: "game/ebike/ebike_charger.png", anchor: "icon", width: 54, height: 56, slot: "ebike_charger" }),
+  "ebike.ebike_complete_side": Object.freeze({ key: "ebike.ebike_complete_side", path: "game/ebike/ebike_complete_side.png", anchor: "ground", width: 144, height: 82, slot: "ebike_complete_side" }),
+  "ebike.ebike_controller": Object.freeze({ key: "ebike.ebike_controller", path: "game/ebike/ebike_controller.png", anchor: "icon", width: 46, height: 33, slot: "ebike_controller" }),
+  "ebike.ebike_display": Object.freeze({ key: "ebike.ebike_display", path: "game/ebike/ebike_display.png", anchor: "icon", width: 37, height: 30, slot: "ebike_display" }),
+  "ebike.ebike_frame": Object.freeze({ key: "ebike.ebike_frame", path: "game/ebike/ebike_frame.png", anchor: "ground", width: 144, height: 77, slot: "ebike_frame" }),
+  "ebike.ebike_motor_hub": Object.freeze({ key: "ebike.ebike_motor_hub", path: "game/ebike/ebike_motor_hub.png", anchor: "icon", width: 59, height: 59, slot: "ebike_motor_hub" }),
+  "ebike.ebike_wiring_loom": Object.freeze({ key: "ebike.ebike_wiring_loom", path: "game/ebike/ebike_wiring_loom.png", anchor: "icon", width: 64, height: 41, slot: "ebike_wiring_loom" }),
+  "ebike.ebike_workbench_overlay": Object.freeze({ key: "ebike.ebike_workbench_overlay", path: "game/ebike/ebike_workbench_overlay.png", anchor: "ground", width: 92, height: 70, slot: "ebike_workbench_overlay" }),
+  "ebike.icon_battery_full": Object.freeze({ key: "ebike.icon_battery_full", path: "game/ebike/icon_battery_full.png", anchor: "icon", width: 32, height: 32, slot: "icon_battery_full" }),
+  "ebike.icon_battery_low": Object.freeze({ key: "ebike.icon_battery_low", path: "game/ebike/icon_battery_low.png", anchor: "icon", width: 32, height: 32, slot: "icon_battery_low" }),
+  "ebike.icon_battery_mid": Object.freeze({ key: "ebike.icon_battery_mid", path: "game/ebike/icon_battery_mid.png", anchor: "icon", width: 32, height: 32, slot: "icon_battery_mid" }),
+  "ebike.icon_charge": Object.freeze({ key: "ebike.icon_charge", path: "game/ebike/icon_charge.png", anchor: "icon", width: 32, height: 32, slot: "icon_charge" }),
+  "ebike.icon_motor_temp": Object.freeze({ key: "ebike.icon_motor_temp", path: "game/ebike/icon_motor_temp.png", anchor: "icon", width: 32, height: 32, slot: "icon_motor_temp" }),
+  "ebike.icon_range": Object.freeze({ key: "ebike.icon_range", path: "game/ebike/icon_range.png", anchor: "icon", width: 32, height: 32, slot: "icon_range" }),
   "ecology.animal.coyote": Object.freeze({ key: "ecology.animal.coyote", path: "assets/ecology/animals/coyote.png", anchor: "ground", width: 128, height: 128, slot: "ecology_coyote" }),
   "ecology.animal.elk": Object.freeze({ key: "ecology.animal.elk", path: "assets/ecology/animals/elk.png", anchor: "ground", width: 128, height: 128, slot: "ecology_elk" }),
   "ecology.animal.gila_monster": Object.freeze({ key: "ecology.animal.gila_monster", path: "assets/ecology/animals/gila_monster.png", anchor: "ground", width: 128, height: 128, slot: "ecology_gila_monster" }),
@@ -378,6 +393,15 @@ export const ART = Object.freeze({
   "drywash_ground": "act1.grounds.drywash_ground",
   "drywash_peaks": "act1.backdrop.drywash_peaks",
   "drywash_sky": "act1.backdrop.drywash_sky",
+  "ebike_battery_pack": "ebike.ebike_battery_pack",
+  "ebike_charger": "ebike.ebike_charger",
+  "ebike_complete_side": "ebike.ebike_complete_side",
+  "ebike_controller": "ebike.ebike_controller",
+  "ebike_display": "ebike.ebike_display",
+  "ebike_frame": "ebike.ebike_frame",
+  "ebike_motor_hub": "ebike.ebike_motor_hub",
+  "ebike_wiring_loom": "ebike.ebike_wiring_loom",
+  "ebike_workbench_overlay": "ebike.ebike_workbench_overlay",
   "ecology_agave": "ecology.plant.agave",
   "ecology_barrel_cactus": "ecology.plant.barrel_cactus",
   "ecology_coyote": "ecology.animal.coyote",
@@ -515,6 +539,12 @@ export const ART = Object.freeze({
   "hud_icon_toast_critical": "act1.icons.toast_critical",
   "hud_icon_toast_info": "act1.icons.toast_info",
   "hud_icon_toast_warning": "act1.icons.toast_warning",
+  "icon_battery_full": "ebike.icon_battery_full",
+  "icon_battery_low": "ebike.icon_battery_low",
+  "icon_battery_mid": "ebike.icon_battery_mid",
+  "icon_charge": "ebike.icon_charge",
+  "icon_motor_temp": "ebike.icon_motor_temp",
+  "icon_range": "ebike.icon_range",
   "jackrabbit": "act1.animals.jackrabbit",
   "javelina": "act1.animals.javelina",
   "lab_coupons": "act1.props.test_coupons",

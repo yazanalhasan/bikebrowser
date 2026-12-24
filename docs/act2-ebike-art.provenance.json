@@ -1,0 +1,445 @@
+[
+  {
+    "key": "ebike_frame",
+    "file": "public/game/ebike/ebike_frame.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 160,
+    "size": [
+      144,
+      77
+    ],
+    "sha256": "4daf9be3da638112cb959c66205c6a5e72c83dab361da20687325588006942f2",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "ebike_motor_hub",
+    "file": "public/game/ebike/ebike_motor_hub.png",
+    "kind": "prop",
+    "anchor": "icon",
+    "max_px": 64,
+    "size": [
+      59,
+      59
+    ],
+    "sha256": "5cc0b899f274b5190b1510d01c3b6e162f63a385a14d43f56a9fb4822307308b",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "ebike_battery_pack",
+    "file": "public/game/ebike/ebike_battery_pack.png",
+    "kind": "prop",
+    "anchor": "icon",
+    "max_px": 64,
+    "size": [
+      62,
+      58
+    ],
+    "sha256": "198efd3b925bcb223b205e4cfc6e2312d06c0a664df4a28f15740540babfd984",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": "lamps are lit green dots on the side, not four unlit lamps; strap loop at one end",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 22,
+    "prompt": "one long slim lithium battery pack for an electric bicycle, a solid rectangular block of dark blue-grey plastic with rounded corners, a black carry handle loop on top, a metal key lock and bright gold metal contact pins on one end, a thin strip of tiny green light dots along the side, plain featureless case, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, warm workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, handheld game console, phone, remote control, screen, buttons, d-pad, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": null,
+    "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+    "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "80529c1b86b3d8839f44ba07b68310b27ce8bb83f6756edc5eaeff2e70cf1eeb",
+    "raw_file": "ebike_battery_pack_22_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1
+  },
+  {
+    "key": "ebike_controller",
+    "file": "public/game/ebike/ebike_controller.png",
+    "kind": "prop",
+    "anchor": "icon",
+    "max_px": 48,
+    "size": [
+      46,
+      33
+    ],
+    "sha256": "ab3b72a287626e8a3c8f85306751ba22a70f95222397a2fadceb2cafca9b4aa9",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "ebike_charger",
+    "file": "public/game/ebike/ebike_charger.png",
+    "kind": "prop",
+    "anchor": "icon",
+    "max_px": 56,
+    "size": [
+      54,
+      56
+    ],
+    "sha256": "f003c2e7d222643e938fa09af74dac5d8611b916ce44a70a4cc8a96142224d66",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": "cable coiled below the box; one lamp window (blank)",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 43,
+    "prompt": "one battery charger brick, boxy charcoal grey plastic case with a green glowing status light, a coiled black cable ending in a round barrel plug, and a two-pin wall plug on the other cable, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, game console, buttons, d-pad, screen, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": null,
+    "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+    "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "42f7dd8791229a3a81d15f3574918b1686fbc6e154b1704a9ad1bd3aaf800cc8",
+    "raw_file": "ebike_charger_43_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1
+  },
+  {
+    "key": "ebike_display",
+    "file": "public/game/ebike/ebike_display.png",
+    "kind": "prop",
+    "anchor": "icon",
+    "max_px": 40,
+    "size": [
+      37,
+      30
+    ],
+    "sha256": "79a6075fcab38889ee69733ba8e4f32a6d7aa8c3ca1433bff5e7aebf7bcb1a0e",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "ebike_wiring_loom",
+    "file": "public/game/ebike/ebike_wiring_loom.png",
+    "kind": "prop",
+    "anchor": "icon",
+    "max_px": 64,
+    "size": [
+      64,
+      41
+    ],
+    "sha256": "5508dc449a7e21c742f26182e19bc23590ac1c24c5195e6f07675593ba01d49d",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": "coil is red and teal, not red and black",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 54,
+    "prompt": "one neat coiled bundle of insulated wires, red black blue yellow and green, wrapped with black tape, with small plastic plug connectors at both ends, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": null,
+    "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+    "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "bd83157dc97c5fef519a770bb0b818f7dfe8bca82ba73a0ac86255915aadc1a5",
+    "raw_file": "ebike_wiring_loom_54_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1
+  },
+  {
+    "key": "ebike_workbench_overlay",
+    "file": "public/game/ebike/ebike_workbench_overlay.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 192,
+    "size": [
+      92,
+      70
+    ],
+    "sha256": "193ff43a154948d46fdcfdef36b948d8d966ff1e1d1205b0e779e41d665ab8ff",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": "bench with tools, multimeter-style box and a parts row; no bike-stand clamp or pegboard rack",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 61,
+    "prompt": "a sturdy wooden workbench seen from the front, tidy top with a few hand tools, a screwdriver, pliers, a multimeter with two probes and a small parts tray, an empty clear space in the middle of the bench top, drawers underneath, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": null,
+    "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+    "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "49e4442db08d5bc7c70ffa2d760506b5acb9ec50d183a3fad556466173b80620",
+    "raw_file": "ebike_workbench_overlay_61_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.2
+  },
+  {
+    "key": "ebike_complete_side",
+    "file": "public/game/ebike/ebike_complete_side.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 192,
+    "size": [
+      144,
+      82
+    ],
+    "sha256": "4261612713c1c826ed386f01fdd144fbfb81dd0f6716d459db1f0cd9f360cc44",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": "battery on the down tube is the generated battery sprite; controller is a plain box on the seat tube",
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade",
+    "composites": {
+      "ebike_battery_pack": "198efd3b925bcb223b205e4cfc6e2312d06c0a664df4a28f15740540babfd984"
+    }
+  },
+  {
+    "key": "icon_battery_full",
+    "file": "public/game/ebike/icon_battery_full.png",
+    "kind": "icon",
+    "anchor": "icon",
+    "max_px": 32,
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "c9b17fd128d2b1ef33fb6ef01eb523009b56401c789df1e835555e60195189c0",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "icon_battery_mid",
+    "file": "public/game/ebike/icon_battery_mid.png",
+    "kind": "icon",
+    "anchor": "icon",
+    "max_px": 32,
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "943a0fc6e26fa419c6ec8b1eb142f0e9ad8166d502e5ac1020d021ee3046f98c",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "icon_battery_low",
+    "file": "public/game/ebike/icon_battery_low.png",
+    "kind": "icon",
+    "anchor": "icon",
+    "max_px": 32,
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "d867803c61b80450711d7b212b8ba60452dbc4cefed6caac9c6e816681bc6c57",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "icon_charge",
+    "file": "public/game/ebike/icon_charge.png",
+    "kind": "icon",
+    "anchor": "icon",
+    "max_px": 32,
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "49b0e7469d1514bbdcc155625e623a4cf6bafdd2d5fc3f7984fe758c34fe2d4a",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "icon_range",
+    "file": "public/game/ebike/icon_range.png",
+    "kind": "icon",
+    "anchor": "icon",
+    "max_px": 32,
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "8e6cd1c9c5bcdad0cd810d8ca1fb3e471781df2357e8839da16f72c6515089a6",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  },
+  {
+    "key": "icon_motor_temp",
+    "file": "public/game/ebike/icon_motor_temp.png",
+    "kind": "icon",
+    "anchor": "icon",
+    "max_px": 32,
+    "size": [
+      32,
+      32
+    ],
+    "sha256": "1d28f4efc3f9a10be70acc85074585de33ebcbd0932370a1e60065768798ff11",
+    "date": "2026-12-24",
+    "status": "reference",
+    "deviation_from_contract": null,
+    "origin": "authored",
+    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+  }
+]

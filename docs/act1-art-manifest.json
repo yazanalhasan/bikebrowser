@@ -9555,6 +9555,492 @@
         "score": 4,
         "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
       }
+    },
+    {
+      "slot": "ebike_frame",
+      "target_repo_path": "public/game/ebike/ebike_frame.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        144,
+        77
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "4daf9be3da638112cb959c66205c6a5e72c83dab361da20687325588006942f2",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "ebike_motor_hub",
+      "target_repo_path": "public/game/ebike/ebike_motor_hub.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        59,
+        59
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "5cc0b899f274b5190b1510d01c3b6e162f63a385a14d43f56a9fb4822307308b",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "ebike_battery_pack",
+      "target_repo_path": "public/game/ebike/ebike_battery_pack.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        62,
+        58
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "198efd3b925bcb223b205e4cfc6e2312d06c0a664df4a28f15740540babfd984",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: lamps are lit green dots on the side, not four unlit lamps; strap loop at one end"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+        "prompt": "one long slim lithium battery pack for an electric bicycle, a solid rectangular block of dark blue-grey plastic with rounded corners, a black carry handle loop on top, a metal key lock and bright gold metal contact pins on one end, a thin strip of tiny green light dots along the side, plain featureless case, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, warm workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, handheld game console, phone, remote control, screen, buttons, d-pad, ",
+        "seed": 22,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "init_image": null,
+        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "80529c1b86b3d8839f44ba07b68310b27ce8bb83f6756edc5eaeff2e70cf1eeb",
+        "date": "2026-12-24",
+        "gpu_index": 1,
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "ebike_controller",
+      "target_repo_path": "public/game/ebike/ebike_controller.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        46,
+        33
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "ab3b72a287626e8a3c8f85306751ba22a70f95222397a2fadceb2cafca9b4aa9",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "ebike_charger",
+      "target_repo_path": "public/game/ebike/ebike_charger.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        54,
+        56
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "f003c2e7d222643e938fa09af74dac5d8611b916ce44a70a4cc8a96142224d66",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: cable coiled below the box; one lamp window (blank)"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+        "prompt": "one battery charger brick, boxy charcoal grey plastic case with a green glowing status light, a coiled black cable ending in a round barrel plug, and a two-pin wall plug on the other cable, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, game console, buttons, d-pad, screen, ",
+        "seed": 43,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "init_image": null,
+        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "42f7dd8791229a3a81d15f3574918b1686fbc6e154b1704a9ad1bd3aaf800cc8",
+        "date": "2026-12-24",
+        "gpu_index": 1,
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "ebike_display",
+      "target_repo_path": "public/game/ebike/ebike_display.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        37,
+        30
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "79a6075fcab38889ee69733ba8e4f32a6d7aa8c3ca1433bff5e7aebf7bcb1a0e",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "ebike_wiring_loom",
+      "target_repo_path": "public/game/ebike/ebike_wiring_loom.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        64,
+        41
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "5508dc449a7e21c742f26182e19bc23590ac1c24c5195e6f07675593ba01d49d",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: coil is red and teal, not red and black"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+        "prompt": "one neat coiled bundle of insulated wires, red black blue yellow and green, wrapped with black tape, with small plastic plug connectors at both ends, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, ",
+        "seed": 54,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "init_image": null,
+        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "bd83157dc97c5fef519a770bb0b818f7dfe8bca82ba73a0ac86255915aadc1a5",
+        "date": "2026-12-24",
+        "gpu_index": 1,
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "ebike_workbench_overlay",
+      "target_repo_path": "public/game/ebike/ebike_workbench_overlay.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        92,
+        70
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "193ff43a154948d46fdcfdef36b948d8d966ff1e1d1205b0e779e41d665ab8ff",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: bench with tools, multimeter-style box and a parts row; no bike-stand clamp or pegboard rack"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+        "prompt": "a sturdy wooden workbench seen from the front, tidy top with a few hand tools, a screwdriver, pliers, a multimeter with two probes and a small parts tray, an empty clear space in the middle of the bench top, drawers underneath, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, ",
+        "seed": 61,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "init_image": null,
+        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "49e4442db08d5bc7c70ffa2d760506b5acb9ec50d183a3fad556466173b80620",
+        "date": "2026-12-24",
+        "gpu_index": 1,
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "ebike_complete_side",
+      "target_repo_path": "public/game/ebike/ebike_complete_side.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        144,
+        82
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "4261612713c1c826ed386f01fdd144fbfb81dd0f6716d459db1f0cd9f360cc44",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: battery on the down tube is the generated battery sprite; controller is a plain box on the seat tube"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_battery_full",
+      "target_repo_path": "public/game/ebike/icon_battery_full.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "c9b17fd128d2b1ef33fb6ef01eb523009b56401c789df1e835555e60195189c0",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_battery_mid",
+      "target_repo_path": "public/game/ebike/icon_battery_mid.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "943a0fc6e26fa419c6ec8b1eb142f0e9ad8166d502e5ac1020d021ee3046f98c",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_battery_low",
+      "target_repo_path": "public/game/ebike/icon_battery_low.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "d867803c61b80450711d7b212b8ba60452dbc4cefed6caac9c6e816681bc6c57",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_charge",
+      "target_repo_path": "public/game/ebike/icon_charge.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "49b0e7469d1514bbdcc155625e623a4cf6bafdd2d5fc3f7984fe758c34fe2d4a",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_range",
+      "target_repo_path": "public/game/ebike/icon_range.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "8e6cd1c9c5bcdad0cd810d8ca1fb3e471781df2357e8839da16f72c6515089a6",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_motor_temp",
+      "target_repo_path": "public/game/ebike/icon_motor_temp.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "1d28f4efc3f9a10be70acc85074585de33ebcbd0932370a1e60065768798ff11",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
     }
   ]
 }
