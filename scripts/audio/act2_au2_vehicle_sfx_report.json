@@ -1,0 +1,72 @@
+[
+ {
+  "key": "vehicle_select",
+  "action": "select",
+  "file": "vehicle/vehicle_select",
+  "kind": "sfx",
+  "seconds": 0.19,
+  "lufs": -16.32,
+  "mp3_lufs": -16.4,
+  "true_peak_dbtp": -3.1,
+  "mp3_true_peak_dbtp": -3.7,
+  "ogg_bytes": 4652,
+  "mp3_bytes": 3178,
+  "what": "tactile workbench tap-click when a part or option is picked on the vehicle planner"
+ },
+ {
+  "key": "vehicle_attach",
+  "action": "attach",
+  "file": "vehicle/vehicle_attach",
+  "kind": "sfx",
+  "seconds": 0.67,
+  "lufs": -16.13,
+  "mp3_lufs": -16.46,
+  "true_peak_dbtp": -2.6,
+  "mp3_true_peak_dbtp": -3.3,
+  "ogg_bytes": 7241,
+  "mp3_bytes": 8821,
+  "what": "mechanical ratchet/wrench clicks tightening a bolt, then a soft seating thunk"
+ },
+ {
+  "key": "vehicle_test",
+  "action": "test",
+  "file": "vehicle/vehicle_test",
+  "kind": "sfx",
+  "seconds": 1.25,
+  "lufs": -15.97,
+  "mp3_lufs": -16.43,
+  "true_peak_dbtp": -4.0,
+  "mp3_true_peak_dbtp": -4.5,
+  "ogg_bytes": 9726,
+  "mp3_bytes": 15717,
+  "what": "smooth diagnostic bench-test sweep: soft motor whir rising and settling, with reading ticks"
+ },
+ {
+  "key": "vehicle_pass",
+  "action": "pass",
+  "file": "vehicle/vehicle_pass",
+  "kind": "sfx",
+  "seconds": 1.4,
+  "lufs": -15.98,
+  "mp3_lufs": -16.45,
+  "true_peak_dbtp": -2.3,
+  "mp3_true_peak_dbtp": -2.8,
+  "ogg_bytes": 8896,
+  "mp3_bytes": 17598,
+  "what": "joyful warm ascending pass chime when the vehicle build passes its check"
+ },
+ {
+  "key": "vehicle_retry",
+  "action": "retry",
+  "file": "vehicle/vehicle_retry",
+  "kind": "sfx",
+  "seconds": 0.71,
+  "lufs": -16.08,
+  "mp3_lufs": -16.45,
+  "true_peak_dbtp": -4.1,
+  "mp3_true_peak_dbtp": -4.6,
+  "ogg_bytes": 5693,
+  "mp3_bytes": 9448,
+  "what": "gentle friendly two-note \"try again\" nudge after a check that did not pass"
+ }
+]
