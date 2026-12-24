@@ -452,7 +452,6 @@ export function simulateTrial(design, plan) {
         sagV = current * spec.packRohm;
       }
 
-      const pWireW = current * current * wireRun;
       const pPackLossW = current * current * spec.packRohm;
       const pCtrlLossW = current * current * r.controller.ronOhm + 0.01 * current * voc;
       const pMotorLossW = motorEl > 0 ? Math.max(0, motorEl - motorMech) : 0;

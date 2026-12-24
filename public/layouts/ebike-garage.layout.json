@@ -5,7 +5,7 @@
   "objects": {
     "bench":          { "x": 640, "y": 472, "w": 190, "h": 84 },
     "bench_collision":{ "x": 640, "y": 466, "w": 190, "h": 52 },
-    "bench_label":    { "x": 640, "y": 380 },
+    "bench_label":    { "x": 640, "y": 364 },
     "interact_ebike": { "x": 522, "y": 478 },
     "bike_stand":     { "x": 640, "y": 476 }
   }
