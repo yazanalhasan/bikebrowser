@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import QUESTS from '../src/renderer/game/data/quests.js';
 import { getQuestSummary } from '../src/renderer/game/ui/gameHud.js';
@@ -12,8 +13,8 @@ import {
 } from '../src/renderer/game/systems/companionSystem.js';
 import * as questDialog from '../src/renderer/game/systems/questDialog.js';
 
-const ROOT = new URL('..', import.meta.url).pathname;
-const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const read = (rel) => readFileSync(join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 
 test('Issue 1: Barrel Cactus foraging explains carefully and allows retry instead of daily lock', async () => {
   const forageMod = await import('../src/renderer/game/systems/forageDecision.js');

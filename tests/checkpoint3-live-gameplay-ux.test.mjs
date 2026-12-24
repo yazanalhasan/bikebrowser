@@ -9,7 +9,7 @@ import { startQuest, advanceQuest } from '../src/renderer/game/systems/questSyst
 import { PROP_CAPTION_OFFSET, PROP_PROMPT_OFFSET } from '../src/renderer/game/systems/labelLayout.js';
 
 const ROOT = process.cwd();
-const readSrc = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const readSrc = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 
 test('1. Top-left Back button navigates safely in-game and never calls bare navigate(-1)', async () => {
   const mod = await import('../src/renderer/game/systems/backNavigation.js');

@@ -13,7 +13,7 @@ import {
 } from '../src/renderer/game/systems/companionSystem.js';
 
 const root = new URL('../', import.meta.url);
-const readSrc = (rel) => readFileSync(new URL(rel, root), 'utf8');
+const readSrc = (rel) => readFileSync(new URL(rel, root), 'utf8').replace(/\r\n/g, '\n');
 
 // ── Must-fix 1: Bridge Step 6/17 Copper Ore immediate step sync ───────────────
 

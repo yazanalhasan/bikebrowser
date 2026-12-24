@@ -24,7 +24,7 @@ test('1. Deck ride alignment seats bike tires ON the wooden bridge deck and trac
   assert.ok(spec.rideSurfaceY >= spec.deckTopY && spec.rideSurfaceY <= spec.deckBottomY,
     'rideSurfaceY must sit inside the wooden deck band');
 
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(dryWash, /export function computeBridgeRideRigY/, 'computeBridgeRideRigY helper must exist');
   assert.match(dryWash, /bike\.y = rigBaseY \+ dip \* maxNear/, 'bike must ride down into local plank sag');
 
@@ -35,7 +35,7 @@ test('1. Deck ride alignment seats bike tires ON the wooden bridge deck and trac
 });
 
 test('2. Living Basin purple oobleck mud is hidden during Bridge Quest and only shown for the_living_fluid', () => {
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(dryWash, /export function shouldShowLivingBasin/);
   assert.match(dryWash, /if \(shouldShowLivingBasin\(state\)\) \{\s*this\._renderLivingBasin\(\);/);
 
@@ -50,7 +50,7 @@ test('2. Living Basin purple oobleck mud is hidden during Bridge Quest and only 
 });
 
 test('3. Far Trail lock is hidden when bridgeBuilt is true and cleared dynamically on completion', () => {
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(dryWash, /export function shouldShowLockedTrail/);
   assert.match(dryWash, /if \(shouldShowLockedTrail\(state\)\) \{\s*this\._renderLockedTrail\(width, height\);/);
   assert.match(dryWash, /this\._clearLockedTrail\(\);/);
@@ -91,7 +91,7 @@ test('4. Steel and copper blueprints fail load test with encouraging retry while
   assert.match(retryMsg, /Good thing we tested it/i);
   assert.match(retryMsg, /lighter material/i);
 
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(dryWash, /_resetBridgeAfterCollapse\(\)/);
   assert.match(dryWash, /selectBridgeMaterial\(/);
 });
@@ -100,7 +100,7 @@ test('5. Build banner and Mr. Chen prompt use "Tap each outline to lay a plank"'
   const bp = await import('../src/renderer/game/data/blueprints/bridgeBlueprint.js');
   assert.equal(bp.BRIDGE_BUILD_PROMPT, 'Tap each outline to lay a plank');
 
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(dryWash, /message:\s*BRIDGE_BUILD_PROMPT/);
   assert.match(dryWash, /BRIDGE_BUILD_PROMPT\} across the wash/);
   assert.doesNotMatch(dryWash, /Click each ghost beam/);
@@ -110,7 +110,7 @@ test('6. Heat alert suppressed during payoff ride, phone readout stays unclipped
   const bp = await import('../src/renderer/game/data/blueprints/bridgeBlueprint.js');
   assert.equal(bp.BRIDGE_MESQUITE_BLUEPRINT.completion.dialogPlacement, 'top');
 
-  const mcpSrc = fs.readFileSync(path.join(ROOT, 'src/renderer/game/systems/MCPSystem.js'), 'utf8');
+  const mcpSrc = fs.readFileSync(path.join(ROOT, 'src/renderer/game/systems/MCPSystem.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(mcpSrc, /export function shouldSuppressHeatAlert/);
   assert.match(mcpSrc, /!shouldSuppressHeatAlert\(this\.scene\)/);
 
@@ -121,7 +121,7 @@ test('6. Heat alert suppressed during payoff ride, phone readout stays unclipped
   assert.equal(shouldSuppressHeatAlert({ registry: { get: (k) => k === 'bridgePayoffActive' } }), true);
   assert.equal(shouldSuppressHeatAlert({ _bridgeRideActive: false, registry: { get: () => false } }), false);
 
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const posMatch = dryWash.match(/export function computeReadoutScreenPos\(\{ camWidth, camHeight, rightRailPx = 64 \} = \{\}\)\s*\{[\s\S]*?\n\}/);
   assert.ok(posMatch, 'computeReadoutScreenPos helper must exist');
   const computeReadoutScreenPos = new Function('opts', posMatch[0].replace(/^export function computeReadoutScreenPos\([^)]*\)\s*\{/, 'const { camWidth, camHeight, rightRailPx = 64 } = opts || {};').replace(/\}$/, ''));
@@ -130,12 +130,12 @@ test('6. Heat alert suppressed during payoff ride, phone readout stays unclipped
   assert.ok(phonePos.x - phonePos.wrapWidth / 2 >= 16, 'phone readout must not clip left edge');
   assert.ok(phonePos.x + phonePos.wrapWidth / 2 <= 390 - 64, 'phone readout must not overlap right HUD rail');
 
-  const gcSrc = fs.readFileSync(path.join(ROOT, 'src/renderer/game/GameContainer.jsx'), 'utf8');
+  const gcSrc = fs.readFileSync(path.join(ROOT, 'src/renderer/game/GameContainer.jsx'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(gcSrc, /dialog\.placement === 'top' \? 'bottom-0 sm:top-14 sm:bottom-auto' : 'bottom-0'/);
 });
 
 test('7. Load-test failure branch actually invokes _failLoadTest', () => {
-  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const start = dryWash.indexOf('  _onAllPlaced(scene, system) {');
   const end = dryWash.indexOf('  _frameBridgeForBuild() {');
   assert.ok(start > 0 && end > start, 'locate _onAllPlaced body');
@@ -153,7 +153,7 @@ function loadHelper(src, name, prelude = '') {
 }
 
 test('8. Narrow-viewport material selector sits below the phone HUD stack and left of the right rail', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(src, /hudStackBottom: this\._measureHudStackBottom\(\)/);
   assert.doesNotMatch(src, /const y = cam\.width < 640 \? 118 : 88;/);
   const fn = loadHelper(src, 'computeMaterialPickerLayout');
@@ -178,7 +178,7 @@ test('8. Narrow-viewport material selector sits below the phone HUD stack and le
 test('9. Narrow-viewport completion camera frames the finished bridge, not the far bank', async () => {
   const bp = await import('../src/renderer/game/data/blueprints/bridgeBlueprint.js');
   const spec = bp.BRIDGE_DECK_SPEC;
-  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const mid = (spec.spanX0 + spec.spanX1) / 2;
   const fn = loadHelper(src, 'computeCompletionCameraFrame',
     'const BRIDGE_DECK_SPEC = { spanX0: ' + spec.spanX0 + ', spanX1: ' + spec.spanX1 + ' };');
@@ -202,7 +202,7 @@ test('9. Narrow-viewport completion camera frames the finished bridge, not the f
 });
 
 test('10. Heat alerts stay suppressed through the whole bridge build and retry phase', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const mount = src.slice(src.indexOf('  _mountConstruction(materialId) {'), src.indexOf('  selectBridgeMaterial(materialId) {'));
   assert.match(mount, /this\.registry\.set\('bridgePayoffActive', true\);/, 'build phase start must suppress heat');
   const fail = src.slice(src.indexOf('  _failLoadTest(scene, bike, planks, result, resolve) {'), src.indexOf('  _resetBridgeAfterCollapse() {'));
@@ -210,7 +210,7 @@ test('10. Heat alerts stay suppressed through the whole bridge build and retry p
 });
 
 test('11. Collapse reset clears placed planks, saved slots, and remounts fresh outlines', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const m = src.match(/\n  _resetBridgeAfterCollapse\(\) \{[\s\S]*?\n  \}\n/);
   assert.ok(m, '_resetBridgeAfterCollapse must exist');
   const fail = src.slice(src.indexOf('  _failLoadTest(scene, bike, planks, result, resolve) {'), src.indexOf('  _resetBridgeAfterCollapse() {'));
