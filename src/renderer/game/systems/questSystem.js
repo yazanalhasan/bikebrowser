@@ -257,10 +257,28 @@ export function advanceQuest(state, choiceIndex) {
 function finishQuest(state, quest) {
   const existingJournal = Array.isArray(state.journal) ? state.journal : [];
   const completeLine = `Quest complete: ${quest.title}`;
-  if ((state.completedQuests || []).includes(quest.id) || existingJournal.includes(completeLine)) {
+  const completedQuests = Array.isArray(state.completedQuests) ? state.completedQuests : [];
+  if (completedQuests.includes(quest.id)) {
+    // Already recorded as completed: never pay or log the completion twice.
     return {
       state: stampAct1({
         ...state,
+        activeQuest: null,
+      }),
+      ok: true,
+      message: 'Quest complete!',
+    };
+  }
+
+  if (existingJournal.includes(completeLine)) {
+    // Old save: the journal already says "Quest complete" but the quest was
+    // never recorded in completedQuests. Record it now (so unlocks and
+    // follow-on quests see it) without logging or paying the completion
+    // a second time.
+    return {
+      state: stampAct1({
+        ...state,
+        completedQuests: [...completedQuests, quest.id],
         activeQuest: null,
       }),
       ok: true,
