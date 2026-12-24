@@ -37,6 +37,9 @@ import {
 import { mountLayoutFlora, mountLayoutFauna } from '../systems/foragingScenery.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
+import {
+  hudReservedRects, HUD_RAIL_PX, computeRightPlayableInset,
+} from '../ui/safeZones.js';
 
 const SCENE_KEY = 'DesertEdgeScene';
 
@@ -163,6 +166,55 @@ export default class DesertEdgeScene extends LocalSceneBase {
       .setPosition(x - 56, y)
       .setDepth(21);
     return gfx;
+  }
+
+  _fitLocalCamera() {
+    super._fitLocalCamera();
+    this._syncRightPlayableBound();
+  }
+
+  update(time, delta) {
+    super.update(time, delta);
+    // Re-sync once if the React HUD mounted after initial camera fit.
+    this._syncRightPlayableBound();
+  }
+
+  /**
+   * Keep Zuzu from walking behind the right-hand HUD icon rail on tablet
+   * and phone viewports (no east exit exists in DesertEdgeScene).
+   */
+  _syncRightPlayableBound() {
+    const cam = this.cameras?.main;
+    if (!cam || !this.physics?.world) return;
+    const world = this.getWorldSize();
+    const rects = hudReservedRects(cam.width, cam.height, this.game?.canvas);
+    const rightRailRects = rects.filter(
+      (r) => r.x >= cam.width - 100 && r.y < cam.height - 120 && r.name !== 'heading',
+    );
+    const rightRailLeft = rightRailRects.length > 0
+      ? Math.min(...rightRailRects.map((r) => r.x))
+      : cam.width - HUD_RAIL_PX;
+    const inset = computeRightPlayableInset({
+      worldWidth: world.width,
+      camWidth: cam.width,
+      camZoom: cam.zoom || 1,
+      rightRailLeft,
+      margin: 6,
+    });
+    const boundW = Math.max(700, world.width - inset);
+    if (this._rightPlayableBoundW !== boundW) {
+      this._rightPlayableBoundW = boundW;
+      this.physics.world.setBounds(0, 0, boundW, world.height);
+    }
+    const sprite = this.player?.sprite;
+    if (sprite?.body) {
+      const halfW = (sprite.displayWidth || 36) / 2;
+      const maxX = boundW - halfW;
+      if (sprite.x > maxX) {
+        sprite.x = maxX;
+        sprite.body.reset(maxX, sprite.y);
+      }
+    }
   }
 }
 

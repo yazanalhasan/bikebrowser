@@ -682,6 +682,14 @@
    "purple_edge_before": 15,
    "purple_edge_after": 0,
    "alpha_sha256_16": "4189a59f6dd03334"
+  },
+  {
+   "file": "public/assets/game/act1/showcase/bike_on_stand.png",
+   "kind": "deliberate",
+   "note": "Zuzu's bike (Garage Showcase): the spokes STAY PURPLE (owner decision)",
+   "purple_edge_before": 1066,
+   "purple_edge_after": 1066,
+   "alpha_sha256_16": "8facebd695635110"
   }
  ]
 }

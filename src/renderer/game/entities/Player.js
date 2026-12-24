@@ -10,7 +10,7 @@
 
 import Phaser from 'phaser';
 import { createZuzu } from '../../../game/characters/createZuzu.js';
-import { CHARACTER_PIXEL_SCALE } from '../../../game/art/artConfig.js';
+import { CHARACTER_PIXEL_SCALE, INTEGER_ZOOM } from '../../../game/art/artConfig.js';
 import {
   feetOffset, nameTagOffset, PLAYER_LABEL_DEPTH,
 } from '../systems/labelLayout.js';
@@ -29,6 +29,9 @@ const IDLE_LERP = 0.15;        // how fast limbs return to rest (0–1)
 const DUST_INTERVAL = 260;     // ms between dust puffs
 
 
+
+/** Milliseconds between footstep sounds while walking. */
+const FOOTSTEP_MS = 330;
 
 export default class Player {
   /**
@@ -483,9 +486,32 @@ export default class Player {
     // ── Foot-contact dust ──
     if (isMoving) this._emitDust();
 
+    // ── Footsteps ──
+    // One soft step about three times a second while he walks, each a
+    // little different. The first lands as he sets off, not a beat late.
+    if (isMoving) {
+      this._stepClock = (this._stepClock ?? FOOTSTEP_MS) + dt;
+      if (this._stepClock >= FOOTSTEP_MS) {
+        this._stepClock = 0;
+        this.scene.registry?.get?.('audioManager')?.playSfx?.('footstep', { vary: true });
+      }
+    } else {
+      this._stepClock = FOOTSTEP_MS;
+    }
+
     // ── Position sync ──
-    // Container (visual) follows physics sprite, with walk bob applied
-    this.container.setPosition(this.sprite.x, this.sprite.y + this._limbOffsets.bob);
+    // Container (visual) follows physics sprite, with walk bob applied.
+    //
+    // On whole pixels. Zuzu is drawn at 1.1, so which art pixels land on
+    // which screen pixels depends on where he stands: at x = 400.25 and
+    // x = 400.5 he is two different drawings (448 and 983 pixels of him
+    // changed, measured 2026-11-29), and walking flickers between them.
+    // On whole positions he is the same drawing every frame. Phaser 4's
+    // `vertexRoundMode: 'full'` was tried first and still changed him at
+    // every half pixel. The hitbox keeps its exact position.
+    const drawX = INTEGER_ZOOM ? Math.round(this.sprite.x) : this.sprite.x;
+    const drawY = this.sprite.y + this._limbOffsets.bob;
+    this.container.setPosition(drawX, INTEGER_ZOOM ? Math.round(drawY) : drawY);
     this.label.setPosition(this.sprite.x, this.sprite.y + this._labelOffset);
 
     // Shadow stays flat on ground under character

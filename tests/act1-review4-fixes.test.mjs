@@ -76,7 +76,9 @@ test('MUST4a: Zuzu stays on screen at both walls on a phone', () => {
 });
 
 test('MUST4a: a landscape screen is unchanged', () => {
-  const fit = localCameraFit({ camWidth: 1280, camHeight: 720, ...STREET });
+  // The fill-the-width fit (INTEGER_ZOOM off); the whole-number fit is
+  // pinned in tests/integer-zoom.test.mjs.
+  const fit = localCameraFit({ camWidth: 1280, camHeight: 720, ...STREET, integerZoom: false });
   assert.equal(fit.fillsWidth, true);
   assert.equal(cameraModeFor(fit), 'follow', 'still follows vertically');
 });

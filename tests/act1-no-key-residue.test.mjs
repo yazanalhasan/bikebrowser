@@ -242,7 +242,11 @@ const isDarkKey = (r, g, b) => g <= 12 && r >= 40 && b >= 40 && Math.abs(r - b) 
 // read as "the residue": tests/act1-purple-edge.test.mjs is the measure a
 // person would recognise. 13 until the purple-edge cleaning took it to 7.
 const DARK_FRINGE_PIN = 7;
-const SPOKES = 'public/assets/game/act1/props/zuzu_bike.png';
+const SPOKES = new Set([
+  'public/assets/game/act1/props/zuzu_bike.png',
+  'public/assets/game/act1/showcase/bike_on_stand.png',
+  'public/assets/game/act1/showcase/rear_wheel_spin.png',
+]);
 /** Key-hue edge pixels inside the atlas frames named *bike*: the spokes. */
 const ATLAS_BIKE_SPOKES = { 'neighborhood.png': 413, 'zuzu.png': 5 };
 const CLEANED = ['public/assets/game/act1/props/mine_cart.png'];
@@ -307,7 +311,7 @@ test('dark key residue across the art only goes down', () => {
   const files = [
     ...pngFiles('public/assets/game/atlases/'),
     ...pngFiles('public/assets/game/act1/'),
-  ].filter((rel) => !BACKDROP.test(rel) && rel !== SPOKES);
+  ].filter((rel) => !BACKDROP.test(rel) && !SPOKES.has(rel));
   let total = 0;
   const worst = [];
   for (const rel of files) {

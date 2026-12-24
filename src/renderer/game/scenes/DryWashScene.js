@@ -208,6 +208,10 @@ export default class DryWashScene extends LocalSceneBase {
       const top = wash.y - wash.half_height - STRIP_H / 2;
       const area = { x: 0, y: top, w: width, h: height - top };
       const baked = bakeDryWash(this, area, { atlas: DRYWASH_ATLAS, depth: 0 });
+      // Past the sides and the bottom of the world the same ground
+      // carries on, mirrored (a wide window at a whole-number zoom sees
+      // out there).
+      if (baked) this.addMirrorApron(baked);
       if (!baked) {
         // The atlas is not loaded: fall back to the old bank texture
         // rather than leaving a hole in the world.
@@ -559,7 +563,11 @@ export default class DryWashScene extends LocalSceneBase {
       fontSize: '10px', fontFamily: 'sans-serif',
       color: '#4a3520', fontStyle: 'bold',
       stroke: '#fef3c7', strokeThickness: 2,
-    }).setOrigin(0.5).setDepth(3).setAlpha(0.9);
+      // On the sign layer, so it steps out from under the HUD like every
+      // other sign (systems/hudDodge.js). At depth 3 nothing moved it:
+      // on a phone held sideways, at a whole-number zoom, it sat 45%
+      // under the notebook button.
+    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH).setAlpha(0.9);
   }
 
   // ── Phase routing ──────────────────────────────────────────────────

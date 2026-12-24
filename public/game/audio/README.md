@@ -18,9 +18,18 @@ audio/
 ## Supported Formats
 
 - **Preferred:** `.ogg` (Vorbis) — smallest size, broad support
-- **Fallback:** `.mp3` — used if `.ogg` missing
+- **Fallback:** `.mp3` — used if `.ogg` cannot be played (Safari)
 
-The `AudioManager` tries `.ogg` first, then `.mp3`.
+The `AudioManager` tries `.ogg` first, then `.mp3`. Ship both for every effect, ambient loop and stinger.
+
+## Rules (sound brief v2, approved 29 Nov 2026)
+
+- **Every file must be in `AUDIO_CREDITS.md`** with its source, licence and URL. `tests/audio-files-present.test.mjs` fails if a manifest key has no file, a file is empty, or a file is not credited.
+- **Sources:** CC0 only (Kenney packs, Freesound clips marked CC0), or an original made with free tools. No paid or hosted generators.
+- **Loudness:** effects -14 LUFS, ambient and stingers -16 LUFS, true peak no higher than -1 dBTP. One-shots under 2 seconds.
+- **Style:** warm, playful, gentle; never harsh or startling; no vocals. An error sound is a soft "try again", never a buzzer.
+- The effects, ambient loops and two stingers are built by `python scripts/audio/build_act1_sfx.py --kenney <folder>`; then `node scripts/audio/write_audio_credits.mjs` rewrites the credits.
+- Music is not part of that script. Changing music needs the owner's approval.
 
 ## Adding a New Sound
 

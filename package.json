@@ -68,7 +68,7 @@
     "express": "^4.21.2",
     "lucide-react": "^0.561.0",
     "pdfjs-dist": "5.4.394",
-    "phaser": "^3.90.0",
+    "phaser": "4.2.1",
     "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

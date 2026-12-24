@@ -219,6 +219,35 @@ export function hudReservedRects(camWidth, camHeight, canvas = null) {
 export const HUD_RAIL_PX = 56;
 
 /**
+ * Compute how many world pixels to reserve on the right edge of a local scene
+ * so the player sprite cannot walk behind the right-hand HUD icon rail.
+ *
+ * Pure helper (no Phaser or DOM required) so scenes and unit tests share one
+ * exact formula across desktop, tablet, and phone viewports.
+ *
+ * @param {{ worldWidth: number, camWidth: number, camZoom: number, rightRailLeft?: number, margin?: number }} params
+ * @returns {number} world pixels to inset from worldWidth (>= 0)
+ */
+export function computeRightPlayableInset({
+  worldWidth,
+  camWidth,
+  camZoom = 1,
+  rightRailLeft = camWidth - HUD_RAIL_PX,
+  margin = 6,
+}) {
+  if (!worldWidth || !camWidth || !camZoom || camZoom <= 0) return 0;
+  const scaledWorldW = worldWidth * camZoom;
+  // When the room fits horizontally it is centered; when it overflows, the
+  // camera clamps at the right world edge so worldWidth lands at camWidth.
+  const worldRightScreenX = scaledWorldW <= camWidth
+    ? (camWidth + scaledWorldW) / 2
+    : camWidth;
+  const overlapScreenPx = worldRightScreenX - (rightRailLeft - margin);
+  if (overlapScreenPx <= 0) return 0;
+  return Math.ceil(overlapScreenPx / camZoom);
+}
+
+/**
  * Check whether a point is inside the gameplay-safe area.
  * @param {number} x
  * @param {number} y

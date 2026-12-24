@@ -83,6 +83,8 @@ export const DRYWASH_LAYERS = [
  * @param {{scrollFactorX:number, scrollFactorY?:number, depth:number, y:number}} opts
  * @returns {Phaser.GameObjects.Image|null}
  */
+const NEAREST_FILTER = 1;
+
 export function addParallaxLayer(scene, slot, opts) {
   // ART maps a slot to its TEXTURE KEY as a string ("drywash_sky" ->
   // "act1.backdrop.drywash_sky"). Reading `.key` off a string gives
@@ -96,7 +98,10 @@ export function addParallaxLayer(scene, slot, opts) {
     .setOrigin(0, 0)
     .setScrollFactor(opts.scrollFactorX, opts.scrollFactorY ?? 1)
     .setDepth(opts.depth);
-  img.texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  // FilterMode.NEAREST by value (1 in Phaser 3 and 4). This module has no
+  // Phaser import, and Phaser 4 no longer leaves a global of that name: the
+  // line used to read it from the global and crashed the Dry Wash on entry.
+  img.texture.setFilter(NEAREST_FILTER);
   img.setName(`parallax:${slot}`);
   return img;
 }

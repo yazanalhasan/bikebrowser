@@ -47,15 +47,29 @@ export function dodgeHud(scene) {
   }
 }
 
-/** A label, or the labels inside a container. */
+/** A label, an atomic sign container, or the labels inside a container. */
 function collect(obj) {
+  if (obj.type === 'Container' && obj.getData?.('hudDodgeGroup')) return [obj];
   if (obj.type === 'Text' || obj.type === 'BitmapText') return [obj];
   if (obj.type === 'Container') return (obj.list || []).flatMap(collect);
   return [];
 }
 
+function boundsOf(obj) {
+  if (obj.type === 'Container' && obj.width > 0 && obj.height > 0) {
+    return {
+      x: obj.x - obj.width / 2,
+      y: obj.y - obj.height / 2,
+      width: obj.width,
+      height: obj.height,
+    };
+  }
+  return obj.getBounds();
+}
+
 function nudge(text, cam, ox, rects) {
-  if (!text.visible || !text.displayWidth) return;
+  const hasSize = text.type === 'Container' ? (text.width > 0 && text.height > 0) : Boolean(text.displayWidth);
+  if (!text.visible || !hasSize) return;
 
   // Work in deltas, not absolute positions. A label inside a container
   // ("Ramirez House" is) carries a LOCAL x, so computing a world
@@ -72,7 +86,7 @@ function nudge(text, cam, ox, rects) {
   const home = homeOf(text, 'x', 'hudHomeX', 'hudLastX');
   const homeY = homeOf(text, 'y', 'hudHomeY', 'hudLastY');
 
-  const b = text.getBounds();
+  const b = boundsOf(text);
   const sfx = text.scrollFactorX ?? 1;
   const sfy = text.scrollFactorY ?? 1;
   const oy = cam.height / 2;

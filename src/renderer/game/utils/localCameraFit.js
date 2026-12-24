@@ -28,6 +28,8 @@
  *             fillsWidth: boolean }}
  */
 
+import { INTEGER_ZOOM } from '../../../game/art/artConfig.js';
+
 /**
  * Upper bound on zoom. Only bites on very large displays — a 4K window would
  * otherwise blow an 800px room up past 4x. When it bites, the room is centred
@@ -60,8 +62,19 @@ export function isPortrait(camWidth, camHeight) {
   return Math.max(1, camWidth) / Math.max(1, camHeight) <= PORTRAIT_ASPECT;
 }
 
+/**
+ * The largest whole zoom at or below `zoom`, and never below 1.
+ *
+ * Below 1 there is no whole zoom to pick, and 1 is the drawn size: the
+ * camera then follows instead of shrinking the room.
+ */
+export function wholeZoom(zoom) {
+  return Math.max(1, Math.floor(zoom + 1e-9));
+}
+
 export function localCameraFit({
   camWidth, camHeight, worldWidth, worldHeight, mode = 'cover',
+  integerZoom = INTEGER_ZOOM,
 }) {
   const width = Math.max(1, camWidth);
   const height = Math.max(1, camHeight);
@@ -85,6 +98,15 @@ export function localCameraFit({
   let zoom;
   if (mode === 'contain') {
     zoom = Math.min(Math.min(widthZoom, height / worldH), MAX_FIT_ZOOM);
+    // A rig has to be all on screen, so below 1 it keeps the exact fit (a
+    // phone shows the bench at 0.78). From 1 up it snaps down to a whole
+    // zoom like every other room.
+    if (integerZoom && zoom >= 1) zoom = wholeZoom(zoom);
+  } else if (integerZoom) {
+    // Whole zooms only (see INTEGER_ZOOM in artConfig). The largest at
+    // which the whole width fits; 1 when even that does not fit, and the
+    // camera follows. A portrait phone was already at 1.
+    zoom = Math.min(wholeZoom(widthZoom), MAX_FIT_ZOOM);
   } else if (portrait) {
     // Zoom in and follow. Never below MIN_PORTRAIT_ZOOM, so sprites stay
     // their drawn size however narrow the phone is.
@@ -108,6 +130,11 @@ export function localCameraFit({
     viewHeight,
     // Landscape still fills the width exactly; portrait deliberately does not.
     fillsWidth: mode !== 'contain' && !portrait && zoom === widthZoom,
+    // Window left over beside and above the room, in world pixels per
+    // side. The room's ground apron has to cover this much.
+    leftoverX: Math.max(0, (viewWidth - worldW) / 2),
+    leftoverY: Math.max(0, (viewHeight - worldH) / 2),
+    integerZoom: Number.isInteger(zoom),
     // True when the entire room is visible on both axes.
     showsWholeRoom: viewWidth >= worldW - 1e-9 && viewHeight >= worldH - 1e-9,
   };
