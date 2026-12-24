@@ -42,7 +42,10 @@ CONTRACT = {
 GENERATED = {  # key -> picked seed
     'ebike_battery_pack': 22,
     'ebike_frame': 2112,
-    'ebike_complete_side': 2222,
+    'ebike_complete_side': 3301,
+    'ebike_motor_hub': 3002,
+    'ebike_controller': 3002,
+    'ebike_display': 3001,
     'ebike_wiring_loom': 2302,
     'ebike_charger': 43,
     'ebike_workbench_overlay': 2004,
@@ -53,7 +56,11 @@ DEVIATIONS = {
     'ebike_charger': 'cable coiled below the box; one lamp window (blank)',
     'ebike_workbench_overlay': 'bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack',
     'ebike_frame': 'Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple',
-    'ebike_complete_side': 'Act 1 Zuzu bike + plain battery box, hub-motor disc, controller and display collage re-drawn (img2img 0.42); spokes read dark purple; small controller blob near the seat tube',}
+    'ebike_complete_side': 'Act 1 Zuzu bike + shaded battery strapped to the down tube, hub motor, controller and display, re-drawn (img2img 0.4); spokes dark purple, purple only inside the rims',
+    'ebike_motor_hub': 'img2img (0.4) of the shaded authored hub drawing; the purple spoke stubs were cleaned away',
+    'ebike_controller': 'img2img (0.4) of the shaded authored drawing; thin wires lost, plug kept',
+    'ebike_display': 'img2img (0.4) of the shaded authored drawing; blank screen, glint, three buttons',
+}
 
 
 def sha(path):
@@ -94,9 +101,9 @@ def main():
                 'scheduler': g['scheduler'], 'steps': g['steps'], 'cfg': g['cfg'],
                 'resolution': g['resolution'], 'init_image': g.get('init_image'), 'denoise': g.get('denoise'), 'mode': g.get('mode', 'txt2img'),
                 'workflow': ('scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py' if i2i else 'scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py'),
-                'post': ('scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha' + ('; maroon spoke pixels recoloured to Zuzu purple' if key in ('ebike_frame','ebike_complete_side') else '')) if i2i else 'scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, '
+                'post': ('scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha' + ('; purple spill outside the rim ellipses and within 2 px of the edge turned warm dark; then scripts/art/cleanup_ebike_wheels.py (deterministic: 16 one-pixel Zuzu-purple spokes converging on a redrawn hub, bracket stubs removed, crisp standalone-pack battery on the hero)' if key in ('ebike_frame','ebike_complete_side') else '') if i2i else 'scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, '
                         'largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, '
-                        '1-px #2a1a14 outline, box-filter fit to max_px with hard alpha',
+                        '1-px #2a1a14 outline, box-filter fit to max_px with hard alpha'),
                 'raw_sha256': sha(raw), 'raw_file': g['file'],
                 'gpu_index': g['gpu_index'], 'generation_seconds': g['seconds'],
             })
@@ -163,11 +170,9 @@ def main():
                       '', 'Init image: %s' % r.get('init_image'),
                       '', 'Prompt: %s' % r['prompt'], '', 'Negative: %s' % r['negative_prompt'], '']
     lines += ['## Authored', '',
-              '`ebike_motor_hub`, `ebike_display`, `ebike_controller` and the six `icon_*` files are painted by '
-              '`scripts/art/author_ebike.py` (deterministic Pillow, the same method as the Act 1 HUD icons). SDXL drew games '
-              'consoles for controller/display and printed letter-like glyphs on screens, so those were authored.', '',
+              'the six `icon_*` files are painted by `scripts/art/author_ebike.py` (deterministic Pillow, the same method as the Act 1 HUD icons). The shaded `ebike_motor_hub`, `ebike_controller` and `ebike_display` drawings (`author_ebike.py --inits`) are the img2img starting images for those three sprites.', '',
               '## img2img from Act 1', '',
-              '`ebike_frame`, `ebike_complete_side`, `ebike_wiring_loom` and `ebike_workbench_overlay` are img2img (low denoise) '
+              '`ebike_frame`, `ebike_complete_side`, `ebike_wiring_loom`, `ebike_workbench_overlay`, `ebike_motor_hub`, `ebike_controller` and `ebike_display` are img2img (low denoise) '
               'from the real Act 1 sprites (workbench, Zuzu bike, wire spool) with the e-bike parts pasted on as a collage, then '
               'palette-snapped to the 64 colours of the Act 1 props. The earlier txt2img and flat-painted versions were below the '
               'Act 1 bar and were replaced. Zuzu purple is restored on the spokes (see `post`).', '',

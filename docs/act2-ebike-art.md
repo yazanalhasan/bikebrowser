@@ -6,15 +6,15 @@ Generated on 2026-12-24 with the local ComfyUI (`C:\AI\ComfyUI`, `--use-pytorch-
 
 | key | origin | size | max | seed | sha256 | notes |
 |---|---|---|---|---|---|---|
-| `ebike_frame` | generated | 160x140 | 160 | 2112 | `14db0ba6e597a2e576d7697b4bf88d072136b4e716981a266903162084631bda` | Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple |
-| `ebike_motor_hub` | authored | 59x59 | 64 | - | `5cc0b899f274b5190b1510d01c3b6e162f63a385a14d43f56a9fb4822307308b` |  |
+| `ebike_frame` | generated | 160x140 | 160 | 2112 | `4bd182fd487077ae5db39feadbc36f5bd59cd9f219507bbca0fa065a29c4f2fa` | Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple |
+| `ebike_motor_hub` | generated | 60x56 | 64 | 3002 | `494863adc86f2a1e4080a289497dfd3d29961418444d1eec340bbd901adb3e7c` | img2img (0.4) of the shaded authored hub drawing; the purple spoke stubs were cleaned away |
 | `ebike_battery_pack` | generated | 62x58 | 64 | 22 | `198efd3b925bcb223b205e4cfc6e2312d06c0a664df4a28f15740540babfd984` | lamps are lit green dots on the side, not four unlit lamps; strap loop at one end |
-| `ebike_controller` | authored | 46x33 | 48 | - | `ab3b72a287626e8a3c8f85306751ba22a70f95222397a2fadceb2cafca9b4aa9` |  |
+| `ebike_controller` | generated | 48x34 | 48 | 3002 | `071589fb1b31d63dcc9777b777a6b4d1fcdd875127e6c8fb41cdda0da2ce51dc` | img2img (0.4) of the shaded authored drawing; thin wires lost, plug kept |
 | `ebike_charger` | generated | 54x56 | 56 | 43 | `f003c2e7d222643e938fa09af74dac5d8611b916ce44a70a4cc8a96142224d66` | cable coiled below the box; one lamp window (blank) |
-| `ebike_display` | authored | 37x30 | 40 | - | `79a6075fcab38889ee69733ba8e4f32a6d7aa8c3ca1433bff5e7aebf7bcb1a0e` |  |
-| `ebike_wiring_loom` | generated | 36x45 | 64 | 2302 | `337a77db38309d643f63226b543067924fd4c14d61c7f6fb3039e3849f9c6a34` | coil is copper/red cable, not strictly red and black; connectors small |
-| `ebike_workbench_overlay` | generated | 176x124 | 192 | 2004 | `83f7befee2fa961380bb24ad6115941dc4c8830783382a3debea0627fc1e11ed` | bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack |
-| `ebike_complete_side` | generated | 192x168 | 192 | 2222 | `4157682cb395fda1ce81d52985b9e5e3514f4c6cc56011e8c970c04f4be5bc61` | Act 1 Zuzu bike + plain battery box, hub-motor disc, controller and display collage re-drawn (img2img 0.42); spokes read dark purple; small controller blob near the seat tube |
+| `ebike_display` | generated | 40x29 | 40 | 3001 | `54e5bc0064297ba4996bf7da48d081774e6eb4a5b7b4c3e389010f5ef7569ffe` | img2img (0.4) of the shaded authored drawing; blank screen, glint, three buttons |
+| `ebike_wiring_loom` | generated | 36x45 | 64 | 2302 | `5d4758598c36126499fa6308486353a9f22a41806fe59936340cbb38481a91b4` | coil is copper/red cable, not strictly red and black; connectors small |
+| `ebike_workbench_overlay` | generated | 176x124 | 192 | 2004 | `aeb83637f7b5590c3ff7d3feac7fd01737ed080e852e125c0c6d221327587076` | bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack |
+| `ebike_complete_side` | generated | 192x168 | 192 | 3301 | `d61a4d1771804e9a13973e42f15b4ab23aed0a6d7c2faf81cfb378ca88ebbbda` | Act 1 Zuzu bike + shaded battery strapped to the down tube, hub motor, controller and display, re-drawn (img2img 0.4); spokes dark purple, purple only inside the rims |
 | `icon_battery_full` | authored | 32x32 | 32 | - | `c9b17fd128d2b1ef33fb6ef01eb523009b56401c789df1e835555e60195189c0` |  |
 | `icon_battery_mid` | authored | 32x32 | 32 | - | `943a0fc6e26fa419c6ec8b1eb142f0e9ad8166d502e5ac1020d021ee3046f98c` |  |
 | `icon_battery_low` | authored | 32x32 | 32 | - | `d867803c61b80450711d7b212b8ba60452dbc4cefed6caac9c6e816681bc6c57` |  |
@@ -34,6 +34,16 @@ Prompt: a kid-size olive green bicycle, side view facing right, bare frame and f
 
 Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, 
 
+### ebike_motor_hub (seed 3002, raw sha256 `b8d5186c27aba90341e3157a8b203e315bd1bf025482d06ee9d7e0596aab1076`, GPU 1)
+
+Mode: img2img, denoise: 0.4
+
+Init image: Act 1 sprite @init_hub.png enlarged 8x nearest on flat grey; init sha256 1336b0e45f8bca2ae5ad8348def953eb95998e9eabd8371beb169d0aae8f8076
+
+Prompt: a bicycle hub motor, round charcoal steel drum with a copper wire winding ring and a steel centre cap, steel axle with nuts, short purple wheel spokes around it, thick black cable stub, rich shading, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture
+
+Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, 
+
 ### ebike_battery_pack (seed 22, raw sha256 `80529c1b86b3d8839f44ba07b68310b27ce8bb83f6756edc5eaeff2e70cf1eeb`, GPU 1)
 
 Mode: txt2img, denoise: 1.0
@@ -44,6 +54,16 @@ Prompt: one long slim lithium battery pack for an electric bicycle, a solid rect
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, handheld game console, phone, remote control, screen, buttons, d-pad, 
 
+### ebike_controller (seed 3002, raw sha256 `1a4dd26de08544cab779e6d673dc74ea8c7ee629252e4a80205d0321e1fb7dec`, GPU 1)
+
+Mode: img2img, denoise: 0.4
+
+Init image: Act 1 sprite @init_controller.png enlarged 8x nearest on flat grey; init sha256 01d1151159dffb01a6a8e2d835e0928720a5fe7f6592884d217294e58c7175db
+
+Prompt: a small silver metal motor controller box with cooling fins on top, a dark green window onto a circuit board, short red black and yellow cables with a plug, rich shading, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture
+
+Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, 
+
 ### ebike_charger (seed 43, raw sha256 `42f7dd8791229a3a81d15f3574918b1686fbc6e154b1704a9ad1bd3aaf800cc8`, GPU 1)
 
 Mode: txt2img, denoise: 1.0
@@ -53,6 +73,16 @@ Init image: None
 Prompt: one battery charger brick, boxy charcoal grey plastic case with a green glowing status light, a coiled black cable ending in a round barrel plug, and a two-pin wall plug on the other cable, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, game console, buttons, d-pad, screen, 
+
+### ebike_display (seed 3001, raw sha256 `31521dae8d29badc6dc1a0075f3f39643810471db4c338c836b19d5adf25c827`, GPU 1)
+
+Mode: img2img, denoise: 0.4
+
+Init image: Act 1 sprite @init_display.png enlarged 10x nearest on flat grey; init sha256 afc8c7fb2753afc679acf571e29dc03fc67fcd4bd2b5f2b0fc9bd379048e6465
+
+Prompt: a small bicycle handlebar display unit, dark grey rounded body, blank dark glassy screen with a soft glint, three round buttons, a small clamp, no digits, no text, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture
+
+Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, 
 
 ### ebike_wiring_loom (seed 2302, raw sha256 `c133b4a1f119c6d4a7fcf01e98a207e65ae3416f35995be5dd2efee3823895c8`, GPU 1)
 
@@ -74,11 +104,11 @@ Prompt: a sturdy wooden e-bike assembly workbench seen from the front, wood grai
 
 Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, 
 
-### ebike_complete_side (seed 2222, raw sha256 `76585b3f79438607ce5fba1c37e727c79529294ed273c3a0d453fde3f1fab322`, GPU 1)
+### ebike_complete_side (seed 3301, raw sha256 `f137c476e60916023ccead42751294819f98c73feb42129a2d4df5bb500b0d1b`, GPU 1)
 
-Mode: img2img, denoise: 0.42
+Mode: img2img, denoise: 0.4
 
-Init image: Act 1 sprite props/zuzu_bike.png enlarged 12x nearest on flat grey with e-bike part collage (hero); init sha256 7345895683812bcd086d5c5ff9439fd16c8a4b63b24f1caa70c960054bf236b7
+Init image: Act 1 sprite props/zuzu_bike.png enlarged 12x nearest on flat grey with e-bike part collage (hero); init sha256 cdec34b12b61d9c609086f3b1a405df9369c34833c69342d70dde0e61e788810
 
 Prompt: a kid-size olive green electric bicycle, side view facing right, black tyres with tread, purple wheel spokes, a large dark hub motor in the rear wheel, a blue-grey battery pack on the down tube, a small silver controller box, a small display on the handlebar, thin cables, brown saddle, bright purple wheel spokes, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture
 
@@ -86,11 +116,11 @@ Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rid
 
 ## Authored
 
-`ebike_motor_hub`, `ebike_display`, `ebike_controller` and the six `icon_*` files are painted by `scripts/art/author_ebike.py` (deterministic Pillow, the same method as the Act 1 HUD icons). SDXL drew games consoles for controller/display and printed letter-like glyphs on screens, so those were authored.
+the six `icon_*` files are painted by `scripts/art/author_ebike.py` (deterministic Pillow, the same method as the Act 1 HUD icons). The shaded `ebike_motor_hub`, `ebike_controller` and `ebike_display` drawings (`author_ebike.py --inits`) are the img2img starting images for those three sprites.
 
 ## img2img from Act 1
 
-`ebike_frame`, `ebike_complete_side`, `ebike_wiring_loom` and `ebike_workbench_overlay` are img2img (low denoise) from the real Act 1 sprites (workbench, Zuzu bike, wire spool) with the e-bike parts pasted on as a collage, then palette-snapped to the 64 colours of the Act 1 props. The earlier txt2img and flat-painted versions were below the Act 1 bar and were replaced. Zuzu purple is restored on the spokes (see `post`).
+`ebike_frame`, `ebike_complete_side`, `ebike_wiring_loom`, `ebike_workbench_overlay`, `ebike_motor_hub`, `ebike_controller` and `ebike_display` are img2img (low denoise) from the real Act 1 sprites (workbench, Zuzu bike, wire spool) with the e-bike parts pasted on as a collage, then palette-snapped to the 64 colours of the Act 1 props. The earlier txt2img and flat-painted versions were below the Act 1 bar and were replaced. Zuzu purple is restored on the spokes (see `post`).
 
 ## Reproduce
 

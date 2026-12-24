@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import url from 'node:url';
+import { PNG } from 'pngjs';
 import { pngAlphaBounds } from '../scripts/lib/pngAlphaBounds.mjs';
 import { ART, ACT1_ART, ACT1_IMAGE_LOADS } from '../src/game/assets/act1ArtRegistry.js';
 
@@ -82,5 +83,35 @@ test('sprites carry no printed text: provenance prompts forbid it and none asks 
   for (const row of PROV.filter((r) => r.origin === 'generated')) {
     assert.match(row.negative_prompt, /text/, `${row.key}: negative prompt must exclude text`);
     assert.doesNotMatch(row.prompt, /\b(label reading|says|writing on|logo of)\b/i, row.key);
+  }
+});
+
+// The Act 1 pass fixed purple key spill on silhouettes ("Purple outlines, second pass"). The e-bike art must not
+// have any: a purple/magenta pixel within 2 px of the silhouette edge is residue (spokes live inside the rims).
+test('no purple or magenta pixels on the e-bike silhouettes (key spill)', () => {
+  for (const row of PROV) {
+    if (row.key.startsWith('icon_')) continue;
+    const png = PNG.sync.read(fs.readFileSync(path.join(ROOT, 'public', 'game', 'ebike', row.key + '.png')));
+    const { width: w, height: h, data } = png;
+    // outside = transparent pixels connected to the image border (holes between spokes are not the silhouette)
+    const outside = new Uint8Array(w * h);
+    const queue = [];
+    const push = (x, y) => { if (x >= 0 && y >= 0 && x < w && y < h && !outside[y * w + x] && data[(y * w + x) * 4 + 3] === 0) { outside[y * w + x] = 1; queue.push([x, y]); } };
+    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+    while (queue.length) { const [x, y] = queue.pop(); push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1); }
+    const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && !outside[y * w + x];
+    let bad = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        if (data[i + 3] === 0) continue;
+        let edge = false;
+        for (let dy = -2; dy <= 2 && !edge; dy++) for (let dx = -2; dx <= 2 && !edge; dx++) if (!solid(x + dx, y + dy)) edge = true;
+        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+        if (edge && b - g > 20 && r - g > 20) bad += 1;
+      }
+    }
+    assert.equal(bad, 0, row.key + ': ' + bad + ' purple pixels within 2 px of the edge');
   }
 });

@@ -35,9 +35,12 @@ OUT_DIR = ce.OUT_DIR
 GROUND = (136, 136, 140)
 STYLE = ce.STYLE
 SCALE = 8
+INITS = os.environ.get('EBIKE_INITS', '')
 PALETTE_FILES = ['props/workbench.png', 'props/zuzu_bike.png', 'props/toolbox.png', 'props/parts_bin.png',
                  'props/pool_filter_unit.png', 'props/multi_tool.png', 'items/wire_spool.png',
-                 'showcase/bike_on_stand.png', 'props/utm_frame.png', 'props/pegboard.png']
+                 'showcase/bike_on_stand.png', 'props/utm_frame.png', 'props/pegboard.png',
+                 '../ui/icons/item_display_unit.png', '../ui/icons/item_battery_pack_kit.png',
+                 '../ui/icons/item_motor_controller_kit.png', '../ui/icons/item_bms_module.png']
 
 TAIL = (', pixel art game sprite, 16-bit SNES era, rich shading with many tones, '
         'soft light from the top left, dark warm brown outline, detailed texture')
@@ -63,6 +66,19 @@ SPECS = {
                 'tread, purple wheel spokes, a large dark hub motor in the rear wheel, a blue-grey '
                 'battery pack on the down tube, a small silver controller box, a small display on '
                 'the handlebar, thin cables, brown saddle, bright purple wheel spokes')),
+    'ebike_motor_hub': dict(
+        init='@init_hub.png', zoom=8, canvas=(1024, 1024), max_px=64, collage=None,
+        prompt=('a bicycle hub motor, round charcoal steel drum with a copper wire winding ring and a '
+                'steel centre cap, steel axle with nuts, short purple wheel spokes around it, thick '
+                'black cable stub, rich shading')),
+    'ebike_controller': dict(
+        init='@init_controller.png', zoom=8, canvas=(1024, 1024), max_px=48, collage=None,
+        prompt=('a small silver metal motor controller box with cooling fins on top, a dark green '
+                'window onto a circuit board, short red black and yellow cables with a plug, rich shading')),
+    'ebike_display': dict(
+        init='@init_display.png', zoom=10, canvas=(1024, 1024), max_px=40, collage=None,
+        prompt=('a small bicycle handlebar display unit, dark grey rounded body, blank dark glassy '
+                'screen with a soft glint, three round buttons, a small clamp, no digits, no text')),
     'ebike_wiring_loom': dict(
         init='items/wire_spool.png', zoom=8, canvas=(1024, 1024), max_px=64, collage=None,
         prompt=('a neat coil of thick red and black power cable bound with a tie, with a '
@@ -88,15 +104,56 @@ def palette(n=160):
     return pal
 
 
-def purple_spokes(rgb, alpha):
-    """The thin purple spokes blend with dark pixels into maroon at this resolution; put
-    Zuzu's purple back (same hue family as the Act 1 bike's 119,9,130)."""
-    r, g, b = rgb[..., 0].astype(int), rgb[..., 1].astype(int), rgb[..., 2].astype(int)
-    m = (g < 38) & (r - g > 22) & (b - g >= 8) & ndi.binary_erosion(alpha, np.ones((3, 3), bool), iterations=2)
+def fix_wheels(rgb, alpha):
+    """Decontaminate and re-draw Zuzu's purple.
+    1. Any purple/magenta-ish pixel (key spill, spoke blend) outside the wheel-rim ellipses or within
+       2 px of the silhouette takes a warm dark hue of the same brightness.
+    2. Inside a rim ellipse, spoke pixels become vivid purple and are thickened by one pixel into dark
+       gaps, like the Act 1 bike's spokes."""
+    r, g, b = (rgb[..., i].astype(int) for i in range(3))
     out = rgb.copy()
-    out[m, 0] = np.minimum(255, (r[m] * 1.2)).astype(np.uint8)
-    out[m, 1] = 8
-    out[m, 2] = (60 + r[m] * 0.7).astype(np.uint8)
+    orange = (r > 140) & (g > 70) & (g < 150) & (b < 100) & (r - b > 70)
+    lab, n = ndi.label(ndi.binary_dilation(orange, np.ones((3, 3), bool), iterations=2))
+    inside = np.zeros(alpha.shape, bool)
+    hubzone = np.zeros(alpha.shape, bool)
+    if n:
+        sizes = ndi.sum(orange, lab, range(1, n + 1))
+        yy, xx = np.mgrid[0:alpha.shape[0], 0:alpha.shape[1]]
+        for i in np.argsort(sizes)[::-1][:2]:
+            ys, xs = np.where((lab == i + 1) & orange)
+            cx, cy = (xs.min() + xs.max()) / 2.0, (ys.min() + ys.max()) / 2.0
+            rx, ry = (xs.max() - xs.min()) / 2.0 * 0.86, (ys.max() - ys.min()) / 2.0 * 0.86
+            e = ((xx - cx) / max(rx, 1)) ** 2 + ((yy - cy) / max(ry, 1)) ** 2
+            inside |= e < 1.0
+            hubzone |= e < 0.42
+    core = ndi.binary_erosion(ndi.binary_fill_holes(alpha), np.ones((3, 3), bool), iterations=2) & alpha
+    purple = (g < 60) & (((b - g) >= 8) & ((r - g) > 22) | ((b - g) > 22) & ((r - g) > 14))
+    spill = purple & ~(inside & core)
+    lum = (r + g + b) / 3.0
+    out[spill, 0] = np.clip(lum[spill] * 1.15, 0, 255).astype(np.uint8)
+    out[spill, 1] = np.clip(lum[spill] * 0.85, 0, 255).astype(np.uint8)
+    out[spill, 2] = np.clip(lum[spill] * 0.7, 0, 255).astype(np.uint8)
+    # spoke pixels: thin strokes darker than their surroundings inside the rim (fork/hub/tyre are not thin)
+    vdark = lum < 88
+    thick = ndi.binary_dilation(ndi.binary_erosion(vdark, np.ones((3, 3), bool)), np.ones((3, 3), bool))
+    spokes = vdark & ~thick & inside & core & ~hubzone
+    grown = np.zeros_like(spokes)
+    out[spokes] = (132, 26, 168)
+    ys, xs = np.where(spokes)
+    up = (xs + ys) < np.median(xs + ys)
+    out[ys[up], xs[up]] = (176, 72, 214)
+    return out
+
+def despill(rgb, alpha):
+    """Purple/magenta within 2 px of the silhouette takes a warm dark hue of the same brightness."""
+    r, g, b = (rgb[..., i].astype(int) for i in range(3))
+    edge = ~ndi.binary_erosion(ndi.binary_fill_holes(alpha), np.ones((3, 3), bool), iterations=2)
+    m = edge & (b - g > 14) & (r - g > 14)
+    out = rgb.copy()
+    lum = (r + g + b) / 3.0
+    out[m, 0] = np.clip(lum[m] * 1.15, 0, 255).astype(np.uint8)
+    out[m, 1] = np.clip(lum[m] * 0.85, 0, 255).astype(np.uint8)
+    out[m, 2] = np.clip(lum[m] * 0.7, 0, 255).astype(np.uint8)
     return out
 
 
@@ -129,7 +186,7 @@ def plain_battery(canvas, cx, cy):
 
 def build_init(key, stage):
     s = SPECS[key]
-    sprite = Image.open(os.path.join(A1, s['init'])).convert('RGBA')
+    sprite = Image.open(os.path.join(INITS, s['init'][1:]) if s['init'].startswith('@') else os.path.join(A1, s['init'])).convert('RGBA')
     z = s['zoom']
     sprite = sprite.resize((sprite.width * z, sprite.height * z), Image.NEAREST)
     W, H = s['canvas']
@@ -147,10 +204,23 @@ def build_init(key, stage):
         paste_fit(canvas, os.path.join(ebike, 'ebike_wiring_loom.png'), left + w * 0.38, top + 90, 100)
     elif s['collage'] == 'hero':
         w, h = sprite.width, sprite.height
-        paste_fit(canvas, os.path.join(ebike, 'ebike_motor_hub.png'), ox + w * 0.29, oy + h * 0.66, 250)
-        plain_battery(canvas, ox + w * 0.60, oy + h * 0.44)
-        paste_fit(canvas, os.path.join(ebike, 'ebike_controller.png'), ox + w * 0.40, oy + h * 0.50, 75)
-        paste_fit(canvas, os.path.join(ebike, 'ebike_display.png'), ox + w * 0.72, oy + h * 0.10, 70)
+        paste_fit(canvas, os.path.join(ebike, 'ebike_battery_pack.png'), ox + w * 0.60, oy + h * 0.44, 230)
+        for f in (0.52, 0.70):            # two steel clamp straps across the pack
+            cx, cy = ox + w * f, oy + h * (0.44 + (0.60 - f) * 0.55)
+            strap = Image.new('RGBA', (16, 120), (150, 156, 166, 255)).rotate(33, expand=True, resample=Image.NEAREST)
+            canvas.alpha_composite(strap, (int(cx - strap.width / 2), int(cy - strap.height / 2)))
+        sa = np.array(sprite).astype(int)
+        orange = (sa[..., 3] > 200) & (sa[..., 0] > 140) & (sa[..., 1] > 70) & (sa[..., 1] < 150) & (sa[..., 2] < 100) & (sa[..., 0] - sa[..., 2] > 70)
+        lab, n = ndi.label(ndi.binary_dilation(orange, np.ones((3, 3), bool), iterations=6))
+        comps = []
+        for i in range(1, n + 1):
+            ys, xs = np.where((lab == i) & orange)
+            if len(xs) > 2000:
+                comps.append(((xs.min() + xs.max()) / 2.0, (ys.min() + ys.max()) / 2.0, ys.max() - ys.min()))
+        rear = min(comps, key=lambda c: c[0])
+        paste_fit(canvas, os.path.join(INITS, 'init_hub_bare.png'), ox + rear[0], oy + rear[1], rear[2] * 0.55)
+        paste_fit(canvas, os.path.join(INITS, 'init_controller.png'), ox + w * 0.40, oy + h * 0.50, 110)
+        paste_fit(canvas, os.path.join(INITS, 'init_display.png'), ox + w * 0.69, oy + h * 0.115, 80)
     path = os.path.join(stage, '%s_init.png' % key)
     canvas.convert('RGB').save(path)
     return path
@@ -239,7 +309,9 @@ def cut(key, seed, stage, pal):
     y0, y1, x0, x1 = max(ys.min() - 1, 0), ys.max() + 2, max(xs.min() - 1, 0), xs.max() + 2
     rgb = snap(np.array(ce.lift(Image.fromarray(small[y0:y1, x0:x1], 'RGB'))), pal)
     if s.get('purple'):
-        rgb = purple_spokes(rgb, solid[y0:y1, x0:x1])
+        rgb = fix_wheels(rgb, solid[y0:y1, x0:x1])
+    else:
+        rgb = despill(rgb, solid[y0:y1, x0:x1])
     alpha = solid[y0:y1, x0:x1]
     inner = ndi.binary_erosion(alpha, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool))
     rim = alpha & ~inner
@@ -257,7 +329,9 @@ def cut(key, seed, stage, pal):
         solid2 = al >= 128
         rgb2 = snap(np.clip(pm / np.maximum(al[..., None] / 255.0, 1e-3), 0, 255).astype(np.uint8), pal)
         if s.get('purple'):
-            rgb2 = purple_spokes(rgb2, solid2)
+            rgb2 = fix_wheels(rgb2, solid2)
+        else:
+            rgb2 = despill(rgb2, solid2)
         rim2 = solid2 & ~ndi.binary_erosion(solid2, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool))
         rgb2[rim2 & (rgb2.astype(int).sum(axis=2) >= 3 * 70)] = ce.OUTLINE
         img = Image.fromarray(np.dstack([rgb2, np.where(solid2, 255, 0).astype(np.uint8)]), 'RGBA')
@@ -274,10 +348,13 @@ def main():
     ap.add_argument('--key', required=True, choices=sorted(SPECS))
     ap.add_argument('--seed', type=int, nargs='*', default=[])
     ap.add_argument('--denoise', type=float, default=0.5)
+    ap.add_argument('--inits')
     ap.add_argument('--pick', type=int)
     ap.add_argument('--write', action='store_true')
     ap.add_argument('--recut', action='store_true', help='re-cut the listed seeds without generating')
     args = ap.parse_args()
+    global INITS
+    INITS = args.inits or INITS
     os.makedirs(args.stage, exist_ok=True)
     pal = palette()
     if args.seed:
