@@ -553,15 +553,20 @@ function checkSystemsSceneImports(root, findings) {
 const ACT_VAR = String.raw`(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?`;
 const ACT_OP = String.raw`(?:===?|!==?|>=?|<=?)`;
 const ACT_VALUE = String.raw`(?:act[-_ ]?)?\d+`;
+const ACT_MEMBER = String.raw`(?:\??\.(?:number|num|no|id|index))?`;
+const ACT_PATH = String.raw`(?:[\w$]+\??\.)*`;
+const ACT_QUOTE = String.raw`['"\x60]`;
+const ACT_BRACKET = String.raw`\[\s*${ACT_QUOTE}${ACT_VAR}${ACT_QUOTE}\s*\]`;
 const CARVE_OUTS = [
-  { name: 'act compared to a literal act number', re: new RegExp(String.raw`\b${ACT_VAR}\s*${ACT_OP}\s*['"\x60]?${ACT_VALUE}\b`, 'i') },
+  { name: 'act compared to a literal act number', re: new RegExp(String.raw`(?:\b${ACT_VAR}|${ACT_BRACKET})${ACT_MEMBER}\s*${ACT_OP}\s*['"\x60]?${ACT_VALUE}\b`, 'i') },
   { name: 'literal act number compared to act', re: new RegExp(String.raw`(?:\b|['"\x60])${ACT_VALUE}['"\x60]?\s*${ACT_OP}\s*(?:[\w$]+\??\.)*${ACT_VAR}\b`, 'i') },
   { name: 'act-only identifier', re: /\b(?:is_?)?act_?\d+_?only\b/i },
   { name: 'actOnly identifier', re: /\b(?:is)?act_?only\b/i },
   { name: 'actSpecific identifier', re: /\bact_?specific\b/i },
   { name: '"Act N only" branch', re: /\b(?:for\s+)?act\s*\d+\s*[-_ ]\s*only\b|\bonly\s+(?:for|in)\s+act\s*\d+\b/i },
   { name: 'spacecraftOnly identifier', re: /\b(?:is_?)?spacecraft_?only\b/i },
-  { name: 'switch on act', re: /\bswitch\s*\(\s*(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\s*\)/i },
+  { name: 'switch on act', re: new RegExp(String.raw`\bswitch\s*\(\s*(?:${ACT_PATH}${ACT_VAR}|${ACT_PATH}[\w$]+${ACT_BRACKET})${ACT_MEMBER}\s*\)`, 'i') },
+  { name: 'isAct<N> flag', re: /\bis_?act_?\d+\b/i },
 ];
 
 /** A progression label ("Unlocks only in Act 2") tells the player when; it is not a code branch. */

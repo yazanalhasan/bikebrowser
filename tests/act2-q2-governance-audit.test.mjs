@@ -319,6 +319,38 @@ test('R2 s8.2: injected act-specific carve-outs in portable systems fail the aud
   }
 });
 
+const CARVE_OUT_FORMS = {
+  'switch (state.act) case': 'switch (state.act) { case 3: plan(); break; }',
+  'switch (state.currentAct) case': 'switch (state.currentAct) { case 3: plan(); break; }',
+  'switch (state.act?.number)': 'switch (state.act?.number) { case 3: plan(); break; }',
+  "switch (state['act'])": "switch (state['act']) { case 3: plan(); break; }",
+  'if (isAct3) call': 'if (isAct3) plan();',
+  'if (state.isAct2) call': 'if (state.isAct2) plan();',
+  'state.act?.number === 3': 'if (state.act?.number === 3) plan();',
+  'state.act.number === 3': 'if (state.act.number === 3) plan();',
+  "state['act'] === 3": "if (state['act'] === 3) plan();",
+};
+for (const [name, line] of Object.entries(CARVE_OUT_FORMS)) {
+  test('R2 s8.2: act-specific form is caught: ' + name, () => {
+    const { code, report } = audit(fixture({ extra: { [SYS + 'vehicles/vehicleTierPlanner.js']: 'export function plan(tier) {\n' + line + '\n  return tier;\n}\n' } }));
+    assert.equal(code, 1, line);
+    assert.ok(rules(report).has('act-specific-carve-out'), line);
+  });
+}
+
+test('R2 s8.2: progression-gate names and non-act members are not carve-outs', () => {
+  const body = [
+    'export function isAct2BiologyUnlocked(s) { return s.done === true; }',
+    'if (isAct2BiologyUnlocked(state)) plan();',
+    'switch (state.activity) { case 3: plan(); break; }',
+    "if (state['actions'] === 3) plan();",
+    'if (state.exact === 3) plan();',
+    '',
+  ].join('\n');
+  const { code, report } = audit(fixture({ extra: { [SYS + 'biology/act2BiologyLab.js']: body } }));
+  assert.equal(code, 0, JSON.stringify(report?.findings));
+});
+
 test('R2 s8.2: legitimate Act 1 -> Act 2 progression gates and the v1.5 ladder are not carve-outs', () => {
   const gate = [
     "import { evaluateAct1 } from '../act1Progress.js';",
