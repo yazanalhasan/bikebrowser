@@ -21,6 +21,7 @@
 
 import { getSceneObstacles, checkObstacleCondition } from '../data/obstacles.js';
 import { saveGame } from './saveSystem.js';
+import { transitionTo } from './sceneTransition.js';
 import { createWorldLabel } from '../../../game/ui/WorldLabel.js';
 import { createInteractionMarker } from '../../../game/ui/InteractionMarker.js';
 import { createScorchingPavementPlaceholder } from '../../../game/art/placeholderFactories.js';
@@ -52,7 +53,7 @@ export function spawnObstacles(scene) {
 
   // Spawn obstacles
   for (const obs of data.obstacles || []) {
-    if (solvedIds.has(obs.id)) continue; // already solved
+    if (solvedIds.has(obs.id) && !(obs.type === 'gate' && obs.enterScene)) continue; // already solved
 
     const check = checkObstacleCondition(obs, state);
 
@@ -246,13 +247,28 @@ function _handleGateInteract(scene, obstacle) {
   const state = scene.registry.get('gameState') || {};
   const check = checkObstacleCondition(obstacle, state);
 
-  if (check.passed) {
+  if (check.passed || (state.solvedObstacles || []).includes(obstacle.id)) {
+    if (!(state.solvedObstacles || []).includes(obstacle.id)) {
+      _markSolved(scene, obstacle.id);
+    }
+    if (obstacle.enterScene) {
+      scene.registry.set('labReturnTarget', {
+        forScene: obstacle.enterScene,
+        scene: obstacle.returnScene || scene.getSceneKey?.() || 'StreetBlockScene',
+        spawn: obstacle.returnSpawn || 'default',
+        pos: obstacle.returnPos || null,
+        label: obstacle.returnLabel || 'Back',
+      });
+      transitionTo(scene, obstacle.enterScene, obstacle.enterSpawn || 'default', {
+        sfx: 'door_interact',
+      });
+      return;
+    }
     scene.registry.set('dialogEvent', {
       speaker: NARRATOR,
       text: obstacle.successMessage,
       choices: null, step: null,
     });
-    _markSolved(scene, obstacle.id);
   } else {
     const count = (_failureCounts.get(obstacle.id) || 0) + 1;
     _failureCounts.set(obstacle.id, count);

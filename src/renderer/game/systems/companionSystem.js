@@ -35,13 +35,52 @@ import {
 } from './labelLayout.js';
 
 /** How far behind the player the companion settles, in pixels. */
-const FOLLOW_DISTANCE = 56;
+export const COMPANION_FOLLOW_DISTANCE = 80;
+/** Minimum personal-space separation so she never stands on top of Zuzu. */
+export const COMPANION_MIN_SEPARATION = 60;
+const FOLLOW_DISTANCE = COMPANION_FOLLOW_DISTANCE;
 /** Beyond this, she hurries to catch up. */
 const CATCH_UP_DISTANCE = 190;
 /** Below this player speed she stops walking and idles. */
 const MOVING_SPEED = 12;
 /** Walk-cycle frames per second. */
 const WALK_FPS = 7;
+
+/**
+ * Pure per-frame step for a trailing companion.
+ * Maintains comfortable spacing behind the player and gently steps away if
+ * the player walks directly onto the companion.
+ */
+export function stepCompanionPosition(pos, target, delta) {
+  const dx = target.x - pos.x;
+  const dy = target.y - pos.y;
+  const dist = Math.hypot(dx, dy);
+
+  if (dist < COMPANION_MIN_SEPARATION) {
+    const ux = dist > 0.5 ? -dx / dist : -0.94;
+    const uy = dist > 0.5 ? -dy / dist : 0.34;
+    const step = (95 * delta) / 1000;
+    const travel = Math.min(step, COMPANION_MIN_SEPARATION - dist);
+    return {
+      x: pos.x + ux * travel,
+      y: pos.y + uy * travel,
+      moving: travel > (MOVING_SPEED * delta) / 1000,
+    };
+  }
+
+  if (dist <= FOLLOW_DISTANCE) {
+    return { x: pos.x, y: pos.y, moving: false };
+  }
+
+  const speed = dist > CATCH_UP_DISTANCE ? 150 : 95;
+  const step = (speed * delta) / 1000;
+  const travel = Math.min(step, dist - FOLLOW_DISTANCE);
+  return {
+    x: pos.x + (dx / dist) * travel,
+    y: pos.y + (dy / dist) * travel,
+    moving: travel > (MOVING_SPEED * delta) / 1000,
+  };
+}
 
 // Sheet row order for the Act 1 companion sheets. jamilla_walk is in Zuzu's
 // walk order (down, left, right, up); jamilla_idle is in Zuzu's idle order
@@ -130,7 +169,7 @@ export function mountCompanion(scene, config) {
       const dy = target.y - sprite.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
-      this._nearby = dist < 90;
+      this._nearby = dist < 105;
       // She follows Zuzu everywhere, so her "Talk" chip was permanently in
       // the same patch of screen as whatever prop prompt was showing — and
       // it promised an action E would not perform, because a prop you walk
@@ -144,18 +183,10 @@ export function mountCompanion(scene, config) {
         || registry?.get?.('npcPromptVisible') === true;
       prompt.setVisible(this._nearby && !otherPrompting);
 
-      // Close enough: stand still and face the player.
-      if (dist <= FOLLOW_DISTANCE) {
-        this._setState('idle');
-      } else {
-        // Hurry when she has fallen a long way behind.
-        const speed = dist > CATCH_UP_DISTANCE ? 150 : 95;
-        const step = (speed * delta) / 1000;
-        const travel = Math.min(step, dist - FOLLOW_DISTANCE);
-        sprite.x += (dx / dist) * travel;
-        sprite.y += (dy / dist) * travel;
-        this._setState(travel > (MOVING_SPEED * delta) / 1000 ? 'walk' : 'idle');
-      }
+      const nextPos = stepCompanionPosition(sprite, target, delta);
+      sprite.x = nextPos.x;
+      sprite.y = nextPos.y;
+      this._setState(nextPos.moving ? 'walk' : 'idle');
 
       // Face whichever axis dominates.
       if (Math.abs(dx) > Math.abs(dy)) this._facing = dx < 0 ? 'left' : 'right';

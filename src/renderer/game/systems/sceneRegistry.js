@@ -90,6 +90,7 @@ const SCENES = {
     spawns: {
       default: { x: 400, y: 540 },
       fromGarage: { x: 400, y: 540 },
+      fromStreet: { x: 400, y: 540 },
       fromMaterialLab: { x: 400, y: 540 },
     },
     exits: {

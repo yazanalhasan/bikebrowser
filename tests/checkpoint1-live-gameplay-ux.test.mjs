@@ -189,7 +189,12 @@ test('Round 2 / Issue 1: delayed repair-step dialogs never reopen after the scen
 test('Round 2 / Issue 4: Escape closes the Quest Board specifically', () => {
   const at = GAME_CONTAINER.indexOf("const onKeyDown = (e) => {");
   assert.ok(at >= 0, 'Escape keydown handler missing');
-  const handler = GAME_CONTAINER.slice(at, GAME_CONTAINER.indexOf('window.addEventListener(\'keydown\', onKeyDown)', at));
+  // Card #60 registers this listener with the capture flag, so match the
+  // call with or without it; otherwise the slice ran to the end of the file and
+  // matched unrelated dialogEvent code after the handler.
+  const endRel = GAME_CONTAINER.slice(at).search(/window\.addEventListener\('keydown', onKeyDown\b/);
+  assert.ok(endRel > 0, 'Escape keydown listener registration missing');
+  const handler = GAME_CONTAINER.slice(at, at + endRel);
   assert.match(handler, /e\.key !== ['"]Escape['"]/);
   assert.match(handler, /else if \(showQuestBoard\) \{ setShowQuestBoard\(false\); \}/, 'Escape must close the Quest Board');
   assert.doesNotMatch(handler, /setDialog\(null\)|dialogEvent/, 'Escape must not close required quest dialogue');

@@ -30,6 +30,7 @@ import QUESTS from '../data/quests.js';
 import { getForageItems, getForageDescription, getPickLine } from '../data/foragePlants.js';
 import { itemName } from '../data/items.js';
 import { decideForage } from './forageDecision.js';
+import { syncForageStepWithInventory } from './questSystem.js';
 import { getNpcProfile } from '../data/npcProfiles.js';
 import { saveGame } from './saveSystem.js';
 import {
@@ -268,10 +269,17 @@ export function handlePlantInteract(scene, species, label, plantX, plantY) {
 
   if (decision.item) {
     const grantedItem = decision.item;
-    const step = decision.advancesStep
+    let updated = { ...state, inventory: [...state.inventory, grantedItem] };
+    let step = decision.advancesStep
       ? QUESTS[state.activeQuest.id].steps[state.activeQuest.stepIndex]
       : null;
-    const updated = { ...state, inventory: [...state.inventory, grantedItem] };
+    if (decision.advancesStep) {
+      const synced = syncForageStepWithInventory(updated);
+      if (synced !== updated) {
+        updated = synced;
+        step = null;
+      }
+    }
     scene.registry.set('gameState', updated);
     saveGame(updated);
     audioMgr?.playSfx('item_pickup');

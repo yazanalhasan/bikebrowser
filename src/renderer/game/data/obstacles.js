@@ -82,6 +82,12 @@ export const SCENE_OBSTACLES = {
         hintDelay: 1,
         learnSystem: 'quests',
         unlocksPath: 'workshop_interior',
+        enterScene: 'MaterialLabScene',
+        enterSpawn: 'fromStreet',
+        returnScene: 'StreetBlockScene',
+        returnSpawn: 'default',
+        returnPos: { x: 850, y: 275 },
+        returnLabel: 'Back to Street',
       },
     ],
     // The wilted plant moved to DesertEdgeScene with the rest of the flora
