@@ -19,6 +19,8 @@
  * of painted frames, and the model below says which frame to show.
  */
 
+import { ACT1_ART, ACT1_SHOWCASE_SHEETS, ART, addArt, hasArt } from '../../../game/assets/act1Art.js';
+
 const TAU = Math.PI * 2;
 
 /** A kid's single-speed: one turn of the pedals is two of the wheel. */
@@ -50,11 +52,11 @@ export const STAND = Object.freeze({
  * 30 degrees, so 8 frames cover 30 degrees, not 360).
  */
 export const SHOWCASE_SLOTS = Object.freeze({
-  stand: Object.freeze({ key: 'showcase.stand', frames: 1 }),
-  bike: Object.freeze({ key: 'showcase.bike_on_stand', frames: 1 }),
-  wheel: Object.freeze({ key: 'showcase.rear_wheel_spin', frames: 8, symmetry: 12 }),
-  crank: Object.freeze({ key: 'showcase.crank_turn', frames: 8, symmetry: 1 }),
-  chain: Object.freeze({ key: 'showcase.chain_run', frames: 4 }),
+  stand: Object.freeze({ key: ART.showcase_stand, frames: 1 }),
+  bike: Object.freeze({ key: ART.showcase_bike_on_stand, frames: 1 }),
+  wheel: Object.freeze({ key: ACT1_SHOWCASE_SHEETS.showcase_rear_wheel_spin.key, frames: ACT1_SHOWCASE_SHEETS.showcase_rear_wheel_spin.frames, symmetry: 12 }),
+  crank: Object.freeze({ key: ACT1_SHOWCASE_SHEETS.showcase_crank_turn.key, frames: ACT1_SHOWCASE_SHEETS.showcase_crank_turn.frames, symmetry: 1 }),
+  chain: Object.freeze({ key: ACT1_SHOWCASE_SHEETS.showcase_chain_run.key, frames: ACT1_SHOWCASE_SHEETS.showcase_chain_run.frames }),
 });
 
 /** A drivetrain at rest. `seated: false` is a chain that has come off. */
@@ -173,13 +175,19 @@ export function poseDriveTrain(parts, state, slots = SHOWCASE_SLOTS) {
 export function mountShowcase(scene, { x, floorY, depth = 3, enabled = showcaseEnabled(), slots = SHOWCASE_SLOTS } = {}) {
   if (!enabled || !showcaseArtReady(scene, slots)) return null;
   const pose = standPose();
-  const stand = scene.add.image(x, floorY, slots.stand.key).setOrigin(0.5, 1).setDepth(depth);
-  const bikeY = floorY - pose.rearGapPx;
-  const bike = scene.add.image(x, bikeY, slots.bike.key).setOrigin(0.5, 1).setDepth(depth + 1);
+  // All 5 showcase layers share the 128x112 canvas with bottom-center (0.5, 1)
+  // on the floor line (y = 111) and the 6 px rear lift painted into the art.
+  const placeImage = (key, layerDepth) => (
+    ACT1_ART[key]
+      ? addArt(scene, key, x, floorY, { anchor: 'ground', depth: layerDepth })
+      : scene.add.image(x, floorY, key).setOrigin(0.5, 1).setDepth(layerDepth)
+  );
+  const stand = placeImage(slots.stand.key, depth);
+  const bike = placeImage(slots.bike.key, depth + 1);
   const parts = {
-    wheel: scene.add.sprite(x, bikeY, slots.wheel.key, 0).setOrigin(0.5, 1).setDepth(depth + 1),
-    chain: scene.add.sprite(x, bikeY, slots.chain.key, 0).setOrigin(0.5, 1).setDepth(depth + 2),
-    crank: scene.add.sprite(x, bikeY, slots.crank.key, 0).setOrigin(0.5, 1).setDepth(depth + 3),
+    wheel: scene.add.sprite(x, floorY, slots.wheel.key, 0).setOrigin(0.5, 1).setDepth(depth + 1),
+    chain: scene.add.sprite(x, floorY, slots.chain.key, 0).setOrigin(0.5, 1).setDepth(depth + 2),
+    crank: scene.add.sprite(x, floorY, slots.crank.key, 0).setOrigin(0.5, 1).setDepth(depth + 3),
   };
   const rig = {
     stand, bike, parts, pose, state: createDriveTrain(), pending: 0, rate: 0,

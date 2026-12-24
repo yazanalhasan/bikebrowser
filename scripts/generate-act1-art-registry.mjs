@@ -30,7 +30,7 @@ const OUT = path.join(ROOT, 'src', 'game', 'assets', 'act1ArtRegistry.js');
 const BACKDROP_MIN = 512;
 
 const ICON_DIRS = new Set(['items', 'challenges', 'map', 'ui', 'fx']);
-const GROUND_DIRS = new Set(['props', 'plants', 'animals']);
+const GROUND_DIRS = new Set(['props', 'plants', 'animals', 'showcase']);
 
 function keyFor(entry) {
   const rel = entry.target_repo_path.split('#')[0];
@@ -42,6 +42,7 @@ function keyFor(entry) {
   const parts = rel.split('/');            // public assets game act1 <dir> <file>
   const dir = parts[4];
   const name = path.basename(parts[5], '.png');
+  if (dir === 'showcase') return `showcase.${name}`;
   return `act1.${dir}.${name}`;
 }
 
@@ -52,7 +53,7 @@ function anchorFor(entry, width, height) {
     return Math.max(width, height) >= BACKDROP_MIN ? 'backdrop' : 'tile';
   }
   if (entry.kind === 'terrain_tile') return 'tile';
-  if (entry.kind === 'ecology_sprite') return 'ground';
+  if (entry.kind === 'ecology_sprite' || entry.kind === 'showcase_prop') return 'ground';
   if (ICON_DIRS.has(dir)) return 'icon';
   if (GROUND_DIRS.has(dir)) return 'ground';
   return 'icon';
@@ -71,6 +72,7 @@ const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 
 const sprites = new Map();     // key -> record (props, icons, ecology, grounds)
 const characters = new Map();  // slot -> sheet record
+const showcaseSheets = new Map(); // slot -> showcase spritesheet record
 const atlases = new Map();     // png -> { frames: [] }
 const tilesets = new Map();
 
@@ -100,6 +102,26 @@ for (const entry of manifest.entries) {
       });
     }
     tilesets.get(rel).tiles += 1;
+    continue;
+  }
+
+  if (entry.kind === 'showcase_sheet') {
+    const f = entry.frame || {};
+    const { width, height } = pngSize(abs);
+    const frameWidth = f.frameWidth || 128;
+    const frameHeight = f.frameHeight || 112;
+    const frames = f.frames || Math.floor(width / frameWidth);
+    showcaseSheets.set(entry.slot, {
+      slot: entry.slot,
+      key: keyFor(entry),
+      path: loadPath,
+      frameWidth,
+      frameHeight,
+      frames,
+      anchor: 'ground',
+      width,
+      height,
+    });
     continue;
   }
 
@@ -206,6 +228,16 @@ for (const r of characters.values()) {
 lines.push('});');
 lines.push('');
 
+lines.push('/** Garage Showcase drivetrain horizontal strips (128x112 frames, shared bottom-center floor origin). */');
+lines.push('export const ACT1_SHOWCASE_SHEETS = Object.freeze({');
+for (const s of [...showcaseSheets.values()].sort((a, b) => a.slot.localeCompare(b.slot))) {
+  lines.push(`  ${j(s.slot)}: Object.freeze({ key: ${j(s.key)}, path: ${j(s.path)}, `
+    + `frameWidth: ${s.frameWidth}, frameHeight: ${s.frameHeight}, `
+    + `frames: ${s.frames}, anchor: ${j(s.anchor)}, width: ${s.width}, height: ${s.height} }),`);
+}
+lines.push('});');
+lines.push('');
+
 lines.push('/** Atlases that back the Act 1 art (frame lists come from the atlas JSON). */');
 lines.push('export const ACT1_ATLAS_FRAMES = Object.freeze({');
 for (const [rel, v] of atlases) {
@@ -250,5 +282,5 @@ lines.push('');
 fs.writeFileSync(OUT, lines.join('\n'), 'utf8');
 console.log(
   `wrote ${path.relative(ROOT, OUT)}: ${sprites.size} sprites, `
-  + `${characters.size} character sheets, ${atlases.size} atlases, ${tilesets.size} tileset(s)`,
+  + `${characters.size} character sheets, ${showcaseSheets.size} showcase sheets, ${atlases.size} atlases, ${tilesets.size} tileset(s)`,
 );

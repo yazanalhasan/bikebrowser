@@ -31,6 +31,7 @@ const THRESHOLD = 15;
 // excused from cleaning by editing the table alone.
 const DELIBERATE = [
   'public/assets/game/act1/props/zuzu_bike.png',
+  'public/assets/game/act1/showcase/bike_on_stand.png',
   'public/assets/ecology/plants/desert_lavender.png',
   'public/assets/game/act1/items/crystal_cluster.png',
 ];

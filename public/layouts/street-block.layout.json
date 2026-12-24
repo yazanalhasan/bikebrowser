@@ -123,7 +123,7 @@
     },
     "ramirez_house_label": {
       "x": 550,
-      "y": 245
+      "y": 232
     },
     "ramirez_house_collision": {
       "x": 550,
@@ -231,9 +231,10 @@
         "_note": "Was (70,120), across the front of Zuzu's house. South-west lawn now, west of Mr. Chen's bike; smaller so it fits the 95 px beside the bike."
       },
       {
-        "x": 60,
-        "y": 650,
-        "_note": "Was (80,545), where Mr. Chen's bike now stands. Below the bike (the bike ends at y=555; this starts at 564)."
+        "x": 380,
+        "y": 656,
+        "scale": 0.68,
+        "_note": "Moved from (60,650) where it sat under the bottom-left D-pad at 1280x720 and 1024x768; now sits south of the green house, clear of the D-pad, houses, kerb, and Desert Edge sign/exit."
       },
       {
         "x": 190,
@@ -267,13 +268,13 @@
       "_note": "Moved east from x=610 to spread the top-sidewalk props."
     },
     "street_sign": {
-      "x": 300,
+      "x": 725,
       "y": 272,
-      "_note": "Moved along the kerb rather than down it. At (500,275) the board sat in the band where Mrs. Ramirez's talk prompt appears; dropping it to y=292 put the board across her sprite instead. This spot is clear of both."
+      "_note": "Moved east along the north kerb from x=300 (where the sign pole sat directly behind Mr. Chen's hat) to the open lawn gap between Ramirez House and the Workshop."
     },
     "npc_mrs_ramirez": {
       "x": 550,
-      "y": 310
+      "y": 322
     },
     "ramirez_bike_icon": {
       "x": 400,

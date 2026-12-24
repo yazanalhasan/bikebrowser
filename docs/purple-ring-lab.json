@@ -563,6 +563,14 @@
    "ring_purple_before": 1,
    "ring_purple": 0,
    "ring_key_tinted": 0
+  },
+  {
+   "file": "public/assets/game/act1/showcase/bike_on_stand.png",
+   "kind": "deliberate",
+   "note": "Zuzu's bike (Garage Showcase): the spokes STAY PURPLE (owner decision)",
+   "ring_purple_before": 957,
+   "ring_purple": 957,
+   "ring_key_tinted": 953
   }
  ]
 }
