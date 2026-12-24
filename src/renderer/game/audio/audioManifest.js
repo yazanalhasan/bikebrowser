@@ -97,6 +97,7 @@ export const MUSIC = [
   {
     key: 'garage_warm_oud',
     path: '/game/audio/music/garage_warm_oud',
+    formats: ['.ogg'],
     category: 'music',
     loop: true,
     volume: 0.5,
@@ -161,6 +162,7 @@ export const MUSIC = [
   {
     key: 'neighborhood_hybrid_ride',
     path: '/game/audio/music/neighborhood_hybrid_ride',
+    formats: ['.ogg'],
     category: 'music',
     loop: true,
     volume: 0.55,
@@ -172,6 +174,7 @@ export const MUSIC = [
   {
     key: 'quest_focus_hybrid',
     path: '/game/audio/music/quest_focus_hybrid',
+    formats: ['.ogg'],
     category: 'music',
     loop: true,
     volume: 0.4,
@@ -272,6 +275,7 @@ export const STINGERS = [
   {
     key: 'reward_tarabi_stinger',
     path: '/game/audio/stingers/reward_tarabi_stinger',
+    formats: ['.ogg'],
     category: 'stinger',
     loop: false,
     volume: 0.7,
@@ -283,6 +287,7 @@ export const STINGERS = [
   {
     key: 'upgrade_unlock_hybrid',
     path: '/game/audio/stingers/upgrade_unlock_hybrid',
+    formats: ['.ogg'],
     category: 'stinger',
     loop: false,
     volume: 0.7,

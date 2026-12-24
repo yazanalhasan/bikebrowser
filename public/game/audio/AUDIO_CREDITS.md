@@ -150,3 +150,13 @@ Measured on the shipped `.ogg` (true peak is the higher of the `.ogg` and the `.
 | `stingers/upgrade_unlock` | stinger | 1.15 s | -15.9 | -5.7 | upgrade unlocked cue |
 
 The music and the five older original files were not re-levelled: this pass makes no music changes.
+
+## Post-processing after the sound pass (23 Dec 2026, BikeBrowser Audio & Voice)
+
+No new recordings or generated audio were added. These existing files were only re-processed with FFmpeg (and NumPy for the loop edits) on the box:
+
+- `music/qanun_jar_lid.mp3`, `music/warm_hands_quiet_gears.mp3`, `music/workshop_tarab.mp3`: turned down by 1.8 dB, 1.6 dB and 1.6 dB (plain gain, no limiting) and re-encoded at 192 kbps with the original title, artist, Suno comment and cover art kept. True peak before: +0.3, +0.1, +0.1 dBTP. After: -1.3, -1.8, -1.7 dBTP. Loudness after: -15.6, -15.5, -15.7 LUFS.
+- `ambient/garage_ambience.ogg` and `.mp3`: the loop point jumped by about 0.15 (full scale 1.0) and clicked. The last 0.5 s is now crossfaded (equal power) into the first 0.5 s, so the loop is 9.5 s and the jump is 0.007 (.ogg) and 0.013 (.mp3). Both files were made from the same decoded `.ogg`.
+- `music/neighborhood_hybrid_ride.ogg`, `music/quest_focus_hybrid.ogg`: notes that ran past the end were cut off by the generator, so the loop point jumped (0.11 and 0.31). A 3 ms fade-in and a 6 ms fade-out at the loop edges bring the jump to 0.003 and 0.006. Length, tempo and notes are unchanged. `quest_focus_hybrid` now peaks at -1.3 dBTP (was -0.7).
+- The manifest now lists `formats: ['.ogg']` for the five tracks that ship only as `.ogg` (`garage_warm_oud`, `neighborhood_hybrid_ride`, `quest_focus_hybrid`, `reward_tarabi_stinger`, `upgrade_unlock_hybrid`), so the loader no longer asks for an `.mp3` that does not exist.
+- Still over -1 dBTP and not changed here (outside this pass): `music/pixel_pedal_parade.mp3` (-0.4), `music/pyramid_sandwalk.mp3` (-0.5).
