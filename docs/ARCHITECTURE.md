@@ -33,7 +33,7 @@ This runs `@electron/rebuild -f -w better-sqlite3` against the project's Electro
 
 ## Production and Public Access
 
-**Production (`bike-browser.com`) is Cloudflare Pages, built from GitHub `main`** by `.github/workflows/deploy-cloudflare-pages.yml` (`npm ci`, `npm run build`, output dir `build`, see `wrangler.toml`). Server-side routes run as Pages Functions in `functions/api/` (`health`, `profile`, `rank`, `search`, `spelling-ocr`, `videos`) and `functions/game/[[path]].js`. The full procedure and deploy-verification steps are in `docs/DEPLOYMENT.md`.
+**Production (`bike-browser.com`) is Cloudflare Pages, built from GitHub `main`** by `.github/workflows/deploy-cloudflare-pages.yml` (`npm ci`, `npm run build`, output dir `build`, see `wrangler.toml`). Server-side routes run as Pages Functions in `functions/api/` (`health`, `profile`, `rank`, `search`, `spelling-ocr`, `videos`) `functions/assets/[[path]].js` and `functions/game/[[path]].js`. The full procedure and deploy-verification steps are in `docs/DEPLOYMENT.md`.
 
 **Never route the public production host to a local Vite server via a Cloudflare Tunnel.** The earlier version of this document described exactly that (`bike-browser.com` -> `localhost:5173`); that setup is retired and `docs/DEPLOYMENT.md` forbids it.
 
@@ -55,7 +55,7 @@ This runs `@electron/rebuild -f -w better-sqlite3` against the project's Electro
 The renderer includes a `useBackendReady` hook that polls the API health endpoint on startup. Backend-dependent pages (e.g. YouTube search) show "Starting search services..." while waiting, and a precise error if the server fails to start.
 
 ### Electron auto-start
-In Electron mode, `main.js` automatically starts the API server in-process (line ~569). If port 3001 is already taken, it reuses the existing server.
+In Electron mode, `main.js` automatically starts the API server in-process (`apiServer = createApiServer(...)` at `src/main/main.js` line ~614 on `main` @ 63b95522). If port 3001 is already taken, it reuses the existing server.
 
 ## Process Model
 
@@ -149,9 +149,9 @@ src/
 | `/safe-search` | SafeSearchPage | Normal |
 | `/current-projects` | CurrentProjectsPage | Normal |
 | `/play` | GamePage | **Immersive** (no chrome, 100dvh) |
-| `/spelling-trainer` | SpellingTrainerApp | per `App.jsx` (layout not re-verified) |
-| `/learn/letter-detective` | LetterDetectivePage (`/game/letter-detective` redirects here) | per `App.jsx` (layout not re-verified) |
-| `/multiplication-trainer` | MultiplicationTrainerApp | per `App.jsx` (layout not re-verified) |
+| `/spelling-trainer` | SpellingTrainerApp | Normal |
+| `/learn/letter-detective` | LetterDetectivePage (`/game/letter-detective` redirects here) | Normal |
+| `/multiplication-trainer` | MultiplicationTrainerApp | Normal |
 | `*` | redirect to `/` | - |
 
 ## Key Subsystems
@@ -178,4 +178,4 @@ Quest system: pure functions operating on save state. Audio: Web Audio API with 
 
 **Art** is declared in `docs/act1-art-manifest.json` and compiled into `src/game/assets/act1ArtRegistry.js` (see `docs/act1-art-integration.md`).
 
-**Phaser Editor:** the editor-driven base-class workflow described in earlier versions of this file is no longer how scenes are built; see `docs/PHASER_EDITOR_MIGRATION.md` (historical). `phasereditor2d.config.json` and `public/game/editor-assets/packs/*.json` still exist; `preload-pack.json` and `neighborhood-scene-pack.json` each still reference `neighborhood_world_v1`, `audio-pack.json` lists music, and the garage/ui packs are empty.
+**Phaser Editor:** the editor-driven base-class workflow described in earlier versions of this file is no longer how scenes are built; see `docs/PHASER_EDITOR_MIGRATION.md` (historical). `phasereditor2d.config.json` and `public/game/editor-assets/packs/*.json` still exist; `preload-pack.json` and `neighborhood-scene-pack.json` each still reference `neighborhood_world_v1`, `audio-pack.json` lists music and stingers, and the garage/ui packs are empty.

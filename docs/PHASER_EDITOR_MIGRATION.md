@@ -16,7 +16,7 @@
 
 ## Overview
 
-BikeBrowser uses **Phaser** (now 4.2.1; this document was written for Phaser 3) as the game runtime inside a React/Electron/Vite app. This document describes the migration from a fully hand-coded Phaser workflow to a **Phaser Editor-driven workflow** where scene layout, asset management, and prefabs are authored visually.
+BikeBrowser uses **Phaser 3** as the game runtime inside a React/Electron/Vite app. This document describes the migration from a fully hand-coded Phaser workflow to a **Phaser Editor-driven workflow** where scene layout, asset management, and prefabs are authored visually.
 
 **Key principle:** Phaser remains the runtime. Phaser Editor becomes the primary scene/asset/prefab authoring tool.
 
