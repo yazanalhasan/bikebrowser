@@ -3856,7 +3856,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "rows down,left,right,up; 4-frame walk cycle (col 0 neutral contact, col 1 left stride, col 2 passing, col 3 right stride)"
       },
       "provenance": {
         "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
@@ -3873,6 +3873,13 @@
       "qa": {
         "score": 4,
         "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow pixel-accurate walk animation from col 0)",
+        "seed": "deterministic-col0-stride-v1",
+        "notes": "Preserves col 0 painted identity 100%, adds 4-column walk stride + 1px bob, feet anchored at y=91"
       }
     },
     {
@@ -3891,7 +3898,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "derived from upgraded idle sheet (col 0 & 2 identical, col 1 & 3 lifted 1px)"
       },
       "provenance": {
         "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
@@ -3904,6 +3911,11 @@
       "qa": {
         "score": 4,
         "notes": "Matches its idle sheet exactly, by construction."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (derived 1px bob from upgraded idle sheet)"
       }
     },
     {
@@ -4093,7 +4105,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "rows down,left,right,up; 4-frame walk cycle (col 0 neutral contact, col 1 left stride, col 2 passing, col 3 right stride)"
       },
       "provenance": {
         "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
@@ -4110,6 +4122,13 @@
       "qa": {
         "score": 4,
         "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow pixel-accurate walk animation from col 0)",
+        "seed": "deterministic-col0-stride-v1",
+        "notes": "Preserves col 0 painted identity 100%, adds 4-column walk stride + 1px bob, feet anchored at y=91"
       }
     },
     {
@@ -4128,7 +4147,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "derived from upgraded idle sheet (col 0 & 2 identical, col 1 & 3 lifted 1px)"
       },
       "provenance": {
         "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
@@ -4141,6 +4160,11 @@
       "qa": {
         "score": 4,
         "notes": "Matches its idle sheet exactly, by construction."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (derived 1px bob from upgraded idle sheet)"
       }
     },
     {
@@ -4336,7 +4360,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "rows down,left,right,up; 4-frame walk cycle (col 0 neutral contact, col 1 left stride, col 2 passing, col 3 right stride)"
       },
       "provenance": {
         "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
@@ -4353,6 +4377,13 @@
       "qa": {
         "score": 4,
         "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow pixel-accurate walk animation from col 0)",
+        "seed": "deterministic-col0-stride-v1",
+        "notes": "Preserves col 0 painted identity 100%, adds 4-column walk stride + 1px bob, feet anchored at y=91"
       }
     },
     {
@@ -4371,7 +4402,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "derived from upgraded idle sheet (col 0 & 2 identical, col 1 & 3 lifted 1px)"
       },
       "provenance": {
         "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
@@ -4384,6 +4415,11 @@
       "qa": {
         "score": 4,
         "notes": "Matches its idle sheet exactly, by construction."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (derived 1px bob from upgraded idle sheet)"
       }
     },
     {
@@ -5026,7 +5062,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "rows down,left,right,up; 4-frame front walk stride cycle preserving 39x81 bbox and feet_baseline_y=91"
       },
       "provenance": {
         "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
@@ -5043,6 +5079,13 @@
       "qa": {
         "score": 4,
         "notes": "Four directions from one turnaround, so the clothes and the colours hold across all of them. Back view has no face. Reads as the same family as Jamilla and Mariam at 96px."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow pixel-accurate walk animation from col 0)",
+        "seed": "deterministic-col0-stride-v1",
+        "notes": "Preserves col 0 painted identity 100%, adds 4-column walk stride + 1px bob, feet anchored at y=91"
       }
     },
     {
@@ -5061,7 +5104,7 @@
         "cols": 4,
         "rows": 4,
         "feet_baseline_y": 91,
-        "row_order": "rows down,left,right,up; one pose per row, repeated across the 4 columns"
+        "row_order": "derived from upgraded idle sheet (col 0 & 2 identical, col 1 & 3 lifted 1px)"
       },
       "provenance": {
         "tool": "scripted derivation from the idle sheet (talk_from_idle.py)",
@@ -5074,6 +5117,11 @@
       "qa": {
         "score": 4,
         "notes": "Matches its idle sheet exactly, by construction."
+      },
+      "wave2_upgrade": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (derived 1px bob from upgraded idle sheet)"
       }
     },
     {
@@ -7239,6 +7287,2140 @@
       "qa": {
         "score": 4,
         "notes": "existing curated eb pixel-art asset; props_manifest status was generated-needs-art-review"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_assistant",
+      "hud_slot": "hud:assistant",
+      "target_repo_path": "public/assets/game/ui/icons/hud_assistant.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_assistant",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_crafting",
+      "hud_slot": "hud:crafting",
+      "target_repo_path": "public/assets/game/ui/icons/hud_crafting.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_crafting",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_home",
+      "hud_slot": "hud:home",
+      "target_repo_path": "public/assets/game/ui/icons/hud_home.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_home",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_inventory",
+      "hud_slot": "hud:inventory",
+      "target_repo_path": "public/assets/game/ui/icons/hud_inventory.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_inventory",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_item_fallback",
+      "hud_slot": "hud:item_fallback",
+      "target_repo_path": "public/assets/game/ui/icons/hud_item_fallback.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_item_fallback",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_milestones",
+      "hud_slot": "hud:milestones",
+      "target_repo_path": "public/assets/game/ui/icons/hud_milestones.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_milestones",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_notebook",
+      "hud_slot": "hud:notebook",
+      "target_repo_path": "public/assets/game/ui/icons/hud_notebook.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_notebook",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_pause",
+      "hud_slot": "hud:pause",
+      "target_repo_path": "public/assets/game/ui/icons/hud_pause.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_pause",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_quests",
+      "hud_slot": "hud:quests",
+      "target_repo_path": "public/assets/game/ui/icons/hud_quests.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_quests",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_resume",
+      "hud_slot": "hud:resume",
+      "target_repo_path": "public/assets/game/ui/icons/hud_resume.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_resume",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_shop",
+      "hud_slot": "hud:shop",
+      "target_repo_path": "public/assets/game/ui/icons/hud_shop.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_shop",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_sound_off",
+      "hud_slot": "hud:sound_off",
+      "target_repo_path": "public/assets/game/ui/icons/hud_sound_off.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_sound_off",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_hud_sound_on",
+      "hud_slot": "hud:sound_on",
+      "target_repo_path": "public/assets/game/ui/icons/hud_sound_on.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_hud_sound_on",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_agave_fiber",
+      "hud_slot": "item:agave_fiber",
+      "target_repo_path": "public/assets/game/ui/icons/item_agave_fiber.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_agave_fiber",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_algae_sample",
+      "hud_slot": "item:algae_sample",
+      "target_repo_path": "public/assets/game/ui/icons/item_algae_sample.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_algae_sample",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_aluminum",
+      "hud_slot": "item:aluminum",
+      "target_repo_path": "public/assets/game/ui/icons/item_aluminum.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_aluminum",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_barrel_cactus_pulp",
+      "hud_slot": "item:barrel_cactus_pulp",
+      "target_repo_path": "public/assets/game/ui/icons/item_barrel_cactus_pulp.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_barrel_cactus_pulp",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_basic_pump",
+      "hud_slot": "item:basic_pump",
+      "target_repo_path": "public/assets/game/ui/icons/item_basic_pump.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_basic_pump",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_basic_sensor",
+      "hud_slot": "item:basic_sensor",
+      "target_repo_path": "public/assets/game/ui/icons/item_basic_sensor.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_basic_sensor",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_battery_pack_kit",
+      "hud_slot": "item:battery_pack_kit",
+      "target_repo_path": "public/assets/game/ui/icons/item_battery_pack_kit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_battery_pack_kit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_bio_sample_agave",
+      "hud_slot": "item:bio_sample_agave",
+      "target_repo_path": "public/assets/game/ui/icons/item_bio_sample_agave.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_bio_sample_agave",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_bio_sample_bacteria",
+      "hud_slot": "item:bio_sample_bacteria",
+      "target_repo_path": "public/assets/game/ui/icons/item_bio_sample_bacteria.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_bio_sample_bacteria",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_bms_module",
+      "hud_slot": "item:bms_module",
+      "target_repo_path": "public/assets/game/ui/icons/item_bms_module.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_bms_module",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_brackets",
+      "hud_slot": "item:brackets",
+      "target_repo_path": "public/assets/game/ui/icons/item_brackets.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_brackets",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_brake_assembly",
+      "hud_slot": "item:brake_assembly",
+      "target_repo_path": "public/assets/game/ui/icons/item_brake_assembly.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_brake_assembly",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_brake_pads",
+      "hud_slot": "item:brake_pads",
+      "target_repo_path": "public/assets/game/ui/icons/item_brake_pads.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_brake_pads",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_cactus_water",
+      "hud_slot": "item:cactus_water",
+      "target_repo_path": "public/assets/game/ui/icons/item_cactus_water.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_cactus_water",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_calming_tea",
+      "hud_slot": "item:calming_tea",
+      "target_repo_path": "public/assets/game/ui/icons/item_calming_tea.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_calming_tea",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_casing_material",
+      "hud_slot": "item:casing_material",
+      "target_repo_path": "public/assets/game/ui/icons/item_casing_material.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_casing_material",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_cell_holder",
+      "hud_slot": "item:cell_holder",
+      "target_repo_path": "public/assets/game/ui/icons/item_cell_holder.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_cell_holder",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_chain_lube",
+      "hud_slot": "item:chain_lube",
+      "target_repo_path": "public/assets/game/ui/icons/item_chain_lube.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_chain_lube",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_circuit_boards",
+      "hud_slot": "item:circuit_boards",
+      "target_repo_path": "public/assets/game/ui/icons/item_circuit_boards.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_circuit_boards",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_components",
+      "hud_slot": "item:components",
+      "target_repo_path": "public/assets/game/ui/icons/item_components.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_components",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_copper_ore_sample",
+      "hud_slot": "item:copper_ore_sample",
+      "target_repo_path": "public/assets/game/ui/icons/item_copper_ore_sample.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_copper_ore_sample",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_copper_wire",
+      "hud_slot": "item:copper_wire",
+      "target_repo_path": "public/assets/game/ui/icons/item_copper_wire.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_copper_wire",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_creosote_leaves",
+      "hud_slot": "item:creosote_leaves",
+      "target_repo_path": "public/assets/game/ui/icons/item_creosote_leaves.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_creosote_leaves",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_creosote_resin",
+      "hud_slot": "item:creosote_resin",
+      "target_repo_path": "public/assets/game/ui/icons/item_creosote_resin.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_creosote_resin",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_deep_copper",
+      "hud_slot": "item:deep_copper",
+      "target_repo_path": "public/assets/game/ui/icons/item_deep_copper.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_deep_copper",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_desert_lavender_flowers",
+      "hud_slot": "item:desert_lavender_flowers",
+      "target_repo_path": "public/assets/game/ui/icons/item_desert_lavender_flowers.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_desert_lavender_flowers",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_display_unit",
+      "hud_slot": "item:display_unit",
+      "target_repo_path": "public/assets/game/ui/icons/item_display_unit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_display_unit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_drill",
+      "hud_slot": "item:drill",
+      "target_repo_path": "public/assets/game/ui/icons/item_drill.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_drill",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_drivetrain_assembly",
+      "hud_slot": "item:drivetrain_assembly",
+      "target_repo_path": "public/assets/game/ui/icons/item_drivetrain_assembly.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_drivetrain_assembly",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_ebike_conversion_kit",
+      "hud_slot": "item:ebike_conversion_kit",
+      "target_repo_path": "public/assets/game/ui/icons/item_ebike_conversion_kit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_ebike_conversion_kit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_energy_cake",
+      "hud_slot": "item:energy_cake",
+      "target_repo_path": "public/assets/game/ui/icons/item_energy_cake.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_energy_cake",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_ephedra_stems",
+      "hud_slot": "item:ephedra_stems",
+      "target_repo_path": "public/assets/game/ui/icons/item_ephedra_stems.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_ephedra_stems",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_fiber",
+      "hud_slot": "item:fiber",
+      "target_repo_path": "public/assets/game/ui/icons/item_fiber.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_fiber",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_frame_components",
+      "hud_slot": "item:frame_components",
+      "target_repo_path": "public/assets/game/ui/icons/item_frame_components.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_frame_components",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_healing_salve",
+      "hud_slot": "item:healing_salve",
+      "target_repo_path": "public/assets/game/ui/icons/item_healing_salve.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_healing_salve",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_hydration_jelly",
+      "hud_slot": "item:hydration_jelly",
+      "target_repo_path": "public/assets/game/ui/icons/item_hydration_jelly.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_hydration_jelly",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_inner_tube",
+      "hud_slot": "item:inner_tube",
+      "target_repo_path": "public/assets/game/ui/icons/item_inner_tube.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_inner_tube",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_inner_tube_material",
+      "hud_slot": "item:inner_tube_material",
+      "target_repo_path": "public/assets/game/ui/icons/item_inner_tube_material.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_inner_tube_material",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_jojoba_extract",
+      "hud_slot": "item:jojoba_extract",
+      "target_repo_path": "public/assets/game/ui/icons/item_jojoba_extract.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_jojoba_extract",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_jojoba_seeds",
+      "hud_slot": "item:jojoba_seeds",
+      "target_repo_path": "public/assets/game/ui/icons/item_jojoba_seeds.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_jojoba_seeds",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_lithium_cell",
+      "hud_slot": "item:lithium_cell",
+      "target_repo_path": "public/assets/game/ui/icons/item_lithium_cell.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_lithium_cell",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_mesquite_pods",
+      "hud_slot": "item:mesquite_pods",
+      "target_repo_path": "public/assets/game/ui/icons/item_mesquite_pods.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_mesquite_pods",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_mesquite_wood_sample",
+      "hud_slot": "item:mesquite_wood_sample",
+      "target_repo_path": "public/assets/game/ui/icons/item_mesquite_wood_sample.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_mesquite_wood_sample",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_microbial_sample",
+      "hud_slot": "item:microbial_sample",
+      "target_repo_path": "public/assets/game/ui/icons/item_microbial_sample.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_microbial_sample",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_motor_controller_kit",
+      "hud_slot": "item:motor_controller_kit",
+      "target_repo_path": "public/assets/game/ui/icons/item_motor_controller_kit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_motor_controller_kit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_multi_tool",
+      "hud_slot": "item:multi_tool",
+      "target_repo_path": "public/assets/game/ui/icons/item_multi_tool.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_multi_tool",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_nickel_strip",
+      "hud_slot": "item:nickel_strip",
+      "target_repo_path": "public/assets/game/ui/icons/item_nickel_strip.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_nickel_strip",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_palo_verde_pods",
+      "hud_slot": "item:palo_verde_pods",
+      "target_repo_path": "public/assets/game/ui/icons/item_palo_verde_pods.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_palo_verde_pods",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_patch_kit",
+      "hud_slot": "item:patch_kit",
+      "target_repo_path": "public/assets/game/ui/icons/item_patch_kit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_patch_kit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_pickaxe",
+      "hud_slot": "item:pickaxe",
+      "target_repo_path": "public/assets/game/ui/icons/item_pickaxe.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_pickaxe",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_plant_composite",
+      "hud_slot": "item:plant_composite",
+      "target_repo_path": "public/assets/game/ui/icons/item_plant_composite.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_plant_composite",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_prickly_pear_fruit",
+      "hud_slot": "item:prickly_pear_fruit",
+      "target_repo_path": "public/assets/game/ui/icons/item_prickly_pear_fruit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_prickly_pear_fruit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_prickly_pear_pads",
+      "hud_slot": "item:prickly_pear_pads",
+      "target_repo_path": "public/assets/game/ui/icons/item_prickly_pear_pads.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_prickly_pear_pads",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_protective_coating",
+      "hud_slot": "item:protective_coating",
+      "target_repo_path": "public/assets/game/ui/icons/item_protective_coating.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_protective_coating",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_raw_rubber",
+      "hud_slot": "item:raw_rubber",
+      "target_repo_path": "public/assets/game/ui/icons/item_raw_rubber.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_raw_rubber",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_reed_fiber",
+      "hud_slot": "item:reed_fiber",
+      "target_repo_path": "public/assets/game/ui/icons/item_reed_fiber.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_reed_fiber",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_river_minerals",
+      "hud_slot": "item:river_minerals",
+      "target_repo_path": "public/assets/game/ui/icons/item_river_minerals.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_river_minerals",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_saguaro_fruit",
+      "hud_slot": "item:saguaro_fruit",
+      "target_repo_path": "public/assets/game/ui/icons/item_saguaro_fruit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_saguaro_fruit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_scrap_metal",
+      "hud_slot": "item:scrap_metal",
+      "target_repo_path": "public/assets/game/ui/icons/item_scrap_metal.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_scrap_metal",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_scrap_rubber",
+      "hud_slot": "item:scrap_rubber",
+      "target_repo_path": "public/assets/game/ui/icons/item_scrap_rubber.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_scrap_rubber",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_steel_sample",
+      "hud_slot": "item:steel_sample",
+      "target_repo_path": "public/assets/game/ui/icons/item_steel_sample.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_steel_sample",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_steel_tubing",
+      "hud_slot": "item:steel_tubing",
+      "target_repo_path": "public/assets/game/ui/icons/item_steel_tubing.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_steel_tubing",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_stimulant_tea",
+      "hud_slot": "item:stimulant_tea",
+      "target_repo_path": "public/assets/game/ui/icons/item_stimulant_tea.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_stimulant_tea",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_sun_balm",
+      "hud_slot": "item:sun_balm",
+      "target_repo_path": "public/assets/game/ui/icons/item_sun_balm.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_sun_balm",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_surface_copper",
+      "hud_slot": "item:surface_copper",
+      "target_repo_path": "public/assets/game/ui/icons/item_surface_copper.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_surface_copper",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_tested_cell",
+      "hud_slot": "item:tested_cell",
+      "target_repo_path": "public/assets/game/ui/icons/item_tested_cell.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_tested_cell",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_tire_lever",
+      "hud_slot": "item:tire_lever",
+      "target_repo_path": "public/assets/game/ui/icons/item_tire_lever.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_tire_lever",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_tire_material",
+      "hud_slot": "item:tire_material",
+      "target_repo_path": "public/assets/game/ui/icons/item_tire_material.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_tire_material",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_tool_rack",
+      "hud_slot": "item:tool_rack",
+      "target_repo_path": "public/assets/game/ui/icons/item_tool_rack.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_tool_rack",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_wheel_assembly",
+      "hud_slot": "item:wheel_assembly",
+      "target_repo_path": "public/assets/game/ui/icons/item_wheel_assembly.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_wheel_assembly",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_wire_spool",
+      "hud_slot": "item:wire_spool",
+      "target_repo_path": "public/assets/game/ui/icons/item_wire_spool.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_wire_spool",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_wiring_harness",
+      "hud_slot": "item:wiring_harness",
+      "target_repo_path": "public/assets/game/ui/icons/item_wiring_harness.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_wiring_harness",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_wound_poultice",
+      "hud_slot": "item:wound_poultice",
+      "target_repo_path": "public/assets/game/ui/icons/item_wound_poultice.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_wound_poultice",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_wrench",
+      "hud_slot": "item:wrench",
+      "target_repo_path": "public/assets/game/ui/icons/item_wrench.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_wrench",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_yerba_mansa_root",
+      "hud_slot": "item:yerba_mansa_root",
+      "target_repo_path": "public/assets/game/ui/icons/item_yerba_mansa_root.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_yerba_mansa_root",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_yucca_fiber",
+      "hud_slot": "item:yucca_fiber",
+      "target_repo_path": "public/assets/game/ui/icons/item_yucca_fiber.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_yucca_fiber",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_item_yucca_root",
+      "hud_slot": "item:yucca_root",
+      "target_repo_path": "public/assets/game/ui/icons/item_yucca_root.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_item_yucca_root",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_shop_extra_patch_kit",
+      "hud_slot": "shop:extra_patch_kit",
+      "target_repo_path": "public/assets/game/ui/icons/shop_extra_patch_kit.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_shop_extra_patch_kit",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_shop_repair_stand",
+      "hud_slot": "shop:repair_stand",
+      "target_repo_path": "public/assets/game/ui/icons/shop_repair_stand.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_shop_repair_stand",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_shop_tool_rack",
+      "hud_slot": "shop:tool_rack",
+      "target_repo_path": "public/assets/game/ui/icons/shop_tool_rack.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_shop_tool_rack",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_shop_work_light",
+      "hud_slot": "shop:work_light",
+      "target_repo_path": "public/assets/game/ui/icons/shop_work_light.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_shop_work_light",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_toast_critical",
+      "hud_slot": "toast:critical",
+      "target_repo_path": "public/assets/game/ui/icons/toast_critical.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_toast_critical",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_toast_info",
+      "hud_slot": "toast:info",
+      "target_repo_path": "public/assets/game/ui/icons/toast_info.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_toast_info",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
+      }
+    },
+    {
+      "slot": "hud_icon_toast_warning",
+      "hud_slot": "toast:warning",
+      "target_repo_path": "public/assets/game/ui/icons/toast_warning.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Card #44",
+        "date": "2026-12-23",
+        "tool": "BikeBrowser Art & 3D Studio (Python/Pillow 32x32 bespoke painted pixel-art pipeline)",
+        "seed": "deterministic-card44-hud_icon_toast_warning",
+        "style": "32x32 RGBA, 1px warm dark-brown outline (#3a2315), top-left warm key light, Sonoran/workshop palette"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
       }
     }
   ]
