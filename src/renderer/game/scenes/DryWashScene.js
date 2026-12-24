@@ -627,6 +627,12 @@ export default class DryWashScene extends LocalSceneBase {
    * @private
    */
   _renderBrokenRemnants() {
+    if (hasArt(this, ART.bridge_broken_remnants)) {
+      this._brokenRemnants = this.add.image(415, 400, ART.bridge_broken_remnants)
+        .setOrigin(0.5, 0.5)
+        .setDepth(4);
+      return;
+    }
     const g = this.add.graphics();
     g.lineStyle(0);
 

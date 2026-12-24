@@ -16,8 +16,8 @@
  *
  * All coordinates are in DryWashScene world space (900x600).
  * - Four planks span x = 155..675 (totalSpanWidth = 520) centered at y = 400.
- * - Each plank is 130x18 logically, rendered at 130x24 with origin (0.5, 0.5),
- *   so deckTopY = 388, deckBottomY = 412, and the wooden riding lane surface
+ * - Each plank is 130x18 logically, rendered at 130x88 with origin (0.5, 0.5),
+ *   so deckTopY = 356, deckBottomY = 444, and the wooden riding lane surface
  *   sits at rideSurfaceY = 394.
  * - zuzu_bike_idle (96x112, origin 0.5, 1) has its average tire contact line
  *   8px above the bottom of its sprite cell (front tire at row 107, rear tire
@@ -30,10 +30,10 @@ export const BRIDGE_DECK_SPEC = Object.freeze({
   slotCount: 4,
   slotWidth: 130,
   slotHeight: 18,
-  plankDisplayHeight: 24,
+  plankDisplayHeight: 88,
   slotCenterY: 400,
-  deckTopY: 388,
-  deckBottomY: 412,
+  deckTopY: 356,
+  deckBottomY: 444,
   rideSurfaceY: 394,
   bikeWheelContactFromBottom: 8,
   plankOrigin: Object.freeze({ x: 0.5, y: 0.5 }),
