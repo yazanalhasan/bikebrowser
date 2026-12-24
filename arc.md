@@ -211,6 +211,12 @@ advanced workbench access, or first spacecraft-related clue).
 
 ### Act 2 — Earth Expansion / Global Resources / Spacecraft Engineering
 
+**v1.5 clarification:** in Act 2 the spacecraft is the **capstone**,
+built at the very end of Act 2 after the full Vehicle Engineering
+Progression Ladder; "Spacecraft Engineering" in this heading names
+that capstone, not the starting point or the whole content of Act 2
+(see "Act 2 Vehicle Engineering Progression Ladder (v1.5)" below).
+
 **Setting:** an explicitly geographic 2D map covering six committed
 regions plus the Sonoran starting region. The player learns that
 no advanced machine comes from one place. Spacecraft require
@@ -338,6 +344,9 @@ travel capability it needs is engineered, tested, and certified.
 The exact tier → region mapping beyond "Mexico & Andes is the first
 Act 2 region" (see below) is not fixed by this ruling and is left to
 future Act 2 design; agents must not invent it.
+Which tier (for example the e-bike, the first Act 2 rung) makes
+Mexico & Andes reachable will be confirmed when the Act 2 region
+ordering is finalized; until then this mapping stays open.
 
 **Portable multi-tier Vehicle Engineering Planner (v1.5).** The
 planner / lab UI used to design, build, test, and certify vehicles
@@ -358,7 +367,8 @@ abstractions: each reachable Act 2 region is a full playable scene,
 reached and selected through the global map.
 
 **First Act 2 region: Mexico & Andes (v1.5).** Mexico & Andes is the
-first Act 2 region and the next regional scenes to build. It stays
+first Act 2 region, and its scenes are the next regional scenes to
+build. It stays
 **explicitly gated on an approved human cultural brief**: per the §2
 cultural representation rule, no Mexico, Andes, Quechua, or other
 culture-specific content may be generated or shipped without a
@@ -380,6 +390,94 @@ unchanged**. This supersedes the November 29, 2026 "Coming in Act 2"
 lock for Act 2 only. The unlock does not relax any culture gate:
 these quests are universal biology/science mechanics with zero
 culture-specific content.
+
+**Canonical progression backbone — repo reconciliation (v1.5).**
+The ladder above is the design statement of a progression backbone
+that **already exists in the repository**. That backbone is the
+single source of truth for phases, tiers, and eras. Agents and
+implementations **must not create a parallel or duplicate tier
+schema**, era list, phase table, or ladder definition; Act 2 vehicle
+work extends these existing files and reads tier identity from them.
+
+| Phase | `PHASE_NAMES` (`milestones.js`) | Ladder tier | Era reward id | Completion milestone |
+|---|---|---|---|---|
+| 1 | Bicycle | bike (Act 1) | `era_1_bikes` | `ms_neighborhood_hero` |
+| 2 | E-Bike | e-bike | `era_3_ebikes` | `ms_ebike_complete` |
+| 3 | Motorcycle | motorcycle | `era_4_motorcycles` | `ms_motorcycle_complete` |
+| 4 | Car | car | `era_5_cars` | `ms_car_complete` |
+| 5 | Boat | boat | `era_2_boats` | `ms_boat_complete` |
+| 6 | Flight | plane | `era_6_planes` | `ms_plane_complete` |
+| 7 | Space | spacecraft (Act 2 capstone) | `era_7_space` | `ms_spacecraft_complete` |
+| 8 | Chemistry | (post-ladder science phase) | — | — |
+| 9 | Biology | (post-ladder science phase) | — | — |
+| 10 | Planetary Engineering | (post-ladder endgame phase) | — | — |
+
+The numeric prefixes inside the era ids are historical labels, not
+the order: `era_2_boats` belongs to Phase 5 and `era_3_ebikes` to
+Phase 2. Phase order, not era-id numbering, defines the ladder.
+
+Backbone files (verified against the repository):
+
+- `src/renderer/game/data/milestones.js` — canonical milestone tree;
+  exports `PHASE_NAMES` (1 Bicycle, 2 E-Bike, 3 Motorcycle, 4 Car,
+  5 Boat, 6 Flight, 7 Space, 8 Chemistry, 9 Biology, 10 Planetary
+  Engineering), and each milestone carries `phase`, `dependencies`,
+  `conditions`, and `rewards` (including `era` rewards).
+- `src/renderer/game/systems/milestoneEngine.js` — evaluates
+  milestones, resolves dependencies, applies rewards, and tracks
+  `currentPhase` (the highest phase with a completed milestone).
+- `src/renderer/game/data/progression.js` — era/chapter records
+  (`ERAS`, `ERA_MAP`, `getCurrentEra`, `getNextEra`, `SKILLS`). It is
+  subordinate to `milestones.js` and must match its phase order.
+- `src/renderer/game/data/ebikeParts.js` — e-bike tier parts
+  (`EBIKE_PARTS`, `EBIKE_RULES`, `MOTOR_VARIANTS`; battery →
+  controller → motor graph), used by `systems/ebikeSystem.js`.
+- `src/renderer/game/data/batteryParts.js` — battery cells, series/
+  parallel configurations, and BMS specs, used by
+  `systems/batterySystem.js`.
+- `src/renderer/game/data/factories.js` — friend factories that feed
+  bike repair, battery construction, and e-bike assembly, with
+  biology specializations (`FACTORY_BIOLOGY`), used by
+  `systems/factorySystem.js`.
+- `src/renderer/game/data/discoveryUnlocks.js` — world-location to
+  quest unlocks, including `salt_river` → `boat_puzzle`.
+
+**Portable multi-tier Vehicle Engineering Planner wiring (v1.5).**
+The planner (Section 4) is wired directly into this backbone: tier
+identity and order come from `milestones.js` `PHASE_NAMES` and
+milestone phases; tier completion and certification state come from
+`milestoneEngine.js`; era records come from `progression.js` once
+aligned; e-bike tier modules and materials come from `ebikeParts.js`
+and `batteryParts.js`; production inputs come from `factories.js`.
+The planner parameterizes one UI over these data sources and defines
+no tier list of its own.
+
+**Known `progression.js` inconsistencies (to be fixed in Work Board
+Card #66, Draft PR #39).** In `progression.js`, the `ERAS` array
+lists `era_2_boats` second, before `era_3_ebikes`, and
+`era_3_ebikes` has `unlockReq` `{ era: 'era_2_boats' }`, so boats
+come before e-bikes — contradicting `milestones.js` (E-Bike Phase 2,
+Boat Phase 5) and this ladder. `era_6_planes` and `era_7_space` also
+omit `boat` from their `vehicles` lists. In addition, the era and
+skill records carry raw emoji `icon` fields. Card #66 aligns
+`progression.js` to `milestones.js` (E-Bike Phase 2, Boat Phase 5)
+and cleans up the emoji `icon` fields. No module currently imports
+`progression.js`, so the conflict is latent. Until Card #66 lands,
+`milestones.js` phase order is authoritative.
+
+**Known backbone nuances (recorded, not changed here).** The phase
+*numbers* in `milestones.js` follow the ladder, but the dependency
+graph does not fully enforce strict order: Phase 5 `ms_buoyancy`
+depends only on the Phase 1 `ms_neighborhood_hero` and on quest
+`boat_puzzle` (the Act 1 raft quest "The Floating Challenge"), so
+boat-phase milestones can complete early. The Act 1 raft/buoyancy
+play is a precursor, not the Act 2 boat tier. Phase 2 e-bike
+milestones depend on two of the four Act 2 biology quests:
+`ms_motor_integration` requires `engineer_bacteria`, and
+`ms_ebike_complete` requires `bio_battery_integration`. This links
+the e-bike tier to the Act 2 biology unlock recorded below. Any
+change to these dependencies is separate code work under the usual
+gates, not part of this document.
 
 **Kid-safe.** Every ladder tier, the planner, and the biology
 quests remain kid-safe: engineering failure is feedback, not
@@ -827,7 +925,25 @@ No "for spacecraft only" or other act-/tier-specific branch
 (§8.2). Scene code may mount the planner, but planner state belongs
 to the player (Portability Principle). Spacecraft-tier content stays
 gated until the late-Act-2 capstone. Art uses manifest/registry
-slots (`hasArt`/`addArt`).
+slots (`hasArt`/`addArt`). The planner reads tiers only from the
+canonical backbone in Section 3 (`milestones.js`, `progression.js`,
+`milestoneEngine.js`, `ebikeParts.js`, `batteryParts.js`,
+`factories.js`) and defines no parallel tier schema.
+
+**Primitive declarations (per §8.1):**
+
+- **Environmental primitives consulted:** biome and terrain of the
+  hosting scene, read through the existing world-model queries (for
+  example `getBiomeAt()`), never through a planner-owned copy.
+- **Progression primitives updated:** milestone completion, phase
+  progress (`currentPhase`), and unlock/era rewards owned by
+  `milestones.js` and `milestoneEngine.js`; the planner keeps no
+  separate progression record.
+- **Act 1 → Act 3 scaling:** one planner serves bike upgrades in
+  Act 1, every Act 2 ladder tier through the spacecraft capstone at
+  the end of Act 2, and later carry-forward engineering, with the
+  tier as a data parameter and no act-specific or tier-specific
+  branch (§8.2).
 
 ---
 
@@ -1295,3 +1411,17 @@ Future carry-forward substrate documents must include an equivalent
   including §2, §4 Architectural Discipline, §7, and §8, is
   preserved verbatim except for these additive references and
   status markers.
+  Reconciliation addendum (same date): the ladder is mapped 1:1 to
+  the existing backbone in `src/renderer/game/data/milestones.js`
+  (`PHASE_NAMES` Phases 1–10), with `progression.js`,
+  `ebikeParts.js`, `batteryParts.js`, `factories.js`,
+  `discoveryUnlocks.js`, and
+  `src/renderer/game/systems/milestoneEngine.js` named as the single
+  source of truth; parallel or duplicate tier schemas are forbidden.
+  The `progression.js` ordering inconsistency (`era_2_boats` before
+  `era_3_ebikes`) and its raw emoji `icon` fields are recorded for
+  fix in Work Board Card #66 (Draft PR #39). Review notes folded in:
+  a §8.1 primitive declaration for the planner, the Act 2 heading
+  clarification that the spacecraft is the Act 2 capstone, the
+  Mexico & Andes grammar fix, and the open tier-to-region
+  reachability note for Mexico & Andes.
