@@ -870,6 +870,10 @@ export default function GameContainer() {
     // Listen for physics education data
     bridgeRegistry('physicsHUD', (_p, v) => setPhysicsHUD(v));
     bridgeRegistry('heatHud', (_p, v) => setHeatHud(v || null));
+    // QA Round 2 NICE 1: if the scene already published heat state before
+    // this listener attached, show the pill now instead of waiting for the
+    // next heat/water change.
+    setHeatHud(game.registry.get('heatHud') || null);
     bridgeRegistry('physicsQuestion', (_p, v) => {
       if (v) {
         setPhysicsQuestion(v);
@@ -2473,16 +2477,22 @@ export default function GameContainer() {
         </div>
       )}
 
-      {/* ---- Visible Heat & Hydration Cue (outdoor heat / low water) ---- */}
+      {/* ---- Visible Heat & Hydration Cue (outdoor heat / low water) ----
+          Bottom-centre at every size. On phones it sits above the d-pad
+          (bottom 11.5rem): the top-left corner is taken by the Act 1 card /
+          Goals chip, and the band under the HUD stack is where phone toasts
+          land (top 12.5rem), so neither can hold it without overlap (QA
+          Round 2 MUST). */}
       {phase === 'playing' && !dialog && !anyPanelOpen && !overlayOpen && !sceneOwnsHud
         && heatHud && (heatHud.warning || heatHud.hydration < 0.5) && (
         <div
           data-testid="heat-hydration-pill"
           role="status"
           aria-live="polite"
-          className="absolute top-14 sm:top-auto sm:bottom-3 left-3 sm:left-1/2 sm:-translate-x-1/2 z-15 pointer-events-none
+          data-heat-pill-slot="bottom-center"
+          className="absolute bottom-[11.5rem] sm:bottom-3 left-1/2 -translate-x-1/2 z-15 pointer-events-none
                      rounded-full bg-amber-950/90 text-amber-100 border border-amber-400/80
-                     px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold shadow-md whitespace-nowrap max-w-[calc(100vw-5rem)] sm:max-w-[calc(100vw-2rem)] truncate"
+                     px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold shadow-md whitespace-nowrap max-w-[calc(100vw-1rem)]"
         >
           {heatHud.warning ? 'Heat: High' : 'Water Low'} | Water {heatHud.waterPct ?? Math.round((heatHud.hydration ?? 0.8) * 100)}% - Shade or Pack
         </div>

@@ -80,8 +80,14 @@ test('Must-fix 2a: LakeEdgeScene dock has generous radius in all modes and quest
   );
   assert.match(
     localSrc,
-    /worldTargetNearby/,
-    'LocalSceneBase must set worldTargetNearby so companion Talk hides whenever ANY world target is in range',
+    /this\.registry\.set\(\s*'worldTargetNearby'\s*,\s*Boolean\(\s*winner\s*&&\s*winner\.kind\s*!==\s*'companion'\s*\)\s*\)/,
+    'LocalSceneBase must publish worldTargetNearby=true exactly when a non-companion world target wins E',
+  );
+  const compSrc2a = readSrc('src/renderer/game/systems/companionSystem.js');
+  assert.match(
+    compSrc2a,
+    /registry\?\.get\?\.\('worldTargetNearby'\)\s*===\s*true/,
+    'companionSystem must hide the Talk chip when worldTargetNearby is true',
   );
 });
 
@@ -228,4 +234,60 @@ test('Polish 7b: Act 1 completion prompt tells players to use the Bike GPS post 
     /road beyond the desert.*Bike GPS|Bike GPS.*road beyond the desert/i,
     'Act 1 completion card must mention Bike GPS post on Home Street',
   );
+});
+
+// ── Round 2: Phone heat pill lives in the top-left HUD stack ─────────────────
+
+test('Round 2 QA MUST: heat pill sits bottom-centre, above the phone d-pad, never pinned at top-14 over the Act 1 card', () => {
+  const gcSrc = readSrc('src/renderer/game/GameContainer.jsx');
+  const at = gcSrc.indexOf('data-testid="heat-hydration-pill"');
+  assert.ok(at > 0, 'heat pill missing');
+  assert.equal(gcSrc.indexOf('data-testid="heat-hydration-pill"', at + 1), -1, 'exactly one heat pill element');
+  const block = gcSrc.slice(at, at + 900);
+  assert.doesNotMatch(block, /top-14/, 'pill must not be pinned to the phone top-left');
+  assert.match(block, /bottom-\[11\.5rem\] sm:bottom-3/, 'phone pill sits above the d-pad; desktop/tablet stay at bottom-3');
+  assert.match(block, /left-1\/2 -translate-x-1\/2/, 'pill is bottom-centred');
+  assert.doesNotMatch(block, /truncate/, 'pill text must not be truncated');
+});
+
+test('Round 2 QA NICE 1: GameContainer seeds heatHud from the registry on mount', () => {
+  const gcSrc = readSrc('src/renderer/game/GameContainer.jsx');
+  assert.match(gcSrc, /setHeatHud\(game\.registry\.get\('heatHud'\) \|\| null\)/, 'heatHud must be seeded from registry');
+});
+
+// ── Round 2 EB3 NICEs ─────────────────────────────────────────────────────────
+
+function loadPickCelebrationY() {
+  const src = readSrc('src/renderer/game/scenes/StreetBlockScene.js');
+  const start = src.indexOf('  _pickCelebrationY(preferred, camHeight, phonePortrait, avoidBands = []) {');
+  assert.ok(start >= 0, '_pickCelebrationY missing');
+  const end = src.indexOf('\n  }\n', start);
+  const body = src.slice(start, end + 4).trim();
+  return new Function(`return {${body}}; `)()._pickCelebrationY;
+}
+
+test('Round 2 EB3 NICE 1: _pickCelebrationY moves the banner off an overlapping NPC band and keeps it otherwise', () => {
+  const pick = loadPickCelebrationY();
+  // Desktop 1280x720: preferred 122, banner spans 100..176. Mrs. Ramirez band overlaps it.
+  const overlapping = [{ top: 110, bottom: 200 }];
+  const moved = pick(122, 720, false, overlapping);
+  assert.ok(!(moved - 22 < 200 && moved + 54 > 110), `moved banner y=${moved} must clear the NPC band`);
+  // No overlap: preferred is kept.
+  assert.equal(pick(122, 720, false, [{ top: 300, bottom: 420 }]), 122);
+  assert.equal(pick(122, 720, false, []), 122);
+  // Phone 390x844: preferred ~574 (lower band); if an NPC band covers it, pick another clear candidate.
+  const phonePreferred = Math.round(844 * 0.68);
+  const phoneMoved = pick(phonePreferred, 844, true, [{ top: phonePreferred - 30, bottom: phonePreferred + 60 }]);
+  assert.ok(!(phoneMoved - 22 < phonePreferred + 60 && phoneMoved + 54 > phonePreferred - 30), `phone banner y=${phoneMoved} must clear the NPC band`);
+});
+
+test('Round 2 EB3 NICE 2: CopperMineScene._mintCopperOreSampleIfNeeded delegates to mintCopperOreSampleAndSync', () => {
+  const src = readSrc('src/renderer/game/scenes/CopperMineScene.js');
+  assert.match(src, /import\s*\{[^}]*mintCopperOreSampleAndSync[^}]*\}\s*from\s*'\.\.\/systems\/questSystem\.js'/);
+  const start = src.indexOf('  _mintCopperOreSampleIfNeeded() {');
+  assert.ok(start >= 0);
+  const body = src.slice(start, src.indexOf('\n  }\n', start));
+  assert.match(body, /mintCopperOreSampleAndSync\(st\)/, 'mine pickup handler must call mintCopperOreSampleAndSync');
+  assert.match(body, /registry\.set\('gameState',\s*updated\)/, 'synced state must be written back');
+  for (const call of ['this._mintCopperOreSampleIfNeeded()']) assert.ok(src.includes(call));
 });
