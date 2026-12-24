@@ -576,3 +576,9 @@ test('when merge-base is HEAD and the pinned baseline is in history, changes sin
   assert.deepEqual([...new Set(report.findings.map((f) => f.file))], [SCENES + 'GlobalMapScene.js']);
   assert.equal(code, 1);
 });
+
+test('the audit is wired into package.json and the pre-push checks', () => {
+  const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(pkg.scripts['audit:act2-governance'], 'node scripts/audit-act2-governance.mjs');
+  assert.match(readFileSync(path.join(ROOT, 'scripts', 'pre-push.mjs'), 'utf8'), /args: \['scripts\/audit-act2-governance\.mjs'\]/);
+});
