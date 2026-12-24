@@ -1,5 +1,7 @@
 // P4: the HUD icon hookup. What ships must not change: the switch is
-// off by default and there is no icon art until the owner approves it.
+// off by default. The owner approved the painted 32x32 icon look for
+// all 97 slots (Card #44, 2026-12-23), so HUD_ICON_ART now maps every
+// slot; the painted icons only draw when the switch is on.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -37,8 +39,10 @@ test('the switch is off by default, and on only by ?hudicons or the saved settin
   assert.equal(withPage({ stored: '0' }, hudIconsEnabled), false);
 });
 
-test('no icon art ships until the owner approves it: the art table is empty', () => {
-  assert.deepEqual(Object.keys(HUD_ICON_ART), []);
+test('the owner-approved icon art covers every slot: all 97 are mapped', () => {
+  const slots = Object.keys(allHudSlots()).sort();
+  assert.equal(slots.length, 97);
+  assert.deepEqual(Object.keys(HUD_ICON_ART).sort(), slots);
 });
 
 test('any art that is added later is a real file, in the art manifest, on a known slot', () => {
@@ -55,7 +59,11 @@ test('any art that is added later is a real file, in the art manifest, on a know
 
 test('with the switch off, or no art, a slot renders the emoji that was there', () => {
   assert.deepEqual(resolveHudIcon('hud:inventory', '🎒', { enabled: false }), { glyph: '🎒' });
-  assert.deepEqual(resolveHudIcon('hud:inventory', '🎒', { enabled: true }), { glyph: '🎒' });
+  // Switch on: the approved painted icon for the slot is drawn.
+  assert.deepEqual(resolveHudIcon('hud:inventory', '🎒', { enabled: true }),
+    { src: HUD_ICON_ART['hud:inventory'] });
+  // Switch on but the slot has no art: the emoji that was there.
+  assert.deepEqual(resolveHudIcon('hud:inventory', '🎒', { enabled: true, art: {} }), { glyph: '🎒' });
   const art = { 'hud:inventory': '/x.png' };
   assert.deepEqual(resolveHudIcon('hud:inventory', '🎒', { enabled: false, art }), { glyph: '🎒' });
   assert.deepEqual(resolveHudIcon('hud:inventory', '🎒', { enabled: true, art }), { src: '/x.png' });
@@ -63,13 +71,16 @@ test('with the switch off, or no art, a slot renders the emoji that was there', 
   assert.deepEqual(resolveHudIcon('item:not_a_thing', undefined, { enabled: true }), { glyph: '📦' });
 });
 
-test('every item, shop row and HUD mark has a slot, and all of them are pending', () => {
+test('every item, shop row and HUD mark has a slot, and none is pending', () => {
   const slots = allHudSlots();
   for (const [id, item] of Object.entries(ITEMS)) assert.equal(slots[itemSlot(id)], item.icon);
   for (const row of SHOP_ITEMS) assert.equal(slots[shopSlot(row.id)], row.icon);
   const expected = Object.keys(HUD_SLOTS).length + Object.keys(ITEMS).length + SHOP_ITEMS.length;
   assert.equal(Object.keys(slots).length, expected);
-  assert.equal(pendingHudIcons().length, expected);
+  assert.equal(expected, 97);
+  assert.equal(pendingHudIcons().length, 0);
+  // With no art at all every slot is pending; one mapped slot leaves one fewer.
+  assert.equal(pendingHudIcons({}).length, expected);
   assert.equal(pendingHudIcons({ 'hud:home': '/x.png' }).length, expected - 1);
   assert.equal(HUD_ICON_PX, 32);
 });
