@@ -95,11 +95,17 @@ export const APPROVED_ACT2_BIOLOGY_QUESTS = Object.freeze([
 
 export const GATED_REGIONS = Object.freeze(['pakistan', 'malay']);
 
+/** Major places of each gated region; a region approval covers its own places. */
+const PAKISTAN_PLACES = ['lahore', 'karachi', 'islamabad', 'rawalpindi', 'peshawar', 'faisalabad', 'multan', 'quetta',
+  'punjab', 'sindh', 'balochistan', 'swat valley'];
+const MALAY_PLACES = ['kuala lumpur', 'putrajaya', 'penang', 'melaka', 'malacca', 'johor', 'ipoh', 'sarawak', 'kota kinabalu'];
+
 /** Terms that mark culture-specific content. Matched case-insensitively. */
 export const CULTURE_TERMS = Object.freeze({
   gated_region: [
     'pakistan', 'pakistani', 'urdu', 'punjabi', 'sindhi', 'pashto', 'balochi', 'karakoram', 'khewra',
     'malay', 'malays', 'malaysia', 'malaysian', 'melayu', 'batik', 'kampung', 'borneo',
+    ...PAKISTAN_PLACES, ...MALAY_PLACES,
   ],
   region_or_people: [
     'andes', 'andean', 'mexico', 'mexican', 'quechua', 'inca', 'aztec', 'maya', 'arabian', 'arab',
@@ -446,7 +452,7 @@ function matchTerms(rel, line, briefs, categoryFilter) {
     if (!re.test(hayWords) && !re.test(hayRaw)) continue;
     seen.add(term);
     const gated = category === 'gated_region';
-    const regionId = /malay|batik|kampung|borneo|melayu/.test(term) ? 'malay' : 'pakistan';
+    const regionId = /malay|batik|kampung|borneo|melayu/.test(term) || MALAY_PLACES.includes(term) ? 'malay' : 'pakistan';
     if (gated && briefs.regions.includes(regionId)) continue;
     if (!gated && briefAllowsTerm(briefs, rel, term)) continue;
     hits.push({ rule: gated ? 'gated-region' : 'unbriefed-culture-content', category, term });

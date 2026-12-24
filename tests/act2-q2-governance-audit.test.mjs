@@ -884,3 +884,18 @@ test('R4 non-Latin script: a human brief can allow it', () => {
   const { code, report } = audit(fixture({ extra: { [LAB]: "export const L = '" + script(0x645) + "';\n" }, briefs: brief }));
   assert.equal(code, 0, JSON.stringify(report?.findings));
 });
+
+for (const [region, places] of [
+  ['pakistan', ['Lahore', 'Karachi', 'Islamabad', 'Rawalpindi', 'Peshawar', 'Faisalabad', 'Multan', 'Quetta', 'Punjab', 'Sindh', 'Balochistan', 'Swat Valley']],
+  ['malay', ['Kuala Lumpur', 'Putrajaya', 'Penang', 'Melaka', 'Malacca', 'Johor', 'Ipoh', 'Sarawak', 'Kota Kinabalu']],
+]) {
+  for (const place of places) {
+    test('R4 place names: ' + place + ' is gated ' + region + ' content', () => {
+      const extra = { [LAB]: "export const PIN = '" + place + "';\n" };
+      flags(extra, place, place.toLowerCase(), 'gated-region');
+      const approval = { gatedRegionApprovals: [{ region, approvedBy: 'Dr. Yazan', approvedOn: '2026-12-24' }] };
+      const { code, report } = audit(fixture({ extra, briefs: approval }));
+      assert.equal(code, 0, place + ' ' + JSON.stringify(report?.findings));
+    });
+  }
+}
