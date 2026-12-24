@@ -17,7 +17,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { stripComments, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS } from '../scripts/audit-act2-governance.mjs';
+import { stripComments, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS, ACT2_BASELINE } from '../scripts/audit-act2-governance.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SCRIPT = path.join(ROOT, 'scripts', 'audit-act2-governance.mjs');
@@ -543,4 +543,36 @@ test('cultural content is still flagged, including next to biology "culture" wor
     assert.equal(code, 1, line);
     assert.ok(terms(report).includes(term), line + ' ' + terms(report));
   }
+});
+
+test('default run on main still scans committed files without act2/spacecraft in the path (merge-base is HEAD)', () => {
+  const { dir, git } = gitFixture();
+  git('checkout', '-q', 'main');
+  put(dir, SCENES + 'GlobalMapScene.js', "export const LINE = 'Visit the temple festival';\n");
+  git('add', '-A'); git('commit', '-q', '-m', 'merged');
+  const { code, report } = audit(dir);
+  assert.equal(code, 1, JSON.stringify(report?.act2Files));
+  assert.ok(report.act2Files.includes(SCENES + 'GlobalMapScene.js'));
+  assert.ok(terms(report).includes('temple'));
+  assert.equal(report.baseMode, 'empty baseline, full scan (merge-base is HEAD)');
+});
+
+test('when merge-base is HEAD and the pinned baseline is in history, changes since it are scanned', () => {
+  // A clone of this repository has ACT2_BASELINE in its history.
+  const dir = mkdtempSync(path.join(tmpdir(), 'act2-q2-audit-'));
+  dirs.push(dir);
+  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  execFileSync('git', ['clone', '-q', '--shared', '--no-checkout', ROOT, dir], { stdio: 'ignore' });
+  git('config', 'user.email', 'audit@example.com');
+  git('config', 'user.name', 'audit');
+  git('config', 'commit.gpgsign', 'false');
+  git('checkout', '-q', '-B', 'main', ACT2_BASELINE);
+  put(dir, SCENES + 'GlobalMapScene.js', "export const LINE = 'Visit the temple festival';\n");
+  git('add', '-A'); git('commit', '-q', '-m', 'merged');
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+  const { code, report } = audit(dir);
+  assert.equal(report.base, ACT2_BASELINE);
+  assert.deepEqual(report.addedFiles, [SCENES + 'GlobalMapScene.js']);
+  assert.deepEqual([...new Set(report.findings.map((f) => f.file))], [SCENES + 'GlobalMapScene.js']);
+  assert.equal(code, 1);
 });

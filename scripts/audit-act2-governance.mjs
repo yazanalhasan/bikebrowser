@@ -40,7 +40,12 @@
  *   - The baseline is --base REF. Without --base, the default run uses the
  *     merge-base of HEAD with origin/main (or main) when git is available,
  *     so committed or uncommitted edits to existing files are not missed.
- *     Without any git baseline, data/questAvailability.js is scanned in
+ *     When that merge-base is HEAD itself (e.g. on main after a merge) the
+ *     diff would hide every committed file, so the baseline becomes
+ *     ACT2_BASELINE (main before Act 2 content). If that commit is not in
+ *     HEAD's history, the baseline is empty: every content file is scanned in
+ *     full (the legacy region table keeps its wiring check only).
+ *     Without any git repository or main ref, data/questAvailability.js is scanned in
  *     full as well. An invalid --base REF is an error (exit 2).
  *   - arc.md sections 4 and 8.2 are checked on every file under
  *     src/renderer/game/systems/ (section 4: no scene imports) and on
@@ -213,16 +218,38 @@ function validRef(root, ref) {
   try { git(root, ['rev-parse', '--verify', '--quiet', ref + '^{commit}']); return true; } catch { return false; }
 }
 
-/** Default baseline: merge-base of HEAD with origin/main (or main). */
-function defaultBase(root) {
-  if (!isGitRepo(root)) return null;
-  for (const ref of ['origin/main', 'main']) {
-    if (!validRef(root, ref)) continue;
-    try { return git(root, ['merge-base', 'HEAD', ref]).trim() || null; } catch { /* next */ }
-  }
-  return null;
+/** main immediately before any Act 2 content was merged. */
+export const ACT2_BASELINE = 'a5a277bbd0acfb3afaccf516ff0d928be1889c66';
+
+function isAncestor(root, ref) {
+  try { git(root, ['merge-base', '--is-ancestor', ref, 'HEAD']); return true; } catch { return false; }
 }
 
+/**
+ * Default baseline: merge-base of HEAD with origin/main (or main). A merge-base
+ * equal to HEAD compares HEAD with itself, so use ACT2_BASELINE instead, or
+ * report an empty baseline (full scan) when that commit is unavailable.
+ */
+function defaultBase(root) {
+  const none = { base: null, mode: 'none', fullTree: false };
+  if (!isGitRepo(root)) return none;
+  for (const ref of ['origin/main', 'main']) {
+    if (!validRef(root, ref)) continue;
+    let base;
+    let head;
+    try {
+      base = git(root, ['merge-base', 'HEAD', ref]).trim();
+      head = git(root, ['rev-parse', 'HEAD']).trim();
+    } catch { continue; }
+    if (!base) continue;
+    if (base !== head) return { base, mode: 'default (merge-base with origin/main or main)', fullTree: false };
+    if (isAncestor(root, ACT2_BASELINE)) return { base: ACT2_BASELINE, mode: 'pinned Act 2 baseline (merge-base is HEAD)', fullTree: false };
+    return { base: null, mode: 'empty baseline, full scan (merge-base is HEAD)', fullTree: true };
+  }
+  return none;
+}
+
+const LEGACY_REGIONS = 'src/renderer/game/data/regions.js';
 const CONTENT_ROOT = /^(src|public|docs)\//;
 const ALWAYS_SCAN_DEFAULT = ['src/renderer/game/data/questAvailability.js'];
 
@@ -394,7 +421,7 @@ function checkCarveOuts(root, rels, findings) {
 
 /** Legacy region table: Pakistan / Malay must not be wired into unlock flow. */
 function checkLegacyRegions(root, briefs, findings, notes) {
-  const rel = 'src/renderer/game/data/regions.js';
+  const rel = LEGACY_REGIONS;
   const file = path.join(root, rel);
   if (!existsSync(file)) { notes.push(rel + ' not present; legacy gated-region check skipped'); return; }
   const code = stripComments(readFileSync(file, 'utf8'));
@@ -449,6 +476,7 @@ export async function runAudit(options = {}) {
 
   let base = null;
   let baseMode = 'none';
+  let fullTree = false;
   if (options.base) {
     if (!isGitRepo(root) || !validRef(root, options.base)) {
       throw new AuditUsageError('invalid --base ref "' + options.base + '" (not a commit in the git repository at ' + root + ')');
@@ -456,15 +484,14 @@ export async function runAudit(options = {}) {
     base = options.base;
     baseMode = 'explicit';
   } else {
-    base = defaultBase(root);
-    if (base) baseMode = 'default (merge-base with origin/main or main)';
+    ({ base, mode: baseMode, fullTree } = defaultBase(root));
   }
 
   const all = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'public')), ...walk(path.join(root, 'docs'))]
     .map((p) => norm(path.relative(root, p)))
     .filter((rel) => SCAN_EXT.has(path.extname(rel).toLowerCase()));
   const act2Named = (rel) => ACT2_PATH.test(rel) || /^public\/(assets\/)?game\/act[-_]?2\//i.test(rel) || /^docs\/act[-_]?2/i.test(rel);
-  const fullScan = new Set(all.filter(act2Named));
+  const fullScan = new Set(all.filter((rel) => act2Named(rel) || (fullTree && rel !== LEGACY_REGIONS)));
 
   const changedAdded = [];
   const changedModified = [];
@@ -482,7 +509,7 @@ export async function runAudit(options = {}) {
     }
   }
   const alwaysFull = [];
-  if (!base) {
+  if (!base && !fullTree) {
     for (const rel of ALWAYS_SCAN_DEFAULT) {
       if (existsSync(path.join(root, rel)) && !fullScan.has(rel) && !changedModified.includes(rel)) alwaysFull.push(rel);
     }
@@ -539,7 +566,7 @@ export async function runAudit(options = {}) {
 function format(report) {
   const lines = [];
   lines.push('Act 2 governance audit (Card #72) - root ' + report.root);
-  lines.push('Baseline: ' + (report.base ? report.base + ' [' + report.baseMode + ']' : 'none (git baseline not available)'));
+  lines.push('Baseline: ' + (report.base ? report.base + ' [' + report.baseMode + ']' : report.baseMode === 'none' ? 'none (git baseline not available)' : report.baseMode));
   lines.push('Act 2 files scanned (' + report.act2Files.length + '): ' + (report.act2Files.join(', ') || 'none'));
   lines.push('Changed existing files scanned (' + report.changedExistingFiles.length + '): ' + (report.changedExistingFiles.join(', ') || 'none'));
   lines.push('Briefs: ' + (report.briefs.present ? report.briefs.file : 'none present (no culture content or gated region is approved)'));
