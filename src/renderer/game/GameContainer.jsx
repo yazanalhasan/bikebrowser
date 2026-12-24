@@ -781,6 +781,13 @@ export default function GameContainer() {
 
     // Listen for dialog events from scenes
     game.registry.events.on('changedata-dialogEvent', (_parent, value) => {
+      // A tiny blip when a new line appears. Quiet (see the manifest), and
+      // only for a line that is actually new: closing the box, or the same
+      // line written again, makes no sound.
+      const before = lastDialogRef.current;
+      if (value?.text && value.text !== before?.text) {
+        game.registry.get('audioManager')?.playSfx?.('dialog_blip');
+      }
       lastDialogRef.current = value ?? null;
       setDialog(value);
     });
@@ -2333,7 +2340,8 @@ export default function GameContainer() {
         && activeSceneKey === 'ZuzuGarageScene'
         && !gameState?.activeQuest && !evaluateAct1(gameState || {}).complete && (
         <div
-          className="pointer-events-none absolute left-1/2 bottom-28 z-20 w-[min(18rem,calc(100%-7rem))] -translate-x-1/2 rounded-xl bg-white/95 px-3 py-2 text-center text-sm font-semibold text-gray-800 shadow-lg"
+          data-hud-hint="garage-onboarding"
+          className="pointer-events-none absolute left-1/2 bottom-48 sm:bottom-28 z-20 w-[min(18rem,calc(100%-7rem))] -translate-x-1/2 rounded-xl bg-white/95 px-3 py-2 text-center text-sm font-semibold text-gray-800 shadow-lg"
           style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
         >
           Arrows or the pad to walk. The door at the bottom goes outside.

@@ -826,6 +826,8 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         // On the stand, a tap turns the pedals twice: the chain runs
         // and the raised wheel spins, then coasts.
         this._showcase?.pedal(2, 1200);
+        // His own bike says hello.
+        this.registry.get('audioManager')?.playSfx?.('bike_bell');
         const s = this.registry.get('gameState');
         const upgrades = s?.upgrades || [];
         const bikeStatus = upgrades.length > 0

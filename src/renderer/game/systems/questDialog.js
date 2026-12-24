@@ -36,6 +36,34 @@ function needsGiverHere(step) {
 }
 
 /**
+ * Resolve the display text for a quest step from save state.
+ *
+ * Supports optional data-driven `step.textWhenCompleted` (a map of
+ * `{ [completedQuestId]: alternateText }`) so an NPC only references a
+ * prior quest when the player has actually completed it, followed by
+ * `templateVars` interpolation when present.
+ *
+ * @param {object} step
+ * @param {object} state
+ * @returns {string}
+ */
+export function resolveStepText(step, state) {
+  let raw = step.text;
+  if (step.textWhenCompleted && typeof step.textWhenCompleted === 'object') {
+    const completed = Array.isArray(state?.completedQuests) ? state.completedQuests : [];
+    for (const [questId, altText] of Object.entries(step.textWhenCompleted)) {
+      if (completed.includes(questId) && typeof altText === 'string') {
+        raw = altText;
+        break;
+      }
+    }
+  }
+  return step.templateVars
+    ? interpolateStepText(raw, step.templateVars, state)
+    : raw;
+}
+
+/**
  * The id of a person, other than the giver, this step has to happen beside.
  *
  * `requiresNpc` in the quest data. It exists for patients: Jamilla gives
@@ -80,9 +108,7 @@ export function dialogForStep(step, state, giverName, options = {}) {
 
   const { giverPresent = true, npcPresent = true, npcName = null } = options;
 
-  const text = step.templateVars
-    ? interpolateStepText(step.text, step.templateVars, state)
-    : step.text;
+  const text = resolveStepText(step, state);
 
   const isQuiz = step.type === 'quiz';
 
