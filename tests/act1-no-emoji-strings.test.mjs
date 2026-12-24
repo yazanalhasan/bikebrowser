@@ -58,7 +58,7 @@ const NEWLINE = String.fromCharCode(10);
  * stand-in each slot shows until its painted icon is approved. That is
  * a move, not growth: no new glyph reaches a child.
  */
-const KNOWN_ICON_FIELDS = 422;
+const KNOWN_ICON_FIELDS = 406;
 
 /**
  * Blank out the regex literals in a line, keeping its length.
