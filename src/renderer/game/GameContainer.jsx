@@ -2333,7 +2333,8 @@ export default function GameContainer() {
         && activeSceneKey === 'ZuzuGarageScene'
         && !gameState?.activeQuest && !evaluateAct1(gameState || {}).complete && (
         <div
-          className="pointer-events-none absolute left-1/2 bottom-28 z-20 w-[min(18rem,calc(100%-7rem))] -translate-x-1/2 rounded-xl bg-white/95 px-3 py-2 text-center text-sm font-semibold text-gray-800 shadow-lg"
+          data-hud-hint="garage-onboarding"
+          className="pointer-events-none absolute left-1/2 bottom-48 sm:bottom-28 z-20 w-[min(18rem,calc(100%-7rem))] -translate-x-1/2 rounded-xl bg-white/95 px-3 py-2 text-center text-sm font-semibold text-gray-800 shadow-lg"
           style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
         >
           Arrows or the pad to walk. The door at the bottom goes outside.

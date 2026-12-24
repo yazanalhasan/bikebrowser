@@ -36,17 +36,6 @@ function needsGiverHere(step) {
 }
 
 /**
- * The id of a person, other than the giver, this step has to happen beside.
- *
- * `requiresNpc` in the quest data. It exists for patients: Jamilla gives
- * and teaches Desert Healer, but the salve goes on Mrs. Ramirez's arm, so
- * Mrs. Ramirez is the one who has to be there. `requiresGiver` would have
- * asked for Jamilla, and the salve could then be "applied" out in the
- * desert, nowhere near the arm.
- *
- * @returns {string|null}
- */
-/**
  * Resolve the display text for a quest step from save state.
  *
  * Supports optional data-driven `step.textWhenCompleted` (a map of
@@ -74,6 +63,17 @@ export function resolveStepText(step, state) {
     : raw;
 }
 
+/**
+ * The id of a person, other than the giver, this step has to happen beside.
+ *
+ * `requiresNpc` in the quest data. It exists for patients: Jamilla gives
+ * and teaches Desert Healer, but the salve goes on Mrs. Ramirez's arm, so
+ * Mrs. Ramirez is the one who has to be there. `requiresGiver` would have
+ * asked for Jamilla, and the salve could then be "applied" out in the
+ * desert, nowhere near the arm.
+ *
+ * @returns {string|null}
+ */
 export function requiredNpcFor(step) {
   return typeof step?.requiresNpc === 'string' && step.requiresNpc ? step.requiresNpc : null;
 }

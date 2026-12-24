@@ -431,9 +431,18 @@ export function createGarageLeftSignPlaceholder(scene, x, y) {
   if (hasAtlasFrame(scene, NEIGHBORHOOD_ATLAS, 'sign_garage_left')) {
     c.add(scene.add.image(0, 6, NEIGHBORHOOD_ATLAS, 'sign_garage_left')
       .setOrigin(0.5, 1).setScale(0.75));
-    c.add(scene.add.text(0, -26, 'Back to Garage', {
+    // Place the caption in a high-contrast pill cleanly above the wooden
+    // arrow board (top at y=-84) so it never collides with the dark wood
+    // post or Jamilla's shoulder.
+    const pill = graphics(scene);
+    pill.fillStyle(0xfff7e8, 0.96);
+    pill.fillRoundedRect(-54, -104, 108, 22, 6);
+    pill.lineStyle(1.5, 0xc9a76a, 0.95);
+    pill.strokeRoundedRect(-54, -104, 108, 22, 6);
+    c.add(pill);
+    c.add(scene.add.text(0, -93, 'Back to Garage', {
       fontFamily: 'sans-serif',
-      fontSize: '13px',
+      fontSize: '12px',
       fontStyle: 'bold',
       color: '#1F2937',
     }).setOrigin(0.5));

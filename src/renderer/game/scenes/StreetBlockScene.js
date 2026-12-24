@@ -25,7 +25,7 @@
 import LocalSceneBase from './LocalSceneBase.js';
 import { startQuest, getCurrentStep, advanceQuest } from '../systems/questSystem.js';
 import {
-  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor,
+  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText,
 } from '../systems/questDialog.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { NPC_PLACEMENTS } from '../data/neighborhoodLayout.js';
@@ -720,18 +720,25 @@ export default class StreetBlockScene extends LocalSceneBase {
   }
 
   _drawTopNeighborhoodSign(x, y) {
-    // In the sign band so it dodges the HUD rail like every other sign.
-    const gfx = this.add.graphics().setScrollFactor(1).setDepth(WORLD_SIGN_ART_DEPTH);
+    // Single atomic sign container so board and text dodge the HUD rail together
+    // on narrow phones instead of detaching from each other.
+    const w = 168;
+    const h = 38;
+    const c = this.add.container(x, y).setDepth(WORLD_SIGN_DEPTH).setSize(w, h);
+    c.setData('hudDodgeGroup', true);
+    const gfx = this.add.graphics();
     gfx.fillStyle(0x406b1b, 0.95);
-    gfx.fillRoundedRect(x - 112, y - 21, 224, 42, 10);
+    gfx.fillRoundedRect(-w / 2, -h / 2, w, h, 10);
     gfx.lineStyle(3, 0x9fb64c, 0.95);
-    gfx.strokeRoundedRect(x - 112, y - 21, 224, 42, 10);
-    this.add.text(x, y, 'Neighborhood', {
+    gfx.strokeRoundedRect(-w / 2, -h / 2, w, h, 10);
+    const label = this.add.text(0, 0, 'Neighborhood', {
       fontFamily: 'sans-serif',
       fontSize: '18px',
       fontStyle: 'bold',
       color: '#ffffff',
-    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
+    }).setOrigin(0.5);
+    c.add([gfx, label]);
+    this._neighborhoodSign = c;
   }
 
   _drawBike(x, y, {
@@ -1039,7 +1046,7 @@ ${line.caption}`;
 
     this.registry.set('dialogEvent', {
       speaker: step.type === 'quiz' ? 'Zuzu (thinking)' : npcName,
-      text: step.text,
+      text: resolveStepText(step, state),
       choices: step.type === 'quiz' ? shownChoices(step) : null,
       step,
     });
@@ -1090,7 +1097,7 @@ ${line.caption}`;
         step = getCurrentStep(state);
         this.registry.set('dialogEvent', {
           speaker: 'Zuzu',
-          text: step.text,
+          text: resolveStepText(step, state),
           choices: null,
           step,
         });
