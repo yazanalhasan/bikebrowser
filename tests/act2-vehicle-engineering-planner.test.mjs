@@ -430,19 +430,73 @@ if (specsMod && certMod && plannerMod) {
     }
   });
 
-  test('17. Planner delegates bicycle and ebike runtime simulations to existing ebikeSystem.js, batterySystem.js, and simulationEngine.js', () => {
-    const planner = createVehicleEngineeringPlanner();
-    const bikeSim = planner.runTierSystemSimulation('era_1_bikes');
-    assert.equal(bikeSim.systemSimulation.adapter, 'ebikeSystem.simulateBike');
-    assert.equal(bikeSim.systemSimulation.rideable, true);
+  const qualifiedAssignments = () =>
+    Object.fromEntries(
+      VEHICLE_LADDER_SPECS.map((spec) => [
+        spec.eraId,
+        Object.fromEntries(spec.modules.map((mod) => [mod.id, listQualifyingMaterials(mod)[0]])),
+      ])
+    );
+  const simulate = (assignments, eraId) =>
+    createVehicleEngineeringPlanner({ assignments }).runTierSystemSimulation(eraId);
 
-    const ebikeSim = planner.runTierSystemSimulation('era_3_ebikes');
-    assert.equal(ebikeSim.systemSimulation.adapter, 'ebikeSystem.simulateEbike+batterySystem');
-    assert.equal(ebikeSim.systemSimulation.batteryValid, true);
-    assert.equal(ebikeSim.systemSimulation.batterySafe, true);
+  test('17. Every era simulates the assigned modules, not a pre-installed reference vehicle', () => {
+    for (const spec of VEHICLE_LADDER_SPECS) {
+      const empty = simulate({}, spec.eraId).systemSimulation;
+      assert.equal(empty.operational, false, spec.eraId + ' must not run with nothing fitted');
+      assert.deepEqual(empty.installedModuleIds, []);
+      assert.deepEqual(empty.missingModuleIds, spec.modules.map((m) => m.id));
 
-    const spaceSim = planner.runTierSystemSimulation('era_7_space');
-    assert.equal(spaceSim.systemSimulation.adapter, 'systemGraph.validateGraph');
-    assert.equal(spaceSim.buildOrder.length, 6);
+      const full = simulate(qualifiedAssignments(), spec.eraId);
+      assert.equal(full.systemSimulation.operational, true, spec.eraId);
+      assert.equal(full.graphValid, true);
+      assert.equal(full.systemSimulation.installedModuleIds.length, spec.modules.length);
+    }
+  });
+
+  test('18. Changing an assigned material changes the simulated result in every era', () => {
+    for (const spec of VEHICLE_LADDER_SPECS) {
+      const moduleId = spec.modules[0].id;
+      const before = simulate(qualifiedAssignments(), spec.eraId).systemSimulation;
+      const changed = qualifiedAssignments();
+      changed[spec.eraId][moduleId] = 'potassium_ash';
+      const after = simulate(changed, spec.eraId).systemSimulation;
+
+      assert.equal(after.operational, false, spec.eraId);
+      assert.ok(after.failedModuleIds.includes(moduleId));
+      assert.equal(after.modules[0].materialId, 'potassium_ash');
+      assert.notDeepEqual(after.modules[0].margins, before.modules[0].margins);
+    }
+  });
+
+  test('19. Swapping between two passing materials changes the simulated metrics', () => {
+    const boat = getVehicleTierSpec('era_2_boats');
+    const [first, second] = listQualifyingMaterials(boat.modules[0]);
+    assert.ok(second, 'boat hull needs two qualifying materials for this check');
+    const run = (materialId) => {
+      const assignments = qualifiedAssignments();
+      assignments.era_2_boats[boat.modules[0].id] = materialId;
+      return simulate(assignments, 'era_2_boats').systemSimulation;
+    };
+    assert.equal(run(first).operational, true);
+    assert.equal(run(second).operational, true);
+    assert.notDeepEqual(run(first).modules[0], run(second).modules[0]);
+    assert.notEqual(run(first).meanDensity, run(second).meanDensity);
+  });
+
+  test('20. Simulation has no vehicle- or tier-keyed adapters', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT, 'src/renderer/game/systems/vehicles/vehicleEngineeringPlanner.js'),
+      'utf8'
+    );
+    assert.equal(/ebikeSystem\.js'|batterySystem\.js'|simulationEngine\.js'/.test(src), false);
+    assert.equal(/^\s*(bicycle|ebike|motorcycle|car|boat|plane|spacecraft)\s*:/m.test(src), false);
+    assert.equal(/['"]era_\d_/.test(src), false);
+
+    const shapes = VEHICLE_LADDER_SPECS.map((spec) => {
+      const sim = simulate(qualifiedAssignments(), spec.eraId).systemSimulation;
+      return sim.adapter + ':' + Object.keys(sim).join(',');
+    });
+    assert.equal(new Set(shapes).size, 1);
   });
 }
