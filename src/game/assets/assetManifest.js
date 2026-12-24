@@ -1,6 +1,7 @@
 import {
   ACT1_CHARACTER_SHEETS,
   ACT1_IMAGE_LOADS,
+  ACT1_SHOWCASE_SHEETS,
   ACT1_TILESETS,
 } from './act1ArtRegistry.js';
 
@@ -47,10 +48,18 @@ export const ASSET_MANIFEST = {
   })),
   // Mariam and Jamilla ship as 4x4 sheets of 96px frames (feet baseline y=91),
   // the same spec as Zuzu's Native96 sheets.
-  spritesheets: Object.values(ACT1_CHARACTER_SHEETS).map((s) => ({
-    key: s.key,
-    path: `/${s.path}`,
-    frameWidth: s.frameWidth,
-    frameHeight: s.frameHeight,
-  })),
+  spritesheets: [
+    ...Object.values(ACT1_CHARACTER_SHEETS).map((s) => ({
+      key: s.key,
+      path: `/${s.path}`,
+      frameWidth: s.frameWidth,
+      frameHeight: s.frameHeight,
+    })),
+    ...Object.values(ACT1_SHOWCASE_SHEETS).map((s) => ({
+      key: s.key,
+      path: `/${s.path}`,
+      frameWidth: s.frameWidth,
+      frameHeight: s.frameHeight,
+    })),
+  ],
 };

@@ -124,7 +124,7 @@ test('nothing is drawn until the showcase is asked for and every picture exists'
   assert.deepEqual(added, []);
 });
 
-test('with art and the switch, the rig mounts, lifts the bike by the gap, and pedals', () => {
+test('with art and the switch, the rig mounts on the shared floor line and pedals', () => {
   const made = [];
   const obj = (kind, x, y, key) => {
     const o = { kind, x, y, key, frame: 0, destroyed: false };
@@ -143,7 +143,10 @@ test('with art and the switch, the rig mounts, lifts the bike by the gap, and pe
   const rig = mountShowcase(scene, { x: 100, floorY: 200, enabled: true });
   assert.ok(rig);
   assert.equal(rig.stand.y, 200, 'the stand is on the floor');
-  assert.equal(rig.bike.y, 200 - STAND.rearGapPx, 'the bike is lifted by the gap');
+  assert.equal(rig.bike.y, 200, 'the bike shares the floor line (6 px lift is painted in art)');
+  assert.equal(rig.parts.wheel.y, 200, 'the rear wheel shares the floor line');
+  assert.equal(rig.parts.chain.y, 200, 'the chain shares the floor line');
+  assert.equal(rig.parts.crank.y, 200, 'the crank shares the floor line');
   rig.pedal(1, 480);
   for (let i = 0; i < 30; i += 1) handlers.update(0, 16);
   near(rig.state.crank, TAU);
