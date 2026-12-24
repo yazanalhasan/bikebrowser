@@ -40,6 +40,7 @@ const root = new URL('../', import.meta.url);
 /** Purple that is the drawing. Not measured against any limit. */
 const DELIBERATE = {
   'public/assets/game/act1/props/zuzu_bike.png': "Zuzu's bike: the spokes STAY PURPLE (owner decision)",
+  'public/assets/game/act1/showcase/bike_on_stand.png': "Zuzu's bike (Garage Showcase): the spokes STAY PURPLE (owner decision)",
   'public/assets/ecology/plants/desert_lavender.png': 'violet flowers (pinned by mask in act1-no-key-residue)',
   'public/assets/game/act1/items/crystal_cluster.png': 'a purple crystal',
 };

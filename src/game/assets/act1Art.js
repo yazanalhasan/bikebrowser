@@ -14,7 +14,7 @@
  * clean fraction so pixels stay square.
  */
 
-import { ACT1_ART, ACT1_CHARACTER_SHEETS } from './act1ArtRegistry.js';
+import { ACT1_ART, ACT1_CHARACTER_SHEETS, ACT1_SHOWCASE_SHEETS, ART } from './act1ArtRegistry.js';
 import { DEPTHS } from '../art/artConfig.js';
 
 /**
@@ -241,4 +241,4 @@ export function characterOriginY(sheetSlot) {
   return sheet.feetY / sheet.frameHeight;
 }
 
-export { ACT1_ART, ACT1_CHARACTER_SHEETS };
+export { ACT1_ART, ACT1_CHARACTER_SHEETS, ACT1_SHOWCASE_SHEETS, ART };
