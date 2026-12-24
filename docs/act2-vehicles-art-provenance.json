@@ -1,0 +1,599 @@
+{
+ "project": "bikebrowser Act 2 Wave 1 (A2, re-scoped): Generic Vehicle Tier Planner frame & early vehicle icons",
+ "card": 68,
+ "rescope": "Dec 24 2026 arc.md v1.5 Vehicle Ladder ruling: bike -> e-bike -> motorcycle -> car -> boat -> plane -> spacecraft. Spacecraft-only icons are held for late Act 2 (existing Draft PR #44 spacecraft kit stays parked).",
+ "base": "main a5a277bb",
+ "generated": "2026-12-24",
+ "style": "MODERN redesign (Dec 24 2026, after Dr. Yazan rejected the retro pixel-art preview): sleek modern illustrated / modern game UI. Vehicle icons: modern 2.5D stylized game-icon illustration (Nintendo Switch / Apple Arcade adventure style), smooth anti-aliased cel-shading with soft glossy specular highlights, dark charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, 256x256 RGBA with soft anti-aliased alpha and ~10% padding. Planner UI: modern dark-slate glass and brushed-metal game UI (#162033 -> #0f172a panels, #334155/#475569 bevels, sky #38bdf8, emerald #10b981, amber #f59e0b accents), rendered at 4x supersampling and LANCZOS-downsampled (premultiplied alpha). No baked-in text.",
+ "registry": "Not registered. act1ArtRegistry.js and docs/act1-art-manifest.json are intentionally untouched (Wave 1 new-files-only rule); wiring happens in a later card.",
+ "legibility": "Icons are 256x256 high-DPI (logical display ~64x64, retina 2x = 128x128) and stay readable at 48x48 and 32x32 (Phone 390x844 layouts).",
+ "ladder_note": "Tier 7 (spacecraft) intentionally has no icon in this kit; the planner shows it with vehicle_planner_slot_locked + vehicle_planner_badge_locked.",
+ "entries": [
+  {
+   "slot": "act2.vehicles.icon.bike",
+   "target_repo_path": "public/assets/game/act2/vehicles/icons/vehicle_bike.png",
+   "kind": "vehicle_icon",
+   "origin": "ai_generated_then_curated",
+   "status": "reference_until_curated",
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "sha256_16": "8ea199f9ab4d7a0c",
+   "description": "Tier 1 bicycle: sporty coral-red and brushed-silver frame, brown saddle, clean spokes, 3/4 view facing right",
+   "provenance": {
+    "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source",
+    "model": "built-in image generation (model name not exposed)",
+    "seed": null,
+    "prompt": "A sporty kid-friendly coral-red and brushed-silver mountain/city bicycle with clean spokes, brown saddle, modern sleek frame. Modern 2.5D stylized game icon illustration in the style of Nintendo Switch and Apple Arcade adventure games, smooth clean anti-aliased cel-shading with soft glossy specular highlights, crisp dark warm charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, centered with generous margin, isolated on a pure flat solid white #FFFFFF background, no ground shadow, no floor, no scenery, no text, no letters, no numbers, no logos, no flags, no cultural symbols, no purple or magenta colors.",
+    "post": "white-background removal (border flood + enclosed flat-white regions such as spoke gaps and frame openings, soft alpha from colour projection, edge colour taken from nearest solid interior pixel to avoid white halo); crop to alpha bbox; premultiplied LANCZOS downscale into 256x256 with ~10% padding; purple/blue-cast fringe and near-black stray pixels neutralised to gray",
+    "scripts": {
+     "remove_bg.py": "54680b52d592975b",
+     "depurple.py": "e6f6cf314f57fba5",
+     "neutralize_interior.py": "f2f4e01778c5623c"
+    },
+    "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "tier": "bike",
+   "ladder_order": 1,
+   "logical_display_size": [
+    64,
+    64
+   ],
+   "bytes": 56449,
+   "sha256": "8ea199f9ab4d7a0c20c8a92d85aa2c81948646b0074932e11b929dbf59665c9a",
+   "alpha": "soft anti-aliased RGBA alpha"
+  },
+  {
+   "slot": "act2.vehicles.icon.ebike",
+   "target_repo_path": "public/assets/game/act2/vehicles/icons/vehicle_ebike.png",
+   "kind": "vehicle_icon",
+   "origin": "ai_generated_then_curated",
+   "status": "reference_until_curated",
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "sha256_16": "52ebda85c00a75b9",
+   "description": "Tier 2 e-bike: ocean-teal and matte-white frame, integrated downtube battery pack, cyan accent strip, thick modern tires",
+   "provenance": {
+    "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon",
+    "model": "built-in image generation (model name not exposed)",
+    "seed": null,
+    "prompt": "A sleek modern ocean-teal and matte-white electric bicycle with an integrated downtube battery pack, a glowing cyan accent strip, modern thick tires. Modern 2.5D stylized game icon illustration in the style of Nintendo Switch and Apple Arcade adventure games, smooth clean anti-aliased cel-shading with soft glossy specular highlights, crisp dark warm charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, centered with generous margin, isolated on a pure flat solid white #FFFFFF background, no ground shadow, no floor, no scenery, no text, no letters, no numbers, no logos, no flags, no cultural symbols, no purple or magenta colors. Draw it in exactly the same illustration style, rendering, line weight and lighting as the reference bicycle icon.",
+    "post": "white-background removal (border flood + enclosed flat-white regions such as spoke gaps and frame openings, soft alpha from colour projection, edge colour taken from nearest solid interior pixel to avoid white halo); crop to alpha bbox; premultiplied LANCZOS downscale into 256x256 with ~10% padding; purple/blue-cast fringe and near-black stray pixels neutralised to gray",
+    "scripts": {
+     "remove_bg.py": "54680b52d592975b",
+     "depurple.py": "e6f6cf314f57fba5",
+     "neutralize_interior.py": "f2f4e01778c5623c"
+    },
+    "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "tier": "e-bike",
+   "ladder_order": 2,
+   "logical_display_size": [
+    64,
+    64
+   ],
+   "bytes": 55797,
+   "sha256": "52ebda85c00a75b9afad729ae3613c589799cfc80cad0503ff28008954c5ce09",
+   "alpha": "soft anti-aliased RGBA alpha"
+  },
+  {
+   "slot": "act2.vehicles.icon.motorcycle",
+   "target_repo_path": "public/assets/game/act2/vehicles/icons/vehicle_motorcycle.png",
+   "kind": "vehicle_icon",
+   "origin": "ai_generated_then_curated",
+   "status": "reference_until_curated",
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "sha256_16": "ca22d65f505c832b",
+   "description": "Tier 3 motorcycle: sunset-amber-orange and dark-graphite sporty electric street motorcycle, aerodynamic fairing, warm-white LED headlight",
+   "provenance": {
+    "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon",
+    "model": "built-in image generation (model name not exposed)",
+    "seed": null,
+    "prompt": "A sleek modern sunset-amber-orange and dark-graphite sporty electric street motorcycle with aerodynamic fairing and a bright warm-white LED headlight. Modern 2.5D stylized game icon illustration in the style of Nintendo Switch and Apple Arcade adventure games, smooth clean anti-aliased cel-shading with soft glossy specular highlights, crisp dark warm charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, centered with generous margin, isolated on a pure flat solid white #FFFFFF background, no ground shadow, no floor, no scenery, no text, no letters, no numbers, no logos, no flags, no cultural symbols, no purple or magenta colors. Draw it in exactly the same illustration style, rendering, line weight and lighting as the reference bicycle icon.",
+    "post": "white-background removal (border flood + enclosed flat-white regions such as spoke gaps and frame openings, soft alpha from colour projection, edge colour taken from nearest solid interior pixel to avoid white halo); crop to alpha bbox; premultiplied LANCZOS downscale into 256x256 with ~10% padding; purple/blue-cast fringe and near-black stray pixels neutralised to gray",
+    "scripts": {
+     "remove_bg.py": "54680b52d592975b",
+     "depurple.py": "e6f6cf314f57fba5",
+     "neutralize_interior.py": "f2f4e01778c5623c"
+    },
+    "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "tier": "motorcycle",
+   "ladder_order": 3,
+   "logical_display_size": [
+    64,
+    64
+   ],
+   "bytes": 59535,
+   "sha256": "ca22d65f505c832be154154969fbcc5fde76ec6d0a2bdef4aad790f598171a2b",
+   "alpha": "soft anti-aliased RGBA alpha"
+  },
+  {
+   "slot": "act2.vehicles.icon.car",
+   "target_repo_path": "public/assets/game/act2/vehicles/icons/vehicle_car.png",
+   "kind": "vehicle_icon",
+   "origin": "ai_generated_then_curated",
+   "status": "reference_until_curated",
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "sha256_16": "2b034518041f5003",
+   "description": "Tier 4 car: cobalt-blue and silver compact electric adventure hatchback, sky-tinted glass, LED headlights",
+   "provenance": {
+    "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon and speedboat icon",
+    "model": "built-in image generation (model name not exposed)",
+    "seed": null,
+    "prompt": "A sleek modern cobalt-blue and silver compact electric adventure hatchback CAR with four wheels, clean glossy sky-tinted windows and crisp LED headlights, 3/4 front-side view, nose pointing right. It is an automobile, not a bicycle. Modern 2.5D stylized game icon illustration in the style of Nintendo Switch and Apple Arcade adventure games, smooth clean anti-aliased cel-shading with soft glossy specular highlights, crisp dark warm charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, centered with generous margin, isolated on a pure flat solid white #FFFFFF background, no ground shadow, no floor, no scenery, no text, no letters, no numbers, no logos, no flags, no cultural symbols, no purple or magenta colors. Draw it in exactly the same illustration style, rendering, line weight and lighting as the reference speedboat and bicycle icons.",
+    "source_note": "first car attempt copied the reference bicycle; regenerated with the car/automobile wording and boat+bike style references",
+    "post": "white-background removal (border flood + enclosed flat-white regions such as spoke gaps and frame openings, soft alpha from colour projection, edge colour taken from nearest solid interior pixel to avoid white halo); crop to alpha bbox; premultiplied LANCZOS downscale into 256x256 with ~10% padding; purple/blue-cast fringe and near-black stray pixels neutralised to gray",
+    "scripts": {
+     "remove_bg.py": "54680b52d592975b",
+     "depurple.py": "e6f6cf314f57fba5",
+     "neutralize_interior.py": "f2f4e01778c5623c"
+    },
+    "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "tier": "car",
+   "ladder_order": 4,
+   "logical_display_size": [
+    64,
+    64
+   ],
+   "bytes": 35818,
+   "sha256": "2b034518041f500314d1a18c74766016550bd93199013bab7758553b40fbb3a8",
+   "alpha": "soft anti-aliased RGBA alpha"
+  },
+  {
+   "slot": "act2.vehicles.icon.boat",
+   "target_repo_path": "public/assets/game/act2/vehicles/icons/vehicle_boat.png",
+   "kind": "vehicle_icon",
+   "origin": "ai_generated_then_curated",
+   "status": "reference_until_curated",
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "sha256_16": "b9ad9740ab47e9c0",
+   "description": "Tier 5 boat: pearl-white and turquoise sporty explorer runabout, curved hull, tinted wrap-around windshield",
+   "provenance": {
+    "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon",
+    "model": "built-in image generation (model name not exposed)",
+    "seed": null,
+    "prompt": "A sleek modern pearl-white and turquoise sporty explorer speedboat / runabout with a curved hull and tinted wrap-around windshield, no water, no splash. Modern 2.5D stylized game icon illustration in the style of Nintendo Switch and Apple Arcade adventure games, smooth clean anti-aliased cel-shading with soft glossy specular highlights, crisp dark warm charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, centered with generous margin, isolated on a pure flat solid white #FFFFFF background, no ground shadow, no floor, no scenery, no text, no letters, no numbers, no logos, no flags, no cultural symbols, no purple or magenta colors. Draw it in exactly the same illustration style, rendering, line weight and lighting as the reference bicycle icon.",
+    "post": "white-background removal (border flood + enclosed flat-white regions such as spoke gaps and frame openings, soft alpha from colour projection, edge colour taken from nearest solid interior pixel to avoid white halo); crop to alpha bbox; premultiplied LANCZOS downscale into 256x256 with ~10% padding; purple/blue-cast fringe and near-black stray pixels neutralised to gray",
+    "scripts": {
+     "remove_bg.py": "54680b52d592975b",
+     "depurple.py": "e6f6cf314f57fba5",
+     "neutralize_interior.py": "f2f4e01778c5623c"
+    },
+    "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "tier": "boat",
+   "ladder_order": 5,
+   "logical_display_size": [
+    64,
+    64
+   ],
+   "bytes": 18578,
+   "sha256": "b9ad9740ab47e9c0945b8aca8dc0c448babb07d17b1882423facb2cbb514d14b",
+   "alpha": "soft anti-aliased RGBA alpha"
+  },
+  {
+   "slot": "act2.vehicles.icon.plane",
+   "target_repo_path": "public/assets/game/act2/vehicles/icons/vehicle_plane.png",
+   "kind": "vehicle_icon",
+   "origin": "ai_generated_then_curated",
+   "status": "reference_until_curated",
+   "size": [
+    256,
+    256
+   ],
+   "mode": "RGBA",
+   "sha256_16": "d57d8c245f40343e",
+   "description": "Tier 6 plane: pearl-white and coral-red light twin-propeller adventure aircraft, glossy cockpit canopy",
+   "provenance": {
+    "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon",
+    "model": "built-in image generation (model name not exposed)",
+    "seed": null,
+    "prompt": "A sleek modern pearl-white and bright-coral-red light twin-propeller adventure aircraft with clean wings and a glossy cockpit canopy. Modern 2.5D stylized game icon illustration in the style of Nintendo Switch and Apple Arcade adventure games, smooth clean anti-aliased cel-shading with soft glossy specular highlights, crisp dark warm charcoal outlines, vibrant kid-friendly palette, 3/4 side profile facing right, centered with generous margin, isolated on a pure flat solid white #FFFFFF background, no ground shadow, no floor, no scenery, no text, no letters, no numbers, no logos, no flags, no cultural symbols, no purple or magenta colors. Draw it in exactly the same illustration style, rendering, line weight and lighting as the reference bicycle icon.",
+    "post": "white-background removal (border flood + enclosed flat-white regions such as spoke gaps and frame openings, soft alpha from colour projection, edge colour taken from nearest solid interior pixel to avoid white halo); crop to alpha bbox; premultiplied LANCZOS downscale into 256x256 with ~10% padding; purple/blue-cast fringe and near-black stray pixels neutralised to gray",
+    "scripts": {
+     "remove_bg.py": "54680b52d592975b",
+     "depurple.py": "e6f6cf314f57fba5",
+     "neutralize_interior.py": "f2f4e01778c5623c"
+    },
+    "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "tier": "plane",
+   "ladder_order": 6,
+   "logical_display_size": [
+    64,
+    64
+   ],
+   "bytes": 17887,
+   "sha256": "d57d8c245f40343e172a9eafc697f8972dfb4b5d02b6ffb30ab9c8c38416ee99",
+   "alpha": "soft anti-aliased RGBA alpha"
+  },
+  {
+   "slot": "act2.vehicles.planner.frame_9slice",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_frame_9slice.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    512,
+    384
+   ],
+   "mode": "RGBA",
+   "sha256_16": "6e415fbf117cde43",
+   "description": "Generic 9-slice Vehicle Tier Planner frame (40px slice border at 2x; 20px logical): rounded dark-slate glass panel, thin crisp slate outer border, soft top inner rim highlight, neutral drop shadow; edges/center flat and tileable; reusable for every ladder tier",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "nine_slice_border_px": 40,
+   "logical_display_size": [
+    256,
+    192
+   ],
+   "bytes": 7428,
+   "sha256": "6e415fbf117cde43016ba974453a254e6a2e0daca8f619a8054ef6050936b48a",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)",
+   "nine_slice_border_logical_px": 20
+  },
+  {
+   "slot": "act2.vehicles.planner.slot_empty",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_slot_empty.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    144,
+    144
+   ],
+   "mode": "RGBA",
+   "sha256_16": "0512ffb23e699620",
+   "description": "Recessed dark rounded-square slot with subtle slate rim, inner top shadow and dashed inset rim",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    72,
+    72
+   ],
+   "bytes": 6654,
+   "sha256": "0512ffb23e699620579f6d5da31bbafbc3a4336fc26e4d46572be3b46a370b04",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.slot_filled",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_slot_filled.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    144,
+    144
+   ],
+   "mode": "RGBA",
+   "sha256_16": "446b65f050db53db",
+   "description": "Elevated slate-blue rounded card with depth lip, soft top sheen and crisp emerald border",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    72,
+    72
+   ],
+   "bytes": 5780,
+   "sha256": "446b65f050db53db3eedd16faf32c3dbbb3f3f9d70fad66f199483e9ea39129f",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.slot_highlight",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_slot_highlight.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    144,
+    144
+   ],
+   "mode": "RGBA",
+   "sha256_16": "3c813d24ef8cb3c6",
+   "description": "Active/selected tier: glowing sky-blue/warm-gold bevel card with soft radiance",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    72,
+    72
+   ],
+   "bytes": 13908,
+   "sha256": "3c813d24ef8cb3c6d6717989795771f5c66f3bb221c8e8182d42342ea73204e4",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.slot_locked",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_slot_locked.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    144,
+    144
+   ],
+   "mode": "RGBA",
+   "sha256_16": "98f04223b0fbdafd",
+   "description": "Muted frosted dark-slate rounded card with subtle diagonal micro-hatch and dimmed border",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    72,
+    72
+   ],
+   "bytes": 6133,
+   "sha256": "98f04223b0fbdafdd5b932e8ce073adf59df7e51484c7911366378522defb632",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.connector",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_connector.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    48,
+    16
+   ],
+   "mode": "RGBA",
+   "sha256_16": "760eea8f57b8e38a",
+   "description": "Horizontal rounded pill track connector with cyan metallic core",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    24,
+    8
+   ],
+   "bytes": 473,
+   "sha256": "760eea8f57b8e38a9d526c6ffb6c9b2c84159397dddd0c40b0c4c5f65a6d6496",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.arrow",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_arrow.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    48,
+    32
+   ],
+   "mode": "RGBA",
+   "sha256_16": "24b5c03475557562",
+   "description": "Modern rounded double-chevron progression arrow, white-to-sky-blue gradient",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    24,
+    16
+   ],
+   "bytes": 3149,
+   "sha256": "24b5c034755575624a45a253b6a59d601c41d431ad76ab295fc0992c4f53dd72",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.badge_locked",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_badge_locked.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    48,
+    48
+   ],
+   "mode": "RGBA",
+   "sha256_16": "f8de27642b779226",
+   "description": "Circular dark-slate glossy badge with silver padlock",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    24,
+    24
+   ],
+   "bytes": 4551,
+   "sha256": "f8de27642b7792268a6f92a8e35df0c4d5396ca8aaf72b3578c4bfb874b44f6b",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  },
+  {
+   "slot": "act2.vehicles.planner.badge_complete",
+   "target_repo_path": "public/assets/game/act2/vehicles/planner/vehicle_planner_badge_complete.png",
+   "kind": "planner_ui",
+   "origin": "original_hand_authored",
+   "status": "reference_until_curated",
+   "size": [
+    48,
+    48
+   ],
+   "mode": "RGBA",
+   "sha256_16": "491af4270ed6a71d",
+   "description": "Circular emerald glossy badge with white rounded checkmark",
+   "provenance": {
+    "tool": "Pillow + NumPy procedural vector-style rendering at 4x supersampling, premultiplied LANCZOS downsample",
+    "model": null,
+    "seed": null,
+    "prompt": null,
+    "palette": "deep navy-slate #162033 -> #0f172a, bevels #334155/#475569/#5b6b82, sky #38bdf8/#7dd3fc, emerald #10b981/#34d399, amber #f59e0b/#fbbf24; neutral black drop shadows",
+    "post": "downsampled to 2x retina size; bluish low-alpha fringe pixels near edges neutralised to gray (zero purple-edge / Lab-purple ring pixels)",
+    "script": "planner_ui.py + planner_depurple.py (outside repo at /tmp/bb-card68-modern/)",
+    "script_sha256_16": {
+     "planner_ui.py": "fcf3fe8b7664d495",
+     "planner_depurple.py": "5526b9918cefa194"
+    },
+    "date": "2026-12-24",
+    "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+   },
+   "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
+   "logical_display_size": [
+    24,
+    24
+   ],
+   "bytes": 4191,
+   "sha256": "491af4270ed6a71d83c9fb0a20d8c47900653c8ea11d231cce2d35c0d70d239f",
+   "alpha": "soft anti-aliased RGBA alpha (supersampled)"
+  }
+ ],
+ "redesign": "Dec 24 2026: Dr. Yazan feedback (via BikeBrowser 2) asked for a modern look instead of retro pixel art; the uncommitted pixel-art draft was replaced in place. Awaiting Dr. Yazan's visual approval of the modern preview before any commit."
+}
