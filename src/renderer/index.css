@@ -167,14 +167,36 @@ body {
  * animation at once, which showed the toast for no time at all. */
 .game-toast-stack {
   position: absolute;
-  left: 0.5rem;
-  bottom: 11rem;
-  z-index: 25;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  /* Above the canvas and the play-area hints, below every HUD panel
+   * (Quest Board, Shop, Crafting, ... are z-20) and the dialog (z-30),
+   * so a toast never paints over an open panel's title or rows. */
+  z-index: 15;
+}
+
+/* Narrow phone portrait: clear the top-left HUD chips and right icon rail
+ * while staying well above Zuzu and the street play area. */
+@media (max-width: 640px) {
+  .game-toast-stack {
+    /* Below the top-left HUD stack (Goals, quest card, Zuzubucks end at
+     * ~190px) and above Zuzu's name label (~302px). The Street Block
+     * "Quest Complete!" celebration moves to the lower band on phones
+     * (StreetBlockScene._showRewardCelebration), so the two never share
+     * a vertical band. */
+    top: 12.5rem;
+    left: 0.5rem;
+    right: 3.75rem;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
 }
 
 /* A short landscape screen (a phone on its side, a 1024x486 window):
- * 11rem up from the bottom is the middle of the play area, right above
- * the d-pad. Up to the top centre instead, under the scene heading. */
+ * anchor at the top centre under the scene heading. */
 @media (max-height: 500px) {
   .game-toast-stack {
     bottom: auto;

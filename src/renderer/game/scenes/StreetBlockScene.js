@@ -1165,7 +1165,10 @@ ${line.caption}`;
         step: null,
       });
 
-      this.time.delayedCall(650, () => {
+      this._pendingStepTimer?.remove?.(false);
+      this._pendingStepTimer = this.time.delayedCall(650, () => {
+        this._pendingStepTimer = null;
+        if (!this.scene?.isActive?.()) return;
         if (!nextStep) {
           this.registry.set('dialogEvent', null);
           return;
@@ -1309,7 +1312,10 @@ ${line.caption}`;
     // use_tool: say what the tool did, then carry on with the job.
     audioMgr?.playSfx(turn.sfx, { vary: true });
     say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', turn.line);
-    this.time.delayedCall(650, () => {
+    this._pendingStepTimer?.remove?.(false);
+    this._pendingStepTimer = this.time.delayedCall(650, () => {
+      this._pendingStepTimer = null;
+      if (!this.scene?.isActive?.()) return;
       if (!next) {
         this.registry.set('dialogEvent', null);
         return;
@@ -1384,13 +1390,23 @@ ${line.caption}`;
       console.warn('[StreetBlockScene] _showRewardCelebration: cameras.main unavailable; skipping celebration FX (state still saved).');
       return;
     }
-    const cx = cam.scrollX + cam.width / 2;
-    const cy = cam.scrollY + cam.height / 2 - 40;
+    // Anchor in the clear upper band of the viewport so the celebration
+    // never covers Mr. Chen, his name label, Mrs. Ramirez, or Zuzu.
+    const cx = cam.width / 2;
+    // Narrow portrait phones: the toast stack sits just under the top-left
+    // HUD (y ~200-280), so the celebration goes to the clear lower band
+    // between the street characters (~500) and the d-pad (~680).
+    const viewW = typeof window !== 'undefined' ? window.innerWidth : cam.width;
+    const viewH = typeof window !== 'undefined' ? window.innerHeight : cam.height;
+    const phonePortrait = viewW <= 640 && viewH > 500;
+    const cy = phonePortrait
+      ? Math.round(cam.height * 0.68)
+      : Math.max(104, Math.min(136, Math.round(cam.height * 0.17)));
 
     const rewardText = this.add.text(cx, cy, 'Quest Complete!', {
       fontSize: '28px', fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#ffffff', stroke: '#1e40af', strokeThickness: 4,
-    }).setOrigin(0.5).setDepth(100);
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(100);
 
     // What this quest actually paid, not a hard-coded 25. The bridge pays
     // 60 and the chain job 35, and both used to announce "+25".
@@ -1399,10 +1415,10 @@ ${line.caption}`;
     const line = gained > 0
       ? `+${gained} Zuzubucks! (Total: ${bucks})`
       : `Total: ${bucks} Zuzubucks`;
-    const bucksText = this.add.text(cx, cy + 40, line, {
+    const bucksText = this.add.text(cx, cy + 34, line, {
       fontSize: '18px', fontFamily: 'sans-serif', fontStyle: 'bold',
       color: '#fbbf24', stroke: '#78350f', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(100);
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(100);
 
     rewardText.setScale(0);
     this.tweens.add({ targets: rewardText, scale: 1, duration: 500, ease: 'Back.easeOut' });

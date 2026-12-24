@@ -788,6 +788,9 @@ export default function GameContainer() {
       if (value?.text && value.text !== before?.text) {
         game.registry.get('audioManager')?.playSfx?.('dialog_blip');
       }
+      if (before && !value) {
+        game.registry.set('dialogClosedAt', Date.now());
+      }
       lastDialogRef.current = value ?? null;
       setDialog(value);
     });
@@ -1122,9 +1125,17 @@ export default function GameContainer() {
       const lessonState = game.registry?.get?.('gameState') || {};
       const lessonChoice = dialog.choices?.[choiceIndex];
       if (!lessonChoice?.correct) {
+        const attempts = (dialog.quizAttempts || 0) + 1;
+        const baseText = dialog.baseText || dialog.text;
         game.registry.set('dialogEvent', {
           speaker: 'Zuzu',
-          text: `Not quite. Try the other idea.\n\n${dialog.text}`,
+          text: baseText,
+          baseText,
+          quizFeedback: 'Not quite — try the other idea!',
+          quizHint: attempts >= 2
+            ? (dialog.step?.hint || 'Hint: Think about what you just observed and try another choice!')
+            : null,
+          quizAttempts: attempts,
           choices: dialog.choices,
           step: dialog.step,
         });
@@ -1191,6 +1202,7 @@ export default function GameContainer() {
     resetLastSpoken();
     lastDialogRef.current = null;
     setDialog(null);
+    gameRef.current?.registry?.set('dialogClosedAt', Date.now());
     gameRef.current?.registry?.set('dialogEvent', null);
   }, []);
 
@@ -1227,6 +1239,51 @@ export default function GameContainer() {
   // Speech toggle state for UI
   const [speechOn, setSpeechOn] = useState(() => isSpeechEnabled());
   const [showGameSettings, setShowGameSettings] = useState(false);
+
+  // Sync React modal/panel open state to Phaser registry so world exit zones
+  // and NPCs cannot be clicked through while a panel or modal is open.
+  useEffect(() => {
+    const open = Boolean(
+      showQuestBoard || showShop || showInventory || showNotebook || showCrafting
+      || showMilestones || showAssistant || showReportPanel || showAudioSettings
+      || showGameSettings || showWhere || paused || physicsQuestion || confirmNewGame,
+    );
+    gameRef.current?.registry?.set?.('uiPanelOpen', open);
+  }, [
+    showQuestBoard, showShop, showInventory, showNotebook, showCrafting,
+    showMilestones, showAssistant, showReportPanel, showAudioSettings,
+    showGameSettings, showWhere, paused, physicsQuestion, confirmNewGame,
+  ]);
+
+  // Escape closes open modals/panels safely without breaking required quest
+  // dialogue or physics question flows.
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (confirmNewGame) { setConfirmNewGame(false); }
+      else if (showAudioSettings) { setShowAudioSettings(false); }
+      else if (showGameSettings) { setShowGameSettings(false); }
+      else if (showWhere) { setShowWhere(false); }
+      else if (showQuestBoard) { setShowQuestBoard(false); }
+      else if (showShop) { setShowShop(false); }
+      else if (showInventory) { setShowInventory(false); }
+      else if (showNotebook) { setShowNotebook(false); }
+      else if (showCrafting) { setShowCrafting(false); }
+      else if (showMilestones) { setShowMilestones(false); }
+      else if (showAssistant) { setShowAssistant(false); }
+      else if (showReportPanel) { setShowReportPanel(false); }
+      else if (paused) { togglePause(); }
+      else { return; }
+      e.preventDefault();
+      audio?.playSfx?.('ui_tap');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    confirmNewGame, showAudioSettings, showGameSettings, showWhere,
+    showQuestBoard, showShop, showInventory, showNotebook, showCrafting,
+    showMilestones, showAssistant, showReportPanel, paused, togglePause, audio,
+  ]);
 
   // A panel is covering the game. The 💬 button used to sit on top of
   // Crafting, Inventory and Milestones — including their own buttons —
@@ -2038,6 +2095,24 @@ export default function GameContainer() {
                 </div>
               )}
             </div>
+
+            {/* Single replaced quiz feedback & gentle hint (never stacked) */}
+            {dialog.quizFeedback && (
+              <div
+                data-testid="quiz-feedback"
+                className="text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-1.5 text-xs font-semibold mb-2"
+              >
+                {dialog.quizFeedback}
+              </div>
+            )}
+            {dialog.quizHint && (
+              <div
+                data-testid="quiz-hint"
+                className="text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-xs mb-2"
+              >
+                {dialog.quizHint}
+              </div>
+            )}
 
             {/* Dialogue text (caption) */}
             <div className="text-gray-700 text-sm whitespace-pre-line mb-2 leading-relaxed">
