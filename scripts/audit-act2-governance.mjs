@@ -25,7 +25,8 @@
  * approvals. An entry counts only when approvedBy names the human owner
  * (Dr. Yazan) and approvedOn is set. Culture terms are allowed only in the
  * files an approved brief lists; gated regions only when an approved brief
- * lists the region id.
+ * lists the region id. approvedBy must be exactly the owner's name and
+ * approvedOn a YYYY-MM-DD date.
  *
  * What each term group is matched against:
  *   - gated_region, region_or_people: all code (identifiers included) and text.
@@ -115,7 +116,8 @@ export const CULTURE_TERMS = Object.freeze({
   ],
 });
 
-const HUMAN_APPROVER = /yazan/i;
+const HUMAN_APPROVER = /^\s*Dr\.? Yazan(?: Al-Hasan)?(?:, MD)?\s*$/;
+const APPROVAL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 // Plain arrows (U+2190-21FF, "DNA -> RNA") are punctuation; emoji arrows still carry U+FE0F.
 const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 /** Categories matched only against player-facing text and file names. */
@@ -206,7 +208,7 @@ function words(text) {
 function isHumanApproved(entry) {
   return Boolean(entry && typeof entry === 'object'
     && typeof entry.approvedBy === 'string' && HUMAN_APPROVER.test(entry.approvedBy)
-    && typeof entry.approvedOn === 'string' && entry.approvedOn.trim());
+    && typeof entry.approvedOn === 'string' && APPROVAL_DATE.test(entry.approvedOn.trim()));
 }
 
 export function loadBriefs(root, briefsPath) {

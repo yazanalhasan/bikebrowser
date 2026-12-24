@@ -173,10 +173,11 @@ test('fail-before: gated region unlocked in the legacy region table fails', () =
   assert.ok(terms(report).includes('malay'));
 });
 
-test('fail-before: culture term added to an existing file by Act 2 work is caught via --changed + --base', () => {
+test('fail-before: culture term added to an existing file by Act 2 work is caught via --changed + --base', (t) => {
   const dir = fixture();
   const git = (...a) => spawnSync('git', a, { cwd: dir, encoding: 'utf8', env: CLEAN_ENV });
-  if (git('init', '-q').status !== 0) return; // git unavailable: covered by unit-level scan below
+  // Without a git executable this case cannot run; it reports as skipped, never as passed.
+  if (git('init', '-q').status !== 0) { t.skip('git is not available'); return; }
   git('config', 'user.email', 'audit@example.com');
   git('config', 'user.name', 'audit');
   const wm = path.join(dir, DATA, 'worldMapData.js');
@@ -576,6 +577,7 @@ test('the audit is runnable from package.json (deliberately NOT in pre-push: unr
 
 test('hook environment safety: GIT_DIR/GIT_WORK_TREE exported by git hooks never reach scratch repos or the audit', () => {
   const sentinel = mkdtempSync(path.join(tmpdir(), 'q2-sentinel-'));
+  dirs.push(sentinel);
   execFileSync('git', ['init', '-q', '--bare', sentinel], { env: CLEAN_ENV });
   const keep = { d: process.env.GIT_DIR, w: process.env.GIT_WORK_TREE, i: process.env.GIT_INDEX_FILE };
   process.env.GIT_DIR = sentinel; process.env.GIT_WORK_TREE = sentinel; process.env.GIT_INDEX_FILE = path.join(sentinel, 'index');
@@ -657,19 +659,6 @@ test('R3 modified files: only added lines are reported, with their real line num
   assert.deepEqual(report.findings.map((f) => [f.term, f.line]), [['mosque', 5]]);
 });
 
-test('R3 textLines returns player-facing text only', () => {
-  const [line] = textLines('a.jsx', "import x from './temple'; const legend = f('hi'); // mosque");
-  assert.match(line, /'hi'/);
-  assert.doesNotMatch(line, /temple|legend|mosque/);
-});
-
-test('R3 allow: closed neutrality declarations used by sibling Act 2 provenance files', () => {
-  passes({
-    'public/game/act2/audio/PROVENANCE.md': '- No cultural or regional music, no instruments tied to a culture, no voice\n  lines, no language words, no regional content.\n',
-    'public/game/act2/audio/manifest.json': '{ "culture_gate": "neutral engineering art; no flags, brand logos, national emblems, lettering, or cultural motifs" }\n',
-  }, 'declarations');
-});
-
 test('R3 bypass: an earlier "no" or "not" never hides a later banned term', () => {
   for (const [line, term] of [
     ["export const A = 'Do not miss the cultural music show';", 'cultural'],
@@ -678,6 +667,13 @@ test('R3 bypass: an earlier "no" or "not" never hides a later banned term', () =
     ["export const A = 'No, really, learn their language words';", 'language'],
     ["export const A = 'There is no doubt, their culture is rich';", 'culture'],
   ]) flags({ [LAB]: line + '\n' }, line, term);
+});
+
+test('R3 allow: closed neutrality declarations used by sibling Act 2 provenance files', () => {
+  passes({
+    'public/game/act2/audio/PROVENANCE.md': '- No cultural or regional music, no instruments tied to a culture, no voice\n  lines, no language words, no regional content.\n',
+    'public/game/act2/audio/manifest.json': '{ "culture_gate": "neutral engineering art; no flags, brand logos, national emblems, lettering, or cultural motifs" }\n',
+  }, 'declarations');
 });
 
 test('R3 bypass: .svg, .csv, .txt and .json under public/game/act2 are scanned', () => {
@@ -724,6 +720,41 @@ test('R3 bypass s4: template-literal dynamic import and require of a scene', () 
   }
 });
 
+test('R3 briefs: only the exact approver name and an ISO date approve', () => {
+  const act2 = CLEAN_ACT2 + "export const NPC_LINE = 'Practice the greeting.';\n";
+  const brief = (approvedBy, approvedOn = '2026-12-24') => ({ briefs: [{ id: 'b', approvedBy, approvedOn, files: [DATA + 'act2WorldMapData.js'] }] });
+  for (const name of ['Dr. Yazan', 'Dr. Yazan Al-Hasan', 'Dr. Yazan Al-Hasan, MD']) assert.equal(audit(fixture({ act2, briefs: brief(name) })).code, 0, name);
+  for (const name of ['not approved by Yazan', 'yazan-bot', 'Yazan', 'Dr. Yazan (relayed by a bot)']) assert.equal(audit(fixture({ act2, briefs: brief(name) })).code, 1, name);
+  assert.equal(audit(fixture({ act2, briefs: brief('Dr. Yazan', 'pending') })).code, 1);
+});
+
+test('R3 textLines returns player-facing text only', () => {
+  const [line] = textLines('a.jsx', "import x from './temple'; const legend = f('hi'); // mosque");
+  assert.match(line, /'hi'/);
+  assert.doesNotMatch(line, /temple|legend|mosque/);
+});
+
 // pre-push runs every tests/**/*.test.mjs, so no test there may audit this repository's tree.
 // Proof: run this file from a sandbox that holds only the files it is about, plus a tree full of
 // violations and no .git. Any read of the surrounding tree would turn a test red.
+test('R3 pre-push safety: these tests never read the real repo tree', { skip: Boolean(process.env.ACT2_HERMETIC_CHILD) }, () => {
+  const self = 'tests/' + path.basename(fileURLToPath(import.meta.url));
+  const sandbox = mkdtempSync(path.join(tmpdir(), 'act2-q2-hermetic-'));
+  dirs.push(sandbox);
+  for (const rel of [self, 'scripts/audit-act2-governance.mjs', 'scripts/pre-push.mjs', 'package.json']) {
+    mkdirSync(path.dirname(path.join(sandbox, rel)), { recursive: true });
+    copyFileSync(path.join(ROOT, rel), path.join(sandbox, rel));
+  }
+  put(sandbox, 'public/game/act2/canary.json', '{ "line": "Pakistan temple" }\n');
+  assert.equal(audit(sandbox).code, 1, 'the canary tree must fail an audit');
+  const env = { ...CLEAN_ENV, ACT2_HERMETIC_CHILD: '1', NODE_PATH: path.join(ROOT, 'node_modules') };
+  delete env.NODE_TEST_CONTEXT;
+  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', self], { cwd: sandbox, encoding: 'utf8', env });
+  assert.equal(r.status, 0, r.stdout.split('\n').filter((l) => /^not ok|error:/.test(l.trim())).join('\n'));
+  assert.match(r.stdout, /^# fail 0$/m);
+  // No other test file runs the audit.
+  for (const name of readdirSync(path.join(ROOT, 'tests'), { recursive: true }).map(String)) {
+    if (!name.endsWith('.test.mjs') || 'tests/' + name === self) continue;
+    assert.ok(!readFileSync(path.join(ROOT, 'tests', name), 'utf8').includes('audit-act2-governance'), name);
+  }
+});
