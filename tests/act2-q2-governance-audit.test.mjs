@@ -853,3 +853,34 @@ for (const [term, line] of [
     flags({ [LAB]: line + '\n' }, line, term, 'unbriefed-culture-content');
   });
 }
+
+// Samples are written as code points so this file stays ASCII.
+const script = (...points) => String.fromCodePoint(...points);
+for (const [name, sample] of [
+  ['Arabic', script(0x645, 0x631, 0x62d, 0x628, 0x627)],
+  ['CJK', script(0x4f60, 0x597d)],
+  ['Devanagari', script(0x928, 0x92e, 0x938, 0x94d, 0x924, 0x947)],
+  ['Cyrillic', script(0x43f, 0x440, 0x438, 0x432, 0x435, 0x442)],
+  ['Hangul', script(0xc548, 0xb155)],
+  ['Gurmukhi', script(0xa38, 0xa24)],
+]) {
+  test('R4 non-Latin script: ' + name + ' in player-facing text is flagged', () => {
+    for (const [rel, text] of [
+      [LAB, "export const L = '" + sample + "';\n"],
+      [PANEL, 'export const P = () => <p>' + sample + '</p>;\n'],
+      ['public/game/act2/data/lines.json', JSON.stringify({ line: sample }) + '\n'],
+    ]) flags({ [rel]: text }, name + ' ' + rel, 'non-latin script');
+    flags({ [LAB]: "export const L = '" + [...sample].map((c) => BS + 'u{' + c.codePointAt(0).toString(16) + '}').join('') + "';\n" }, name + ' escaped', 'non-latin script');
+  });
+}
+
+test('R4 non-Latin script: comments, science symbols, arrows and accented Latin pass', () => {
+  const symbols = script(0x2192, 0x2194, 0x2265, 0xb0, 0xb5, 0x3bc, 0x3a9, 0x394, 0x3c0, 0xd7, 0x2014, 0x2022, 0x2713 - 0x200, 0xe9);
+  passes({ [LAB]: '// ' + script(0x645, 0x631) + '\n/* ' + script(0x4f60) + " */\nexport const L = '" + symbols + "';\n" }, 'comments and symbols');
+});
+
+test('R4 non-Latin script: a human brief can allow it', () => {
+  const brief = { briefs: [{ id: 'b', approvedBy: 'Dr. Yazan', approvedOn: '2026-12-24', files: [LAB], allowedTerms: ['non-latin script'] }] };
+  const { code, report } = audit(fixture({ extra: { [LAB]: "export const L = '" + script(0x645) + "';\n" }, briefs: brief }));
+  assert.equal(code, 0, JSON.stringify(report?.findings));
+});

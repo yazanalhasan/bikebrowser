@@ -34,6 +34,9 @@
  *     i.e. string / template / JSX text in JS-like files, values (not keys) in
  *     JSON, and the whole of .md/.txt/.csv/.svg. Molecular-biology
  *     "translation" and Tailwind / CSS translate utilities are not culture.
+ *   - Non-Latin writing systems (Arabic, CJK, Devanagari, Cyrillic, ...; not
+ *     Greek) are flagged in that same player-facing text, never in comments.
+ *     A brief allows them with the term "non-latin script".
  *   - File names of Act 2 and newly added files are matched against all terms.
  * A negation never hides a later term. Only the closed neutrality declarations
  * in NEUTRAL_PATTERNS are masked; anything else needs an approved brief. If
@@ -123,6 +126,11 @@ const HUMAN_APPROVER = /^\s*Dr\.? Yazan(?: Al-Hasan)?(?:, MD)?\s*$/;
 const APPROVAL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 // Plain arrows (U+2190-21FF, "DNA -> RNA") are punctuation; emoji arrows still carry U+FE0F.
 const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
+// Writing systems of human languages. Greek is left out: its letters are science notation here.
+const NON_LATIN = new RegExp('[' + ['Arabic', 'Hebrew', 'Syriac', 'Thaana', 'Cyrillic', 'Armenian', 'Georgian', 'Ethiopic',
+  'Han', 'Hiragana', 'Katakana', 'Hangul', 'Bopomofo', 'Devanagari', 'Bengali', 'Gurmukhi', 'Gujarati', 'Oriya', 'Tamil',
+  'Telugu', 'Kannada', 'Malayalam', 'Sinhala', 'Thai', 'Lao', 'Tibetan', 'Myanmar', 'Khmer', 'Mongolian']
+  .map((name) => '\\p{Script=' + name + '}').join('') + ']', 'u');
 /** Categories matched only against player-facing text and file names. */
 const TEXT_ONLY = new Set(['language', 'practice_story_architecture_music']);
 const CODE_EXT = /\.(c|m)?(js|ts)x?$/i;
@@ -462,6 +470,9 @@ function scanText(rel, src, briefs, findings, notes, onlyLines = null) {
     const said = plain(text[idx] ?? '');
     for (const hit of matchTerms(rel, maskNeutral(decoded), briefs, (c) => !TEXT_ONLY.has(c))) findings.push({ ...hit, ...at });
     for (const hit of matchTerms(rel, maskMolecular(maskNeutral(said)), briefs, (c) => TEXT_ONLY.has(c))) findings.push({ ...hit, ...at });
+    if (NON_LATIN.test(said) && !briefAllowsTerm(briefs, rel, 'non-latin script')) {
+      findings.push({ rule: 'unbriefed-culture-content', category: 'language', term: 'non-latin script', ...at });
+    }
     const pic = (decoded + ' ' + said).match(PICTOGRAPH);
     if (pic) findings.push({ rule: 'pictograph', category: 'pictograph', term: pic[0], ...at });
   }
