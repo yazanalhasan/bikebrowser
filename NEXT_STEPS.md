@@ -1,3 +1,5 @@
+> **SUPERSEDED / STALE - April 2026 first-run checklist.** Written for the first MVP install; not a current roadmap. See `docs/README-docs-index.md`, `docs/BACKLOG.md`, `arc.md`. (Banner added 2026-12-24.)
+
 # 🎯 Next Steps - BikeBrowser Setup
 
 ## Current Status ✅

@@ -1,3 +1,5 @@
+> **SUPERSEDED - snapshot of April 2026 (MVP Sprints 0-4).** Last edited 2026-04-09; this "MVP complete" status predates the Phaser game, Cloudflare Pages deploy and Act 1/Act 2 work. Kept as history. Current: `docs/README-docs-index.md`, `docs/ARCHITECTURE.md`, `docs/BACKLOG.md`, `arc.md`. (Banner added 2026-12-24.)
+
 # BikeBrowser Project - Implementation Complete! 🎉
 
 ## What Was Built

@@ -1,5 +1,7 @@
 # Act 1 art integration
 
+> **Counts refreshed 2026-12-24** (recounted from `docs/act1-art-manifest.json` on `main` @ 63b95522; every PNG path exists on disk). The manifest has **343 entries** (343 distinct `target_repo_path` values, of which 53 are `file.png#frame` atlas-frame entries) over **293 distinct PNG files**. Origin split: **117 reused, 113 generated, 107 authored, 6 derived**. Kinds: world_prop 122, hud_icon 97, atlas_frame 45, scene_ground 24, ecology_sprite 22, character_sheet 12, tileset_tile 8, terrain_tile 4, backdrop 4, showcase_sheet 3, showcase_prop 2. The body below describes the original 2026-11-26 delivery (200 entries, 117 reused + 83 generated, ~150 PNGs, 65 tests) and is left as written; later passes added the rest. Per-asset generation provenance is incomplete for many generated entries (see the 2026-12-24 audit).
+
 Replaces the Act 1 placeholder art — emoji stand-ins, flat colour fills and one
 missing texture — with the delivered production art, and adds the two new
 Act 1 characters, Mariam and Jamilla.
@@ -8,7 +10,7 @@ Companion documents:
 
 | File | What it is |
 | --- | --- |
-| `docs/act1-art-manifest.json` | The delivered manifest. 200 entries over 150 PNGs, each with its target path, origin, provenance and QA score. |
+| `docs/act1-art-manifest.json` | The manifest. **343 entries over 293 distinct PNG files** as of 2026-12-24 (recounted from the file; it was 200 entries over 150 PNGs at the original delivery), each with its target path, origin, provenance and QA score. |
 | `docs/act1-art-style-guide.md` | The style guide the art was made to. |
 | `docs/act1-art-reused-assets.md` | The 117 reused assets and where each came from. |
 | `docs/act1-art-screens/` | One screenshot per Act 1 scene, captured from the running game. Recaptured 2026-11-26; `02b-desert-edge.jpg` is the new scene. |
@@ -55,7 +57,7 @@ darken, so brightening had to be additive. The art plates are untouched.
 
 ## Asset Provenance
 
-**117 reused, 83 generated, over 150 PNG files.**
+**At original delivery: 117 reused, 83 generated, over 150 PNG files** (now 117 reused / 113 generated / 107 authored / 6 derived over 293 PNGs - see the banner at the top).
 
 - **Reused (117).** Curated pixel art that already existed on the unmerged
   branch `eb/p0-defect-sweep@a0d706d`, listed file-by-file in

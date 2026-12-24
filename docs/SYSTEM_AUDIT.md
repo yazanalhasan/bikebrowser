@@ -1,3 +1,5 @@
+> **DATED SNAPSHOT - April 2026 (2026-04-14).** This audit's central finding ("only 8 of 32 systems are wired into scenes; ~75% not integrated", "12 scenes") described the codebase eight months ago and is **no longer true as a description of `main`**: the game now has 19 registered scenes, many more systems (e.g. `ebikeSystem.js`, `batterySystem.js`, `knowledgeState/`), and Act 1 shipped. Do not use its counts as current. For the current picture see **`C:\dev\bikebrowser-handoff\AUDIT-2026-12-24-claude-eb.md`** (2026-12-24 Claude+EB audit; not in the repo) and `docs/README-docs-index.md`. (Banner added 2026-12-24; body unedited.)
+
 # BikeBrowser Game — Full System Audit Report
 
 **Date:** 2026-04-14

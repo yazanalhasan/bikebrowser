@@ -1,8 +1,22 @@
 # Phaser Editor Migration Guide
 
+> **STALE / HISTORICAL - refreshed banner 2026-12-24.** This guide describes an April 2026 plan that was only partly carried out. Verified against `main` @ 63b95522:
+>
+> | Claim in the body below | Reality on `main` |
+> |---|---|
+> | Phaser 3 | `package.json` pins `phaser` **4.2.1**. |
+> | `editor-scenes/GarageSceneBase.js`, `NeighborhoodSceneBase.js` and `scenes/GarageScene.js`, `NeighborhoodScene.js` exist | **They do not.** `editor-scenes/` contains only an empty `asset-pack.json`. The two scenes were retired in commit 59e72ffd ("the retired scenes are gone, and nothing can reach them"). The real garage is `scenes/ZuzuGarageScene.js`. |
+> | Two scenes (Garage, Neighborhood) | `config.js` `SCENE_LIST` registers **19** scenes (see `docs/ARCHITECTURE.md`). |
+> | Scene layout is authored in Phaser Editor and compiled into base classes | No `.scene` files exist in the repo. Layouts are data: `public/layouts/*.layout.json` (17 files), loaded with `loadLayout`; scene files must hold no pixel literals (`CLAUDE.md`). A dev-only F2 overlay (`LayoutEditorOverlayScene`) edits those files. |
+> | Garage is procedural (Graphics/emoji), packs for garage/ui are empty | Packs `garage-scene-pack.json` and `ui-pack.json` are still empty, but game art now comes from `docs/act1-art-manifest.json` via `src/game/assets/act1ArtRegistry.js`, not from the editor packs. |
+> | `C:\Users\yazan\bikebrowser` path | Machine-specific and obsolete. |
+> | "Next Migration Steps" Sessions 2-5 | Not followed as written; art/tilemap/prefab work went through the Act 1 art pipeline instead. |
+>
+> **Still true:** `phasereditor2d.config.json`, `public/game/editor-assets/packs/{preload,audio,garage-scene,neighborhood-scene,ui}-pack.json`, `assetPackLoader.js`, and `prefabs/{Workbench,TransitionZone}.js` exist. Phaser Editor v5 can still be driven for ad-hoc work (see the owner's MCP notes in the handoff folder), but it is not the scene-authoring path. The authoritative architecture is `docs/ARCHITECTURE.md`. **Superseded - see `docs/ARCHITECTURE.md`.** The body below is kept unedited as a record.
+
 ## Overview
 
-BikeBrowser uses **Phaser 3** as the game runtime inside a React/Electron/Vite app. This document describes the migration from a fully hand-coded Phaser workflow to a **Phaser Editor-driven workflow** where scene layout, asset management, and prefabs are authored visually.
+BikeBrowser uses **Phaser** (now 4.2.1; this document was written for Phaser 3) as the game runtime inside a React/Electron/Vite app. This document describes the migration from a fully hand-coded Phaser workflow to a **Phaser Editor-driven workflow** where scene layout, asset management, and prefabs are authored visually.
 
 **Key principle:** Phaser remains the runtime. Phaser Editor becomes the primary scene/asset/prefab authoring tool.
 

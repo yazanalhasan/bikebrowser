@@ -1,3 +1,5 @@
+> **UNMEASURED CLAIMS - banner added 2026-12-24.** Written April 2026 as a "second-pass optimization" report. The percentages, before/after tables and "battle-tested" language in this file are **not backed by any benchmark script or recorded measurement in the repo** (no bench script under `scripts/` or `tests/`; the hardware/dataset listed is described but no raw results are kept), so treat every figure as **unmeasured / author's estimate**, not as evidence. The code it describes does partly exist (`src/workers/{rankingWorker,workerManager,workerPool}.js`, `src/services/optimizedRankingEngine.js`, `src/cache/lruCache.js`, `src/renderer/components/VirtualGrid.jsx`, `src/main/performance-monitor.js`); whether it is wired in and delivers the stated gains was not verified. The text below is preserved unedited as a record. Index: `docs/README-docs-index.md`.
+
 # 🚀 Performance Optimization Guide
 
 ## Overview

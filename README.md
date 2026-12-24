@@ -1,3 +1,5 @@
+> **Note (2026-12-24):** this README is the April 2026 MVP description (video ranking, shopping, learning) and does not mention the Phaser game (`/play`), Cloudflare Pages production or Act 1/Act 2. Current docs: `docs/README-docs-index.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`.
+
 # BikeBrowser - Kid Cognitive Browser
 
 A specialized web browser designed for a 9-year-old with interests in bikes, e-bikes, dirt bikes, and engineering. Features AI-powered explanations, local bike shop finding, and curated marketplace browsing.

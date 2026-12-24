@@ -1,8 +1,10 @@
 # BikeBrowser Architecture
 
+> **Refreshed 2026-12-24** (docs-only pass, verified against `main` @ 63b95522). Changes from the April text: Phaser 3 -> **Phaser 4.2.1** (`package.json`); the `editor-scenes/*Base.js` + `GarageScene`/`NeighborhoodScene` pair no longer exists (retired in 59e72ffd; `editor-scenes/` now holds only an empty `asset-pack.json`); production is **Cloudflare Pages built from `main`**, not a tunnel to a dev machine. See `docs/DEPLOYMENT.md` and `docs/README-docs-index.md`.
+
 ## Overview
 
-BikeBrowser is a child-friendly desktop app for learning about bikes through videos, projects, shopping research, and an adventure game. Built on Electron + React + Vite + Tailwind + Phaser 3.
+BikeBrowser is a child-friendly desktop app for learning about bikes through videos, projects, shopping research, and an adventure game. Built on Electron + React + Vite + Tailwind + Phaser 4.2.1 (also served as a web app on Cloudflare Pages).
 
 ## Startup Commands
 
@@ -14,7 +16,7 @@ BikeBrowser is a child-friendly desktop app for learning about bikes through vid
 | API server only | `npm run server` | Express API on :3001 |
 | Production build | `npm run build` | Vite production build |
 | Rebuild native modules | `npm run rebuild:native` | Recompiles better-sqlite3 for Electron ABI |
-| Cloudflare tunnel | `npm run tunnel` | Exposes localhost:5173 as bike-browser.com |
+| Dev tunnel | `npm run tunnel` | `cloudflared tunnel run bikebrowser` for private/dev hostnames only. NOT production (production = Cloudflare Pages, see below) |
 | Health check | `npm run check:health` | Verifies all services, native modules, tunnel |
 
 ## Native Modules
@@ -29,25 +31,13 @@ This runs `@electron/rebuild -f -w better-sqlite3` against the project's Electro
 
 **Symptoms of ABI mismatch:** Electron crashes at startup with `NODE_MODULE_VERSION X was compiled against a different Node.js version`. Fix: run `npm run rebuild:native`.
 
-## Public Access (Cloudflare Tunnel)
+## Production and Public Access
 
-The app is publicly accessible at `bike-browser.com` via a Cloudflare Tunnel. The tunnel requires:
+**Production (`bike-browser.com`) is Cloudflare Pages, built from GitHub `main`** by `.github/workflows/deploy-cloudflare-pages.yml` (`npm ci`, `npm run build`, output dir `build`, see `wrangler.toml`). Server-side routes run as Pages Functions in `functions/api/` (`health`, `profile`, `rank`, `search`, `spelling-ocr`, `videos`) and `functions/game/[[path]].js`. The full procedure and deploy-verification steps are in `docs/DEPLOYMENT.md`.
 
-1. Local Vite dev server running on `:5173` (`npm run dev:web`)
-2. `cloudflared` process running (`npm run tunnel`)
+**Never route the public production host to a local Vite server via a Cloudflare Tunnel.** The earlier version of this document described exactly that (`bike-browser.com` -> `localhost:5173`); that setup is retired and `docs/DEPLOYMENT.md` forbids it.
 
-**Tunnel config:** `~/.cloudflared/config.yml` routes `bike-browser.com` -> `localhost:5173`.
-
-**To bring up the full public stack:**
-```bash
-npm run dev:web &       # Start Vite + API server
-npm run tunnel &        # Start Cloudflare tunnel
-npm run check:health    # Verify everything
-```
-
-**Common tunnel issues:**
-- Error 1033: `cloudflared` not running or local origin not reachable
-- Fix: start `npm run dev:web` first, then `npm run tunnel`
+`npm run tunnel` (`cloudflared tunnel run bikebrowser`) still exists in `package.json` but is for private/dev hostnames only (for example `private.bike-browser.com`). `npm run check:health` and `npm run check:production-routing` verify services and routing. Whether the dev tunnel is currently configured on any machine was **not verified** in this pass.
 
 ## Service Dependencies
 
@@ -76,7 +66,7 @@ In Electron mode, `main.js` automatically starts the API server in-process (line
 │                │   bridge     │                      │
 │  - SQLite DB   │              │  - React Router      │
 │  - YouTube API │              │  - Zustand stores    │
-│  - AI providers│              │  - Phaser 3 game     │
+│  - AI providers│              │  - Phaser 4 game     │
 │  - Search pipe │              │  - Shopping services  │
 │  - Rankings    │              │  - localStorage       │
 └────────────────┘              └────────────────────┘
@@ -113,15 +103,15 @@ src/
 │   ├── components/     # Shared UI components
 │   ├── hooks/          # React hooks (shopping, search, etc.)
 │   ├── services/       # Client-side services
-│   ├── game/           # Phaser 3 game system
-│   │   ├── editor-scenes/ # Editor-owned scene base classes
-│   │   ├── scenes/     # Code-owned scene subclasses
+│   ├── game/           # Phaser 4 game system
+│   │   ├── editor-scenes/ # only an empty asset-pack.json (editor base classes retired)
+│   │   ├── scenes/     # 24 files (scenes, base classes, helpers); 19 scenes registered in config.js SCENE_LIST
 │   │   ├── prefabs/    # Reusable object prefabs
 │   │   ├── entities/   # Player, Npc
-│   │   ├── systems/    # Quest, inventory, save
+│   │   ├── systems/    # Quest, inventory, save, ebike/battery, knowledgeState, ...
 │   │   ├── audio/      # AudioManager, manifest, procedural
 │   │   ├── data/       # Quests, items definitions
-│   │   └── ui/         # HUD helpers
+│   │   └── ui/         # HUD helpers (hudIcons.js)
 │   ├── state/          # User location state
 │   └── utils/          # Shared utilities
 ├── server/             # Express API server
@@ -157,7 +147,12 @@ src/
 | `/saved-notes` | AllProjectNotesPage | Normal |
 | `/shop` | ShoppingPage | Normal |
 | `/safe-search` | SafeSearchPage | Normal |
+| `/current-projects` | CurrentProjectsPage | Normal |
 | `/play` | GamePage | **Immersive** (no chrome, 100dvh) |
+| `/spelling-trainer` | SpellingTrainerApp | per `App.jsx` (layout not re-verified) |
+| `/learn/letter-detective` | LetterDetectivePage (`/game/letter-detective` redirects here) | per `App.jsx` (layout not re-verified) |
+| `/multiplication-trainer` | MultiplicationTrainerApp | per `App.jsx` (layout not re-verified) |
+| `*` | redirect to `/` | - |
 
 ## Key Subsystems
 
@@ -174,22 +169,13 @@ Renderer hooks: `useProjectShopping` → `PriceSearchService` → IPC → main p
 Sources: Amazon, eBay, Walmart, local stores (Google Places)
 Features: price comparison, best value, project cart, zip-aware local stores
 
-### Game (Phaser 3 + Phaser Editor)
-`GameContainer.jsx` wraps Phaser instance. Two scenes (Garage, Neighborhood).
-Quest system: pure functions operating on save state.
-Audio: Web Audio API with volume buses, procedural fallback for missing assets.
+### Game (Phaser 4)
+`GameContainer.jsx` wraps the Phaser instance (`phaser` 4.2.1). `src/renderer/game/config.js` registers **19 scenes** in `SCENE_LIST` (ZuzuGarageScene is the boot scene for new games; the rest: MaterialLab, ThermalRig, Overworld, StreetBlock, DesertEdge, DogPark, LakeEdge, SportsFields, CommunityPool, DesertTrail, Mountain, Explainer, CognitiveQuest, WorldMap, DesertForaging, CopperMine, SaltRiver, DryWash). Scene keys are written as string literals so production minification cannot break saved-scene restore (`tests/act1-scene-keys.test.mjs`). The old `GarageScene`/`NeighborhoodScene` were retired in commit 59e72ffd.
 
-**Phaser Editor integration:** The game uses a hybrid architecture where scene layout is authored in Phaser Editor (editor-generated base classes in `editor-scenes/`) and custom game logic lives in subclasses (`scenes/`). Asset loading uses Asset Pack JSON files (`public/game/editor-assets/packs/`). See `docs/PHASER_EDITOR_MIGRATION.md` for full details.
+Quest system: pure functions operating on save state. Audio: Web Audio API with volume buses, procedural fallback for missing assets.
 
-```
-game/
-├── editor-scenes/     # Editor-owned: layout base classes
-│   ├── GarageSceneBase.js
-│   └── NeighborhoodSceneBase.js
-├── scenes/            # Code-owned: custom logic subclasses
-│   ├── GarageScene.js       (extends GarageSceneBase)
-│   └── NeighborhoodScene.js (extends NeighborhoodSceneBase)
-├── prefabs/           # Reusable object compositions
-├── assetPackLoader.js # Pack loading utility
-└── ...                # entities, systems, data, audio, ui
-```
+**Layouts are data, not code.** Scene positions come from `public/layouts/<scene>.layout.json` (17 files) via `loadLayout`; scene files must not contain literal pixel coordinates (see `CLAUDE.md` / `AGENTS.md`). A dev-only F2 layout editor (`LayoutEditorOverlayScene`, enabled by `import.meta.env.DEV` or `VITE_LAYOUT_EDITOR=true`) edits those JSON files.
+
+**Art** is declared in `docs/act1-art-manifest.json` and compiled into `src/game/assets/act1ArtRegistry.js` (see `docs/act1-art-integration.md`).
+
+**Phaser Editor:** the editor-driven base-class workflow described in earlier versions of this file is no longer how scenes are built; see `docs/PHASER_EDITOR_MIGRATION.md` (historical). `phasereditor2d.config.json` and `public/game/editor-assets/packs/*.json` still exist; `preload-pack.json` and `neighborhood-scene-pack.json` each still reference `neighborhood_world_v1`, `audio-pack.json` lists music, and the garage/ui packs are empty.
