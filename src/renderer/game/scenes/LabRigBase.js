@@ -550,19 +550,28 @@ export default class LabRigBase extends LocalSceneBase {
     const returnSpawn = returnTarget?.spawn || this.getExitSpawnName();
     const returnLabel = returnTarget?.label || 'Back to Garage';
 
+    // The door the player came in through can name an exact spot to
+    // come back out at (the Workshop Door's `returnPos`, (850, 275),
+    // just outside the door). `transitionTo` always writes the
+    // destination's named spawn into `state.player`, so writing the
+    // return spot BEFORE it was wiped and the child landed at the
+    // street default (400, 300). Apply it after the transition starts,
+    // and only if it did start (a locked destination leaves us here).
+    const applyReturnSpot = () => {
+      if (!this._transitioning) return;
+      this.registry.set('labReturnTarget', null);
+      if (!returnTarget?.pos) return;
+      const st = this.registry.get('gameState');
+      if (!st) return;
+      const updated = { ...st, player: { ...(st.player || {}), scene: returnScene, x: returnTarget.pos.x, y: returnTarget.pos.y } };
+      this.registry.set('gameState', updated);
+      saveGame(updated);
+    };
     this.leaveScene = () => {
       if (this._transitioning) return false;
-      if (returnTarget?.pos) {
-        const st = this.registry.get('gameState');
-        if (st) {
-          const updated = { ...st, player: { ...(st.player || {}), scene: returnScene, x: returnTarget.pos.x, y: returnTarget.pos.y } };
-          this.registry.set('gameState', updated);
-          saveGame(updated);
-        }
-      }
-      this.registry.set('labReturnTarget', null);
       transitionTo(this, returnScene, returnSpawn,
         { sfx: 'door_interact' });
+      applyReturnSpot();
       return true;
     };
     this.leaveSceneLabel = 'Back to Garage';
@@ -573,6 +582,9 @@ export default class LabRigBase extends LocalSceneBase {
       width: 200, height: 28,
       targetScene: returnScene,
       targetSpawn: returnSpawn,
+      // Walking into or tapping the bottom exit strip must land at the
+      // same return spot as the HUD "Back to Street" button.
+      onAfterTransition: returnTarget ? applyReturnSpot : undefined,
       // No world label. The way out of a rig is the HUD control above,
       // which is on the screen at every size and cannot be covered by a
       // chart or a takeaway card; a second "Back to Garage" painted into

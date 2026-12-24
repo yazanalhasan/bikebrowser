@@ -47,6 +47,7 @@ import { setBusy, recordQuestionDismissed } from './systems/gameplayArbiter.js';
 import { runRuntimeAudit } from './systems/runtimeAudit.js';
 import { gameplayReportsEnabled } from './utils/gameplayReports.js';
 import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWithInventory } from './systems/questSystem.js';
+
 import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
 import { describeCondition } from './systems/milestoneText.js';
 import QUEST_DEFS from './data/quests.js';
@@ -582,7 +583,10 @@ export default function GameContainer() {
     const width = el.clientWidth || window.innerWidth;
     const height = el.clientHeight || window.innerHeight;
 
-    const savedState = loadGame();
+    // A save written before the pickup sync existed (or saved mid-step)
+    // can already hold the forage item while the tracker still asks for
+    // it, so bring the tracker up to date as the save is loaded.
+    const savedState = syncForageStepWithInventory(loadGame());
     const startScene = savedState.player?.scene || 'ZuzuGarageScene';
 
     const config = createGameConfig(el, width, height, startScene);
@@ -1082,6 +1086,23 @@ export default function GameContainer() {
   // ------------------------------------------------------------------
   // Dialog continue / choice handler
   // ------------------------------------------------------------------
+  // Ghost-tap guard. A touch can open a dialogue and finish with its click
+  // landing on a choice button that mounted under the finger (e.g. Mrs.
+  // Ramirez's "Yes — switch to this"). Such a ghost click has no
+  // pointer-down on the dialog button itself, while a real tap or click
+  // always presses down on the button first. So pointer-driven clicks are
+  // accepted only when the press started on a dialog button. Keyboard
+  // activation (detail 0) is always accepted, and a deliberate quick tap
+  // is never delayed.
+  const dialogPointerDownRef = useRef(false);
+  const markDialogPointerDown = () => { dialogPointerDownRef.current = true; };
+  const isGhostDialogClick = (e) => {
+    if (!e || e.detail === 0) return false;
+    const pressedHere = dialogPointerDownRef.current;
+    dialogPointerDownRef.current = false;
+    return !pressedHere;
+  };
+
   const handleDialogContinue = useCallback((choiceIndex) => {
     const game = gameRef.current;
     if (!game) return;
@@ -2187,10 +2208,11 @@ export default function GameContainer() {
                   <button
                     type="button"
                     key={i}
-                    onPointerDown={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => { e.stopPropagation(); markDialogPointerDown(); }}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
+                      if (isGhostDialogClick(e)) return;
                       handleDialogContinue(i);
                     }}
                     className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-3 text-base
@@ -2205,10 +2227,11 @@ export default function GameContainer() {
               <div className="flex gap-2 justify-end">
                 <button
                   type="button"
-                  onPointerDown={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => { e.stopPropagation(); markDialogPointerDown(); }}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
+                    if (isGhostDialogClick(e)) return;
                     handleDialogContinue(null);
                   }}
                   className="bg-blue-500 text-white px-5 py-3 rounded-xl text-base min-h-12 font-semibold
@@ -2399,7 +2422,8 @@ export default function GameContainer() {
         <button
           type="button"
           aria-label="Talk or use the thing you are standing next to"
-          onPointerDown={() => {
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={() => {
             triggerWorldAction();
           }}
           className="absolute bottom-6 right-6 z-20 bg-amber-400 text-white rounded-full w-16 h-16
@@ -2916,7 +2940,8 @@ function VirtualJoystick({ onMove, onAction }) {
         type="button"
         className={`${btnClass} text-sm font-bold`}
         aria-label="Talk or use"
-        onPointerDown={onAction}
+        onPointerDown={(e) => e.preventDefault()}
+        onClick={onAction}
         title="Talk or use"
       >
         E
@@ -3217,7 +3242,7 @@ function QuestBoardPanel({ state, onClose, onStartQuest }) {
               e.stopPropagation();
               onStartQuest(questRow.id);
             }}
-            className="mt-1 inline-flex items-center gap-1 rounded-md bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 text-[11px] shadow-sm cursor-pointer"
+            className="mt-1 inline-flex items-center gap-1 rounded-md bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 text-[11px] shadow-sm cursor-pointer min-h-[44px] sm:min-h-0 px-3"
           >
             {g.isSwitch ? 'Switch & Track Quest' : 'Start & Track Quest'}
           </button>

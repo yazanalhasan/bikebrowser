@@ -168,3 +168,64 @@ test('Issue 6: Home Street Workshop Door enters MaterialLabScene instead of show
   const labBase = readSrc('src/renderer/game/scenes/LabRigBase.js');
   assert.match(labBase, /returnScene/, 'LabRigBase must support returning to the scene the player entered from');
 });
+
+test('EB3 note: "Back to Street" from the Workshop Door lands at the door return spot (850, 275), not the street default spawn', () => {
+  const gate = SCENE_OBSTACLES.StreetBlockScene.obstacles.find((o) => o.id === 'locked_workshop');
+  assert.deepEqual(gate?.returnPos, { x: 850, y: 275 }, 'Workshop Door return spot must be (850, 275)');
+
+  const labBase = readSrc('src/renderer/game/scenes/LabRigBase.js');
+  const leaveStart = labBase.indexOf('this.leaveScene = () => {');
+  assert.ok(leaveStart > 0, 'LabRigBase must define leaveScene');
+  const leaveEnd = labBase.indexOf('return true;', leaveStart);
+  const leaveBody = labBase.slice(leaveStart, leaveEnd);
+  const transitionAt = leaveBody.indexOf('transitionTo(this, returnScene, returnSpawn');
+  const applyAt = leaveBody.indexOf('applyReturnSpot()');
+  assert.ok(transitionAt > 0, 'leaveScene must transition back to the return scene');
+  assert.ok(applyAt > transitionAt,
+    'leaveScene must apply the return spot AFTER transitionTo, which otherwise overwrites state.player with the named spawn');
+
+  // The return spot is written into state.player for the return scene, guarded so a refused transition does not move the player.
+  assert.match(labBase, /const applyReturnSpot = \(\) => \{\s*if \(!this\._transitioning\) return;/,
+    'applyReturnSpot must only run once the transition has actually started');
+  assert.match(labBase, /scene: returnScene, x: returnTarget\.pos\.x, y: returnTarget\.pos\.y/,
+    'applyReturnSpot must write returnTarget.pos into state.player for the return scene');
+
+  // Walking into / tapping the bottom exit strip uses the same return spot.
+  assert.match(labBase, /onAfterTransition: returnTarget \? applyReturnSpot : undefined/,
+    'lab exit strip must apply the same return spot');
+  const localBase = readSrc('src/renderer/game/scenes/LocalSceneBase.js');
+  const hookCalls = localBase.match(/onAfterTransition\?\.\(\)/g) || [];
+  assert.ok(hookCalls.length >= 2, 'LocalSceneBase must call onAfterTransition for both walk-in and tap exits');
+});
+
+test('P2 MUST 2: on-screen E / talk buttons act on click (pointer-up) and dialog choices ignore ghost taps right after a dialog opens', () => {
+  const gc = readSrc('src/renderer/game/GameContainer.jsx');
+
+  const eAt = gc.indexOf('aria-label="Talk or use"');
+  assert.ok(eAt > 0, 'd-pad centre E button missing');
+  const eBtn = gc.slice(eAt, gc.indexOf('</button>', eAt));
+  assert.match(eBtn, /onClick=\{onAction\}/, 'on-screen E must interact on click (pointer-up), not pointer-down');
+  assert.doesNotMatch(eBtn, /onPointerDown=\{onAction\}/, 'on-screen E must not fire on pointer-down');
+
+  const talkAt = gc.indexOf('aria-label="Talk or use the thing you are standing next to"');
+  assert.ok(talkAt > 0, 'round talk button missing');
+  const talkBtn = gc.slice(talkAt, gc.indexOf('</button>', talkAt));
+  assert.match(talkBtn, /onClick=\{\(\) => \{\s*triggerWorldAction\(\);/, 'round talk button must interact on click');
+  assert.doesNotMatch(talkBtn, /onPointerDown=\{\(\) => \{\s*triggerWorldAction/, 'round talk button must not fire on pointer-down');
+
+  assert.match(gc, /const isGhostDialogClick = \(e\) => \{/, 'dialog buttons must detect ghost clicks (no pointer-down on the button)');
+  const guarded = gc.match(/if \(isGhostDialogClick\(e\)\) return;/g) || [];
+  assert.ok(guarded.length >= 2, 'both dialog choice buttons and the Continue button must ignore ghost clicks');
+  const marked = gc.match(/markDialogPointerDown\(\); \}\}/g) || [];
+  assert.ok(marked.length >= 2, 'dialog choice and Continue buttons must record pointer-down on themselves');
+  assert.doesNotMatch(gc, /DIALOG_CHOICE_GUARD_MS/, 'no time-based guard that would swallow deliberate quick taps');
+});
+
+test('P2 NICE 1 + 3: loaded saves sync forage steps with inventory; Start & Track Quest has a 44px phone tap height', () => {
+  const gc = readSrc('src/renderer/game/GameContainer.jsx');
+  assert.match(gc, /const savedState = syncForageStepWithInventory\(loadGame\(\)\);/, 'loading a save must sync forage steps with inventory');
+  const btnAt = gc.indexOf('data-testid={`quest-board-start-${questRow.id}`}');
+  assert.ok(btnAt > 0, 'Start & Track button missing');
+  const btn = gc.slice(btnAt, gc.indexOf('</button>', btnAt));
+  assert.match(btn, /min-h-\[44px\]/, 'Start & Track Quest must be at least 44px tall on phones');
+});

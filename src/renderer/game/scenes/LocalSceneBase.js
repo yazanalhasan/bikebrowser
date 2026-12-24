@@ -553,6 +553,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     for (const exit of this._exits) {
       this.physics.add.overlap(this.player.sprite, exit.zone, () => {
         transitionTo(this, exit.targetScene, exit.targetSpawn, { sfx: exit.sfx || 'door_interact' });
+        exit.onAfterTransition?.();
       });
     }
 
@@ -894,7 +895,7 @@ export default class LocalSceneBase extends Phaser.Scene {
    * @param {number} [config.labelColor=0x92400e]
    */
   addExit(config) {
-    const { x, y, width, height, targetScene, targetSpawn = 'default', label, sfx } = config;
+    const { x, y, width, height, targetScene, targetSpawn = 'default', label, sfx, onAfterTransition } = config;
 
     // Invisible trigger
     const zone = this.add.rectangle(x, y, width, height, 0x000000, 0);
@@ -925,7 +926,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
     }
 
-    const entry = { zone, targetScene, targetSpawn, sfx };
+    const entry = { zone, targetScene, targetSpawn, sfx, onAfterTransition };
     this._exits.push(entry);
 
     // Tappable, not only walk-into. A child on a phone reaches for the
@@ -939,6 +940,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       if (this._transitioning || this._isUiBlockingWorldInput()) return;
       transitionTo(this, entry.targetScene, entry.targetSpawn,
         { sfx: entry.sfx || 'door_interact' });
+      entry.onAfterTransition?.();
     };
     const zoom = this.cameras?.main?.zoom || 1;
     const needed = MIN_TAP_PX / zoom;
