@@ -6,8 +6,10 @@
  * getMilestonesByPhase / era reward targets), ebikeParts.js, and batteryParts.js.
  *
  * arc.md section 8.1 Primitive Declaration:
- * - Consults environmental primitives: biome, terrain, operating medium
- *   (surface traction, road load, marine buoyancy, atmospheric lift, vacuum thermal).
+ * - Consults environmental primitives: none at runtime. It authors a per-era
+ *   environmentProfile (operating medium, descriptive terrainConstraints, safety
+ *   factor). Biome is not stored here; vehicleEngineeringPlanner resolves it with
+ *   getBiomeAt(). No terrain primitive is consulted.
  * - Updates progression primitives: read-only composition over progression.js ERAS
  *   and milestones.js MILESTONE_MAP; zero parallel discovery sets (section 8.6).
  * - Knowledge State gate (section 8.5): does NOT consume knowledge-state queries.
@@ -22,7 +24,7 @@ import { BATTERY_INFRASTRUCTURE } from './batteryParts.js';
 
 export const PRIMITIVE_DECLARATION = Object.freeze({
   system: 'vehicleModuleSpecs',
-  consultsEnvironmental: Object.freeze(['biome', 'terrain', 'operating_medium']),
+  consultsEnvironmental: Object.freeze(['operating_medium']),
   updatesProgression: Object.freeze(['progression_eras_readonly', 'milestones_readonly']),
   consumesKnowledgeState: false,
   actSpecificCarveOuts: false,

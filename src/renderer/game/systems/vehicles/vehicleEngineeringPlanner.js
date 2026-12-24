@@ -9,8 +9,11 @@
  * - src/renderer/game/systems/vehicles/materialsCertification.js
  *
  * arc.md section 8.1 Primitive Declaration:
- * - Consults environmental primitives: era environmentProfile (biome, terrain,
- *   operating medium) and material physics from MATERIAL_MAP.
+ * - Consults environmental primitives: biome, resolved with getBiomeAt() from a
+ *   caller-supplied site (elevation, moisture); the era's authored operating
+ *   medium; material physics from MATERIAL_MAP. Terrain is NOT consulted: the
+ *   profile's terrainConstraints are descriptive and do not change results.
+ *   Biome is reported with the simulation and does not change pass/fail.
  * - Updates progression primitives: tracks per-era module material assignments
  *   and sequential era certification state; reads milestones via milestoneEngine
  *   read-only without mutating milestones.js or duplicating discovery state (section 8.6).
@@ -29,6 +32,7 @@ import {
   setInstalled,
 } from '../systemGraph.js';
 import { MATERIAL_MAP } from '../../data/materials.js';
+import { getBiomeAt } from '../ecology/speciesResolver.js';
 import {
   VEHICLE_ERA_ORDER,
   VEHICLE_LADDER_SPECS,
@@ -44,7 +48,7 @@ import {
 
 export const PRIMITIVE_DECLARATION = Object.freeze({
   system: 'vehicleEngineeringPlanner',
-  consultsEnvironmental: Object.freeze(['biome', 'terrain', 'operating_medium']),
+  consultsEnvironmental: Object.freeze(['biome', 'operating_medium']),
   updatesProgression: Object.freeze(['vehicle_certification_state', 'milestones_readonly']),
   consumesKnowledgeState: false,
   actSpecificCarveOuts: false,
@@ -370,7 +374,7 @@ export function createVehicleEngineeringPlanner(initialState = null) {
   // Simulates what the player has actually fitted. Every tier runs through this
   // one path; a module is installed once a known material is assigned to it,
   // whether or not that material passes its tests.
-  function runTierSystemSimulation(eraOrVehicleId) {
+  function runTierSystemSimulation(eraOrVehicleId, { site = null } = {}) {
     const spec = getVehicleTierSpec(eraOrVehicleId);
     if (!spec) return null;
 
@@ -406,12 +410,17 @@ export function createVehicleEngineeringPlanner(initialState = null) {
       .map((m) => MATERIAL_MAP[m.materialId].physical?.density)
       .filter((density) => typeof density === 'number');
     const graphValid = assembly.validation.errors.length === 0;
+    const hasSite = Number.isFinite(site?.elevation) && Number.isFinite(site?.moisture);
 
     return {
       eraId: spec.eraId,
       primaryVehicle: spec.primaryVehicle,
       buildOrder: assembly.buildOrder,
       graphValid,
+      environment: {
+        ...spec.environmentProfile,
+        biome: hasSite ? getBiomeAt(site.elevation, site.moisture).id : null,
+      },
       systemSimulation: {
         adapter: 'assignedMaterials+systemGraph',
         operational: graphValid && materialCheck.allCertified,
