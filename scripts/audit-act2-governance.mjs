@@ -695,6 +695,8 @@ async function biologyStatus(root, act2Texts, notes) {
 
 export class AuditUsageError extends Error {}
 
+const CULTURE_RULES = new Set(['gated-region', 'unbriefed-culture-content', 'pictograph']);
+
 export async function runAudit(options = {}) {
   const root = path.resolve(options.root ?? process.cwd());
   const briefs = loadBriefs(root, options.briefs ?? null);
@@ -772,8 +774,16 @@ export async function runAudit(options = {}) {
   checkLegacyRegions(root, base, briefs, findings, notes);
   const biology = await biologyStatus(root, act2Texts, notes);
 
+  // Owner policy 2026-12-24: cultural content needs no approved brief; only Zionist/Israeli propaganda and
+  // anti-Palestinian / anti-Muslim advocacy are barred, which a term list cannot judge. The culture rules therefore
+  // WARN (advisories) by default; pass { culture: 'blocking' } / --culture=blocking to restore the old hard fail.
+  const cultureBlocking = (options.culture ?? 'advisory') === 'blocking';
+  const advisories = cultureBlocking ? [] : findings.filter((f) => CULTURE_RULES.has(f.rule));
+  const blocking = cultureBlocking ? findings : findings.filter((f) => !CULTURE_RULES.has(f.rule));
   return {
-    ok: findings.length === 0,
+    ok: blocking.length === 0,
+    cultureMode: cultureBlocking ? 'blocking' : 'advisory',
+    advisories,
     root,
     base,
     baseMode,
@@ -788,7 +798,7 @@ export async function runAudit(options = {}) {
       rejectedBriefs: briefs.rejected,
     },
     biology,
-    findings,
+    findings: blocking,
     notes,
   };
 }
@@ -806,8 +816,9 @@ function format(report) {
     lines.push('  ' + q + ': ' + s.state + '; referenced by Act 2 files: ' + (s.referencedBy.join(', ') || 'none') + ' -> ' + s.verdict);
   }
   for (const n of report.notes) lines.push('note: ' + n);
+  for (const f of report.advisories ?? []) lines.push('ADVISORY [' + f.rule + '] ' + f.file + ':' + f.line + ' "' + f.term + '" (' + f.category + ') :: ' + f.excerpt);
   for (const f of report.findings) lines.push('FAIL [' + f.rule + '] ' + f.file + ':' + f.line + ' "' + f.term + '" (' + f.category + ') :: ' + f.excerpt);
-  lines.push(report.ok ? 'RESULT: PASS - no unbriefed culture-specific or gated-region content, no systems/ scene imports, no act-specific carve-outs in Act 2 scope' : 'RESULT: FAIL - ' + report.findings.length + ' finding(s)');
+  lines.push(report.ok ? 'RESULT: PASS - no systems/ scene imports and no act-specific carve-outs in Act 2 scope' + ((report.advisories ?? []).length ? ' (' + report.advisories.length + ' culture advisory note(s), non-blocking by owner policy 2026-12-24)' : '') : 'RESULT: FAIL - ' + report.findings.length + ' finding(s)');
   return lines.join('\n');
 }
 
@@ -820,6 +831,7 @@ if (isMain) {
       base: arg(argv, '--base'),
       changed: arg(argv, '--changed'),
       briefs: arg(argv, '--briefs'),
+      culture: argv.includes('--culture=blocking') ? 'blocking' : 'advisory',
     });
     console.log(argv.includes('--json') ? JSON.stringify(report, null, 2) : format(report));
     process.exit(report.ok ? 0 : 1);

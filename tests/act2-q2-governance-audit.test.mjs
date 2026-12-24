@@ -91,7 +91,7 @@ function fixture({ act2 = CLEAN_ACT2, quests = QUEST_AVAILABILITY_LOCKED, region
 }
 
 function audit(dir, args = []) {
-  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--json', ...args], { encoding: 'utf8', env: CLEAN_ENV });
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--json', ...(args.some((a) => a.startsWith('--culture')) ? [] : ['--culture=blocking']), ...args], { encoding: 'utf8', env: CLEAN_ENV });
   let report = null;
   try { report = JSON.parse(r.stdout); } catch { /* leave null */ }
   return { code: r.status, report, stdout: r.stdout, stderr: r.stderr };
@@ -562,7 +562,7 @@ test('when merge-base is HEAD and the pinned baseline is in history, changes sin
   git('checkout', '-q', 'main');
   put(dir, SCENES + 'GlobalMapScene.js', "export const LINE = 'Visit the temple festival';\n");
   git('add', '-A'); git('commit', '-q', '-m', 'merged');
-  const report = await runAudit({ root: dir, pinnedBaseline: base });
+  const report = await runAudit({ root: dir, pinnedBaseline: base, culture: 'blocking' });
   assert.equal(report.base, base);
   assert.deepEqual(report.addedFiles, [SCENES + 'GlobalMapScene.js']);
   assert.deepEqual([...new Set(report.findings.map((f) => f.file))], [SCENES + 'GlobalMapScene.js']);
@@ -985,4 +985,16 @@ test('R5 false-positive masks stay narrow', () => {
     "export const L = 'Only in Act 2';",
     "export const L = 'Unlocks only in Act 2'; export const s = (act) => act === 2;",
   ]) flags({ [LAB]: line + '\n' }, line, null, 'act-specific-carve-out');
+});
+
+test('owner policy 2026-12-24: culture findings are advisory by default, structural findings still block', () => {
+  const culture = fixture({ extra: { 'src/renderer/game/data/act2/greeting.js': "export const g = 'Join the harvest ceremony.';\n" } });
+  const adv = audit(culture, ['--culture=advisory']);
+  assert.equal(adv.code, 0, JSON.stringify(adv.report?.findings));
+  assert.ok((adv.report.advisories ?? []).length > 0, 'culture hit must still be reported as an advisory');
+  assert.equal(adv.report.cultureMode, 'advisory');
+  const hard = audit(culture, ['--culture=blocking']);
+  assert.equal(hard.code, 1);
+  const structural = audit(fixture({ extra: { [SYS + 'vehicles/vehicleTierPlanner.js']: "import W from '../../scenes/WorldMapScene.js';\nexport const x = 1;\n" } }), ['--culture=advisory']);
+  assert.equal(structural.code, 1, 'scene import in systems/ must fail even in advisory culture mode');
 });
