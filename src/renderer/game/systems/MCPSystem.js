@@ -449,10 +449,11 @@ export default class MCPSystem {
     }
     if (!player.nearPlant) this._hintedForage = false;
 
-    // Only outdoors. It was firing in the garage, the Materials Lab and
-    // inside the copper mine.
+    // Only outdoors, and suppressed during the Dry Wash bridge payoff ride
+    // so an alert toast never steals focus from the load-test celebration.
     if (environment.temperature > 0.7 && this.lastTick > 15000 && !this._hintedHeat
-        && isOutdoorScene(this.scene?.getSceneKey?.() || this.scene?.scene?.key)) {
+        && isOutdoorScene(this.scene?.getSceneKey?.() || this.scene?.scene?.key)
+        && !shouldSuppressHeatAlert(this.scene)) {
       this._pushAlert('heat_warning', 'Extreme heat! Seek shade or hydrate.', 'warning');
       this._hintedHeat = true;
     }
@@ -567,4 +568,15 @@ export default class MCPSystem {
       recentEvents: this.debug.recentEvents.slice(-10).map((e) => e.event),
     };
   }
+}
+
+/**
+ * Whether ambient heat-warning toasts should be suppressed right now
+ * (e.g. during the Dry Wash bridge load-test payoff ride).
+ * @param {any} scene
+ * @returns {boolean}
+ */
+export function shouldSuppressHeatAlert(scene) {
+  if (!scene) return false;
+  return Boolean(scene._bridgeRideActive || scene.registry?.get?.('bridgePayoffActive'));
 }
