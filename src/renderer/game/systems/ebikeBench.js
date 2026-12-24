@@ -90,7 +90,12 @@ export const MOTORS = Object.freeze(Object.entries(MOTOR_EXTRA).map(([variant, e
 export const PACK_VOLTAGES = Object.freeze([
   Object.freeze({ id: 'v36', label: '36 V', short: '10S NMC / 11S LFP', nominalV: 36, series: Object.freeze({ nmc: 10, lfp: 11 }) }),
   Object.freeze({ id: 'v48', label: '48 V', short: '13S NMC / 15S LFP', nominalV: 48, series: Object.freeze({ nmc: 13, lfp: 15 }) }),
+  // The pack the child wired in the battery workshop (batteryPack.js). Its series count,
+  // parallel count and cell type come from design.built, not from this record.
+  Object.freeze({ id: 'built', label: 'My pack', short: 'you built it', nominalV: null, series: Object.freeze({}) }),
 ]);
+
+export const BUILT_PACK_ID = 'built';
 
 export const CHEMISTRIES = Object.freeze([
   Object.freeze({
@@ -159,12 +164,36 @@ function byId(list, id) {
   return list.find((o) => o.id === id) || null;
 }
 
+/** A valid built-pack record ({series, parallel, chemistry}) or null. */
+function cleanBuilt(b) {
+  if (!b || typeof b !== 'object') return null;
+  const chem = byId(CHEMISTRIES, b.chemistry);
+  const series = Number(b.series);
+  const parallel = Number(b.parallel);
+  if (!chem || !Number.isInteger(series) || !Number.isInteger(parallel)) return null;
+  if (series < 1 || series > 30 || parallel < 1 || parallel > 12) return null;
+  return { series, parallel, chemistry: chem.id };
+}
+
 /** Resolve a design (ids) to the option records; unknown ids fall back to the default. */
 export function resolveDesign(design) {
   const d = { ...DEFAULT_DESIGN, ...(design || {}) };
+  const built = d.pack === BUILT_PACK_ID ? cleanBuilt(d.built) : null;
+  if (built) {
+    const chem = byId(CHEMISTRIES, built.chemistry);
+    return {
+      motor: byId(MOTORS, d.motor) || byId(MOTORS, DEFAULT_DESIGN.motor),
+      pack: { ...byId(PACK_VOLTAGES, BUILT_PACK_ID), series: { [chem.id]: built.series } },
+      chemistry: chem,
+      capacity: { id: 'built', label: `${built.parallel}P`, ah: built.parallel * chem.cellAh },
+      controller: byId(CONTROLLERS, d.controller) || byId(CONTROLLERS, DEFAULT_DESIGN.controller),
+      wiring: byId(WIRINGS, d.wiring) || byId(WIRINGS, DEFAULT_DESIGN.wiring),
+      built,
+    };
+  }
   return {
     motor: byId(MOTORS, d.motor) || byId(MOTORS, DEFAULT_DESIGN.motor),
-    pack: byId(PACK_VOLTAGES, d.pack) || byId(PACK_VOLTAGES, DEFAULT_DESIGN.pack),
+    pack: (d.pack !== BUILT_PACK_ID && byId(PACK_VOLTAGES, d.pack)) || byId(PACK_VOLTAGES, DEFAULT_DESIGN.pack),
     chemistry: byId(CHEMISTRIES, d.chemistry) || byId(CHEMISTRIES, DEFAULT_DESIGN.chemistry),
     capacity: byId(CAPACITIES, d.capacity) || byId(CAPACITIES, DEFAULT_DESIGN.capacity),
     controller: byId(CONTROLLERS, d.controller) || byId(CONTROLLERS, DEFAULT_DESIGN.controller),
@@ -175,15 +204,18 @@ export function resolveDesign(design) {
 /** Normalise to ids only (what is saved). */
 export function normalizeDesign(design) {
   const r = resolveDesign(design);
-  return {
+  const out = {
     motor: r.motor.id, pack: r.pack.id, chemistry: r.chemistry.id,
     capacity: r.capacity.id, controller: r.controller.id, wiring: r.wiring.id,
   };
+  if (r.built) out.built = { ...r.built };
+  return out;
 }
 
 export function designKey(design) {
   const d = normalizeDesign(design);
-  return `${d.motor}|${d.pack}|${d.chemistry}|${d.capacity}|${d.controller}|${d.wiring}`;
+  const base = `${d.motor}|${d.pack}|${d.chemistry}|${d.capacity}|${d.controller}|${d.wiring}`;
+  return d.built ? `${base}|${d.built.series}S${d.built.parallel}P${d.built.chemistry}` : base;
 }
 
 export function normalizePlan(plan) {
@@ -209,7 +241,7 @@ function baseBikeKg() {
 export function specSheet(design) {
   const r = resolveDesign(design);
   const series = r.pack.series[r.chemistry.id];
-  const parallel = Math.max(1, Math.ceil(r.capacity.ah / r.chemistry.cellAh));
+  const parallel = r.built ? r.built.parallel : Math.max(1, Math.ceil(r.capacity.ah / r.chemistry.cellAh));
   const nominalV = series * r.chemistry.cellV;
   const fullV = series * r.chemistry.fullCellV;
   const ah = parallel * r.chemistry.cellAh;
@@ -598,7 +630,18 @@ export function withEbikeState(gameState, patch, now = Date.now()) {
 
 export function setDesignChoice(gameState, slotId, optionId) {
   const cur = getEbikeState(gameState);
-  const design = normalizeDesign({ ...cur.design, [slotId]: optionId });
+  let base = { ...cur.design, [slotId]: optionId };
+  if (slotId === 'pack' && optionId === BUILT_PACK_ID) {
+    // Only a pack that was really built and tested in the battery workshop can be chosen.
+    const bike = cleanBuilt(gameState?.batteryPack?.bike);
+    if (!bike) return gameState;
+    base = { ...base, built: bike };
+  } else if ((slotId === 'chemistry' || slotId === 'capacity') && cur.design.pack === BUILT_PACK_ID) {
+    // The built pack decides its own cells and capacity; picking either goes back to a standard pack.
+    const v = (cur.design.built?.series || 0) * 3.7;
+    base = { ...base, pack: v >= 42 ? 'v48' : 'v36', built: undefined };
+  }
+  const design = normalizeDesign(base);
   // Changing the design invalidates the bench and trial records for the old one.
   const changed = designKey(design) !== designKey(cur.design);
   return withEbikeState(gameState, { design, ...(changed ? { bench: null, trial: null } : {}) });

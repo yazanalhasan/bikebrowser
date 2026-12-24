@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":358};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":368};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -267,6 +267,16 @@ export const ACT1_ART = Object.freeze({
   "act1.ui.badge_exclaim": Object.freeze({ key: "act1.ui.badge_exclaim", path: "assets/game/act1/ui/badge_exclaim.png", anchor: "icon", width: 32, height: 32, slot: "ui_exclaim" }),
   "act1.ui.badge_question": Object.freeze({ key: "act1.ui.badge_question", path: "assets/game/act1/ui/badge_question.png", anchor: "icon", width: 32, height: 32, slot: "ui_question" }),
   "act1.ui.star": Object.freeze({ key: "act1.ui.star", path: "assets/game/act1/ui/star.png", anchor: "icon", width: 24, height: 24, slot: "ui_star" }),
+  "battery.bat_cell_lfp": Object.freeze({ key: "battery.bat_cell_lfp", path: "game/battery/bat_cell_lfp.png", anchor: "icon", width: 49, height: 19, slot: "bat_cell_lfp" }),
+  "battery.bat_cell_nmc": Object.freeze({ key: "battery.bat_cell_nmc", path: "game/battery/bat_cell_nmc.png", anchor: "icon", width: 49, height: 19, slot: "bat_cell_nmc" }),
+  "battery.bat_lamp_bright": Object.freeze({ key: "battery.bat_lamp_bright", path: "game/battery/bat_lamp_bright.png", anchor: "icon", width: 54, height: 72, slot: "bat_lamp_bright" }),
+  "battery.bat_lamp_dim": Object.freeze({ key: "battery.bat_lamp_dim", path: "game/battery/bat_lamp_dim.png", anchor: "icon", width: 54, height: 72, slot: "bat_lamp_dim" }),
+  "battery.bat_lamp_glare": Object.freeze({ key: "battery.bat_lamp_glare", path: "game/battery/bat_lamp_glare.png", anchor: "icon", width: 54, height: 72, slot: "bat_lamp_glare" }),
+  "battery.bat_lamp_half": Object.freeze({ key: "battery.bat_lamp_half", path: "game/battery/bat_lamp_half.png", anchor: "icon", width: 54, height: 72, slot: "bat_lamp_half" }),
+  "battery.bat_lamp_off": Object.freeze({ key: "battery.bat_lamp_off", path: "game/battery/bat_lamp_off.png", anchor: "icon", width: 54, height: 72, slot: "bat_lamp_off" }),
+  "battery.bat_lead_neg": Object.freeze({ key: "battery.bat_lead_neg", path: "game/battery/bat_lead_neg.png", anchor: "icon", width: 31, height: 16, slot: "bat_lead_neg" }),
+  "battery.bat_lead_pos": Object.freeze({ key: "battery.bat_lead_pos", path: "game/battery/bat_lead_pos.png", anchor: "icon", width: 31, height: 16, slot: "bat_lead_pos" }),
+  "battery.bat_station": Object.freeze({ key: "battery.bat_station", path: "game/battery/bat_station.png", anchor: "ground", width: 80, height: 65, slot: "bat_station" }),
   "ebike.ebike_battery_pack": Object.freeze({ key: "ebike.ebike_battery_pack", path: "game/ebike/ebike_battery_pack.png", anchor: "icon", width: 62, height: 58, slot: "ebike_battery_pack" }),
   "ebike.ebike_charger": Object.freeze({ key: "ebike.ebike_charger", path: "game/ebike/ebike_charger.png", anchor: "icon", width: 54, height: 56, slot: "ebike_charger" }),
   "ebike.ebike_complete_side": Object.freeze({ key: "ebike.ebike_complete_side", path: "game/ebike/ebike_complete_side.png", anchor: "ground", width: 192, height: 168, slot: "ebike_complete_side" }),
@@ -354,6 +364,16 @@ export const ACT1_TILESETS = Object.freeze([
 export const ART = Object.freeze({
   "algae": "act1.items.algae_sample",
   "animal_skull": "act1.props.animal_skull",
+  "bat_cell_lfp": "battery.bat_cell_lfp",
+  "bat_cell_nmc": "battery.bat_cell_nmc",
+  "bat_lamp_bright": "battery.bat_lamp_bright",
+  "bat_lamp_dim": "battery.bat_lamp_dim",
+  "bat_lamp_glare": "battery.bat_lamp_glare",
+  "bat_lamp_half": "battery.bat_lamp_half",
+  "bat_lamp_off": "battery.bat_lamp_off",
+  "bat_lead_neg": "battery.bat_lead_neg",
+  "bat_lead_pos": "battery.bat_lead_pos",
+  "bat_station": "battery.bat_station",
   "bike_pannier": "act1.props.bike_pannier",
   "bleachers": "act1.props.bleachers",
   "bolts": "act1.props.parts_bin",

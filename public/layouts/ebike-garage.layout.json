@@ -3,10 +3,49 @@
   "version": 1,
   "_note": "E-bike bench in Zuzu's garage (lower right, clear of the oil stain, the south exit and the tool rack). x,y are world pixels. bench = footprint centre x,y + w,h; bench_collision = the body Zuzu cannot walk through; interact_ebike = the standing spot on the open west side; bike_stand = x of the stand clamp.",
   "objects": {
-    "bench":          { "x": 640, "y": 472, "w": 190, "h": 84 },
-    "bench_collision":{ "x": 640, "y": 466, "w": 190, "h": 52 },
-    "bench_label":    { "x": 640, "y": 364 },
-    "interact_ebike": { "x": 522, "y": 478 },
-    "bike_stand":     { "x": 640, "y": 476 }
+    "bench": {
+      "x": 640,
+      "y": 472,
+      "w": 190,
+      "h": 84
+    },
+    "bench_collision": {
+      "x": 640,
+      "y": 466,
+      "w": 190,
+      "h": 52
+    },
+    "bench_label": {
+      "x": 640,
+      "y": 364
+    },
+    "interact_ebike": {
+      "x": 522,
+      "y": 478
+    },
+    "bike_stand": {
+      "x": 640,
+      "y": 476
+    },
+    "battery_station": {
+      "x": 716,
+      "y": 300,
+      "w": 88,
+      "h": 74
+    },
+    "battery_collision": {
+      "x": 716,
+      "y": 306,
+      "w": 84,
+      "h": 40
+    },
+    "battery_label": {
+      "x": 716,
+      "y": 248
+    },
+    "interact_battery": {
+      "x": 716,
+      "y": 352
+    }
   }
 }
