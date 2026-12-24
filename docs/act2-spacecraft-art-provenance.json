@@ -1,0 +1,455 @@
+{
+  "project": "bikebrowser Act 2 Wave 1 (A2): Spacecraft module icons & planner frame art",
+  "card": 68,
+  "base": "main a5a277bb",
+  "generated": "2026-12-24",
+  "style": "kid-friendly painted pixel art matching Act 1 HUD/item icons; 1px warm-brown #3a2315 outline; top-left light; hard RGBA transparency; no baked-in text",
+  "module_source": "arc.md Act 2 spacecraft module list (frame/hull, thermal shielding, propulsion, power, guidance/navigation, life support, communication, landing system, materials certification). The biological payload / greenhouse module is intentionally omitted in Wave 1 (biology quests stay locked).",
+  "registry": "Not registered. act1ArtRegistry.js and docs/act1-art-manifest.json are intentionally untouched (Wave 1 new-files-only rule); wiring happens in a later card.",
+  "legibility": "Icons are 64x64 and stay readable at 32x32 and 24x24 (Phone 390x844 layouts).",
+  "entries": [
+    {
+      "slot": "act2.spacecraft.module_frame_hull",
+      "module_id": "frame_hull",
+      "label": "Frame / hull",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_frame_hull.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "fdd90181a0483bb0",
+      "description": "Tapered riveted hull panel with stringer ribs, porthole and accent stripe",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_thermal_shield",
+      "module_id": "thermal_shielding",
+      "label": "Thermal shielding",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_thermal_shield.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "eae08790b2223ae9",
+      "description": "Blunt ablative heat-shield dome with tile grid, metal rim band and heat wisps",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_propulsion",
+      "module_id": "propulsion",
+      "label": "Propulsion",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_propulsion.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "e9210193d410dc30",
+      "description": "Bell-nozzle rocket engine with cooling ribs, throat ring and exhaust flame",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_power",
+      "module_id": "power",
+      "label": "Power (battery)",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_power.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "8c61b8a72fab2eed",
+      "description": "Battery pack with terminal cap, lightning bolt and charge bar",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_solar_array",
+      "module_id": "power",
+      "label": "Power (solar array)",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_solar_array.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "72ced1e61482aa92",
+      "description": "Twin solar wings with cell grid on a central bus",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_guidance_navigation",
+      "module_id": "guidance_navigation",
+      "label": "Guidance / navigation",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_guidance_navigation.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "4184c3d2c7dcc858",
+      "description": "Gyroscope with outer ring, axis pins, tilted inner ring and rotor",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_life_support",
+      "module_id": "life_support",
+      "label": "Life support",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_life_support.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "e5da3e73de5afb90",
+      "description": "Oxygen tank with valve wheel, band with air bubbles and base ring",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_communication",
+      "module_id": "communication",
+      "label": "Communication",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_communication.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "c8623f65c495582e",
+      "description": "Parabolic dish antenna with feed horn, struts, signal waves and mount",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_landing_system",
+      "module_id": "landing_system",
+      "label": "Landing system",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_landing_system.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "79709a96815464fb",
+      "description": "Descent-stage lander body with splayed strut legs, engine bell and round footpads",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.module_materials_certification",
+      "module_id": "materials_certification",
+      "label": "Materials certification",
+      "target_repo_path": "public/assets/game/act2/spacecraft/modules/module_materials_certification.png",
+      "kind": "module_icon",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "sha256_16": "cd19e27369f9132b",
+      "description": "Tested alloy coupon plate with rivet holes, abstract test bands and green check seal",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.planner_frame.planner_frame_9slice",
+      "module_id": null,
+      "label": "Spacecraft planner frame (9-slice)",
+      "target_repo_path": "public/assets/game/act2/spacecraft/planner/planner_frame_9slice.png",
+      "kind": "planner_ui",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        256,
+        192
+      ],
+      "mode": "RGBA",
+      "sha256_16": "b72b306aaf22f947",
+      "description": "Dark-slate blueprint panel with metal rim, inner trim and four corner bolts",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs",
+      "nine_slice": {
+        "left": 20,
+        "right": 20,
+        "top": 20,
+        "bottom": 20
+      },
+      "note": "stretch edges/centre; keep 20px corners fixed"
+    },
+    {
+      "slot": "act2.spacecraft.planner_slot.planner_slot_empty",
+      "module_id": null,
+      "label": "Module slot (empty)",
+      "target_repo_path": "public/assets/game/act2/spacecraft/planner/planner_slot_empty.png",
+      "kind": "planner_ui",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        72,
+        72
+      ],
+      "mode": "RGBA",
+      "sha256_16": "e4497f010e679b68",
+      "description": "Recessed metal socket with dashed placement guide",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.planner_slot.planner_slot_filled",
+      "module_id": null,
+      "label": "Module slot (filled / installed)",
+      "target_repo_path": "public/assets/game/act2/spacecraft/planner/planner_slot_filled.png",
+      "kind": "planner_ui",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        72,
+        72
+      ],
+      "mode": "RGBA",
+      "sha256_16": "ac9078e55092272a",
+      "description": "Recessed metal socket with solid interior and corner rivets",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.planner_slot.planner_slot_highlight",
+      "module_id": null,
+      "label": "Module slot (highlight / drop target)",
+      "target_repo_path": "public/assets/game/act2/spacecraft/planner/planner_slot_highlight.png",
+      "kind": "planner_ui",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        72,
+        72
+      ],
+      "mode": "RGBA",
+      "sha256_16": "4a8d0fcbfc2ad536",
+      "description": "Recessed metal socket with cyan highlight rim",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs"
+    },
+    {
+      "slot": "act2.spacecraft.planner_connector.planner_slot_connector",
+      "module_id": null,
+      "label": "Slot connector pipe",
+      "target_repo_path": "public/assets/game/act2/spacecraft/planner/planner_slot_connector.png",
+      "kind": "planner_ui",
+      "origin": "original_hand_authored",
+      "status": "reference_until_curated",
+      "size": [
+        24,
+        8
+      ],
+      "mode": "RGBA",
+      "sha256_16": "3dd6cf9815b20aac",
+      "description": "Horizontal metal pipe segment linking slots (tileable horizontally)",
+      "provenance": {
+        "tool": "Pillow (Python) primitive drawing, deterministic",
+        "model": null,
+        "seed": null,
+        "prompt": null,
+        "script": "act2_spacecraft_art.py (authoring script kept outside the repo at /workspace/bb-card68/tools/)",
+        "script_sha256_16": "3e125fb811bd53b0",
+        "post": "silhouette mask -> 1px outer outline #3a2315 -> hard alpha threshold; no chroma key used",
+        "date": "2026-12-24",
+        "author": "BikeBrowser Art & 3D Studio (Card #68)",
+        "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+      },
+      "culture_gate": "neutral engineering/science; no flags, agency logos, lettering, or cultural motifs",
+      "tileable": "horizontal"
+    }
+  ]
+}
