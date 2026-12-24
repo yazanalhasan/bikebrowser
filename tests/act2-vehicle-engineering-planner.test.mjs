@@ -2,30 +2,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const { default: ERAS, ERA_MAP, SKILLS, getCurrentEra, getNextEra } = await import(
-  path.join(ROOT, 'src/renderer/game/data/progression.js')
-);
-const { MILESTONE_MAP, PHASE_NAMES } = await import(
-  path.join(ROOT, 'src/renderer/game/data/milestones.js')
-);
-const { MATERIAL_MAP } = await import(
-  path.join(ROOT, 'src/renderer/game/data/materials.js')
-);
-const { EBIKE_PARTS } = await import(
-  path.join(ROOT, 'src/renderer/game/data/ebikeParts.js')
-);
-const { BATTERY_INFRASTRUCTURE } = await import(
-  path.join(ROOT, 'src/renderer/game/data/batteryParts.js')
-);
-const { defaultMilestoneState } = await import(
-  path.join(ROOT, 'src/renderer/game/systems/milestoneEngine.js')
-);
+const { default: ERAS, ERA_MAP, SKILLS, getCurrentEra, getNextEra } = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/data/progression.js')).href);
+const { MILESTONE_MAP, PHASE_NAMES } = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/data/milestones.js')).href);
+const { MATERIAL_MAP } = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/data/materials.js')).href);
+const { EBIKE_PARTS } = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/data/ebikeParts.js')).href);
+const { BATTERY_INFRASTRUCTURE } = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/data/batteryParts.js')).href);
+const { defaultMilestoneState } = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/systems/milestoneEngine.js')).href);
 
 const EXPECTED_ERA_ORDER = [
   'era_1_bikes',
@@ -76,9 +64,9 @@ let certMod;
 let plannerMod;
 
 try {
-  specsMod = await import(path.join(ROOT, 'src/renderer/game/data/vehicleModuleSpecs.js'));
-  certMod = await import(path.join(ROOT, 'src/renderer/game/systems/vehicles/materialsCertification.js'));
-  plannerMod = await import(path.join(ROOT, 'src/renderer/game/systems/vehicles/vehicleEngineeringPlanner.js'));
+  specsMod = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/data/vehicleModuleSpecs.js')).href);
+  certMod = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/systems/vehicles/materialsCertification.js')).href);
+  plannerMod = await import(pathToFileURL(path.join(ROOT, 'src/renderer/game/systems/vehicles/vehicleEngineeringPlanner.js')).href);
 } catch (err) {
   test('0. planner modules exist and load cleanly', () => {
     assert.fail('Failed to import reconciled vehicle planner modules: ' + (err?.message || err));
