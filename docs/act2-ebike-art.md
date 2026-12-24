@@ -6,7 +6,7 @@ Generated on 2026-12-24 with the local ComfyUI (`C:\AI\ComfyUI`, `--use-pytorch-
 
 | key | origin | size | max | seed | sha256 | notes |
 |---|---|---|---|---|---|---|
-| `ebike_frame` | generated | 160x140 | 160 | 2112 | `99d266b4164de6a3ca8a767cb506f22e7391f7b2f17c42dcb6be266ddb55ed46` | Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple |
+| `ebike_frame` | generated | 160x140 | 160 | 2112 | `4bd182fd487077ae5db39feadbc36f5bd59cd9f219507bbca0fa065a29c4f2fa` | Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple |
 | `ebike_motor_hub` | generated | 60x56 | 64 | 3002 | `494863adc86f2a1e4080a289497dfd3d29961418444d1eec340bbd901adb3e7c` | img2img (0.4) of the shaded authored hub drawing; the purple spoke stubs were cleaned away |
 | `ebike_battery_pack` | generated | 62x58 | 64 | 22 | `198efd3b925bcb223b205e4cfc6e2312d06c0a664df4a28f15740540babfd984` | lamps are lit green dots on the side, not four unlit lamps; strap loop at one end |
 | `ebike_controller` | generated | 48x34 | 48 | 3002 | `071589fb1b31d63dcc9777b777a6b4d1fcdd875127e6c8fb41cdda0da2ce51dc` | img2img (0.4) of the shaded authored drawing; thin wires lost, plug kept |
@@ -14,7 +14,7 @@ Generated on 2026-12-24 with the local ComfyUI (`C:\AI\ComfyUI`, `--use-pytorch-
 | `ebike_display` | generated | 40x29 | 40 | 3001 | `54e5bc0064297ba4996bf7da48d081774e6eb4a5b7b4c3e389010f5ef7569ffe` | img2img (0.4) of the shaded authored drawing; blank screen, glint, three buttons |
 | `ebike_wiring_loom` | generated | 36x45 | 64 | 2302 | `5d4758598c36126499fa6308486353a9f22a41806fe59936340cbb38481a91b4` | coil is copper/red cable, not strictly red and black; connectors small |
 | `ebike_workbench_overlay` | generated | 176x124 | 192 | 2004 | `aeb83637f7b5590c3ff7d3feac7fd01737ed080e852e125c0c6d221327587076` | bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack |
-| `ebike_complete_side` | generated | 192x168 | 192 | 3301 | `b0c36a0c459ebc1ab9af3e6a69ceda978883d9119c38edb2f49dba59f3557973` | Act 1 Zuzu bike + shaded battery strapped to the down tube, hub motor, controller and display, re-drawn (img2img 0.4); spokes dark purple, purple only inside the rims |
+| `ebike_complete_side` | generated | 192x168 | 192 | 3301 | `d61a4d1771804e9a13973e42f15b4ab23aed0a6d7c2faf81cfb378ca88ebbbda` | Act 1 Zuzu bike + shaded battery strapped to the down tube, hub motor, controller and display, re-drawn (img2img 0.4); spokes dark purple, purple only inside the rims |
 | `icon_battery_full` | authored | 32x32 | 32 | - | `c9b17fd128d2b1ef33fb6ef01eb523009b56401c789df1e835555e60195189c0` |  |
 | `icon_battery_mid` | authored | 32x32 | 32 | - | `943a0fc6e26fa419c6ec8b1eb142f0e9ad8166d502e5ac1020d021ee3046f98c` |  |
 | `icon_battery_low` | authored | 32x32 | 32 | - | `d867803c61b80450711d7b212b8ba60452dbc4cefed6caac9c6e816681bc6c57` |  |
