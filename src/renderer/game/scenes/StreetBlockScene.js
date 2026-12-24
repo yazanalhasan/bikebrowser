@@ -1393,7 +1393,15 @@ ${line.caption}`;
     // Anchor in the clear upper band of the viewport so the celebration
     // never covers Mr. Chen, his name label, Mrs. Ramirez, or Zuzu.
     const cx = cam.width / 2;
-    const cy = Math.max(104, Math.min(136, Math.round(cam.height * 0.17)));
+    // Narrow portrait phones: the toast stack sits just under the top-left
+    // HUD (y ~200-280), so the celebration goes to the clear lower band
+    // between the street characters (~500) and the d-pad (~680).
+    const viewW = typeof window !== 'undefined' ? window.innerWidth : cam.width;
+    const viewH = typeof window !== 'undefined' ? window.innerHeight : cam.height;
+    const phonePortrait = viewW <= 640 && viewH > 500;
+    const cy = phonePortrait
+      ? Math.round(cam.height * 0.68)
+      : Math.max(104, Math.min(136, Math.round(cam.height * 0.17)));
 
     const rewardText = this.add.text(cx, cy, 'Quest Complete!', {
       fontSize: '28px', fontFamily: 'sans-serif', fontStyle: 'bold',
