@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":245};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":246};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -111,7 +111,8 @@ export const ACT1_ART = Object.freeze({
   "act1.props.beaker": Object.freeze({ key: "act1.props.beaker", path: "assets/game/act1/props/beaker.png", anchor: "ground", width: 33, height: 48, slot: "materials_lab_marker" }),
   "act1.props.bike_pannier": Object.freeze({ key: "act1.props.bike_pannier", path: "assets/game/act1/props/bike_pannier.png", anchor: "ground", width: 40, height: 40, slot: "bike_pannier" }),
   "act1.props.bleachers": Object.freeze({ key: "act1.props.bleachers", path: "assets/game/act1/props/bleachers.png", anchor: "ground", width: 128, height: 90, slot: "bleachers" }),
-  "act1.props.bridge_plank": Object.freeze({ key: "act1.props.bridge_plank", path: "assets/game/act1/props/bridge_plank.png", anchor: "ground", width: 160, height: 43, slot: "bridge_plank" }),
+  "act1.props.bridge_broken_remnants": Object.freeze({ key: "act1.props.bridge_broken_remnants", path: "assets/game/act1/props/bridge_broken_remnants.png", anchor: "ground", width: 600, height: 128, slot: "bridge_broken_remnants" }),
+  "act1.props.bridge_plank": Object.freeze({ key: "act1.props.bridge_plank", path: "assets/game/act1/props/bridge_plank.png", anchor: "ground", width: 130, height: 88, slot: "bridge_plank" }),
   "act1.props.burner_flame": Object.freeze({ key: "act1.props.burner_flame", path: "assets/game/act1/props/burner_flame.png", anchor: "ground", width: 28, height: 48, slot: "burner_flame" }),
   "act1.props.cave_entrance": Object.freeze({ key: "act1.props.cave_entrance", path: "assets/game/act1/props/cave_entrance.png", anchor: "ground", width: 128, height: 123, slot: "cave_entrance" }),
   "act1.props.clipboard": Object.freeze({ key: "act1.props.clipboard", path: "assets/game/act1/props/clipboard.png", anchor: "ground", width: 35, height: 48, slot: "clipboard" }),
@@ -244,6 +245,7 @@ export const ART = Object.freeze({
   "bike_pannier": "act1.props.bike_pannier",
   "bleachers": "act1.props.bleachers",
   "bolts": "act1.props.parts_bin",
+  "bridge_broken_remnants": "act1.props.bridge_broken_remnants",
   "bridge_plank": "act1.props.bridge_plank",
   "burner_flame": "act1.props.burner_flame",
   "cabinet": "act1.props.filing_cabinet",
