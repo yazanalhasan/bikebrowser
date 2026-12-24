@@ -340,3 +340,40 @@ export function offerPhrase(title, npcName) {
 function escapeForRegExp(text) {
   return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+const QUIZ_GENTLE_HINTS = {
+  'chain_repair:quiz': 'Hint: Think about how pedaling makes the back wheel turn!',
+  'flat_tire_repair:quiz': 'Hint: Think about what happens to the air inside the tube when a nail pokes a hole!',
+};
+
+/**
+ * Build a clean retry dialog for a wrong quiz answer.
+ *
+ * Replaces feedback in a single field rather than prepending/stacking onto
+ * `dialog.text`, and adds a gentle, kid-friendly hint after misses (`attempts >= 2`).
+ *
+ * @param {object} step
+ * @param {object} state
+ * @param {string} [message]
+ * @param {number} [attempts=1]
+ * @returns {object}
+ */
+export function buildQuizRetryDialog(step, state, message = 'Hmm, not quite — try again!', attempts = 1) {
+  const questId = state?.activeQuest?.id ?? null;
+  const baseText = resolveStepText(step, state);
+  const hintKey = questId && step?.id ? `${questId}:${step.id}` : null;
+  const gentleHint = attempts >= 2
+    ? (step?.hint || (hintKey && QUIZ_GENTLE_HINTS[hintKey]) || 'Hint: Take another look at the clue and rule out the silly choices!')
+    : null;
+  return {
+    speaker: 'Zuzu (thinking)',
+    text: baseText,
+    baseText,
+    quizFeedback: message || 'Hmm, not quite — try again!',
+    quizHint: gentleHint,
+    quizAttempts: attempts,
+    choices: step?.choices ? shownChoices(step) : null,
+    step,
+    questId,
+  };
+}

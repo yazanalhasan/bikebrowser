@@ -412,9 +412,7 @@ export function getQuestBoard(state) {
  *   4. Max 4 suggestions
  */
 function prioritizeQuests(available, completed) {
-  if (available.length <= 4) return available;
-
-  // Sort by tier (lower first), then main before side
+  // Always sort by tier (lower first), then main before side.
   const sorted = [...available].sort((a, b) => {
     if (a.tier !== b.tier) return a.tier - b.tier;
     if (a.type === 'main' && b.type !== 'main') return -1;
@@ -422,24 +420,33 @@ function prioritizeQuests(available, completed) {
     return 0;
   });
 
-  // Pick with track diversity
-  const picked = [];
-  const tracksSeen = new Set();
-
-  // First pass: one per track
-  for (const q of sorted) {
-    if (picked.length >= 4) break;
-    if (!tracksSeen.has(q.track)) {
-      picked.push(q);
-      tracksSeen.add(q.track);
-    }
+  // Prioritize unfinished Tier 1 quests exclusively in Suggested until Tier 1
+  // is complete so T2 quests never crowd out the remaining T1 starter jobs.
+  const tier1Available = sorted.filter((q) => q.tier === 1);
+  if (tier1Available.length > 0) {
+    return tier1Available.slice(0, 4);
   }
 
-  // Second pass: fill remaining slots
-  for (const q of sorted) {
+  // Pick tier-by-tier (lowest tier first), applying track diversity within
+  // each tier before moving up to a higher tier.
+  const picked = [];
+  const tiers = [...new Set(sorted.map((q) => q.tier))].sort((a, b) => a - b);
+  for (const tier of tiers) {
     if (picked.length >= 4) break;
-    if (!picked.includes(q)) {
-      picked.push(q);
+    const inTier = sorted.filter((q) => q.tier === tier);
+    const tracksSeen = new Set();
+    for (const q of inTier) {
+      if (picked.length >= 4) break;
+      if (!tracksSeen.has(q.track)) {
+        picked.push(q);
+        tracksSeen.add(q.track);
+      }
+    }
+    for (const q of inTier) {
+      if (picked.length >= 4) break;
+      if (!picked.includes(q)) {
+        picked.push(q);
+      }
     }
   }
 

@@ -35,8 +35,7 @@ import { advanceQuest, getCurrentStep } from '../systems/questSystem.js';
 import { interpolateStepText } from '../systems/questTemplating.js';
 import {
   dialogForStep, listenerOpenedDialog, sfxForStep, NARRATOR,
-  questOfferDialog, requiredNpcFor, resumeParkedQuest,
-} from '../systems/questDialog.js';
+  questOfferDialog, requiredNpcFor, resumeParkedQuest, buildQuizRetryDialog } from '../systems/questDialog.js';
 import { companionTurn } from '../systems/companionQuestTurn.js';
 import { getPhysicsState, wireCameraToMCP } from '../systems/physicsbridge.js';
 import { localCameraFit, localCameraCenter } from '../utils/localCameraFit.js';
@@ -164,6 +163,20 @@ export default class LocalSceneBase extends Phaser.Scene {
   // next step's dialog inline; this default just advances + saves silently and
   // closes the dialog so the next interaction (NPC, prop, scene transition)
   // surfaces the next step.
+  /**
+   * True while a React dialog, modal, or panel owns the screen — or within a
+   * brief grace window right after a dialog closes — so world exit zones,
+   * NPCs, and props behind a dialog button cannot fire on click-through.
+   */
+  _isUiBlockingWorldInput() {
+    if (this.registry?.get?.('dialogEvent')) return true;
+    if (this.registry?.get?.('sceneModalOpen')) return true;
+    if (this.registry?.get?.('uiPanelOpen')) return true;
+    const closedAt = this.registry?.get?.('dialogClosedAt') || 0;
+    if (closedAt && Date.now() - closedAt < 350) return true;
+    return false;
+  }
+
   advanceFromDialog(choiceIndex) {
     if (!this.scene?.isActive?.()) return;
 
@@ -181,16 +194,14 @@ export default class LocalSceneBase extends Phaser.Scene {
       audioMgr?.playSfx?.('ui_error');
       const step = getCurrentStep(state);
       if (step?.type === 'quiz') {
-        const text = step.templateVars
-          ? interpolateStepText(step.text, step.templateVars, state)
-          : step.text;
-        this.registry.set('dialogEvent', {
-          speaker: 'Zuzu (thinking)',
-          text: `${result.message}\n\n${text}`,
-          choices: step.choices ? shownChoices(step) : null,
-          step,
-          questId: state?.activeQuest?.id,
-        });
+        const attemptKey = `${state?.activeQuest?.id}:${state?.activeQuest?.stepIndex}`;
+        const prevCount = this._quizAttempts?.key === attemptKey ? this._quizAttempts.count : 0;
+        const count = prevCount + 1;
+        this._quizAttempts = { key: attemptKey, count };
+        this.registry.set(
+          'dialogEvent',
+          buildQuizRetryDialog(step, state, result.message, count),
+        );
         return;
       }
       this.registry.set('dialogEvent', {
@@ -201,6 +212,8 @@ export default class LocalSceneBase extends Phaser.Scene {
       });
       return;
     }
+
+    this._quizAttempts = null;
 
     const zuzubucksBefore = state?.zuzubucks || 0;
     state = result.state;
@@ -912,7 +925,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     // The hit area is never smaller than a finger: these zones are as
     // little as 28px tall, and the camera can be zoomed below 1.
     const takeExit = () => {
-      if (this._transitioning) return;
+      if (this._transitioning || this._isUiBlockingWorldInput()) return;
       transitionTo(this, entry.targetScene, entry.targetSpawn,
         { sfx: entry.sfx || 'door_interact' });
     };
@@ -1095,30 +1108,42 @@ export default class LocalSceneBase extends Phaser.Scene {
     // The proximity rule does not change — this runs the same
     // handler the action button runs, so a child who taps someone
     // across the street still gets told to walk up to them.
+    const onNpcPointerDown = () => {
+      if (this._isUiBlockingWorldInput()) return;
+      this._npcPointerHandledAt = this.time?.now ?? Date.now();
+      // If the player is within interaction range of this NPC, start the
+      // conversation directly even when a nearby bike/prop is slightly closer.
+      if (npc.isNearby()) {
+        npc.onInteract?.();
+        return;
+      }
+      // Out of range: show a clear hint with a unique id so consecutive taps
+      // on different NPCs always surface the toast.
+      this.registry.set('mcpAlert', {
+        id: `npc_too_far_${npc.id}_${Date.now()}`,
+        message: `Walk closer to ${npc.name} to talk.`,
+        severity: 'info',
+      });
+    };
+
     const target = npc.container || npc.sprite;
     if (target?.setInteractive) {
       const zoom = this.cameras?.main?.zoom || 1;
-      const reach = Math.max(72, MIN_TAP_PX / zoom);
+      const hitW = Math.max(72, MIN_TAP_PX / zoom);
+      // Painted NPCs anchor at their feet (origin 0.5, 1), so extend the hit
+      // rect upward to cover the full head and torso, and downward to feet.
+      const hitTop = -Math.max(88, MIN_TAP_PX / zoom);
+      const hitBottom = Math.max(40, (MIN_TAP_PX / zoom) * 0.5);
       target.setInteractive(
-        new Phaser.Geom.Rectangle(-reach / 2, -reach / 2, reach, reach),
+        new Phaser.Geom.Rectangle(-hitW / 2, hitTop, hitW, hitBottom - hitTop),
         Phaser.Geom.Rectangle.Contains,
       );
-      target.on('pointerdown', () => {
-        // The same proximity rule the action button obeys: if this
-        // NPC is not the nearest thing, nothing happens, exactly as
-        // if the button had been pressed.
-        const nearest = this._nearestTarget?.();
-        if (nearest?.target === npc) {
-          npc.onInteract?.();
-          return;
-        }
-        // Too far to talk: say so, the same way the HUD does.
-        this.registry.set('mcpAlert', {
-          id: 'npc_too_far',
-          message: `Walk up to ${npc.name} first.`,
-          severity: 'info',
-        });
-      });
+      if (target.input) target.input.cursor = 'pointer';
+      target.on('pointerdown', onNpcPointerDown);
+    }
+    if (npc.label?.setInteractive) {
+      npc.label.setInteractive({ useHandCursor: true });
+      npc.label.on('pointerdown', onNpcPointerDown);
     }
 
     return npc;
@@ -1292,6 +1317,9 @@ export default class LocalSceneBase extends Phaser.Scene {
   }
 
   _handlePointerInteract(pointer) {
+    if (this._isUiBlockingWorldInput()) return;
+    const now = this.time?.now ?? Date.now();
+    if (Math.abs(now - (this._npcPointerHandledAt || -9999)) < 50) return;
     const priorityProp = this._getQuestPriorityInteractable();
     if (priorityProp) {
       const dx = pointer.worldX - priorityProp.x;
