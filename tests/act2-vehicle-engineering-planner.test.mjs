@@ -499,4 +499,27 @@ if (specsMod && certMod && plannerMod) {
     });
     assert.equal(new Set(shapes).size, 1);
   });
+
+  test('21. Biome comes from the getBiomeAt() primitive for the supplied site', async () => {
+    const { getBiomeAt } = await import(
+      pathToFileURL(path.join(ROOT, 'src/renderer/game/systems/ecology/speciesResolver.js')).href
+    );
+    const planner = createVehicleEngineeringPlanner();
+    const dry = { elevation: 1000, moisture: 0.1 };
+    const wet = { elevation: 1000, moisture: 0.8 };
+    const biomeAt = (site) => planner.runTierSystemSimulation('era_2_boats', { site }).environment.biome;
+
+    assert.equal(biomeAt(dry), getBiomeAt(dry.elevation, dry.moisture).id);
+    assert.equal(biomeAt(wet), getBiomeAt(wet.elevation, wet.moisture).id);
+    assert.notEqual(biomeAt(dry), biomeAt(wet));
+    assert.equal(planner.runTierSystemSimulation('era_2_boats').environment.biome, null);
+  });
+
+  test('22. No module declares a terrain consultation it does not perform', () => {
+    for (const decl of [SPECS_PRIMITIVES, CERT_PRIMITIVES, PLANNER_PRIMITIVES]) {
+      assert.equal(decl.consultsEnvironmental.includes('terrain'), false, decl.system);
+    }
+    assert.equal(SPECS_PRIMITIVES.consultsEnvironmental.includes('biome'), false);
+    assert.equal(CERT_PRIMITIVES.consultsEnvironmental.includes('biome'), false);
+  });
 }

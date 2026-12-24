@@ -16,7 +16,7 @@ import { MATERIAL_MAP } from '../../data/materials.js';
 
 export const PRIMITIVE_DECLARATION = Object.freeze({
   system: 'materialsCertification',
-  consultsEnvironmental: Object.freeze(['biome', 'terrain', 'material_physics']),
+  consultsEnvironmental: Object.freeze(['material_physics']),
   updatesProgression: Object.freeze(['module_certification_verdict']),
   consumesKnowledgeState: false,
   actSpecificCarveOuts: false,
