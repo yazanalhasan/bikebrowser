@@ -75,8 +75,11 @@ export function isAct2BiologyUnlocked(state) {
 
 /** Is this one of the four Act 2 biology quests, unlocked, with its prerequisites done? */
 export function areAct2BiologyPrerequisitesMet(questId, state) {
+  // Own keys only: prototype names ('constructor', 'toString', '__proto__')
+  // are not quests and must not be looked up as prerequisite lists.
+  if (typeof questId !== 'string' || !Object.hasOwn(ACT2_BIOLOGY_PREREQUISITES, questId)) return true;
   const need = ACT2_BIOLOGY_PREREQUISITES[questId];
-  if (!need) return true;
+  if (!Array.isArray(need)) return true;
   const done = new Set(state?.completedQuests || []);
   return need.every((id) => done.has(id));
 }

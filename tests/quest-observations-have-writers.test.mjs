@@ -163,3 +163,73 @@ test('the board component draws the coming-later list', async () => {
   assert.match(jsx, /board\.comingLater\.map\(/);
   assert.match(jsx, /data-testid="quest-coming-later"/);
 });
+
+// ── Round 2: a writer only counts if the live game can reach it ─────────────
+//
+// The text audit above counts an observation as written when its name
+// appears anywhere in src. Card #73 Round 1 passed that way while the only
+// writer (the Act 2 biology lab) was imported by nothing and tree-shaken
+// out of the production bundle, so the lab steps were still dead ends.
+// This check follows imports from the live app entry (src/renderer/main.jsx)
+// and ignores files the running game never loads.
+
+import { existsSync, statSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SRC_ROOT = fileURLToPath(new URL('../src/', import.meta.url));
+
+function resolveImport(fromFile, spec) {
+  if (!spec.startsWith('.')) return null;
+  const base = resolve(dirname(fromFile), spec);
+  for (const cand of [base, base + '.js', base + '.jsx', base + '.mjs', base + '/index.js', base + '/index.jsx']) {
+    if (/\.(js|jsx|mjs)$/.test(cand) && existsSync(cand) && statSync(cand).isFile()) return cand;
+  }
+  return null;
+}
+
+export function liveModuleGraph(entries = ['renderer/main.jsx']) {
+  const seen = new Set();
+  const stack = entries.map((e) => resolve(SRC_ROOT, e));
+  const re = /(?:import|export)\s[^;'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]\s*\)|import\s*['"]([^'"]+)['"]/g;
+  while (stack.length) {
+    const f = stack.pop();
+    if (seen.has(f) || !existsSync(f)) continue;
+    seen.add(f);
+    const text = readFileSync(f, 'utf8');
+    for (const m of text.matchAll(re)) {
+      const next = resolveImport(f, m[1] || m[2] || m[3]);
+      if (next) stack.push(next);
+    }
+  }
+  return seen;
+}
+
+test('every observation writer of a startable quest is reachable from the live app entry', async () => {
+  const graph = liveModuleGraph();
+  assert.ok(graph.has(resolve(SRC_ROOT, 'renderer/game/GameContainer.jsx')), 'graph reaches the game');
+  const rows = await auditQuestObservations();
+  const act2 = {
+    completedQuests: ['flat_tire_repair', 'chain_repair', 'bridge_collapse', 'desert_healer', 'medicine_balance', 'food_chain_tracker'],
+    reputation: 45,
+  };
+  const unreachable = [];
+  for (const row of rows) {
+    if (!isQuestStartable(row.quest) && !isQuestStartable(row.quest, act2)) continue;
+    const reachable = row.writers.filter((rel) => graph.has(resolve(SRC_ROOT, rel.replace(/^src\//, ''))));
+    if (reachable.length === 0) unreachable.push(row.quest + '/' + row.step + ' waits for ' + row.observation + ' (writers: ' + (row.writers.join(', ') || 'none') + ')');
+  }
+  assert.deepEqual(unreachable, []);
+});
+
+test('the six Act 2 biology lab observations are written by the reachable Biology Workbench', async () => {
+  const graph = liveModuleGraph();
+  const rows = await auditQuestObservations();
+  for (const obs of ['dna_extracted', 'rna_extracted', 'expression_simulated', 'gene_inserted', 'bio_production_complete', 'bio_electrolyte_created']) {
+    const row = rows.find((r) => r.observation === obs);
+    assert.ok(row, obs);
+    assert.ok(row.writers.some((rel) => rel.endsWith('systems/biology/biologyWorkbench.js')), obs + ' written by the workbench');
+    assert.ok(row.writers.some((rel) => graph.has(resolve(SRC_ROOT, rel.replace(/^src\//, '')))), obs + ' has a reachable writer');
+  }
+  assert.ok(graph.has(resolve(SRC_ROOT, 'renderer/game/components/BiologyWorkbenchModal.jsx')));
+});

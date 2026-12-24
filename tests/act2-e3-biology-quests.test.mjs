@@ -245,7 +245,7 @@ test('the whole biology chain can be played to the end in Act 2 through the lab 
         assert.ok(action, `${questId}/${step.id} has a lab action`);
         const blocked = advanceQuest(state);
         assert.equal(blocked.ok, false, `${questId}/${step.id} waits for the lab`);
-        const r = lab.runAct2BiologyLabAction(state, action.id);
+        const r = lab.runAct2BiologyLabAction(state, action.id, lab.getOptimalWorkbenchSettings(action.id));
         assert.equal(r.ok, true, `${questId}/${step.id}: ${r.reason} ${r.message}`);
         assert.ok(r.state.observations.includes(step.requiredObservation), `${step.requiredObservation} recorded`);
         log.push(step.requiredObservation);
@@ -264,17 +264,19 @@ test('the whole biology chain can be played to the end in Act 2 through the lab 
     assert.ok(state.completedQuests.includes(questId), `${questId} completed`);
   }
   assert.deepEqual(log, CHAIN_OBS);
-  // Stage 2 is recorded on the biology slice once Act 2 lab work starts.
-  assert.equal(state.biology.unlockedStage, 'stage-2');
+  // The Stage 2 unlock trigger is open (arc.md section 6): the workbench
+  // does not write unlockedStage, so it stays at the Stage 1 default.
+  assert.equal(state.biology?.unlockedStage ?? 'stage-1', 'stage-1');
   assert.ok(state.bio.organisms.length >= 1, 'engineered organism saved in state.bio');
 });
 
 test('repeating a lab action does not duplicate the observation', async () => {
   const lab = await hooks();
   const s = activeAt(act2State({ inventory: ['bio_sample_agave'] }), 'extract_dna', 'extract_dna_step');
-  const a = lab.runAct2BiologyLabAction(s, 'extract_dna');
+  const opt = lab.getOptimalWorkbenchSettings('extract_dna');
+  const a = lab.runAct2BiologyLabAction(s, 'extract_dna', opt);
   assert.equal(a.ok, true);
-  const b = lab.runAct2BiologyLabAction(a.state, 'extract_dna');
+  const b = lab.runAct2BiologyLabAction(a.state, 'extract_dna', opt);
   assert.equal(b.state.observations.filter((o) => o === 'dna_extracted').length, 1);
 });
 
@@ -291,6 +293,8 @@ test('hooks never mutate the input state', async () => {
 test('new Act 2 biology files carry no culture-specific or emoji content', () => {
   const files = [
     'src/renderer/game/systems/biology/act2BiologyLab.js',
+    'src/renderer/game/systems/biology/biologyWorkbench.js',
+    'src/renderer/game/components/BiologyWorkbenchModal.jsx',
   ];
   const banned = /pakistan|malay|urdu|bahasa|arabic|spanish|hola|cultural|festival|mosque|temple/i;
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
@@ -349,4 +353,204 @@ test('the cave quest is never startable, in Act 1 or Act 2, by any state', () =>
   for (const st of [undefined, null, {}, act1State(), act2State(), { ...act2State(), act1: { complete: true } }]) {
     assert.equal(isQuestStartable('one_sided_forest', st), false);
   }
+});
+
+// ── Round 2: parametric Biology Workbench, reachable UI, governance ─────────
+
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { areAct2BiologyPrerequisitesMet } from '../src/renderer/game/data/questAvailability.js';
+
+const dnaStep = (extra = {}) => activeAt(act2State({ inventory: ['bio_sample_agave'], ...extra }), 'extract_dna', 'extract_dna_step');
+
+test('Round 2: every lab operation exposes adjustable parameters with a working range', async () => {
+  const lab = await hooks();
+  for (const a of lab.ACT2_BIOLOGY_LAB_ACTIONS) {
+    const params = lab.getWorkbenchParameters(a.id);
+    assert.ok(params.length >= 2, a.id + ' has at least two adjustable parameters');
+    assert.equal(lab.evaluateWorkbenchParameters(a.id, lab.getInitialWorkbenchSettings(a.id)).ok, false, a.id);
+    assert.equal(lab.evaluateWorkbenchParameters(a.id, lab.getOptimalWorkbenchSettings(a.id)).ok, true, a.id);
+  }
+});
+
+test('Round 2: out-of-range settings are refused with diagnostic feedback and record nothing', async () => {
+  const lab = await hooks();
+  const s = dnaStep();
+  const opt = lab.getOptimalWorkbenchSettings('extract_dna');
+  const cold = lab.runAct2BiologyLabAction(s, 'extract_dna', { ...opt, lysisTemperature: 25 });
+  assert.equal(cold.ok, false);
+  assert.equal(cold.reason, 'parameters_out_of_range');
+  assert.match(cold.message, /Too cold/);
+  assert.ok(!(cold.state.observations || []).includes('dna_extracted'));
+  assert.equal((cold.state.bio?.extracted || []).length, 0);
+  const hot = lab.runAct2BiologyLabAction(s, 'extract_dna', { ...opt, lysisTemperature: 90 });
+  assert.match(hot.message, /Too hot/);
+  const acidic = lab.runAct2BiologyLabAction(s, 'extract_dna', { ...opt, bufferPh: 4.5 });
+  assert.match(acidic.message, /Too acidic/);
+  const basic = lab.runAct2BiologyLabAction(s, 'extract_dna', { ...opt, bufferPh: 10.5 });
+  assert.match(basic.message, /Too basic/);
+  const missing = lab.runAct2BiologyLabAction(s, 'extract_dna');
+  assert.equal(missing.ok, false);
+  assert.equal(missing.reason, 'parameters_out_of_range');
+  const nan = lab.runAct2BiologyLabAction(s, 'extract_dna', { ...opt, bufferPh: 'abc' });
+  assert.equal(nan.ok, false);
+  assert.equal(cold.state.biology.workbenchTrials.extract_dna.at(-1).outcome, 'out_of_range');
+});
+
+test('Round 2: optimal settings record the observation and advance the observe step', async () => {
+  const wb = await import('../src/renderer/game/systems/biology/biologyWorkbench.js');
+  const s = dnaStep();
+  const r = wb.runWorkbenchStepAndAdvance(s, 'extract_dna', wb.getOptimalWorkbenchSettings('extract_dna'));
+  assert.equal(r.ok, true, r.message);
+  assert.equal(r.advanced, true);
+  assert.ok(r.state.observations.includes('dna_extracted'));
+  assert.equal(r.state.activeQuest.stepIndex, s.activeQuest.stepIndex + 1);
+  assert.equal(QUESTS.extract_dna.steps[r.state.activeQuest.stepIndex].id, 'quiz_dna');
+  const bad = wb.runWorkbenchStepAndAdvance(s, 'extract_dna', wb.getInitialWorkbenchSettings('extract_dna'));
+  assert.equal(bad.ok, false);
+  assert.equal(bad.advanced, false);
+  assert.equal(bad.state.activeQuest.stepIndex, s.activeQuest.stepIndex);
+});
+
+test('Round 2: wrong plasmid or trait choice is refused with feedback', async () => {
+  const lab = await hooks();
+  const s = activeAt(act2State({ inventory: ['bio_sample_bacteria'] }), 'engineer_bacteria', 'insert_gene');
+  const opt = lab.getOptimalWorkbenchSettings('insert_gene');
+  assert.equal(lab.runAct2BiologyLabAction(s, 'insert_gene', { ...opt, plasmid: 'broken_plasmid' }).ok, false);
+  assert.match(lab.runAct2BiologyLabAction(s, 'insert_gene', { ...opt, targetTrait: 'green_glow' }).message, /does not make acid/);
+  assert.equal(lab.runAct2BiologyLabAction(s, 'insert_gene', { ...opt, plasmid: '__proto__' }).ok, false);
+  assert.equal(lab.runAct2BiologyLabAction(s, 'insert_gene', opt).ok, true);
+});
+
+test('Round 2: the workbench never writes unlockedStage (Stage 2 trigger is open, arc.md section 6)', async () => {
+  const lab = await hooks();
+  const s = dnaStep();
+  const r = lab.runAct2BiologyLabAction(s, 'extract_dna', lab.getOptimalWorkbenchSettings('extract_dna'));
+  assert.equal(r.ok, true);
+  assert.notEqual(r.state.biology.unlockedStage, 'stage-2');
+  const s3 = dnaStep({ biology: { recipes: {}, unlockedStage: 'stage-3' } });
+  const r3 = lab.runAct2BiologyLabAction(s3, 'extract_dna', lab.getOptimalWorkbenchSettings('extract_dna'));
+  assert.equal(r3.state.biology.unlockedStage, 'stage-3');
+  const src = read('src/renderer/game/systems/biology/biologyWorkbench.js');
+  assert.doesNotMatch(src, /unlockedStage\s*=[^=]/);
+});
+
+test('Round 2: single carry-forward Biology Workbench with a section 8.1 primitive declaration', async () => {
+  const wb = await import('../src/renderer/game/systems/biology/biologyWorkbench.js');
+  const api = await import('../src/renderer/game/systems/biology/index.js');
+  for (const name of ['attemptRecipe', 'getStageVisibility', 'registerRecipe']) {
+    assert.equal(wb[name], api[name], name + ' is the one workbench export');
+  }
+  const src = read('src/renderer/game/systems/biology/biologyWorkbench.js');
+  assert.match(src, /Primitive declarations \(arc\.md section 8\.1\)/);
+  assert.match(src, /Consults:/);
+  assert.match(src, /Updates:/);
+  assert.match(src, /Scales:/);
+  const shim = read('src/renderer/game/systems/biology/act2BiologyLab.js');
+  assert.match(shim, /from '\.\/biologyWorkbench\.js'/);
+  assert.doesNotMatch(shim, /function runAct2BiologyLabAction/);
+});
+
+test('Round 2: expression simulation needs DNA extracted earlier (no silent extraction)', async () => {
+  const lab = await hooks();
+  const s = activeAt(act2State(), 'understand_expression', 'simulate_expression');
+  const r = lab.runAct2BiologyLabAction(s, 'simulate_expression', lab.getOptimalWorkbenchSettings('simulate_expression'));
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'missing_dna');
+});
+
+test('Round 2: hooks never mutate an input state that has a populated bio slice', async () => {
+  const lab = await hooks();
+  const s = dnaStep({ bio: { samples: [{ id: 'x' }], extracted: [{ type: 'DNA', genes: [] }], constructs: [], organisms: [], productions: [] } });
+  const snapshot = JSON.stringify(s);
+  const r = lab.runAct2BiologyLabAction(s, 'extract_dna', lab.getOptimalWorkbenchSettings('extract_dna'));
+  assert.equal(r.ok, true);
+  assert.equal(JSON.stringify(s), snapshot);
+  assert.notEqual(r.state.bio, s.bio);
+  assert.equal(r.state.bio.extracted.length, 2);
+});
+
+// Reachability: walk static and dynamic imports from the live app entry.
+const SRC_ROOT = fileURLToPath(new URL('../src/', import.meta.url));
+function resolveImport(fromFile, spec) {
+  if (!spec.startsWith('.')) return null;
+  const base = resolve(dirname(fromFile), spec);
+  for (const cand of [base, base + '.js', base + '.jsx', base + '.mjs', base + '/index.js', base + '/index.jsx']) {
+    if (/\.(js|jsx|mjs)$/.test(cand) && existsSync(cand)) return cand;
+  }
+  return null;
+}
+export function liveModuleGraph(entries = ['renderer/main.jsx']) {
+  const seen = new Set();
+  const stack = entries.map((e) => resolve(SRC_ROOT, e));
+  const re = /(?:import|export)\s[^;'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]\s*\)|import\s*['"]([^'"]+)['"]/g;
+  while (stack.length) {
+    const f = stack.pop();
+    if (seen.has(f) || !existsSync(f)) continue;
+    seen.add(f);
+    const text = readFileSync(f, 'utf8');
+    for (const m of text.matchAll(re)) {
+      const spec = m[1] || m[2] || m[3];
+      const next = resolveImport(f, spec);
+      if (next) stack.push(next);
+    }
+  }
+  return seen;
+}
+
+test('Round 2: the Biology Workbench UI and its operations are reachable from the live app entry', () => {
+  const graph = liveModuleGraph();
+  const has = (rel) => graph.has(resolve(SRC_ROOT, rel));
+  assert.ok(has('renderer/game/GameContainer.jsx'), 'GameContainer reachable');
+  assert.ok(has('renderer/game/components/BiologyWorkbenchModal.jsx'), 'Biology Workbench UI reachable');
+  assert.ok(has('renderer/game/systems/biology/biologyWorkbench.js'), 'workbench operations reachable');
+  const gc = read('src/renderer/game/GameContainer.jsx');
+  assert.match(gc, /<BiologyWorkbenchModal/);
+  assert.match(gc, /runWorkbenchStepAndAdvance\(before, actionId, settings\)/);
+  assert.match(gc, /data-testid="hud-biology-workbench"/);
+  assert.match(gc, /data-testid="quest-card-open-biology-workbench"/);
+});
+
+test('Round 2: Act 1 HUD is unchanged: workbench entry points only render once Act 2 is reached', () => {
+  const gc = read('src/renderer/game/GameContainer.jsx');
+  assert.match(gc, /const biologyWorkbenchShown = Boolean\(\s*phase === 'playing' && gameState && isAct2BiologyLabAvailable\(gameState\),\s*\)/);
+  assert.match(gc, /\{biologyWorkbenchShown && \(\s*<button[\s\S]*?data-testid="hud-biology-workbench"/);
+  assert.match(gc, /\{biologyWorkbenchShown && biologyLabStepActive && \(/);
+  assert.match(gc, /\{showBiologyWorkbench && biologyWorkbenchShown && gameState && \(/);
+});
+
+test('Round 2 (QA NICE 1): prototype-key quest ids never throw in the prerequisite check', () => {
+  for (const k of ['__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf']) {
+    assert.doesNotThrow(() => areAct2BiologyPrerequisitesMet(k, act2State()), k);
+    assert.equal(areAct2BiologyPrerequisitesMet(k, act2State()), true, k);
+  }
+  assert.equal(areAct2BiologyPrerequisitesMet(undefined, act2State()), true);
+  assert.equal(areAct2BiologyPrerequisitesMet('understand_expression', act2State()), false);
+});
+
+test('Round 2 (QA NICE 1): the prerequisite table is read by own keys only (Object.hasOwn)', () => {
+  const src = read('src/renderer/game/data/questAvailability.js');
+  const fn = src.slice(src.indexOf('export function areAct2BiologyPrerequisitesMet'));
+  const body = fn.slice(0, fn.indexOf('\n}'));
+  assert.match(body, /Object\.hasOwn\(ACT2_BIOLOGY_PREREQUISITES, questId\)/);
+});
+
+test('Round 2 (QA NICE 2): prerequisite-locked biology links show no Start button in Act 2', () => {
+  const st = act2State();
+  const board = getQuestBoard(st);
+  for (const id of ['understand_expression', 'engineer_bacteria', 'bio_battery_integration']) {
+    const row = board.upcoming.find((q) => q.id === id);
+    assert.ok(row, id + ' is upcoming');
+    const g = getQuestRowGuidance(row, st);
+    assert.equal(g.canStart, false, id + ' must not offer Start');
+    assert.match(g.whereText, /^Complete: /);
+    assert.equal(startQuest({ ...st, activeQuest: null }, id), null);
+  }
+  const first = board.available.find((q) => q.id === 'extract_dna');
+  assert.equal(getQuestRowGuidance(first, st).canStart, true);
+  const st2 = act2State({ completedQuests: [...ACT1_DONE_QUESTS, 'extract_dna'] });
+  const next = getQuestBoard(st2).available.find((q) => q.id === 'understand_expression');
+  assert.ok(next);
+  assert.equal(getQuestRowGuidance(next, st2).canStart, true);
 });

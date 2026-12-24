@@ -33,6 +33,8 @@ import { CATEGORY_ICONS, PHASE_NAMES } from './data/milestones.js';
 import { canCraft, craft, getAllRecipes } from './systems/craftingSystem.js';
 import { completeFieldLesson } from './systems/interactionManager.js';
 import { evaluateAct1 } from './systems/act1Progress.js';
+import BiologyWorkbenchModal from './components/BiologyWorkbenchModal.jsx';
+import { isAct2BiologyLabAvailable, getAct2BiologyLabActionForStep, runWorkbenchStepAndAdvance } from './systems/biology/biologyWorkbench.js';
 import ITEMS from './data/items.js';
 import MaterialLogEntry from './components/MaterialLogEntry.jsx';
 import HudIcon from './components/HudIcon.jsx';
@@ -339,6 +341,7 @@ export default function GameContainer() {
   const [journal, setJournal] = useState([]);
   const [zuzubucks, setZuzubucks] = useState(0);
   const [showQuestBoard, setShowQuestBoard] = useState(false);
+  const [showBiologyWorkbench, setShowBiologyWorkbench] = useState(false);
   const [showShop, setShowShop] = useState(false);
   const [gameState, setGameState] = useState(null);
   // Which local scene is on screen. Published by LocalSceneBase on entry so
@@ -1313,13 +1316,13 @@ export default function GameContainer() {
     const open = Boolean(
       showQuestBoard || showShop || showInventory || showNotebook || showCrafting
       || showMilestones || showAssistant || showReportPanel || showAudioSettings
-      || showGameSettings || showWhere || paused || physicsQuestion || confirmNewGame,
+      || showGameSettings || showWhere || showBiologyWorkbench || paused || physicsQuestion || confirmNewGame,
     );
     gameRef.current?.registry?.set?.('uiPanelOpen', open);
   }, [
     showQuestBoard, showShop, showInventory, showNotebook, showCrafting,
     showMilestones, showAssistant, showReportPanel, showAudioSettings,
-    showGameSettings, showWhere, paused, physicsQuestion, confirmNewGame,
+    showGameSettings, showWhere, showBiologyWorkbench, paused, physicsQuestion, confirmNewGame,
   ]);
 
   // Escape closes open modals/panels safely without breaking required quest
@@ -1331,6 +1334,7 @@ export default function GameContainer() {
       else if (showAudioSettings) { setShowAudioSettings(false); }
       else if (showGameSettings) { setShowGameSettings(false); }
       else if (showWhere) { setShowWhere(false); }
+      else if (showBiologyWorkbench) { setShowBiologyWorkbench(false); }
       else if (showQuestBoard) { setShowQuestBoard(false); }
       else if (showShop) { setShowShop(false); }
       else if (showInventory) { setShowInventory(false); }
@@ -1349,15 +1353,24 @@ export default function GameContainer() {
   }, [
     confirmNewGame, showAudioSettings, showGameSettings, showWhere,
     showQuestBoard, showShop, showInventory, showNotebook, showCrafting,
-    showMilestones, showAssistant, showReportPanel, paused, togglePause, audio,
+    showMilestones, showAssistant, showReportPanel, showBiologyWorkbench, paused, togglePause, audio,
   ]);
 
   // A panel is covering the game. The 💬 button used to sit on top of
   // Crafting, Inventory and Milestones — including their own buttons —
   // and the physics pop-up appeared over whatever was already open.
+  // Act 2 only: the Biology Workbench entry points appear once Act 1 is
+  // complete, so the Act 1 HUD stays exactly as it was.
+  const biologyWorkbenchShown = Boolean(
+    phase === 'playing' && gameState && isAct2BiologyLabAvailable(gameState),
+  );
+  const biologyLabStepActive = Boolean(
+    biologyWorkbenchShown && getAct2BiologyLabActionForStep(gameState),
+  );
+
   const anyPanelOpen = showQuestBoard || showShop || showInventory || showNotebook
     || showCrafting || showMilestones || showAssistant || showReportPanel
-    || showAudioSettings || showGameSettings;
+    || showAudioSettings || showGameSettings || showBiologyWorkbench;
 
   // Initialize speech service from saved game settings
   useEffect(() => {
@@ -1713,6 +1726,17 @@ export default function GameContainer() {
                       would make the card cover a quarter of a phone;
                       never shown, the child has "Need: Steel Bracket"
                       and no idea where one is. */}
+                  {biologyWorkbenchShown && biologyLabStepActive && (
+                    <button
+                      type="button"
+                      data-testid="quest-card-open-biology-workbench"
+                      onClick={() => { setShowBiologyWorkbench(true); }}
+                      className="mt-1 min-h-[44px] w-full rounded-md bg-emerald-600 px-2 text-left
+                                 text-[12px] font-semibold text-white active:bg-emerald-700"
+                    >
+                      Open Biology Workbench
+                    </button>
+                  )}
                   {questInfo.where && (
                     <>
                       <button
@@ -1746,6 +1770,15 @@ export default function GameContainer() {
                 className={HUD_BUTTON_CLASS}
                 title="Quest Board"
               ><HudIcon slot="hud:quests" /></button>
+              {biologyWorkbenchShown && (
+              <button
+                onClick={() => setShowBiologyWorkbench((v) => !v)}
+                className={`${HUD_BUTTON_CLASS} ${showBiologyWorkbench ? 'bg-emerald-400 text-white' : 'text-[10px] font-bold text-emerald-800'}`}
+                title="Biology Workbench"
+                aria-label="Biology Workbench"
+                data-testid="hud-biology-workbench"
+              >Lab</button>
+              )}
               <button
                 onClick={() => toggleGamePanel('shop', !showShop)}
                 className={HUD_BUTTON_CLASS}
@@ -2088,6 +2121,27 @@ export default function GameContainer() {
             if (key === 'autoSpeak') setAutoSpeak(value);
           }}
           onClose={() => setShowGameSettings(false)}
+        />
+      )}
+
+      {/* ---- Biology Workbench (Act 2 biology lab steps) ---- */}
+      {showBiologyWorkbench && biologyWorkbenchShown && gameState && (
+        <BiologyWorkbenchModal
+          state={gameState}
+          onClose={() => setShowBiologyWorkbench(false)}
+          onAdvanced={() => setShowBiologyWorkbench(false)}
+          onRun={(actionId, settings) => {
+            const game = gameRef.current;
+            if (!game) return null;
+            const before = game.registry?.get?.('gameState') || gameState;
+            const result = runWorkbenchStepAndAdvance(before, actionId, settings);
+            if (result.state && result.state !== before) {
+              game.registry.set('gameState', result.state);
+              saveGame(result.state);
+            }
+            audio?.playSfx?.(result.ok ? 'ui_quest_accept' : 'ui_error');
+            return result;
+          }}
         />
       )}
 

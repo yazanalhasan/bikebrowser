@@ -593,6 +593,20 @@ const GIVER_GUIDANCE = {
  * Pure guidance summary for a Quest Board row click.
  * Returns where to go, description, and whether the player can start/track it directly.
  */
+/**
+ * Are this quest's board prerequisites (QUEST_TREE) complete?
+ * A later link in a chain, such as understand_expression before
+ * extract_dna is done, is listed as Upcoming with "Complete: ..." and
+ * must not offer a Start button that startQuest would refuse.
+ */
+export function areBoardPrerequisitesMet(questId, state = {}) {
+  if (typeof questId !== 'string') return true;
+  const entry = getQuestTree().find((e) => e.id === questId);
+  if (!entry || !Array.isArray(entry.prerequisites)) return true;
+  const done = new Set(Array.isArray(state?.completedQuests) ? state.completedQuests : []);
+  return entry.prerequisites.every((p) => done.has(p));
+}
+
 export function getQuestRowGuidance(questRow, state = {}) {
   const def = QUESTS[questRow?.id] || null;
   const giverId = questRow?.giver || def?.giver || null;
@@ -607,6 +621,8 @@ export function getQuestRowGuidance(questRow, state = {}) {
     whereText = currentStep.hint || currentStep.text;
   } else if (completed) {
     whereText = 'Quest completed! Great job, Zuzu.';
+  } else if (questRow?.id && !completed && !isActive && !areBoardPrerequisitesMet(questRow.id, state) && questRow?.hint) {
+    whereText = questRow.hint;
   } else if (questRow?.hint && (isLocked || (!def?.steps?.length))) {
     whereText = questRow.hint;
   }
@@ -618,6 +634,7 @@ export function getQuestRowGuidance(questRow, state = {}) {
     && !isActive
     && isQuestStartable(questRow.id, state)
     && (!questRow.hint || questRow.available !== false)
+    && areBoardPrerequisitesMet(questRow.id, state)
   );
 
   return {
