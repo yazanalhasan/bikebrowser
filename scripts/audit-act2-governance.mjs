@@ -207,7 +207,10 @@ function briefAllowsTerm(briefs, rel, term) {
 }
 
 function git(root, args) {
-  return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+  // Hooks (pre-push, rebase...) export GIT_DIR/GIT_WORK_TREE/GIT_INDEX_FILE; inherited, they would redirect this
+  // call to the hook's repo instead of `root`. Always address the repository at `root`.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+  return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024, env });
 }
 
 function isGitRepo(root) {

@@ -15,6 +15,9 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+// git hooks (pre-push) export GIT_DIR / GIT_WORK_TREE / GIT_INDEX_FILE. Tests that build scratch repos MUST NOT inherit them,
+// or `git init`/`commit`/`branch -M` land on the real repository (this corrupted refs and config once). Scrub every GIT_* var.
+const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
 import { fileURLToPath } from 'node:url';
 
 import { stripComments, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS, ACT2_BASELINE } from '../scripts/audit-act2-governance.mjs';
@@ -88,7 +91,7 @@ function fixture({ act2 = CLEAN_ACT2, quests = QUEST_AVAILABILITY_LOCKED, region
 }
 
 function audit(dir, args = []) {
-  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--json', ...args], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--json', ...args], { encoding: 'utf8', env: CLEAN_ENV });
   let report = null;
   try { report = JSON.parse(r.stdout); } catch { /* leave null */ }
   return { code: r.status, report, stdout: r.stdout, stderr: r.stderr };
@@ -177,7 +180,7 @@ test('fail-before: gated region unlocked in the legacy region table fails', () =
 
 test('fail-before: culture term added to an existing file by Act 2 work is caught via --changed + --base', () => {
   const dir = fixture();
-  const git = (...a) => spawnSync('git', a, { cwd: dir, encoding: 'utf8' });
+  const git = (...a) => spawnSync('git', a, { cwd: dir, encoding: 'utf8', env: CLEAN_ENV });
   if (git('init', '-q').status !== 0) return; // git unavailable: covered by unit-level scan below
   git('config', 'user.email', 'audit@example.com');
   git('config', 'user.name', 'audit');
@@ -264,7 +267,7 @@ const SCENES = 'src/renderer/game/scenes/';
 /** Git fixture: base commit on branch main, optional later writes (left uncommitted unless commit=true). */
 function gitFixture(opts = {}) {
   const dir = fixture(opts);
-  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: CLEAN_ENV });
   git('init', '-q');
   git('config', 'user.email', 'audit@example.com');
   git('config', 'user.name', 'audit');
@@ -416,10 +419,10 @@ test('R2 scope: without any git baseline, questAvailability.js is still scanned 
 
 test('R2 scope: an invalid --base ref exits non-zero with a clear error', () => {
   const { dir } = gitFixture();
-  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--base', 'no-such-ref-xyz'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--base', 'no-such-ref-xyz'], { encoding: 'utf8', env: CLEAN_ENV });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /invalid --base ref/);
-  const nogit = spawnSync(process.execPath, [SCRIPT, '--root', fixture(), '--base', 'main'], { encoding: 'utf8' });
+  const nogit = spawnSync(process.execPath, [SCRIPT, '--root', fixture(), '--base', 'main'], { encoding: 'utf8', env: CLEAN_ENV });
   assert.notEqual(nogit.status, 0);
 });
 
@@ -561,8 +564,8 @@ test('when merge-base is HEAD and the pinned baseline is in history, changes sin
   // A clone of this repository has ACT2_BASELINE in its history.
   const dir = mkdtempSync(path.join(tmpdir(), 'act2-q2-audit-'));
   dirs.push(dir);
-  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  execFileSync('git', ['clone', '-q', '--shared', '--no-checkout', ROOT, dir], { stdio: 'ignore' });
+  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: CLEAN_ENV });
+  execFileSync('git', ['clone', '-q', '--shared', '--no-checkout', ROOT, dir], { stdio: 'ignore', env: CLEAN_ENV });
   git('config', 'user.email', 'audit@example.com');
   git('config', 'user.name', 'audit');
   git('config', 'commit.gpgsign', 'false');
@@ -581,4 +584,24 @@ test('the audit is runnable from package.json (deliberately NOT in pre-push: unr
   const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.scripts['audit:act2-governance'], 'node scripts/audit-act2-governance.mjs');
   assert.doesNotMatch(readFileSync(path.join(ROOT, 'scripts', 'pre-push.mjs'), 'utf8'), /audit-act2-governance/);
+});
+
+test('hook environment safety: GIT_DIR/GIT_WORK_TREE exported by git hooks never reach scratch repos or the audit', () => {
+  const sentinel = mkdtempSync(path.join(tmpdir(), 'q2-sentinel-'));
+  execFileSync('git', ['init', '-q', '--bare', sentinel], { env: CLEAN_ENV });
+  const keep = { d: process.env.GIT_DIR, w: process.env.GIT_WORK_TREE, i: process.env.GIT_INDEX_FILE };
+  process.env.GIT_DIR = sentinel; process.env.GIT_WORK_TREE = sentinel; process.env.GIT_INDEX_FILE = path.join(sentinel, 'index');
+  try {
+    const { dir, git } = gitFixture();
+    assert.equal(git('rev-parse', '--show-toplevel').trim().replace(/\\/g, '/'), dir.replace(/\\/g, '/'));
+    // the audit CLI, run with the poisoned env, must also address --root, not the sentinel
+    const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--json'], { encoding: 'utf8', env: { ...process.env } });
+    assert.ok(r.status === 0 || r.status === 1, r.stderr);
+  } finally {
+    for (const [k, v] of [['GIT_DIR', keep.d], ['GIT_WORK_TREE', keep.w], ['GIT_INDEX_FILE', keep.i]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+  const refs = execFileSync('git', ['--git-dir', sentinel, 'for-each-ref'], { encoding: 'utf8', env: CLEAN_ENV });
+  const cfg = execFileSync('git', ['--git-dir', sentinel, 'config', '--list'], { encoding: 'utf8', env: CLEAN_ENV });
+  assert.equal(refs, '', 'sentinel repo got refs: a scratch git command leaked into it');
+  assert.doesNotMatch(cfg, /audit@example\.com|user\.name=audit/, 'sentinel repo config was polluted');
 });
