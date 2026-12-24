@@ -840,3 +840,16 @@ test('R4 gated unlock: an approved region brief allows the change', () => {
   const { code, report } = audit(dir);
   assert.equal(code, 0, JSON.stringify(report?.findings));
 });
+
+for (const [term, line] of [
+  ['arabic', "export const L = { lang: 'Arabic' };"],
+  ['spanish', "export const L = { line: 'Buenos dias', lang: 'Spanish' };"],
+  ['espanol', "export const L = 'Habla Espa\u00f1ol';"],
+  ['castellano', "export const L = 'Castellano';"],
+  ['farsi', "export const L = 'Farsi';"],
+  ['kiswahili', "export const L = 'Kiswahili';"],
+]) {
+  test('R4 language names: ' + term + ' in Act 2 text is flagged', () => {
+    flags({ [LAB]: line + '\n' }, line, term, 'unbriefed-culture-content');
+  });
+}

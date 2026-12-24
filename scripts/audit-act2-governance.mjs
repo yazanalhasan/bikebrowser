@@ -108,6 +108,8 @@ export const CULTURE_TERMS = Object.freeze({
   language: [
     'language', 'languages', 'greeting', 'greetings', 'hola', 'salaam', 'salam', 'marhaba',
     'shukran', 'gracias', 'phrase', 'phrases', 'vocabulary', 'translation', 'translate',
+    // Non-English languages arc.md section 5 commits to (others are under region_or_people), with common other names.
+    'arabic', 'spanish', 'espanol', 'castellano', 'farsi', 'kiswahili',
   ],
   practice_story_architecture_music: [
     'culture', 'cultural', 'cultures', 'tradition', 'traditional', 'temple', 'mosque', 'church',
