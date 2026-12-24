@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":337};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":342};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -292,6 +292,8 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
+  "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
 
 /** Character sheets (4x4 of 96px frames, feet baseline y=91). */
@@ -308,6 +310,13 @@ export const ACT1_CHARACTER_SHEETS = Object.freeze({
   "pete_talk": Object.freeze({ key: "char.pete_talk", path: "assets/game/act1/characters/pete_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "derived from upgraded idle sheet (col 0 & 2 identical, col 1 & 3 lifted 1px)" }),
   "ramirez_idle": Object.freeze({ key: "char.ramirez_idle", path: "assets/game/act1/characters/ramirez_idle.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "rows down,left,right,up; 4-frame front walk stride cycle preserving 39x81 bbox and feet_baseline_y=91" }),
   "ramirez_talk": Object.freeze({ key: "char.ramirez_talk", path: "assets/game/act1/characters/ramirez_talk.png", frameWidth: 96, frameHeight: 96, cols: 4, rows: 4, feetY: 91, rowOrder: "derived from upgraded idle sheet (col 0 & 2 identical, col 1 & 3 lifted 1px)" }),
+});
+
+/** Garage Showcase drivetrain horizontal strips (128x112 frames, shared bottom-center floor origin). */
+export const ACT1_SHOWCASE_SHEETS = Object.freeze({
+  "showcase_chain_run": Object.freeze({ key: "showcase.chain_run", path: "assets/game/act1/showcase/chain_run.png", frameWidth: 128, frameHeight: 112, frames: 4, anchor: "ground", width: 512, height: 112 }),
+  "showcase_crank_turn": Object.freeze({ key: "showcase.crank_turn", path: "assets/game/act1/showcase/crank_turn.png", frameWidth: 128, frameHeight: 112, frames: 8, anchor: "ground", width: 1024, height: 112 }),
+  "showcase_rear_wheel_spin": Object.freeze({ key: "showcase.rear_wheel_spin", path: "assets/game/act1/showcase/rear_wheel_spin.png", frameWidth: 128, frameHeight: 112, frames: 8, anchor: "ground", width: 1024, height: 112 }),
 });
 
 /** Atlases that back the Act 1 art (frame lists come from the atlas JSON). */
@@ -561,6 +570,8 @@ export const ART = Object.freeze({
   "screwdriver": "act1.props.hex_key_set",
   "seashell": "act1.items.freshwater_shell",
   "shade_tree": "act1.plants.cottonwood",
+  "showcase_bike_on_stand": "showcase.bike_on_stand",
+  "showcase_stand": "showcase.stand",
   "signpost_ancient": "act1.props.signpost_ancient",
   "soccer_ball": "act1.items.soccer_ball",
   "sparkle": "act1.fx.sparkle",

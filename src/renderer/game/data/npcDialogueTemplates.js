@@ -237,8 +237,8 @@ const TEMPLATES = {
         encouragementLine: "Thanks for coming to help!",
       },
       guided: {
-        spokenLine: "Hey there, young mechanic! My bike chain jumped right off while I was riding. Think you can help me too?",
-        captionLine: "Hey there, young mechanic! My bike chain jumped right off while I was riding. I heard you fixed Mrs. Ramirez's tire — think you can help me too?",
+        spokenLine: "Hey there, young mechanic! My bike chain jumped right off while I was riding. Think you can help me fix it?",
+        captionLine: "Hey there, young mechanic! My bike chain jumped right off while I was riding. Think you can help me fix it?",
         hintLine: "The chain connects the pedals to the wheel.",
         encouragementLine: "I knew you'd come help!",
       },
