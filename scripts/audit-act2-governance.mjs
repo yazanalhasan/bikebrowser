@@ -66,7 +66,8 @@
  *     systems/ plus changed/added src/, public/, docs/ files (section 8.2:
  *     no act-specific carve-outs).
  *   The legacy region table src/renderer/game/data/regions.js is always
- *   checked for gated-region wiring.
+ *   checked for gated-region wiring: each gated region's own `dependencies`
+ *   must be non-empty and unchanged from the baseline's version.
  *
  * Usage:
  *   node scripts/audit-act2-governance.mjs [--root DIR] [--base REF]
@@ -523,12 +524,76 @@ function checkCarveOuts(root, rels, findings) {
   }
 }
 
+/**
+ * Each gated region object's own `dependencies` in a regions.js source, as a
+ * comparable signature. miningSystem.isRegionUnlocked treats an empty list as
+ * always unlocked. Anything but a plain list of string literals that nothing
+ * can override is "unverifiable". null when the source cannot be parsed.
+ */
+function gatedDependencies(src) {
+  if (!babelParser) return null;
+  let ast;
+  try { ast = babelParser.parse(src, { sourceType: 'unambiguous', plugins: ['jsx'] }); } catch { return null; }
+  const found = new Map(GATED_REGIONS.map((g) => [g, []]));
+  const keyOf = (p) => (p.computed ? undefined : p.key?.name ?? p.key?.value);
+  const literal = (n) => {
+    if (n?.type === 'StringLiteral') return n.value;
+    return n?.type === 'TemplateLiteral' && n.expressions.length === 0 ? n.quasis[0].value.cooked : null;
+  };
+  const signature = (props) => {
+    const at = props.findLastIndex((p) => keyOf(p) === 'dependencies');
+    if (at === -1) return 'missing';
+    if (props.slice(at + 1).some((p) => p.type === 'SpreadElement' || p.computed)) return 'unverifiable';
+    const list = props[at].value;
+    if (list?.type !== 'ArrayExpression') return 'unverifiable';
+    const values = list.elements.map(literal);
+    return values.includes(null) ? 'unverifiable' : JSON.stringify(values.sort());
+  };
+  const visit = (node) => {
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (!node || typeof node.type !== 'string') return;
+    if (node.type === 'ObjectExpression') {
+      const id = literal(node.properties.findLast((p) => keyOf(p) === 'id')?.value);
+      if (found.has(id)) found.get(id).push(signature(node.properties));
+    }
+    for (const child of Object.values(node)) if (child && typeof child === 'object') visit(child);
+  };
+  visit(ast.program);
+  return found;
+}
+
+/** A gated region's unlock gate must stay as the approved baseline (base ref) has it, and never be empty. */
+function checkGatedDependencies(root, base, src, briefs, findings, notes) {
+  const rel = LEGACY_REGIONS;
+  const gated = GATED_REGIONS.filter((g) => !briefs.regions.includes(g));
+  let before = null;
+  if (base) {
+    try { before = git(root, ['show', base + ':./' + rel]).replace(/\r\n/g, '\n'); } catch { notes.push(rel + ' not in baseline; unlock gates checked for emptiness only'); }
+  }
+  if (before === src.replace(/\r\n/g, '\n') && !babelParser) return;
+  const now = gatedDependencies(src);
+  const then = before === null ? null : gatedDependencies(before);
+  const fail = (term, why) => findings.push({ rule: 'gated-region', category: 'gated_region', term, file: rel, line: 0, excerpt: why });
+  for (const g of gated) {
+    if (!now) { fail(g, g + ' unlock gate cannot be verified (regions.js not parsed)'); continue; }
+    const current = now.get(g);
+    const approved = then?.get(g) ?? [];
+    if (current.includes('[]')) fail(g, g + ' dependencies are empty, so the region is always unlocked');
+    else if (current.includes('unverifiable') || current.includes('missing')) fail(g, g + ' dependencies are not a plain list of milestone ids');
+    else if (approved.length && JSON.stringify(current) !== JSON.stringify(approved)) {
+      fail(g, g + ' dependencies changed from ' + approved.join(' ') + ' to ' + (current.join(' ') || 'none (region not found)'));
+    }
+  }
+}
+
 /** Legacy region table: Pakistan / Malay must not be wired into unlock flow. */
-function checkLegacyRegions(root, briefs, findings, notes) {
+function checkLegacyRegions(root, base, briefs, findings, notes) {
   const rel = LEGACY_REGIONS;
   const file = path.join(root, rel);
   if (!existsSync(file)) { notes.push(rel + ' not present; legacy gated-region check skipped'); return; }
-  const code = stripComments(readFileSync(file, 'utf8'));
+  const source = readFileSync(file, 'utf8');
+  checkGatedDependencies(root, base, source, briefs, findings, notes);
+  const code = stripComments(source);
   const depRe = /dependencies\s*:\s*\[([^\]]*)\]/g;
   let m;
   while ((m = depRe.exec(code))) {
@@ -646,7 +711,7 @@ export async function runAudit(options = {}) {
   const carveScope = new Set([...systemsFiles, ...act2Files, ...changed].filter((rel) => /^(src|public|docs)\//.test(rel)));
   checkCarveOuts(root, [...carveScope].sort(), findings);
 
-  checkLegacyRegions(root, briefs, findings, notes);
+  checkLegacyRegions(root, base, briefs, findings, notes);
   const biology = await biologyStatus(root, act2Texts, notes);
 
   return {

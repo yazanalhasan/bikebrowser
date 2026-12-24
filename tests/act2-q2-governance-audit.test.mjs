@@ -758,3 +758,85 @@ test('R3 pre-push safety: these tests never read the real repo tree', { skip: Bo
     assert.ok(!readFileSync(path.join(ROOT, 'tests', name), 'utf8').includes('audit-act2-governance'), name);
   }
 });
+
+// ---------------------------------------------------------------------------
+// Round 4 (QA audit of 11966f6e)
+// ---------------------------------------------------------------------------
+// Same object shape as data/regions.js (one material kept per region). miningSystem.isRegionUnlocked
+// reads only `dependencies`, and an empty list means always unlocked.
+const realRegion = (id, name, culture, description, material, unlocks, dependencies) => [
+  '  {',
+  "    id: '" + id + "',",
+  "    name: '" + name + "',",
+  "    culture: '" + culture + "',",
+  "    description: '" + description + "',",
+  "    color: '#065F46',",
+  '    biome: BIOME.MOUNTAIN,',
+  '    materials: [',
+  '      {',
+  "        id: '" + material + "',",
+  "        name: 'Ore',",
+  "        type: 'metal',",
+  "        rarity: 'common',",
+  "        nodeType: 'vein',",
+  '        properties: { conductivity: 0.95, strength: 0.20, weight: 0.65, energyValue: 0 },',
+  "        refinesTo: 'copper',",
+  "        uses: ['crafting'],",
+  '      },',
+  '    ],',
+  '    unlocks: ' + unlocks + ',',
+  '    dependencies: ' + dependencies + ',',
+  '  },',
+].join('\n');
+const realRegions = ({ pakistan = "['ms_car_complete']", malay = "['ms_plane_complete']" } = {}) => [
+  "export const BIOME = Object.freeze({ MOUNTAIN: 'mountain' });",
+  'const REGIONS = [',
+  realRegion('arizona', 'Arizona', 'Sonoran Desert', 'Copper country.', 'copper_ore', "['basic_electronics']", '[]'),
+  realRegion('pakistan', 'Pakistan Region', 'South Asian', 'Emeralds from the Swat Valley.', 'copper_ore_pakistan', "['gem_refinement']", pakistan),
+  realRegion('malay', 'Malay Archipelago', 'Malay', 'Tin, rubber, and bauxite.', 'tin_ore', "['soldering']", malay),
+  '];',
+  'export default REGIONS;',
+  '',
+].join('\n');
+const REGIONS_REL = DATA + 'regions.js';
+const editedRegions = (change, args = []) => {
+  const { dir, git } = gitFixture({ regions: realRegions() });
+  git('commit', '-q', '--allow-empty', '-m', 'feature work'); // merge-base differs from HEAD
+  put(dir, REGIONS_REL, realRegions(change));
+  return audit(dir, args);
+};
+
+test('R4 gated unlock: the untouched real region shape passes, with and without a baseline', () => {
+  assert.equal(audit(fixture({ regions: realRegions() })).code, 0);
+  for (const args of [[], ['--base', 'main']]) {
+    const { code, report } = editedRegions({}, args);
+    assert.equal(code, 0, JSON.stringify(report?.findings));
+  }
+});
+
+for (const region of ['pakistan', 'malay']) {
+  test('R4 gated unlock: emptying ' + region + ' dependencies fails (default, --base, no git)', () => {
+    for (const args of [[], ['--base', 'main']]) {
+      const { code, report } = editedRegions({ [region]: '[]' }, args);
+      assert.equal(code, 1, JSON.stringify(report?.findings));
+      assert.deepEqual(terms(report), [region]);
+    }
+    assert.equal(audit(fixture({ regions: realRegions({ [region]: '[]' }) })).code, 1);
+  });
+
+  test('R4 gated unlock: any other change to ' + region + ' dependencies fails', () => {
+    for (const value of ["['ms_ebike_complete']", "['ms_car_complete', 'ms_extra']", 'NONE', "['x'].slice(1)", "['ms_car_complete'], ...{ dependencies: [] }"]) {
+      const { code, report } = editedRegions({ [region]: value });
+      assert.equal(code, 1, value + ' ' + JSON.stringify(report?.findings));
+      assert.ok(terms(report).includes(region), value);
+    }
+  });
+}
+
+test('R4 gated unlock: an approved region brief allows the change', () => {
+  const approval = { gatedRegionApprovals: [{ region: 'pakistan', approvedBy: 'Dr. Yazan', approvedOn: '2026-12-24' }] };
+  const { dir } = gitFixture({ regions: realRegions(), briefs: approval });
+  put(dir, REGIONS_REL, realRegions({ pakistan: '[]' }));
+  const { code, report } = audit(dir);
+  assert.equal(code, 0, JSON.stringify(report?.findings));
+});
