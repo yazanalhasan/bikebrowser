@@ -130,9 +130,9 @@
       "h": 70
     },
     "interact_workbench": {
-      "x": 85,
-      "y": 110,
-      "_note": "Interaction radius 70 stays in code."
+      "x": 141,
+      "y": 134,
+      "_note": "Centered on the workbench front edge, clear of the top-left HUD corner so Workbench label and Interact prompt never collide."
     },
     "lab_door": {
       "x": 54,
@@ -152,19 +152,19 @@
     },
     "thermal_door": {
       "x": 53,
-      "y": 301,
+      "y": 396,
       "w": 38,
       "h": 56
     },
     "thermal_door_glyph": {
       "x": 55,
-      "y": 293,
+      "y": 388,
       "_note": "Original: y = thermalDoorY - 30."
     },
     "interact_thermal": {
-      "x": 55,
-      "y": 292,
-      "_note": "Original: x = thermalDoorX + 30, y = thermalDoorY + 40."
+      "x": 57,
+      "y": 396,
+      "_note": "156px below Materials Lab (y=240) so labels and Zuzu standing between the two doors never overlap."
     },
     "bike_mat": {
       "x": 330,
@@ -354,3 +354,4 @@
     }
   }
 }
+

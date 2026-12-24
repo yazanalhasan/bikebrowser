@@ -468,7 +468,8 @@ export default class ZuzuGarageScene extends LocalSceneBase {
                 "Workbench memory:\n" +
                 `${formatWorkbenchMemoryLine(coatingRecipe)}\n\n` +
                 `Missing: ${missing.join(', ')}\n\n` +
-                "Forage from creosote bushes and jojoba shrubs outside.",
+                "Walk south from Home Street into Desert Edge to forage: Creosote Bushes grow on the north-west and south-east sides, and the Jojoba Shrub is on the east side of the trail.\n\n" +
+                "(This Garage Workbench mixes quest gear like Protective Coating; open the Crafting Bench (C) for plant remedies like Desert Sun Balm.)",
               choices: null, step: null,
             });
             return;
@@ -617,7 +618,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
             text:
               "Workbench memory:\n" +
               knownWorkbenchRecipes.map(formatWorkbenchMemoryLine).join('\n') +
-              "\n\nThese recipe notes are also saved in the notebook.",
+              "\n\nThis Garage Workbench crafts quest gear (like Protective Coating). For plant remedies like Desert Sun Balm, open the Crafting Bench (C).\n\nThese recipe notes are also saved in the notebook.",
             choices: null, step: null,
           });
           return;
@@ -737,9 +738,9 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         this.registry.set('dialogEvent', {
           speaker: NARRATOR,
           text:
-            "Come back when you've talked through the heat failure problem. " +
-            "Once you understand why hot materials fail, I'll let you run the " +
-            "expansion test on the rods.",
+            "The Thermal Lab unlocks during Mrs. Ramirez's quest \"When Heat Wins\" " +
+            "(available on Home Street after finishing Mr. Chen's \"The Broken Bridge\").\n\n" +
+            "Talk to Mrs. Ramirez on Home Street to start it, then come back here to test how the rods expand in heat!",
           choices: null, step: null,
         });
       },
@@ -1006,3 +1007,4 @@ export default class ZuzuGarageScene extends LocalSceneBase {
 
 // -- HMR -------------------------------------------------------------
 registerSceneHmr('ZuzuGarageScene', import.meta.hot, ZuzuGarageScene);
+

@@ -46,7 +46,7 @@ export function nameTagOffset(usesAtlasAvatar) {
  * lands when they walk up to the prop — which is exactly when the caption
  * becomes visible.
  */
-export const PROP_CAPTION_OFFSET = -42;
+export const PROP_CAPTION_OFFSET = -50;
 export const PROP_PROMPT_OFFSET = -24;
 
 /**
@@ -211,3 +211,4 @@ export function firstLabelClash(box, others) {
   }
   return null;
 }
+

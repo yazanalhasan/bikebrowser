@@ -123,7 +123,7 @@ export function startQuest(state, questId) {
 
   // DEV-only: post-activation reachability audit. Logs soft-lock candidates
   // but does NOT abort the quest start (signal, not gate).
-  if (import.meta.env.DEV) {
+  if (import.meta.env?.DEV) {
     try {
       const postState = {
         ...state,
@@ -136,15 +136,16 @@ export function startQuest(state, questId) {
     }
   }
 
+  const startLine = `New quest: ${quest.title}`;
+  const existingJournal = Array.isArray(state.journal) ? state.journal : [];
   return {
     ...state,
     // The id travels with the number so a later insert into the step
     // list can be migrated without guessing.
     activeQuest: withStepId({ id: questId, stepIndex: 0 }),
-    journal: [
-      ...state.journal,
-      `New quest: ${quest.title}`,
-    ],
+    journal: existingJournal.includes(startLine)
+      ? existingJournal
+      : [...existingJournal, startLine],
   };
 }
 
@@ -254,6 +255,19 @@ export function advanceQuest(state, choiceIndex) {
 
 /** Internal — complete the quest, grant rewards, clear active quest. */
 function finishQuest(state, quest) {
+  const existingJournal = Array.isArray(state.journal) ? state.journal : [];
+  const completeLine = `Quest complete: ${quest.title}`;
+  if ((state.completedQuests || []).includes(quest.id) || existingJournal.includes(completeLine)) {
+    return {
+      state: stampAct1({
+        ...state,
+        activeQuest: null,
+      }),
+      ok: true,
+      message: 'Quest complete!',
+    };
+  }
+
   let inventory = [...state.inventory];
   const upgrades = [...state.upgrades];
 
@@ -308,3 +322,4 @@ export function syncForageStepWithInventory(state) {
   }
   return next;
 }
+

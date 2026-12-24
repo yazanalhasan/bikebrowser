@@ -235,3 +235,4 @@ export function mountCompanion(scene, config) {
 
   return companion;
 }
+

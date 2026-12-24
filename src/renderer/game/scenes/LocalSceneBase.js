@@ -321,11 +321,11 @@ export default class LocalSceneBase extends Phaser.Scene {
    */
   _handleCompanionInteract(def) {
     let state = this.registry.get('gameState') || {};
-    this._companionOffered = this._companionOffered || {};
+    const offeredMap = this.registry.get('companionOffered') || {};
     const turn = companionTurn({
-      companionId: def.id, state, justOffered: Boolean(this._companionOffered[def.id]),
+      companionId: def.id, state, justOffered: Boolean(offeredMap[def.id]),
     });
-    this._companionOffered[def.id] = turn.kind === 'offer';
+    this.registry.set('companionOffered', { ...offeredMap, [def.id]: turn.kind === 'offer' });
 
     // Meeting her is what lets her follow Zuzu out of the neighborhood.
     const met = markCompanionMet(state, def.id);
@@ -926,7 +926,7 @@ export default class LocalSceneBase extends Phaser.Scene {
       }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
     }
 
-    const entry = { zone, targetScene, targetSpawn, sfx, onAfterTransition };
+    const entry = { zone, x, y, width, height, targetScene, targetSpawn, sfx, onAfterTransition, onInteract: null };
     this._exits.push(entry);
 
     // Tappable, not only walk-into. A child on a phone reaches for the
@@ -942,6 +942,7 @@ export default class LocalSceneBase extends Phaser.Scene {
         { sfx: entry.sfx || 'door_interact' });
       entry.onAfterTransition?.();
     };
+    entry.onInteract = takeExit;
     const zoom = this.cameras?.main?.zoom || 1;
     const needed = MIN_TAP_PX / zoom;
     const hitW = Math.max(width, needed);
@@ -1308,6 +1309,17 @@ export default class LocalSceneBase extends Phaser.Scene {
     }
     const prop = this._getNearbyInteractables()[0];
     if (prop) candidates.push({ kind: 'prop', target: prop, dist: prop._distanceToPlayer });
+    for (const exit of this._exits || []) {
+      if (typeof exit.x !== 'number' || typeof exit.y !== 'number') continue;
+      const hw = (exit.width || 40) / 2;
+      const hh = (exit.height || 40) / 2;
+      const dx = Math.max(0, Math.abs(px - exit.x) - hw);
+      const dy = Math.max(0, Math.abs(py - exit.y) - hh);
+      const dist = Math.hypot(dx, dy);
+      if (dist <= 75) {
+        candidates.push({ kind: 'exit', target: exit, dist });
+      }
+    }
     for (const companion of this._companions || []) {
       if (!companion.isNearby?.()) continue;
       const cx = companion.sprite?.x ?? px;
@@ -1389,6 +1401,13 @@ export default class LocalSceneBase extends Phaser.Scene {
       .sort((a, b) => a._distanceToPlayer - b._distanceToPlayer)[0] || null;
   }
 
+  _isQuestForageTarget(prop) {
+    const state = this.registry?.get?.('gameState');
+    const step = getCurrentStep(state);
+    if (!step || step.type !== 'forage' || !step.requiredItem) return false;
+    return Array.isArray(prop?.grantsItems) && prop.grantsItems.includes(step.requiredItem);
+  }
+
   _updateInteractablePrompts() {
     if (!this.player) return;
     const px = this.player.sprite.x;
@@ -1427,14 +1446,16 @@ export default class LocalSceneBase extends Phaser.Scene {
       // The name shows a little before the prompt does, and only if the
       // prop actually has a name.
       if (prop.nameLabel) {
-        prop.nameLabel.setVisible(Boolean(prop.label) && dist < prop.radius + NAME_LABEL_LEAD_PX);
+        const questForage = this._isQuestForageTarget(prop);
+        prop.nameLabel.setVisible(Boolean(prop.label) && (questForage || dist < prop.radius + NAME_LABEL_LEAD_PX));
       }
     }
 
-    // A companion's "Talk" chip hides while a prop is prompting: she walks
-    // with Zuzu, so her chip sat on every prop prompt, and E would have
-    // used the prop anyway.
+    // A companion's "Talk" chip hides while a prop or exit is prompting:
+    // she walks with Zuzu, so her chip sat on every prop/door prompt, and E
+    // would have used the prop/exit anyway.
     this.registry.set('propPromptVisible', anyPrompting);
+    this.registry.set('exitPromptVisible', winner?.kind === 'exit');
 
     this._keepNameTagsClear();
   }
@@ -1664,3 +1685,4 @@ export default class LocalSceneBase extends Phaser.Scene {
     saveGame(updated);
   }
 }
+
