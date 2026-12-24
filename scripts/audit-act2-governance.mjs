@@ -233,7 +233,7 @@ function isAncestor(root, ref) {
  * equal to HEAD compares HEAD with itself, so use ACT2_BASELINE instead, or
  * report an empty baseline (full scan) when that commit is unavailable.
  */
-function defaultBase(root) {
+function defaultBase(root, pinned) {
   const none = { base: null, mode: 'none', fullTree: false };
   if (!isGitRepo(root)) return none;
   for (const ref of ['origin/main', 'main']) {
@@ -246,7 +246,7 @@ function defaultBase(root) {
     } catch { continue; }
     if (!base) continue;
     if (base !== head) return { base, mode: 'default (merge-base with origin/main or main)', fullTree: false };
-    if (isAncestor(root, ACT2_BASELINE)) return { base: ACT2_BASELINE, mode: 'pinned Act 2 baseline (merge-base is HEAD)', fullTree: false };
+    if (isAncestor(root, pinned)) return { base: pinned, mode: 'pinned Act 2 baseline (merge-base is HEAD)', fullTree: false };
     return { base: null, mode: 'empty baseline, full scan (merge-base is HEAD)', fullTree: true };
   }
   return none;
@@ -487,7 +487,7 @@ export async function runAudit(options = {}) {
     base = options.base;
     baseMode = 'explicit';
   } else {
-    ({ base, mode: baseMode, fullTree } = defaultBase(root));
+    ({ base, mode: baseMode, fullTree } = defaultBase(root, options.pinnedBaseline ?? ACT2_BASELINE));
   }
 
   const all = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'public')), ...walk(path.join(root, 'docs'))]

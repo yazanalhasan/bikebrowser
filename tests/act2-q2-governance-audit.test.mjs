@@ -11,7 +11,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -20,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
 import { fileURLToPath } from 'node:url';
 
-import { stripComments, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS, ACT2_BASELINE } from '../scripts/audit-act2-governance.mjs';
+import { stripComments, runAudit, APPROVED_ACT2_BIOLOGY_QUESTS, GATED_REGIONS, ACT2_BASELINE } from '../scripts/audit-act2-governance.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SCRIPT = path.join(ROOT, 'scripts', 'audit-act2-governance.mjs');
@@ -107,11 +107,6 @@ test('clean Act 2 fixture passes (exit 0) and comments with governance words are
   assert.equal(code, 0, JSON.stringify(report?.findings));
   assert.equal(report.ok, true);
   assert.deepEqual(report.act2Files, [DATA + 'act2WorldMapData.js']);
-});
-
-test('the real repository passes the audit on this branch', () => {
-  const { code, report } = audit(ROOT);
-  assert.equal(code, 0, JSON.stringify(report?.findings));
 });
 
 test('policy t26u: the 4 approved biology quests are allowed while still "coming later"', () => {
@@ -560,24 +555,17 @@ test('default run on main still scans committed files without act2/spacecraft in
   assert.equal(report.baseMode, 'empty baseline, full scan (merge-base is HEAD)');
 });
 
-test('when merge-base is HEAD and the pinned baseline is in history, changes since it are scanned', () => {
-  // A clone of this repository has ACT2_BASELINE in its history.
-  const dir = mkdtempSync(path.join(tmpdir(), 'act2-q2-audit-'));
-  dirs.push(dir);
-  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: CLEAN_ENV });
-  execFileSync('git', ['clone', '-q', '--shared', '--no-checkout', ROOT, dir], { stdio: 'ignore', env: CLEAN_ENV });
-  git('config', 'user.email', 'audit@example.com');
-  git('config', 'user.name', 'audit');
-  git('config', 'commit.gpgsign', 'false');
-  git('checkout', '-q', '-B', 'main', ACT2_BASELINE);
+test('when merge-base is HEAD and the pinned baseline is in history, changes since it are scanned', async () => {
+  // The fixture's first commit stands in for ACT2_BASELINE, so no clone of this repository is needed.
+  const { dir, git, base } = gitFixture({ extra: { [SCENES + 'OldScene.js']: "export const OLD = 'Visit the temple';\n" } });
+  git('checkout', '-q', 'main');
   put(dir, SCENES + 'GlobalMapScene.js', "export const LINE = 'Visit the temple festival';\n");
   git('add', '-A'); git('commit', '-q', '-m', 'merged');
-  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
-  const { code, report } = audit(dir);
-  assert.equal(report.base, ACT2_BASELINE);
+  const report = await runAudit({ root: dir, pinnedBaseline: base });
+  assert.equal(report.base, base);
   assert.deepEqual(report.addedFiles, [SCENES + 'GlobalMapScene.js']);
   assert.deepEqual([...new Set(report.findings.map((f) => f.file))], [SCENES + 'GlobalMapScene.js']);
-  assert.equal(code, 1);
+  assert.match(ACT2_BASELINE, /^[0-9a-f]{40}$/);
 });
 
 test('the audit is runnable from package.json (deliberately NOT in pre-push: unrelated pushes would trip its term scan)', () => {
@@ -605,3 +593,7 @@ test('hook environment safety: GIT_DIR/GIT_WORK_TREE exported by git hooks never
   assert.equal(refs, '', 'sentinel repo got refs: a scratch git command leaked into it');
   assert.doesNotMatch(cfg, /audit@example\.com|user\.name=audit/, 'sentinel repo config was polluted');
 });
+
+// pre-push runs every tests/**/*.test.mjs, so no test there may audit this repository's tree.
+// Proof: run this file from a sandbox that holds only the files it is about, plus a tree full of
+// violations and no .git. Any read of the surrounding tree would turn a test red.
