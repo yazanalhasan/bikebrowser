@@ -23,6 +23,10 @@
 export const BRIDGE_MESQUITE_BLUEPRINT = {
   id: 'mesquite_bridge_v1',
   name: 'Mesquite Bridge',
+  // What it is built from. The load test reads this: a bridge is only
+  // as good as its material, and the test now measures that rather
+  // than playing the same animation whatever was used.
+  material: 'mesquite_wood',
   // Drag-and-drop placement (ConstructionSystem mode === 'drag'). Player
   // presses on a ghost beam, drags into the wash, drops on any unplaced
   // anchor to lock it in. Esc cancels mid-flight. Other blueprints that

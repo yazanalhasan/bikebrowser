@@ -84,7 +84,7 @@ OUTPUT REQUIREMENTS:
 - Do NOT include scary, manipulative, or off-topic content
 - Do NOT use complex jargon beyond the band level
 
-${stepType === 'quiz' ? `QUIZ NOTE: Do NOT change the correct answer. You may rephrase the question and choice labels, but the first choice must remain correct.` : ''}
+${stepType === 'quiz' ? `QUIZ NOTE: Do NOT change which ANSWER is correct, and do not reorder the choices. You may rephrase the question and the choice labels. Keep the \`correct\` flag on the same answer it is on now - the game shuffles the order itself, and nothing may assume the correct answer is first.` : ''}
 
 JSON SCHEMA:
 {

@@ -1,3 +1,4 @@
+import { toSpeech } from '../game/systems/speech/speechText.js';
 const DEFAULT_SPEECH_OPTIONS = {
   rate: 0.85,
   pitch: 1,
@@ -7,7 +8,9 @@ const DEFAULT_SPEECH_OPTIONS = {
 function speak(text, options = {}) {
   if (typeof window === 'undefined' || !window.speechSynthesis) return false;
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  // Normalised, like every other speech path: this one read
+  // "t superscript 2" and said icon names out loud.
+  const utterance = new SpeechSynthesisUtterance(toSpeech(text));
   Object.assign(utterance, DEFAULT_SPEECH_OPTIONS, options);
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utterance);

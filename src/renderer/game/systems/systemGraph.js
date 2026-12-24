@@ -266,7 +266,7 @@ export function validateGraph(graph) {
             property: prop,
             sourceValue: sourceVal,
             targetValue: targetVal,
-            message: `${prop} mismatch: ${source.properties.label || feed.from} (${sourceVal}) → ${node.properties.label || node.id} (${targetVal})`,
+            message: `${prop} mismatch: ${source.properties.label || feed.from} (${sourceVal}), then ${node.properties.label || node.id} (${targetVal})`,
             explanation: `The ${prop} of ${source.properties.label || feed.from} must match ${node.properties.label || node.id}. Got ${sourceVal} vs ${targetVal}.`,
           });
         }

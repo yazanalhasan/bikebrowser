@@ -136,8 +136,8 @@ export const PLANT_EFFECTS = {
     risk: 'cardiac_stress',
     riskAmount: 0.25,
     duration: 25,
-    description: 'Powerful stimulant — boosts speed but stresses the heart.',
-    lore: 'Used for centuries as a decongestant and energy source. Modern ephedrine comes from this plant.',
+    description: 'A traditional desert tea plant. Its chemistry is not the same as Asian ephedra.',
+    lore: 'North American Mormon tea has been used as a traditional beverage. It is related to Asian ephedra, sometimes called ma huang, which is the plant chemists use to make the medicine ephedrine. Tests of the American plants find little or no ephedrine. Related plants are not always the same medicine.',
   },
 
   yerba_mansa: {

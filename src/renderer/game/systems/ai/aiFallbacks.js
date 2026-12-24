@@ -77,7 +77,7 @@ export function fallbackGameplayHint(payload) {
       if (flora.pharmacology?.hydrating > 0.2) uses.push('hydrating');
       if (flora.pharmacology?.antimicrobial > 0.3) uses.push('antimicrobial');
       if (flora.pharmacology?.nutritive > 0.3) uses.push('nutritious');
-      if (flora.pharmacology?.toxicity > 0.2) uses.push('⚠️ toxic in high doses');
+      if (flora.pharmacology?.toxicity > 0.2) uses.push('toxic in high doses');
       return { hint: `${flora.label}: ${uses.join(', ') || 'forageable'}.`, reason: 'Nearby harvestable plant.', nextAction: 'Press action to forage.', priority: 'low', source: 'fallback' };
     }
   }

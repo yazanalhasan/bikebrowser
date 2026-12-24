@@ -36,7 +36,12 @@ export function getQuestSummary(state) {
     stepHint = 'Almost done!';
   }
 
-  return { title: quest.title, progress, stepHint };
+  // Where to go for it. A step's hint used to surface only as a
+  // toast, after a tap that could not advance; the card said "Need:
+  // Steel Bracket" and nothing about where one is.
+  const where = step?.type === 'use_item' ? (step.hint || null) : null;
+
+  return { title: quest.title, progress, stepHint, where };
 }
 
 /** Build a displayable inventory list. */

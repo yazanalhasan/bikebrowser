@@ -234,9 +234,9 @@ function generateDiscoveryQuest(questId, context, mcpState) {
       { id: 'explain', type: 'dialogue', text: `Zuzu, this is ${biomeNames[biome] || biome} territory! Different plants grow in different conditions. Let's see what we can find.` },
       { id: 'observe', type: 'observe', text: `Explore and find plants in this biome. Look for ${biomePlants.join(', ')}.`, requiredObservation: 'biome_explored', hint: 'Walk around and observe the ecology.' },
       { id: 'quiz', type: 'quiz', text: 'Why do different plants grow in different places?', choices: [
+        { label: 'All plants can grow anywhere', correct: false },
         { label: 'Each species needs specific elevation, moisture, and temperature conditions', correct: true },
         { label: 'Plants are placed randomly by the game', correct: false },
-        { label: 'All plants can grow anywhere', correct: false },
       ]},
       { id: 'complete', type: 'complete', text: `You explored the ${biomeNames[biome] || biome}! Each biome has its own ecology — plants adapted to specific conditions.` },
     ],

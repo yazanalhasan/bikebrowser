@@ -11,6 +11,7 @@
 
 import { getVocabItem, getRegionVocabulary, formatTerm } from '../data/languages.js';
 import {
+import { stripPictographs } from './speech/speechText.js';
   getRegionProgress, getReviewQueue, getTermMastery,
   getVocabularyJournal, getNextTermsToIntroduce,
 } from './languageProgressionSystem.js';
@@ -298,7 +299,9 @@ export function speakTerm(vocab) {
 
   window.speechSynthesis.cancel(); // cancel any current speech
 
-  const utterance = new SpeechSynthesisUtterance(params.text);
+  // Icons only: this reads words in the language being learned, so
+  // the English maths-and-units rules do not belong here.
+  const utterance = new SpeechSynthesisUtterance(stripPictographs(params.text));
   utterance.lang = params.lang;
   utterance.rate = params.rate;
   utterance.pitch = params.pitch;
@@ -329,7 +332,7 @@ export function speakTermSlow(vocab) {
   // Use pronunciation hint which has hyphens for syllable breaks
   const syllables = vocab.pronunciation.split('-').join(' ... ');
 
-  const utterance = new SpeechSynthesisUtterance(syllables);
+  const utterance = new SpeechSynthesisUtterance(stripPictographs(syllables));
   utterance.lang = 'en-US'; // pronunciation hints are in English phonetics
   utterance.rate = 0.5;
 

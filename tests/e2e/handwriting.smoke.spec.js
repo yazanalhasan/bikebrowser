@@ -1,4 +1,4 @@
-import { expect, test } from 'playwright/test';
+import { expect, test } from '../quietTest.js';
 
 async function drawPracticeLetter(page) {
   const canvas = page.locator('canvas.bb-handwriting-canvas').first();

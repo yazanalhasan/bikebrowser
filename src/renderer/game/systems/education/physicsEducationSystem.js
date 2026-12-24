@@ -12,6 +12,7 @@
  */
 
 import { pickFallbackQuestion } from './quizQuestionGenerator.js';
+import { orderFor } from '../quiz/quizOrder.js';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -162,7 +163,10 @@ export default class PhysicsEducationSystem {
       topic: bankQuestion.topic,
       difficulty: bankQuestion.tier,
       question: bankQuestion.question,
-      choices: bankQuestion.choices,
+      // Shuffled once, here, and kept on the active question - the
+      // UI renders this array and answerQuestion indexes this array,
+      // so a correct answer in any position scores correct.
+      choices: orderFor(bankQuestion.id || null, bankQuestion.choices),
       explanation: bankQuestion.explanation,
       concept: bankQuestion.concept,
       standard: bankQuestion.standard,
@@ -199,7 +203,7 @@ export default class PhysicsEducationSystem {
           topic: result.topic,
           difficulty: result.tier || tier,
           question: result.question,
-          choices: result.choices,
+          choices: orderFor(result.id || null, result.choices),
           explanation: result.explanation,
           concept: result.concept,
           standard: result.standard || '',

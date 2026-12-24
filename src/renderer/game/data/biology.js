@@ -169,7 +169,7 @@ export const GENES = {
       function: 'produces_cellulose',
     },
     description: 'Encodes the enzyme that builds cellulose fibers. When expressed in bacteria, produces strong structural material for separators.',
-    engineeringUse: 'Produces cellulose fiber → battery separator material',
+    engineeringUse: 'Produces cellulose fiber, then battery separator material',
   },
   stress_tolerance: {
     id: 'stress_tolerance',
@@ -516,7 +516,7 @@ export const MOLECULAR_TYPES = {
     degradation_rate: 0.005,     // slow degradation
     storage_requirement: 'cold', // -20°C
     description: 'Deoxyribonucleic acid — stores genetic instructions. The blueprint for all proteins.',
-    explanation: 'DNA is a double-stranded molecule that stores the code for building proteins. Each gene is a section of DNA that encodes one protein. DNA → RNA → Protein is the central dogma of biology.',
+    explanation: 'DNA is a double-stranded molecule that stores the code for building proteins. Each gene is a section of DNA that encodes one protein. DNA, then RNA, then Protein is the central dogma of biology.',
   },
   RNA: {
     id: 'RNA',

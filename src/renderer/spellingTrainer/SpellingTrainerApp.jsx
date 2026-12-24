@@ -50,6 +50,7 @@ import {
   setProfileSyncKey as saveProfileSyncKey
 } from "../services/profileSyncClient.js";
 import "./styles.css";
+import { stripPictographs } from "../game/systems/speech/speechText.js";
 
 const letterReward = 0.02;
 const wordReward = 0.5;
@@ -916,7 +917,9 @@ export default function SpellingTrainerApp() {
   }
 
   function buildUtterance(text, options = {}) {
-    const utterance = new SpeechSynthesisUtterance(text);
+    // Icons only. This app spells words out letter by letter, so the
+    // maths-and-units rules would turn the letter "g" into "grams".
+    const utterance = new SpeechSynthesisUtterance(stripPictographs(text));
     utterance.lang = "en-US";
     utterance.voice = getPreferredVoice();
     utterance.rate = 0.78;

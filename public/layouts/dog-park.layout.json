@@ -99,9 +99,11 @@
       { "x": 500, "y": 350 },
       { "x": 200, "y": 450 }
     ],
-    "plant_ephedra": { "x": 100, "y": 300, "radius": 55 },
-    "plant_yerba_mansa": { "x": 500, "y": 250, "radius": 50 },
-    "plant_creosote": { "x": 750, "y": 400, "radius": 55 },
+    "plants": [
+      { "species": "ephedra", "label": "Ephedra (Mormon Tea)", "x": 100, "y": 300, "radius": 55 },
+      { "species": "yerba_mansa", "label": "Yerba Mansa", "x": 500, "y": 250, "radius": 50 },
+      { "species": "creosote", "label": "Creosote Bush", "x": 750, "y": 400, "radius": 55 }
+    ],
     "interact_water_bowl": { "x": 450, "y": 350, "radius": 50 },
     "interact_tennis_ball": { "x": 600, "y": 250, "radius": 50 },
     "interact_lost_collar": { "x": 180, "y": 340, "radius": 50 },

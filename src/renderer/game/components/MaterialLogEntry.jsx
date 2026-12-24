@@ -60,7 +60,7 @@ export default function MaterialLogEntry({ data }) {
           className="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 hover:bg-blue-200"
           aria-label="Copy measurements"
         >
-          {copied ? '✓ Copied' : '📋 Copy'}
+          {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
       {enriched.length === 0 ? (

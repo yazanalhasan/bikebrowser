@@ -150,7 +150,7 @@ const ITEMS = {
   ephedra_stems: {
     id: 'ephedra_stems',
     name: 'Ephedra Stems',
-    description: 'Dried stems for Mormon Tea. Powerful stimulant — use carefully!',
+    description: 'Dried stems for Mormon tea. A traditional desert tea plant, not a source of the medicine ephedrine.',
     icon: '🪵',
     category: 'foraged',
     stackable: true,
@@ -242,7 +242,7 @@ const ITEMS = {
   stimulant_tea: {
     id: 'stimulant_tea',
     name: 'Mormon Tea',
-    description: 'Brewed ephedra stems — boosts speed but watch your heart!',
+    description: 'A mild refreshing Mormon tea brewed from North American ephedra. It gives a small speed boost. It is not the medicine ephedrine, which comes from a related Asian plant.',
     icon: '🍵',
     category: 'crafted',
     stackable: true,
@@ -502,5 +502,21 @@ const ITEMS = {
     description: 'A scrap steel bracket from the garage — heavy but strong.',
   },
 };
+
+/**
+ * The name to show a child, never the id.
+ *
+ * Toasts and quest messages were printing raw ids ("You need to find:
+ * surface_copper"). `workbenchRecipes.js` had its own private copy of this;
+ * it imports this one now.
+ *
+ * @param {string} itemId
+ * @param {{ icon?: boolean }} [options] prefix the item's icon
+ */
+export function itemName(itemId, options = {}) {
+  const item = ITEMS[itemId];
+  const name = item?.name || String(itemId || '').replace(/_/g, ' ');
+  return options.icon && item?.icon ? `${item.icon} ${name}` : name;
+}
 
 export default ITEMS;

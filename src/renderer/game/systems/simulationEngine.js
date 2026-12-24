@@ -437,7 +437,7 @@ function runPlantBatterySimulation(graph, errors, warnings, metrics, context) {
     warnings.push({
       code: 'low_conductivity',
       message: `Low electrolyte conductivity (${Math.round(conductivity * 100)}%)`,
-      explanation: 'Low conductivity means ions move slowly → less power to the motor. Refine your electrolyte to improve it. Dissolving potassium from ash gives the best results.',
+      explanation: 'Low conductivity means ions move slowly, then less power to the motor. Refine your electrolyte to improve it. Dissolving potassium from ash gives the best results.',
       severity: 'warning',
     });
   }
@@ -532,7 +532,7 @@ function runBioProductionSimulation(graph, errors, warnings, metrics, context) {
     errors.push({
       code: 'no_organism',
       message: 'No engineered organism provided',
-      explanation: 'Create an engineered organism first: collect sample → extract DNA → insert genes → create organism in a host (bacteria, yeast, or insect cells).',
+      explanation: 'Create an engineered organism first: collect sample, then extract DNA, then insert genes, then create organism in a host (bacteria, yeast, or insect cells).',
       severity: 'error',
     });
     return;

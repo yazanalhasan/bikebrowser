@@ -44,9 +44,9 @@ const arizonaCognitiveQuests = {
     reward: { xp: 8, zuzubucks: 6 },
     evaluation: { correctOptionId: 'morning_long_shadow' },
     options: [
+      { id: 'afternoon_hot_glare', label: 'Bright heat glare', correct: false },
       { id: 'morning_long_shadow', label: 'Long cool shadow', correct: true },
       { id: 'noon_shimmer', label: 'Short shadow shimmer', correct: false },
-      { id: 'afternoon_hot_glare', label: 'Bright heat glare', correct: false },
     ],
     feedback: {
       correct: 'Right. Long shadows mean lower sun angle and cooler pavement.',
@@ -69,9 +69,9 @@ const arizonaCognitiveQuests = {
     reward: { xp: 9, zuzubucks: 8 },
     evaluation: { correctOptionId: 'shaded_container' },
     options: [
+      { id: 'cactus_extraction', label: 'Cactus extraction', correct: false },
       { id: 'open_container', label: 'Open container', correct: false },
       { id: 'shaded_container', label: 'Shaded container', correct: true },
-      { id: 'cactus_extraction', label: 'Cactus extraction', correct: false },
     ],
     feedback: {
       correct: 'Best choice. Shade slows evaporation and keeps the water safer.',
@@ -94,12 +94,12 @@ const arizonaCognitiveQuests = {
     reward: { xp: 6, zuzubucks: 5 },
     evaluation: { correctSet: ['tire_lever', 'patch_kit', 'basic_pump'] },
     options: [
-      { id: 'tire_lever', label: 'Tire lever', correct: true },
-      { id: 'patch_kit', label: 'Patch kit', correct: true },
-      { id: 'basic_pump', label: 'Pump', correct: true },
       { id: 'chain_lube', label: 'Chain lube', correct: false },
       { id: 'bell', label: 'Bell', correct: false },
       { id: 'paint', label: 'Paint', correct: false },
+      { id: 'tire_lever', label: 'Tire lever', correct: true },
+      { id: 'patch_kit', label: 'Patch kit', correct: true },
+      { id: 'basic_pump', label: 'Pump', correct: true },
     ],
     feedback: {
       correct: 'Efficient kit. Remove, patch, inflate.',
@@ -122,9 +122,9 @@ const arizonaCognitiveQuests = {
     reward: { xp: 7, zuzubucks: 7 },
     evaluation: { correctOptionId: 'triangulated_bridge' },
     options: [
+      { id: 'one_sided_support', label: 'One-sided support', correct: false },
       { id: 'triangulated_bridge', label: 'Triangulated beams', correct: true },
       { id: 'flat_unbraced', label: 'Flat unbraced beams', correct: false },
-      { id: 'one_sided_support', label: 'One-sided support', correct: false },
     ],
     feedback: {
       correct: 'Strong choice. Triangles help loads travel into the supports.',
@@ -147,9 +147,9 @@ const arizonaCognitiveQuests = {
     reward: { xp: 10, zuzubucks: 10 },
     evaluation: { correctOptionId: 'north_by_shadow' },
     options: [
-      { id: 'north_by_shadow', label: 'Use shadow line north', correct: true },
       { id: 'toward_high_sun', label: 'Ride toward high sun', correct: false },
       { id: 'follow_short_shadow', label: 'Follow shortest shadow', correct: false },
+      { id: 'north_by_shadow', label: 'Use shadow line north', correct: true },
     ],
     feedback: {
       correct: 'Nice reasoning. Shadows can become a compass when the map is gone.',
@@ -197,9 +197,9 @@ const arizonaCognitiveQuests = {
     reward: { xp: 6, zuzubucks: 5 },
     evaluation: { correctOptionId: 'manual_small_electric_large' },
     options: [
+      { id: 'manual_all', label: 'Use manual tools for everything', correct: false },
       { id: 'manual_small_electric_large', label: 'Manual small tasks, electric hard task', correct: true },
       { id: 'electric_all_first', label: 'Use battery on everything first', correct: false },
-      { id: 'manual_all', label: 'Use manual tools for everything', correct: false },
     ],
     feedback: {
       correct: 'Efficient plan. Save limited battery for the job where it matters most.',
@@ -222,9 +222,9 @@ const arizonaCognitiveQuests = {
     reward: { xp: 6, zuzubucks: 5 },
     evaluation: { correctOptionId: 'spaced_shaded' },
     options: [
-      { id: 'spaced_shaded', label: 'Spaced with shade', correct: true },
       { id: 'crowded_sun', label: 'Crowded full sun', correct: false },
       { id: 'open_wet_soil', label: 'Open wet soil', correct: false },
+      { id: 'spaced_shaded', label: 'Spaced with shade', correct: true },
     ],
     feedback: {
       correct: 'Right. Shade and spacing reduce stress in the desert.',
