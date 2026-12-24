@@ -46,7 +46,7 @@ import { clearDialogueCache } from './services/npcAiClient.js';
 import { setBusy, recordQuestionDismissed } from './systems/gameplayArbiter.js';
 import { runRuntimeAudit } from './systems/runtimeAudit.js';
 import { gameplayReportsEnabled } from './utils/gameplayReports.js';
-import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWithInventory } from './systems/questSystem.js';
+import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWithInventory, syncForageStepWithInventoryDetailed } from './systems/questSystem.js';
 
 import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
 import { resolveInGameBackAction } from './systems/backNavigation.js';
@@ -375,6 +375,7 @@ export default function GameContainer() {
 
   // AI notification toasts
   const [aiToasts, setAiToasts] = useState([]);
+  const [heatHud, setHeatHud] = useState(null);
 
   // Crafting panel
   const [showCrafting, setShowCrafting] = useState(false);
@@ -868,6 +869,11 @@ export default function GameContainer() {
 
     // Listen for physics education data
     bridgeRegistry('physicsHUD', (_p, v) => setPhysicsHUD(v));
+    bridgeRegistry('heatHud', (_p, v) => setHeatHud(v || null));
+    // QA Round 2 NICE 1: if the scene already published heat state before
+    // this listener attached, show the pill now instead of waiting for the
+    // next heat/water change.
+    setHeatHud(game.registry.get('heatHud') || null);
     bridgeRegistry('physicsQuestion', (_p, v) => {
       if (v) {
         setPhysicsQuestion(v);
@@ -1117,10 +1123,18 @@ export default function GameContainer() {
     if (dialog?.questOffer) {
       if (choiceIndex === 0) {
         const before = game.registry?.get?.('gameState') || {};
-        const after = syncForageStepWithInventory(
+        const { state: after, autoCompleted } = syncForageStepWithInventoryDetailed(
           acceptQuestOffer(before, dialog.questOffer.questId, startQuest),
         );
         game.registry.set('gameState', after);
+        if (autoCompleted.length > 0) {
+          const names = autoCompleted.map((e) => ITEMS[e.itemId]?.name || e.itemId.replace(/_/g, ' ')).join(', ');
+          game.registry.set('mcpAlert', {
+            id: `already_have_${autoCompleted[0].itemId}`,
+            message: `Already have ${names}! Moving to the next step.`,
+            severity: 'info',
+          });
+        }
         saveGame(after);
         audio?.playSfx?.('ui_quest_accept');
         const first = getCurrentStep(after);
@@ -2083,11 +2097,19 @@ export default function GameContainer() {
             const game = gameRef.current;
             if (!game || !questId) return;
             const before = game.registry?.get?.('gameState') || gameState;
-            const after = syncForageStepWithInventory(
+            const { state: after, autoCompleted } = syncForageStepWithInventoryDetailed(
               acceptQuestOffer(before, questId, startQuest),
             );
             if (!after || after === before) return;
             game.registry.set('gameState', after);
+            if (autoCompleted.length > 0) {
+              const names = autoCompleted.map((e) => ITEMS[e.itemId]?.name || e.itemId.replace(/_/g, ' ')).join(', ');
+              game.registry.set('mcpAlert', {
+                id: `already_have_${autoCompleted[0].itemId}`,
+                message: `Already have ${names}! Moving to the next step.`,
+                severity: 'info',
+              });
+            }
             saveGame(after);
             audio?.playSfx?.('ui_quest_accept');
             setShowQuestBoard(false);
@@ -2452,6 +2474,27 @@ export default function GameContainer() {
                          text-gray-500 hover:text-gray-700 hover:bg-gray-100"
             >Skip this one</button>
           </div>
+        </div>
+      )}
+
+      {/* ---- Visible Heat & Hydration Cue (outdoor heat / low water) ----
+          Bottom-centre at every size. On phones it sits above the d-pad
+          (bottom 11.5rem): the top-left corner is taken by the Act 1 card /
+          Goals chip, and the band under the HUD stack is where phone toasts
+          land (top 12.5rem), so neither can hold it without overlap (QA
+          Round 2 MUST). */}
+      {phase === 'playing' && !dialog && !anyPanelOpen && !overlayOpen && !sceneOwnsHud
+        && heatHud && (heatHud.warning || heatHud.hydration < 0.5) && (
+        <div
+          data-testid="heat-hydration-pill"
+          role="status"
+          aria-live="polite"
+          data-heat-pill-slot="bottom-center"
+          className="absolute bottom-[11.5rem] sm:bottom-3 left-1/2 -translate-x-1/2 z-15 pointer-events-none
+                     rounded-full bg-amber-950/90 text-amber-100 border border-amber-400/80
+                     px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold shadow-md whitespace-nowrap max-w-[calc(100vw-1rem)]"
+        >
+          {heatHud.warning ? 'Heat: High' : 'Water Low'} | Water {heatHud.waterPct ?? Math.round((heatHud.hydration ?? 0.8) * 100)}% - Shade or Pack
         </div>
       )}
 
@@ -2887,7 +2930,7 @@ function Act1Checklist({ state }) {
     return (
       <div className="bg-emerald-50 rounded-lg px-3 py-2 shadow text-xs pointer-events-auto" data-testid="act1-complete">
         <div className="font-bold text-emerald-800">Wider map is open</div>
-        <div className="text-emerald-700">Check the world map for the road beyond the desert.</div>
+        <div className="text-emerald-700">Check the world map for the road beyond the desert (use the Bike GPS post on Home Street).</div>
       </div>
     );
   }

@@ -243,6 +243,7 @@ const LOCKED_SLOTS = [
     id: 'locked_ebike',
     title: 'Final Ride: Build an E-Bike',
     hint: 'Finish Biology Meets Engineering to complete Zuzu\'s first big adventure.',
+    unlockedHint: 'Unlocked — ready for the final e-bike build!',
     icon: '⚡',
     unlockQuest: CAPSTONE_QUEST_ID,
   },
@@ -250,6 +251,7 @@ const LOCKED_SLOTS = [
     id: 'locked_factory',
     title: 'Friend Factories',
     hint: 'Reach 40 reputation to unlock...',
+    unlockedHint: 'Unlocked at 40+ reputation — ready to explore!',
     icon: '🏭',
     unlockCondition: 'reputation >= 40',
   },
@@ -369,6 +371,7 @@ export function getQuestBoard(state) {
 
     return {
       ...slot,
+      hint: unlocked && slot.unlockedHint ? slot.unlockedHint : slot.hint,
       status: unlocked ? 'unlocked' : 'locked',
     };
   });

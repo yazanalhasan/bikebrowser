@@ -31,7 +31,8 @@ import {
 import { SCENE_MAP, getSpawn } from '../systems/sceneRegistry.js';
 import MCPSystem from '../systems/MCPSystem.js';
 import { spawnObstacles } from '../systems/obstacleSystem.js';
-import { advanceQuest, getCurrentStep, syncForageStepWithInventory } from '../systems/questSystem.js';
+import { advanceQuest, getCurrentStep, syncForageStepWithInventory, syncForageStepWithInventoryDetailed } from '../systems/questSystem.js';
+import ITEMS from '../data/items.js';
 import { pickNearestInteractTarget } from '../systems/interactPriority.js';
 import { interpolateStepText } from '../systems/questTemplating.js';
 import {
@@ -221,7 +222,16 @@ export default class LocalSceneBase extends Phaser.Scene {
     this._quizAttempts = null;
 
     const zuzubucksBefore = state?.zuzubucks || 0;
-    state = syncForageStepWithInventory(result.state);
+    const syncRes = syncForageStepWithInventoryDetailed(result.state);
+    state = syncRes.state;
+    if (syncRes.autoCompleted.length > 0) {
+      const names = syncRes.autoCompleted.map((e) => ITEMS[e.itemId]?.name || e.itemId.replace(/_/g, ' ')).join(', ');
+      this.registry.set('mcpAlert', {
+        id: `already_have_${syncRes.autoCompleted[0].itemId}`,
+        message: `Already have ${names}! Moving to the next step.`,
+        severity: 'info',
+      });
+    }
     const zuzubucksGained = (state?.zuzubucks || 0) - zuzubucksBefore;
 
     // Writing gameState runs every `changedata-gameState` listener
@@ -674,9 +684,23 @@ export default class LocalSceneBase extends Phaser.Scene {
     // frame-old answer and flicker.
     this._updateInteractablePrompts();
 
-    // Walk companions along behind the player
+    // Walk companions along behind the player, keeping clear of interactables & exits
+    const avoidHotspots = [];
+    for (const prop of this._interactables || []) {
+      if (typeof prop?.x === 'number' && typeof prop?.y === 'number') {
+        avoidHotspots.push({ x: prop.x, y: prop.y, radius: Math.min(82, Math.max(58, (prop.radius || 65) * 0.85)) });
+      }
+    }
+    for (const exit of this._exits || []) {
+      if (typeof exit?.x === 'number' && typeof exit?.y === 'number') {
+        avoidHotspots.push({ x: exit.x, y: exit.y, radius: 64 });
+      }
+    }
+    if (this.layout?.street_sign && typeof this.layout.street_sign.x === 'number') {
+      avoidHotspots.push({ x: this.layout.street_sign.x, y: this.layout.street_sign.y + 30, radius: 68 });
+    }
     for (const companion of this._companions || []) {
-      companion.update(this.player.sprite, this.game.loop.delta);
+      companion.update(this.player.sprite, this.game.loop.delta, avoidHotspots);
     }
 
     const liveState = this.registry.get('gameState');
@@ -1423,10 +1447,13 @@ export default class LocalSceneBase extends Phaser.Scene {
     const step = getCurrentStep(state);
     if (step?.type === 'observe' && step.requiredObservation) {
       return this._interactables
-        .filter((prop) =>
-          prop.metadata?.questObservation === step.requiredObservation
-          && prop._distanceToPlayer < prop.radius + 80,
-        )
+        .filter((prop) => {
+          const matchesSingle = prop.metadata?.questObservation === step.requiredObservation;
+          const matchesList = Array.isArray(prop.metadata?.questObservations)
+            && prop.metadata.questObservations.includes(step.requiredObservation);
+          return (matchesSingle || matchesList)
+            && prop._distanceToPlayer < prop.radius + 80;
+        })
         .sort((a, b) => a._distanceToPlayer - b._distanceToPlayer)[0] || null;
     }
 
@@ -1495,6 +1522,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     // would have used the prop/exit anyway.
     this.registry.set('propPromptVisible', anyPrompting);
     this.registry.set('exitPromptVisible', winner?.kind === 'exit');
+    this.registry.set('worldTargetNearby', Boolean(winner && winner.kind !== 'companion'));
 
     this._keepNameTagsClear();
   }
@@ -1511,7 +1539,7 @@ export default class LocalSceneBase extends Phaser.Scene {
    */
   _keepNameTagsClear() {
     const now = this.time.now;
-    if (now - (this._lastTagClearanceCheck || 0) < 120) return;
+    if (now - (this._lastTagClearanceCheck || 0) < 50) return;
     this._lastTagClearanceCheck = now;
 
     // Zuzu's tag yields first, then the companions': two tags that land on

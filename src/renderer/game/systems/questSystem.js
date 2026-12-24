@@ -328,16 +328,49 @@ function finishQuest(state, quest) {
  * in the player's inventory so the HUD tracker never lags behind pickups or
  * asks for items the child already collected.
  */
-export function syncForageStepWithInventory(state) {
+export function syncForageStepWithInventoryDetailed(state) {
   let next = state;
+  const autoCompleted = [];
   for (let i = 0; i < 6; i++) {
     const step = getCurrentStep(next);
     if (!step || step.type !== 'forage' || !step.requiredItem) break;
     if (!hasItem(next.inventory, step.requiredItem)) break;
     const res = advanceQuest(next);
     if (!res.ok) break;
+    autoCompleted.push({ stepId: step.id, itemId: step.requiredItem });
     next = res.state;
   }
-  return next;
+  return { state: next, autoCompleted };
+}
+
+export function syncForageStepWithInventory(state) {
+  return syncForageStepWithInventoryDetailed(state).state;
+}
+
+/**
+ * Mint copper_ore_sample when the player mines surface_copper or deep_copper
+ * during bridge_collapse step collect_copper, AND immediately sync the forage
+ * step so the HUD advances 6/17 -> 7/17 right away (never staying stuck at 6/17
+ * or jumping 6/17 -> 8/17 on a later pickup). Also self-heals saves already
+ * holding copper_ore_sample while stuck on collect_copper.
+ */
+export function mintCopperOreSampleAndSync(state) {
+  const aq = state?.activeQuest;
+  if (aq?.id !== 'bridge_collapse') return { state, minted: false };
+  const step = getCurrentStep(state);
+  if (step?.id !== 'collect_copper') return { state, minted: false };
+
+  const inv = state.inventory || [];
+  const hasCanonical = inv.includes('copper_ore_sample');
+  const hasMineCopper = inv.some((id) => id === 'surface_copper' || id === 'deep_copper');
+
+  if (!hasCanonical && !hasMineCopper) return { state, minted: false };
+
+  const minted = !hasCanonical;
+  const withSample = minted
+    ? { ...state, inventory: [...inv, 'copper_ore_sample'] }
+    : state;
+  const synced = syncForageStepWithInventory(withSample);
+  return { state: synced, minted };
 }
 

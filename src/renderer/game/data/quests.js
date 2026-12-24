@@ -972,7 +972,7 @@ const QUESTS = {
         text:
           'Find ephedra, also called Mormon tea. Notice how a related plant can be a different medicine.',
         requiredItem: 'ephedra_stems',
-        hint: 'Ephedra is rare. Look in dry, elevated areas.',
+        hint: 'Ephedra is rare. Check Desert Edge (south of Home Street) or Dog Park.',
       },
       {
         id: 'learn_dose',
