@@ -14,6 +14,7 @@ Act 1 palette (64 colours taken from the Act 1 props) with the 1-px #2a1a14 outl
 ComfyUI must be running pinned to GPU1 (CUDA_VISIBLE_DEVICES=1).
 """
 import argparse
+import math
 import hashlib
 import io
 import json
@@ -61,11 +62,12 @@ SPECS = {
                 'plain black tyres, bright rim highlights, bright purple wheel spokes, brown saddle and '
                 'grips, no motor, no battery, no cables')),
     'ebike_complete_side': dict(
-        init='props/zuzu_bike.png', purple=True, zoom=12, canvas=(1600, 1408), max_px=192, collage='hero',
-        prompt=('a kid-size olive green electric bicycle, side view facing right, black tyres with '
-                'tread, purple wheel spokes, a large dark hub motor in the rear wheel, a blue-grey '
-                'battery pack on the down tube, a small silver controller box, a small display on '
-                'the handlebar, thin cables, brown saddle, bright purple wheel spokes')),
+        init='props/zuzu_bike.png', purple=True, zoom=12, canvas=(1600, 1408), max_px=192, collage=os.environ.get('EBIKE_COLLAGE') or None,
+        prompt=(os.environ.get('EBIKE_HERO_PROMPT') or ('a kid-size olive green electric bicycle, side view facing right, black tyres with '
+                'tread and orange rims, many thin bright purple wheel spokes, a round dark steel hub motor '
+                'drum at the centre of the rear wheel with the purple spokes running into it, a blue-grey '
+                'battery pack strapped to the down tube, a small silver controller box on the frame, a small '
+                'dark display screen on the handlebar, thin cables, brown saddle and grips'))),
     'ebike_motor_hub': dict(
         init='@init_hub.png', zoom=8, canvas=(1024, 1024), max_px=64, collage=None,
         prompt=('a bicycle hub motor, round charcoal steel drum with a copper wire winding ring and a '
@@ -86,6 +88,9 @@ SPECS = {
 }
 
 
+ZUZU_PURPLES = [(119, 9, 130), (115, 2, 140), (102, 5, 118), (140, 16, 170), (88, 4, 104), (57, 0, 52)]
+
+
 def palette(n=160):
     tiles = []
     for f in PALETTE_FILES:
@@ -101,7 +106,7 @@ def palette(n=160):
     img = Image.fromarray(pad.reshape(side, side, 3), 'RGB').quantize(colors=n, method=Image.MEDIANCUT,
                                                                         dither=Image.NONE)
     pal = np.array(img.getpalette()[:n * 3]).reshape(-1, 3).astype(int)
-    return pal
+    return np.vstack([pal, np.array(ZUZU_PURPLES)])
 
 
 def fix_wheels(rgb, alpha):
@@ -157,6 +162,63 @@ def despill(rgb, alpha):
     return out
 
 
+def smooth(rgb, alpha, passes=1):
+    """Majority-colour filter: a pixel takes the commonest colour of its 3x3 neighbourhood when that colour
+    covers at least 4 of the 9 (removes SDXL speckle, keeps edges and 1-px lines of 3+ neighbours)."""
+    out = rgb.copy()
+    h, w = alpha.shape
+    for _ in range(passes):
+        src = out.copy()
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                if not alpha[y, x]:
+                    continue
+                blk = src[y - 1:y + 2, x - 1:x + 2].reshape(-1, 3)
+                m = alpha[y - 1:y + 2, x - 1:x + 2].reshape(-1)
+                cols, counts = np.unique(blk[m], axis=0, return_counts=True)
+                k = counts.argmax()
+                if counts[k] >= 4 and tuple(cols[k]) != tuple(src[y, x]):
+                    out[y, x] = cols[k]
+    return out
+
+
+def boost_purple(pre, snapped, solid):
+    """Zuzu's spokes: pixels that were purple before the palette snap become the vivid Act 1 spoke purple, lit ones lighter."""
+    r, g, b = (pre[..., i].astype(int) for i in range(3))
+    pm = solid & ((b - g) > 22) & ((r - g) > 10) & (r < 210)
+    out = snapped.copy()
+    lum = (r + g + b) / 3.0
+    # spokes only well inside the silhouette (>= 4 px from the outer edge); purple on the edge ring is key spill -> warm dark
+    inside = ndi.binary_erosion(ndi.binary_fill_holes(solid), np.ones((3, 3), bool), iterations=4)
+    spill = pm & ~inside
+    out[spill, 0] = np.clip(lum[spill] * 1.15, 0, 255).astype(np.uint8)
+    out[spill, 1] = np.clip(lum[spill] * 0.85, 0, 255).astype(np.uint8)
+    out[spill, 2] = np.clip(lum[spill] * 0.7, 0, 255).astype(np.uint8)
+    pm = pm & inside
+    # spokes are thin: a purple pixel with 5+ purple neighbours is a blob (paint-splash on the fork), not a spoke
+    cnt = ndi.convolve(pm.astype(int), np.ones((3, 3), int), mode='constant') - pm.astype(int)
+    blob = pm & (cnt >= 6)
+    out[blob, 0] = np.clip(lum[blob] * 1.1, 0, 255).astype(np.uint8)
+    out[blob, 1] = np.clip(lum[blob] * 0.9, 0, 255).astype(np.uint8)
+    out[blob, 2] = np.clip(lum[blob] * 0.8, 0, 255).astype(np.uint8)
+    pm = pm & ~blob
+    if os.environ.get('EBIKE_BOOST') == '2':
+        # thin dark lines inside a filled wheel disc (the rim ring closed and filled) are spokes too
+        sr, sg, sb = (snapped[..., i].astype(int) for i in range(3))
+        orange = solid & (sr > 150) & (sg > 70) & (sg < 160) & (sb < 100) & (sr - sb > 70)
+        ring = ndi.binary_dilation(orange, np.ones((3, 3), bool), iterations=2)
+        disc = ndi.binary_fill_holes(ndi.binary_closing(ring, np.ones((9, 9), bool), iterations=2))
+        disc = ndi.binary_erosion(disc, np.ones((3, 3), bool), iterations=3) & inside
+        vd = (lum < 80) & solid
+        thick = ndi.binary_dilation(ndi.binary_erosion(vd, np.ones((3, 3), bool)), np.ones((3, 3), bool))
+        extra = vd & ~thick & disc & ~pm
+        out[extra & (lum >= 40)] = (122, 10, 150)
+        out[extra & (lum < 40)] = (96, 6, 118)
+    out[pm & (lum >= 105)] = (150, 30, 185)
+    out[pm & (lum < 105)] = (122, 10, 150)
+    return out
+
+
 def snap(rgb, pal):
     flat = rgb.reshape(-1, 3).astype(int)
     d = ((flat[:, None, :] - pal[None, :, :]) ** 2).sum(axis=2)
@@ -184,8 +246,63 @@ def plain_battery(canvas, cx, cy):
     canvas.alpha_composite(b, (int(cx - b.width / 2), int(cy - b.height / 2)))
 
 
+def hero2_init(stage):
+    """Whole-bike init: a generated Act 1-style bike (EBIKE_BASE_RAW, a 1600x1408 raw on grey) with the e-bike
+    parts drawn in at the right places, to be re-drawn together by img2img into ONE object."""
+    base = Image.open(os.environ['EBIKE_BASE_RAW']).convert('RGBA')
+    a = np.array(base.convert('RGB')).astype(int)
+    border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    bg = np.median(border, axis=0)
+    mask = np.abs(a - bg).sum(axis=2) > 90
+    mask = ndi.binary_opening(mask, np.ones((3, 3), bool))
+    lab, n = ndi.label(mask)
+    big = 1 + int(np.argmax(ndi.sum(mask, lab, range(1, n + 1))))
+    ys, xs = np.where(lab == big)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    w, h = x1 - x0, y1 - y0
+    sa = np.array(base).astype(int)
+    orange = (sa[..., 0] > 150) & (sa[..., 1] > 70) & (sa[..., 1] < 160) & (sa[..., 2] < 100) & (sa[..., 0] - sa[..., 2] > 70) & (lab == big)
+    ol, on = ndi.label(ndi.binary_dilation(orange, np.ones((3, 3), bool), iterations=6))
+    comps = []
+    for i in range(1, on + 1):
+        oy_, ox_ = np.where((ol == i) & orange)
+        if len(ox_) > 1500:
+            comps.append((ox_.mean(), oy_.mean(), oy_.max() - oy_.min()))
+    left = orange & (np.arange(orange.shape[1])[None, :] < x0 + 0.45 * w) & (np.arange(orange.shape[0])[:, None] > y0 + 0.45 * h)
+    ly, lx = np.where(left)
+    rear = ((lx.min() + lx.max()) / 2.0, (ly.min() + ly.max()) / 2.0, ly.max() - ly.min())
+    if os.environ.get('EBIKE_HUB'):
+        rear = tuple(float(v) for v in os.environ['EBIKE_HUB'].split(','))
+        rear = (rear[0], rear[1], rear[2] / 0.30)
+    bx, by, bang = [float(v) for v in os.environ.get('EBIKE_BATT', '0.55,0.54,-49').split(',')]
+    canvas = base.copy()
+    ebike = OUT_DIR
+    pack = Image.open(os.path.join(ebike, 'ebike_battery_pack.png')).convert('RGBA')
+    pack = pack.crop(pack.getbbox()).transpose(Image.FLIP_LEFT_RIGHT)
+    L = int(w * 0.21)
+    pack = pack.resize((L, max(8, int(L * pack.height / pack.width))), Image.NEAREST)
+    pack = pack.rotate(float(os.environ.get('EBIKE_ROT', '58')), expand=True, resample=Image.NEAREST)
+    cx, cy = x0 + bx * w, y0 + by * h
+    canvas.alpha_composite(pack, (int(cx - pack.width / 2), int(cy - pack.height / 2)))
+    for off in (-0.36, 0.36):   # two steel clamp straps across the pack
+        sx = cx + off * L * math.cos(math.radians(-bang)) * 0.5
+        sy = cy + off * L * math.sin(math.radians(-bang)) * 0.5
+        strap = Image.new('RGBA', (14, int(L * 0.42)), (150, 156, 166, 255)).rotate(-bang + 90 - 90 + 0, expand=True, resample=Image.NEAREST)
+        canvas.alpha_composite(strap, (int(sx - strap.width / 2), int(sy - strap.height / 2)))
+    paste_fit(canvas, os.path.join(INITS, 'init_hub_bare.png'), rear[0], rear[1], rear[2] * 0.30)
+    ctrl = [float(v) for v in os.environ.get('EBIKE_CTRL', '0.37,0.40').split(',')]
+    paste_fit(canvas, os.path.join(INITS, 'init_controller.png'), x0 + ctrl[0] * w, y0 + ctrl[1] * h, h * 0.105)
+    disp = [float(v) for v in os.environ.get('EBIKE_DISP', '0.745,0.085').split(',')]
+    paste_fit(canvas, os.path.join(INITS, 'init_display.png'), x0 + disp[0] * w, y0 + disp[1] * h, h * 0.085)
+    path = os.path.join(stage, 'ebike_complete_side_init.png')
+    canvas.convert('RGB').save(path)
+    return path
+
+
 def build_init(key, stage):
     s = SPECS[key]
+    if s['collage'] == 'hero2':
+        return hero2_init(stage)
     sprite = Image.open(os.path.join(INITS, s['init'][1:]) if s['init'].startswith('@') else os.path.join(A1, s['init'])).convert('RGBA')
     z = s['zoom']
     sprite = sprite.resize((sprite.width * z, sprite.height * z), Image.NEAREST)
@@ -273,7 +390,7 @@ def generate(key, seed, denoise, stage, cards):
         'init_image': 'Act 1 sprite %s enlarged %dx nearest on flat grey%s; init sha256 %s' % (
             s['init'], s['zoom'], (' with e-bike part collage (%s)' % s['collage']) if s['collage'] else '',
             hashlib.sha256(open(init_png, 'rb').read()).hexdigest()),
-        'seconds': round(time.time() - started, 1), 'gpu_index': 1, 'gpus_at_start': cards,
+        'seconds': round(time.time() - started, 1), 'gpu_index': int(os.environ.get('EBIKE_GPU', '1')), 'host': os.environ.get('EBIKE_HOST', 'i9-windows-local'), 'gpus_at_start': cards,
         'date': time.strftime('%Y-%m-%d'),
     }
     with io.open(os.path.join(stage, 'gen_log.jsonl'), 'a', encoding='utf-8') as fh:
@@ -307,8 +424,13 @@ def cut(key, seed, stage, pal):
     solid = labels == (int(np.argmax(sizes)) + 1)
     ys, xs = np.where(solid)
     y0, y1, x0, x1 = max(ys.min() - 1, 0), ys.max() + 2, max(xs.min() - 1, 0), xs.max() + 2
-    rgb = snap(np.array(ce.lift(Image.fromarray(small[y0:y1, x0:x1], 'RGB'))), pal)
-    if s.get('purple'):
+    patch = Image.fromarray(small[y0:y1, x0:x1], 'RGB')
+    rgb = snap(np.array(patch if os.environ.get('EBIKE_NOLIFT') else ce.lift(patch)), pal)
+    if os.environ.get('EBIKE_SMOOTH'):
+        rgb = smooth(rgb, solid[y0:y1, x0:x1], int(os.environ['EBIKE_SMOOTH']))
+    if os.environ.get('EBIKE_BOOST'):
+        rgb = boost_purple(np.array(patch), rgb, solid[y0:y1, x0:x1])
+    if s.get('purple') and not os.environ.get('EBIKE_NOFIX'):
         rgb = fix_wheels(rgb, solid[y0:y1, x0:x1])
     else:
         rgb = despill(rgb, solid[y0:y1, x0:x1])
@@ -327,8 +449,11 @@ def cut(key, seed, stage, pal):
         pm = np.array(pm.resize(size, Image.BOX)).astype(float)
         al = np.array(img.getchannel('A').resize(size, Image.BOX)).astype(float)
         solid2 = al >= 128
-        rgb2 = snap(np.clip(pm / np.maximum(al[..., None] / 255.0, 1e-3), 0, 255).astype(np.uint8), pal)
-        if s.get('purple'):
+        pre2 = np.clip(pm / np.maximum(al[..., None] / 255.0, 1e-3), 0, 255).astype(np.uint8)
+        rgb2 = snap(pre2, pal)
+        if os.environ.get('EBIKE_BOOST'):
+            rgb2 = boost_purple(pre2, rgb2, solid2)
+        if s.get('purple') and not os.environ.get('EBIKE_NOFIX'):
             rgb2 = fix_wheels(rgb2, solid2)
         else:
             rgb2 = despill(rgb2, solid2)
@@ -356,6 +481,7 @@ def main():
     global INITS
     INITS = args.inits or INITS
     os.makedirs(args.stage, exist_ok=True)
+    cb.COMFY = os.environ.get('EBIKE_COMFY', cb.COMFY)
     pal = palette()
     if args.seed:
         cards = cb.check_gpus()
