@@ -53,6 +53,7 @@ const REGIONS_LEGACY = [
   '',
 ].join('\n');
 
+const CLEAN_LADDER = "export const VEHICLE_TIERS = ['bike','e-bike','motorcycle','car','boat','plane','spacecraft'];\n";
 const CLEAN_ACT2 = [
   '/**',
   ' * Act 2 world map data. Governance: ZERO culture-specific content; no',
@@ -249,5 +250,268 @@ test('gated region list and approved biology list are the expected ids', () => {
 test('the audit script and this test add no pictographs', () => {
   for (const rel of ['scripts/audit-act2-governance.mjs']) {
     assert.ok(!/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(readFileSync(path.join(ROOT, rel), 'utf8')), rel);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Round 2 (P3 Executive Brain 3 HOLD + P2 QA CHANGES REQUESTED)
+// ---------------------------------------------------------------------------
+import { execFileSync } from 'node:child_process';
+
+const SYS = 'src/renderer/game/systems/';
+const SCENES = 'src/renderer/game/scenes/';
+
+/** Git fixture: base commit on branch main, optional later writes (left uncommitted unless commit=true). */
+function gitFixture(opts = {}) {
+  const dir = fixture(opts);
+  const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  git('init', '-q');
+  git('config', 'user.email', 'audit@example.com');
+  git('config', 'user.name', 'audit');
+  git('config', 'commit.gpgsign', 'false');
+  git('add', '-A');
+  git('commit', '-q', '-m', 'base');
+  git('branch', '-M', 'main');
+  git('checkout', '-q', '-b', 'feature');
+  return { dir, git, base: git('rev-parse', 'HEAD').trim() };
+}
+function put(dir, rel, text) {
+  mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+  writeFileSync(path.join(dir, rel), text);
+}
+const BS = String.fromCharCode(92);
+
+test('R2 s4: injected scene import inside systems/ fails the audit (static, dynamic, require, re-export, *Scene name)', () => {
+  for (const line of [
+    "import WorldMapScene from '../../scenes/WorldMapScene.js';",
+    "const m = await import('../../scenes/GarageScene.js');",
+    "const m = require('../scenes/helper.js');",
+    "export { x } from '../../scenes/LabScene.js';",
+    "import Panel from '../../ui/InventoryScene.jsx';",
+  ]) {
+    const { code, report } = audit(fixture({ extra: { [SYS + 'vehicles/vehicleTierPlanner.js']: line + '\nexport const x = 1;\n' } }));
+    assert.equal(code, 1, line);
+    assert.ok(rules(report).has('systems-scene-import'), line);
+  }
+});
+
+test('R2 s4: systems importing data/ or other systems/, and scenes importing scenes, pass', () => {
+  const { code, report } = audit(fixture({ extra: {
+    [SYS + 'vehicles/vehicleTierPlanner.js']: "import { REGIONS } from '../../data/regions.js';\nimport { evaluateAct1 } from '../act1Progress.js';\n" + CLEAN_LADDER,
+    [SCENES + 'WorldMapScene.js']: "import GarageScene from './GarageScene.js';\n",
+  } }));
+  assert.equal(code, 0, JSON.stringify(report?.findings));
+});
+
+test('R2 s8.2: injected act-specific carve-outs in portable systems fail the audit', () => {
+  for (const line of [
+    "  if (ACT === 2) return 'act2';",
+    "export const MODE = 'for Act 3 only';",
+    'export const isAct2Only = true;',
+    'export const act3Only = true;',
+    'if (actOnly) plan();',
+    "if (currentAct !== 1) plan();",
+    'switch (act) { default: break; }',
+    'const spacecraftOnly = true;',
+  ]) {
+    const { code, report } = audit(fixture({ extra: { [SYS + 'vehicles/vehicleTierPlanner.js']: 'export function plan(tier) {\n' + line + '\n  return tier;\n}\n' } }));
+    assert.equal(code, 1, line);
+    assert.ok(rules(report).has('act-specific-carve-out'), line);
+  }
+});
+
+test('R2 s8.2: legitimate Act 1 -> Act 2 progression gates and the v1.5 ladder are not carve-outs', () => {
+  const gate = [
+    "import { evaluateAct1 } from '../act1Progress.js';",
+    'export function isAct2BiologyUnlocked(state) { return evaluateAct1(state).complete === true; }',
+    "export const GATE = 'wider_earth_gate';",
+    'export function isAct2RegionUnlocked(id, s) { return isAct2BiologyUnlocked(s); }',
+    "export const LABEL = 'Coming in Act 2';",
+    "export function isAct2PinUnlocked(p) { return p; }",
+    '',
+  ].join('\n');
+  const { code, report } = audit(fixture({ extra: {
+    [SYS + 'biology/act2BiologyLab.js']: gate,
+    [SYS + 'vehicles/vehicleTierPlanner.js']: CLEAN_LADDER + "export function plan(tier) { if (tier === 'spacecraft') return 'capstone'; return tier; }\n",
+  } }));
+  assert.equal(code, 0, JSON.stringify(report?.findings));
+});
+
+test('R2 scope: Pakistan/culture in systems/vehicles/vehicleTierPlanner.js fails (default and --base)', () => {
+  const { dir } = gitFixture();
+  put(dir, SYS + 'vehicles/vehicleTierPlanner.js', "export const REGION = 'pakistan';\nexport const LINE = 'Say salaam at the mosque festival';\n");
+  for (const args of [[], ['--base', 'main']]) {
+    const { code, report } = audit(dir, args);
+    assert.equal(code, 1, args.join(' ') + ' ' + JSON.stringify(report?.notes));
+    assert.ok(terms(report).includes('pakistan'));
+    assert.ok(report.act2Files.includes(SYS + 'vehicles/vehicleTierPlanner.js'));
+  }
+});
+
+test('R2 scope: newly added src file without act2/spacecraft in its name is scanned (--base and default)', () => {
+  for (const rel of [SCENES + 'GlobalMapScene.js', SYS + 'widerEarthMap.js']) {
+    const { dir, git } = gitFixture();
+    put(dir, rel, "export const ACT2_REGION = 'pakistan';\n");
+    assert.equal(audit(dir, ['--base', 'main']).code, 1, rel + ' untracked --base');
+    assert.equal(audit(dir).code, 1, rel + ' untracked default');
+    git('add', '-A'); git('commit', '-q', '-m', 'add');
+    assert.equal(audit(dir, ['--base', 'main']).code, 1, rel + ' committed --base');
+    assert.equal(audit(dir).code, 1, rel + ' committed default');
+  }
+});
+
+test('R2 scope: public/game/act2, public/assets/game/act2 and docs/act2 files are scanned', () => {
+  for (const [rel, text] of [
+    ['public/game/act2/data/act2_regions.json', '{ "region": "pakistan", "label": "Urdu greeting" }\n'],
+    ['public/game/act2/audio/au2_vehicle_sfx_manifest.json', '{ "desc": "traditional Malay music" }\n'],
+    ['public/assets/game/act2/map/probe.json', '{ "label": "Swahili temple festival" }\n'],
+    ['docs/act2-probe-provenance.json', '{ "note": "Pakistan Malay batik" }\n'],
+    ['docs/act2-probe-provenance.md', 'Region notes: Pakistan and Malay kampung.\n'],
+  ]) {
+    const { dir } = gitFixture();
+    put(dir, rel, text);
+    for (const args of [[], ['--base', 'main']]) {
+      const { code, report } = audit(dir, args);
+      assert.equal(code, 1, rel + ' ' + args.join(' '));
+      assert.ok(report.act2Files.includes(rel), rel);
+    }
+  }
+});
+
+test('R2 scope: --base includes newly added files that git tracks (diff-filter A)', () => {
+  const { dir, git } = gitFixture();
+  put(dir, 'src/renderer/game/data/widerEarthRegions.js', "export const R = 'malay';\n");
+  git('add', '-A'); git('commit', '-q', '-m', 'added');
+  const { code, report } = audit(dir, ['--base', 'main']);
+  assert.equal(code, 1);
+  assert.ok(report.act2Files.includes('src/renderer/game/data/widerEarthRegions.js'));
+});
+
+test('R2 scope: Pakistan edited into existing questAvailability.js is caught without --base and with --base', () => {
+  const { dir, git } = gitFixture();
+  put(dir, DATA + 'questAvailability.js', QUEST_AVAILABILITY_LOCKED + "\nexport const ACT2_UNLOCK = 'pakistan';\n");
+  const d = audit(dir);
+  assert.equal(d.code, 1, d.stdout);
+  assert.ok(terms(d.report).includes('pakistan'));
+  assert.equal(audit(dir, ['--base', 'main']).code, 1);
+  git('add', '-A'); git('commit', '-q', '-m', 'edit');
+  assert.equal(audit(dir).code, 1, 'committed edit, default run');
+});
+
+test('R2 scope: edits to other existing files (worldMapData.js, public json) are caught by the default run', () => {
+  const { dir } = gitFixture({ extra: { 'src/renderer/game/data/worldMapData.js': "export const W = { ceremony: true };\n", 'public/game/maps/world.json': '{ "a": 1 }\n' } });
+  put(dir, 'src/renderer/game/data/worldMapData.js', "export const W = { ceremony: true };\nexport const ACT2_PIN = 'pakistan';\n");
+  assert.equal(audit(dir).code, 0 + 1);
+  put(dir, 'src/renderer/game/data/worldMapData.js', "export const W = { ceremony: true };\n");
+  put(dir, 'public/game/maps/world.json', '{ "a": 1, "region": "malay" }\n');
+  assert.equal(audit(dir).code, 1);
+});
+
+test('R2 scope: without any git baseline, questAvailability.js is still scanned in full', () => {
+  const dir = fixture({ quests: QUEST_AVAILABILITY_LOCKED + "\nexport const ACT2_UNLOCK = 'pakistan';\n" });
+  const { code, report } = audit(dir);
+  assert.equal(code, 1);
+  assert.ok(terms(report).includes('pakistan'));
+});
+
+test('R2 scope: an invalid --base ref exits non-zero with a clear error', () => {
+  const { dir } = gitFixture();
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', dir, '--base', 'no-such-ref-xyz'], { encoding: 'utf8' });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /invalid --base ref/);
+  const nogit = spawnSync(process.execPath, [SCRIPT, '--root', fixture(), '--base', 'main'], { encoding: 'utf8' });
+  assert.notEqual(nogit.status, 0);
+});
+
+test('R2 false positives: neutrality declarations never trigger the culture rule', () => {
+  for (const line of [
+    '  cultureNeutral: true,',
+    '  culture_neutral: true,',
+    "  note: 'culture-neutral',",
+    '  cultureFree: true,',
+    "  policy: 'zero culture-specific content',",
+    '  "culture_gate": "No voice lines, no music, no culturally specific instruments or content",',
+    '  "culture_review": "Region-neutral: no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",',
+    '  "description": "neutral coast biome glyph (terrain only, no cultural content)",',
+  ]) {
+    const { code, report } = audit(fixture({ act2: CLEAN_ACT2 + line + '\n' }));
+    assert.equal(code, 0, line + ' ' + JSON.stringify(report?.findings));
+  }
+});
+
+test('R2 false positives: sibling PR #40 neutral map audio manifest pattern (cultureNeutral: true) passes', () => {
+  const manifest = [
+    'export const ACT2_AUDIO_MANIFEST_DRAFT = {',
+    '  version: 1,',
+    '  act: 2,',
+    "  status: 'draft',",
+    '  cultureNeutral: true,',
+    '  wired: false,',
+    '};',
+    'export const ACT2_STINGERS = [',
+    "  { key: 'act2_transition_stinger', category: 'stinger', cultureNeutral: true },",
+    "  { key: 'act2_global_map_ambience', category: 'ambient', cultureNeutral: true },",
+    '];',
+    '',
+  ].join('\n');
+  const { code, report } = audit(fixture({ extra: {
+    'src/renderer/game/audio/act2AudioManifest.draft.js': manifest,
+    'public/game/act2/audio/ACT2_AU1_AUDIO_PROVENANCE.md': '## Culture gate (arc.md sections 4 and 8, Wave 1)\n\n- No cultural or regional music, no instruments tied to a culture, no voice\n  lines, no language words, no regional content.\n',
+  } }));
+  assert.equal(code, 0, JSON.stringify(report?.findings));
+});
+
+test('R2 false positives: biology lab "culture" phrases used by the 4 approved Act 2 biology quests pass', () => {
+  for (const phrase of ['Grow a bacterial culture', 'bacterial culture', 'cell culture', 'lab culture', 'culture plate', 'culture medium', 'agar culture', 'microbial culture']) {
+    const { code, report } = audit(fixture({ act2: CLEAN_ACT2 + "export const LAB_STEP = { quest: 'engineer_bacteria', step: '" + phrase + "' };\n" }));
+    assert.equal(code, 0, phrase + ' ' + JSON.stringify(report?.findings));
+  }
+});
+
+test('R2 false positives: ceremony code flags (wider_earth_gate) and "Indian Ocean" pass, prose still fails', () => {
+  const ok = audit(fixture({ act2: CLEAN_ACT2 + "export const K = { ocean: 'Indian Ocean current', ceremony: false, gate: 'wider_earth_gate' };\nexport const G = { ceremonyText: 'You opened the gate!' };\n" }));
+  assert.equal(ok.code, 0, JSON.stringify(ok.report?.findings));
+  assert.equal(audit(fixture({ act2: CLEAN_ACT2 + "export const C = 'Join the harvest ceremony';\n" })).code, 1);
+  assert.equal(audit(fixture({ act2: CLEAN_ACT2 + "export const C = 'Indian dress';\n" })).code, 1);
+  assert.equal(audit(fixture({ act2: CLEAN_ACT2 + "export const C = 'Local culture';\n" })).code, 1);
+});
+
+test('R2 evasion: mixed-case mAlAy / pAkIsTaN are caught on the raw lowercased text', () => {
+  for (const v of ['mAlAy', 'pAkIsTaN', 'PaKiStAnI']) {
+    const { code, report } = audit(fixture({ act2: CLEAN_ACT2 + "export const b = '" + v + "';\n" }));
+    assert.equal(code, 1, v);
+    assert.ok(rules(report).has('gated-region'), v);
+  }
+});
+
+test('R2 evasion: JS unicode escapes are decoded before term and pictograph checks', () => {
+  const escTerm = "export const c = 'pa" + BS + "u006bistan';\n";
+  const a = audit(fixture({ act2: CLEAN_ACT2 + escTerm }));
+  assert.equal(a.code, 1, a.stdout);
+  assert.ok(terms(a.report).includes('pakistan'));
+  const escEmoji = "export const e = '" + BS + "u{1F680}';\n";
+  const b = audit(fixture({ act2: CLEAN_ACT2 + escEmoji }));
+  assert.equal(b.code, 1, b.stdout);
+  assert.ok(rules(b.report).has('pictograph'));
+  const escEmoji4 = "export const e = '" + BS + "uD83D" + BS + "uDE80';\n";
+  assert.equal(audit(fixture({ act2: CLEAN_ACT2 + escEmoji4 })).code, 1);
+});
+
+test('R2 policy t26u: the 4 approved biology quests stay allowed when unlocked by editing questAvailability.js', () => {
+  const { dir } = gitFixture();
+  put(dir, DATA + 'questAvailability.js', QUEST_AVAILABILITY_UNLOCKED);
+  put(dir, SYS + 'biology/act2BiologyLab.js', "export const STEPS = ['extract_dna', 'Grow a bacterial culture'];\n");
+  for (const args of [[], ['--base', 'main']]) {
+    const { code, report } = audit(dir, args);
+    assert.equal(code, 0, JSON.stringify(report?.findings));
+  }
+});
+
+test('R2 scope: without any git baseline, public/game/act2, public/assets/game/act2 and docs/act2 are still walked', () => {
+  for (const rel of ['public/game/act2/audio/probe_manifest.json', 'public/assets/game/act2/map/probe.json', 'docs/act2-probe-provenance.json']) {
+    const { code, report } = audit(fixture({ extra: { [rel]: '{ "region": "pakistan" }\n' } }));
+    assert.equal(code, 1, rel);
+    assert.ok(report.act2Files.includes(rel), rel);
+    assert.equal(report.base, null, rel);
   }
 });

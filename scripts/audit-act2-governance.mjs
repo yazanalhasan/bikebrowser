@@ -27,13 +27,27 @@
  * files an approved brief lists; gated regions only when an approved brief
  * lists the region id.
  *
- * Act 2 scope = files under src/ or public/layouts whose path contains
- * "act2" (any case) or "spacecraft" (the Act 2 spacecraft module work),
- * plus existing files that Act 2 work changed (listed in --changed FILE, or
- * computed from --base REF with git diff). Only the ADDED lines of changed
- * existing files are scanned, so Act 1 code is not re-audited. The legacy
- * region table src/renderer/game/data/regions.js is always checked for
- * gated-region wiring.
+ * Scope (Round 2). Content roots are src/, public/ and docs/.
+ *   - Full scan: every file under those roots whose path names Act 2 or
+ *     spacecraft ("act2", "act_2", "spacecraft"), everything under
+ *     public/game/act2/ and public/assets/game/act2/, and docs/act2*.
+ *   - Full scan: every file that is NEW relative to the baseline (added in
+ *     commits, staged, or untracked), whatever its name, e.g.
+ *     scenes/GlobalMapScene.js or systems/vehicles/vehicleTierPlanner.js.
+ *   - Added lines only: every existing file MODIFIED relative to the
+ *     baseline, e.g. data/questAvailability.js, so Act 1 code is not
+ *     re-audited.
+ *   - The baseline is --base REF. Without --base, the default run uses the
+ *     merge-base of HEAD with origin/main (or main) when git is available,
+ *     so committed or uncommitted edits to existing files are not missed.
+ *     Without any git baseline, data/questAvailability.js is scanned in
+ *     full as well. An invalid --base REF is an error (exit 2).
+ *   - arc.md sections 4 and 8.2 are checked on every file under
+ *     src/renderer/game/systems/ (section 4: no scene imports) and on
+ *     systems/ plus changed/added src/, public/, docs/ files (section 8.2:
+ *     no act-specific carve-outs).
+ *   The legacy region table src/renderer/game/data/regions.js is always
+ *   checked for gated-region wiring.
  *
  * Usage:
  *   node scripts/audit-act2-governance.mjs [--root DIR] [--base REF]
@@ -80,7 +94,7 @@ export const CULTURE_TERMS = Object.freeze({
 
 const HUMAN_APPROVER = /yazan/i;
 const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{FE0F}]/u;
-const SCAN_EXT = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.json']);
+const SCAN_EXT = new Set(['.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.json', '.md']);
 const ACT2_PATH = /(^|[\/_-])act[-_]?2|spacecraft/i;
 
 function arg(argv, name) {
@@ -187,37 +201,119 @@ function briefAllowsTerm(briefs, rel, term) {
   return briefs.culture.some((b) => b.files.includes(rel) && (b.terms.length === 0 || b.terms.includes(term)));
 }
 
-function changedFiles(root, base, changedList) {
-  if (changedList) {
-    return readFileSync(changedList, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean).map(norm);
+function git(root, args) {
+  return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+}
+
+function isGitRepo(root) {
+  try { return git(root, ['rev-parse', '--is-inside-work-tree']).trim() === 'true'; } catch { return false; }
+}
+
+function validRef(root, ref) {
+  try { git(root, ['rev-parse', '--verify', '--quiet', ref + '^{commit}']); return true; } catch { return false; }
+}
+
+/** Default baseline: merge-base of HEAD with origin/main (or main). */
+function defaultBase(root) {
+  if (!isGitRepo(root)) return null;
+  for (const ref of ['origin/main', 'main']) {
+    if (!validRef(root, ref)) continue;
+    try { return git(root, ['merge-base', 'HEAD', ref]).trim() || null; } catch { /* next */ }
   }
-  if (!base) return [];
-  try {
-    const out = execFileSync('git', ['diff', '--name-only', '--diff-filter=M', base], { cwd: root, encoding: 'utf8' });
-    return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).map(norm);
-  } catch {
-    return [];
+  return null;
+}
+
+const CONTENT_ROOT = /^(src|public|docs)\//;
+const ALWAYS_SCAN_DEFAULT = ['src/renderer/game/data/questAvailability.js'];
+
+function splitZ(out) {
+  return out.split('\0').map((s) => s.trim()).filter(Boolean).map(norm);
+}
+
+/**
+ * Files changed relative to base: added (committed, staged, untracked) and
+ * modified/renamed/copied, restricted to src/, public/, docs/.
+ */
+function changedSince(root, base) {
+  const added = new Set();
+  const modified = new Set();
+  const status = git(root, ['diff', '--name-status', '-z', '--diff-filter=ACMRT', '--find-renames', base, '--']);
+  const parts = status.split('\0').filter((s) => s.length);
+  for (let i = 0; i < parts.length;) {
+    const code = parts[i++];
+    let rel;
+    if (code[0] === 'R' || code[0] === 'C') { i++; rel = parts[i++]; } else { rel = parts[i++]; }
+    rel = norm(rel);
+    if (code[0] === 'A' || code[0] === 'C') added.add(rel); else modified.add(rel);
   }
+  for (const rel of splitZ(git(root, ['ls-files', '--others', '--exclude-standard', '-z']))) added.add(rel);
+  const ok = (rel) => CONTENT_ROOT.test(rel) && SCAN_EXT.has(path.extname(rel).toLowerCase()) && existsSync(path.join(root, rel));
+  return { added: [...added].filter(ok), modified: [...modified].filter((r) => ok(r) && !added.has(r)) };
 }
 
 /** Added lines of a modified file versus base; null when no diff is available. */
 function addedLines(root, base, rel) {
   if (!base) return null;
   try {
-    const diff = execFileSync('git', ['diff', '-U0', base, '--', rel], { cwd: root, encoding: 'utf8' });
+    const diff = git(root, ['diff', '-U0', base, '--', rel]);
     return diff.split(/\r?\n/).filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1)).join('\n');
   } catch {
     return null;
   }
 }
 
+/** Decode JS/JSON escape sequences so escaped terms and pictographs are seen. */
+export function decodeEscapes(text) {
+  const cp = (n) => { try { return n >= 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : ''; } catch { return ''; } };
+  return text
+    .replace(/\\u\{([0-9a-fA-F]{1,6})\}/g, (_, h) => cp(parseInt(h, 16)))
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, (pair) => pair);
+}
+
+/** Neutrality / governance declarations and biology lab "culture" phrases that are not culture-specific content. */
+const NEUTRAL_PATTERNS = [
+  /culture[\s_-]*neutral/gi,
+  /culture[\s_-]*free/gi,
+  /culture[\s_-]*(gate|review|policy|check|audit)s?/gi,
+  /\b(zero|no|non|not|without)[\s_-]+(culture|cultural)([\s_-]+specific)?/gi,
+  /\b(no|zero|without)\s+(culturally|culture)[\s_-]*specific/gi,
+  /\b(no|zero|without)\s+([a-z]+\s+){0,4}?(cultural|culturally|culture)\b/gi,
+  /\b(no|zero|without)\s+([a-z]+\s+){0,3}?language\s+(words|lines|lessons)\b/gi,
+  /\b(bacterial|bacteria|cell|lab|laboratory|agar|microbial|microbe|yeast|tissue|starter)\s+cultures?\b/gi,
+  /\bcultures?\s+(plates?|medium|media|dish|dishes|flask|broth)\b/gi,
+  /\bindian\s+ocean\b/gi,
+];
+
+/** Code identifiers/properties named ceremony (worldMapData wider_earth_gate celebration flag), not prose. */
+const CEREMONY_IDENTIFIER = /\bceremony(Text|Title|Shown|Seen|Done)?\b(?=\s*[:=)\]}.,;?|&]|\s*$)|\.\s*ceremony\w*\b|\bceremony\w*(?=\s*\()/gi;
+
+function maskNeutral(line) {
+  let out = line;
+  // Governance prose that negates culture ("no flags, ..., or cultural symbols") is masked
+  // only when a negation word appears earlier on the same line.
+  out = out.replace(/\b(cultural|culturally)\s+(content|symbols?|motifs?|specific|markers?|music|instruments?)\b/gi,
+    (m, _a, _b, off) => (/\b(no|zero|without|none|not)\b/i.test(out.slice(0, off)) ? ' '.repeat(m.length) : m));
+  for (const re of NEUTRAL_PATTERNS) out = out.replace(re, (m) => ' '.repeat(m.length));
+  out = out.replace(CEREMONY_IDENTIFIER, (m) => ' '.repeat(m.length));
+  return out;
+}
+
 function scanText(rel, text, briefs, findings, isJson) {
-  const code = isJson ? text : stripComments(text);
-  code.split('\n').forEach((line, idx) => {
-    if (!line.trim()) return;
-    const hay = words(line).toLowerCase();
+  const isMd = rel.toLowerCase().endsWith('.md');
+  const code = (isJson || isMd) ? text : stripComments(text);
+  code.split('\n').forEach((rawLine, idx) => {
+    if (!rawLine.trim()) return;
+    const decoded = decodeEscapes(rawLine).normalize('NFD').replace(/\p{M}/gu, '');
+    const line = maskNeutral(decoded);
+    const hayWords = words(line).toLowerCase();
+    const hayRaw = line.toLowerCase();
+    const seen = new Set();
     for (const { category, term, re } of TERM_LIST) {
-      if (!re.test(hay)) continue;
+      if (!re.test(hayWords) && !re.test(hayRaw)) continue;
+      if (seen.has(term)) continue;
+      seen.add(term);
       const gated = category === 'gated_region';
       const regionId = /malay|batik|kampung|borneo|melayu/.test(term) ? 'malay' : 'pakistan';
       if (gated && briefs.regions.includes(regionId)) continue;
@@ -228,14 +324,63 @@ function scanText(rel, text, briefs, findings, isJson) {
         term,
         file: rel,
         line: idx + 1,
-        excerpt: line.trim().slice(0, 160),
+        excerpt: rawLine.trim().slice(0, 160),
       });
     }
-    const pic = line.match(PICTOGRAPH);
+    const pic = decoded.match(PICTOGRAPH);
     if (pic) {
-      findings.push({ rule: 'pictograph', category: 'pictograph', term: pic[0], file: rel, line: idx + 1, excerpt: line.trim().slice(0, 160) });
+      findings.push({ rule: 'pictograph', category: 'pictograph', term: pic[0], file: rel, line: idx + 1, excerpt: rawLine.trim().slice(0, 160) });
     }
   });
+}
+
+const SYSTEMS_DIR = 'src/renderer/game/systems/';
+const IMPORT_SPEC = /(?:\bimport\s*\(\s*|\brequire\s*\(\s*|(?:^|[\s;}])import\s+(?:[^'"();]*?\s+from\s+)?|(?:^|[\s;}])export\s+(?:\*(?:\s+as\s+[\w$]+)?|\{[^}]*\}|[\w$]+(?:\s*,\s*\{[^}]*\})?)\s+from\s+)['"]([^'"]+)['"]/g;
+const SCENE_SPEC = /(^|\/)scenes\/|Scene(\.(c|m)?(js|ts)x?)?$/;
+
+/** arc.md section 4: carry-forward systems in systems/ have no scene imports. */
+function checkSystemsSceneImports(root, findings) {
+  for (const p of walk(path.join(root, SYSTEMS_DIR))) {
+    const rel = norm(path.relative(root, p));
+    if (!/\.(c|m)?(js|ts)x?$/.test(rel)) continue;
+    const code = stripComments(readFileSync(p, 'utf8')).replace(/\r\n/g, '\n');
+    let m;
+    IMPORT_SPEC.lastIndex = 0;
+    while ((m = IMPORT_SPEC.exec(code))) {
+      const spec = m[1];
+      const bare = spec.replace(/\?.*$/, '');
+      if (SCENE_SPEC.test(bare)) {
+        findings.push({ rule: 'systems-scene-import', category: 'arc.md section 4', term: spec, file: rel, line: code.slice(0, m.index).split('\n').length, excerpt: m[0].trim().slice(0, 160) });
+      }
+    }
+  }
+}
+
+/** arc.md section 8.2: no act-specific carve-outs in portable systems/data. */
+const CARVE_OUTS = [
+  { name: 'act compared to a literal act number', re: /\b(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\s*(?:===?|!==?)\s*['"`]?\d+\b/i },
+  { name: 'literal act number compared to act', re: /\b\d+\s*(?:===?|!==?)\s*(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\b/i },
+  { name: 'act-only identifier', re: /\b(?:is_?)?act_?\d+_?only\b/i },
+  { name: 'actOnly identifier', re: /\b(?:is)?act_?only\b/i },
+  { name: 'actSpecific identifier', re: /\bact_?specific\b/i },
+  { name: '"Act N only" branch', re: /\b(?:for\s+)?act\s*\d+\s*[-_ ]\s*only\b|\bonly\s+(?:for|in)\s+act\s*\d+\b/i },
+  { name: 'spacecraftOnly identifier', re: /\b(?:is_?)?spacecraft_?only\b/i },
+  { name: 'switch on act', re: /\bswitch\s*\(\s*(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\s*\)/i },
+];
+
+function checkCarveOuts(root, rels, findings) {
+  for (const rel of rels) {
+    if (!/\.(c|m)?(js|ts)x?$/.test(rel) || !existsSync(path.join(root, rel))) continue;
+    const code = decodeEscapes(stripComments(readFileSync(path.join(root, rel), 'utf8')).replace(/\r\n/g, '\n'));
+    code.split('\n').forEach((line, idx) => {
+      for (const { name, re } of CARVE_OUTS) {
+        const m = line.match(re);
+        if (!m) continue;
+        findings.push({ rule: 'act-specific-carve-out', category: 'arc.md section 8.2: ' + name, term: m[0].trim(), file: rel, line: idx + 1, excerpt: line.trim().slice(0, 160) });
+        break;
+      }
+    });
+  }
 }
 
 /** Legacy region table: Pakistan / Malay must not be wired into unlock flow. */
@@ -260,7 +405,6 @@ function checkLegacyRegions(root, briefs, findings, notes) {
     }
   }
 }
-
 async function biologyStatus(root, act2Texts, notes) {
   const status = {
     policy: 't26u: Dr. Yazan approved unlocking the 4 Act 2 biology quests in Act 2; references and unlocks are ALLOWED',
@@ -286,26 +430,66 @@ async function biologyStatus(root, act2Texts, notes) {
   return status;
 }
 
+export class AuditUsageError extends Error {}
+
 export async function runAudit(options = {}) {
   const root = path.resolve(options.root ?? process.cwd());
-  const base = options.base ?? null;
   const briefs = loadBriefs(root, options.briefs ?? null);
   const findings = [];
   const notes = [];
 
-  const candidates = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'public', 'layouts'))]
-    .map((p) => norm(path.relative(root, p)))
-    .filter((rel) => SCAN_EXT.has(path.extname(rel)));
-  const act2Files = candidates.filter((rel) => ACT2_PATH.test(rel));
-  const changed = changedFiles(root, base, options.changed ?? null)
-    .filter((rel) => !act2Files.includes(rel) && SCAN_EXT.has(path.extname(rel)) && existsSync(path.join(root, rel)));
+  let base = null;
+  let baseMode = 'none';
+  if (options.base) {
+    if (!isGitRepo(root) || !validRef(root, options.base)) {
+      throw new AuditUsageError('invalid --base ref "' + options.base + '" (not a commit in the git repository at ' + root + ')');
+    }
+    base = options.base;
+    baseMode = 'explicit';
+  } else {
+    base = defaultBase(root);
+    if (base) baseMode = 'default (merge-base with origin/main or main)';
+  }
 
+  const all = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'public')), ...walk(path.join(root, 'docs'))]
+    .map((p) => norm(path.relative(root, p)))
+    .filter((rel) => SCAN_EXT.has(path.extname(rel).toLowerCase()));
+  const act2Named = (rel) => ACT2_PATH.test(rel) || /^public\/(assets\/)?game\/act[-_]?2\//i.test(rel) || /^docs\/act[-_]?2/i.test(rel);
+  const fullScan = new Set(all.filter(act2Named));
+
+  const changedAdded = [];
+  const changedModified = [];
+  if (base) {
+    const ch = changedSince(root, base);
+    for (const rel of ch.added) if (!fullScan.has(rel)) { fullScan.add(rel); changedAdded.push(rel); }
+    for (const rel of ch.modified) if (!fullScan.has(rel)) changedModified.push(rel);
+  }
+  if (options.changed) {
+    const list = readFileSync(options.changed, 'utf8').split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map(norm);
+    for (const rel of list) {
+      if (fullScan.has(rel) || changedModified.includes(rel) || !existsSync(path.join(root, rel))) continue;
+      if (base && changedAdded.includes(rel)) continue;
+      changedModified.push(rel);
+    }
+  }
+  const alwaysFull = [];
+  if (!base) {
+    for (const rel of ALWAYS_SCAN_DEFAULT) {
+      if (existsSync(path.join(root, rel)) && !fullScan.has(rel) && !changedModified.includes(rel)) alwaysFull.push(rel);
+    }
+  }
+
+  const act2Files = [...fullScan].sort();
   const act2Texts = {};
   for (const rel of act2Files) {
     const text = readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
     act2Texts[rel] = stripComments(text);
     scanText(rel, text, briefs, findings, rel.endsWith('.json'));
   }
+  for (const rel of alwaysFull) {
+    scanText(rel, readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n'), briefs, findings, rel.endsWith('.json'));
+  }
+  const changed = [...changedModified].sort();
   for (const rel of changed) {
     const added = addedLines(root, base, rel);
     if (added === null) { notes.push(rel + ': skipped; pass --base REF so only the lines Act 2 added are scanned'); continue; }
@@ -313,6 +497,12 @@ export async function runAudit(options = {}) {
     act2Texts[rel] = stripComments(text);
     scanText(rel, text, briefs, findings, rel.endsWith('.json'));
   }
+
+  checkSystemsSceneImports(root, findings);
+  const systemsFiles = walk(path.join(root, SYSTEMS_DIR)).map((p) => norm(path.relative(root, p)));
+  const carveScope = new Set([...systemsFiles, ...act2Files, ...changed].filter((rel) => /^(src|public|docs)\//.test(rel)));
+  checkCarveOuts(root, [...carveScope].sort(), findings);
+
   checkLegacyRegions(root, briefs, findings, notes);
   const biology = await biologyStatus(root, act2Texts, notes);
 
@@ -320,8 +510,10 @@ export async function runAudit(options = {}) {
     ok: findings.length === 0,
     root,
     base,
+    baseMode,
     act2Files,
-    changedExistingFiles: changed,
+    addedFiles: changedAdded.sort(),
+    changedExistingFiles: [...changed, ...alwaysFull].sort(),
     briefs: {
       file: briefs.file,
       present: briefs.present,
@@ -338,6 +530,7 @@ export async function runAudit(options = {}) {
 function format(report) {
   const lines = [];
   lines.push('Act 2 governance audit (Card #72) - root ' + report.root);
+  lines.push('Baseline: ' + (report.base ? report.base + ' [' + report.baseMode + ']' : 'none (git baseline not available)'));
   lines.push('Act 2 files scanned (' + report.act2Files.length + '): ' + (report.act2Files.join(', ') || 'none'));
   lines.push('Changed existing files scanned (' + report.changedExistingFiles.length + '): ' + (report.changedExistingFiles.join(', ') || 'none'));
   lines.push('Briefs: ' + (report.briefs.present ? report.briefs.file : 'none present (no culture content or gated region is approved)'));
@@ -348,19 +541,27 @@ function format(report) {
   }
   for (const n of report.notes) lines.push('note: ' + n);
   for (const f of report.findings) lines.push('FAIL [' + f.rule + '] ' + f.file + ':' + f.line + ' "' + f.term + '" (' + f.category + ') :: ' + f.excerpt);
-  lines.push(report.ok ? 'RESULT: PASS - no unbriefed culture-specific or gated-region content in Act 2 scope' : 'RESULT: FAIL - ' + report.findings.length + ' finding(s)');
+  lines.push(report.ok ? 'RESULT: PASS - no unbriefed culture-specific or gated-region content, no systems/ scene imports, no act-specific carve-outs in Act 2 scope' : 'RESULT: FAIL - ' + report.findings.length + ' finding(s)');
   return lines.join('\n');
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const argv = process.argv.slice(2);
-  const report = await runAudit({
-    root: arg(argv, '--root') ?? process.cwd(),
-    base: arg(argv, '--base'),
-    changed: arg(argv, '--changed'),
-    briefs: arg(argv, '--briefs'),
-  });
-  console.log(argv.includes('--json') ? JSON.stringify(report, null, 2) : format(report));
-  process.exit(report.ok ? 0 : 1);
+  try {
+    const report = await runAudit({
+      root: arg(argv, '--root') ?? process.cwd(),
+      base: arg(argv, '--base'),
+      changed: arg(argv, '--changed'),
+      briefs: arg(argv, '--briefs'),
+    });
+    console.log(argv.includes('--json') ? JSON.stringify(report, null, 2) : format(report));
+    process.exit(report.ok ? 0 : 1);
+  } catch (e) {
+    if (e instanceof AuditUsageError) {
+      console.error('ERROR: ' + e.message);
+      process.exit(2);
+    }
+    throw e;
+  }
 }
