@@ -12,9 +12,9 @@ investigations see `.claude/bugs/`. For per-system design specs see
 the system-specific design documents (e.g., `biology-substrate.md`
 when written).
 
-**For human design sessions:** Section 6 (Open Design Questions) is
-the worklist. The document deliberately surfaces what hasn't been
-decided rather than papering over it.
+**For human design sessions:** Section 3.1 defines the seven vehicle
+builds, their characters and their teaching sequences. Section 6
+lists the design decisions that remain open.
 
 **For agents proposing implementations:** the rules in Section 4
 ("Architectural Discipline") are non-negotiable. Any dispatch that
@@ -67,11 +67,15 @@ matter at the same severity as bugs in any other learning surface.
 
 ## 1. North Star
 
-BikeBrowser+ is an educational 2D Phaser game where the player
-begins as a child repairing and upgrading bikes in the Sonoran
-Desert, expands through six regionally-grounded Earth biomes —
-each with a real culture, language, and resource identity — and
-ultimately engineers life and ecosystems on an alien planet.
+In BikeBrowser+, Zuzu starts in a Sonoran Desert garage with a bike
+and two neighbors who need help. As he explores six more regions of
+Earth, each with its own cultures, languages and resources, he builds
+seven vehicles in order.
+
+**Bike → E-bike → Motorcycle → Car → Boat → Plane → Spacecraft**
+
+The engineering lessons travel with him. On an alien world he uses
+them to sustain life and build a working ecosystem.
 
 The game teaches systems thinking by letting the same core toolkit
 scale upward: a broken bridge becomes structural engineering, a
@@ -179,11 +183,12 @@ understandable, physically visible, mechanically expandable.
 - Community systems: NPC trust, local quests, trading, cultural
   access.
 
-**Languages introduced in Act 1:** English (UI primary), Spanish
-(natural to Arizona/Southwest), Arabic (the first intentional
-non-English learning layer, introduced through a family or
-mentor character whose dialogue and cultural cues use Levantine
-flavoring).
+**Languages introduced in Act 1.** English is the primary UI language.
+Mariam, a neighbor from a mixed Levantine family, introduces Modern
+Standard Arabic through familiar needs such as water and bike repair.
+Jamilla belongs to a separate household. She can repeat Arabic terms
+Mariam has already taught. Spanish appears in the neighborhood
+through approved speakers, with no Spanish lines assigned to Jamilla.
 
 **Systems introduced:** bike movement and upgrade, garage/
 workbench, inventory and foraging, basic materials lab, UTM rig,
@@ -197,17 +202,13 @@ reused-in-new-environments principle; bridge construction logic;
 plant/chemistry/dose-response knowledge; NPC relationships;
 language layer; map discovery mechanics.
 
-**What ends or becomes less central:** the purely local
-neighborhood framing recedes after Act 1. The bike remains
-important but eventually becomes one vehicle among others. Simple
-repair quests taper into more complex design quests.
-
-**Completion criteria:** bike repaired/upgraded enough to access
-the wider map; bridge reconnected (or alternative built); basic
-material testing demonstrated; initial ecology/foraging/chemistry
-quests completed; sufficient NPC trust to unlock broader Earth
-regions; first "systems upgrade" unlocked (regional travel,
-advanced workbench access, or first spacecraft-related clue).
+**Act 1 completion.** Build 1 belongs to Act 1. Preserve the existing
+neighborhood goals in `systems/act1Progress.js` — both bike repairs,
+the bridge, a material test, desert ecology, dose-response and
+neighbor trust. Together they open `regional_travel` (Road Beyond
+the Desert). Keep the first e-bike experiments local. Finishing the
+e-bike is the first engineering goal of Act 2. It does not delay
+the neighborhood milestone.
 
 ### Act 2 — Earth Expansion / Global Resources / Spacecraft Engineering
 
@@ -235,9 +236,10 @@ and different environments.
 canon-eligible but not part of the committed Act 2 design until
 their language/cultural content is authored by a human.
 
-**Player goal:** build a spacecraft by solving modular engineering
-problems across the committed regions. Not "collect 10 parts" —
-modular subsystems:
+**Player goal.** Complete Builds 2–7 in §3.1. Each vehicle lets
+Zuzu reach a place or carry out a measurement that was previously
+out of reach. The final build draws on regional partnerships and
+the six earlier vehicles. Its work divides into ten areas.
 
 - Frame/hull
 - Thermal shielding
@@ -250,8 +252,10 @@ modular subsystems:
 - Biological payload or greenhouse module
 - Materials certification
 
-Each module requires a different region, material, test, language/
-cultural interaction, and scientific principle.
+Each module needs a regional contribution, a material or design
+choice, a test and a scientific principle the player applies.
+Partners can contribute to several modules. Use the language layer
+to exchange diagrams, sample labels and results (see §5).
 
 **What the player learns:**
 
@@ -292,11 +296,11 @@ individual resource gathering becomes more abstract once the
 principle is understood; simple bridges no longer the main
 challenge — bridge logic becomes part of larger structural systems.
 
-**Completion criteria:** all required spacecraft modules built and
-tested; hull, power, thermal, propulsion, life-support, navigation
-pass minimum tests; sufficient language/geography quests for
-global cooperation; biological/ecological payload chosen or
-prepared; launch readiness unlocked.
+**Act 2 completion.** All seven vehicles have passed their proving
+runs. Regional partners have contributed to the ship, the crew has
+chosen a biological payload and each module has passed its own test.
+The integrated orbital rehearsal and simulated landing in Build 7
+establish readiness to leave Earth.
 
 ### Act 3 — Alien Planet / Terraforming / Life Engineering
 
@@ -349,7 +353,9 @@ bridge construction → habitat construction; foraging → ecological
 sampling; dose-response → environmental concentration thresholds;
 language learning → decoding unfamiliar communication; material
 testing → survival-critical; chemistry → atmosphere/soil
-engineering; bike exploration → rover/exosuit/vehicle exploration.
+engineering. The car's suspension trials inform rover design, and
+the spacecraft's power and life-support records become the first
+habitat benchmarks.
 
 **What ends or becomes less central:** Earth geography becomes
 background. Simple material collection gives way to modeling and
@@ -362,6 +368,356 @@ cycles; greenhouse maintains stable air/water/nutrient loops;
 designed microbe/plant system improves the environment without
 runaway harm; player restores or creates a small biome; player
 demonstrates stewardship — sustainable balance over maximum growth.
+
+---
+
+### 3.1 The seven engineering builds
+
+**Bike → E-bike → Motorcycle → Car → Boat → Plane → Spacecraft**
+
+This is the required order in which Zuzu earns the seven finished
+builds. He can investigate a machine long before he can build it.
+Fixing a neighbor's e-bike, floating a raft and trying a wing in the
+wind tunnel are all fair game early. Each finished vehicle stays
+available. A bicycle can still get down a narrow path where a car
+would flatten the plants Jamilla wants to study.
+
+**The first field trip.** From the near bank,
+Zuzu and his older sister Jamilla spot two patches of ground on
+opposite sides of the broken bridge. The plants on one side are thriving.
+On the other, the ground is bare. Jamilla draws both patches and
+leaves a blank under each for a reading. Is it shade? Water? How
+could they tell if they took readings hours apart? She wants a fair
+comparison. Zuzu wants to get them there and back.
+
+The little field recorder they strap to the bike becomes the first
+piece of a traveling science kit. Its job grows from logging a pair
+of temperatures to watching over a greenhouse in space. Keep the
+first drawing in the journal. By launch day, Zuzu will be the one
+asking what, exactly, a sensor measured.
+
+**How to read this section.** The build order is fixed. The field
+story, scenes, dialogue prompts and trials below are design briefs
+for future play. They extend the established cast in
+`data/npcProfiles.js`, `data/companions.js` and `data/quests.js`.
+Two proposed recurring characters, Kit and Jo, fill specialist roles
+from Act 2 onward. Neither has an existing NPC profile. Regional
+partners contribute to the work under the cultural rule in §2.
+
+#### How a lesson plays
+
+- **Start with a need.** A character shows the problem in the world.
+  Give Zuzu a reason to care before naming the principle.
+- **Make a prediction.** Let the player mark where a wheel will stop,
+  place a waterline or sketch a flight path with a finger. Save the
+  prediction beside the result. A wrong guess costs nothing.
+- **Build and compare.** Let the child fit the working parts. Begin
+  with one adjustable variable and hold the others steady. Replay
+  two runs side by side, then give the effect its engineering name.
+  Optional numbers and equations should describe the animation.
+- **Let the evidence teach.** On a failed run, pause at the first
+  visible symptom. A mentor points to a clue, then offers a comparison
+  if asked. Keep good parts and allow unlimited local retries. Fade
+  the hints as Zuzu takes over the investigation.
+- **Prove it on a changed run.** Alter the cargo, terrain or weather.
+  The player earns the build by adapting the machine and meeting the
+  visible mission limits. Accept different working designs. Show who
+  benefits, save the successful setup and return its data in a later
+  lesson. Coins, dialogue and quiz scores cannot substitute for the run.
+
+Use short, replayable speech with matching captions, diagrams and
+shape-coded gauges. Let the child point, drag, replay or demonstrate
+an answer without typing, reading aloud or racing a clock. Separate
+each experiment into a short, resumable turn. For powered vehicles,
+use virtual rigs, models, remote trials or adult-operated field runs.
+Zuzu makes the engineering decisions.
+
+#### Build 1 — Bike · Two repairs and a ride across the wash
+
+**People and purpose.** Mrs. Ramirez, an experienced cyclist, hands
+Zuzu a tire that goes soft again every time she pumps it up.
+Mr. Chen, a retired engineer, turns his pedals and the chain jumps
+off. Let the player help either neighbor first. Mrs. Ramirez puts
+tools in Zuzu's hands. Mr. Chen draws a line where he thinks the
+chain ought to run and asks Zuzu to check it.
+
+1. **Pressure and sealing.** In `flat_tire_repair`, spin the wheel
+   to find the nail, match it to the leaking spot on the tube and
+   patch the leak. Compare the pressure traces after the same number
+   of pump strokes. A pump can hide a leak for a moment. The wait
+   after pumping reveals whether the repair holds.
+2. **Drive, gears and torque.** In `chain_repair`, sight along the
+   rear cogs, align the derailleur and turn the crank slowly. A
+   sideways kink predicts another slip. On the stand, mark one tooth
+   on each sprocket. A 32-tooth front ring driving a 16-tooth rear
+   cog turns the rear wheel twice per crank turn. Swap to 32 teeth
+   at the rear. The wheel turns once, but gets more turning force
+   for the same pedal effort. Try both on a hill.
+3. **Assembly, grip and stopping.** Back home, fit wheels, drivetrain,
+   brakes and recorder rack to Zuzu's frame. Spin each wheel to spot
+   brake rub. At the same starting speed, mark the stopping point
+   on pavement and loose gravel. Watch for a locked wheel sliding
+   while the bike keeps moving. Move the braking marker and retry.
+
+**Proving ride.** Add Jamilla's kit. Choose a gear that gets the
+loaded bike up the ramp and stop inside the marked bay on a different
+surface. Keep the neighbors' repairs and this ride distinct. Zuzu
+has now built and tested his own bike.
+
+**The bridge between builds.** Mr. Chen's `bridge_collapse` still
+reconnects the neighborhoods. Weigh two beam samples, load them in
+the Universal Testing Machine (UTM) and unload them. Which one
+springs back? Watch a rectangular frame lean
+sideways, add a diagonal to form two triangles and repeat the load
+test. Trace how the brace carries force to the supports. Save the
+load trace for the car chassis. On the far side, the siblings arrive too late for
+their second morning reading. Could the pedals get some help?
+
+#### Build 2 — E-bike · Enough charge to come home
+
+**People and purpose.** Jamilla wants readings from both patches
+in the same morning. Mariam, the neighbor who first teaches Zuzu
+Arabic, checks that they have water and helps mark the shaded rest
+point. Mrs. Ramirez brings the warped controller case from *When
+Heat Wins*. Her question is simple. “It worked in the garage.
+What changed out here?”
+
+1. **From chemistry to current.** Bring Jamilla's comparison from
+   `bio_battery_integration` to a model cell. Swap the electrolyte
+   while keeping the electrodes and load fixed. Watch ions move
+   inside and the current meter respond when the outside loop closes.
+   Try a gap in the wire. Old Miner Pete's copper sample gives Zuzu
+   a conductor to compare with an insulator. The demonstration cell
+   runs a small test load. The bike gets a separate rated pack.
+2. **Motor and control.** Fit the pack, pedal sensor, controller
+   and motor to the bike. Follow the signal from a moving pedal to
+   the controller and the power from the pack to the motor. Disconnect
+   the sensor in the model. A full gauge and a silent motor give
+   different clues from an empty pack. Restore assist and verify the
+   pedals still drive the wheel with assist off.
+3. **Power, energy and heat.** Replay the same hill at two assist
+   levels. Show power in watts as the rate of spending energy and
+   watt-hours as the amount left. In a constant-load example,
+   100 W for half an hour uses 50 Wh. Compare the controller's
+   temperature traces. At the thermal rig, heat two joined materials
+   and watch unequal expansion strain the joint. Try a mount that
+   allows movement and repeat the hot run.
+
+**Proving ride.** Move the return leg uphill. Plan assist by segment
+and finish both readings with charge in reserve and the controller
+inside its temperature limit. Let the player mark where the two
+runs first diverged. Both patches read the same temperature that
+morning. Jamilla adds a soil moisture sensor to the kit. On a
+rougher climb the wheel spins fast while the bike barely moves.
+Mr. Chen circles the two speeds on the printout.
+
+#### Build 3 — Motorcycle · The wheel that outran the bike
+
+**People and purpose.** Ranger Nita finds a gap in the survey record
+on a rocky service trail. She shows tracks where a tire scattered
+gravel and asks which route would leave the plants alone. **Kit**,
+an adult test rider and mechanic, volunteers for the field trial.
+Kit describes what the machine felt like and withholds the diagnosis.
+Zuzu has the instruments.
+
+1. **Heat into rotation.** Assemble a cutaway four-stroke engine.
+   Scrub through intake, compression, power and exhaust. Follow the
+   expanding gas pushing the piston and the connecting rod turning
+   the crank. Color the energy that reaches the shaft and the heat
+   leaving through the engine and exhaust. Pause cooling in the model
+   to see why even a turning engine can fail the test.
+2. **Clutch and torque.** Fit the clutch, gearbox, chain and rear
+   sprocket. Spin the engine with the clutch open. Close it under
+   load in a tall gear and watch engine speed collapse. Try a lower
+   gear for more wheel torque. Bring back the bicycle tooth marks so
+   the player can predict the change before running it.
+3. **Traction and suspension.** Compare speed inferred from wheel
+   turns with the distance traveled each second past trail markers.
+   Too much drive on gravel spins the tire. On bumps,
+   freeze the replay when the tire leaves the ground. Compare a
+   spring alone with a spring and damper. One stores and returns
+   energy, the other settles repeated bouncing. Change one setting
+   at a time to distinguish loss of grip from loss of contact.
+
+**Proving run.** Nita marks a second incline and a protected patch.
+Choose a permitted path, cross the ridge without sustained slip or
+overheating and return a continuous trace. The record shows that the
+bare patch dries out first, even in shade.
+Kit brings back a request for three more instruments. Their combined
+mass exceeds the bike's rack limit. Zuzu needs a different chassis.
+
+#### Build 4 — Car · The cargo tells a different story
+
+**People and purpose.** Kit reports a smooth trip in the test car.
+Jamilla opens the recorder case and finds a jagged line where the
+temperature should be steady. Is the ground getting hotter, or did
+a bump shake a sensor loose? Old Miner Pete brings two frame samples
+of equal length. He bets Zuzu can tell which one bent permanently
+without knowing what either is made of.
+
+1. **Structure and suspension.** Reuse the bridge test. Apply the
+   same force to two sections of different area to show stress
+   (force per area). Compare stretch as a fraction of original
+   length to show strain. Unload and look for a permanent bend.
+   Build a chassis around the cargo, fit springs and dampers, then
+   replay the bump with the recorder beside a fixed reference.
+   Secure the sensor and retest before blaming the suspension.
+2. **Steering and differential.** Connect the drive unit, axles and
+   steering links. Paint a stripe on each tire and trace a tight
+   turn from above. The outer wheel travels farther. Lock the driven
+   wheels together to see tire scrub, then fit a differential so
+   they can turn at different speeds. Adjust the front wheels so
+   the inner one steers through the tighter angle.
+3. **Brake heat and air resistance.** Fit brakes and repeat the same
+   descent empty and loaded. Watch kinetic energy become heat. Give
+   the brakes less time to cool between stops and compare the next
+   stop. In the wind tunnel, change only the body shape. Read the
+   drag gauge at the same airspeed, then check that the new shell
+   still lets cooling air through.
+
+**Proving run.** Move the heavy case to a different bay. Complete a
+bumpy bend and repeated stops with stable sensor readings, wheels in
+contact and brakes within their heat limit. Kit asks Zuzu to point
+out the first bump on both recordings. The car gets the whole team
+and its gear to the dock. Dr. Maya's next reading is offshore.
+
+#### Build 5 — Boat · The return trip is upstream
+
+**People and purpose.** Mr. Chen brings back the sketch from *The
+Floating Challenge* (`boat_puzzle`). His raft carried supplies across
+the lake. Dr. Maya, the river biologist, needs a craft that can hold
+a sampling position and bring the instruments back against a current.
+She points to a fish facing upstream. “Which way is it moving past
+that rock?”
+
+1. **Displacement and buoyancy.** Press the same mass of model metal
+   into a compact lump and a hollow hull. Collect the displaced
+   water in a transparent tank. At rest afloat, the displaced water
+   weighs as much as the loaded boat. Add cargo one piece at a time
+   and mark how much hull remains above water. The metal stayed the
+   same. The shape changed how much water it could push aside before
+   flooding.
+2. **Balance and stability.** Keep total mass fixed. Slide the heavy
+   case to one side, then raise it above the deck. Apply the same
+   small wave after each change. Compare steady lean with the ability
+   to return upright. Try a wider hull and lower stowage. Tow the
+   candidates at the same speed and compare drag before choosing.
+3. **Propulsion and navigation.** Fit the drive, propeller and rudder.
+   Show water moving astern as the boat gains forward speed. Repeat
+   Maya's fish experiment with shore markers. At 3 m/s upstream
+   through water flowing 2 m/s downstream, the boat gains just
+   1 m/s upstream over land. Switch to a crosscurrent and draw the
+   heading needed to reach a buoy without drifting past it.
+
+**Proving voyage.** Shift the load after the first stop and change
+the current. Hold position inside the sampling circle, keep the deck
+clear of water and return under power with a reserve. Maya can now
+compare readings along the channel. On the map, two stretches of
+water look connected, but a ridge blocks the view. Jamilla draws a
+question mark over the missing stretch.
+
+#### Build 6 — Plane · A map with a missing strip
+
+**People and purpose.** **Jo**, an adult survey pilot who saves
+every imperfect map, lays two aerial photographs on the table.
+There is a blank strip between them. Jo thinks the camera missed a
+frame. Zuzu can test that idea against the ground track. Nita marks
+the area to survey and a nesting area to avoid.
+
+1. **Lift, weight, thrust and drag.** Fit a wing to the car's wind
+   tunnel rig. Show all four forces on the assembled plane. Hold
+   airspeed and wing angle steady while changing wing area, then
+   lock the wing and vary airspeed. Read lift against the loaded
+   weight. Increase the angle to the airflow until the flow
+   separates and lift drops. Replay the stall in slow motion.
+   Choose a propulsion unit that can balance drag in steady level
+   flight with power left for the climb.
+2. **Balance and control.** Fit the camera and move it along the
+   fuselage. Watch the balance mark move relative to the allowed
+   range. Use the elevator to pitch, ailerons to roll and rudder to
+   yaw, one at a time. Bank the model and see the lift arrow tilt.
+   Recover level flight, then coordinate the controls in a turn.
+3. **Navigation.** Replace the boat's current arrow with wind.
+   Compare the direction the nose points with the path over the
+   ground. Overlay the camera footprint on that path. A crosswind
+   can open a gap even when every exposure fires. If the camera
+   works, which heading will close it?
+
+**Proving flight.** Jo changes the wind and camera weight in the
+simulator. Rebalance, take off, cover the missing strip with
+overlapping images, avoid the nesting area and land inside the
+marked zone. Jo pins the completed map beside Jamilla's sketch.
+A faint side channel curves toward the thriving patch. The player
+lays the moisture readings over the image and chooses a third
+sampling point to test the idea that water follows the old channel.
+Jamilla circles the next question. Can they keep a patch alive
+somewhere with no channel at all?
+
+At the observatory, try the same wing and propeller with the air
+dial turned down to zero. Lift and propeller thrust disappear.
+
+#### Build 7 — Spacecraft · The garden goes dark every orbit
+
+**People and purpose.** Jamilla wants to know whether the plants
+can make it through the dark part of an orbit. Dr. Maya asks for a
+full light-and-dark record before trusting the greenhouse. Jo
+takes the navigation console. Mr. Chen sends back his first chain
+drawing, with the last arrow left blank. This time Zuzu draws the
+connections, assigns the power budget and decides whether to launch.
+
+Give each module a bench trial, then connect it to the others.
+A passing part can still fail as part of the ship.
+
+1. **Frame, hull and materials certification.** Assemble the truss
+   and pressure shell around the payload. Follow the load through
+   each joint, run UTM samples against the mission load with a
+   margin and pressure-test the model hull. Save the mass and test
+   result with the chosen part. A stronger, heavier brace spends
+   mass the propulsion team must move.
+2. **Propulsion and efficiency.** In the vacuum simulator compare
+   the stationary craft's spinning propeller with a rocket ejecting
+   mass backward. The ship moves forward as exhaust carries momentum
+   backward. Compare two sealed engine modules using the same mass
+   of propellant. Trace thrust over time and compare the total push
+   (impulse) each delivers. Use abstract propellant cards.
+3. **Guidance, navigation and communication.** From the same height,
+   draw the paths for a slow, medium and fast sideways launch.
+   Overlay the curved planet. An orbit keeps falling around it.
+   Choose a path clear of the surface, aim the antenna at a relay
+   and buffer readings during a signal gap. A missing transmission
+   and a dead sensor have different traces when contact returns.
+4. **Power, thermal control and shielding.** Connect panels, storage,
+   instruments and heaters. Reuse the e-bike energy gauge. Slide
+   the ship into shadow and watch generation fall while the loads
+   keep drawing power. Compare insulation that slows heat transfer
+   with a radiator that sheds heat. Test a separate shield against
+   a simulated atmospheric entry heat pulse.
+5. **Life support and greenhouse payload.** Fit the air and water
+   loops and Jamilla's recorder. Step through light and shadow.
+   Track temperature, water, oxygen and carbon dioxide against the
+   mission bands. Dim the lamps to save energy and check which
+   readings change later. Keep essential life support powered.
+   Compare two schedules over a whole cycle before choosing one.
+6. **Landing system.** Bring back Kit's suspension traces. Drop the
+   loaded lander in a simulator, vary leg travel and stance, then
+   change gravity and slope. Watch for a hard stop or a tipped
+   payload. Retest the final mass after any module swap.
+
+**Proving mission.** With the complete craft, run a longer shadow
+and a relay outage. The player must reach a stable simulated orbit,
+keep the greenhouse and life support within limits, recover the
+missing record and demonstrate a safe landing in the descent test.
+If the heater cuts out, trace the first dip in the power graph,
+revise that subsystem and replay the affected tests. A failed trial
+never destroys the ship.
+
+**Into Act 3.** Once the joint rehearsal passes, the team clears the
+mission for departure. On the new world Jamilla opens her first
+sketch beside two empty habitat plots. This time she hands Zuzu
+the pencil. The player chooses what to measure, what to keep the
+same and what to change in the habitat simulator before committing
+resources on the surface. The spacecraft got them here. A sustained
+living system is still the goal.
 
 ---
 
@@ -392,6 +748,43 @@ violations of this discipline — observe-step gating is not
 implemented and observation emissions are hard-coded into specific
 scenes (see `.claude/bugs/2026-04-27-quest-engine-and-traversal.md`).
 Future quest work must move toward this discipline, not away from it.
+
+### Vehicle builds and field trials
+
+The briefs in §3.1 describe the intended play. Use the existing
+quest, construction, testing and milestone systems to implement them.
+The garage journal keeps the player's prediction, chosen configuration,
+test conditions and result together. A later lesson can replay the
+earlier run with one variable changed. If the player missed an optional
+side quest, offer its comparison on the bench.
+
+**World-model integration (§8.1).** Read biome, terrain and the
+relevant local conditions for each test. A traction trial needs its
+surface, a boat needs current and a wing needs airflow. Record test
+evidence through the existing observation and quest systems. Use
+milestones for completed builds and the discovery system for places
+actually visited. Seeing an instrument, using it and applying the
+lesson under changed conditions supply distinct evidence for Seen,
+Interacted and Understood, subject to §8.5. Keep a single record of
+each accomplishment. The same load, power and environmental tests
+serve the neighborhood, regional vehicles and the habitat.
+
+**Repository alignment still needed.** The phase headings in
+`data/milestones.js` already give the seven builds in order. The
+current game does not enforce all the trials or their order.
+
+- `data/progression.js` places planned boats second. Preserve saved
+  era IDs such as `era_2_boats` when aligning the display order,
+  prerequisites and next-era lookup with §3.1.
+- Keep early buoyancy and wing experiments available. Require the
+  completed car for full boat credit and the completed boat for full
+  plane credit. Existing dependencies let buoyancy start from
+  `ms_neighborhood_hero` and wing construction from `ms_car_complete`.
+  Neither chain by itself proves the preceding vehicle was built.
+- Keep prior repairs, knowledge, reputation and quest rewards. Add
+  evidence from the proving runs to completion checks. In particular,
+  an early raft crossing cannot award a powered boat, and passing a
+  reputation threshold cannot demonstrate orbital flight.
 
 ### Construction System
 
@@ -635,8 +1028,8 @@ Today: organizes learning into goals. Supports local quests, multi-
 step engineering quests, region unlock quests, NPC trust quests,
 act-level milestones.
 
-Scales to: spacecraft module completion, terraforming milestones,
-multi-region cooperation chains.
+Scales to the seven linked build trials in §3.1, spacecraft module
+tests, terraforming milestones and multi-region cooperation.
 
 Discipline: quests refer to systems and data, not hard-coded scene
 interactions. Observation gating must be implemented and respected
@@ -732,6 +1125,31 @@ Regions are unlocked through a combination of:
 - Transportation upgrades
 - Map discovery
 
+### What each build makes possible
+
+The Earth regions follow the resource dependencies in `data/regions.js`.
+The orbit row follows `data/milestones.js`. The partner assignments
+are examples. Every first build must be possible with the resources
+already available. Regional access can include
+a partner workshop or arranged transit. Keep map discovery, trust
+and language progress separate from access to a resource.
+
+| Completed build | Access | What Zuzu and a partner do next |
+|---|---|---|
+| Bike · `ms_neighborhood_hero` and `ms_motion_basics` are related milestones | Sonoran Desert, available from the start | Compare Arizona copper with an insulator for the e-bike. Use a locally supplied pack for the first ride. |
+| E-bike · `ms_ebike_complete` | Mexico & Andes | A battery technician shares two pack test records. Compare energy per unit mass for a longer hill route. Andean lithium supports later upgrades. |
+| Motorcycle · `ms_motorcycle_complete` | Anatolian Plateau | A metalworker sends two frame sections. Compare their load traces and mass before choosing the car chassis. |
+| Car · `ms_car_complete` | Zagros / Iranian Plateau | A workshop partner supplies alloy samples. Compare weathered fittings against fresh ones before choosing the boat hardware. |
+| Boat · `ms_boat_complete` | Arabian Region and East African Savanna / Swahili Coast | One survey crew shares a heat log, another a coastal drift chart. Use both to plan a flight with cooling limits and crosswinds. |
+| Plane · `ms_plane_complete` | Yunnan / Xishuangbanna | An electronics team helps compare two sensor packages for accuracy and power draw during the spacecraft's shadow trial. |
+| Spacecraft · `ms_spacecraft_complete` | Orbit and the transition to Act 3 | Replay the orbital greenhouse record as a baseline for habitat trials under unfamiliar conditions. |
+
+Give the partner a question and a reason to want the result back.
+For example, match an approved material term on a sample tag to the
+correct test record, then return the annotated graph so both workshops
+can use it. Author names, dialogue and cultural details under §2.
+These routes describe future play.
+
 ### Language as gameplay
 
 - NPCs trust the player more when they learn greetings and
@@ -749,10 +1167,10 @@ Regions are unlocked through a combination of:
 Per `data/regions.js` and `data/languages.js`:
 
 1. **Sonoran Desert / Arizona** — desert biome — English, Spanish,
-   Arabic. First non-English exposure is Arabic, introduced through
-   a family or mentor character with Levantine flavoring. Spanish
-   is naturally present in NPC speech. Concepts: desert ecology,
-   copper, silica, bike repair, bridge construction, heat survival.
+   Arabic. Mariam introduces Modern Standard Arabic in Act 1 (§3).
+   Spanish appears in approved neighborhood interactions. Concepts
+   include desert ecology, copper, silica, bike repair, bridge
+   construction and heat survival.
 
 2. **Mexico & Andes** — highland biome — Quechua + Spanish.
    Concepts: silver, lithium brine, obsidian, high-altitude ecology,
@@ -856,13 +1274,14 @@ document.
 
 ### Act Structure
 
-- Is Act 2 fully global, or mostly Arizona plus selected resource
-  expeditions?
+- How much field time does Zuzu spend in each of the six partner
+  regions compared with the home garage?
 - Does the player physically travel to each region, or access some
   through map/mission nodes?
 - Is the spacecraft built in one central garage/hangar, or
   assembled across multiple regions?
-- Is the spacecraft a single megaquest or a modular questline?
+- Which spacecraft module teams can Zuzu work with in parallel
+  before the integrated flight rehearsal?
 - Does Act 3 involve one alien planet, multiple planets, or one
   planet with multiple biomes?
 - Is Act 3 mostly quest-driven, sandbox, or hybrid?
@@ -914,8 +1333,8 @@ document.
 
 ### Bridge / Construction
 
-- Is the bridge scene a one-time tutorial or recurring design
-  pattern?
+- Which later bridge projects warrant a full construction scene
+  beyond reusing load tests in the car and spacecraft?
 - Should the player manually place beams and supports?
 - Should the bridge fail visibly if poorly designed?
 - Should the system validate using simplified physics or rule-
@@ -927,8 +1346,8 @@ document.
 
 - How does fog-of-war/discovery work on the global map?
 - Does each region require language proficiency to enter?
-- How does the player physically reach distant regions —
-  spacecraft? Existing transit?
+- Which partner routes use arranged transit, and which does Zuzu
+  open by demonstrating a vehicle on a local route?
 
 ### Language
 
@@ -937,19 +1356,19 @@ document.
 - Does pronunciation matter if speech recognition is not available?
 - Does TTS speak each language?
 - Are translations always visible, or unlocked gradually?
-- Does Arabic remain the primary first non-English exposure, or
-  should the order vary by player choice?
+- After Mariam introduces Arabic in Act 1, how much freedom should
+  the player have to choose the order of later language encounters?
 
 ### Spacecraft
 
 - What type of spacecraft: rocket, spaceplane, modular capsule, or
   fictional educational craft?
 - How realistic should propulsion be?
-- Are fuels included, or abstracted?
-- Does the player test each module?
-- Does failure cause rebuild loops or narrative feedback?
-- Does the bike influence spacecraft design thematically,
-  mechanically, or visually?
+- Which properties should the simulated propellant cards display?
+- How should the player review linked module tests when a design
+  change affects more than one subsystem?
+- Which visual details of Zuzu's first bike should reappear on the
+  craft alongside the recorder and the chain diagram?
 
 ### Educational Weird-Zones
 
@@ -1137,3 +1556,7 @@ Future carry-forward substrate documents must include an equivalent
   their primitive integration per §8.1. Existing arc.md prose is
   preserved verbatim except for these additive references and
   status markers.
+- v1.5 — 2026-12-24 — Added the seven vehicle builds in §3.1,
+  with character roles, hands-on experiments and proving runs.
+  Aligned the acts, regional work and open questions with that
+  order. Recorded remaining game-data differences in §4.
