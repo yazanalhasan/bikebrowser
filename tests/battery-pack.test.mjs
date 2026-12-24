@@ -448,3 +448,74 @@ test('module spec round-trips', () => {
   const m = makeModule('m', { type: 'nmc', v: 14.8, ah: 5, ohm: 0.12, maxA: 10, s: 4, p: 2 });
   assert.equal(m.cells, 8);
 });
+
+// ── Show why, and the series-vs-parallel comparison ──────────────────────────
+
+import { explainPack, describeShape, comparePacks, COMPARE_LAMP } from '../src/renderer/game/systems/batteryPack.js';
+
+test('explainPack shows the arithmetic: series adds volts, Ah stays; parallel adds Ah, volts stay', () => {
+  const s = analyzePack({ units: cells(4), links: chain(['c1', 'c2', 'c3', 'c4']) });
+  const sl = explainPack(s, cells(4));
+  assert.equal(sl[0], 'Pack: 4 in series, 1 parallel branch (4S1P)');
+  assert.match(sl[1], /3\.7 \+ 3\.7 \+ 3\.7 \+ 3\.7 = 14\.8 V/);
+  assert.match(sl[2], /each cell stays 2\.5 Ah/);
+  const p = analyzePack({ units: cells(4), links: side(['c1', 'c2', 'c3', 'c4']) });
+  const pl = explainPack(p, cells(4));
+  assert.match(pl[1], /each cell stays 3\.7 V/);
+  assert.match(pl[2], /2\.5 \+ 2\.5 \+ 2\.5 \+ 2\.5 = 10 Ah/);
+  assert.equal(describeShape({ s: 4, p: 2 }), '4 in series, 2 parallel branches');
+});
+
+test('explainPack says nothing for a broken, mixed or empty pack (the note explains those)', () => {
+  assert.deepEqual(explainPack(analyzePack({ units: [], links: [] }), []), []);
+  const bad = analyzePack({ units: cells(2), links: [[LEAD_NEG, LEAD_POS]] });
+  assert.deepEqual(explainPack(bad, cells(2)), []);
+  const mixed = [makeCell('c1', 'nmc'), makeCell('c2', 'lfp')];
+  assert.deepEqual(explainPack(analyzePack({ units: mixed, links: chain(['c1', 'c2']) }), mixed), []);
+});
+
+test('comparePacks: same four cells, same lamp - series is brighter, parallel lasts longer', () => {
+  const c = comparePacks('nmc', 4);
+  assert.equal(c.series.analysis.voltage, 14.8);
+  assert.equal(c.series.analysis.ah, 2.5);
+  assert.equal(c.parallel.analysis.voltage, 3.7);
+  assert.equal(c.parallel.analysis.ah, 10);
+  assert.ok(c.series.lamp.brightness > c.parallel.lamp.brightness * 2, 'series brighter');
+  assert.ok(c.parallel.lamp.runtimeH > c.series.lamp.runtimeH * 5, 'parallel lasts longer');
+  assert.equal(c.series.effect, 'brighter');
+  assert.equal(c.parallel.effect, 'lasts longer');
+  assert.equal(COMPARE_LAMP.ratedV, 14.8);
+  assert.equal(c.series.lamp.level, 'bright');
+  assert.equal(c.parallel.lamp.level, 'dim');
+});
+
+import { explainParts } from '../src/renderer/game/systems/batteryPack.js';
+test('explainParts gives the meter sums, and nothing for a pack that is not clean', () => {
+  const u = cells(4);
+  const s = explainParts(analyzePack({ units: u, links: chain(['c1', 'c2', 'c3', 'c4']) }), u);
+  assert.equal(s.vSum, '3.7 + 3.7 + 3.7 + 3.7');
+  assert.equal(s.vTotal, '14.8 V');
+  assert.equal(s.ahSum, '2.5 stays');
+  assert.equal(s.ahLine, 'stays 2.5 Ah (Ah only add in parallel)');
+  assert.equal(s.vLine, '3.7 + 3.7 + 3.7 + 3.7 = 14.8 V');
+  const p = explainParts(analyzePack({ units: u, links: side(['c1', 'c2', 'c3', 'c4']) }), u);
+  assert.equal(p.ahSum, '2.5 + 2.5 + 2.5 + 2.5');
+  assert.equal(p.ahTotal, '10 Ah');
+  assert.equal(p.ahLine, '2.5 + 2.5 + 2.5 + 2.5 = 10 Ah');
+  assert.equal(p.vLine, 'stays 3.7 V (volts only add in series)');
+  assert.equal(explainParts(analyzePack({ units: u, links: [] }), u), null);
+});
+
+test('explainPack counts modules, not the cells inside them (3 modules in series = 44.4 V, not 12 terms)', () => {
+  const spec = { v: 14.8, ah: 5, ohm: 0.12, maxA: 10, s: 4, p: 2 };
+  const mods = ['m1', 'm2', 'm3'].map((id) => makeModule(id, spec));
+  const a = analyzePack({ units: mods, links: chain(['m1', 'm2', 'm3']) });
+  assert.equal(a.voltage, 44.4);
+  const l = explainPack(a, mods);
+  assert.equal(l[0], 'Pack: 12 in series, 2 parallel branches (12S2P)');
+  assert.equal(l[1], 'Volts add in series: 14.8 + 14.8 + 14.8 = 44.4 V');
+  assert.match(l[2], /each module stays 5 Ah/);
+  const parts = explainParts(a, mods);
+  assert.equal(parts.vShort, '14.8+14.8+14.8');
+  assert.equal(parts.ahShort, 'stays 5 Ah');
+});

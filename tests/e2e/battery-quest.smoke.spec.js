@@ -146,6 +146,11 @@ async function predictAndLock(page, answers, touch) {
 
 async function playAll(page, tag, touch) {
   await openWorkshop(page);
+  // a locked tab is readable, pressable, and says why: it is the next lesson
+  const lockedTab = await control(page, 'tab_parallel');
+  expect(lockedTab.locked).toBe(true);
+  await press(page, 'tab_parallel', touch);
+  expect((await state(page)).message).toMatch(/Next lesson/);
   await shot(page, `${tag}-01-predict`);
 
   // ── 1 Series. The meters are hidden until the prediction is locked.
@@ -166,6 +171,9 @@ async function playAll(page, tag, touch) {
   st = await state(page);
   expect(st.analysis.voltage).toBe(14.8);
   expect(st.analysis.ah).toBe(2.5);
+  // every made connection stays drawn: 5 leads (3 between cells, 2 to the pack leads), clamped on, no open socket left
+  // (the last lead takes a moment to run out and clamp on)
+  await expect.poll(async () => (await state(page)).drawn).toMatchObject({ leads: 5, clamps: 8, open: 0 });
   await shot(page, `${tag}-04-series-ok`);
   await press(page, 'primary', touch);
   await expect.poll(async () => (await saved(page)).batteryPack?.done).toContain('series');
@@ -218,8 +226,15 @@ async function playAll(page, tag, touch) {
   expect(s.batteryPack.ledger[0]).toMatchObject({ stage: 'series', predicted: { v: 14.8 }, actual: { v: 14.8 } });
   expect(s.journal.some((l) => l.includes('Battery workshop'))).toBe(true);
 
-  // Leave (Done button) and the garage resumes.
+  // The last stage's button opens the series-vs-parallel comparison; the same lamp shows both packs.
   await press(page, 'primary', touch);
+  await expect.poll(async () => (await state(page)).view).toBe('compare');
+  await shot(page, `${tag}-12-compare-series`);
+  await press(page, 'cmp_parallel', touch);
+  await expect.poll(async () => (await state(page)).compare).toBe('parallel');
+  await shot(page, `${tag}-13-compare-parallel`);
+  // Leave (the X) and the garage resumes.
+  await press(page, 'close', touch);
   await expect.poll(async () => (await garage(page)).paused).toBe(false);
 }
 
@@ -250,7 +265,7 @@ for (const vp of [
       if (vp.touch) await page.touchscreen.tap(c.x, c.y); else await page.mouse.click(c.x, c.y);
       await expect.poll(async () => (await saved(page)).ebike?.design?.pack).toBe('built');
       expect((await saved(page)).ebike.design.built).toEqual({ series: 12, parallel: 2, chemistry: 'nmc' });
-      await shot(page, `${vp.tag}-12-bench-my-pack`);
+      await shot(page, `${vp.tag}-14-bench-my-pack`);
       await page.keyboard.press('Escape');
 
       expect(problems.filter((p) => !ignorable(p))).toEqual([]);
@@ -262,11 +277,13 @@ test.describe('battery workshop: keyboard only', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   async function focusTo(page, id) {
-    for (let i = 0; i < 60; i += 1) {
+    for (let i = 0; i < 90; i += 1) {
       const cs = await controls(page);
       const cur = cs.find((c) => c.focused);
       const tgt = cs.find((c) => c.id === id);
       if (cur?.id === id) return;
+      // Arrow keys move to the nearest control in that direction; where that lands somewhere odd, Tab walks the list.
+      if (i >= 12) { await page.keyboard.press('Tab'); await page.waitForTimeout(80); continue; }
       const dx = tgt.x - cur.x;
       const dy = tgt.y - cur.y;
       const order = Math.abs(dy) > Math.abs(dx) * 0.5

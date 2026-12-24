@@ -29,7 +29,8 @@
       "x": 36,
       "y": 84,
       "w": 728,
-      "h": 40
+      "h": 40,
+      "count": 5
     },
     "goal": {
       "x": 36,
@@ -40,41 +41,46 @@
     "board": {
       "x": 36,
       "y": 172,
-      "w": 484,
-      "h": 256,
+      "w": 500,
+      "h": 240,
       "leadInset": 56,
       "edge": 24,
-      "cellScale": 1.1,
-      "moduleScale": 1,
+      "cellScale": 1.5,
+      "moduleScale": 1.25,
       "leadScale": 1.25
     },
     "note": {
       "x": 36,
-      "y": 434,
-      "w": 484,
-      "h": 92
+      "y": 418,
+      "w": 500,
+      "h": 108
     },
     "predict": {
-      "x": 36,
+      "x": 552,
       "y": 172,
-      "w": 484,
+      "w": 212,
       "h": 354,
-      "optionH": 46,
-      "optionGap": 8
+      "optionH": 38,
+      "optionGap": 6,
+      "cols": 2
     },
     "meters": {
-      "x": 532,
+      "x": 552,
       "y": 172,
-      "w": 232,
-      "h": 214,
+      "w": 212,
+      "h": 198,
       "cols": 1,
-      "rowH": 36
+      "rowH": 36,
+      "rows": {
+        "big": 48,
+        "small": 34
+      }
     },
     "lamp": {
-      "x": 532,
-      "y": 394,
-      "w": 232,
-      "h": 132
+      "x": 552,
+      "y": 376,
+      "w": 212,
+      "h": 150
     },
     "footer": {
       "x": 36,
@@ -91,11 +97,27 @@
       "r": 9,
       "hit": 42,
       "lane": 16,
-      "laneStep": 5
+      "laneStep": 5,
+      "ring": 10
     },
     "wire": {
-      "core": 3,
-      "edge": 5
+      "core": 5,
+      "edge": 9,
+      "clampScale": 1.25
+    },
+    "compare": {
+      "x": 36,
+      "y": 172,
+      "w": 500,
+      "h": 354,
+      "diagramW": 260,
+      "diagramH": 110
+    },
+    "compareLamp": {
+      "x": 552,
+      "y": 172,
+      "w": 212,
+      "h": 354
     }
   },
   "portrait": {
@@ -138,7 +160,7 @@
         "x": 14,
         "y": 156,
         "w": 372,
-        "h": 384,
+        "h": 324,
         "leadInset": 44,
         "edge": 30,
         "cellScale": 1.75,
@@ -147,35 +169,40 @@
       },
       "note": {
         "x": 14,
-        "y": 546,
+        "y": 486,
         "w": 372,
-        "h": 84
+        "h": 132
       },
       "predict": {
         "x": 14,
-        "y": 156,
+        "y": 622,
         "w": 372,
-        "h": 474,
-        "optionH": 52,
-        "optionGap": 6
+        "h": 146,
+        "optionH": 38,
+        "optionGap": 6,
+        "cols": 4
       },
       "meters": {
         "x": 14,
-        "y": 638,
+        "y": 624,
         "w": 246,
-        "h": 124,
+        "h": 142,
         "cols": 2,
-        "rowH": 36
+        "rowH": 36,
+        "rows": {
+          "big": 44,
+          "small": 30
+        }
       },
       "lamp": {
         "x": 266,
-        "y": 638,
+        "y": 624,
         "w": 120,
-        "h": 124
+        "h": 142
       },
       "footer": {
         "x": 14,
-        "y": 770,
+        "y": 772,
         "w": 372,
         "h": 70,
         "buttonH": 52,
@@ -183,6 +210,25 @@
         "clearW": 90,
         "primaryW": 172,
         "gap": 10
+      },
+      "compare": {
+        "x": 14,
+        "y": 156,
+        "w": 372,
+        "h": 330,
+        "diagramW": 170,
+        "diagramH": 92
+      },
+      "compareLamp": {
+        "x": 14,
+        "y": 492,
+        "w": 372,
+        "h": 274
+      },
+      "wire": {
+        "core": 4,
+        "edge": 7,
+        "clampScale": 1.0
       }
     }
   }

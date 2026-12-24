@@ -10176,7 +10176,7 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "e363a9bc2a0e48d5ffa221c4ed55ce7db2e1c392344ac2458dc839433796dd9d",
+      "sha256": "51fb219d2fa7ba2d7cf08494bd8258a965f99f48d6f268f4e88ac433c931a9af",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
@@ -10204,7 +10204,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_battery.py cut() (comfy_ebike.cut): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline",
+        "post": "comfy_battery.py cut() (comfy_ebike.cut): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline; then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo",
         "raw_sha256": "1dd3b47680b7789a39479e387f3b494792a4a3344eb9ff29d36d521af75446a5",
         "gpu_index": 1,
         "date": "2026-12-24",
@@ -10225,7 +10225,7 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "c2b0b9fcf642812e4ada06732cccc73a683bf3937268dbb52a01b426e7bf8315",
+      "sha256": "27981b0d307a4e3449bc307b3557a868e9409c42ce6b97560b880c1edddac604",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
@@ -10253,7 +10253,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "as bat_cell_nmc, then finish_battery_art.py lfp_from(): blue wrap hue-shifted to green, gold ends kept (hand-authored recolour)",
+        "post": "as bat_cell_nmc, then finish_battery_art.py lfp_from(): blue wrap hue-shifted to green, gold ends kept (hand-authored recolour); then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo",
         "raw_sha256": "1dd3b47680b7789a39479e387f3b494792a4a3344eb9ff29d36d521af75446a5",
         "gpu_index": 1,
         "date": "2026-12-24",
@@ -10263,246 +10263,131 @@
     {
       "slot": "bat_lamp_off",
       "target_repo_path": "public/game/battery/bat_lamp_off.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        54,
-        72
+        83,
+        82
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "86c50f8f15d4dd3da8296883dfe6c15a4597167ae980d27c45404b925c2e8ba6",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "90fe1c1022d84cf6a2857fcdc595660931ab2373b831e2bae008918b42642726",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
-        "prompt": "one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, ",
-        "seed": 24,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_battery.py cut(), then finish_battery_art.py lamp_state(off): glass pixels re-lit to pale grey-blue",
-        "raw_sha256": "00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779",
-        "gpu_index": 1,
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
         "date": "2026-12-24",
-        "tool": "COMFYUI"
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
     },
     {
       "slot": "bat_lamp_dim",
       "target_repo_path": "public/game/battery/bat_lamp_dim.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        54,
-        72
+        83,
+        82
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "bc96b294d4bb3e66aa3b3e83d0bc5a34805cd0a12ff17d7501d430fad52efc51",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "7e691d150376f067fc624b14b2060754d298e3819940eb5c671ab9c334a28a08",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
-        "prompt": "one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, ",
-        "seed": 24,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "as bat_lamp_off, state dim: 30% lit glass, dithered halo",
-        "raw_sha256": "00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779",
-        "gpu_index": 1,
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
         "date": "2026-12-24",
-        "tool": "COMFYUI"
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
     },
     {
       "slot": "bat_lamp_half",
       "target_repo_path": "public/game/battery/bat_lamp_half.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        54,
-        72
+        83,
+        82
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "6c82e84a38cd157b39df2add7c5fbaf9acc2043b2d2e1222cf2858ac22eaeef1",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "fd5169ef4e477237309c3de839727d283354950f0e313264c4d19d77ab6e6efc",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
-        "prompt": "one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, ",
-        "seed": 24,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "as bat_lamp_off, state half: 62% lit glass, dithered halo",
-        "raw_sha256": "00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779",
-        "gpu_index": 1,
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
         "date": "2026-12-24",
-        "tool": "COMFYUI"
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
     },
     {
       "slot": "bat_lamp_bright",
       "target_repo_path": "public/game/battery/bat_lamp_bright.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        54,
-        72
+        83,
+        82
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "7ba1eaecc1f01b434e63c94a15fe2a8d0d738377936f30d40adf6625abef0cb2",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "8bb95ef022195fa97f0575fae82cb75380a6728dee0301fb7e2a7abed4053fd1",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
-        "prompt": "one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, ",
-        "seed": 24,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "as bat_lamp_off, state bright: glass as generated, dithered halo",
-        "raw_sha256": "00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779",
-        "gpu_index": 1,
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
         "date": "2026-12-24",
-        "tool": "COMFYUI"
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
     },
     {
       "slot": "bat_lamp_glare",
       "target_repo_path": "public/game/battery/bat_lamp_glare.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        54,
-        72
+        83,
+        82
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "db2a609415e98bdae7da49f6b3b1eca0ec9c765e73df44e6921add8c997f74e5",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "ad32799547bb312799a650b9e0aefa71e186f852bc6c4e75ba47941e69021463",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
-        "prompt": "one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, ",
-        "seed": 24,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "as bat_lamp_off, state glare: glass pushed to white-hot, wide dithered halo",
-        "raw_sha256": "00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779",
-        "gpu_index": 1,
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
         "date": "2026-12-24",
-        "tool": "COMFYUI"
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
     },
     {
@@ -10513,13 +10398,13 @@
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        31,
-        16
+        40,
+        22
       ],
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
-      "sha256": "40ce5758111ce48e3fe35ff55a1f54bd36c9284b34ee05438ddbfde2b6bafdfe",
+      "sha256": "14f926efc9f079958640d9a1446afa9aac9465b641cd4a9af94b855e8c450f54",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
@@ -10539,13 +10424,65 @@
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "BatteryPack",
       "size": [
-        31,
-        16
+        40,
+        22
       ],
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
-      "sha256": "ee565a456e42cc2fd022cb186ae9f62cc0686e623a30c48a08d07d8778378314",
+      "sha256": "17b8becaecec2721d7c7a4bd27dbae6f572f1dab002031f98b8aee54b597b1f7",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_clamp_pos",
+      "target_repo_path": "public/game/battery/bat_clamp_pos.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        22,
+        13
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "71fff444db6b7a2e480c5a231cd8c7a9c7e8cc0313b3a852bf58b11cda3ffd1f",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_clamp_neg",
+      "target_repo_path": "public/game/battery/bat_clamp_neg.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        22,
+        13
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "8a5756c52909e41351dc267af52f47925d01ff75ba8a2335a34b1a026e19c186",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
@@ -10560,50 +10497,27 @@
     {
       "slot": "bat_station",
       "target_repo_path": "public/game/battery/bat_station.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "ZuzuGarage",
       "size": [
-        80,
-        65
+        110,
+        90
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "59af25dc12420460fcaec7ccff5a6a01efaeaba86d9d8f065b65f077adc7de0d",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "6ca250d02a4afe91ab88540dec62ec6db45a543e6b26a8e97fa3e602f5a9cef2",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
-        "prompt": "one small wooden workbench seen from the front, a plastic cell holder on top with three round battery cells standing in it, a glowing yellow light bulb on the top, drawer below, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, chair, shelf unit, cupboard, large, room, ",
-        "seed": 13,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_battery.py cut(), then finish_battery_art.py: a stray second drawer unit beside the right leg erased by hand (50,50)-(71,66), re-trimmed",
-        "raw_sha256": "e0216f7b1afb1c6e1a3ad269737285f9809905cee172f79917f3c94f4ebc8292",
-        "gpu_index": 1,
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
         "date": "2026-12-24",
-        "tool": "COMFYUI"
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
     }
   ]

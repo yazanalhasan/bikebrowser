@@ -1,19 +1,21 @@
 # Act 2 battery workshop art: provenance
 
-Every file is status **reference** (owner curation pending). The cells, the lamp (five states) and the station are **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, **GPU1 only**; GPU0 was lost and never used); 40 seeds per cell/lamp and 24 per station were surveyed and one was picked by looking at a contact sheet. The two clip leads are hand-authored in Pillow. The finished module in the scene reuses `ebike_battery_pack` unchanged. Machine-readable copy: `docs/act2-battery-art.provenance.json`; registered in `docs/act1-art-manifest.json` with `slot` == key (`src/renderer/game/data/batteryArt.js`). `tests/battery-art.test.mjs` fails if a key has no file, a wrong size cap, a non-transparent PNG, no provenance row or a sha256 that does not match.
+Every file is status **reference** (owner curation pending). The two cells are **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, **GPU1 only**; GPU0 was lost and never used); 40 seeds per cell were surveyed and one was picked by looking at a contact sheet; round 2 paints a permanent +/- on each body by hand. The five lamp states, the station (with its +/- faceplate), the two pack leads and the two terminal clamps are hand-authored in Pillow (round 2: the generated lamp/station were softer and the lamp states looked alike). The finished module in the scene reuses `ebike_battery_pack` unchanged. Machine-readable copy: `docs/act2-battery-art.provenance.json`; registered in `docs/act1-art-manifest.json` with `slot` == key (`src/renderer/game/data/batteryArt.js`). `tests/battery-art.test.mjs` fails if a key has no file, a wrong size cap, a non-transparent PNG, no provenance row or a sha256 that does not match.
 
 | key | origin | size | max | sha256 |
 |---|---|---|---|---|
-| `bat_cell_nmc` | generated | 49x19 | 64 | `e363a9bc2a0e48d5ffa221c4ed55ce7db2e1c392344ac2458dc839433796dd9d` |
-| `bat_cell_lfp` | generated | 49x19 | 64 | `c2b0b9fcf642812e4ada06732cccc73a683bf3937268dbb52a01b426e7bf8315` |
-| `bat_lamp_off` | generated | 54x72 | 72 | `86c50f8f15d4dd3da8296883dfe6c15a4597167ae980d27c45404b925c2e8ba6` |
-| `bat_lamp_dim` | generated | 54x72 | 72 | `bc96b294d4bb3e66aa3b3e83d0bc5a34805cd0a12ff17d7501d430fad52efc51` |
-| `bat_lamp_half` | generated | 54x72 | 72 | `6c82e84a38cd157b39df2add7c5fbaf9acc2043b2d2e1222cf2858ac22eaeef1` |
-| `bat_lamp_bright` | generated | 54x72 | 72 | `7ba1eaecc1f01b434e63c94a15fe2a8d0d738377936f30d40adf6625abef0cb2` |
-| `bat_lamp_glare` | generated | 54x72 | 72 | `db2a609415e98bdae7da49f6b3b1eca0ec9c765e73df44e6921add8c997f74e5` |
-| `bat_lead_pos` | authored | 31x16 | 40 | `40ce5758111ce48e3fe35ff55a1f54bd36c9284b34ee05438ddbfde2b6bafdfe` |
-| `bat_lead_neg` | authored | 31x16 | 40 | `ee565a456e42cc2fd022cb186ae9f62cc0686e623a30c48a08d07d8778378314` |
-| `bat_station` | generated | 80x65 | 96 | `59af25dc12420460fcaec7ccff5a6a01efaeaba86d9d8f065b65f077adc7de0d` |
+| `bat_cell_nmc` | generated | 49x19 | 64 | `51fb219d2fa7ba2d7cf08494bd8258a965f99f48d6f268f4e88ac433c931a9af` |
+| `bat_cell_lfp` | generated | 49x19 | 64 | `27981b0d307a4e3449bc307b3557a868e9409c42ce6b97560b880c1edddac604` |
+| `bat_lamp_off` | authored | 83x82 | 96 | `90fe1c1022d84cf6a2857fcdc595660931ab2373b831e2bae008918b42642726` |
+| `bat_lamp_dim` | authored | 83x82 | 96 | `7e691d150376f067fc624b14b2060754d298e3819940eb5c671ab9c334a28a08` |
+| `bat_lamp_half` | authored | 83x82 | 96 | `fd5169ef4e477237309c3de839727d283354950f0e313264c4d19d77ab6e6efc` |
+| `bat_lamp_bright` | authored | 83x82 | 96 | `8bb95ef022195fa97f0575fae82cb75380a6728dee0301fb7e2a7abed4053fd1` |
+| `bat_lamp_glare` | authored | 83x82 | 96 | `ad32799547bb312799a650b9e0aefa71e186f852bc6c4e75ba47941e69021463` |
+| `bat_lead_pos` | authored | 40x22 | 40 | `14f926efc9f079958640d9a1446afa9aac9465b641cd4a9af94b855e8c450f54` |
+| `bat_lead_neg` | authored | 40x22 | 40 | `17b8becaecec2721d7c7a4bd27dbae6f572f1dab002031f98b8aee54b597b1f7` |
+| `bat_clamp_pos` | authored | 22x13 | 32 | `71fff444db6b7a2e480c5a231cd8c7a9c7e8cc0313b3a852bf58b11cda3ffd1f` |
+| `bat_clamp_neg` | authored | 22x13 | 32 | `8a5756c52909e41351dc267af52f47925d01ff75ba8a2335a34b1a026e19c186` |
+| `bat_station` | authored | 110x90 | 112 | `6ca250d02a4afe91ab88540dec62ec6db45a543e6b26a8e97fa3e602f5a9cef2` |
 
 ## Generated recipes
 
@@ -23,7 +25,7 @@ Prompt: one single cylindrical lithium battery cell lying flat horizontally, exa
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, battery pack, box, case, several batteries, group, row, charger, remote, flashlight, torch, 
 
-Post: comfy_battery.py cut() (comfy_ebike.cut): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline
+Post: comfy_battery.py cut() (comfy_ebike.cut): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline; then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo
 
 ### bat_cell_lfp (seed 16, raw sha256 `1dd3b47680b7789a39479e387f3b494792a4a3344eb9ff29d36d521af75446a5`, GPU 1)
 
@@ -31,55 +33,7 @@ Prompt: one single cylindrical lithium battery cell lying flat horizontally, exa
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, battery pack, box, case, several batteries, group, row, charger, remote, flashlight, torch, 
 
-Post: as bat_cell_nmc, then finish_battery_art.py lfp_from(): blue wrap hue-shifted to green, gold ends kept (hand-authored recolour)
-
-### bat_lamp_off (seed 24, raw sha256 `00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779`, GPU 1)
-
-Prompt: one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
-
-Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, 
-
-Post: comfy_battery.py cut(), then finish_battery_art.py lamp_state(off): glass pixels re-lit to pale grey-blue
-
-### bat_lamp_dim (seed 24, raw sha256 `00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779`, GPU 1)
-
-Prompt: one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
-
-Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, 
-
-Post: as bat_lamp_off, state dim: 30% lit glass, dithered halo
-
-### bat_lamp_half (seed 24, raw sha256 `00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779`, GPU 1)
-
-Prompt: one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
-
-Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, 
-
-Post: as bat_lamp_off, state half: 62% lit glass, dithered halo
-
-### bat_lamp_bright (seed 24, raw sha256 `00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779`, GPU 1)
-
-Prompt: one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
-
-Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, 
-
-Post: as bat_lamp_off, state bright: glass as generated, dithered halo
-
-### bat_lamp_glare (seed 24, raw sha256 `00f5e7f31751146babaccd22063e1c55383ac1c7d3ae6d262d910cc2b03e2779`, GPU 1)
-
-Prompt: one single classic glass light bulb standing upright, clear glass with a thin glowing wire filament inside, gold screw base, glowing warm yellow light, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
-
-Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, lamp shade, table lamp, lamp post, lantern, fixture, wire, cord, socket, two bulbs, 
-
-Post: as bat_lamp_off, state glare: glass pushed to white-hot, wide dithered halo
-
-### bat_station (seed 13, raw sha256 `e0216f7b1afb1c6e1a3ad269737285f9809905cee172f79917f3c94f4ebc8292`, GPU 1)
-
-Prompt: one small wooden workbench seen from the front, a plastic cell holder on top with three round battery cells standing in it, a glowing yellow light bulb on the top, drawer below, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette
-
-Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, chair, shelf unit, cupboard, large, room, 
-
-Post: comfy_battery.py cut(), then finish_battery_art.py: a stray second drawer unit beside the right leg erased by hand (50,50)-(71,66), re-trimmed
+Post: as bat_cell_nmc, then finish_battery_art.py lfp_from(): blue wrap hue-shifted to green, gold ends kept (hand-authored recolour); then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo
 
 ## Act 1 gates (ebike_gates.py, from feat/act2-ebike-art, run on these files; every number must be 0)
 

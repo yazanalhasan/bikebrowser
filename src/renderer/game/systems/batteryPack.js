@@ -539,3 +539,97 @@ export function completeStage(gameState, stageId, links, now = Date.now()) {
     feedback: predictionFeedback(correctAll),
   };
 }
+
+// ── Show why: the arithmetic behind each meter ───────────────────────────────
+
+/** "3.7 + 3.7 + 3.7 + 3.7 = 14.8" (or "3.7 stays 3.7" for one term). */
+function sumLine(value, n, unit, stays) {
+  const v = Number.isInteger(value) ? value : Math.round(value * 100) / 100;
+  if (n <= 1) return `${stays} stays ${v} ${unit}`;
+  return `${Array(n).fill(v).join(' + ')} = ${Math.round(v * n * 100) / 100} ${unit}`;
+}
+
+/** The plain-words name of a regular pack: "4 in series, 2 parallel branches". */
+export function describeShape(shape) {
+  if (!shape) return null;
+  const branch = shape.p === 1 ? '1 parallel branch' : `${shape.p} parallel branches`;
+  return `${shape.s} in series, ${branch}`;
+}
+
+/**
+ * The lines shown beside the meters. Only for a clean, regular pack (every unit
+ * the same); anything else returns [] and the note explains the wiring problem.
+ * volts: series adds. capacity: parallel adds.
+ */
+export function explainPack(analysis, units) {
+  if (!analysis || analysis.status !== 'ok' || !isHealthy(analysis) || !analysis.shape) return [];
+  const used = (units || []).filter((u) => !analysis.loose.includes(u.id));
+  if (!used.length) return [];
+  const first = used[0];
+  if (used.some((u) => u.v !== first.v || u.ah !== first.ah)) return [];
+  // count UNITS (a module is already 4S2P inside), not the cells inside them
+  const s = analysis.shape.s / (first.s || 1);
+  const p = analysis.shape.p / (first.p || 1);
+  const unitV = first.v;
+  const unitAh = first.ah;
+  const perUnit = first.kind === 'module' ? 'module' : 'cell';
+  const out = [];
+  out.push(`Pack: ${describeShape(analysis.shape)}${analysis.config ? ` (${analysis.config})` : ''}`);
+  out.push(`Volts add in series: ${sumLine(unitV, s, 'V', `each ${perUnit}`)}`);
+  out.push(`Amp-hours add in parallel: ${sumLine(unitAh, p, 'Ah', `each ${perUnit}`)}`);
+  return out;
+}
+
+/**
+ * The same four cells, wired two ways, on one shared lamp. Pure, so the
+ * comparison card shows the real numbers and not a picture of them.
+ */
+export const COMPARE_LAMP = Object.freeze({ ratedV: 14.8, ratedW: 3, label: '14.8 V lamp' });
+
+export function comparePacks(typeId = 'nmc', n = 4) {
+  const cells = Array.from({ length: n }, (_, i) => makeCell(`c${i + 1}`, typeId));
+  const chain = [];
+  for (let i = 0; i < n - 1; i += 1) chain.push([termPos(cells[i].id), termNeg(cells[i + 1].id)]);
+  chain.push([LEAD_NEG, termNeg(cells[0].id)], [LEAD_POS, termPos(cells[n - 1].id)]);
+  const side = [];
+  for (let i = 0; i < n - 1; i += 1) side.push([termPos(cells[i].id), termPos(cells[i + 1].id)], [termNeg(cells[i].id), termNeg(cells[i + 1].id)]);
+  side.push([LEAD_NEG, termNeg(cells[0].id)], [LEAD_POS, termPos(cells[0].id)]);
+  const mk = (id, links, effect) => {
+    const analysis = analyzePack({ units: cells, links });
+    return { id, analysis, lamp: loadTest(analysis, COMPARE_LAMP), effect };
+  };
+  return {
+    cells: n,
+    series: mk('series', chain, 'brighter'),
+    parallel: mk('parallel', side, 'lasts longer'),
+  };
+}
+
+/**
+ * Short pieces for the meters: the sum that makes each number.
+ * { vSum: '3.7 + 3.7 + 3.7 + 3.7', vTotal: '14.8 V', ahSum: 'stays 2.5', ahTotal: '2.5 Ah' }
+ */
+export function explainParts(analysis, units) {
+  const lines = explainPack(analysis, units);
+  if (!lines.length) return null;
+  const used = (units || []).filter((u) => !analysis.loose.includes(u.id));
+  const first = used[0];
+  const s = analysis.shape.s / (first.s || 1);
+  const p = analysis.shape.p / (first.p || 1);
+  const fv = (n) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
+  const vTotal = `${fv(analysis.voltage)} V`;
+  const ahTotal = `${fv(analysis.ah)} Ah`;
+  return {
+    shapeWords: describeShape(analysis.shape),
+    vSum: s > 1 ? Array(s).fill(fv(first.v)).join(' + ') : `${fv(first.v)} stays`,
+    ahSum: p > 1 ? Array(p).fill(fv(first.ah)).join(' + ') : `${fv(first.ah)} stays`,
+    // the sentence shown under each meter: the sum, or "stays" when that side adds nothing
+    vLine: s > 1 ? `${Array(s).fill(fv(first.v)).join(' + ')} = ${vTotal}` : `stays ${vTotal} (volts only add in series)`,
+    ahLine: p > 1 ? `${Array(p).fill(fv(first.ah)).join(' + ')} = ${ahTotal}` : `stays ${ahTotal} (Ah only add in parallel)`,
+    vShort: s > 1 ? Array(s).fill(fv(first.v)).join('+') : `stays ${vTotal}`,
+    ahShort: p > 1 ? Array(p).fill(fv(first.ah)).join('+') : `stays ${ahTotal}`,
+    vTotal,
+    ahTotal,
+    lines,
+  };
+}

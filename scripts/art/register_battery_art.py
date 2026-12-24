@@ -28,14 +28,16 @@ DATE = '2026-12-24'
 CONTRACT = {
     'bat_cell_nmc': ('prop', 'icon', 64, 'BatteryPack'),
     'bat_cell_lfp': ('prop', 'icon', 64, 'BatteryPack'),
-    'bat_lamp_off': ('prop', 'icon', 72, 'BatteryPack'),
-    'bat_lamp_dim': ('prop', 'icon', 72, 'BatteryPack'),
-    'bat_lamp_half': ('prop', 'icon', 72, 'BatteryPack'),
-    'bat_lamp_bright': ('prop', 'icon', 72, 'BatteryPack'),
-    'bat_lamp_glare': ('prop', 'icon', 72, 'BatteryPack'),
+    'bat_lamp_off': ('prop', 'icon', 96, 'BatteryPack'),
+    'bat_lamp_dim': ('prop', 'icon', 96, 'BatteryPack'),
+    'bat_lamp_half': ('prop', 'icon', 96, 'BatteryPack'),
+    'bat_lamp_bright': ('prop', 'icon', 96, 'BatteryPack'),
+    'bat_lamp_glare': ('prop', 'icon', 96, 'BatteryPack'),
     'bat_lead_pos': ('prop', 'icon', 40, 'BatteryPack'),
     'bat_lead_neg': ('prop', 'icon', 40, 'BatteryPack'),
-    'bat_station': ('prop', 'ground', 96, 'ZuzuGarage'),
+    'bat_clamp_pos': ('prop', 'icon', 32, 'BatteryPack'),
+    'bat_clamp_neg': ('prop', 'icon', 32, 'BatteryPack'),
+    'bat_station': ('prop', 'ground', 112, 'ZuzuGarage'),
 }
 
 
@@ -52,17 +54,12 @@ def size(path):
 GENERATED = {
     'bat_cell_nmc': ('bat_cell', 16, 'comfy_battery.py cut() (comfy_ebike.cut): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline'),
     'bat_cell_lfp': ('bat_cell', 16, 'as bat_cell_nmc, then finish_battery_art.py lfp_from(): blue wrap hue-shifted to green, gold ends kept (hand-authored recolour)'),
-    'bat_lamp_off': ('bat_lamp', 24, 'comfy_battery.py cut(), then finish_battery_art.py lamp_state(off): glass pixels re-lit to pale grey-blue'),
-    'bat_lamp_dim': ('bat_lamp', 24, 'as bat_lamp_off, state dim: 30% lit glass, dithered halo'),
-    'bat_lamp_half': ('bat_lamp', 24, 'as bat_lamp_off, state half: 62% lit glass, dithered halo'),
-    'bat_lamp_bright': ('bat_lamp', 24, 'as bat_lamp_off, state bright: glass as generated, dithered halo'),
-    'bat_lamp_glare': ('bat_lamp', 24, 'as bat_lamp_off, state glare: glass pushed to white-hot, wide dithered halo'),
-    'bat_station': ('bat_station', 13, 'comfy_battery.py cut(), then finish_battery_art.py: a stray second drawer unit beside the right leg erased by hand (50,50)-(71,66), re-trimmed'),
 }
 DEVIATIONS = {
-    'bat_cell_nmc': 'a small gold emblem on the wrap (model detail); plus/minus marks are drawn by the scene, not the sprite',
-    'bat_station': 'workbench shows a small keyboard-like electronics panel; bulb glass is blue-green rather than yellow',
+    'bat_cell_nmc': 'a small gold emblem on the wrap (model detail)',
 }
+# round 2 (2026-12-24): the +/- marks on both cell bodies are painted by author_battery_quest.py mark_cell() after the above
+MARKED = ('bat_cell_nmc', 'bat_cell_lfp')
 
 
 def main():
@@ -105,6 +102,8 @@ def main():
                 'post': gen[2], 'raw_sha256': sha(raw), 'raw_file': g['file'], 'gpu_index': g['gpu_index'],
                 'generation_seconds': g['seconds'], 'seeds_surveyed': '40 (cells, lamps) / 24 (stations), picked by eye from a contact sheet',
             })
+        if key in MARKED:
+            row['post'] = row['post'] + '; then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo'
         rows.append(row)
     with open(PROV, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(rows, fh, indent=2, ensure_ascii=False)
@@ -136,10 +135,10 @@ def main():
         fh.write('\n')
 
     lines = ['# Act 2 battery workshop art: provenance', '',
-             'Every file is status **reference** (owner curation pending). The cells, the lamp (five states) and the station are '
+             'Every file is status **reference** (owner curation pending). The two cells are '
              '**generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, '
-             '**GPU1 only**; GPU0 was lost and never used); 40 seeds per cell/lamp and 24 per station were surveyed and one was picked by '
-             'looking at a contact sheet. The two clip leads are hand-authored in Pillow. The finished module in the scene reuses '
+             '**GPU1 only**; GPU0 was lost and never used); 40 seeds per cell were surveyed and one was picked by '
+             'looking at a contact sheet; round 2 paints a permanent +/- on each body by hand. The five lamp states, the station (with its +/- faceplate), the two pack leads and the two terminal clamps are hand-authored in Pillow (round 2: the generated lamp/station were softer and the lamp states looked alike). The finished module in the scene reuses '
              '`ebike_battery_pack` unchanged. Machine-readable copy: `docs/act2-battery-art.provenance.json`; registered in `docs/act1-art-manifest.json` '
              'with `slot` == key (`src/renderer/game/data/batteryArt.js`). `tests/battery-art.test.mjs` fails if a key has '
              'no file, a wrong size cap, a non-transparent PNG, no provenance row or a sha256 that does not match.', '',

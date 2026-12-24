@@ -151,76 +151,92 @@ def module():
 
 
 # ── lamp ─────────────────────────────────────────────────────────────────────
+# Round 2: the five states differ in FOUR ways, not hue alone: how much of the glass is lit,
+# the filament colour and thickness, the halo radius and the halo density (glare also grows rays).
 
-def lamp(level):
-    W, H = 64, 72
-    im = canvas(W, H)
-    cx, cy, R = 32, 28, 16
-    glow = {
-        'off': None,
-        'dim': ((255, 232, 150), 0.18, 20),
-        'half': ((255, 226, 120), 0.32, 24),
-        'bright': ((255, 238, 140), 0.5, 28),
-        'glare': ((255, 250, 200), 0.7, 31),
-    }[level]
-    # halo (dithered, so it stays pixel art)
-    if glow:
-        col, a, rad = glow
-        for y in range(H):
-            for x in range(W):
-                d = math.hypot(x - cx, y - cy)
-                if R < d <= rad:
-                    t = 1 - (d - R) / (rad - R)
-                    if (x + y) % 2 == 0 and t > 0.25 or (x % 2 == 0 and y % 2 == 0 and t > 0.05):
-                        px(im, x, y, (col[0], col[1], col[2], int(255 * a * (0.5 + t))))
-    # glass
-    fills = {
-        'off': ((200, 214, 224, 255), (170, 188, 204, 255), (130, 150, 170, 255)),
-        'dim': ((236, 232, 196, 255), (222, 208, 150, 255), (190, 170, 110, 255)),
-        'half': ((255, 244, 176, 255), (248, 224, 120, 255), (214, 178, 70, 255)),
-        'bright': ((255, 252, 214, 255), (255, 238, 130, 255), (236, 196, 70, 255)),
-        'glare': ((255, 255, 246, 255), (255, 250, 190, 255), (250, 222, 120, 255)),
-    }[level]
-    for y in range(cy - R, cy + R + 1):
+LAMP_STATES = {
+    #        lit-glass radius (0 = none, 99 = all), halo radius, halo density (0..1), filament, glass base
+    'off':    (0, 0, 0.0, (92, 80, 80, 255), ((204, 216, 226, 255), (174, 190, 206, 255), (132, 150, 170, 255))),
+    'dim':    (6, 5, 0.22, (214, 126, 60, 255), ((220, 218, 200, 255), (196, 188, 160, 255), (150, 142, 124, 255))),
+    'half':   (11, 11, 0.50, (255, 176, 70, 255), ((244, 226, 160, 255), (230, 200, 110, 255), (186, 150, 70, 255))),
+    'bright': (99, 18, 0.75, (255, 232, 140, 255), ((255, 244, 170, 255), (255, 222, 96, 255), (232, 176, 52, 255))),
+    'glare':  (99, 25, 0.95, (255, 255, 255, 255), ((255, 255, 244, 255), (255, 250, 200, 255), (255, 226, 120, 255))),
+}
+HALO_RGB = {'dim': (255, 226, 150), 'half': (255, 214, 110), 'bright': (255, 226, 96), 'glare': (255, 250, 210)}
+
+
+def bulb(im, cx, cy, level, R=17, base=True):
+    lit_r, _, _, fil, glass = LAMP_STATES[level]
+    for y in range(cy - R, cy + R + 12):
         for x in range(cx - R, cx + R + 1):
-            d = math.hypot(x - cx, y - cy)
-            if d <= R:
-                t = ((x - cx) + (y - cy)) / (2.0 * R)
-                px(im, x, y, fills[0] if t < -0.35 else fills[1] if t < 0.3 else fills[2])
-    # neck from the bulb to the base
-    for y in range(cy + R - 3, cy + R + 8):
-        w = 8 if y < cy + R + 3 else 7
-        for x in range(cx - w, cx + w + 1):
-            t = (x - cx) / float(w)
-            px(im, x, y, fills[0] if t < -0.4 else fills[1] if t < 0.4 else fills[2])
-    # filament: two posts and a coil
+            neck = y > cy + R - 4
+            inside = (math.hypot(x - cx, y - cy) <= R) if not neck else (abs(x - cx) <= (9 if y < cy + R + 4 else 8) and y <= cy + R + 9)
+            if not inside:
+                continue
+            t = ((x - cx) + (y - cy)) / (2.0 * R)
+            c = glass[0] if t < -0.35 else glass[1] if t < 0.3 else glass[2]
+            if lit_r:
+                d = math.hypot(x - cx, y - (cy - 1))
+                if d <= lit_r:       # the lit part of the glass, brightest at the filament
+                    k = d / float(lit_r)
+                    hot = {'dim': (234, 160, 84), 'half': (255, 196, 84), 'bright': (255, 238, 150), 'glare': (255, 255, 250)}[level]
+                    if lit_r == 99 or k < 0.75:
+                        c = (hot[0], hot[1], hot[2], 255) if (lit_r == 99 or k < 0.45) else c
+                    if lit_r != 99 and 0.45 <= k < 0.75:
+                        c = (min(255, (c[0] + hot[0]) // 2), min(255, (c[1] + hot[1]) // 2), min(255, (c[2] + hot[2]) // 2), 255)
+            px(im, x, y, c)
     post = (74, 66, 66, 255)
     for y in range(cy - 2, cy + R + 6):
         px(im, cx - 4, y, post)
         px(im, cx + 4, y, post)
-    coil_hot = {'off': (96, 84, 84, 255), 'dim': (226, 150, 70, 255), 'half': (255, 190, 80, 255),
-                'bright': (255, 236, 160, 255), 'glare': (255, 255, 255, 255)}[level]
+    thick = 2 if level in ('off', 'dim', 'half') else 3
     for i, x in enumerate(range(cx - 4, cx + 5)):
-        px(im, x, cy - 3 + (1 if i % 2 else 0), coil_hot)
-        px(im, x, cy - 2 + (1 if i % 2 else 0), coil_hot)
-    # glint
+        for k in range(thick):
+            px(im, x, cy - 3 + (1 if i % 2 else 0) + k, fil)
     px(im, cx - 9, cy - 9, (255, 255, 255, 255))
     px(im, cx - 8, cy - 10, (255, 255, 255, 255))
     px(im, cx - 10, cy - 8, (255, 255, 255, 255))
-    # screw base: three brass rings, a dark foot
-    y0 = cy + R + 8
-    for i in range(3):
-        hbands(im, cx - 9, cx + 9, y0 + i * 4, y0 + i * 4 + 2, [BRASS_HI, BRASS, BRASS_LO])
-        rect(im, cx - 9, y0 + i * 4 + 3, cx + 9, y0 + i * 4 + 3, BRASS_LO)
-    rect(im, cx - 5, y0 + 12, cx + 5, y0 + 14, BLK)
-    rect(im, cx - 5, y0 + 12, cx + 5, y0 + 12, BLK_HI)
-    # outline the physical lamp only (not the halo)
+    if base:
+        y0 = cy + R + 8
+        for i in range(3):
+            hbands(im, cx - 9, cx + 9, y0 + i * 4, y0 + i * 4 + 2, [BRASS_HI, BRASS, BRASS_LO])
+            rect(im, cx - 9, y0 + i * 4 + 3, cx + 9, y0 + i * 4 + 3, BRASS_LO)
+        rect(im, cx - 5, y0 + 12, cx + 5, y0 + 14, BLK)
+        rect(im, cx - 5, y0 + 12, cx + 5, y0 + 12, BLK_HI)
+
+
+def lamp(level):
+    W, H = 88, 104
+    im = canvas(W, H)
+    cx, cy, R = 44, 40, 17
+    _, rad, dens, _, _ = LAMP_STATES[level]
+    # solid body first (to know where the halo may not paint), then the halo behind it
     body = canvas(W, H)
-    for y in range(H):
-        for x in range(W):
-            r_, g_, b_, a_ = im.getpixel((x, y))
-            if a_ == 255:
-                body.putpixel((x, y), (r_, g_, b_, 255))
+    bulb(body, cx, cy, level, R)
+    if rad:
+        col = HALO_RGB[level]
+        every = {'dim': 4, 'half': 2, 'bright': 1, 'glare': 1}[level]
+        for y in range(H):
+            for x in range(W):
+                if body.getpixel((x, y))[3]:
+                    continue
+                d = min(math.hypot(x - cx, y - cy) - R, 99)
+                if d <= 0 or d > rad:
+                    continue
+                t = 1 - d / rad
+                keep = (x + y) % 2 == 0 if every == 2 else (x % 2 == 0 and y % 2 == 0) if every == 4 else (not (x % 2 == 1 and y % 2 == 1) if dens < 0.9 else True)
+                if keep and t > (1 - dens) * 0.5:
+                    px(im, x, y, (col[0], col[1], col[2], int(255 * (0.35 + 0.5 * t))))
+        if level == 'glare':   # rays, so the over-driven lamp has a different silhouette, not only a bigger halo
+            for ang in range(0, 360, 45):
+                for r_ in range(R + 8, R + 24):
+                    x = int(round(cx + r_ * math.cos(math.radians(ang))))
+                    y = int(round(cy + r_ * math.sin(math.radians(ang))))
+                    if body.getpixel((x, y))[3] == 0 and 0 <= x < W and 0 <= y < H:
+                        px(im, x, y, (255, 252, 228, 255))
+                        px(im, x + 1, y, (255, 252, 228, 255))
+    im.alpha_composite(body)
+    # outline the physical lamp only
     olb = outline(body.copy())
     for y in range(H):
         for x in range(W):
@@ -229,67 +245,157 @@ def lamp(level):
     return im  # raw canvas; main() crops all five frames to one shared box
 
 
-# ── pack leads ───────────────────────────────────────────────────────────────
+# ── clip leads and clamps ────────────────────────────────────────────────────
+# One insulated clip, drawn natively at the size it is shown: boot (colour), ribbed grip, steel jaws with
+# teeth, a short cable stub on the left. Points right. Warm-brown (#2a1a14) outline, light from the top left.
+
+CLIP = {
+    'red': ((244, 128, 104, 255), (206, 70, 54, 255), (146, 42, 38, 255)),
+    'blue': ((122, 136, 160, 255), (78, 90, 114, 255), (52, 58, 78, 255)),
+}
+
+
+def clip(w, h, color, mark=None):
+    hi, base, lo = CLIP[color]
+    im = canvas(w, h)
+    mid = h // 2
+    stub = max(3, w // 10)
+    boot_w = int(w * 0.46)
+    bx0, bx1 = stub, stub + boot_w
+    # cable stub
+    rect(im, 0, mid - 1, stub, mid + 1, base)
+    rect(im, 0, mid - 1, stub, mid - 1, hi)
+    rect(im, 0, mid + 1, stub, mid + 1, lo)
+    # boot with rounded corners
+    for y in range(1, h - 1):
+        band = hi if y == 1 else lo if y >= h - 3 else base
+        for x in range(bx0, bx1 + 1):
+            if (y in (1, h - 2)) and (x in (bx0, bx1)):
+                continue
+            px(im, x, y, band)
+    for x in range(bx0 + 3, bx1 - 1, 3):   # grip ribs
+        for y in range(3, h - 3):
+            px(im, x, y, lo)
+    # jaws
+    jl = w - bx1 - 1
+    gap0 = max(2, h // 5)
+    for i in range(jl):
+        x = bx1 + 1 + i
+        gap = max(1, gap0 - (i * gap0) // max(1, jl - 1))
+        thick = max(2, h // 5)
+        top_y1 = mid - gap // 2 - 1
+        bot_y0 = mid + (gap + 1) // 2
+        for k in range(thick):
+            c = STEEL_HI if k == 0 else STEEL if k == 1 else STEEL_MID
+            px(im, x, top_y1 - k, c)
+            c2 = STEEL_MID if k == 0 else STEEL_LO if k >= 1 else STEEL
+            px(im, x, bot_y0 + k, c2)
+        if i % 2 == 1 and i > jl // 3:    # teeth on the inner edges
+            px(im, x, top_y1 + 1 if gap > 1 else top_y1, STEEL_LO)
+            px(im, x, bot_y0 - 1 if gap > 1 else bot_y0, STEEL_LO)
+    if mark and w >= 30:
+        cream = (250, 244, 226, 255)
+        mx, my = bx0 + boot_w // 2 + 1, mid
+        for i in range(-2, 3):
+            px(im, mx + i, my, cream)
+        if mark == '+':
+            for i in range(-2, 3):
+                px(im, mx, my + i, cream)
+    return trim(outline(im), 0)
+
 
 def lead(color):
-    hi, base, lo = (RED_HI, RED, RED_LO) if color == 'red' else (BLK_HI, BLK, BLK_LO)
-    im = canvas(32, 22)
-    # insulated handle (right), steel jaws (left), a short wire stub on the right
-    hbands(im, 12, 27, 4, 17, [hi, base, base, base, base, base, base, lo, lo, lo, lo, lo, lo, lo])
-    rect(im, 12, 4, 27, 4, hi)
-    hbands(im, 2, 11, 6, 9, [STEEL_HI, STEEL, STEEL_MID, STEEL_MID])
-    hbands(im, 2, 11, 12, 15, [STEEL_HI, STEEL, STEEL_MID, STEEL_LO])
-    for x in range(3, 11, 2):  # teeth
-        px(im, x, 10, STEEL_LO)
-        px(im, x, 11, STEEL_LO)
-    rect(im, 28, 9, 31, 12, base)
-    rect(im, 28, 9, 31, 9, hi)
-    # symbol on the handle
-    mark = (250, 250, 250, 255)
-    for i in range(-2, 3):
-        px(im, 20 + i, 10, mark)
-    if color == 'red':
-        for i in range(-2, 3):
-            px(im, 20, 10 + i, mark)
-    return trim(outline(im), 0)
+    return clip(40, 22, 'red' if color == 'red' else 'blue', '+' if color == 'red' else '-')
+
+
+def clamp(color):
+    return clip(22, 13, 'red' if color == 'red' else 'blue')
+
+
+# ── marks painted on the cell bodies (applied to the generated cell sprites) ──
+
+def mark_cell(path):
+    """Permanent +/- on a cell body: minus near the flat (negative) end at the left, plus near the nub at the right."""
+    im = Image.open(path).convert('RGBA')
+    w, h = im.size
+    cy = h // 2
+    cream = (250, 244, 226, 255)
+
+    def sym(cx, plus):
+        pts = [(cx + i, cy) for i in range(-2, 3)] + ([(cx, cy + i) for i in range(-2, 3) if i] if plus else [])
+        halo = set()
+        for (x, y) in pts:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    halo.add((x + dx, y + dy))
+        for (x, y) in halo - set(pts):
+            if 0 <= x < w and 0 <= y < h and im.getpixel((x, y))[3]:
+                im.putpixel((x, y), OL)
+        for (x, y) in pts:
+            if 0 <= x < w and 0 <= y < h:
+                im.putpixel((x, y), cream)
+
+    sym(7, False)
+    sym(w - 12, True)
+    return im
 
 
 # ── garage station ───────────────────────────────────────────────────────────
 
 def station():
-    W, H = 88, 76
+    W, H = 112, 100
     im = canvas(W, H)
-    # small workbench: top slab, drawer front, legs
-    rect(im, 2, 38, 85, 50, WOOD)
-    hbands(im, 2, 85, 38, 50, [WOOD_HI, WOOD_HI, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO])
-    for x in (14, 30, 46, 62, 76):
-        rect(im, x, 41, x, 47, WOOD_LO)
-    hbands(im, 6, 81, 51, 66, [WOOD, WOOD, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO])
-    rect(im, 8, 53, 79, 64, (126, 80, 42, 255))
-    rect(im, 8, 53, 79, 53, WOOD)
-    rect(im, 40, 57, 47, 59, BRASS)
-    rect(im, 40, 57, 47, 57, BRASS_HI)
-    rect(im, 6, 66, 10, 74, WOOD_LO)
-    rect(im, 77, 66, 81, 74, WOOD_LO)
-    # cell holder with three cells standing in it (left)
-    rect(im, 8, 30, 38, 38, (70, 74, 84, 255))
-    rect(im, 8, 30, 38, 31, (112, 118, 130, 255))
+    # bench: top slab, drawer front, legs
+    hbands(im, 2, 109, 62, 73, [WOOD_HI, WOOD_HI, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO])
+    for x in (16, 34, 52, 70, 88, 100):
+        rect(im, x, 65, x, 70, WOOD_LO)
+    hbands(im, 7, 104, 74, 90, [WOOD, WOOD] + [WOOD_LO] * 15)
+    rect(im, 9, 76, 102, 88, (126, 80, 42, 255))
+    rect(im, 9, 76, 102, 76, WOOD)
+    rect(im, 48, 80, 62, 82, BRASS)
+    rect(im, 48, 80, 62, 80, BRASS_HI)
+    rect(im, 7, 91, 12, 98, WOOD_LO)
+    rect(im, 99, 91, 104, 98, WOOD_LO)
+    # cell rack (left), enlarged: two wooden posts, three shelves, a cell on each
+    for sx in (6, 50):
+        rect(im, sx, 34, sx + 2, 61, WOOD_LO)
+        rect(im, sx, 34, sx, 61, WOOD)
     for i, k in enumerate(('nmc', 'nmc', 'lfp')):
+        y = 36 + i * 9
         hi, light, base, shade, dark, _ = WRAPS[k]
-        x0 = 10 + i * 9
-        hbands(im, x0, x0 + 6, 18, 31, [hi, light, base, base, base, shade, dark, dark])
-        rect(im, x0 + 2, 15, x0 + 4, 17, BRASS)
-        rect(im, x0 + 2, 15, x0 + 4, 15, BRASS_HI)
-    # a lit lamp (right) from the lamp sprite, scaled by 0.5
-    lamp_im = trim(lamp('bright'))
-    lamp_im = lamp_im.resize((lamp_im.width // 2, lamp_im.height // 2), Image.NEAREST)
-    im.alpha_composite(lamp_im, (50, 4))
-    # leads coiled in front (red + black)
-    for i, c in enumerate((RED, BLK)):
-        for t in range(0, 14):
-            px(im, 42 + t, 36 - (t // 4) * 0 - (i), c)
+        rect(im, 9, y + 8, 49, y + 8, WOOD)
+        hbands(im, 11, 44, y, y + 7, [hi, light, base, base, shade, shade, dark, dark])
+        rect(im, 45, y + 2, 47, y + 5, BRASS)
+        rect(im, 9, y + 2, 10, y + 5, STEEL)
+    # +/- faceplate (centre): dark panel, one red + terminal, one blue - terminal, a green lamp-ready LED
+    rect(im, 55, 30, 78, 61, (58, 66, 82, 255))
+    rect(im, 55, 30, 78, 31, (104, 114, 132, 255))
+    rect(im, 55, 30, 56, 61, (88, 98, 116, 255))
+    rect(im, 77, 32, 78, 61, (36, 42, 56, 255))
+    for tx, col, plus in ((61, (206, 70, 54, 255), True), (72, (74, 86, 124, 255), False)):
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                if dx * dx + dy * dy <= 9:
+                    px(im, tx + dx, 52 + dy, col)
+        px(im, tx - 1, 51, (250, 244, 226, 255))
+        cream = (250, 244, 226, 255)
+        for i in range(-2, 3):
+            px(im, tx + i, 41, cream)
+        if plus:
+            for i in range(-2, 3):
+                px(im, tx, 41 + i, cream)
+    rect(im, 65, 35, 68, 36, (126, 214, 98, 255))
+    # lamp (right), enlarged, lit; sits on a small base plate
+    rect(im, 84, 60, 108, 61, STEEL_MID)
+    rect(im, 84, 60, 108, 60, STEEL_HI)
+    bulb(im, 96, 24, 'bright', R=13, base=False)
+    for i in range(3):
+        hbands(im, 88, 104, 44 + i * 4, 44 + i * 4 + 2, [BRASS_HI, BRASS, BRASS_LO])
+    rect(im, 92, 56, 100, 59, BLK)
     return trim(outline(im), 0)
 
+
+ROUND2 = ('bat_lead_pos.png', 'bat_lead_neg.png', 'bat_clamp_pos.png', 'bat_clamp_neg.png', 'bat_station.png') + tuple(f'bat_lamp_{k}.png' for k in LAMP_STATES)
 
 FILES = {
     'bat_cell_nmc.png': lambda: cell('nmc'),
@@ -302,6 +408,8 @@ FILES = {
     'bat_lamp_glare.png': lambda: lamp('glare'),
     'bat_lead_pos.png': lambda: lead('red'),
     'bat_lead_neg.png': lambda: lead('black'),
+    'bat_clamp_pos.png': lambda: clamp('red'),
+    'bat_clamp_neg.png': lambda: clamp('black'),
     'bat_station.png': station,
 }
 
@@ -319,8 +427,13 @@ def main():
         b = im.getbbox()
         ub = list(b) if ub[0] is None else [min(ub[0], b[0]), min(ub[1], b[1]), max(ub[2], b[2]), max(ub[3], b[3])]
     lamps = {k: im.crop(tuple(ub)) for k, im in lamps.items()}
+    for cname in ('bat_cell_nmc.png', 'bat_cell_lfp.png'):
+        cp = os.path.join(args.out, cname)
+        if not args.all and os.path.exists(cp):
+            mark_cell(cp).save(cp, optimize=False)
+            print(cname, 'marked')
     for name, fn in FILES.items():
-        if not args.all and name not in ('bat_lead_pos.png', 'bat_lead_neg.png'):
+        if not args.all and name not in ROUND2:
             continue
         im = fn() if not name.startswith('bat_lamp_') else lamps[name]
         im.save(os.path.join(args.out, name), optimize=False)

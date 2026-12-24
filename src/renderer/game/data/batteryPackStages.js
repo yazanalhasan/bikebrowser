@@ -29,10 +29,10 @@ export const STAGES = Object.freeze([
   Object.freeze({
     id: 'series',
     tab: 'Series',
-    title: 'More push',
+    title: 'More push = more voltage',
     intro: 'One cell pushes 3.7 volts. A bulb that wants 14.8 volts barely glows on one cell. Join cells end to end: the plus of one to the minus of the next.',
     units: Object.freeze([nmc('c1'), nmc('c2'), nmc('c3', true), nmc('c4')]),
-    grid: Object.freeze({ cols: 4, rows: 1 }),
+    grid: Object.freeze({ cols: 2, rows: 2 }),
     gridPortrait: Object.freeze({ cols: 2, rows: 2 }),
     target: Object.freeze({ v: 14.8, ah: 2.5, label: 'Reach 14.8 V' }),
     lamp: Object.freeze({ ratedV: 14.8, ratedW: 3, label: '14.8 V lamp' }),
@@ -49,7 +49,7 @@ export const STAGES = Object.freeze([
   Object.freeze({
     id: 'parallel',
     tab: 'Parallel',
-    title: 'More stamina',
+    title: 'More stamina = more amp-hours',
     intro: 'A 3.7 V lamp on one cell runs for a while, then the cell is flat. Join cells side by side, plus to plus and minus to minus, and they share the work.',
     units: Object.freeze([nmc('c1'), nmc('c2'), nmc('c3'), nmc('c4'), lfp('d1')]),
     grid: Object.freeze({ cols: 1, rows: 5 }),
@@ -69,7 +69,7 @@ export const STAGES = Object.freeze([
   Object.freeze({
     id: 'both',
     tab: 'Both',
-    title: 'Push and stamina',
+    title: 'Push and stamina: both',
     intro: 'Now use both ideas. Build two strings of four cells in series, then join the two strings in parallel. Packs are named by this: 4S2P means 4 in series, 2 in parallel.',
     units: Object.freeze([
       nmc('a1'), nmc('a2'), nmc('a3'), nmc('a4'),
@@ -97,6 +97,7 @@ export const STAGES = Object.freeze([
   Object.freeze({
     id: 'bike',
     tab: 'Bike pack',
+    tabShort: 'Bike',
     title: 'The bike pack',
     intro: 'The e-bike wants about 48 volts. You have three finished 4S2P modules from the last stage. Join them in series, and the pack becomes 12S2P.',
     units: Object.freeze([mod('m1'), mod('m2'), mod('m3')]),
@@ -125,8 +126,8 @@ export const ISSUE_COPY = Object.freeze({
   leads_touching: () => 'The two pack leads are joined to each other. Nothing is left to measure.',
   cell_shorted: () => 'One cell has its own plus and minus joined together, so nothing is left for the pack. Remove that wire.',
   closed_loop: () => 'Some cells are wired in a closed ring that does not reach the pack leads.',
-  parallel_mismatch: (i) => `Cells fight each other: they start ${i.deltaV} V apart, so about ${i.equalizeA} A would flow from one to the other even with nothing connected. Cells in parallel must be the same voltage.`,
-  parallel_reversed: (i) => `Cells fight each other: one is facing backwards, so they push against each other (${i.deltaV} V apart). Turn it round.`,
+  parallel_mismatch: (i) => `These branches push at different voltages (${i.deltaV} V apart), so about ${i.equalizeA} A would flow between them even with nothing connected. Match them first: cells in parallel must start at the same voltage.`,
+  parallel_reversed: (i) => `One cell is facing backwards, so these branches push against each other (${i.deltaV} V apart). Turn the marked cell around.`,
   loose: (i) => `${i.ids.length} ${i.ids.length === 1 ? 'cell is' : 'cells are'} not connected to anything useful yet.`,
   tangled: () => 'These wires cross in a way this workshop cannot read as series or parallel. Try joining cells in simple strings first.',
 });
@@ -154,3 +155,23 @@ export function predictionFeedback(correctAll) {
     ? 'Your prediction matched the meter.'
     : 'The meter read differently from your prediction. That is useful: now you know why.';
 }
+
+/** What the units mean, said where the numbers first appear (the meters' small print). */
+export const UNIT_WORDS = Object.freeze({
+  v: 'volts (V) = how hard it pushes',
+  vShort: 'V = the push',
+  ahShort: 'Ah = stamina',
+  ah: 'amp-hours (Ah) = how long it lasts',
+  wh: 'watt-hours (Wh) = V x Ah = total energy',
+  a: 'amps (A) = how much flows at once',
+  define: 'V (volts) is the push. Ah (amp-hours) is the stamina: how long it can keep pushing. Wh (watt-hours) is V x Ah: the total energy stored.',
+});
+
+/** The series-vs-parallel comparison card. */
+export const COMPARE_COPY = Object.freeze({
+  title: 'Same four cells, wired two ways',
+  locked: 'Next lesson: build the series pack and the parallel pack first, then compare them here.',
+  series: Object.freeze({ name: 'In series', short: 'end to end', effect: 'brighter', sub: 'Volts add. Amp-hours stay.' }),
+  parallel: Object.freeze({ name: 'In parallel', short: 'side by side', effect: 'lasts longer', sub: 'Amp-hours add. Volts stay.' }),
+  lampNote: 'Same lamp, same scale for both packs.',
+});
