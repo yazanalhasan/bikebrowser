@@ -9559,27 +9559,51 @@
     {
       "slot": "ebike_frame",
       "target_repo_path": "public/game/ebike/ebike_frame.png",
-      "origin": "authored",
+      "origin": "generated",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
       "scenes": "ZuzuGarage",
       "size": [
-        144,
-        77
+        160,
+        140
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
-      "sha256": "4daf9be3da638112cb959c66205c6a5e72c83dab361da20687325588006942f2",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "14db0ba6e597a2e576d7697b4bf88d072136b4e716981a266903162084631bda",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple"
       },
       "provenance": {
-        "tool": "Pillow (scripts/art/author_ebike.py)",
-        "seed": "deterministic",
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+        "prompt": "a kid-size olive green bicycle, side view facing right, bare frame and fork with plain black tyres, bright rim highlights, bright purple wheel spokes, brown saddle and grips, no motor, no battery, no cables, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+        "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+        "seed": 2112,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1408x1216",
+        "init_image": "Act 1 sprite props/zuzu_bike.png enlarged 10x nearest on flat grey; init sha256 ea98438cd7681f0f0d4c67a0a2c42117f1a45c3cd8955d1a612996aaf0ab3d2e",
+        "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; maroon spoke pixels recoloured to Zuzu purple",
+        "raw_sha256": "7029e8666f117620cfa939a7c9108dc49a209bd8332c2628045655f615a441eb",
         "date": "2026-12-24",
-        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+        "gpu_index": 1,
+        "tool": "COMFYUI"
       }
     },
     {
@@ -9768,16 +9792,16 @@
       "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
       "scenes": "ZuzuGarage",
       "size": [
-        64,
-        41
+        36,
+        45
       ],
       "anchor_hint": "icon",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "5508dc449a7e21c742f26182e19bc23590ac1c24c5195e6f07675593ba01d49d",
+      "sha256": "337a77db38309d643f63226b543067924fd4c14d61c7f6fb3039e3849f9c6a34",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: coil is red and teal, not red and black"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: coil is copper/red cable, not strictly red and black; connectors small"
       },
       "provenance": {
         "source": "ComfyUI (local, prompts only)",
@@ -9793,18 +9817,18 @@
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
-        "prompt": "one neat coiled bundle of insulated wires, red black blue yellow and green, wrapped with black tape, with small plastic plug connectors at both ends, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, ",
-        "seed": 54,
+        "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+        "prompt": "a neat coil of thick red and black power cable bound with a tie, with a plug connector on each end, copper tips, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+        "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+        "seed": 2302,
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "init_image": null,
-        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
-        "raw_sha256": "bd83157dc97c5fef519a770bb0b818f7dfe8bca82ba73a0ac86255915aadc1a5",
+        "init_image": "Act 1 sprite items/wire_spool.png enlarged 8x nearest on flat grey; init sha256 670cf4c7e594c955c43fbfbfd93a0f154a44b269b8cc18d7faccc5ef5ef8127e",
+        "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "c133b4a1f119c6d4a7fcf01e98a207e65ae3416f35995be5dd2efee3823895c8",
         "date": "2026-12-24",
         "gpu_index": 1,
         "tool": "COMFYUI"
@@ -9818,16 +9842,16 @@
       "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
       "scenes": "ZuzuGarage",
       "size": [
-        92,
-        70
+        176,
+        124
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "193ff43a154948d46fdcfdef36b948d8d966ff1e1d1205b0e779e41d665ab8ff",
+      "sha256": "83f7befee2fa961380bb24ad6115941dc4c8830783382a3debea0627fc1e11ed",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: bench with tools, multimeter-style box and a parts row; no bike-stand clamp or pegboard rack"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack"
       },
       "provenance": {
         "source": "ComfyUI (local, prompts only)",
@@ -9843,18 +9867,18 @@
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
-        "prompt": "a sturdy wooden workbench seen from the front, tidy top with a few hand tools, a screwdriver, pliers, a multimeter with two probes and a small parts tray, an empty clear space in the middle of the bench top, drawers underneath, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, ",
-        "seed": 61,
+        "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+        "prompt": "a sturdy wooden e-bike assembly workbench seen from the front, wood grain, on top a blue-grey lithium battery pack, a small silver motor controller box, a yellow multimeter with two probe leads, a coil of red and black cable, a charger with a green light, spanners and pliers and a parts tray of screws, drawers below, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+        "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+        "seed": 2004,
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
-        "resolution": "1024x1024",
-        "init_image": null,
-        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
-        "raw_sha256": "49e4442db08d5bc7c70ffa2d760506b5acb9ec50d183a3fad556466173b80620",
+        "resolution": "1536x1280",
+        "init_image": "Act 1 sprite props/workbench.png enlarged 11x nearest on flat grey with e-bike part collage (bench); init sha256 b83011d5524d694e7dfedb5aa94040c1a373ccd864054a4b68a683caa68dc772",
+        "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "272e4148cf709ef7def88500bbd8c1a655d17a4b15011a41561aef5d874a8cc1",
         "date": "2026-12-24",
         "gpu_index": 1,
         "tool": "COMFYUI"
@@ -9863,27 +9887,51 @@
     {
       "slot": "ebike_complete_side",
       "target_repo_path": "public/game/ebike/ebike_complete_side.png",
-      "origin": "authored",
+      "origin": "generated",
       "kind": "world_prop",
       "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
       "scenes": "ZuzuGarage",
       "size": [
-        144,
-        82
+        192,
+        168
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
-      "sha256": "4261612713c1c826ed386f01fdd144fbfb81dd0f6716d459db1f0cd9f360cc44",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "4157682cb395fda1ce81d52985b9e5e3514f4c6cc56011e8c970c04f4be5bc61",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: battery on the down tube is the generated battery sprite; controller is a plain box on the seat tube"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: Act 1 Zuzu bike + plain battery box, hub-motor disc, controller and display collage re-drawn (img2img 0.42); spokes read dark purple; small controller blob near the seat tube"
       },
       "provenance": {
-        "tool": "Pillow (scripts/art/author_ebike.py)",
-        "seed": "deterministic",
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+        "prompt": "a kid-size olive green electric bicycle, side view facing right, black tyres with tread, purple wheel spokes, a large dark hub motor in the rear wheel, a blue-grey battery pack on the down tube, a small silver controller box, a small display on the handlebar, thin cables, brown saddle, bright purple wheel spokes, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+        "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+        "seed": 2222,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1600x1408",
+        "init_image": "Act 1 sprite props/zuzu_bike.png enlarged 12x nearest on flat grey with e-bike part collage (hero); init sha256 7345895683812bcd086d5c5ff9439fd16c8a4b63b24f1caa70c960054bf236b7",
+        "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; maroon spoke pixels recoloured to Zuzu purple",
+        "raw_sha256": "76585b3f79438607ce5fba1c37e727c79529294ed273c3a0d453fde3f1fab322",
         "date": "2026-12-24",
-        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+        "gpu_index": 1,
+        "tool": "COMFYUI"
       }
     },
     {

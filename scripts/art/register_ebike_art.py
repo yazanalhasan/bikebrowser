@@ -41,17 +41,19 @@ CONTRACT = {
 }
 GENERATED = {  # key -> picked seed
     'ebike_battery_pack': 22,
-    'ebike_wiring_loom': 54,
+    'ebike_frame': 2112,
+    'ebike_complete_side': 2222,
+    'ebike_wiring_loom': 2302,
     'ebike_charger': 43,
-    'ebike_workbench_overlay': 61,
+    'ebike_workbench_overlay': 2004,
 }
 DEVIATIONS = {
     'ebike_battery_pack': 'lamps are lit green dots on the side, not four unlit lamps; strap loop at one end',
-    'ebike_wiring_loom': 'coil is red and teal, not red and black',
+    'ebike_wiring_loom': 'coil is copper/red cable, not strictly red and black; connectors small',
     'ebike_charger': 'cable coiled below the box; one lamp window (blank)',
-    'ebike_workbench_overlay': 'bench with tools, multimeter-style box and a parts row; no bike-stand clamp or pegboard rack',
-    'ebike_complete_side': 'battery on the down tube is the generated battery sprite; controller is a plain box on the seat tube',
-}
+    'ebike_workbench_overlay': 'bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack',
+    'ebike_frame': 'Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple',
+    'ebike_complete_side': 'Act 1 Zuzu bike + plain battery box, hub-motor disc, controller and display collage re-drawn (img2img 0.42); spokes read dark purple; small controller blob near the seat tube',}
 
 
 def sha(path):
@@ -83,15 +85,16 @@ def main():
         if key in GENERATED:
             seed = GENERATED[key]
             g = log[(key, seed)]
+            i2i = g.get('mode') == 'img2img'
             raw = os.path.join(args.stage, g['file'])
             row.update({
                 'origin': 'generated', 'source': 'ComfyUI (local, prompts only)', 'seed': seed,
                 'prompt': g['prompt'], 'negative_prompt': g['negative_prompt'],
                 'model': g['model'], 'vae': g['vae'], 'loras': g['loras'], 'sampler': g['sampler'],
                 'scheduler': g['scheduler'], 'steps': g['steps'], 'cfg': g['cfg'],
-                'resolution': g['resolution'], 'init_image': None,
-                'workflow': 'scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py',
-                'post': 'scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, '
+                'resolution': g['resolution'], 'init_image': g.get('init_image'), 'denoise': g.get('denoise'), 'mode': g.get('mode', 'txt2img'),
+                'workflow': ('scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py' if i2i else 'scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py'),
+                'post': ('scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha' + ('; maroon spoke pixels recoloured to Zuzu purple' if key in ('ebike_frame','ebike_complete_side') else '')) if i2i else 'scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, '
                         'largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, '
                         '1-px #2a1a14 outline, box-filter fit to max_px with hard alpha',
                 'raw_sha256': sha(raw), 'raw_file': g['file'],
@@ -156,16 +159,28 @@ def main():
     for r in rows:
         if r['origin'] == 'generated':
             lines += ['### %s (seed %d, raw sha256 `%s`, GPU %d)' % (r['key'], r['seed'], r['raw_sha256'], r['gpu_index']),
+                      '', 'Mode: %s, denoise: %s' % (r.get('mode'), r.get('denoise')),
+                      '', 'Init image: %s' % r.get('init_image'),
                       '', 'Prompt: %s' % r['prompt'], '', 'Negative: %s' % r['negative_prompt'], '']
     lines += ['## Authored', '',
-              '`ebike_frame`, `ebike_motor_hub`, `ebike_display`, `ebike_controller`, `ebike_complete_side` and the six '
-              '`icon_*` files are painted by `scripts/art/author_ebike.py` (deterministic Pillow, the same method as the '
-              'Act 1 HUD icons). SDXL kept returning a whole bicycle or a games console for "frame", "controller" and '
-              '"display", and printed letter-like glyphs on screens, so those were authored. The hero reuses the generated '
-              'battery sprite.', '',
-              '## Reproduce', '', '```', 'python scripts/art/comfy_ebike.py --stage <dir> --key <key> --pick <seed> --write',
+              '`ebike_motor_hub`, `ebike_display`, `ebike_controller` and the six `icon_*` files are painted by '
+              '`scripts/art/author_ebike.py` (deterministic Pillow, the same method as the Act 1 HUD icons). SDXL drew games '
+              'consoles for controller/display and printed letter-like glyphs on screens, so those were authored.', '',
+              '## img2img from Act 1', '',
+              '`ebike_frame`, `ebike_complete_side`, `ebike_wiring_loom` and `ebike_workbench_overlay` are img2img (low denoise) '
+              'from the real Act 1 sprites (workbench, Zuzu bike, wire spool) with the e-bike parts pasted on as a collage, then '
+              'palette-snapped to the 64 colours of the Act 1 props. The earlier txt2img and flat-painted versions were below the '
+              'Act 1 bar and were replaced. Zuzu purple is restored on the spokes (see `post`).', '',
+              '## Reproduce', '', '```',
+              'python scripts/art/comfy_ebike.py --stage <dir> --key <key> --pick <seed> --write',
+              'python scripts/art/comfy_ebike_i2i.py --stage <dir> --key <key> --pick <seed> --denoise <d> --write',
               'python scripts/art/author_ebike.py', 'python scripts/art/register_ebike_art.py --stage <dir>',
-              'node scripts/generate-act1-art-registry.mjs', '```', '']
+              'node scripts/generate-act1-art-registry.mjs', '```', '',
+              '## Test fail-before / pass-after (2026-12-24)', '',
+              'Mutations run against `tests/ebike-art.test.mjs`, each restored afterwards: flipping one byte of '
+              '`ebike_frame.png` fails with "ebike_frame: sha256 differs from provenance"; moving `icon_range.png` away fails with '
+              '"icon_range.png missing"; replacing `icon_charge.png` with a 40x32 image fails (sha256 / 32x32 check). '
+              'Restored tree: 3/3 pass.', '']
     with open(DOC, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('\n'.join(lines))
     print('registered', len(rows))

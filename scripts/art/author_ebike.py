@@ -341,7 +341,6 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     jobs = {
-        'ebike_frame': make_frame(),
         'ebike_motor_hub': make_motor_hub(),
         'ebike_display': make_display(),
         'ebike_controller': make_controller(),
@@ -352,9 +351,6 @@ def main():
         'icon_range': icon_range(),
         'icon_motor_temp': icon_motor_temp(),
     }
-    bat = os.path.join(args.out, 'ebike_battery_pack.png')
-    if os.path.exists(bat):
-        jobs['ebike_complete_side'] = make_hero(bat)
     for k, im in jobs.items():
         im.save(os.path.join(args.out, k + '.png'))
         print(k, im.size)
