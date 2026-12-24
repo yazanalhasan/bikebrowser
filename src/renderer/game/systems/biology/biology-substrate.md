@@ -104,6 +104,18 @@ specific: "too dry," "too cold," "wrong solvent," "bad ratio."
 - Wrong condition (e.g., heat too high) → visible animation (sample
   scorches, extract turns brown). Output denied.
 
+**Act 1 instrument stations (implementation).** Stage 1 recipe
+biology is also exposed as four LabRigBase-style instruments in
+`src/renderer/game/scenes/MolecularBioBenchScene.js` (one scene, a
+station selector, not four workbenches). Station data lives in
+`src/renderer/game/data/pharmacodynamics.js` and extends
+`src/renderer/game/data/plantChemistry.js` compound ids. The
+substrate still owns recipe attempts, observations, and save state.
+The scene is a renderer. It must not import other scenes. New
+observations this stage may push include
+`creosote_dose_window_found` and `creosote_lignan_fraction_made`.
+Do not push species ids; that remains ecology's authority.
+
 **Unlock trigger.** Stage 1 is available from Act 1, gated by the
 narrative quest that introduces the workbench (TBD; likely
 `desert_healer` Act 1 or a precursor).
@@ -284,6 +296,22 @@ Recipe {
 Recipe ids are stable — quests like `desert_healer` (`healing_salve`)
 already name them.
 
+### 3.4 Pharmacodynamics records (Stage 1 instruments)
+
+```
+ExtractionSpec { id, plantId, partId, solventClass: 'water'|'oil'|'alcohol_like',
+  heatBand: 'cool'|'warm'|'hot', yields: [{ compoundId, amount }] }
+Chromatogram { sampleId, method: 'paper'|'column',
+  bands: [{ rf, color, compoundIds, purity }] }
+Fingerprint { compoundId, peakPattern: number[], uvHue }
+Assay { compoundId, targetId, curve: { ec50, emax, toxicOnset },
+  window: [low, high], organRisk: string | null }
+```
+
+Amounts, rf, and curve numbers are unitless game parameters in
+0..1. They are not real laboratory quantities, volumes, or
+temperatures. SolventClass never stores a real reagent name.
+
 ---
 
 ## 4. Public API
@@ -446,6 +474,16 @@ Stages 1 → 2 → 3 are the explicit scaling. Per arc.md §8.2, no
 act-specific carve-outs: the same code path handles a Stage 1 healing
 salve in Act 1 and a Stage 1 alien tincture in Act 3. Stage gating is
 through `getStageVisibility()`, never through act-specific branches.
+
+### Stage 1 instrument stations
+
+The Act 1 instruments (extraction, chromatography, fingerprint
+matching, dose-response assay; see §2 Stage 1 and §3.4) consult plant
+and compound data and the inventory. They write biology observations
+and crafted fraction items. They do not read hardcoded biome strings
+and they do not invent a parallel discovery set. They scale Act 1 →
+Act 3 by adding stations to the same workbench, not by forking an
+Act-3-only bench.
 
 ---
 
@@ -797,6 +835,8 @@ Non-negotiable per arc.md §4:
   that apply without asking").
 - **Combat / pathogen warfare.** Per arc.md §7 and the embedded values
   in arc.md §2 (stewardship, not extraction).
+- **No real extraction protocol, reagent list, or precursor
+  isolation. No ephedrine craft from North American Ephedra.**
 - **Cross-pillar feature work** (using browser learning state to
   unlock biology recipes, etc.). Per arc.md Context.
 
@@ -869,6 +909,13 @@ UX in Phase 3 implementation, not substrate architecture.**
   organism/ecosystem visualizations will eventually use licensed
   assets. The substrate's data model is asset-agnostic; the scene-side
   rendering layer owns the asset binding.
+
+### 15.9 Gene stations (blocked until Act 2)
+
+Gene-station implementation (DNA, PCR, gel, pathway, metabolism) is
+blocked until Act 2 and a later brief. The Stage 2 unlock trigger
+remains the open question in §15.1. Those stations are not built with
+the Act 1 instruments.
 
 ---
 

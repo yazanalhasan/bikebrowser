@@ -77,8 +77,7 @@ export const FORAGE_PLANTS = {
   yerba_mansa: {
     pick: 'It fights germs.',
     items: ['yerba_mansa_root'],
-    desc: 'Yerba mansa — powerful antimicrobial root found near water. '
-      + "The desert's natural antibiotic.",
+    desc: 'Yerba mansa grows near water. Its roots have been used in traditional Southwestern medicine. The root oil is a mixture of compounds, and different plants can have different mixes. Treat it with respect, and do not use more than you need.',
   },
 };
 

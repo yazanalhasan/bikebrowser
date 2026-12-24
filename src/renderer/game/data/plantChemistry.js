@@ -78,7 +78,8 @@ export const PLANTS = {
       leaves: {
         id: 'creosote_leaves',
         label: 'Creosote Leaves',
-        chemistry: ['volatile_oils', 'waxes', 'phenols'],
+        // The resin that coats the leaf carries the lignan NDGA.
+        chemistry: ['nordihydroguaiaretic_acid', 'volatile_oils', 'waxes', 'phenols'],
         properties: {
           oil_content: 0.4,
           water_content: 0.2,
@@ -258,6 +259,84 @@ export const PLANTS = {
       },
     },
   },
+
+  // ── Act 1 forage plants the bench knows about (2026-11-29) ────────────────
+  //
+  // These three were in foragePlants.js but not here. The chemistry is
+  // what is known, said plainly; none of them is a single-drug plant.
+
+  ephedra: {
+    id: 'ephedra',
+    name: 'Mormon Tea (Ephedra)',
+    biome: 'desert_scrub',
+    // North American species. Not a source of ephedrine: no ephedrine
+    // or pseudoephedrine may be listed on any part, and there is no
+    // extraction spec for this plant.
+    ephedrine_alkaloids: {
+      present: false,
+      note: 'North American species generally lack ephedrine; Asian Ephedra sinica is the pharmaceutical source.',
+    },
+    parts: {
+      stems: {
+        id: 'ephedra_stems',
+        label: 'Ephedra Stems',
+        chemistry: ['tannins'],
+        properties: {
+          water_content: 0.2,
+        },
+        harvestYield: 2,
+        description: 'Green jointed stems, brewed as a traditional desert tea.',
+      },
+    },
+  },
+
+  yerba_mansa: {
+    id: 'yerba_mansa',
+    name: 'Yerba Mansa',
+    biome: 'desert_scrub',
+    parts: {
+      root: {
+        id: 'yerba_mansa_root',
+        label: 'Yerba Mansa Root',
+        // A mixture. No one compound is "the" active part.
+        chemistry: ['methyleugenol', 'elemicin', 'thymol'],
+        // Different plants carry different mixes. Each entry is one
+        // mix that has been reported, as the compound that leads it.
+        chemotypes: [
+          { id: 'methyleugenol_rich', leads: 'methyleugenol' },
+          { id: 'elemicin_rich', leads: 'elemicin' },
+          { id: 'thymol_rich', leads: 'thymol' },
+        ],
+        properties: {
+          oil_content: 0.3,
+          water_content: 0.6,
+        },
+        harvestYield: 1,
+        description: 'A root gathered near water. Its oil is a mixture that varies from plant to plant.',
+      },
+    },
+  },
+
+  desert_lavender: {
+    id: 'desert_lavender',
+    name: 'Desert Lavender',
+    biome: 'sonoran_desert',
+    parts: {
+      flowers: {
+        id: 'desert_lavender_flowers',
+        label: 'Desert Lavender Flowers',
+        // A scented oil mix. No single calming compound is claimed.
+        chemistry: ['alpha_pinene', 'limonene'],
+        possibleCompounds: ['ledene', 'borneol'],
+        properties: {
+          oil_content: 0.35,
+          water_content: 0.3,
+        },
+        harvestYield: 2,
+        description: 'Purple flowers with a scented oil that is a mix of several compounds.',
+      },
+    },
+  },
 };
 
 // ── Chemical Compound Definitions ────────────────────────────────────────────
@@ -384,6 +463,193 @@ export const COMPOUNDS = {
       porosity: 0.3,
     },
     description: 'Gel-like plant substance — binder and separator material.',
+  },
+
+  // ── Compounds named by the molecular biology bench (2026-11-29) ───────────
+  //
+  // `pipeline: false` keeps a record out of the chemistry-to-battery
+  // pipeline (chemistrySystem.extractChemicals skips it), so adding the
+  // records below changes nothing that pipeline produced before.
+
+  nordihydroguaiaretic_acid: {
+    id: 'nordihydroguaiaretic_acid',
+    label: 'NDGA',
+    category: 'lignan',
+    pipeline: false,
+    baseProperties: {},
+    organRisk: 'liver_toxicity',
+    description: 'A lignan in creosote resin. A little calms swelling and slows germs; too much is hard on the liver.',
+  },
+  larreatricin: {
+    id: 'larreatricin',
+    label: 'Larreatricin',
+    category: 'lignan',
+    pipeline: false,
+    baseProperties: {},
+    description: 'A creosote lignan the plant makes on its way to NDGA.',
+  },
+  methyleugenol: {
+    id: 'methyleugenol',
+    label: 'Methyleugenol',
+    category: 'essential_oil',
+    pipeline: false,
+    baseProperties: {},
+    description: 'One part of yerba mansa root oil. Often plentiful, but not "the" active part: the oil is a mixture.',
+  },
+  elemicin: {
+    id: 'elemicin',
+    label: 'Elemicin',
+    category: 'essential_oil',
+    pipeline: false,
+    baseProperties: {},
+    description: 'One part of yerba mansa root oil. How much there is varies from plant to plant.',
+  },
+  thymol: {
+    id: 'thymol',
+    label: 'Thymol',
+    category: 'essential_oil',
+    pipeline: false,
+    baseProperties: {},
+    description: 'One part of yerba mansa root oil.',
+  },
+  alpha_pinene: {
+    id: 'alpha_pinene',
+    label: 'Alpha-pinene',
+    category: 'essential_oil',
+    pipeline: false,
+    baseProperties: {},
+    description: 'A scent compound in desert lavender oil, and in some yerba mansa oils.',
+  },
+  limonene: {
+    id: 'limonene',
+    label: 'Limonene',
+    category: 'essential_oil',
+    pipeline: false,
+    baseProperties: {},
+    description: 'A scent compound in desert lavender oil.',
+  },
+  tannins: {
+    id: 'tannins',
+    label: 'Tannins',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Bitter plant compounds found in many teas.',
+  },
+
+  // Classes that plant parts above already listed but that had no record.
+
+  fructans: {
+    id: 'fructans',
+    label: 'Fructans',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Chains of fruit sugar that agave stores.',
+  },
+  volatile_oils: {
+    id: 'volatile_oils',
+    label: 'Volatile Oils',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Light scented oils that drift off into the air.',
+  },
+  waxes: {
+    id: 'waxes',
+    label: 'Waxes',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'A waxy coat that keeps water in a leaf.',
+  },
+  phenols: {
+    id: 'phenols',
+    label: 'Phenols',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'A family of ring-shaped plant compounds.',
+  },
+  hemicellulose: {
+    id: 'hemicellulose',
+    label: 'Hemicellulose',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Short branched sugar chains that sit between cellulose fibres.',
+  },
+  steroidal_compounds: {
+    id: 'steroidal_compounds',
+    label: 'Steroidal Compounds',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'A family of ring-shaped compounds in yucca root.',
+  },
+  carbon_compounds: {
+    id: 'carbon_compounds',
+    label: 'Carbon Compounds',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'The carbon-rich part of wood that is left as charcoal.',
+  },
+  calcium_compounds: {
+    id: 'calcium_compounds',
+    label: 'Calcium Compounds',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Calcium minerals left in wood ash.',
+  },
+  trace_minerals: {
+    id: 'trace_minerals',
+    label: 'Trace Minerals',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Small amounts of minerals a plant took up from the soil.',
+  },
+  sugars: {
+    id: 'sugars',
+    label: 'Sugars',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Plant sugars. In mesquite pods and cactus fruit these are food, not medicine.',
+  },
+  protein: {
+    id: 'protein',
+    label: 'Protein',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Plant protein. In mesquite pods this is food.',
+  },
+  fiber: {
+    id: 'fiber',
+    label: 'Fibre',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'The part of a food plant that does not break down into sugar.',
+  },
+  betalains: {
+    id: 'betalains',
+    label: 'Betalains',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'The red and purple colours in prickly pear fruit.',
+  },
+  fatty_acids: {
+    id: 'fatty_acids',
+    label: 'Fatty Acids',
+    category: 'class',
+    pipeline: false,
+    baseProperties: {},
+    description: 'Long chains that plants join up to make oils and waxes.',
   },
 };
 

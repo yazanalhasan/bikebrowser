@@ -1,0 +1,86 @@
+{
+  "tool": "RDKit MolDraw2DSVG",
+  "source": "SMILES copied from PubChem by CID",
+  "structures": [
+    {
+      "id": "nordihydroguaiaretic_acid",
+      "file": "nordihydroguaiaretic_acid.svg",
+      "pubchemCid": 4534,
+      "formula": "C18H22O4",
+      "smiles": "CC(CC1=CC(=C(C=C1)O)O)C(C)CC2=CC(=C(C=C2)O)O",
+      "sha256": "66652fd210a6bcc47c8d3bc1091eaa8beb88354f18618e202efcc2900aac1bea"
+    },
+    {
+      "id": "larreatricin",
+      "file": "larreatricin.svg",
+      "pubchemCid": 14213223,
+      "formula": "C18H20O3",
+      "smiles": "C[C@@H]1[C@@H]([C@@H](O[C@H]1C2=CC=C(C=C2)O)C3=CC=C(C=C3)O)C",
+      "sha256": "8b8f5819ab457a95be4a51753d8bc27a54bc83faae7f45b057b5016c34536217"
+    },
+    {
+      "id": "methyleugenol",
+      "file": "methyleugenol.svg",
+      "pubchemCid": 7127,
+      "formula": "C11H14O2",
+      "smiles": "COC1=C(C=C(C=C1)CC=C)OC",
+      "sha256": "0e61ee8a25bf54baf604efd03e11e95f318ef796fe0bf9f387cdbaa11ba49040"
+    },
+    {
+      "id": "elemicin",
+      "file": "elemicin.svg",
+      "pubchemCid": 10248,
+      "formula": "C12H16O3",
+      "smiles": "COC1=CC(=CC(=C1OC)OC)CC=C",
+      "sha256": "c0916787a242f958d4d2098c968be6254752f8c1ea7a7d677f1bab7b3ee2527c"
+    },
+    {
+      "id": "thymol",
+      "file": "thymol.svg",
+      "pubchemCid": 6989,
+      "formula": "C10H14O",
+      "smiles": "CC1=CC(=C(C=C1)C(C)C)O",
+      "sha256": "843bde9706911c90b27ac4b50c5e2c3db91950850493afb8e6829dcc84405d80"
+    },
+    {
+      "id": "alpha_pinene",
+      "file": "alpha_pinene.svg",
+      "pubchemCid": 6654,
+      "formula": "C10H16",
+      "smiles": "CC1=CCC2CC1C2(C)C",
+      "sha256": "16eab205fbb45a56989208b608bc8e35ad3d34281fc8f58ebef71d633e12159e"
+    },
+    {
+      "id": "limonene",
+      "file": "limonene.svg",
+      "pubchemCid": 22311,
+      "formula": "C10H16",
+      "smiles": "CC1=CCC(CC1)C(=C)C",
+      "sha256": "6c89f111822388340b6e1f6a5b92f289cec13fd38a5aedf857bd53244d097ca0"
+    },
+    {
+      "id": "cellulose_unit",
+      "file": "cellulose_unit.svg",
+      "pubchemCid": 439178,
+      "formula": "C12H22O11",
+      "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](OC([C@@H]([C@H]2O)O)O)CO)O)O)O)O",
+      "sha256": "d4cf10767ca06db3af85cc43ba1df4db2345ba9fa2f1cdcc81702b0b2020f51a"
+    },
+    {
+      "id": "coniferyl_alcohol",
+      "file": "coniferyl_alcohol.svg",
+      "pubchemCid": 1549095,
+      "formula": "C10H12O3",
+      "smiles": "COC1=C(C=CC(=C1)/C=C/CO)O",
+      "sha256": "941cfc3e3c10837fd17bf63365a867e7f429336658df8c4f42612488cbcca93e"
+    },
+    {
+      "id": "jojoba_wax_ester",
+      "file": "jojoba_wax_ester.svg",
+      "pubchemCid": 72941623,
+      "formula": "C42H80O2",
+      "smiles": "CCCCCCCC/C=C\\CCCCCCCCCCCCOC(=O)CCCCCCCCC/C=C\\CCCCCCCC",
+      "sha256": "0c5923222287f6d965f723f67f87292df225459be4259c8ae10bac8549fa0197"
+    }
+  ]
+}

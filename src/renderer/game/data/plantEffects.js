@@ -152,7 +152,7 @@ export const PLANT_EFFECTS = {
     risk: null,
     riskAmount: 0,
     duration: 35,
-    description: 'Powerful wound healer — the "aspirin of the desert."',
+    description: 'A traditional wound plant. Its oils are a mixture, not a single aspirin-like compound.',
     lore: 'Grows near water. Used as a poultice for wounds and infections by many Southwestern peoples.',
   },
 
