@@ -10,7 +10,8 @@ import {
   DEFAULT_DESIGN, DEFAULT_PLAN, ROUTE, LIMITS, EBIKE_MILESTONE_ID,
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
-  completeProvingRun,
+  completeProvingRun, savedTrialMatches, MOTORS, PACK_VOLTAGES, CHEMISTRIES, CAPACITIES,
+  CONTROLLERS, WIRINGS,
 } from '../src/renderer/game/systems/ebikeBench.js';
 import { defaultMilestoneState } from '../src/renderer/game/systems/milestoneEngine.js';
 
@@ -132,7 +133,7 @@ test('GATE: a ride that did not pass cannot complete the build', () => {
   const t = recordTrial(s);
   assert.equal(t.ok, true);
   assert.equal(t.trial.passed, false);
-  const r = completeProvingRun(s, t.trial.limitingSegment);
+  const r = completeProvingRun(t.state, t.trial.limitingSegment);
   assert.equal(r.ok, false);
   assert.equal(r.reason, 'trial_not_passed');
   assert.equal(r.state.builds.ebike, null);
@@ -140,7 +141,7 @@ test('GATE: a ride that did not pass cannot complete the build', () => {
 
 test('GATE: the log must name the segment the telemetry shows', () => {
   let s = stateWith(GOOD, TOUR);
-  s = recordBench(s).state;
+  s = recordTrial(recordBench(s).state).state;
   const t = simulateTrial(GOOD, TOUR);
   const wrong = (t.limitingSegment + 1) % ROUTE.length;
   const r = completeProvingRun(s, wrong);
@@ -157,10 +158,56 @@ test('GATE: bench passed on a different design does not count', () => {
   assert.equal(completeProvingRun(tampered, 3).reason, 'bench_first');
 });
 
+test('B1: changing one segment assist clears the saved ride', () => {
+  let s = recordTrial(recordBench(stateWith(GOOD, TOUR)).state).state;
+  assert.ok(getEbikeState(s).trial);
+  s = setAssistChoice(s, 0, 'eco');
+  assert.equal(getEbikeState(s).trial, null);
+  // Setting the same value again is not a change and keeps the ride.
+  let k = recordTrial(recordBench(stateWith(GOOD, TOUR)).state).state;
+  k = setAssistChoice(k, 0, 'tour');
+  assert.ok(getEbikeState(k).trial);
+});
+
+test('B1: a ride on an older plan cannot be logged for the current plan', () => {
+  let s = recordTrial(recordBench(stateWith(GOOD, TOUR)).state).state;
+  // Hand-edit the plan under the saved ride (the auditor's exploit, no clearing helper).
+  const swapped = { ...s, ebike: { ...s.ebike, plan: ['eco', 'tour', 'tour', 'tour'] } };
+  assert.equal(savedTrialMatches(getEbikeState(swapped)), false);
+  const t = simulateTrial(GOOD, ['eco', 'tour', 'tour', 'tour']);
+  const r = completeProvingRun(swapped, t.limitingSegment);
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'ride_first');
+  assert.equal(r.state.builds.ebike, null);
+});
+
+test('B1: the bench verdict is re-run, never read from the save', () => {
+  // Find a design that passes the ride on TOUR but fails the bench test.
+  let found = null;
+  const ids = (o) => o.map((x) => x.id);
+  for (const m of ids(MOTORS)) for (const v of ids(PACK_VOLTAGES))
+    for (const c of ids(CHEMISTRIES)) for (const a of ids(CAPACITIES))
+      for (const ct of ids(CONTROLLERS)) for (const w of ids(WIRINGS)) {
+        const d = { motor: m, pack: v, chemistry: c, capacity: a, controller: ct, wiring: w };
+        if (!found && !runBenchTest(d).passed && simulateTrial(d, TOUR).passed) found = d;
+      }
+  assert.ok(found, 'expected a design that rides well but fails the bench');
+  let s = stateWith(found, TOUR);
+  const t = simulateTrial(found, TOUR);
+  // Forged save: bench "passed", trial recorded for this exact design and plan.
+  s = { ...s, ebike: { ...s.ebike,
+    bench: { designKey: designKey(found), passed: true },
+    trial: { designKey: designKey(found), plan: [...TOUR], passed: true, reserve: t.reserve, peakControllerC: t.peaks.controllerC, at: 1 } } };
+  const r = completeProvingRun(s, t.limitingSegment);
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'bench_first');
+  assert.equal(r.state.builds.ebike, null);
+});
+
 test('a valid proving run completes the build and the milestone, once, without revoking anything', () => {
   let s = stateWith(GOOD, TOUR);
   s = { ...s, milestones: { ...s.milestones, completed: ['ms_first_repair'], completedAt: { ms_first_repair: 1 } } };
-  s = recordBench(s).state;
+  s = recordTrial(recordBench(s).state).state;
   const t = simulateTrial(GOOD, TOUR);
   const r = completeProvingRun(s, t.limitingSegment, 1234);
   assert.equal(r.ok, true);

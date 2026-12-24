@@ -31,7 +31,7 @@ import {
   DESIGN_SLOTS, ASSIST_LEVELS, ROUTE, LIMITS,
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
-  completeProvingRun,
+  completeProvingRun, savedTrialMatches,
 } from '../systems/ebikeBench.js';
 
 export const EBIKE_BENCH_SCENE_KEY = 'EbikeBenchScene';
@@ -130,7 +130,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const eb = getEbikeState(this.registry.get('gameState'));
     const key = designKey(eb.design);
     if (eb.bench && eb.bench.designKey === key) this._bench = runBenchTest(eb.design);
-    if (eb.trial && eb.trial.designKey === key) this._trial = simulateTrial(eb.design, eb.trial.plan);
+    // Only a ride that matches the current design AND plan is shown (and loggable).
+    if (savedTrialMatches(eb)) this._trial = simulateTrial(eb.design, eb.plan);
 
     const fit = applyOverlayCameraFit(this, this._design);
     const b = fit.cover;
@@ -673,6 +674,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     if (r.reason === 'wrong_segment') {
       const seg = this._trial?.segments[i];
       this._say(`Not that one: segment ${i + 1} peaked at ${seg ? seg.peakControllerC : '—'} °C. Another segment ran the controller closer to ${LIMITS.controllerC} °C. Compare the controller column.`, 'warn');
+    } else if (r.reason === 'ride_first') {
+      this._say('Ride the route with this exact plan first, then log it.', 'warn');
     } else if (r.reason === 'bench_first') {
       this._say('Pass the bench test on this exact build first.', 'warn');
     } else {
@@ -734,6 +737,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _drawResults(r, t) {
     const eb = this._eb;
+    this._resultTexts = [];
     if (!t) {
       this._text(r.x + 8, r.y + 26, this._bench?.passed ? 'Plan assist, then ride.' : 'Pass the bench test first.', { fontSize: '12px', color: C.dimText, wordWrap: { width: r.w - 16 } });
       return;
@@ -748,12 +752,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
     let y = r.y + 24;
     lines.forEach(([ln, col]) => {
       const tx = this._text(r.x + 8, y, ln, { fontSize: '12px', color: col, wordWrap: { width: r.w - 16 } });
+      this._resultTexts.push(tx);
       y += tx.height + 3;
     });
     const stackedMode = this.layout.c_plan.stacked;
     t.events.slice(0, stackedMode ? 0 : 2).forEach((ev) => {
       if (y > r.y + r.h - 30) return;
       const tx = this._text(r.x + 8, y, `${fmtTime(ev.t)}  ${ev.text}`, { fontSize: '11px', color: C.badText, wordWrap: { width: r.w - 16 } });
+      this._resultTexts.push(tx);
       y += tx.height + 2;
     });
     if (this.layout.c_plan.stacked && t.passed && !eb.proven) {
@@ -888,6 +894,20 @@ export default class EbikeBenchScene extends Phaser.Scene {
         focused: this._controls[this._focusIndex] === c,
       };
     });
+  }
+
+  /** Result lines as CSS-pixel rects, for the 'nothing sits under a button' check. */
+  debugResultRects() {
+    const cam = this.cameras.main;
+    const box = this.game.canvas.getBoundingClientRect();
+    const sx = box.width / this.game.canvas.width;
+    const sy = box.height / this.game.canvas.height;
+    return (this._resultTexts || []).filter((t) => t.active).map((t) => ({
+      text: t.text,
+      x: (t.x - cam.worldView.x) * cam.zoom * sx + box.left,
+      y: (t.y - cam.worldView.y) * cam.zoom * sy + box.top,
+      w: t.width * cam.zoom * sx, h: t.height * cam.zoom * sy,
+    }));
   }
 
   debugState() {
