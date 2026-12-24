@@ -4,6 +4,11 @@
  * Each entry specifies:
  *   key         – unique audio key
  *   path        – URL relative to the public/ folder (omit extension; loader tries .ogg then .mp3)
+ *   formats     – only when the file does not ship in both formats: the
+ *                 extensions that exist, so the loader asks for nothing
+ *                 else (the eight music tracks are .mp3 only)
+ *   procedural  – true for the few keys that have no file and are made
+ *                 by the built-in synthesizer instead (no request is sent)
  *   category    – music | ambient | sfx_bike | sfx_ui | sfx_world | stinger
  *   loop        – whether the sound loops by default
  *   volume      – base volume (0-1) before bus scaling
@@ -21,10 +26,12 @@
  *                     and melodic phrasing; the game's signature sound
  *
  * File format notes:
- *   • .ogg is preferred (small, widely supported)
- *   • .mp3 works everywhere as a fallback
- *   • .wav is fine for very short one-shots (<1s)
+ *   • Ship every sound as .ogg (Vorbis) plus an .mp3 fallback
  *   • Place files under public/game/audio/<category>/
+ *   • Every file must be listed in public/game/audio/AUDIO_CREDITS.md
+ *     with its source and licence (tests/audio-files-present.test.mjs)
+ *   • Loudness: effects -14 LUFS, ambient and stingers -16 LUFS, true
+ *     peak no higher than -1 dBTP (scripts/audio/build_act1_sfx.py)
  *
  * To add a new sound:
  *   1. Drop the file into the correct public/game/audio/ subfolder
@@ -41,6 +48,11 @@ export const MUSIC = [
   {
     key: 'garage_theme',
     path: '/game/audio/music/garage_theme',
+    // No file, on purpose: this key is played by the built-in synthesizer
+    // (audio/proceduralAudio.js). The loader does not go looking for a
+    // file, so the browser makes no request that would 404. Adding real
+    // music here is a music change and needs the owner's approval.
+    procedural: true,
     category: 'music',
     loop: true,
     volume: 0.55,
@@ -52,6 +64,11 @@ export const MUSIC = [
   {
     key: 'neighborhood_day',
     path: '/game/audio/music/neighborhood_day',
+    // No file, on purpose: this key is played by the built-in synthesizer
+    // (audio/proceduralAudio.js). The loader does not go looking for a
+    // file, so the browser makes no request that would 404. Adding real
+    // music here is a music change and needs the owner's approval.
+    procedural: true,
     category: 'music',
     loop: true,
     volume: 0.55,
@@ -63,6 +80,11 @@ export const MUSIC = [
   {
     key: 'quest_active',
     path: '/game/audio/music/quest_active',
+    // No file, on purpose: this key is played by the built-in synthesizer
+    // (audio/proceduralAudio.js). The loader does not go looking for a
+    // file, so the browser makes no request that would 404. Adding real
+    // music here is a music change and needs the owner's approval.
+    procedural: true,
     category: 'music',
     loop: true,
     volume: 0.45,
@@ -75,6 +97,7 @@ export const MUSIC = [
   {
     key: 'garage_warm_oud',
     path: '/game/audio/music/garage_warm_oud',
+    formats: ['.ogg'],
     category: 'music',
     loop: true,
     volume: 0.5,
@@ -86,6 +109,11 @@ export const MUSIC = [
   {
     key: 'desert_discovery',
     path: '/game/audio/music/desert_discovery',
+    // No file, on purpose: this key is played by the built-in synthesizer
+    // (audio/proceduralAudio.js). The loader does not go looking for a
+    // file, so the browser makes no request that would 404. Adding real
+    // music here is a music change and needs the owner's approval.
+    procedural: true,
     category: 'music',
     loop: true,
     volume: 0.45,
@@ -97,6 +125,7 @@ export const MUSIC = [
   {
     key: 'warm_hands_quiet_gears',
     path: '/game/audio/music/warm_hands_quiet_gears',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.5,
@@ -108,6 +137,7 @@ export const MUSIC = [
   {
     key: 'qanun_jar_lid',
     path: '/game/audio/music/qanun_jar_lid',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.45,
@@ -119,6 +149,7 @@ export const MUSIC = [
   {
     key: 'workshop_tarab',
     path: '/game/audio/music/workshop_tarab',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.45,
@@ -131,6 +162,7 @@ export const MUSIC = [
   {
     key: 'neighborhood_hybrid_ride',
     path: '/game/audio/music/neighborhood_hybrid_ride',
+    formats: ['.ogg'],
     category: 'music',
     loop: true,
     volume: 0.55,
@@ -142,6 +174,7 @@ export const MUSIC = [
   {
     key: 'quest_focus_hybrid',
     path: '/game/audio/music/quest_focus_hybrid',
+    formats: ['.ogg'],
     category: 'music',
     loop: true,
     volume: 0.4,
@@ -154,6 +187,7 @@ export const MUSIC = [
   {
     key: 'pixel_pedal_parade',
     path: '/game/audio/music/pixel_pedal_parade',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.55,
@@ -165,6 +199,7 @@ export const MUSIC = [
   {
     key: 'pixel_pedal_parade_v2',
     path: '/game/audio/music/pixel_pedal_parade_v2',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.55,
@@ -176,6 +211,7 @@ export const MUSIC = [
   {
     key: 'pixel_pedal_parade_v3',
     path: '/game/audio/music/pixel_pedal_parade_v3',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.45,
@@ -187,6 +223,7 @@ export const MUSIC = [
   {
     key: 'pixel_pedal_parade_v4',
     path: '/game/audio/music/pixel_pedal_parade_v4',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.5,
@@ -198,6 +235,7 @@ export const MUSIC = [
   {
     key: 'pyramid_sandwalk',
     path: '/game/audio/music/pyramid_sandwalk',
+    formats: ['.mp3'],
     category: 'music',
     loop: true,
     volume: 0.46,
@@ -237,6 +275,7 @@ export const STINGERS = [
   {
     key: 'reward_tarabi_stinger',
     path: '/game/audio/stingers/reward_tarabi_stinger',
+    formats: ['.ogg'],
     category: 'stinger',
     loop: false,
     volume: 0.7,
@@ -248,6 +287,7 @@ export const STINGERS = [
   {
     key: 'upgrade_unlock_hybrid',
     path: '/game/audio/stingers/upgrade_unlock_hybrid',
+    formats: ['.ogg'],
     category: 'stinger',
     loop: false,
     volume: 0.7,
@@ -315,6 +355,7 @@ export const SFX_BIKE = [
   { key: 'toolbox_close', path: '/game/audio/sfx/bike/toolbox_close', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'item_pickup', path: '/game/audio/sfx/bike/item_pickup', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
   { key: 'upgrade_install', path: '/game/audio/sfx/bike/upgrade_install', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
+  { key: 'bike_bell', path: '/game/audio/sfx/bike/bike_bell', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -330,6 +371,8 @@ export const SFX_UI = [
   { key: 'ui_quest_complete', path: '/game/audio/sfx/ui/quest_complete', category: 'sfx_ui', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'reward' },
   { key: 'ui_error', path: '/game/audio/sfx/ui/error', category: 'sfx_ui', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ui' },
   { key: 'ui_success', path: '/game/audio/sfx/ui/success', category: 'sfx_ui', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ui' },
+  // Quiet on purpose: it marks a line appearing and must never cover the words.
+  { key: 'dialog_blip', path: '/game/audio/sfx/ui/dialog_blip', category: 'sfx_ui', loop: false, volume: 0.14, bus: 'sfx', style: 'modern', mood: 'ui' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -342,6 +385,8 @@ export const SFX_WORLD = [
   { key: 'door_interact', path: '/game/audio/sfx/world/door_interact', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'collectible_pickup', path: '/game/audio/sfx/world/collectible_pickup', category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
   { key: 'checkpoint_ping', path: '/game/audio/sfx/world/checkpoint_ping', category: 'sfx_world', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'world' },
+  { key: 'splash', path: '/game/audio/sfx/world/splash', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
+  { key: 'lab_bubbling', path: '/game/audio/sfx/world/lab_bubbling', category: 'sfx_world', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'world' },
 ];
 
 // ---------------------------------------------------------------------------

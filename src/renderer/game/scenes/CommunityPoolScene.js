@@ -141,6 +141,7 @@ export default class CommunityPoolScene extends LocalSceneBase {
       icon: ART.diving_board,
       radius: 55,
       onInteract: () => {
+        this.registry.get('audioManager')?.playSfx?.('splash');
         startInteraction(this, {
           type: 'buoyancy',
           lessonId: 'diving_board_buoyancy',

@@ -109,8 +109,13 @@ const QUESTS = {
         type: 'dialogue',
         text:
           'Hey there, young mechanic! My bike chain jumped right off ' +
-          'while I was riding. I heard you fixed Mrs. Ramirez\'s tire — ' +
-          'think you can help me too?',
+          'while I was riding. Think you can help me fix it?',
+        textWhenCompleted: {
+          flat_tire_repair:
+            'Hey there, young mechanic! My bike chain jumped right off ' +
+            'while I was riding. I heard you fixed Mrs. Ramirez\'s tire — ' +
+            'think you can help me too?',
+        },
       },
       {
         id: 'inspect',
