@@ -1,0 +1,448 @@
+/**
+ * Portable Multi-Tier Vehicle Engineering Planner
+ *
+ * Wired directly into the canonical progression backbone:
+ * - src/renderer/game/data/progression.js (ERAS, ERA_MAP)
+ * - src/renderer/game/data/milestones.js (MILESTONE_MAP, read-only)
+ * - src/renderer/game/systems/milestoneEngine.js (getCompletedMilestones)
+ * - src/renderer/game/data/vehicleModuleSpecs.js (module certification specs)
+ * - src/renderer/game/systems/vehicles/materialsCertification.js
+ *
+ * arc.md section 8.1 Primitive Declaration:
+ * - Consults environmental primitives: era environmentProfile (biome, terrain,
+ *   operating medium) and material physics from MATERIAL_MAP.
+ * - Updates progression primitives: tracks per-era module material assignments
+ *   and sequential era certification state; reads milestones via milestoneEngine
+ *   read-only without mutating milestones.js or duplicating discovery state (section 8.6).
+ * - Knowledge State gate (section 8.5): does NOT consume knowledge-state queries.
+ * - Cross-act scaling (section 8.2): zero act-specific or vehicle-specific
+ *   carve-outs; every era in progression.js ERAS follows the identical sequential
+ *   predecessor gate and certification pipeline.
+ */
+
+import { MILESTONE_MAP } from '../../data/milestones.js';
+import { getCompletedMilestones } from '../milestoneEngine.js';
+import {
+  buildGraphFromDefinition,
+  getBuildOrder,
+  validateGraph,
+  setInstalled,
+} from '../systemGraph.js';
+import {
+  createBikeGraph,
+  installFullBike,
+  simulateBike,
+  createEbikeGraph,
+  installElectrical,
+  simulateEbike,
+} from '../ebikeSystem.js';
+import {
+  createBatteryGraph,
+  installAllCells,
+  installInfrastructure,
+  validateBattery,
+} from '../batterySystem.js';
+import { isBikeRideable, isBatterySafe } from '../simulationEngine.js';
+import {
+  VEHICLE_ERA_ORDER,
+  VEHICLE_LADDER_SPECS,
+  getVehicleTierSpec,
+  getPreviousEraId,
+  getNextEraId,
+  getVehicleModuleSpec,
+} from '../../data/vehicleModuleSpecs.js';
+import {
+  evaluateMaterialForModule,
+  certifyTierMaterials,
+} from './materialsCertification.js';
+
+export const PRIMITIVE_DECLARATION = Object.freeze({
+  system: 'vehicleEngineeringPlanner',
+  consultsEnvironmental: Object.freeze(['biome', 'terrain', 'operating_medium']),
+  updatesProgression: Object.freeze(['vehicle_certification_state', 'milestones_readonly']),
+  consumesKnowledgeState: false,
+  actSpecificCarveOuts: false,
+  scalesAcrossActs:
+    'Single sequential planner over canonical progression.js ERAS and milestoneEngine.js across Act 1, Act 2, and Act 3.',
+});
+
+const SAVE_SCHEMA_VERSION = 1;
+
+function extractCompletedMilestoneSet(stateOrMilestones) {
+  if (stateOrMilestones instanceof Set) return stateOrMilestones;
+  if (Array.isArray(stateOrMilestones)) return new Set(stateOrMilestones);
+  if (stateOrMilestones && typeof stateOrMilestones === 'object') {
+    if (stateOrMilestones.milestones) {
+      const completed = getCompletedMilestones(stateOrMilestones.milestones);
+      return new Set(completed.map((ms) => ms.id));
+    }
+    if (Array.isArray(stateOrMilestones.completed)) {
+      return new Set(stateOrMilestones.completed);
+    }
+  }
+  return new Set();
+}
+
+function sanitizeCertifiedEras(rawList) {
+  const rawSet = new Set(Array.isArray(rawList) ? rawList : []);
+  const valid = [];
+  for (const eraId of VEHICLE_ERA_ORDER) {
+    if (rawSet.has(eraId)) {
+      valid.push(eraId);
+    } else {
+      // Strict sequential invariant: stop as soon as any predecessor era is uncertified.
+      break;
+    }
+  }
+  return new Set(valid);
+}
+
+function sanitizeAssignments(rawAssignments) {
+  const cleaned = {};
+  if (!rawAssignments || typeof rawAssignments !== 'object') return cleaned;
+
+  for (const spec of VEHICLE_LADDER_SPECS) {
+    const sourceEra = rawAssignments[spec.eraId];
+    if (!sourceEra || typeof sourceEra !== 'object') continue;
+
+    const eraMap = {};
+    for (const mod of spec.modules) {
+      const matId = sourceEra[mod.id];
+      if (typeof matId === 'string' && matId.length > 0) {
+        eraMap[mod.id] = matId;
+      }
+    }
+    if (Object.keys(eraMap).length > 0) {
+      cleaned[spec.eraId] = eraMap;
+    }
+  }
+  return cleaned;
+}
+
+export function createVehicleEngineeringPlanner(initialState = null) {
+  const certifiedEras = sanitizeCertifiedEras(initialState?.certifiedEras);
+  const assignments = sanitizeAssignments(initialState?.assignments);
+
+  function getLadderOrder() {
+    return [...VEHICLE_ERA_ORDER];
+  }
+
+  function getTierUnlockStatus(eraOrVehicleId, stateOrMilestones = null) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) {
+      return {
+        unlocked: false,
+        reason: 'unknown_tier',
+        eraId: eraOrVehicleId,
+        missingPrerequisiteEraId: null,
+        missingMilestones: [],
+      };
+    }
+
+    const prevEraId = getPreviousEraId(spec.eraId);
+    if (!prevEraId) {
+      return {
+        unlocked: true,
+        reason: 'base_era',
+        eraId: spec.eraId,
+        missingPrerequisiteEraId: null,
+        missingMilestones: [],
+      };
+    }
+
+    if (!certifiedEras.has(prevEraId)) {
+      return {
+        unlocked: false,
+        reason: 'previous_tier_uncertified',
+        eraId: spec.eraId,
+        missingPrerequisiteEraId: prevEraId,
+        missingMilestones: [],
+      };
+    }
+
+    const prevSpec = getVehicleTierSpec(prevEraId);
+    const msSet = extractCompletedMilestoneSet(stateOrMilestones);
+    const prevCompletionMs = prevSpec?.completionMilestoneId;
+    if (prevCompletionMs && MILESTONE_MAP[prevCompletionMs] && !msSet.has(prevCompletionMs)) {
+      return {
+        unlocked: false,
+        reason: 'previous_tier_milestone_missing',
+        eraId: spec.eraId,
+        missingPrerequisiteEraId: prevEraId,
+        missingMilestones: [prevCompletionMs],
+      };
+    }
+
+    return {
+      unlocked: true,
+      reason: 'predecessor_certified',
+      eraId: spec.eraId,
+      missingPrerequisiteEraId: null,
+      missingMilestones: [],
+    };
+  }
+
+  function assignMaterial(eraOrVehicleId, moduleId, materialId, stateOrMilestones = null) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) {
+      return {
+        accepted: false,
+        reason: 'unknown_tier',
+        eraId: eraOrVehicleId,
+        moduleId,
+        materialId,
+        certification: null,
+      };
+    }
+
+    const mod = getVehicleModuleSpec(spec.eraId, moduleId);
+    if (!mod) {
+      return {
+        accepted: false,
+        reason: 'unknown_module',
+        eraId: spec.eraId,
+        moduleId,
+        materialId,
+        certification: null,
+      };
+    }
+
+    const unlock = getTierUnlockStatus(spec.eraId, stateOrMilestones);
+    if (!unlock.unlocked) {
+      return {
+        accepted: false,
+        reason: 'tier_locked',
+        eraId: spec.eraId,
+        moduleId,
+        materialId,
+        unlockStatus: unlock,
+        certification: null,
+      };
+    }
+
+    const certification = evaluateMaterialForModule(materialId, mod);
+    if (!assignments[spec.eraId]) {
+      assignments[spec.eraId] = {};
+    }
+    assignments[spec.eraId][moduleId] = materialId;
+
+    return {
+      accepted: true,
+      reason: certification.passed ? 'certified' : 'material_failed_tests',
+      eraId: spec.eraId,
+      moduleId,
+      materialId,
+      certification,
+    };
+  }
+
+  function certifyTier(eraOrVehicleId, stateOrMilestones = null) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) {
+      return {
+        certified: false,
+        reason: 'unknown_tier',
+        eraId: eraOrVehicleId,
+      };
+    }
+
+    const unlock = getTierUnlockStatus(spec.eraId, stateOrMilestones);
+    if (!unlock.unlocked) {
+      return {
+        certified: false,
+        reason: 'tier_locked',
+        eraId: spec.eraId,
+        unlockStatus: unlock,
+      };
+    }
+
+    const msSet = extractCompletedMilestoneSet(stateOrMilestones);
+    const missingMilestones = spec.prerequisiteMilestones.filter(
+      (msId) => !MILESTONE_MAP[msId] || !msSet.has(msId)
+    );
+    if (missingMilestones.length > 0) {
+      return {
+        certified: false,
+        reason: 'missing_milestones',
+        eraId: spec.eraId,
+        missingMilestones,
+      };
+    }
+
+    const materialCheck = certifyTierMaterials(spec, assignments[spec.eraId] || {});
+    if (!materialCheck.allCertified) {
+      return {
+        certified: false,
+        reason: 'uncertified_modules',
+        eraId: spec.eraId,
+        missingModuleIds: materialCheck.missingModuleIds,
+        failedModuleIds: materialCheck.failedModuleIds,
+        materialCheck,
+      };
+    }
+
+    certifiedEras.add(spec.eraId);
+    const nextEraId = getNextEraId(spec.eraId);
+
+    return {
+      certified: true,
+      reason: 'tier_certified',
+      eraId: spec.eraId,
+      phase: spec.phase,
+      completionMilestoneId: spec.completionMilestoneId,
+      unlockedZones: [...spec.zones],
+      unlockedVehicles: [...spec.vehicles],
+      nextEraId,
+      materialCheck,
+    };
+  }
+
+  function getTierSummary(eraOrVehicleId, stateOrMilestones = null) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) return null;
+
+    const unlock = getTierUnlockStatus(spec.eraId, stateOrMilestones);
+    const msSet = extractCompletedMilestoneSet(stateOrMilestones);
+    const missingMilestones = spec.prerequisiteMilestones.filter((msId) => !msSet.has(msId));
+    const materialCheck = certifyTierMaterials(spec, assignments[spec.eraId] || {});
+
+    return {
+      eraId: spec.eraId,
+      tierNumber: spec.tierNumber,
+      phase: spec.phase,
+      title: spec.title,
+      primaryVehicle: spec.primaryVehicle,
+      unlocked: unlock.unlocked,
+      unlockReason: unlock.reason,
+      certified: certifiedEras.has(spec.eraId),
+      completionMilestoneId: spec.completionMilestoneId,
+      missingMilestones,
+      certifiedModules: materialCheck.certifiedCount,
+      totalModules: materialCheck.totalModules,
+      missingModuleIds: materialCheck.missingModuleIds,
+      failedModuleIds: materialCheck.failedModuleIds,
+    };
+  }
+
+  function getLadderProgress(stateOrMilestones = null) {
+    const tiers = VEHICLE_LADDER_SPECS.map((spec) => getTierSummary(spec.eraId, stateOrMilestones));
+    const certifiedList = tiers.filter((t) => t.certified);
+    const highestCertified = certifiedList.length > 0 ? certifiedList[certifiedList.length - 1] : null;
+    const nextActive = tiers.find((t) => !t.certified) || null;
+
+    return {
+      ladderOrder: getLadderOrder(),
+      certifiedCount: certifiedList.length,
+      totalTiers: tiers.length,
+      allCertified: certifiedList.length === tiers.length,
+      highestCertifiedEraId: highestCertified ? highestCertified.eraId : null,
+      currentEraId: nextActive ? nextActive.eraId : highestCertified?.eraId || null,
+      tiers,
+    };
+  }
+
+  function getTierBuildGraph(eraOrVehicleId) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) return null;
+
+    const nodes = spec.modules.map((mod) => ({
+      id: mod.id,
+      type: 'module',
+      properties: { label: mod.label, role: mod.role, eraId: spec.eraId },
+    }));
+    const edges = [];
+    for (let i = 1; i < spec.modules.length; i += 1) {
+      edges.push({
+        from: spec.modules[i].id,
+        to: spec.modules[i - 1].id,
+        relation: 'requires',
+      });
+    }
+
+    let graph = buildGraphFromDefinition(nodes, edges);
+    const materialCheck = certifyTierMaterials(spec, assignments[spec.eraId] || {});
+    for (const mod of spec.modules) {
+      if (materialCheck.moduleResults[mod.id]?.passed) {
+        graph = setInstalled(graph, mod.id, true);
+      }
+    }
+
+    return {
+      eraId: spec.eraId,
+      graph,
+      buildOrder: getBuildOrder(graph),
+      validation: validateGraph(graph),
+    };
+  }
+
+  function runTierSystemSimulation(eraOrVehicleId) {
+    const spec = getVehicleTierSpec(eraOrVehicleId);
+    if (!spec) return null;
+
+    const buildGraph = getTierBuildGraph(spec.eraId);
+    const adapters = {
+      bicycle: () => {
+        const bikeGraph = installFullBike(createBikeGraph());
+        const sim = simulateBike(bikeGraph);
+        return {
+          adapter: 'ebikeSystem.simulateBike',
+          rideable: isBikeRideable(bikeGraph),
+          simulation: sim,
+        };
+      },
+      ebike: () => {
+        const ebikeGraph = installElectrical(
+          installFullBike(createEbikeGraph()),
+          ['motor', 'controller', 'throttle', 'pedal_sensor', 'display']
+        );
+        const batteryGraph = installInfrastructure(installAllCells(createBatteryGraph(13, 4)));
+        const batteryValidation = validateBattery(batteryGraph);
+        const sim = simulateEbike(ebikeGraph, batteryGraph);
+        return {
+          adapter: 'ebikeSystem.simulateEbike+batterySystem',
+          batterySafe: isBatterySafe(batteryGraph),
+          batteryValid: batteryValidation.success,
+          simulation: sim,
+        };
+      },
+    };
+
+    const runAdapter = adapters[spec.primaryVehicle];
+    return {
+      eraId: spec.eraId,
+      primaryVehicle: spec.primaryVehicle,
+      buildOrder: buildGraph.buildOrder,
+      graphValid: buildGraph.validation.errors.length === 0,
+      systemSimulation: runAdapter
+        ? runAdapter()
+        : { adapter: 'systemGraph.validateGraph', valid: buildGraph.validation.errors.length === 0 },
+    };
+  }
+
+  function serialize() {
+    const orderedCertified = VEHICLE_ERA_ORDER.filter((id) => certifiedEras.has(id));
+    const serializedAssignments = {};
+    for (const eraId of VEHICLE_ERA_ORDER) {
+      if (assignments[eraId]) {
+        serializedAssignments[eraId] = { ...assignments[eraId] };
+      }
+    }
+    return {
+      version: SAVE_SCHEMA_VERSION,
+      certifiedEras: orderedCertified,
+      assignments: serializedAssignments,
+    };
+  }
+
+  return {
+    getLadderOrder,
+    getTierUnlockStatus,
+    assignMaterial,
+    certifyTier,
+    getTierSummary,
+    getLadderProgress,
+    getTierBuildGraph,
+    runTierSystemSimulation,
+    serialize,
+  };
+}
