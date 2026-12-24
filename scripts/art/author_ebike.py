@@ -73,7 +73,7 @@ class Canvas:
         fn(_Draw(im))
         return np.array(im) > 0
 
-    def part(self, fn, base, outline=OUTLINE, hi=1.28, lo=0.72):
+    def part(self, fn, base, outline=OUTLINE, hi=1.28, lo=0.72, grad=0.0, rad=False, tones=5):
         """Paint one shape with its own outline and top-left light."""
         m = self.mask_of(fn)
         ring = ndi.binary_dilation(m, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)) & ~m
@@ -263,6 +263,66 @@ def make_controller():
     return trim(cv.image())
 
 
+def rich_hub(spokes=True):
+    """Hub motor, 64 px, shaded in 4-5 tones: dark steel drum, copper winding, steel cap, axle, purple spoke stubs."""
+    cv = Canvas(64, 64)
+    cx = cy = 32
+    for i in range(14 if spokes else 0):
+        a = i * 2 * math.pi / 14 + 0.1
+        p = (round(cx + 14 * math.cos(a)), round(cy + 14 * math.sin(a)))
+        q = (round(cx + 30 * math.cos(a)), round(cy + 30 * math.sin(a)))
+        col = (170, 70, 205) if math.cos(a) + math.sin(a) < 0 else (126, 22, 160)
+        cv.paint(lambda d, p=p, q=q: d.line([p, q], fill=255), col)
+    cv.part(lambda d: d.rectangle([cx - 29, cy - 3, cx + 29, cy + 3]), STEEL, grad=0.3, tones=4)
+    cv.part(lambda d: d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22]), (70, 74, 84), grad=0.55, rad=True, tones=6, hi=1.4, lo=0.6)
+    cv.part(lambda d: d.ellipse([cx - 17, cy - 17, cx + 17, cy + 17], outline=255, width=5), COPPER, grad=0.45, rad=True, tones=5, hi=1.3, lo=0.65)
+    cv.part(lambda d: d.ellipse([cx - 10, cy - 10, cx + 10, cy + 10]), (96, 102, 114), grad=0.5, rad=True, tones=5, hi=1.45, lo=0.6)
+    for i in range(6):
+        a = i * math.pi / 3
+        cv.paint(lambda d, a=a: d.rectangle([round(cx + 14 * math.cos(a)) - 1, round(cy + 14 * math.sin(a)) - 1,
+                                              round(cx + 14 * math.cos(a)), round(cy + 14 * math.sin(a))]), (40, 36, 44))
+    cv.part(lambda d: d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4]), STEEL, grad=0.5, rad=True, tones=4)
+    cv.part(lambda d: d.rectangle([cx - 28, cy - 5, cx - 23, cy + 5]), (176, 180, 190), grad=0.3, tones=3)
+    cv.part(lambda d: tube(d, (cx + 10, cy + 20), (cx + 22, cy + 30), 3), (46, 40, 48), grad=0.4, tones=3)
+    return trim(cv.image())
+
+
+def rich_controller():
+    """Finned controller box, 48 px, three faces (top light, front mid, side dark), fins, wires, plug."""
+    cv = Canvas(52, 40)
+    for i, col in enumerate(((222, 70, 60), (40, 36, 44), (246, 208, 68))):
+        y = 28 + i * 3
+        cv.part(lambda d, y=y: tube(d, (34, y), (44, y + 1), 2), col, grad=0.3, tones=3)
+    cv.part(lambda d: d.rectangle([43, 25, 49, 36]), (74, 80, 90), grad=0.4, tones=4)
+    cv.part(lambda d: d.polygon([(4, 14), (34, 14), (40, 9), (10, 9)]), (206, 212, 222), grad=0.25, tones=4)      # top
+    cv.part(lambda d: d.polygon([(34, 14), (40, 9), (40, 31), (34, 37)]), (112, 118, 132), grad=0.3, tones=4)    # side
+    cv.part(lambda d: d.rectangle([4, 14, 34, 37]), (166, 172, 186), grad=0.4, tones=5)                         # front
+    for x in range(8, 30, 5):                                                                                     # fins on the top face
+        cv.part(lambda d, x=x: d.polygon([(x, 10), (x + 3, 10), (x + 6, 6), (x + 3, 6)]), (216, 222, 232), grad=0.2, tones=3)
+    cv.paint(lambda d: d.rectangle([9, 20, 27, 31]), (30, 44, 54))
+    cv.paint(lambda d: d.rectangle([10, 21, 26, 30]), (38, 86, 74))
+    cv.paint(lambda d: d.line([(10, 21), (26, 21)], fill=255), (88, 196, 168))
+    for x, y in ((13, 26), (18, 28), (22, 25)):
+        cv.paint(lambda d, x=x, y=y: d.rectangle([x, y, x + 1, y]), (246, 208, 68))
+    for x, y in ((6, 16), (31, 16), (6, 34), (31, 34)):
+        cv.paint(lambda d, x=x, y=y: d.rectangle([x, y, x + 1, y + 1]), (96, 102, 114))
+    return trim(cv.image())
+
+
+def rich_display():
+    """Handlebar display, 40 px: shaded bezel, dark glassy screen with a glint, three domed buttons, clamp."""
+    cv = Canvas(44, 34)
+    cv.part(lambda d: d.rectangle([1, 24, 10, 31]), STEEL, grad=0.35, tones=4)
+    cv.part(lambda d: d.rounded_rectangle([3, 3, 40, 28], radius=4), (78, 84, 96), grad=0.5, tones=5, hi=1.35, lo=0.65)
+    cv.part(lambda d: d.rectangle([7, 6, 36, 19]), (20, 40, 48), outline=(24, 18, 16), grad=0.25, tones=3, hi=1.0, lo=1.0)
+    cv.paint(lambda d: d.polygon([(8, 7), (16, 7), (10, 12), (8, 12)]), (46, 96, 104))
+    cv.paint(lambda d: d.line([(9, 7), (14, 7)], fill=255), (110, 210, 190))
+    cv.paint(lambda d: d.line([(30, 17), (35, 17)], fill=255), (38, 86, 74))
+    for x in (12, 21, 30):
+        cv.part(lambda d, x=x: d.ellipse([x - 3, 21, x + 3, 27]), (200, 206, 214), grad=0.5, rad=True, tones=4, hi=1.1, lo=0.7)
+    return trim(cv.image())
+
+
 def trim(img):
     bb = img.getbbox()
     return img.crop(bb)
@@ -338,12 +398,15 @@ def icon_motor_temp():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=OUT_DEFAULT)
+    ap.add_argument('--inits', help='also write the rich img2img starting sprites here')
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
+    if args.inits:
+        os.makedirs(args.inits, exist_ok=True)
+        for n, f in (('hub', rich_hub), ('controller', rich_controller), ('display', rich_display)):
+            f().save(os.path.join(args.inits, 'init_%s.png' % n))
+        rich_hub(False).save(os.path.join(args.inits, 'init_hub_bare.png'))
     jobs = {
-        'ebike_motor_hub': make_motor_hub(),
-        'ebike_display': make_display(),
-        'ebike_controller': make_controller(),
         'icon_battery_full': icon_battery(4),
         'icon_battery_mid': icon_battery(2),
         'icon_battery_low': icon_battery(1),

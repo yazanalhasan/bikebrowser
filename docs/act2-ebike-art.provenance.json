@@ -9,7 +9,7 @@
       160,
       140
     ],
-    "sha256": "14db0ba6e597a2e576d7697b4bf88d072136b4e716981a266903162084631bda",
+    "sha256": "99d266b4164de6a3ca8a767cb506f22e7391f7b2f17c42dcb6be266ddb55ed46",
     "date": "2026-12-24",
     "status": "reference",
     "deviation_from_contract": "Act 1 Zuzu bike lightly re-drawn (img2img 0.3): bare, plain wheels; faces right in 3/4 view; spokes read dark purple",
@@ -39,7 +39,7 @@
     "denoise": 0.3,
     "mode": "img2img",
     "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
-    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; maroon spoke pixels recoloured to Zuzu purple",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; purple spill outside the rim ellipses and within 2 px of the edge turned warm dark, thin dark spoke strokes inside the rims recoloured Zuzu purple",
     "raw_sha256": "7029e8666f117620cfa939a7c9108dc49a209bd8332c2628045655f615a441eb",
     "raw_file": "ebike_frame_i2i_2112_raw.png",
     "gpu_index": 1,
@@ -52,22 +52,44 @@
     "anchor": "icon",
     "max_px": 64,
     "size": [
-      59,
-      59
+      60,
+      56
     ],
-    "sha256": "5cc0b899f274b5190b1510d01c3b6e162f63a385a14d43f56a9fb4822307308b",
+    "sha256": "494863adc86f2a1e4080a289497dfd3d29961418444d1eec340bbd901adb3e7c",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": null,
-    "origin": "authored",
-    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
-    "seed": null,
-    "prompt": null,
-    "model": null,
-    "loras": null,
-    "workflow": null,
-    "gpu_index": null,
-    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+    "deviation_from_contract": "img2img (0.4) of the shaded authored hub drawing; the purple spoke stubs were cleaned away",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 3002,
+    "prompt": "a bicycle hub motor, round charcoal steel drum with a copper wire winding ring and a steel centre cap, steel axle with nuts, short purple wheel spokes around it, thick black cable stub, rich shading, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+    "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": "Act 1 sprite @init_hub.png enlarged 8x nearest on flat grey; init sha256 1336b0e45f8bca2ae5ad8348def953eb95998e9eabd8371beb169d0aae8f8076",
+    "denoise": 0.4,
+    "mode": "img2img",
+    "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "b8d5186c27aba90341e3157a8b203e315bd1bf025482d06ee9d7e0596aab1076",
+    "raw_file": "ebike_motor_hub_i2i_3002_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1
   },
   {
     "key": "ebike_battery_pack",
@@ -122,22 +144,44 @@
     "anchor": "icon",
     "max_px": 48,
     "size": [
-      46,
-      33
+      48,
+      34
     ],
-    "sha256": "ab3b72a287626e8a3c8f85306751ba22a70f95222397a2fadceb2cafca9b4aa9",
+    "sha256": "071589fb1b31d63dcc9777b777a6b4d1fcdd875127e6c8fb41cdda0da2ce51dc",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": null,
-    "origin": "authored",
-    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
-    "seed": null,
-    "prompt": null,
-    "model": null,
-    "loras": null,
-    "workflow": null,
-    "gpu_index": null,
-    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+    "deviation_from_contract": "img2img (0.4) of the shaded authored drawing; thin wires lost, plug kept",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 3002,
+    "prompt": "a small silver metal motor controller box with cooling fins on top, a dark green window onto a circuit board, short red black and yellow cables with a plug, rich shading, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+    "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": "Act 1 sprite @init_controller.png enlarged 8x nearest on flat grey; init sha256 01d1151159dffb01a6a8e2d835e0928720a5fe7f6592884d217294e58c7175db",
+    "denoise": 0.4,
+    "mode": "img2img",
+    "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "1a4dd26de08544cab779e6d673dc74ea8c7ee629252e4a80205d0321e1fb7dec",
+    "raw_file": "ebike_controller_i2i_3002_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1
   },
   {
     "key": "ebike_charger",
@@ -192,22 +236,44 @@
     "anchor": "icon",
     "max_px": 40,
     "size": [
-      37,
-      30
+      40,
+      29
     ],
-    "sha256": "79a6075fcab38889ee69733ba8e4f32a6d7aa8c3ca1433bff5e7aebf7bcb1a0e",
+    "sha256": "54e5bc0064297ba4996bf7da48d081774e6eb4a5b7b4c3e389010f5ef7569ffe",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": null,
-    "origin": "authored",
-    "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
-    "seed": null,
-    "prompt": null,
-    "model": null,
-    "loras": null,
-    "workflow": null,
-    "gpu_index": null,
-    "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+    "deviation_from_contract": "img2img (0.4) of the shaded authored drawing; blank screen, glint, three buttons",
+    "origin": "generated",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 3001,
+    "prompt": "a small bicycle handlebar display unit, dark grey rounded body, blank dark glassy screen with a soft glint, three round buttons, a small clamp, no digits, no text, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
+    "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "init_image": "Act 1 sprite @init_display.png enlarged 10x nearest on flat grey; init sha256 afc8c7fb2753afc679acf571e29dc03fc67fcd4bd2b5f2b0fc9bd379048e6465",
+    "denoise": 0.4,
+    "mode": "img2img",
+    "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "raw_sha256": "31521dae8d29badc6dc1a0075f3f39643810471db4c338c836b19d5adf25c827",
+    "raw_file": "ebike_display_i2i_3001_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1
   },
   {
     "key": "ebike_wiring_loom",
@@ -219,7 +285,7 @@
       36,
       45
     ],
-    "sha256": "337a77db38309d643f63226b543067924fd4c14d61c7f6fb3039e3849f9c6a34",
+    "sha256": "5d4758598c36126499fa6308486353a9f22a41806fe59936340cbb38481a91b4",
     "date": "2026-12-24",
     "status": "reference",
     "deviation_from_contract": "coil is copper/red cable, not strictly red and black; connectors small",
@@ -249,7 +315,7 @@
     "denoise": 0.6,
     "mode": "img2img",
     "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
-    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
     "raw_sha256": "c133b4a1f119c6d4a7fcf01e98a207e65ae3416f35995be5dd2efee3823895c8",
     "raw_file": "ebike_wiring_loom_i2i_2302_raw.png",
     "gpu_index": 1,
@@ -265,7 +331,7 @@
       176,
       124
     ],
-    "sha256": "83f7befee2fa961380bb24ad6115941dc4c8830783382a3debea0627fc1e11ed",
+    "sha256": "aeb83637f7b5590c3ff7d3feac7fd01737ed080e852e125c0c6d221327587076",
     "date": "2026-12-24",
     "status": "reference",
     "deviation_from_contract": "bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack",
@@ -295,7 +361,7 @@
     "denoise": 0.6,
     "mode": "img2img",
     "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
-    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
     "raw_sha256": "272e4148cf709ef7def88500bbd8c1a655d17a4b15011a41561aef5d874a8cc1",
     "raw_file": "ebike_workbench_overlay_i2i_2004_raw.png",
     "gpu_index": 1,
@@ -311,13 +377,13 @@
       192,
       168
     ],
-    "sha256": "4157682cb395fda1ce81d52985b9e5e3514f4c6cc56011e8c970c04f4be5bc61",
+    "sha256": "b0c36a0c459ebc1ab9af3e6a69ceda978883d9119c38edb2f49dba59f3557973",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": "Act 1 Zuzu bike + plain battery box, hub-motor disc, controller and display collage re-drawn (img2img 0.42); spokes read dark purple; small controller blob near the seat tube",
+    "deviation_from_contract": "Act 1 Zuzu bike + shaded battery strapped to the down tube, hub motor, controller and display, re-drawn (img2img 0.4); spokes dark purple, purple only inside the rims",
     "origin": "generated",
     "source": "ComfyUI (local, prompts only)",
-    "seed": 2222,
+    "seed": 3301,
     "prompt": "a kid-size olive green electric bicycle, side view facing right, black tyres with tread, purple wheel spokes, a large dark hub motor in the rear wheel, a blue-grey battery pack on the down tube, a small silver controller box, a small display on the handlebar, thin cables, brown saddle, bright purple wheel spokes, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
     "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
     "model": "sd_xl_base_1.0.safetensors",
@@ -337,15 +403,15 @@
     "steps": 30,
     "cfg": 7.0,
     "resolution": "1600x1408",
-    "init_image": "Act 1 sprite props/zuzu_bike.png enlarged 12x nearest on flat grey with e-bike part collage (hero); init sha256 7345895683812bcd086d5c5ff9439fd16c8a4b63b24f1caa70c960054bf236b7",
-    "denoise": 0.42,
+    "init_image": "Act 1 sprite props/zuzu_bike.png enlarged 12x nearest on flat grey with e-bike part collage (hero); init sha256 cdec34b12b61d9c609086f3b1a405df9369c34833c69342d70dde0e61e788810",
+    "denoise": 0.4,
     "mode": "img2img",
     "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
-    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, snap to the 64-colour Act 1 prop palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; maroon spoke pixels recoloured to Zuzu purple",
-    "raw_sha256": "76585b3f79438607ce5fba1c37e727c79529294ed273c3a0d453fde3f1fab322",
-    "raw_file": "ebike_complete_side_i2i_2222_raw.png",
+    "post": "scripts/art/comfy_ebike_i2i.py cut(): key flat grey ground, 8x centre sample, largest shape, lift, snap to the 160-colour Act 1 prop + icon palette, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; purple spill outside the rim ellipses and within 2 px of the edge turned warm dark, thin dark spoke strokes inside the rims recoloured Zuzu purple",
+    "raw_sha256": "f137c476e60916023ccead42751294819f98c73feb42129a2d4df5bb500b0d1b",
+    "raw_file": "ebike_complete_side_i2i_3301_raw.png",
     "gpu_index": 1,
-    "generation_seconds": 8.1
+    "generation_seconds": 8.0
   },
   {
     "key": "icon_battery_full",
