@@ -408,6 +408,12 @@ const NEUTRAL_PATTERNS = [
   /(?<=\bto\s+)culture(?=\s+(?:the\s+)?(?:bacteria|cells|yeast|microbes)\b)/gi,
   /(?<=\b(?:cells?|bacteria|microbes?|yeast|organisms?)\s+grown\s+in\s+)culture\b/gi,
   /\bindian\s+ocean\b/gi,
+  // A UI title that is only "Legend" (a map or chart key): the whole literal or the whole line.
+  /(["'\u0060])\s*Legend\s*:?\s*\1|^\s*Legend\s*:?\s*$/g,
+  // Geometry: "translate the beam 2 cm" (a determiner, one noun and a length).
+  /\btranslate(?=\s+(?:the|this|a|each|your)\s+[a-z]+\s+(?:by\s+)?\d+(?:\.\d+)?\s*(?:mm|cm|m|km|px|units?)\b)/gi,
+  // Microbiology timing: "grow the culture for two days".
+  /(?<=\bgrow(?:s|n|ing)?\s+(?:the|your|this|that|each|a)\s+)culture(?=\s+(?:overnight\b|for\s+(?:\d+|one|two|three|four|five|six|seven|a\s+few)\s+(?:minutes?|hours?|days?)\b))/gi,
 ];
 
 /**
@@ -558,13 +564,16 @@ const CARVE_OUTS = [
   { name: 'switch on act', re: /\bswitch\s*\(\s*(?:current|game|active)?_?act(?:_?(?:number|num|no|id|index))?\s*\)/i },
 ];
 
+/** A progression label ("Unlocks only in Act 2") tells the player when; it is not a code branch. */
+const UNLOCK_LABEL = /\b(?:Unlocks|Unlocked|Available)\s+only\s+in\s+Act\s+\d+\b/g;
+
 function checkCarveOuts(root, rels, findings) {
   for (const rel of rels) {
     if (!/\.(c|m)?(js|ts)x?$/.test(rel) || !existsSync(path.join(root, rel))) continue;
     const code = decodeEscapes(stripComments(readFileSync(path.join(root, rel), 'utf8')).replace(/\r\n/g, '\n'));
     code.split('\n').forEach((line, idx) => {
       for (const { name, re } of CARVE_OUTS) {
-        const m = line.match(re);
+        const m = line.replace(UNLOCK_LABEL, '').match(re);
         if (!m) continue;
         findings.push({ rule: 'act-specific-carve-out', category: 'arc.md section 8.2: ' + name, term: m[0].trim(), file: rel, line: idx + 1, excerpt: line.trim().slice(0, 160) });
         break;

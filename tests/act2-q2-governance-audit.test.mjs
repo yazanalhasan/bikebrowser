@@ -961,3 +961,28 @@ for (const [line, term] of [
     flags({ [LAB]: line + '\n' }, line, term);
   });
 }
+
+for (const [label, extra] of [
+  ['Legend title', { [PANEL]: 'export const P = () => (\n  <h3>\n    Legend\n  </h3>\n);\nexport const T = { title: "Legend:" };\n' }],
+  ['Legend JSON value', { [ACT2_JSON]: '{ "title": "Legend" }\n' }],
+  ['translate a length', { [LAB]: "export const L = 'Translate the beam 2 cm';\n" }],
+  ['grow the culture', { [LAB]: "export const L = 'Grow the culture for two days';\n" }],
+  ['unlock label', { [LAB]: "export const L = 'Unlocks only in Act 2';\n" }],
+]) {
+  test('R5 false positive: ' + label + ' passes', () => {
+    passes(extra, label);
+  });
+}
+
+test('R5 false-positive masks stay narrow', () => {
+  for (const [line, term] of [
+    ["export const L = 'Hear the legend of the river';", 'legend'],
+    ["export const L = 'A local Legend';", 'legend'],
+    ["export const L = 'Translate the greeting for the elder';", 'translate'],
+    ["export const L = 'Grow the culture of your village';", 'culture'],
+  ]) flags({ [LAB]: line + '\n' }, line, term);
+  for (const line of [
+    "export const L = 'Only in Act 2';",
+    "export const L = 'Unlocks only in Act 2'; export const s = (act) => act === 2;",
+  ]) flags({ [LAB]: line + '\n' }, line, null, 'act-specific-carve-out');
+});
