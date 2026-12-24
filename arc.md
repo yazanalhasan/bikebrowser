@@ -298,6 +298,94 @@ pass minimum tests; sufficient language/geography quests for
 global cooperation; biological/ecological payload chosen or
 prepared; launch readiness unlocked.
 
+#### Act 2 Vehicle Engineering Progression Ladder (v1.5)
+
+**Owner ruling — Dr. Yazan Al-Hasan, December 24, 2026.** Act 2
+follows one sequential **Vehicle Engineering Progression Ladder**:
+
+**bike (Act 1) → e-bike → motorcycle → car → boat → plane →
+spacecraft**
+
+The bike is repaired and upgraded in Act 1 and is the first rung.
+Act 2 then climbs the ladder in strict order — e-bike, motorcycle,
+car, boat, plane — and ends with the **spacecraft**, which is the
+**capstone of Act 2, built at the very end of Act 2**, and is the
+vehicle that carries the player from Act 2 into Act 3. Spacecraft
+engineering is therefore the *end* of Act 2, not its starting point
+or its whole content. The Act 2 modules listed above (frame/hull,
+thermal shielding, propulsion, power, guidance/navigation, life
+support, communication, landing system, biological payload or
+greenhouse module, materials certification) remain the spacecraft
+capstone's modular subsystems.
+
+**Each tier builds on the engineering discipline of the tier before
+it:**
+
+| Tier | Act | New engineering discipline built on the prior tier | Travel it unlocks |
+|---|---|---|---|
+| bike | Act 1 | Wheels, brakes, gears, chain, frame, tires; local repair and upgrade | Local Sonoran Desert / neighborhood exploration; the wider map at Act 1 completion |
+| e-bike | Act 2 | Batteries and electric motors | Motor-assisted travel beyond Act 1 range |
+| motorcycle | Act 2 | Drivetrain and suspension | Faster, rougher overland routes between regions |
+| car | Act 2 | Chassis, cooling, and range | Longer-range overland travel with payload |
+| boat | Act 2 | Buoyancy and marine corrosion | Travel across water to coastal and island-reachable regions |
+| plane | Act 2 | Aerodynamics and lightweight alloys | Flight over long distances and terrain barriers |
+| spacecraft | Act 2 capstone (end of Act 2) | Aerospace thermal protection, propulsion, and life support | Leaving Earth for Act 3 |
+
+Each completed tier **physically unlocks how Zuzu travels** to
+further Earth regions on the Act 2 global map: a region that is out
+of reach on the current tier becomes reachable once the tier whose
+travel capability it needs is engineered, tested, and certified.
+The exact tier → region mapping beyond "Mexico & Andes is the first
+Act 2 region" (see below) is not fixed by this ruling and is left to
+future Act 2 design; agents must not invent it.
+
+**Portable multi-tier Vehicle Engineering Planner (v1.5).** The
+planner / lab UI used to design, build, test, and certify vehicles
+is **one portable, multi-tier Vehicle Engineering Planner** that
+serves **every** vehicle tier in ladder order, parameterized by
+tier data (modules, materials, tests, certification results). It is
+not a spacecraft-only planner, and spacecraft-tier content is held
+until the late-Act-2 capstone. Per §8.2 there are **zero
+act-specific or tier-specific carve-outs**: no "for spacecraft only"
+branch and no per-tier fork of the planner. New tiers are data
+additions, and per the Portability Principle the planner is a
+player-owned tool that scenes host.
+
+**Regional travel in Act 2 (Section 6 resolution, v1.5).** The
+player **travels into full playable regional scenes** and also
+**operates from global map nodes**. Regions are not map-only
+abstractions: each reachable Act 2 region is a full playable scene,
+reached and selected through the global map.
+
+**First Act 2 region: Mexico & Andes (v1.5).** Mexico & Andes is the
+first Act 2 region and the next regional scenes to build. It stays
+**explicitly gated on an approved human cultural brief**: per the §2
+cultural representation rule, no Mexico, Andes, Quechua, or other
+culture-specific content may be generated or shipped without a
+human-authored design brief specific to that culture and context.
+Until that brief is approved, Act 2 work for Mexico & Andes is
+limited to region-neutral engineering, science, navigation, and
+plumbing. Pakistan and Malay Archipelago remain canon-eligible but
+blocked from committed gameplay until their language/cultural
+content is authored by a human.
+
+**Act 2 biology quests unlocked (v1.5).** Per Dr. Yazan Al-Hasan's
+explicit approval on December 24, 2026, the four biology quests
+previously shown as "Coming in Act 2" — `extract_dna`,
+`understand_expression`, `engineer_bacteria`, and
+`bio_battery_integration` — are **unlocked for Act 2**: they become
+playable once Act 2 is reached, wiring into Stage 2 parametric
+biology. They stay unavailable during Act 1, and **Act 1 behavior is
+unchanged**. This supersedes the November 29, 2026 "Coming in Act 2"
+lock for Act 2 only. The unlock does not relax any culture gate:
+these quests are universal biology/science mechanics with zero
+culture-specific content.
+
+**Kid-safe.** Every ladder tier, the planner, and the biology
+quests remain kid-safe: engineering failure is feedback, not
+punishment, and no tier introduces combat, crash injury, or
+grimdark risk.
+
 ### Act 3 — Alien Planet / Terraforming / Life Engineering
 
 **Setting:** an alien planet or moon. Unfamiliar but not random.
@@ -515,6 +603,12 @@ varied conditions, then unlocked narratively when the player needs
 parametric work for a spacecraft life-support module or
 greenhouse. The decision affects when this stage's UI surfaces.
 
+**v1.5 (Dec 24, 2026):** the four Act 2 biology quests
+(`extract_dna`, `understand_expression`, `engineer_bacteria`,
+`bio_battery_integration`) are unlocked for Act 2 and hook into
+Stage 2; they remain unavailable in Act 1 (see Section 3, Act 2
+Vehicle Engineering Progression Ladder).
+
 #### Stage 3 — Simulation Biology (unlocked Act 3, dominant Act 3)
 
 The UTM analog: same instrument, but now you can run an entire
@@ -712,6 +806,29 @@ owns) from scene-attachment (where they currently are). When a
 proposed feature couples a system tightly to a specific scene, that
 feature should halt-and-surface rather than ship.
 
+### Vehicle Engineering Planner (v1.5)
+
+Carry-forward, portable, **multi-tier** planner / lab system for the
+Act 2 Vehicle Engineering Progression Ladder (Section 3): bike →
+e-bike → motorcycle → car → boat → plane → spacecraft. One planner
+serves every tier in ladder order; the tier is a data parameter, not
+a separate system or scene-specific UI.
+
+Scales to: bike upgrades (Act 1), e-bike batteries/motors,
+motorcycle drivetrain/suspension, car chassis/cooling/range, boat
+buoyancy/marine corrosion, plane aerodynamics/lightweight alloys,
+and the spacecraft capstone (aerospace thermal protection,
+propulsion, life support, and the modular subsystems and materials
+certification in Section 3) at the end of Act 2.
+
+Discipline: follow the UTM pattern. Tier definitions, modules,
+material requirements, tests, and certification rules live in data.
+No "for spacecraft only" or other act-/tier-specific branch
+(§8.2). Scene code may mount the planner, but planner state belongs
+to the player (Portability Principle). Spacecraft-tier content stays
+gated until the late-Act-2 capstone. Art uses manifest/registry
+slots (`hasArt`/`addArt`).
+
 ---
 
 ## 5. Language & Geography Layer
@@ -783,6 +900,13 @@ Per `data/regions.js` and `data/languages.js`:
 Malay Archipelago as future expansion possibilities; these are
 canon-eligible but require human-authored cultural content before
 inclusion in committed gameplay.)
+
+**Act 2 travel and region order (v1.5):** regions become reachable
+as Zuzu climbs the Act 2 Vehicle Engineering Progression Ladder
+(Section 3), and the player travels into full playable regional
+scenes operated from global map nodes. **Mexico & Andes** is the
+first Act 2 region, gated on an approved human cultural brief under
+the §2 cultural representation rule.
 
 ### Act 3 language decision (pending)
 
@@ -858,8 +982,15 @@ document.
 
 - Is Act 2 fully global, or mostly Arizona plus selected resource
   expeditions?
+  Status (v1.5, Dr. Yazan, Dec 24, 2026): Act 2 is global and
+  proceeds region by region along the Vehicle Engineering
+  Progression Ladder; Mexico & Andes is the first Act 2 region
+  (gated on an approved human cultural brief).
 - Does the player physically travel to each region, or access some
   through map/mission nodes?
+  Status (v1.5, Dr. Yazan, Dec 24, 2026): RESOLVED — both. The
+  player travels into full playable regional scenes and operates
+  from global map nodes.
 - Is the spacecraft built in one central garage/hangar, or
   assembled across multiple regions?
 - Is the spacecraft a single megaquest or a modular questline?
@@ -929,6 +1060,11 @@ document.
 - Does each region require language proficiency to enter?
 - How does the player physically reach distant regions —
   spacecraft? Existing transit?
+  Status (v1.5, Dr. Yazan, Dec 24, 2026): RESOLVED — by climbing
+  the Vehicle Engineering Progression Ladder (bike → e-bike →
+  motorcycle → car → boat → plane → spacecraft). Each tier unlocks
+  travel to further Earth regions; the spacecraft is the Act 2
+  capstone for leaving Earth, not the Act 2 travel vehicle.
 
 ### Language
 
@@ -1135,5 +1271,27 @@ Future carry-forward substrate documents must include an equivalent
   closing "System integration declarations in shipped substrates"
   note in Section 8 records that the three substrates each declare
   their primitive integration per §8.1. Existing arc.md prose is
+  preserved verbatim except for these additive references and
+  status markers.
+- v1.5 — 2026-12-24 — codifies Dr. Yazan Al-Hasan's December 24,
+  2026 Act 2 ruling. Section 3 gains the "Act 2 Vehicle Engineering
+  Progression Ladder" subsection: bike (Act 1) → e-bike →
+  motorcycle → car → boat → plane → spacecraft, with the spacecraft
+  as the capstone at the very end of Act 2 leading into Act 3; each
+  tier's engineering discipline and how it unlocks travel to further
+  Earth regions; the portable multi-tier Vehicle Engineering Planner
+  serving every tier in order with zero act-specific carve-outs
+  (§8.2); regional travel into full playable regional scenes plus
+  global map nodes; Mexico & Andes as the first Act 2 region, gated
+  on an approved human cultural brief (Pakistan and Malay
+  Archipelago remain blocked without one); and the unlock of the
+  four Act 2 biology quests (`extract_dna`,
+  `understand_expression`, `engineer_bacteria`,
+  `bio_battery_integration`) in Act 2 with Act 1 unchanged.
+  Section 4 gains a "Vehicle Engineering Planner" subsection and a
+  v1.5 note on the Stage 2 biology unlock; Section 5 records the
+  Act 2 travel and region order; Section 6 marks three Act
+  Structure/Geography questions resolved. Existing arc.md prose,
+  including §2, §4 Architectural Discipline, §7, and §8, is
   preserved verbatim except for these additive references and
   status markers.
