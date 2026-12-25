@@ -45,3 +45,10 @@ for (const [name, o] of BOTH) {
     assert.deepEqual([o.zone_hole.x, o.zone_hole.y], [o.hole.x, o.hole.y]);
   });
 }
+
+test('the exercise marks the puncture; patching waits for the tire to come off', () => {
+  const step = explainer.steps.find((s) => s.action === 'drag_patch');
+  assert.match(step.instruction, /mark/i);
+  assert.doesNotMatch(`${step.instruction} ${step.success}`, /seals|nice repair/i);
+  assert.match(step.success, /comes off the rim/);
+});

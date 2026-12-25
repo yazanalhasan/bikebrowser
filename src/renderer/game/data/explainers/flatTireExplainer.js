@@ -45,10 +45,10 @@ const flatTireExplainer = {
       hint: 'The tube sits inside the tire.',
     },
     {
-      instruction: 'Drag the patch onto the puncture.',
+      instruction: 'Drag the chalk onto the puncture to mark it.',
       action: 'drag_patch',
-      success: 'Nice repair. The patch seals the hole so the tube can hold air again.',
-      hint: 'Drag the patch over the red puncture mark.',
+      success: 'Marked. The tire comes off the rim next, then patch the tube.',
+      hint: 'Drag the chalk over the red puncture.',
     },
   ],
 };

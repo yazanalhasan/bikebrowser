@@ -332,7 +332,7 @@ export default class ExplainerScene extends Phaser.Scene {
     body.lineStyle(2, 0xf59e0b, 0.45);
     body.lineBetween(-patch.w / 2 + 12, 0, patch.w / 2 - 12, 0);
     body.lineBetween(0, -patch.h / 2 + 8, 0, patch.h / 2 - 8);
-    const text = this.add.text(0, 0, 'PATCH', {
+    const text = this.add.text(0, 0, 'CHALK', {
       // 10 design px fell under the 10 CSS px floor twice over: 9.8 on a
       // phone, and 8.1 in a short 1024x484 window where the landscape
       // layout fits at 0.807. Both tiles have room for a bigger word.
@@ -475,10 +475,10 @@ export default class ExplainerScene extends Phaser.Scene {
     const hole = this.layout.hole;
     const distance = Phaser.Math.Distance.Between(this.patch.x, this.patch.y, hole.x, hole.y);
     if (distance <= hole.r + 72) {
-      this.patch.setPosition(hole.x, hole.y);
-      this.airParticles.forEach((p) => p.setVisible(false));
-      this.holePulse.forEach((p) => p.setVisible(false));
-      this.holeMarker.setFillStyle(0xfacc15, 1).setStrokeStyle(4, 0xd97706);
+      // Marked, not mended: the tire is still on the rim, so it still leaks.
+      // The chalk goes back to its tray, leaving the mark in view.
+      this.patch.setPosition(this.layout.patch.x, this.layout.patch.y);
+      this.add.circle(hole.x, hole.y, hole.r + 6).setStrokeStyle(4, 0xfacc15, 1).setDepth(109);
       this._success(step.success);
     } else {
       this._wrong(step.hint);

@@ -65,6 +65,16 @@ for (const [width, height] of VIEWPORTS) {
     await stepIs(2);
     await page.screenshot({ path: testInfo.outputPath(`diagram-${width}x${height}.png`) });
 
+    const from = await point('patch');
+    const to = await point('hole');
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 8 });
+    await page.mouse.up();
+    // Success closes the exercise 750 ms later, so watch every frame.
+    await page.waitForFunction(() => window.__phaserGame.scene.getScene('ExplainerScene')
+      .feedbackText.text.includes('Marked'), null, { polling: 'raf' });
+    await page.screenshot({ path: testInfo.outputPath(`marked-${width}x${height}.png`) });
     expect(errors).toEqual([]);
   });
 }
