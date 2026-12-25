@@ -1,0 +1,6 @@
+{
+ "about": "Integrated loudness window (-25.5 to -18 LUFS) for every file under public/game/audio/sfx (card #168). The top is where loud cues were turned down to. The bottom is where the sharpest clicks end up with at most 5 dB of limiting. Clips under 3 s are measured repeated end to end. How loud a cue sounds in play is set by its volume in audioManifest.js, not by the file.",
+ "targets_lufs": { "ui": -21.75, "bike": -21.75, "world": -21.75 },
+ "tolerance_lu": 3.75,
+ "max_true_peak_dbtp": -1
+}

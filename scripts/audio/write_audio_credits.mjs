@@ -162,6 +162,19 @@ Made on the CPU by \`scripts/audio/build_act2_sfx.py\`; levels measured on the s
 ${act2.map((r) => `| \`${r.file}\` | ${r.seconds.toFixed(2)} s | ${r.lufs.toFixed(1)} / ${r.mp3_lufs.toFixed(1)} | ${r.true_peak_dbtp.toFixed(1)} | ${r.what} |`).join('\n')}
 ` : '';
 
+// Effects turned up or down afterwards (card #168), from level_sfx.py's report.
+const levelPath = join(root, 'scripts', 'audio', 'loudness_report.json');
+const relevel = existsSync(levelPath) ? JSON.parse(readFileSync(levelPath, 'utf8')) : [];
+const relevelSection = relevel.length ? `
+## Effects re-levelled (card #168)
+
+These replace the levels given above for the same files. \`scripts/audio/level_sfx.py\` turned them down or up (gain, at most 5 dB of limiting) so every effect measures -25.5 to -18 LUFS. Sources and licences are unchanged.
+
+| File | LUFS before | LUFS (.ogg / .mp3) | True peak (dBTP) |
+|---|---|---|---|
+${relevel.map((r) => `| \`${r.file}\` | ${r.lufs_before.toFixed(1)} | ${r.lufs.toFixed(1)} / ${r.mp3_lufs.toFixed(1)} | ${r.true_peak_dbtp.toFixed(1)} |`).join('\n')}
+` : '';
+
 const out = `# Audio credits
 
 Every audio file in the game, where it came from, and its licence. A file that is not in this list must not ship; \`tests/audio-files-present.test.mjs\` fails if a file here is missing or a file on disk is not here.
@@ -188,7 +201,7 @@ Measured on the shipped \`.ogg\` (true peak is the higher of the \`.ogg\` and th
 ${levels.join('\n')}
 
 The music and the five older original files were not re-levelled: this pass makes no music changes.
-${post}${bridge.length ? BRIDGE_SECTION(bridge) : ''}${alti}${act2Section}`;
+${post}${bridge.length ? BRIDGE_SECTION(bridge) : ''}${alti}${act2Section}${relevelSection}`;
 
 writeFileSync(join(audio, 'AUDIO_CREDITS.md'), out);
 console.log(`AUDIO_CREDITS.md: ${rows.length} files`);

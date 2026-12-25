@@ -1,0 +1,227 @@
+[
+ {
+  "file": "sfx/bike/bike_bell",
+  "lufs_before": -14.16,
+  "lufs": -18.73,
+  "mp3_lufs": -18.86,
+  "true_peak_dbtp": -6.6,
+  "gain_db": -4.44,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/bike_stop",
+  "lufs_before": -16.08,
+  "lufs": -18.84,
+  "mp3_lufs": -19.08,
+  "true_peak_dbtp": -4.7,
+  "gain_db": -2.52,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/brake_tap",
+  "lufs_before": -24.06,
+  "lufs": -23.57,
+  "mp3_lufs": -23.73,
+  "true_peak_dbtp": -1.5,
+  "gain_db": 3.8,
+  "limited_db": 5.0
+ },
+ {
+  "file": "sfx/bike/bridge_bike_roll",
+  "lufs_before": -17.79,
+  "lufs": -18.68,
+  "mp3_lufs": -19.02,
+  "true_peak_dbtp": -2.6,
+  "gain_db": -0.81,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/ebike_motor_whirr",
+  "lufs_before": -13.95,
+  "lufs": -18.55,
+  "mp3_lufs": -19.04,
+  "true_peak_dbtp": -9.1,
+  "gain_db": -4.65,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/freewheel_tick",
+  "lufs_before": -18.11,
+  "lufs": -18.43,
+  "mp3_lufs": -20.56,
+  "true_peak_dbtp": -3.5,
+  "gain_db": -1.78,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/gravel_roll",
+  "lufs_before": -13.97,
+  "lufs": -18.58,
+  "mp3_lufs": -19.05,
+  "true_peak_dbtp": -7.0,
+  "gain_db": -4.63,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/ratchet_click",
+  "lufs_before": -26.04,
+  "lufs": -24.7,
+  "mp3_lufs": -25.08,
+  "true_peak_dbtp": -1.9,
+  "gain_db": 5.1,
+  "limited_db": 5.0
+ },
+ {
+  "file": "sfx/bike/tire_pump",
+  "lufs_before": -14.86,
+  "lufs": -18.56,
+  "mp3_lufs": -19.05,
+  "true_peak_dbtp": -5.8,
+  "gain_db": -3.74,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/upgrade_install",
+  "lufs_before": -14.51,
+  "lufs": -18.98,
+  "mp3_lufs": -19.07,
+  "true_peak_dbtp": -11.0,
+  "gain_db": -4.09,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/wheel_roll",
+  "lufs_before": -14.21,
+  "lufs": -18.69,
+  "mp3_lufs": -19.04,
+  "true_peak_dbtp": -6.1,
+  "gain_db": -4.39,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/bike/wrench_turn",
+  "lufs_before": -16.59,
+  "lufs": -18.8,
+  "mp3_lufs": -19.08,
+  "true_peak_dbtp": -3.9,
+  "gain_db": -2.01,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/dialog_blip",
+  "lufs_before": -13.86,
+  "lufs": -19.51,
+  "mp3_lufs": -19.01,
+  "true_peak_dbtp": -8.2,
+  "gain_db": -4.74,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/error",
+  "lufs_before": -13.93,
+  "lufs": -18.65,
+  "mp3_lufs": -19.04,
+  "true_peak_dbtp": -8.9,
+  "gain_db": -4.67,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/panel_close",
+  "lufs_before": -14.38,
+  "lufs": -18.74,
+  "mp3_lufs": -18.85,
+  "true_peak_dbtp": -7.6,
+  "gain_db": -4.22,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/panel_open",
+  "lufs_before": -14.77,
+  "lufs": -18.67,
+  "mp3_lufs": -18.8,
+  "true_peak_dbtp": -7.9,
+  "gain_db": -3.83,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/quest_accept",
+  "lufs_before": -13.95,
+  "lufs": -18.41,
+  "mp3_lufs": -19.05,
+  "true_peak_dbtp": -7.8,
+  "gain_db": -4.65,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/quest_complete",
+  "lufs_before": -13.94,
+  "lufs": -18.49,
+  "mp3_lufs": -19.03,
+  "true_peak_dbtp": -7.4,
+  "gain_db": -4.66,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/ui/success",
+  "lufs_before": -14.3,
+  "lufs": -18.65,
+  "mp3_lufs": -19.05,
+  "true_peak_dbtp": -6.8,
+  "gain_db": -4.3,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/world/battery_lead_clip",
+  "lufs_before": -17.15,
+  "lufs": -18.87,
+  "mp3_lufs": -18.98,
+  "true_peak_dbtp": -2.8,
+  "gain_db": -1.45,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/world/bridge_hold_chime",
+  "lufs_before": -15.91,
+  "lufs": -18.57,
+  "mp3_lufs": -19.04,
+  "true_peak_dbtp": -4.0,
+  "gain_db": -2.69,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/world/checkpoint_ping",
+  "lufs_before": -15.5,
+  "lufs": -19.22,
+  "mp3_lufs": -19.05,
+  "true_peak_dbtp": -5.2,
+  "gain_db": -3.1,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/world/collectible_pickup",
+  "lufs_before": -25.19,
+  "lufs": -23.96,
+  "mp3_lufs": -24.14,
+  "true_peak_dbtp": -1.8,
+  "gain_db": 4.8,
+  "limited_db": 5.0
+ },
+ {
+  "file": "sfx/world/lab_bubbling",
+  "lufs_before": -14.91,
+  "lufs": -18.73,
+  "mp3_lufs": -19.04,
+  "true_peak_dbtp": -5.4,
+  "gain_db": -3.69,
+  "limited_db": 0.0
+ },
+ {
+  "file": "sfx/world/object_inspect",
+  "lufs_before": -16.91,
+  "lufs": -18.39,
+  "mp3_lufs": -19.01,
+  "true_peak_dbtp": -4.3,
+  "gain_db": -1.69,
+  "limited_db": 0.0
+ }
+]

@@ -30,8 +30,8 @@
  *   • Place files under public/game/audio/<category>/
  *   • Every file must be listed in public/game/audio/AUDIO_CREDITS.md
  *     with its source and licence (tests/audio-files-present.test.mjs)
- *   • Loudness: effects -14 LUFS, ambient and stingers -16 LUFS, true
- *     peak no higher than -1 dBTP (scripts/audio/build_act1_sfx.py)
+ *   • Loudness: effects -25.5 to -18 LUFS (level_sfx.py), ambient and stingers -16 LUFS, true
+ *     peak no higher than -1 dBTP (scripts/audio/loudness_targets.json)
  *
  * To add a new sound:
  *   1. Drop the file into the correct public/game/audio/ subfolder
@@ -353,25 +353,25 @@ export const AMBIENT = [
 // Bike / Mechanic SFX
 // ---------------------------------------------------------------------------
 export const SFX_BIKE = [
-  { key: 'wheel_roll', path: '/game/audio/sfx/bike/wheel_roll', category: 'sfx_bike', loop: true, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'ride' },
-  { key: 'gravel_roll', path: '/game/audio/sfx/bike/gravel_roll', category: 'sfx_bike', loop: true, volume: 0.25, bus: 'sfx', style: 'modern', mood: 'ride' },
-  { key: 'bike_stop', path: '/game/audio/sfx/bike/bike_stop', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride' },
+  { key: 'wheel_roll', path: '/game/audio/sfx/bike/wheel_roll', category: 'sfx_bike', loop: true, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'ride' },
+  { key: 'gravel_roll', path: '/game/audio/sfx/bike/gravel_roll', category: 'sfx_bike', loop: true, volume: 0.43, bus: 'sfx', style: 'modern', mood: 'ride' },
+  { key: 'bike_stop', path: '/game/audio/sfx/bike/bike_stop', category: 'sfx_bike', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'ride' },
   { key: 'brake_tap', path: '/game/audio/sfx/bike/brake_tap', category: 'sfx_bike', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'ride' },
   { key: 'chain_click', path: '/game/audio/sfx/bike/chain_click', category: 'sfx_bike', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'mechanic' },
-  { key: 'freewheel_tick', path: '/game/audio/sfx/bike/freewheel_tick', category: 'sfx_bike', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'ride' },
-  { key: 'tire_pump', path: '/game/audio/sfx/bike/tire_pump', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'mechanic' },
+  { key: 'freewheel_tick', path: '/game/audio/sfx/bike/freewheel_tick', category: 'sfx_bike', loop: false, volume: 0.31, bus: 'sfx', style: 'modern', mood: 'ride' },
+  { key: 'tire_pump', path: '/game/audio/sfx/bike/tire_pump', category: 'sfx_bike', loop: false, volume: 0.77, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'patch_apply', path: '/game/audio/sfx/bike/patch_apply', category: 'sfx_bike', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'mechanic' },
-  { key: 'wrench_turn', path: '/game/audio/sfx/bike/wrench_turn', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'mechanic' },
+  { key: 'wrench_turn', path: '/game/audio/sfx/bike/wrench_turn', category: 'sfx_bike', loop: false, volume: 0.52, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'ratchet_click', path: '/game/audio/sfx/bike/ratchet_click', category: 'sfx_bike', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'toolbox_open', path: '/game/audio/sfx/bike/toolbox_open', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'toolbox_close', path: '/game/audio/sfx/bike/toolbox_close', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'item_pickup', path: '/game/audio/sfx/bike/item_pickup', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
-  { key: 'upgrade_install', path: '/game/audio/sfx/bike/upgrade_install', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
+  { key: 'upgrade_install', path: '/game/audio/sfx/bike/upgrade_install', category: 'sfx_bike', loop: false, volume: 0.84, bus: 'sfx', style: 'modern', mood: 'reward' },
   // Bridge Quest (Card #56): the loaded bike crossing the test deck.
-  { key: 'bridge_bike_roll', path: '/game/audio/sfx/bike/bridge_bike_roll', formats: ['.ogg', '.mp3'], category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride', description: 'Tyre roll and wooden plank clatter as the bike crosses the bridge deck' },
+  { key: 'bridge_bike_roll', path: '/game/audio/sfx/bike/bridge_bike_roll', formats: ['.ogg', '.mp3'], category: 'sfx_bike', loop: false, volume: 0.44, bus: 'sfx', style: 'modern', mood: 'ride', description: 'Tyre roll and wooden plank clatter as the bike crosses the bridge deck' },
   // Act 2 workshop (card #45): scripts/audio/build_act2_sfx.py.
-  { key: 'ebike_motor_whirr', path: '/game/audio/sfx/bike/ebike_motor_whirr', category: 'sfx_bike', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'mechanic' },
-  { key: 'bike_bell', path: '/game/audio/sfx/bike/bike_bell', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride' },
+  { key: 'ebike_motor_whirr', path: '/game/audio/sfx/bike/ebike_motor_whirr', category: 'sfx_bike', loop: false, volume: 0.59, bus: 'sfx', style: 'modern', mood: 'mechanic' },
+  { key: 'bike_bell', path: '/game/audio/sfx/bike/bike_bell', category: 'sfx_bike', loop: false, volume: 0.68, bus: 'sfx', style: 'modern', mood: 'ride' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -380,15 +380,15 @@ export const SFX_BIKE = [
 export const SFX_UI = [
   { key: 'ui_hover', path: '/game/audio/sfx/ui/hover', category: 'sfx_ui', loop: false, volume: 0.2, bus: 'sfx', style: 'modern', mood: 'ui' },
   { key: 'ui_tap', path: '/game/audio/sfx/ui/tap', category: 'sfx_ui', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'ui' },
-  { key: 'ui_panel_open', path: '/game/audio/sfx/ui/panel_open', category: 'sfx_ui', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'ui' },
-  { key: 'ui_panel_close', path: '/game/audio/sfx/ui/panel_close', category: 'sfx_ui', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'ui' },
+  { key: 'ui_panel_open', path: '/game/audio/sfx/ui/panel_open', category: 'sfx_ui', loop: false, volume: 0.47, bus: 'sfx', style: 'modern', mood: 'ui' },
+  { key: 'ui_panel_close', path: '/game/audio/sfx/ui/panel_close', category: 'sfx_ui', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'ui' },
   { key: 'ui_notebook_open', path: '/game/audio/sfx/ui/notebook_open', category: 'sfx_ui', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'ui' },
-  { key: 'ui_quest_accept', path: '/game/audio/sfx/ui/quest_accept', category: 'sfx_ui', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'quest' },
-  { key: 'ui_quest_complete', path: '/game/audio/sfx/ui/quest_complete', category: 'sfx_ui', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'reward' },
-  { key: 'ui_error', path: '/game/audio/sfx/ui/error', category: 'sfx_ui', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ui' },
-  { key: 'ui_success', path: '/game/audio/sfx/ui/success', category: 'sfx_ui', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ui' },
+  { key: 'ui_quest_accept', path: '/game/audio/sfx/ui/quest_accept', category: 'sfx_ui', loop: false, volume: 0.84, bus: 'sfx', style: 'modern', mood: 'quest' },
+  { key: 'ui_quest_complete', path: '/game/audio/sfx/ui/quest_complete', category: 'sfx_ui', loop: false, volume: 0.93, bus: 'sfx', style: 'modern', mood: 'reward' },
+  { key: 'ui_error', path: '/game/audio/sfx/ui/error', category: 'sfx_ui', loop: false, volume: 0.69, bus: 'sfx', style: 'modern', mood: 'ui' },
+  { key: 'ui_success', path: '/game/audio/sfx/ui/success', category: 'sfx_ui', loop: false, volume: 0.66, bus: 'sfx', style: 'modern', mood: 'ui' },
   // Quiet on purpose: it marks a line appearing and must never cover the words.
-  { key: 'dialog_blip', path: '/game/audio/sfx/ui/dialog_blip', category: 'sfx_ui', loop: false, volume: 0.14, bus: 'sfx', style: 'modern', mood: 'ui' },
+  { key: 'dialog_blip', path: '/game/audio/sfx/ui/dialog_blip', category: 'sfx_ui', loop: false, volume: 0.2, bus: 'sfx', style: 'modern', mood: 'ui' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -397,18 +397,18 @@ export const SFX_UI = [
 export const SFX_WORLD = [
   { key: 'footstep', path: '/game/audio/sfx/world/footstep', category: 'sfx_world', loop: false, volume: 0.25, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'interaction_ping', path: '/game/audio/sfx/world/interaction_ping', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
-  { key: 'object_inspect', path: '/game/audio/sfx/world/object_inspect', category: 'sfx_world', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'world' },
+  { key: 'object_inspect', path: '/game/audio/sfx/world/object_inspect', category: 'sfx_world', loop: false, volume: 0.42, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'door_interact', path: '/game/audio/sfx/world/door_interact', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'collectible_pickup', path: '/game/audio/sfx/world/collectible_pickup', category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
-  { key: 'checkpoint_ping', path: '/game/audio/sfx/world/checkpoint_ping', category: 'sfx_world', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'world' },
+  { key: 'checkpoint_ping', path: '/game/audio/sfx/world/checkpoint_ping', category: 'sfx_world', loop: false, volume: 0.69, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'splash', path: '/game/audio/sfx/world/splash', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
-  { key: 'lab_bubbling', path: '/game/audio/sfx/world/lab_bubbling', category: 'sfx_world', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'world' },
-  { key: 'battery_lead_clip', path: '/game/audio/sfx/world/battery_lead_clip', category: 'sfx_world', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'mechanic' },
+  { key: 'lab_bubbling', path: '/game/audio/sfx/world/lab_bubbling', category: 'sfx_world', loop: false, volume: 0.47, bus: 'sfx', style: 'modern', mood: 'world' },
+  { key: 'battery_lead_clip', path: '/game/audio/sfx/world/battery_lead_clip', category: 'sfx_world', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   // Bridge Quest (Card #56): building and testing the dry-wash bridge.
   { key: 'bridge_plank_thud', path: '/game/audio/sfx/world/bridge_plank_thud', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'world', description: 'A hollow mesquite plank laid across the bridge beams, with a gentle settle click' },
   { key: 'bridge_wood_creak', path: '/game/audio/sfx/world/bridge_wood_creak', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'quest', description: 'Warm timber flex and creak as the loaded bike rolls onto the deck' },
   { key: 'bridge_comic_collapse', path: '/game/audio/sfx/world/bridge_comic_collapse', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'quest', description: 'Playful wood clatter, soft slide-whistle and a light splash when the bridge does not hold' },
-  { key: 'bridge_hold_chime', path: '/game/audio/sfx/world/bridge_hold_chime', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'reward', description: 'Warm marimba and harp C-major sparkle when the bridge holds' },
+  { key: 'bridge_hold_chime', path: '/game/audio/sfx/world/bridge_hold_chime', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.75, bus: 'sfx', style: 'modern', mood: 'reward', description: 'Warm marimba and harp C-major sparkle when the bridge holds' },
 ];
 
 // ---------------------------------------------------------------------------
