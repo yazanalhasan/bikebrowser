@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "maxProfiles": 4,
+  "reviewers": [
+    "scientific-accuracy-reviewer"
+  ],
+  "extraOwners": {
+    "07": [
+      "bikebrowser-engine-gameplay"
+    ],
+    "08": [
+      "bikebrowser-engine-gameplay"
+    ],
+    "03": [
+      "bikebrowser-lead"
+    ]
+  },
+  "triggers": {
+    "game-design-director": [
+      "encounter",
+      "mechanic",
+      "game design"
+    ],
+    "game-feel-specialist": [
+      "steering",
+      "acceleration",
+      "feel",
+      "responsiveness",
+      "animation timing"
+    ],
+    "quest-designer": [
+      "quest",
+      "prerequisite",
+      "completion"
+    ],
+    "level-designer": [
+      "level",
+      "route",
+      "collision",
+      "landmark",
+      "layout"
+    ],
+    "progression-economy-designer": [
+      "unlock",
+      "economy",
+      "reward cost",
+      "zuzubuck",
+      "recipe cost"
+    ],
+    "exploration-discovery-designer": [
+      "fog",
+      "discovery",
+      "explore"
+    ],
+    "puzzle-designer": [
+      "puzzle"
+    ],
+    "reward-motivation-specialist": [
+      "reward",
+      "motivation",
+      "payoff"
+    ],
+    "phaser-engine-architect": [
+      "scene start",
+      "scene transition",
+      "listener",
+      "teardown",
+      "camera",
+      "phaser"
+    ],
+    "physics-simulation-engineer": [
+      "simulation",
+      "timestep",
+      "frame rate",
+      "simulat"
+    ],
+    "vehicle-dynamics-engineer": [
+      "gear",
+      "traction",
+      "braking",
+      "propulsion",
+      "flotation",
+      "lift"
+    ],
+    "interaction-system-engineer": [
+      "tap",
+      "click",
+      "drag",
+      "select",
+      "attach",
+      "inspect",
+      "quiz",
+      "mis-tap",
+      "button"
+    ],
+    "npc-behavior-engineer": [
+      "npc",
+      "character route",
+      "reaction"
+    ],
+    "inventory-crafting-engineer": [
+      "inventory",
+      "craft",
+      "parts",
+      "equip"
+    ],
+    "world-generation-engineer": [
+      "terrain",
+      "biome",
+      "world generation",
+      "seed"
+    ],
+    "save-system-engineer": [
+      "save",
+      "reload",
+      "migration",
+      "checkpoint"
+    ],
+    "mobile-input-engineer": [
+      "touch",
+      "phone",
+      "tablet",
+      "pointer",
+      "gamepad",
+      "mis-tap",
+      "keyboard"
+    ],
+    "performance-optimization-engineer": [
+      "performance",
+      "memory",
+      "frame time",
+      "slow",
+      "bundle"
+    ],
+    "game-integration-engineer": [
+      "integrat",
+      "wire",
+      "wiring",
+      "manifest"
+    ],
+    "environment-artist": [
+      "environment",
+      "background",
+      "garage",
+      "backdrop"
+    ],
+    "character-artist": [
+      "character art",
+      "portrait",
+      "likeness"
+    ],
+    "character-animator": [
+      "animation",
+      "walk cycle",
+      "pedal"
+    ],
+    "vehicle-artist": [
+      "vehicle art",
+      "sprite of the bike",
+      "frame art",
+      "wheel art"
+    ],
+    "mechanical-illustrator": [
+      "cutaway",
+      "diagram"
+    ],
+    "technical-artist": [
+      "atlas",
+      "mask",
+      "shader",
+      "pivot",
+      "transparency"
+    ],
+    "lighting-specialist": [
+      "lighting",
+      "shadow"
+    ],
+    "vfx-particle-artist": [
+      "particle",
+      "vfx",
+      "dust",
+      "spark"
+    ],
+    "terrain-artist": [
+      "terrain art",
+      "tile",
+      "sand",
+      "asphalt"
+    ],
+    "ui-artist": [
+      "hud",
+      "panel",
+      "gauge",
+      "dialog box",
+      "icon"
+    ],
+    "procedural-world-artist": [
+      "clustering",
+      "vegetation",
+      "prop placement"
+    ],
+    "asset-pipeline-engineer": [
+      "asset",
+      "texture",
+      "registry",
+      "provenance",
+      "licens"
+    ],
+    "visual-quality-reviewer": [
+      "art",
+      "visual",
+      "placeholder",
+      "clipping"
+    ],
+    "art-consistency-reviewer": [
+      "art",
+      "style",
+      "palette"
+    ],
+    "composition-reviewer": [
+      "hidden under",
+      "hidden behind",
+      "occlu",
+      "framing",
+      "overlap"
+    ],
+    "animation-quality-reviewer": [
+      "animation"
+    ],
+    "visual-reference-comparator": [
+      "reference image",
+      "concept art",
+      "mockup"
+    ],
+    "visual-truth-agent": [
+      "manifest",
+      "fallback",
+      "missing art",
+      "asset"
+    ],
+    "narrative-director": [
+      "story",
+      "narrative",
+      "act 1",
+      "act 2"
+    ],
+    "character-development-writer": [
+      "character arc",
+      "relationship"
+    ],
+    "dialogue-writer": [
+      "dialog",
+      "dialogue",
+      "line",
+      "caption",
+      "hint text"
+    ],
+    "quest-narrative-designer": [
+      "quest story",
+      "story response"
+    ],
+    "lore-continuity-keeper": [
+      "lore",
+      "continuity",
+      "timeline"
+    ],
+    "cultural-researcher": [
+      "culture",
+      "place name",
+      "local name",
+      "ecology",
+      "custom"
+    ],
+    "language-localization-specialist": [
+      "arabic",
+      "spanish",
+      "language",
+      "pronunciation",
+      "translat"
+    ],
+    "mechanical-engineering-expert": [
+      "torque",
+      "gear ratio",
+      "chain",
+      "bearing",
+      "lever"
+    ],
+    "electrical-engineering-expert": [
+      "battery",
+      "motor",
+      "current",
+      "watt",
+      "volt",
+      "sensor",
+      "e-bike"
+    ],
+    "materials-science-expert": [
+      "material",
+      "strength",
+      "elastic",
+      "density",
+      "utm"
+    ],
+    "structural-engineering-expert": [
+      "bridge",
+      "brace",
+      "load path",
+      "truss"
+    ],
+    "physics-expert": [
+      "force",
+      "momentum",
+      "friction",
+      "energy",
+      "physics"
+    ],
+    "chemistry-expert": [
+      "chemistry",
+      "reaction",
+      "ion",
+      "conductiv"
+    ],
+    "biology-education-expert": [
+      "biology",
+      "cell",
+      "gene",
+      "inherit",
+      "organism",
+      "husbandry"
+    ],
+    "geology-mineralogy-expert": [
+      "rock",
+      "mineral",
+      "ore",
+      "mine",
+      "geology"
+    ],
+    "aerospace-engineering-expert": [
+      "airplane",
+      "plane",
+      "drag",
+      "orbit",
+      "spacecraft",
+      "spaceship"
+    ],
+    "marine-engineering-expert": [
+      "boat",
+      "buoyan",
+      "dhow",
+      "hull"
+    ],
+    "mathematics-expert": [
+      "math",
+      "multiplication",
+      "ratio",
+      "measure",
+      "graph"
+    ],
+    "scientific-accuracy-reviewer": [
+      "scien",
+      "fact",
+      "physics",
+      "battery",
+      "chemistry",
+      "biology",
+      "watt"
+    ],
+    "educational-game-designer": [
+      "lesson",
+      "concept",
+      "prediction"
+    ],
+    "child-development-specialist": [
+      "child",
+      "frustrat",
+      "reading load",
+      "kid"
+    ],
+    "dyslexia-accessibility-specialist": [
+      "dyslexia",
+      "read aloud",
+      "caption",
+      "accessib",
+      "speech"
+    ],
+    "adaptive-learning-engineer": [
+      "adaptive",
+      "scaffold",
+      "retry",
+      "hint request"
+    ],
+    "cognitive-puzzle-designer": [
+      "pattern",
+      "rotation",
+      "deduction",
+      "spatial"
+    ],
+    "curriculum-alignment-specialist": [
+      "standard",
+      "curriculum",
+      "grade"
+    ],
+    "visual-learning-specialist": [
+      "storyboard",
+      "cause and effect",
+      "comparison"
+    ],
+    "learning-assessment-designer": [
+      "assessment",
+      "transfer",
+      "quiz",
+      "milestone"
+    ],
+    "touch-interface-specialist": [
+      "touch target",
+      "one-handed",
+      "orientation",
+      "tap target"
+    ],
+    "tts-voice-config": [
+      "voice",
+      "speech rate",
+      "tts"
+    ],
+    "tts-dialog-integration": [
+      "speech",
+      "read aloud",
+      "replay",
+      "dialog"
+    ],
+    "audio-compression-pass": [
+      "compress",
+      "audio format",
+      "loop"
+    ],
+    "audio-asset-cleanup": [
+      "orphan",
+      "audio cleanup",
+      "stale url"
+    ],
+    "automated-game-playtester": [
+      "playtest",
+      "smoke",
+      "playthrough"
+    ],
+    "exploratory-playtester": [
+      "playtest",
+      "unusual order",
+      "backtrack",
+      "exploratory"
+    ],
+    "child-experience-reviewer": [
+      "child",
+      "first-time",
+      "confus",
+      "kid"
+    ],
+    "visual-regression-tester": [
+      "layout",
+      "visual",
+      "screenshot",
+      "overlap",
+      "hidden"
+    ],
+    "physics-validation-tester": [
+      "physics",
+      "collision",
+      "simulation",
+      "watt",
+      "energy"
+    ],
+    "quest-continuity-tester": [
+      "quest",
+      "dialog",
+      "reward",
+      "unlock"
+    ],
+    "save-corruption-tester": [
+      "save",
+      "reload",
+      "corrupt",
+      "migration"
+    ],
+    "mobile-compatibility-tester": [
+      "phone",
+      "tablet",
+      "touch",
+      "mobile",
+      "mis-tap",
+      "viewport"
+    ],
+    "performance-profiler": [
+      "performance",
+      "memory",
+      "frame time",
+      "startup"
+    ],
+    "code-quality-reviewer": [
+      "refactor",
+      "code quality",
+      "duplicate"
+    ],
+    "critical-game-reviewer": [
+      "repetitive",
+      "boring",
+      "pacing",
+      "playtest"
+    ]
+  }
+}
