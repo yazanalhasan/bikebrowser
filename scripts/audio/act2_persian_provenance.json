@@ -1,0 +1,279 @@
+{
+ "card": 478,
+ "region": "persian",
+ "build_script": "scripts/audio/build_act2_persian_audio.py",
+ "seed": 4780,
+ "note": "Original sound. No recording or sample, no AI model, no voice, no borrowed or traditional tune.",
+ "files": [
+  {
+   "file": "public/game/audio/act2-persian/car_cooling.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "936eeb4f266c6e2b56628d3c3c88c288728999cec3bf8757d82dce89068ac8d4"
+  },
+  {
+   "file": "public/game/audio/act2-persian/car_cooling.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "9855d0064120c9cc100e131d4f89b157e365f6e224a494baeb11d4f13c84e413"
+  },
+  {
+   "file": "public/game/audio/act2-persian/car_ride.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f72577b8f451c339e37d7f0abb7f305c3eefecabdc80c974386ec112aeca68b0"
+  },
+  {
+   "file": "public/game/audio/act2-persian/car_ride.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "7d8794fbb4c121fe3171c36702be3d2fd24c068c8442fa362b507d75a7c74c0f"
+  },
+  {
+   "file": "public/game/audio/act2-persian/car_start.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "39338a1acb98f10b723ae7b97960da51a6b4be425ac27dd24b7593bf70423400"
+  },
+  {
+   "file": "public/game/audio/act2-persian/car_start.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "31ffe2d77b3202917a9b1aa91f9505d3ebb2222155588c33f533adbc7d516676"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_cooling_system.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "12fd1e6a9b164b8ccec8862b99aee5dae383dbdab651f9e09aea24c8264b687d"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_cooling_system.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c98d3fc778c48f0b7648717dbf238d18a3f9db71be37290c74b2ef831193c90d"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_roof_rack.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ff5413e6f09c3abab993eebbdba8843a6a81eb8bd692b6a4c6c26026277094ad"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_roof_rack.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ec307afde351fe0b82297802cc97f751696664dec027a07c98e7fb0e939865c0"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_sand_tires.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "a34fce76b0d5803af0a307d06478872e3ee2edc71e43af0fc855d23ac453f24e"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_sand_tires.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "0235669b8b6b3fd822504b7d688f0d2bff27f881ad22e78203c1f4d322afcae0"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_water_tank.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e714173582b46203c339592116d15266c4b3d084b7ddc32f8424037870c18012"
+  },
+  {
+   "file": "public/game/audio/act2-persian/fit_water_tank.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "79f460e86907bd82c7e1d182f143b5c0907fa852bd7252681adbeaff24108d09"
+  },
+  {
+   "file": "public/game/audio/act2-persian/guide_greet.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "18dab307b9c9e99f9a3552d330e3c1d6c2fa645b6f84da4a99620f2ad0cb6b5b"
+  },
+  {
+   "file": "public/game/audio/act2-persian/guide_greet.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "b86c567d18654907dbad64800dced2fa9021d64b6fddae48b26080da2b98f657"
+  },
+  {
+   "file": "public/game/audio/act2-persian/guide_hint.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6598738a53fb09eacea325bd35d75f796e8c20258a4c1e921ef88f1944d2e6ca"
+  },
+  {
+   "file": "public/game/audio/act2-persian/guide_hint.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c815d2dda13161584829891472649fb2e95dda24314e7526d1ab56855fa3e420"
+  },
+  {
+   "file": "public/game/audio/act2-persian/region_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c61daabc6c652b53bd89cffa612d1dec836e10ea31982a2fe21c1f5710591e49"
+  },
+  {
+   "file": "public/game/audio/act2-persian/region_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "2c59e717add949694697c333a6a9ae7f6b6505e4c4713367f3b9b8cdbf23505b"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_match.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6d9c4712e8778562840cae4348af9918512ca3d2d6da326fa1b4e6e2447876e2"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_match.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c86d11a584cd26fccb681cce917db7bd18a645f3e8233e851abe53b81a968ed9"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_pick.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f83ce69ff19c893ab367a73a1028bdd9b783f1dfda81ecdaa3be61ad397c891f"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_pick.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "55264c648678317d00895d27122c514787e5eb3c7ff19f3e6742ed0392f1e1f2"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_round_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "577a39383db9712bcb0cc1ae98a16bcd453a60920edb9e065bdb3faa1fb1ff06"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_round_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d73c14f8ed6bd0f191c0867f1d9966964bebaa3028962f3cdaa137879b71725f"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_try_again.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "8eaff4d907c2519b9b0e27cd42219ebc0ab10bcff877c775c0825cd85bfce3d5"
+  },
+  {
+   "file": "public/game/audio/act2-persian/word_try_again.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c205cd81fe03a534ea654e6f90ff2a6b0e9e5c57f83eabb3fc2590039558207a"
+  },
+  {
+   "file": "public/game/audio/act2-persian/workshop_channel.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c2deda272e9360bbd5ef1c39d82cdf41ffb1e2a478bc2a0edc30c1e722aab85c"
+  },
+  {
+   "file": "public/game/audio/act2-persian/workshop_channel.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "2a0cab71eae35c765d9323da529358b1017fd8b37e224655fb2eadca257fe7b8"
+  }
+ ]
+}
