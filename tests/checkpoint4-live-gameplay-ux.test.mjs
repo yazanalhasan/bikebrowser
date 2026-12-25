@@ -236,17 +236,18 @@ test('Polish 7b: Act 1 completion prompt tells players to use the Bike GPS post 
   );
 });
 
-// ── Round 2: Phone heat pill lives in the top-left HUD stack ─────────────────
+// ── Heat pill placement: top band, clear of the scenes' way out ──────────────
 
-test('Round 2 QA MUST: heat pill sits bottom-centre, above the phone d-pad, never pinned at top-14 over the Act 1 card', () => {
+test('heat pill is a HUD card in the top band, not over the canvas exits or the quest card', () => {
   const gcSrc = readSrc('src/renderer/game/GameContainer.jsx');
   const at = gcSrc.indexOf('data-testid="heat-hydration-pill"');
   assert.ok(at > 0, 'heat pill missing');
   assert.equal(gcSrc.indexOf('data-testid="heat-hydration-pill"', at + 1), -1, 'exactly one heat pill element');
   const block = gcSrc.slice(at, at + 900);
-  assert.doesNotMatch(block, /top-14/, 'pill must not be pinned to the phone top-left');
-  assert.match(block, /bottom-\[11\.5rem\] sm:bottom-3/, 'phone pill sits above the d-pad; desktop/tablet stay at bottom-3');
-  assert.match(block, /left-1\/2 -translate-x-1\/2/, 'pill is bottom-centred');
+  assert.doesNotMatch(block, /bottom-/, 'bottom-centre covered "Leave Park" and "Return to Map"');
+  assert.doesNotMatch(block, /top-14|left-/, 'pill must not sit on the top-left HUD stack');
+  assert.match(block, /data-hud-card="heat"/, 'world labels must be able to dodge the pill');
+  assert.match(block, /top-\[calc\(env\(safe-area-inset-top\)\+3\.4rem\)\]/, 'phone pill sits under the title row');
   assert.doesNotMatch(block, /truncate/, 'pill text must not be truncated');
 });
 

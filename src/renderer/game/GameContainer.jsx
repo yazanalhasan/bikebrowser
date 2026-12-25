@@ -2483,23 +2483,34 @@ export default function GameContainer() {
       )}
 
       {/* ---- Visible Heat & Hydration Cue (outdoor heat / low water) ----
-          Bottom-centre at every size. On phones it sits above the d-pad
-          (bottom 11.5rem): the top-left corner is taken by the Act 1 card /
-          Goals chip, and the band under the HUD stack is where phone toasts
-          land (top 12.5rem), so neither can hold it without overlap (QA
-          Round 2 MUST). */}
+          Top band, left of the icon rail. It used to sit bottom-centre,
+          where the scenes put their way out: it covered "Leave Park",
+          "Return to Map" and "Irrigation Math" on canvas. Phones (portrait)
+          wrap it to two lines beside the Goals chip, above the quest card;
+          wider screens keep one line on the title row. It is a HUD card, so
+          world labels step out from under it (hudDodge), and it stays below
+          the HUD stack's z so an opened Goals list paints over it. Not on
+          the world map: its header fills the top band, and the reading
+          there is only the last scene's. */}
       {phase === 'playing' && !dialog && !anyPanelOpen && !overlayOpen && !sceneOwnsHud
+        && activeSceneKey !== 'WorldMapScene'
         && heatHud && (heatHud.warning || heatHud.hydration < 0.5) && (
         <div
           data-testid="heat-hydration-pill"
           role="status"
           aria-live="polite"
-          data-heat-pill-slot="bottom-center"
-          className="absolute bottom-[11.5rem] sm:bottom-3 left-1/2 -translate-x-1/2 z-15 pointer-events-none
-                     rounded-full bg-amber-950/90 text-amber-100 border border-amber-400/80
-                     px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold shadow-md whitespace-nowrap max-w-[calc(100vw-1rem)]"
+          data-hud-card="heat"
+          data-heat-pill-slot="top-right"
+          className="absolute top-[calc(env(safe-area-inset-top)+3.4rem)] sm:top-[calc(env(safe-area-inset-top)+0.75rem)]
+                     right-[calc(env(safe-area-inset-right)+3.75rem)] sm:right-[calc(env(safe-area-inset-right)+4rem)]
+                     z-[5] pointer-events-none rounded-2xl sm:rounded-full bg-amber-950/90 text-amber-100
+                     border border-amber-400/80 px-2.5 sm:px-3 py-0.5 sm:py-1 text-right leading-tight
+                     text-[10px] sm:text-[11px] font-semibold shadow-md whitespace-nowrap"
         >
-          {heatHud.warning ? 'Heat: High' : 'Water Low'} | Water {heatHud.waterPct ?? Math.round((heatHud.hydration ?? 0.8) * 100)}% - Shade or Pack
+          {heatHud.warning ? 'Heat: High' : 'Water Low'} | Water {heatHud.waterPct ?? Math.round((heatHud.hydration ?? 0.8) * 100)}%
+          <span className="hidden sm:inline"> - </span>
+          <br className="sm:hidden" />
+          Shade or Pack
         </div>
       )}
 
