@@ -475,7 +475,7 @@ const REGIONS = [
     id: 'chinese',
     name: 'Chinese Region',
     culture: 'Chinese',
-    description: 'Rare earth elements, tungsten, and jade. The foundation of modern electronics.',
+    description: 'Rare earth elements and tungsten. The foundation of modern electronics.',
     icon: '🏯',
     color: '#B91C1C',
     // Existing data tagged "varied" (China spans many biomes); enum has no
@@ -517,18 +517,6 @@ const REGIONS = [
         properties: { conductivity: 0.30, strength: 0.20, weight: 0.60, energyValue: 0.50 },
         refinesTo: 'rare_earth_refined',
         uses: ['battery', 'crafting'],
-      },
-      {
-        id: 'jade',
-        name: 'Jade',
-        type: 'gem',
-        rarity: 'uncommon',
-        nodeType: 'crystal',
-        color: '#00A86B',
-        glowIntensity: 0.5,
-        properties: { conductivity: 0, strength: 0.60, weight: 0.50, energyValue: 0 },
-        refinesTo: null,
-        uses: ['trade'],
       },
       {
         id: 'coal',

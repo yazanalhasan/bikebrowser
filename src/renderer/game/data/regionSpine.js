@@ -92,10 +92,16 @@ export const REGION_SPINE = deepFreeze({
       features: ['canyons', 'salt_flats', 'ancient_ruins', 'bridge_roads', 'fairy_chimneys'],
       hazards: ['headwind', 'long_distances', 'dust_storms'],
       materials: ['iron', 'limestone', 'tuff', 'carpet_fiber'],
+      craftOnly: ['limestone', 'tuff', 'carpet_fiber'],
     },
     languages: {
       primary: 'turkish',
-      phrases: { greeting_turkish: 'tr_hello', thanks_turkish: 'tr_thanks' },
+      phrases: {
+        greeting_turkish: 'tr_hello',
+        thanks_turkish: 'tr_thanks',
+        help_turkish: 'tr_help',
+        bike_turkish: 'tr_bike',
+      },
     },
     vehicle: {
       type: 'motorcycle',
@@ -103,6 +109,18 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['fuel_tank', 'knobby_tires', 'windshield', 'tool_roll'],
       unlocks: ['persian'],
     },
+    landmarks: [
+      { id: 'cappadocia', name: 'Cappadocia', role: 'sky_backdrop' },
+      { id: 'pamukkale', name: 'Pamukkale', role: 'rest_stop' },
+      { id: 'gobekli_tepe', name: 'Göbekli Tepe', role: 'ruins_exploration' },
+      { id: 'caravanserai_routes', name: 'Caravanserai Routes', role: 'resupply_and_repair' },
+    ],
+    // Role signs only, no names. A named figure needs a why-note and an opened source (#368 item 6).
+    guides: [
+      { role: 'story_mentor', primary: true, real: false },
+      { role: 'fable_guide', real: false },
+      { role: 'quiet_mentor', real: false },
+    ],
   },
   persian: {
     template: false,
@@ -151,11 +169,17 @@ export const REGION_SPINE = deepFreeze({
       features: ['dunes', 'pearl_coast', 'oasis', 'trading_ports', 'old_forts'],
       hazards: ['sandstorms', 'tides', 'heat', 'deep_water_channels'],
       materials: ['pearls', 'salt', 'frankincense', 'copper', 'dates'],
+      craftOnly: ['pearls', 'dates'],
     },
     languages: {
       // data/languages.js teaches Modern Standard Arabic (owner, 2026-11-26).
       primary: 'arabic',
-      phrases: { greeting_arabic: 'ar_hello', thanks_arabic: 'ar_thanks' },
+      phrases: {
+        greeting_arabic: 'ar_hello',
+        thanks_arabic: 'ar_thanks',
+        help_arabic: 'ar_help',
+        bike_arabic: 'ar_bike',
+      },
     },
     vehicle: {
       type: 'boat',
@@ -163,6 +187,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['sail_rigging', 'hull_reinforcement', 'navigation_light', 'cargo_hold'],
       unlocks: ['swahili'],
     },
+    landmarks: [
+      { id: 'hegra_alula', name: 'Hegra, AlUla', role: 'main_scene' },
+      { id: 'elephant_rock', name: 'Elephant Rock (Jabal AlFil)', role: 'rock_landmark' },
+      { id: 'jabal_ikmah', name: 'Jabal Ikmah', role: 'inscription_reading' },
+      { id: 'hejaz_railway', name: 'Hejaz Railway', role: 'boat_to_land' },
+    ],
+    // Role signs for fictional composites, no names.
+    guides: [
+      { role: 'caravan_guide', real: false },
+      { role: 'pearl_diving_guide', real: false },
+    ],
   },
   swahili: {
     template: false,
@@ -171,12 +206,20 @@ export const REGION_SPINE = deepFreeze({
       features: ['grasslands', 'acacia_trees', 'coral_reefs', 'dhow_ports', 'baobabs', 'mangroves'],
       hazards: ['wildlife', 'monsoon_winds', 'reefs', 'long_distances'],
       materials: ['coral', 'mangrove_wood', 'cotton', 'spices'],
+      craftOnly: ['coral', 'mangrove_wood', 'cotton', 'spices'],
+      // Coral is looked at, never harvested.
+      observeOnly: ['coral'],
     },
     languages: {
       primary: 'swahili',
-      // No greeting yet: board #239 replaces "jambo" with hujambo / sijambo,
-      // and those rows arrive with this region's data card.
-      phrases: { thanks_swahili: 'sw_thanks' },
+      phrases: {
+        greeting_swahili: 'sw_hello',
+        reply_swahili: 'sw_sijambo',
+        thanks_swahili: 'sw_thanks',
+        help_swahili: 'sw_help',
+        bike_swahili: 'sw_bike',
+        boat_swahili: 'sw_boat',
+      },
     },
     vehicle: {
       type: 'boat',
@@ -184,6 +227,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['lateen_sail', 'hull_caulking', 'reef_keel', 'spice_cargo'],
       unlocks: ['chinese'],
     },
+    landmarks: [
+      { id: 'saadani_national_park', name: 'Saadani National Park', role: 'core_scene' },
+      { id: 'wami_river', name: 'Wami River', role: 'boat_navigation' },
+      { id: 'zanzibar_ports', name: 'Zanzibar', role: 'trading_ports' },
+    ],
+    // Role signs only, no names. A named figure needs a why-note and an opened source (#368 item 6).
+    guides: [
+      { role: 'monsoon_guide', real: false },
+      { role: 'story_guide', real: false },
+      { role: 'port_guardian', real: false },
+    ],
   },
   chinese: {
     template: false,
@@ -191,12 +245,20 @@ export const REGION_SPINE = deepFreeze({
       biome: 'rainforest_highland',
       features: ['terraced_rice_fields', 'rainforest', 'tea_mountains', 'river_gorges', 'dai_villages'],
       hazards: ['monsoon_rain', 'mudslides', 'dense_jungle', 'high_humidity'],
-      // Jade left out on purpose (board #239).
       materials: ['puer_tea', 'bamboo', 'tin', 'rubber'],
+      craftOnly: ['puer_tea', 'bamboo', 'tin', 'rubber'],
+      // Jade is traded here, not mined (board #239).
+      tradeOnly: ['jade'],
     },
     languages: {
       primary: 'mandarin',
-      phrases: { greeting_mandarin: 'zh_hello', thanks_mandarin: 'zh_thanks' },
+      phrases: {
+        greeting_mandarin: 'zh_hello',
+        thanks_mandarin: 'zh_thanks',
+        help_mandarin: 'zh_help',
+        bike_mandarin: 'zh_bike',
+        plane_mandarin: 'zh_plane',
+      },
     },
     vehicle: {
       type: 'plane',
@@ -204,6 +266,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['monsoon_radar', 'bamboo_frame_repair', 'cargo_bay', 'short_runway_gear'],
       unlocks: [SPACE_PROGRAM],
     },
+    landmarks: [
+      { id: 'manyuan_village', name: 'Manyuan Village', role: 'stilt_village_backdrop' },
+      { id: 'terraced_rice_fields', name: 'Terraced Rice Fields', role: 'flight_backdrop' },
+      { id: 'tea_mountains', name: 'Tea Mountains', role: 'material_collection' },
+    ],
+    // Role signs only, no names. A named figure needs a why-note and an opened source (#368 item 6).
+    guides: [
+      { role: 'weaving_and_pottery_guide', real: false },
+      { role: 'tea_guide', real: false },
+      { role: 'returning_farmer_guide', real: false },
+    ],
   },
 });
 

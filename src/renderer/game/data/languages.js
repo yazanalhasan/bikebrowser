@@ -110,9 +110,12 @@ export const VOCABULARY = [
   { id: 'ar_camel', regionId: 'levant', languageCode: 'ar', script: 'جمل', transliteration: 'jamal', englishGloss: 'camel', category: 'animal', difficultyTier: 1, pronunciation: 'ja-mal', frequencyWeight: 0.75 },
 
   // Actions & Greetings
-  { id: 'ar_hello', regionId: 'levant', languageCode: 'ar', script: 'مرحبا', transliteration: 'marhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mar-ha-ba', frequencyWeight: 1.0 },
-  { id: 'ar_thanks', regionId: 'levant', languageCode: 'ar', script: 'شكرا', transliteration: 'shukran', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'shuk-ran', frequencyWeight: 0.95 },
+  { id: 'ar_hello', regionId: 'levant', languageCode: 'ar', script: 'مرحبا', transliteration: 'marhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mar-ha-ba', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'ar_thanks', regionId: 'levant', languageCode: 'ar', script: 'شكرا', transliteration: 'shukran', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'shuk-ran', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'ar_peace', regionId: 'levant', languageCode: 'ar', script: 'سلام', transliteration: 'salaam', englishGloss: 'peace', category: 'greeting', difficultyTier: 1, pronunciation: 'sa-lahm', frequencyWeight: 0.9 },
+  // Region spine phrases (board #249, corrections per #239)
+  { id: 'ar_help', regionId: 'levant', languageCode: 'ar', script: 'ساعدني', transliteration: "saa'idnii", englishGloss: 'help me', category: 'action', difficultyTier: 1, pronunciation: 'SAA-id-nee', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'ar_bike', regionId: 'levant', languageCode: 'ar', script: 'دراجة', transliteration: 'darraaja', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'dar-RAA-ja', frequencyWeight: 0.8, needsNativeReview: true },
   { id: 'ar_build', regionId: 'levant', languageCode: 'ar', script: 'بناء', transliteration: "binaa'", englishGloss: 'build / construct', category: 'action', difficultyTier: 2, pronunciation: 'bi-nah', frequencyWeight: 0.6 },
   { id: 'ar_fix', regionId: 'levant', languageCode: 'ar', script: 'إصلاح', transliteration: 'islaah', englishGloss: 'repair / fix', category: 'action', difficultyTier: 2, pronunciation: 'is-lahh', frequencyWeight: 0.65 },
   // Starter pack additions
@@ -175,8 +178,8 @@ export const VOCABULARY = [
   { id: 'sw_wind', regionId: 'swahili_coast', languageCode: 'sw', script: 'upepo', transliteration: 'upepo', englishGloss: 'wind', category: 'environment', difficultyTier: 2, pronunciation: 'oo-peh-poh', frequencyWeight: 0.7 },
   { id: 'sw_lion', regionId: 'swahili_coast', languageCode: 'sw', script: 'simba', transliteration: 'simba', englishGloss: 'lion', category: 'animal', difficultyTier: 1, pronunciation: 'sim-ba', frequencyWeight: 0.8 },
   { id: 'sw_elephant', regionId: 'swahili_coast', languageCode: 'sw', script: 'tembo', transliteration: 'tembo', englishGloss: 'elephant', category: 'animal', difficultyTier: 1, pronunciation: 'tem-boh', frequencyWeight: 0.75 },
-  { id: 'sw_hello', regionId: 'swahili_coast', languageCode: 'sw', script: 'jambo', transliteration: 'jambo', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'jahm-boh', frequencyWeight: 1.0 },
-  { id: 'sw_thanks', regionId: 'swahili_coast', languageCode: 'sw', script: 'asante', transliteration: 'asante', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'ah-sahn-teh', frequencyWeight: 0.95 },
+  { id: 'sw_hello', regionId: 'swahili_coast', languageCode: 'sw', script: 'hujambo', transliteration: 'hujambo', englishGloss: 'hello / how are you', category: 'greeting', difficultyTier: 1, pronunciation: 'hoo-JAHM-boh', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'sw_thanks', regionId: 'swahili_coast', languageCode: 'sw', script: 'asante', transliteration: 'asante', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'ah-sahn-teh', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'sw_build', regionId: 'swahili_coast', languageCode: 'sw', script: 'jenga', transliteration: 'jenga', englishGloss: 'build', category: 'action', difficultyTier: 1, pronunciation: 'jen-ga', frequencyWeight: 0.7 },
   { id: 'sw_fix', regionId: 'swahili_coast', languageCode: 'sw', script: 'tengeneza', transliteration: 'tengeneza', englishGloss: 'fix / repair', category: 'action', difficultyTier: 3, pronunciation: 'ten-geh-neh-za', frequencyWeight: 0.6 },
   // Starter pack additions
@@ -195,6 +198,11 @@ export const VOCABULARY = [
   { id: 'sw_give', regionId: 'swahili_coast', languageCode: 'sw', script: 'toa', transliteration: 'toa', englishGloss: 'give', category: 'action', difficultyTier: 1, pronunciation: 'toh-ah', frequencyWeight: 0.6 },
   { id: 'sw_big', regionId: 'swahili_coast', languageCode: 'sw', script: 'kubwa', transliteration: 'kubwa', englishGloss: 'big', category: 'descriptor', difficultyTier: 1, pronunciation: 'koob-wa', frequencyWeight: 0.55 },
   { id: 'sw_small', regionId: 'swahili_coast', languageCode: 'sw', script: 'ndogo', transliteration: 'ndogo', englishGloss: 'small', category: 'descriptor', difficultyTier: 1, pronunciation: 'nn-doh-goh', frequencyWeight: 0.55 },
+  // Region spine phrases (board #250, corrections per #239)
+  { id: 'sw_sijambo', regionId: 'swahili_coast', languageCode: 'sw', script: 'sijambo', transliteration: 'sijambo', englishGloss: 'I am fine (the reply to hujambo)', category: 'greeting', difficultyTier: 1, pronunciation: 'see-JAHM-boh', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'sw_help', regionId: 'swahili_coast', languageCode: 'sw', script: 'nisaidie', transliteration: 'nisaidie', englishGloss: 'help me', category: 'action', difficultyTier: 1, pronunciation: 'nee-sah-ee-DEE-eh', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'sw_bike', regionId: 'swahili_coast', languageCode: 'sw', script: 'baiskeli', transliteration: 'baiskeli', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'bah-ees-KEH-lee', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'sw_boat', regionId: 'swahili_coast', languageCode: 'sw', script: 'boti', transliteration: 'boti', englishGloss: 'boat', category: 'structure', difficultyTier: 1, pronunciation: 'BOH-tee', frequencyWeight: 0.8, needsNativeReview: true },
 
   // ════════════════════════════════════════════════════════════════════════════
   // ANATOLIA — Turkish
@@ -209,8 +217,8 @@ export const VOCABULARY = [
   { id: 'tr_wind', regionId: 'anatolia', languageCode: 'tr', script: 'rüzgar', transliteration: 'rüzgar', englishGloss: 'wind', category: 'environment', difficultyTier: 2, pronunciation: 'rooz-gar', frequencyWeight: 0.65 },
   { id: 'tr_tree', regionId: 'anatolia', languageCode: 'tr', script: 'ağaç', transliteration: 'ağaç', englishGloss: 'tree', category: 'plant', difficultyTier: 1, pronunciation: 'ah-ahch', frequencyWeight: 0.8 },
   { id: 'tr_horse', regionId: 'anatolia', languageCode: 'tr', script: 'at', transliteration: 'at', englishGloss: 'horse', category: 'animal', difficultyTier: 1, pronunciation: 'aht', frequencyWeight: 0.7 },
-  { id: 'tr_hello', regionId: 'anatolia', languageCode: 'tr', script: 'merhaba', transliteration: 'merhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mer-ha-ba', frequencyWeight: 1.0 },
-  { id: 'tr_thanks', regionId: 'anatolia', languageCode: 'tr', script: 'teşekkürler', transliteration: 'teşekkürler', englishGloss: 'thank you', category: 'greeting', difficultyTier: 2, pronunciation: 'teh-shek-kur-ler', frequencyWeight: 0.9 },
+  { id: 'tr_hello', regionId: 'anatolia', languageCode: 'tr', script: 'merhaba', transliteration: 'merhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mer-ha-ba', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'tr_thanks', regionId: 'anatolia', languageCode: 'tr', script: 'teşekkürler', transliteration: 'teşekkürler', englishGloss: 'thank you', category: 'greeting', difficultyTier: 2, pronunciation: 'teh-shek-kur-ler', frequencyWeight: 0.9, needsNativeReview: true },
   { id: 'tr_build', regionId: 'anatolia', languageCode: 'tr', script: 'inşa', transliteration: 'inşa', englishGloss: 'build', category: 'action', difficultyTier: 2, pronunciation: 'in-sha', frequencyWeight: 0.6 },
   // Starter pack additions
   { id: 'tr_sun', regionId: 'anatolia', languageCode: 'tr', script: 'güneş', transliteration: 'güneş', englishGloss: 'sun', category: 'environment', difficultyTier: 1, pronunciation: 'goo-nesh', frequencyWeight: 0.8 },
@@ -226,6 +234,9 @@ export const VOCABULARY = [
   { id: 'tr_wool', regionId: 'anatolia', languageCode: 'tr', script: 'yün', transliteration: 'yün', englishGloss: 'wool', category: 'material', difficultyTier: 2, pronunciation: 'yoon', frequencyWeight: 0.5 },
   { id: 'tr_clay', regionId: 'anatolia', languageCode: 'tr', script: 'kil', transliteration: 'kil', englishGloss: 'clay', category: 'material', difficultyTier: 1, pronunciation: 'kil', frequencyWeight: 0.6 },
   { id: 'tr_farm', regionId: 'anatolia', languageCode: 'tr', script: 'çiftlik', transliteration: 'çiftlik', englishGloss: 'farm', category: 'environment', difficultyTier: 2, pronunciation: 'chift-lik', frequencyWeight: 0.5 },
+  // Region spine phrases (board #247, corrections per #239)
+  { id: 'tr_help', regionId: 'anatolia', languageCode: 'tr', script: 'yardım edin', transliteration: 'yardım edin', englishGloss: 'help me (please)', category: 'action', difficultyTier: 1, pronunciation: 'yar-DUM eh-deen', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'tr_bike', regionId: 'anatolia', languageCode: 'tr', script: 'bisiklet', transliteration: 'bisiklet', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'bee-see-KLET', frequencyWeight: 0.8, needsNativeReview: true },
 
   // ════════════════════════════════════════════════════════════════════════════
   // ZAGROS — Kurdish (Kurmanji primary) + Persian (Farsi)
@@ -280,8 +291,8 @@ export const VOCABULARY = [
   { id: 'zh_tea', regionId: 'yunnan', languageCode: 'zh', script: '茶', transliteration: 'chá', englishGloss: 'tea', category: 'plant', difficultyTier: 1, pronunciation: 'chah', frequencyWeight: 0.8 },
   { id: 'zh_mountain', regionId: 'yunnan', languageCode: 'zh', script: '山', transliteration: 'shān', englishGloss: 'mountain', category: 'environment', difficultyTier: 1, pronunciation: 'shahn', frequencyWeight: 0.8 },
   { id: 'zh_rain', regionId: 'yunnan', languageCode: 'zh', script: '雨', transliteration: 'yǔ', englishGloss: 'rain', category: 'environment', difficultyTier: 1, pronunciation: 'yoo', frequencyWeight: 0.75 },
-  { id: 'zh_hello', regionId: 'yunnan', languageCode: 'zh', script: '你好', transliteration: 'nǐ hǎo', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'nee how', frequencyWeight: 1.0 },
-  { id: 'zh_thanks', regionId: 'yunnan', languageCode: 'zh', script: '谢谢', transliteration: 'xiè xie', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'syeh syeh', frequencyWeight: 0.95 },
+  { id: 'zh_hello', regionId: 'yunnan', languageCode: 'zh', script: '你好', transliteration: 'nǐ hǎo', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'nee how', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'zh_thanks', regionId: 'yunnan', languageCode: 'zh', script: '谢谢', transliteration: 'xiè xie', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'syeh syeh', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'zh_build', regionId: 'yunnan', languageCode: 'zh', script: '建', transliteration: 'jiàn', englishGloss: 'build', category: 'action', difficultyTier: 2, pronunciation: 'jyen', frequencyWeight: 0.6 },
   { id: 'zh_fix', regionId: 'yunnan', languageCode: 'zh', script: '修', transliteration: 'xiū', englishGloss: 'fix / repair', category: 'action', difficultyTier: 2, pronunciation: 'syoh', frequencyWeight: 0.65 },
   // Starter pack additions
@@ -300,6 +311,10 @@ export const VOCABULARY = [
   { id: 'zh_big', regionId: 'yunnan', languageCode: 'zh', script: '大', transliteration: 'dà', englishGloss: 'big', category: 'descriptor', difficultyTier: 1, pronunciation: 'dah', frequencyWeight: 0.6 },
   { id: 'zh_small', regionId: 'yunnan', languageCode: 'zh', script: '小', transliteration: 'xiǎo', englishGloss: 'small', category: 'descriptor', difficultyTier: 1, pronunciation: 'syow', frequencyWeight: 0.6 },
   { id: 'zh_forest', regionId: 'yunnan', languageCode: 'zh', script: '森林', transliteration: 'sēnlín', englishGloss: 'forest', category: 'environment', difficultyTier: 2, pronunciation: 'sen-lin', frequencyWeight: 0.55 },
+  // Region spine phrases (board #251, corrections per #239)
+  { id: 'zh_help', regionId: 'yunnan', languageCode: 'zh', script: '请帮助我', transliteration: 'qǐng bāngzhù wǒ', englishGloss: 'please help me', category: 'action', difficultyTier: 1, pronunciation: 'ching bahng-joo waw', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'zh_bike', regionId: 'yunnan', languageCode: 'zh', script: '自行车', transliteration: 'zìxíngchē', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'dzuh-shing-chuh', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'zh_plane', regionId: 'yunnan', languageCode: 'zh', script: '飞机', transliteration: 'fēijī', englishGloss: 'airplane', category: 'structure', difficultyTier: 1, pronunciation: 'fay-jee', frequencyWeight: 0.8, needsNativeReview: true },
 ];
 
 // ── Lookup Helpers ───────────────────────────────────────────────────────────
