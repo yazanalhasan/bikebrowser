@@ -1,0 +1,42 @@
+[
+ {
+  "file": "husbandry-culture/dog",
+  "seconds": 0.7,
+  "lufs": -14.0,
+  "mp3_lufs": -14.6,
+  "max_momentary_lufs": -11.7,
+  "true_peak_dbtp": -2.7
+ },
+ {
+  "file": "husbandry-culture/cat",
+  "seconds": 0.62,
+  "lufs": -14.0,
+  "mp3_lufs": -14.4,
+  "max_momentary_lufs": -12.3,
+  "true_peak_dbtp": -8.8
+ },
+ {
+  "file": "husbandry-culture/horse",
+  "seconds": 1.15,
+  "lufs": -14.0,
+  "mp3_lufs": -14.5,
+  "max_momentary_lufs": -12.0,
+  "true_peak_dbtp": -5.1
+ },
+ {
+  "file": "husbandry-culture/cattle",
+  "seconds": 1.55,
+  "lufs": -14.0,
+  "mp3_lufs": -14.5,
+  "max_momentary_lufs": -12.2,
+  "true_peak_dbtp": -4.9
+ },
+ {
+  "file": "husbandry-culture/fox",
+  "seconds": 0.62,
+  "lufs": -14.0,
+  "mp3_lufs": -14.5,
+  "max_momentary_lufs": -12.2,
+  "true_peak_dbtp": -5.9
+ }
+]
