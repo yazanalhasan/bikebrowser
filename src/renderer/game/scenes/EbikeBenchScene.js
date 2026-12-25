@@ -519,7 +519,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
       img.setScale(Math.max(1, Math.floor(scale)) === 1 ? scale : Math.floor(scale));
       this._add(img);
       this._previewBike = img;
-      // Chosen parts shown as chips along the bottom when only the bare frame is registered.
+      // Chosen parts shown as chips along the bottom when only the bare frame is registered,
+      // in a column beside the bike so none of them covers it.
       if (!eb.proven) this._drawPartChips(r);
       return;
     }
@@ -583,12 +584,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _drawPartChips(r) {
     const keys = ['ebike_motor_hub', 'ebike_battery_pack', 'ebike_controller', 'ebike_wiring_loom'];
-    const x0 = r.x + 10;
+    const c = this.layout.preview_chips;
+    // A short box (the bench stand) closes the column up instead of spilling out.
+    const step = Math.min(c.step, (r.h - c.y - c.size / 2) / (keys.length - 1));
     keys.forEach((k, i) => {
       const tex = ebikeArtKey(k, this);
       if (!tex) return;
-      const img = this.add.image(x0 + i * 30 + 12, r.y + 18, tex);
-      img.setScale(Math.min(24 / img.width, 24 / img.height));
+      const img = this.add.image(r.x + c.x, r.y + c.y + i * step, tex);
+      img.setScale(Math.min(c.size / img.width, c.size / img.height));
       this._add(img);
       this._previewChips.push(img);
     });

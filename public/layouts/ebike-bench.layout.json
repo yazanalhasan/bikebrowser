@@ -3,7 +3,7 @@
   "version": 1,
   "designWidth": 800,
   "designHeight": 600,
-  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves.",
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves. preview_chips is relative to the preview box: first chip centre x,y, a column going down by step.",
   "objects": {
     "panel": {
       "x": 16,
@@ -62,6 +62,12 @@
       "y": 172,
       "w": 264,
       "h": 166
+    },
+    "preview_chips": {
+      "x": 18,
+      "y": 18,
+      "size": 24,
+      "step": 30
     },
     "a_sheet": {
       "x": 500,

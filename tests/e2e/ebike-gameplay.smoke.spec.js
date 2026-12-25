@@ -263,7 +263,9 @@ for (const vp of [
   });
 }
 
-// Card #174: the preview bike is at least life size.
+const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+
+// Card #174: the preview bike is at least life size and no part chip sits on it.
 for (const vp of [
   { width: 1440, height: 900 },
   { width: 1280, height: 720 },
@@ -274,7 +276,7 @@ for (const vp of [
   test.describe(`e-bike preview @ ${tag}`, () => {
     test.use({ viewport: vp, hasTouch: vp.width < 500 });
 
-    test('bike drawn at >=1x', async ({ page }) => {
+    test('bike drawn at >=1x with every part chip clear of it', async ({ page }) => {
       test.setTimeout(120_000);
       const problems = watchErrors(page);
       await boot(page);
@@ -286,6 +288,11 @@ for (const vp of [
         if (!p) return false;
         console.log(`preview ${tag} ${stage}: scale ${p.scale.toFixed(3)}`);
         expect(p.scale, `${stage} bike scale`).toBeGreaterThanOrEqual(1);
+        expect(p.chips.length).toBe(4);
+        p.chips.forEach((c, i) => {
+          expect(overlap(c, p.bike), `${stage} chip ${i} overlaps the bike`).toBe(false);
+          p.chips.slice(i + 1).forEach((d) => expect(overlap(c, d), `${stage} chip ${i} overlaps another chip`).toBe(false));
+        });
         return true;
       };
 
