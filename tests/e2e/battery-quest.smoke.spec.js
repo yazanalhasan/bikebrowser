@@ -51,8 +51,9 @@ async function boot(page) {
   await page.addInitScript((s) => { if (!localStorage.getItem('bikebrowser_game_save')) localStorage.setItem('bikebrowser_game_save', JSON.stringify(s)); }, SAVE);
   await waitForGameBoot(page);
   await page.waitForFunction(() => window.__phaserGame.scene.getScene('ZuzuGarageScene')?.scene.isActive());
-  await page.waitForTimeout(1200);
+  await page.waitForFunction(() => Boolean(window.__phaserGame.scene.getScene('ZuzuGarageScene')?.player?.sprite?.body));
   await dismissDialogs(page);
+  await page.waitForFunction(() => !window.__phaserGame.scene.getScene('ZuzuGarageScene').scene.isPaused());
 }
 
 const garage = (page) => page.evaluate(() => {
@@ -78,6 +79,37 @@ async function walkTo(page, tx, ty, tol = 14) {
 }
 
 const SCENE = 'BatteryPackScene';
+
+// Positions come from the garage layout JSON, never from constants that go stale when the room is re-laid.
+const GARAGE = JSON.parse(fs.readFileSync(path.join('public', 'layouts', 'ebike-garage.layout.json'), 'utf8')).objects;
+// within the interactable's radius (70) even at the loosest walking tolerance: worst case hypot(36 + 12, 20 + 12) = 58
+const STATION_STAND = { x: GARAGE.interact_battery.x - 36, y: GARAGE.interact_battery.y + 20 };
+const BENCH_STAND = { x: GARAGE.interact_ebike.x, y: GARAGE.interact_ebike.y };
+const WEST_WAYPOINT = { x: 430, y: STATION_STAND.y };
+
+/** Put Zuzu next to something, through the game handle (setup only; the walk-and-press-E tests use real keys). */
+async function teleport(page, at) {
+  await page.evaluate(({ x, y }) => {
+    const p = window.__phaserGame.scene.getScene('ZuzuGarageScene').player.sprite;
+    if (p.body?.reset) p.body.reset(x, y); else p.setPosition(x, y);
+    p.body?.setVelocity?.(0, 0);
+  }, at);
+  await page.waitForFunction(({ x, y }) => {
+    const p = window.__phaserGame.scene.getScene('ZuzuGarageScene').player.sprite;
+    return Math.hypot(p.x - x, p.y - y) < 4;
+  }, at, { timeout: 5000 });
+}
+
+/** Press E until `isOpen` holds: one press can be swallowed by a closing dialog or a frame boundary. */
+async function pressEUntil(page, isOpen, arg) {
+  for (let i = 0; i < 5; i += 1) {
+    const skip = page.getByText('Skip this one');
+    if (await skip.isVisible().catch(() => false)) await skip.click();
+    await page.keyboard.press('e', { delay: 150 });
+    try { await page.waitForFunction(isOpen, arg, { timeout: 2500 }); return; } catch { /* press again */ }
+  }
+  throw new Error('E never opened the scene');
+}
 const controls = (page) => page.evaluate((k) => {
   const s = window.__phaserGame.scene.getScene(k);
   return s?.scene.isActive() ? s.debugControls() : null;
@@ -124,14 +156,19 @@ async function shot(page, name) {
   await page.screenshot({ path: path.join(SHOT_DIR, `${name}.png`) });
 }
 
-async function openWorkshop(page) {
-  await walkTo(page, 684, 356, 30);
-  const skip = page.getByText('Skip this one');
-  if (await skip.isVisible().catch(() => false)) { await skip.click(); await page.waitForTimeout(400); }
-  await page.keyboard.press('e', { delay: 150 });
-  await page.waitForFunction((k) => window.__phaserGame.scene.getScene(k)?.scene.isActive(), SCENE, { timeout: 8000 });
+const sceneActive = (k) => window.__phaserGame.scene.getScene(k)?.scene.isActive();
+
+/** Setup: teleport beside the station, press E (retrying), wait until the workshop has drawn its controls. */
+async function openWorkshop(page, { walk = false } = {}) {
+  if (walk) {
+    await walkTo(page, WEST_WAYPOINT.x, WEST_WAYPOINT.y, 24);
+    await walkTo(page, STATION_STAND.x, STATION_STAND.y, 12);
+  } else {
+    await teleport(page, STATION_STAND);
+  }
+  await pressEUntil(page, sceneActive, SCENE);
   await expect.poll(async () => (await garage(page)).paused).toBe(true);
-  await page.waitForTimeout(600);
+  await expect.poll(async () => (await controls(page))?.length ?? 0).toBeGreaterThan(3);
 }
 
 /** Wire a list of [terminalControlSuffixA, suffixB] pairs by tapping terminal after terminal. */
@@ -279,6 +316,16 @@ for (const vp of [
   test.describe(`battery workshop @ ${vp.tag} ${vp.width}x${vp.height}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });
 
+    test('walk to the battery station with the arrow keys and press E (real walk, waypoints from the layout)', async ({ page }) => {
+      test.setTimeout(120_000);
+      const problems = watchErrors(page);
+      await boot(page);
+      await openWorkshop(page, { walk: true });
+      await press(page, 'close', vp.touch);
+      await expect.poll(async () => (await garage(page)).paused).toBe(false);
+      expect(problems.filter((p) => !ignorable(p))).toEqual([]);
+    });
+
     test('predict, wire series / parallel / both, log, then use the pack on the e-bike bench - real input, no errors', async ({ page }) => {
       test.setTimeout(300_000);
       const problems = watchErrors(page);
@@ -287,11 +334,9 @@ for (const vp of [
       await playAll(page, vp.tag, vp.touch);
 
       // The built pack feeds the e-bike bench: walk there, open it, choose "My pack".
-      await walkTo(page, 430, 360, 24); // west first (the spawn side), so the walk never presses into the bench
-      await walkTo(page, 522, 478);
-      await page.keyboard.press('e', { delay: 150 });
-      await page.waitForFunction(() => window.__phaserGame.scene.getScene('EbikeBenchScene')?.scene.isActive(), null, { timeout: 8000 });
-      await page.waitForTimeout(500);
+      await teleport(page, BENCH_STAND);
+      await pressEUntil(page, sceneActive, 'EbikeBenchScene');
+      await expect.poll(async () => (await page.evaluate(() => window.__phaserGame.scene.getScene('EbikeBenchScene').debugControls())).length).toBeGreaterThan(3);
       const benchControls = () => page.evaluate(() => window.__phaserGame.scene.getScene('EbikeBenchScene').debugControls());
       const c = (await benchControls()).find((x) => x.id === 'opt_pack_built');
       expect(c, 'My pack option').toBeTruthy();
