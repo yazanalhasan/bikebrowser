@@ -704,7 +704,8 @@ export default class LocalSceneBase extends Phaser.Scene {
       avoidHotspots.push({ x: this.layout.street_sign.x, y: this.layout.street_sign.y + 30, radius: 68 });
     }
     for (const companion of this._companions || []) {
-      companion.update(this.player.sprite, this.game.loop.delta, avoidHotspots);
+      companion.update(this.player.sprite, this.game.loop.delta, avoidHotspots,
+        this.getCompanionHold?.() || null);
     }
 
     const liveState = this.registry.get('gameState');
