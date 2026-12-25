@@ -111,11 +111,19 @@ export const REGION_SPINE = deepFreeze({
       features: ['salt_lakes', 'oasis_towns', 'stone_villages', 'mountain_passes', 'salt_domes'],
       hazards: ['extreme_heat', 'rough_terrain', 'water_scarcity'],
       materials: ['turquoise', 'copper', 'pistachio_wood', 'saffron', 'clay', 'salt'],
+      // Used in crafting only: they are not mine nodes in data/regions.js.
+      craftOnly: ['pistachio_wood', 'saffron', 'clay', 'salt'],
     },
     languages: {
       primary: 'kurdish',
       secondary: 'persian',
-      phrases: { greeting_kurdish: 'ku_hello', thanks_kurdish: 'ku_thanks' },
+      phrases: {
+        greeting_kurdish: 'ku_hello',
+        thanks_kurdish: 'ku_thanks',
+        greeting_persian: 'fa_hello',
+        thanks_persian: 'fa_thanks',
+        bike_kurdish: 'ku_bike',
+      },
     },
     vehicle: {
       type: 'car',
@@ -123,6 +131,18 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['cooling_system', 'sand_tires', 'water_tank', 'roof_rack'],
       unlocks: ['arabian'],
     },
+    landmarks: [
+      { id: 'jashak_salt_dome', name: 'Jashak Salt Dome', role: 'salt_geology' },
+      { id: 'bishapur', name: 'Bishapur Ancient City', role: 'cooling_repair' },
+      { id: 'zagros_folds', name: 'Zagros Mountain Folds', role: 'geology_lookout' },
+    ],
+    // Roles only: card #248 asks for composite guides. Ruling #368 item 6 allows
+    // the named real mentor in spec card 4 (it settled #237), but only with a
+    // why-note and opened sources, which are not written yet.
+    guides: [
+      { role: 'dream_guide', real: false },
+      { role: 'migration_guide', real: false },
+    ],
   },
   arabian: {
     template: false,

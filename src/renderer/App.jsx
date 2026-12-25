@@ -24,6 +24,10 @@ const GamePage = lazy(() => import('./pages/GamePage'));
 const SpellingTrainerApp = lazy(() => import('./spellingTrainer/SpellingTrainerApp'));
 const LetterDetectivePage = lazy(() => import('./learning/letter-detective/LetterDetectivePage'));
 const MultiplicationTrainerApp = lazy(() => import('./multiplication/MultiplicationTrainerApp'));
+// Car Quest 1 preview (#474): dev builds only, or a build that asks for it.
+const CarCoolingPreviewPage = import.meta.env.DEV || import.meta.env.VITE_CAR_PREVIEW === 'true'
+  ? lazy(() => import('./pages/CarCoolingPreviewPage'))
+  : null;
 
 const VERSION_STORAGE_KEY = 'bikebrowser_cached_version';
 
@@ -80,6 +84,7 @@ function AppContent() {
           <Route path="/shop" element={<ShoppingPage />} />
           <Route path="/safe-search" element={<SafeSearchPage />} />
           <Route path="/play" element={<GamePage />} />
+          {CarCoolingPreviewPage && <Route path="/preview-car" element={<CarCoolingPreviewPage />} />}
           <Route path="/spelling-trainer" element={<SpellingTrainerApp />} />
           <Route path="/learn/letter-detective" element={<LetterDetectivePage />} />
           <Route path="/game/letter-detective" element={<Navigate to="/learn/letter-detective" replace />} />

@@ -238,9 +238,10 @@ export const VOCABULARY = [
   { id: 'ku_tree', regionId: 'zagros', languageCode: 'ku', script: 'dar', transliteration: 'dar', englishGloss: 'tree / wood', category: 'plant', difficultyTier: 1, pronunciation: 'dahr', frequencyWeight: 0.8 },
   { id: 'ku_earth', regionId: 'zagros', languageCode: 'ku', script: 'ax', transliteration: 'ax', englishGloss: 'earth / soil', category: 'environment', difficultyTier: 1, pronunciation: 'ahkh', frequencyWeight: 0.75 },
   { id: 'ku_sun', regionId: 'zagros', languageCode: 'ku', script: 'roj', transliteration: 'roj', englishGloss: 'sun / day', category: 'environment', difficultyTier: 1, pronunciation: 'rozh', frequencyWeight: 0.85 },
-  { id: 'ku_hello', regionId: 'zagros', languageCode: 'ku', script: 'silav', transliteration: 'silav', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'si-lahv', frequencyWeight: 1.0 },
-  { id: 'ku_thanks', regionId: 'zagros', languageCode: 'ku', script: 'spas', transliteration: 'spas', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'spahs', frequencyWeight: 0.95 },
+  { id: 'ku_hello', regionId: 'zagros', languageCode: 'ku', script: 'silav', transliteration: 'silav', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'si-lahv', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'ku_thanks', regionId: 'zagros', languageCode: 'ku', script: 'spas', transliteration: 'spas', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'spahs', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'ku_iron', regionId: 'zagros', languageCode: 'ku', script: 'hesin', transliteration: 'hesin', englishGloss: 'iron', category: 'material', difficultyTier: 2, pronunciation: 'heh-sin', frequencyWeight: 0.65 },
+  { id: 'ku_bike', regionId: 'zagros', languageCode: 'ku', script: 'bisiklet', transliteration: 'bisiklet', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'bee-see-kleht', frequencyWeight: 0.8, needsNativeReview: true },
   // Persian starter pack (secondary language for Zagros)
   { id: 'fa_water', regionId: 'zagros', languageCode: 'fa', script: 'آب', transliteration: 'aab', englishGloss: 'water', category: 'environment', difficultyTier: 1, pronunciation: 'ahb', frequencyWeight: 0.95 },
   { id: 'fa_soil', regionId: 'zagros', languageCode: 'fa', script: 'خاک', transliteration: 'khaak', englishGloss: 'soil', category: 'material', difficultyTier: 1, pronunciation: 'khahk', frequencyWeight: 0.8 },
@@ -262,6 +263,8 @@ export const VOCABULARY = [
   { id: 'fa_big', regionId: 'zagros', languageCode: 'fa', script: 'بزرگ', transliteration: 'bozorg', englishGloss: 'big', category: 'descriptor', difficultyTier: 1, pronunciation: 'bo-zorg', frequencyWeight: 0.55 },
   { id: 'fa_small', regionId: 'zagros', languageCode: 'fa', script: 'کوچک', transliteration: 'kuchak', englishGloss: 'small', category: 'descriptor', difficultyTier: 1, pronunciation: 'koo-chak', frequencyWeight: 0.55 },
   { id: 'fa_oil', regionId: 'zagros', languageCode: 'fa', script: 'روغن', transliteration: 'roghan', englishGloss: 'oil', category: 'material', difficultyTier: 2, pronunciation: 'ro-ghan', frequencyWeight: 0.5 },
+  { id: 'fa_hello', regionId: 'zagros', languageCode: 'fa', script: 'سلام', transliteration: 'salaam', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'sa-lahm', frequencyWeight: 0.9, needsNativeReview: true },
+  { id: 'fa_thanks', regionId: 'zagros', languageCode: 'fa', script: 'مرسی', transliteration: 'mersi', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'mehr-see', frequencyWeight: 0.85, needsNativeReview: true },
 
   // ════════════════════════════════════════════════════════════════════════════
   // YUNNAN — Mandarin (simplified)

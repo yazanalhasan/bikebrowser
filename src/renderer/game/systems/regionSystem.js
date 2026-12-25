@@ -10,6 +10,8 @@
  *    lock for the Andes, the region row's milestones for the rest.
  *  - A region is complete only with 3 quests and at least one from each arm,
  *    engineering and husbandry (#390, #304).
+ *  - Zagros is different: all five car quests (systems/carModel.js) and a
+ *    husbandry quest there (car build spec).
  *
  * Reads the `regionProgress` slice of the game state. Every function is pure:
  * a change returns a new state, a refused change returns the same object.
@@ -20,6 +22,7 @@ import QUESTS from '../data/quests.js';
 import { REGION_ORDER, REGION_SPINE, resolveRegionId } from '../data/regionSpine.js';
 import { isLocationUnlocked, WORLD_LOCATIONS } from '../data/worldMapData.js';
 import { isRegionUnlocked as milestoneGateMet } from './miningSystem.js';
+import { isCarComplete } from './carModel.js';
 
 export const HOME_REGION = 'arizona';
 export const NEIGHBORHOOD_QUESTS_TO_LEAVE = 5;
@@ -27,6 +30,7 @@ export const REGION_QUESTS_TO_ADVANCE = 3;
 export const QUEST_ARMS = Object.freeze(['engineering', 'husbandry']);
 
 const ANDES_LOCATION = 'andes_altiplano';
+const CAR_REGION = 'persian';
 
 function progressOf(state) {
   const p = state?.regionProgress;
@@ -122,6 +126,9 @@ export function visitLandmark(state, id, landmarkId) {
 
 export function canCompleteRegion(state, id) {
   const { quests } = getRegionRecord(state, id);
+  if (resolveRegionId(id) === CAR_REGION) {
+    return isCarComplete(state) && quests.some((q) => q.arm === 'husbandry');
+  }
   return quests.length >= REGION_QUESTS_TO_ADVANCE
     && QUEST_ARMS.every((arm) => quests.some((q) => q.arm === arm));
 }

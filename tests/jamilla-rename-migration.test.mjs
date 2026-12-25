@@ -36,9 +36,9 @@ const V7 = {
   languagePractice: { ar_hello: { seen: 1, practiced: 1, languageSlot: 'ar' } },
 };
 
-test('a v7 save from a child who met Lina loads as v8 with Jamilla met, and she still follows', () => {
+test('a v7 save from a child who met Lina loads at the current version with Jamilla met, and she still follows', () => {
   const loaded = loadFixture({ ...V7, companions: { lina: { met: true } } });
-  assert.equal(loaded.version, 8);
+  assert.equal(loaded.version, 9);
   assert.equal(loaded.companions.jamilla.met, true);
   assert.equal('lina' in loaded.companions, false, 'no leftover lina key');
   const following = getCompanionsForScene('DesertEdgeScene', loaded).map((c) => c.id);
@@ -52,14 +52,14 @@ test('a v7 save from a child who met Lina loads as v8 with Jamilla met, and she 
 
 test('a v7 save from a child who has not met her loads without inventing a meeting', () => {
   const loaded = loadFixture({ ...V7 });
-  assert.equal(loaded.version, 8);
+  assert.equal(loaded.version, 9);
   assert.equal(loaded.companions?.jamilla?.met, undefined);
   assert.deepEqual(getCompanionsForScene('DesertEdgeScene', loaded), []);
 });
 
-test('a fresh game starts at v8 and she is on the street to be met', () => {
+test('a fresh game starts at the current version and she is on the street to be met', () => {
   const fresh = loadFixture(null);
-  assert.equal(fresh.version, 8);
+  assert.equal(fresh.version, 9);
   assert.deepEqual(getCompanionsForScene('StreetBlockScene', fresh).map((c) => c.id), ['jamilla']);
   assert.deepEqual(getCompanionsForScene('DesertEdgeScene', fresh), []);
 });
