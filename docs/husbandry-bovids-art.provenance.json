@@ -1,0 +1,122 @@
+[
+  {
+    "key": "hus_cattle_idle",
+    "file": "public/game/husbandry/bovids/hus_cattle_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 72,
+    "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+    "status": "reference",
+    "description": "Cattle standing: brown and white cow, no hump, faces right.",
+    "origin": "authored",
+    "size": [
+      69,
+      63
+    ],
+    "sha256": "00e0a4d2f669ccb5f75636efaa3ded7e7cde08292138add74c3e89803fb1b411",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_bovids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+  },
+  {
+    "key": "hus_cattle_act",
+    "file": "public/game/husbandry/bovids/hus_cattle_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 72,
+    "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+    "status": "reference",
+    "description": "Cattle grazing on a grass patch, no hump.",
+    "origin": "authored",
+    "size": [
+      68,
+      55
+    ],
+    "sha256": "881d9d299d145a80ebf77d163d658b3117394292a4e90d4a0a903f7c244923d8",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_bovids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+  },
+  {
+    "key": "hus_zebu_idle",
+    "file": "public/game/husbandry/bovids/hus_zebu_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 72,
+    "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+    "status": "reference",
+    "description": "Zebu standing: red-brown cow with a shoulder hump, faces right.",
+    "origin": "authored",
+    "size": [
+      64,
+      57
+    ],
+    "sha256": "d71ad485be43aa0ecc7a81dd788038aa0180ebb9852ccb3526f4cba69d4cccf1",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_bovids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+  },
+  {
+    "key": "hus_zebu_act",
+    "file": "public/game/husbandry/bovids/hus_zebu_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 72,
+    "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+    "status": "reference",
+    "description": "Zebu walking: red-brown cow with a shoulder hump.",
+    "origin": "authored",
+    "size": [
+      61,
+      57
+    ],
+    "sha256": "add040a0a104fac83401212d95aed7a0091d6f802b1b06dc177e9ca1f9ad2a2a",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_bovids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+  },
+  {
+    "key": "hus_buffalo_idle",
+    "file": "public/game/husbandry/bovids/hus_buffalo_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 76,
+    "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+    "status": "reference",
+    "description": "Water buffalo standing: dark grey, swept-back horns, simple red rope halter with the rope hanging.",
+    "origin": "authored",
+    "size": [
+      70,
+      60
+    ],
+    "sha256": "5954ca79e8b3e4b10833e4a02ef1008b5490cbeb2bd376c1be4e3e2b3ac2aa9b",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_bovids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+  },
+  {
+    "key": "hus_buffalo_act",
+    "file": "public/game/husbandry/bovids/hus_buffalo_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 76,
+    "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+    "status": "reference",
+    "description": "Water buffalo walking with its halter and rope.",
+    "origin": "authored",
+    "size": [
+      68,
+      60
+    ],
+    "sha256": "ad0bdb3e1a150b817bcd8e1f061f21c80f1a815fe9311352478bc37fb2d717ea",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_bovids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+  }
+]

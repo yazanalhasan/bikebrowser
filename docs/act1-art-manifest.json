@@ -11231,6 +11231,162 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "hus_cattle_idle",
+      "target_repo_path": "public/game/husbandry/bovids/hus_cattle_idle.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+      "size": [
+        69,
+        63
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "00e0a4d2f669ccb5f75636efaa3ded7e7cde08292138add74c3e89803fb1b411",
+      "qa": {
+        "score": 4,
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
+      },
+      "provenance": {
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "slot": "hus_cattle_act",
+      "target_repo_path": "public/game/husbandry/bovids/hus_cattle_act.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+      "size": [
+        68,
+        55
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "881d9d299d145a80ebf77d163d658b3117394292a4e90d4a0a903f7c244923d8",
+      "qa": {
+        "score": 4,
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
+      },
+      "provenance": {
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "slot": "hus_zebu_idle",
+      "target_repo_path": "public/game/husbandry/bovids/hus_zebu_idle.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+      "size": [
+        64,
+        57
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "d71ad485be43aa0ecc7a81dd788038aa0180ebb9852ccb3526f4cba69d4cccf1",
+      "qa": {
+        "score": 4,
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
+      },
+      "provenance": {
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "slot": "hus_zebu_act",
+      "target_repo_path": "public/game/husbandry/bovids/hus_zebu_act.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+      "size": [
+        61,
+        57
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "add040a0a104fac83401212d95aed7a0091d6f802b1b06dc177e9ca1f9ad2a2a",
+      "qa": {
+        "score": 4,
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
+      },
+      "provenance": {
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "slot": "hus_buffalo_idle",
+      "target_repo_path": "public/game/husbandry/bovids/hus_buffalo_idle.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+      "size": [
+        70,
+        60
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "5954ca79e8b3e4b10833e4a02ef1008b5490cbeb2bd376c1be4e3e2b3ac2aa9b",
+      "qa": {
+        "score": 4,
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
+      },
+      "provenance": {
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
+      }
+    },
+    {
+      "slot": "hus_buffalo_act",
+      "target_repo_path": "public/game/husbandry/bovids/hus_buffalo_act.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+      "size": [
+        68,
+        60
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "ad0bdb3e1a150b817bcd8e1f061f21c80f1a815fe9311352478bc37fb2d717ea",
+      "qa": {
+        "score": 4,
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
+      },
+      "provenance": {
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
+      }
     }
   ]
 }

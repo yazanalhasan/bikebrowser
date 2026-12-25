@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":410};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,12 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.hus_buffalo_act": Object.freeze({ key: "husbandry.hus_buffalo_act", path: "game/husbandry/bovids/hus_buffalo_act.png", anchor: "ground", width: 68, height: 60, slot: "hus_buffalo_act" }),
+  "husbandry.hus_buffalo_idle": Object.freeze({ key: "husbandry.hus_buffalo_idle", path: "game/husbandry/bovids/hus_buffalo_idle.png", anchor: "ground", width: 70, height: 60, slot: "hus_buffalo_idle" }),
+  "husbandry.hus_cattle_act": Object.freeze({ key: "husbandry.hus_cattle_act", path: "game/husbandry/bovids/hus_cattle_act.png", anchor: "ground", width: 68, height: 55, slot: "hus_cattle_act" }),
+  "husbandry.hus_cattle_idle": Object.freeze({ key: "husbandry.hus_cattle_idle", path: "game/husbandry/bovids/hus_cattle_idle.png", anchor: "ground", width: 69, height: 63, slot: "hus_cattle_idle" }),
+  "husbandry.hus_zebu_act": Object.freeze({ key: "husbandry.hus_zebu_act", path: "game/husbandry/bovids/hus_zebu_act.png", anchor: "ground", width: 61, height: 57, slot: "hus_zebu_act" }),
+  "husbandry.hus_zebu_idle": Object.freeze({ key: "husbandry.hus_zebu_idle", path: "game/husbandry/bovids/hus_zebu_idle.png", anchor: "ground", width: 64, height: 57, slot: "hus_zebu_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -631,6 +637,12 @@ export const ART = Object.freeze({
   "hud_icon_toast_critical": "act1.icons.toast_critical",
   "hud_icon_toast_info": "act1.icons.toast_info",
   "hud_icon_toast_warning": "act1.icons.toast_warning",
+  "hus_buffalo_act": "husbandry.hus_buffalo_act",
+  "hus_buffalo_idle": "husbandry.hus_buffalo_idle",
+  "hus_cattle_act": "husbandry.hus_cattle_act",
+  "hus_cattle_idle": "husbandry.hus_cattle_idle",
+  "hus_zebu_act": "husbandry.hus_zebu_act",
+  "hus_zebu_idle": "husbandry.hus_zebu_idle",
   "icon_battery_full": "ebike.icon_battery_full",
   "icon_battery_low": "ebike.icon_battery_low",
   "icon_battery_mid": "ebike.icon_battery_mid",

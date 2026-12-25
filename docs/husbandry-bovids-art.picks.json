@@ -1,0 +1,88 @@
+{
+  "title": "Husbandry art: cattle, zebu and water buffalo",
+  "card": 339,
+  "const": "HUSBANDRY_BOVIDS",
+  "fn": "husbandryBovidsArtKey",
+  "prefix": "husbandry",
+  "dir": "public/game/husbandry/bovids",
+  "contract": "src/renderer/game/data/husbandryBovidsArt.js",
+  "provenance": "docs/husbandry-bovids-art.provenance.json",
+  "doc": "docs/husbandry-bovids-art.md",
+  "gates": "docs/husbandry-bovids-art.gates.json",
+  "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
+  "workflow": "scripts/art/poses_bovids/export.py",
+  "authored_source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+  "replaces": "procedural animal stand-in (Act 2 husbandry)",
+  "manifest_kind": {
+    "sprite": "world_prop"
+  },
+  "post_base": "",
+  "qa_note": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review.",
+  "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+  "reproduce": [
+    "python scripts/art/poses_bovids/export.py"
+  ],
+  "intro": "The paired frames for hus_buffalo, hus_zebu, hus_cattle use Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2. Each animal keeps one mesh recipe, camera scale and facing across both poses. Unchanged frames retain the sources in the per-file JSON. All assets have reference status pending curation.",
+  "items": [
+    {
+      "key": "hus_cattle_idle",
+      "file": "hus_cattle_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 72,
+      "origin": "authored",
+      "description": "Cattle standing: brown and white cow, no hump, faces right.",
+      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+    },
+    {
+      "key": "hus_cattle_act",
+      "file": "hus_cattle_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 72,
+      "origin": "authored",
+      "description": "Cattle grazing on a grass patch, no hump.",
+      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+    },
+    {
+      "key": "hus_zebu_idle",
+      "file": "hus_zebu_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 72,
+      "origin": "authored",
+      "description": "Zebu standing: red-brown cow with a shoulder hump, faces right.",
+      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+    },
+    {
+      "key": "hus_zebu_act",
+      "file": "hus_zebu_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 72,
+      "origin": "authored",
+      "description": "Zebu walking: red-brown cow with a shoulder hump.",
+      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+    },
+    {
+      "key": "hus_buffalo_idle",
+      "file": "hus_buffalo_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 76,
+      "origin": "authored",
+      "description": "Water buffalo standing: dark grey, swept-back horns, simple red rope halter with the rope hanging.",
+      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+    },
+    {
+      "key": "hus_buffalo_act",
+      "file": "hus_buffalo_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 76,
+      "origin": "authored",
+      "description": "Water buffalo walking with its halter and rope.",
+      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+    }
+  ]
+}
