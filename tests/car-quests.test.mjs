@@ -219,6 +219,18 @@ test('electric heart: a car, a charger and a wire that shows its heat after the 
   assert.equal(game.view().art.heat, 0.25);
 });
 
+test('the crash test: the car hits a rock, and the two pictures are named', () => {
+  const game = play(scene('stiffness'));
+  assert.deepEqual(game.view().captions, {}, 'nothing to name before the guess');
+  game.choose('parts').drain();
+  assert.equal(game.view().art.squash, null, 'not crashed yet');
+  game.slide('crumple', 40).slide('cabin', 70).test();
+  assert.equal(typeof game.view().art.squash, 'number');
+  assert.deepEqual(game.view().captions, { hitName: 'the jolt', cabinName: 'dummy in cabin' });
+  game.drain().sliders.length; // the line is gone; the pictures stay named
+  assert.equal(game.view().captions.cabinName, 'dummy in cabin');
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

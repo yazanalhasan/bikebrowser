@@ -278,6 +278,7 @@ export const STIFFNESS_TEXT = Object.freeze({
   front: { title: 'Front zone', low: 'soft', high: 'stiff' },
   cabin: { title: 'Cabin', low: 'soft', high: 'strong' },
   readTitle: 'The jolt, and the cabin',
+  captions: { hitName: 'the jolt', cabinName: 'dummy in cabin' },
   crashButton: 'Crash test',
   hint: 'Set the front and the cabin. Then crash the dummy.',
   allStiff: zuzu('car.q4.allstiff', "It stopped all at once. That's a big jolt for the dummy."),

@@ -34,11 +34,17 @@ export default questDef({
   readout({ hidden }) {
     return { title: hidden ? '' : T.readTitle, value: hidden ? CAR_UI.unknown : '', status: '', tone: 'plain' };
   },
+  extra({ ui, phase }) {
+    const shown = phase === 'name' || phase === 'done' || (phase === 'test' && ui.crashed);
+    return { captions: shown ? T.captions : {} };
+  },
   art({ ui, hidden, phase }) {
     const { absorbed, intrusionCm } = readBody(setting(ui));
     const shown = !hidden && (ui.crashed || phase !== 'test');
     return {
       kind: 'crash',
+      // how much of the front folds up: a soft front gives more
+      squash: shown ? 1 - ui.values.crumple / 100 : null,
       jolt: shown ? 1 - absorbed / 90 : null,
       bend: shown ? Math.min(1, intrusionCm / 25) : null,
     };

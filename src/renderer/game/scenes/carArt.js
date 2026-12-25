@@ -70,27 +70,38 @@ const PICTURES = {
     }
   },
   crash(g, L, art) {
-    drawCar(g, L.art);
-    if (art.jolt === null) return;
+    const p0 = at(L.art);
+    // the rock in the road, and the car: apart before the test, nose folded after
+    const crashed = art.jolt !== null;
+    drawCar(g, { x: L.art.x, y: L.art.y, w: L.art.w * (crashed ? 0.86 - art.squash * 0.14 : 0.74), h: L.art.h });
+    const edge = crashed ? 0.92 * (0.86 - art.squash * 0.14) : 0.82;
+    g.fillStyle(C.steel, 1).fillTriangle(p0.x(edge - 0.02), p0.y(0.86), p0.x(edge + 0.08), p0.y(0.36), p0.x(Math.min(1, edge + 0.18)), p0.y(0.86));
+    if (!crashed) return;
+    // crumpled metal where the nose met the rock
+    g.lineStyle(3, C.tyre, 1).strokePoints([0.5, 0.56, 0.62, 0.68, 0.74]
+      .map((f, i) => ({ x: p0.x(edge - (i % 2 ? 0.01 : 0.05)), y: p0.y(f) })));
     // the jolt: a burst that grows with how suddenly the car stops
     const j = at(L.picL);
-    const size = Math.min(L.picL.w, L.picL.h) * (0.12 + art.jolt * 0.36);
-    g.lineStyle(4, C.burst, 1);
-    for (let i = 0; i < 8; i += 1) {
-      const a = (i * Math.PI) / 4;
-      g.lineBetween(j.x(0.5) + Math.cos(a) * size * 0.35, j.y(0.5) + Math.sin(a) * size * 0.35,
-        j.x(0.5) + Math.cos(a) * size, j.y(0.5) + Math.sin(a) * size);
-    }
-    // the cabin from the front, its side pushed in toward the dummy
+    const size = Math.min(L.picL.w, L.picL.h * 0.8) * (0.12 + art.jolt * 0.36);
+    g.fillStyle(C.burst, 1).fillPoints(Array.from({ length: 16 }, (_, i) => {
+      const a = (i * Math.PI) / 8;
+      const reach = i % 2 ? size * 0.45 : size;
+      return { x: j.x(0.5) + Math.cos(a) * reach, y: j.y(0.4) + Math.sin(a) * reach };
+    }), true);
+    // the cabin from the front: a roof, a floor, and a side pushed in toward the dummy
     const p = at(L.picR);
+    const h = L.picR.h * 0.8;
+    const y = (f) => L.picR.y + h * f;
     const push = art.bend * 0.45;
-    g.lineStyle(5, C.glass, 1);
-    g.beginPath();
-    [[0.1, 0.9], [0.1, 0.15], [0.85, 0.15], [0.85 - push, 0.52], [0.85, 0.9], [0.1, 0.9]]
-      .forEach(([x, y], i) => (i ? g.lineTo(p.x(x), p.y(y)) : g.moveTo(p.x(x), p.y(y))));
-    g.strokePath();
-    g.fillStyle(C.sand, 1).fillCircle(p.x(0.32), p.y(0.38), L.picR.h * 0.09);
-    g.fillRect(p.x(0.27), p.y(0.5), L.picR.w * 0.1, L.picR.h * 0.3);
+    g.lineStyle(5, C.glass, 1).strokePoints([[0.1, 0.95], [0.1, 0.05], [0.9, 0.05], [0.9 - push, 0.52], [0.9, 0.95], [0.1, 0.95]]
+      .map(([fx, fy]) => ({ x: p.x(fx), y: y(fy) })));
+    // the dummy: round head, body in a seat, a belt across it, legs forward
+    g.fillStyle(C.pencil, 1).fillRect(p.x(0.17), y(0.3), L.picR.w * 0.07, h * 0.6);
+    g.fillStyle(C.sand, 1).fillCircle(p.x(0.33), y(0.3), h * 0.13);
+    g.fillRect(p.x(0.26), y(0.46), L.picR.w * 0.14, h * 0.32);
+    g.fillRect(p.x(0.26), y(0.72), L.picR.w * 0.26, h * 0.13);
+    g.lineStyle(3, C.tyre, 1).lineBetween(p.x(0.27), y(0.47), p.x(0.39), y(0.74));
+    g.fillStyle(C.tyre, 1).fillCircle(p.x(0.33), y(0.3), h * 0.04);
   },
   battery(g, L, art) {
     // right of the charger and above the labels, so the wire shows against the dark
