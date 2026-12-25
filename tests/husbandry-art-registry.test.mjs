@@ -13,10 +13,22 @@ import { PNG } from 'pngjs';
 import { pngAlphaBounds } from '../scripts/lib/pngAlphaBounds.mjs';
 import { ART, ACT1_IMAGE_LOADS } from '../src/game/assets/act1ArtRegistry.js';
 
+import { husbandryArtKey } from '../src/renderer/game/data/husbandryArt/husbandryArtKey.js';
+
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'act1-art-manifest.json'), 'utf8'));
 const CONTRACTS = path.join(ROOT, 'src', 'renderer', 'game', 'data', 'husbandryArt');
 const groups = fs.existsSync(CONTRACTS) ? fs.readdirSync(CONTRACTS).filter((f) => f.endsWith('Art.js')).map((f) => f.replace(/Art\.js$/, '')) : [];
+
+test('husbandryArtKey: null for an unknown slot or an unloaded texture, the key otherwise', () => {
+  assert.equal(husbandryArtKey('no_such_slot'), null);
+  assert.equal(husbandryArtKey('lesson_cell_jar'), null, 'only husbandry.* keys');
+  const anySlot = Object.keys(ART).find((k) => String(ART[k]).startsWith('husbandry.'));
+  assert.ok(anySlot, 'no husbandry slot in the registry');
+  assert.equal(husbandryArtKey(anySlot), ART[anySlot]);
+  assert.equal(husbandryArtKey(anySlot, { textures: { exists: () => false } }), null);
+  assert.equal(husbandryArtKey(anySlot, { textures: { exists: () => true } }), ART[anySlot]);
+});
 
 test('at least one husbandry art group is registered', () => {
   assert.ok(groups.length >= 1, 'no src/renderer/game/data/husbandryArt/<group>Art.js');
