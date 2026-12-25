@@ -116,13 +116,15 @@ export function cargoBalance({ position }) {
 
 // ── 4. Drag vs. space ──────────────────────────────────────────────────────
 
-export const DRAG_MISSION = Object.freeze({ speedNeeded: 4, boxesNeeded: 4 });
+/** The job: carry six tea crates before the rain. */
+export const DRAG_MISSION = Object.freeze({ speedNeeded: 3, boxesNeeded: 6 });
+const CRATE_ROOM = Object.freeze([8, 6, 5, 3, 2]);
 
 /** Streamlining 0 (boxy) to 4 (sleek). */
 export function streamlining({ shape }) {
   level(shape, 0, 4, 'streamlining');
   const speed = 2 + shape;
-  const boxes = 8 - 2 * shape;
+  const boxes = CRATE_ROOM[shape];
   const fuel = 6 - shape;
   let outcome = 'good';
   if (speed < DRAG_MISSION.speedNeeded) outcome = 'too_slow';
@@ -133,13 +135,14 @@ export function streamlining({ shape }) {
 // ── 5. Engine power vs. altitude ───────────────────────────────────────────
 
 /** Power the climb over the pass takes, on the throttle's own scale. */
-export const PASS_POWER_NEEDED = 2.5;
+export const PASS_POWER_NEEDED = Object.freeze({ full: 3.5, light: 2.5 });
 
 /** Throttle 0 to 4. */
-export function enginePower({ throttle, place }) {
+export function enginePower({ throttle, place, load = 'full' }) {
   level(throttle, 0, 4, 'throttle');
   const power = throttle * density(place);
-  return { power, outcome: power >= PASS_POWER_NEEDED ? 'enough' : 'too_weak' };
+  if (!(load in PASS_POWER_NEEDED)) throw new RangeError(`unknown load: ${load}`);
+  return { power, outcome: power >= PASS_POWER_NEEDED[load] ? 'enough' : 'too_weak' };
 }
 
 // ── 6. Control surfaces ────────────────────────────────────────────────────

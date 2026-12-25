@@ -15,6 +15,10 @@ test('the immersive game route is exempt from standard app chrome checks', () =>
   assert.ok(ROUTE_EXEMPTIONS[route].includes('MUST_HAVE_MAIN_CONTENT'));
 });
 
+test('the immersive airplane preview is exempt from the same chrome checks', () => {
+  assert.deepEqual(ROUTE_EXEMPTIONS['/preview-plane'], ROUTE_EXEMPTIONS['/play']);
+});
+
 // ── /play3d is gone (plan 0.11, owner decision 2026-11-27) ────────────────
 
 test('nothing exempts a route that no longer exists', () => {
