@@ -4,9 +4,9 @@ Every file is status **reference** (owner curation pending). The five species ar
 
 | key | origin | size | max | anchor | sha256 |
 |---|---|---|---|---|---|
-| `andes_vicuna` | generated | 49x62 | 64 | ground | `22264bbcb8e6719242a84bdcb273145a5923a192782330d6b33ed6ea614d5a5c` |
+| `andes_vicuna` | generated | 49x62 | 64 | ground | `37727f61c325d21548cb7d6586433e0cc6dfbcabe99240216ce5dd2d7840259b` |
 | `andes_llama` | generated | 34x64 | 64 | ground | `f00dc9664d86e6e1723350bcb2831bd642232e7d9532df65709ecb7cf3608917` |
-| `andes_viscacha` | generated | 36x40 | 40 | ground | `71e016b6f76698e5898e754eb127695d5cc3c80c3d1648964566a4bdec6a8583` |
+| `andes_viscacha` | generated | 43x40 | 48 | ground | `1b61ade26d262700877044d20fe237d0ffeff94d6253885ee2e9889b87302e18` |
 | `andes_flamingo` | generated | 33x64 | 64 | ground | `399f318c5cd39d9685b1c19fa1ed6a627e750ab0615e7059f601bf2837fb1440` |
 | `andes_quenua` | generated | 56x94 | 96 | ground | `3b1bed181f588ae92ff531a266739609d288ad0c478f575e1d2054f1f6ca3f01` |
 | `andes_field_recorder` | authored | 41x54 | 56 | icon | `c1002af14129ca2f3ea6de4aa57c067eea752988bf8be8b390a16fc836f6cbd4` |
@@ -36,7 +36,7 @@ Prompt: one single mountain viscacha sitting upright on a rock in side view, rab
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, rabbit ears short, squirrel, cat, dog, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: none beyond the shared cut (grey-brown rock rodent on its boulder); then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: long bushy curved tail hand-painted onto the rump (ChatGPT review #290: the generated sprite had none): 3-4 px wide, separated outer contour, dark tip, canvas widened then trimmed; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)
 
 ### andes_flamingo (seed 213, raw sha256 `01fbe682749168db4c710a11ae03aa13513405cc29ea9ab67615523136d7ed4c`, GPU 1)
 

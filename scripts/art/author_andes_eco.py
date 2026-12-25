@@ -28,7 +28,7 @@ OUT_DEFAULT = os.path.join(REPO, 'public', 'game', 'ecology-andes')
 PICKS = {  # key: (stage file stem, post note)
     'andes_vicuna': ('vicuna_105', 'saturation x0.62 and value +8%: the generated coat was ginger-orange, vicuna is sandy beige'),
     'andes_llama': ('llama_111', 'saturation x0.85 (kept: cream chest bib, brown patching)'),
-    'andes_viscacha': ('viscacha_204', 'none beyond the shared cut (grey-brown rock rodent on its boulder)'),
+    'andes_viscacha': ('viscacha_204', 'long bushy curved tail hand-painted onto the rump (ChatGPT review #290: the generated sprite had none): 3-4 px wide, separated outer contour, dark tip, canvas widened then trimmed'),
     'andes_flamingo': ('flamingo_213', 'pink body desaturated to pale (saturation x0.52, value +14%); legs and feet repainted yellow (Andean flamingo has yellow legs); bill base painted yellow'),
     'andes_quenua': ('quenua_205', 'none beyond the shared cut (twisted trunk, peeling red bark, blue-green crown)'),
 }
@@ -57,7 +57,7 @@ def bib(im):
     a = np.array(im.convert('RGBA'))
     h, w = a.shape[:2]
     cream = np.array([244, 232, 206])
-    cx, cy, rx, ry = 0.74 * w, 0.46 * h, 0.085 * w, 0.10 * h
+    cx, cy, rx, ry = 0.74 * w, 0.47 * h, 0.10 * w, 0.125 * h
     for y in range(h):
         for x in range(w):
             d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
@@ -65,6 +65,29 @@ def bib(im):
                 k = 0.75 if d < 0.55 else 0.4          # soft edge: a fluffy bib, not a patch
                 a[y, x, :3] = (k * cream + (1 - k) * a[y, x, :3]).astype(np.uint8)
     return Image.fromarray(a, 'RGBA')
+
+
+def viscacha_tail(im):
+    """The mountain viscacha's defining long, bushy, up-curved tail (the generated sprite lost it in the 36x40 reduction)."""
+    a = ab.canvas(im.width + 11, im.height)
+    a.paste(im, (0, 0))
+    fur_hi, fur, fur_lo, tip = (166, 142, 128, 255), (130, 108, 98, 255), (92, 74, 68, 255), (66, 50, 46, 255)
+    # centre line of the tail: leaves the rump low, sweeps out to the right and curls up
+    path = [(31, 21), (33, 21), (35, 20), (37, 19), (39, 17), (40, 14), (40, 11), (39, 8), (38, 6)]
+    for i, (x, y) in enumerate(path):
+        wdt = 5 if i < 6 else 4
+        for dy in range(-(wdt // 2), wdt - wdt // 2):
+            for dx in (-1, 0, 1):
+                t = dy + (dx * 0.3)
+                c = fur_hi if t < -1.2 else fur if t < 0.9 else fur_lo
+                if i >= len(path) - 2:
+                    c = tip
+                ab.px(a, x + dx, y + dy, c)
+    # a few fur tufts on the outer edge
+    for (x, y, c) in ((41, 15, fur), (41, 12, fur_lo), (38, 18, fur_hi)):
+        ab.px(a, x, y, c)
+    # re-draw the outline around the new silhouette (existing outline pixels are kept: only transparent neighbours change)
+    return ab.trim(ab.outline(a), 0)
 
 
 def flamingo(im):
@@ -101,6 +124,8 @@ def species(stage, out):
             im = bib(recolour(im, sat=0.62, val=1.08))
         elif key == 'andes_llama':
             im = recolour(im, sat=0.85)
+        elif key == 'andes_viscacha':
+            im = viscacha_tail(im)
         elif key == 'andes_flamingo':
             im = flamingo(im)
         arr, _n = eg.clean_sprite(np.array(im.convert('RGBA')))

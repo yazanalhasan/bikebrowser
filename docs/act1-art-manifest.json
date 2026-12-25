@@ -11246,7 +11246,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "22264bbcb8e6719242a84bdcb273145a5923a192782330d6b33ed6ea614d5a5c",
+      "sha256": "37727f61c325d21548cb7d6586433e0cc6dfbcabe99240216ce5dd2d7840259b",
       "qa": {
         "score": 4,
         "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11338,13 +11338,13 @@
       "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
       "scenes": "Altiplano field trip / ecology",
       "size": [
-        36,
+        43,
         40
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "71e016b6f76698e5898e754eb127695d5cc3c80c3d1648964566a4bdec6a8583",
+      "sha256": "1b61ade26d262700877044d20fe237d0ffeff94d6253885ee2e9889b87302e18",
       "qa": {
         "score": 4,
         "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11372,7 +11372,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: none beyond the shared cut (grey-brown rock rodent on its boulder); then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: long bushy curved tail hand-painted onto the rump (ChatGPT review #290: the generated sprite had none): 3-4 px wide, separated outer contour, dark tip, canvas widened then trimmed; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
         "raw_sha256": "8d19f1818aaf5fc15e65aa568afdf9cc6d57b02ce4bb5f0bc56ad525f7b53c2b",
         "gpu_index": 1,
         "date": "2026-12-25",

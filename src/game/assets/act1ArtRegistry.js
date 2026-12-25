@@ -360,7 +360,7 @@ export const ACT1_ART = Object.freeze({
   "ecologyAndes.andes_quenua": Object.freeze({ key: "ecologyAndes.andes_quenua", path: "game/ecology-andes/andes_quenua.png", anchor: "ground", width: 56, height: 94, slot: "andes_quenua" }),
   "ecologyAndes.andes_soil_sensor": Object.freeze({ key: "ecologyAndes.andes_soil_sensor", path: "game/ecology-andes/andes_soil_sensor.png", anchor: "ground", width: 44, height: 57, slot: "andes_soil_sensor" }),
   "ecologyAndes.andes_vicuna": Object.freeze({ key: "ecologyAndes.andes_vicuna", path: "game/ecology-andes/andes_vicuna.png", anchor: "ground", width: 49, height: 62, slot: "andes_vicuna" }),
-  "ecologyAndes.andes_viscacha": Object.freeze({ key: "ecologyAndes.andes_viscacha", path: "game/ecology-andes/andes_viscacha.png", anchor: "ground", width: 36, height: 40, slot: "andes_viscacha" }),
+  "ecologyAndes.andes_viscacha": Object.freeze({ key: "ecologyAndes.andes_viscacha", path: "game/ecology-andes/andes_viscacha.png", anchor: "ground", width: 43, height: 40, slot: "andes_viscacha" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
