@@ -33,6 +33,7 @@ const ICON_DIRS = new Set(['items', 'challenges', 'map', 'ui', 'fx']);
 const GROUND_DIRS = new Set(['props', 'plants', 'animals', 'showcase']);
 
 function keyFor(entry) {
+  if (entry.target_repo_path.startsWith('public/game/rigs/')) return 'rigs.' + entry.slot;
   const rel = entry.target_repo_path.split('#')[0];
   if (rel.startsWith('public/assets/ecology/')) {
     const [, , , cat, file] = rel.split('/');
@@ -47,6 +48,7 @@ function keyFor(entry) {
 }
 
 function anchorFor(entry, width, height) {
+  if (entry.target_repo_path.startsWith('public/game/rigs/')) return entry.anchor_hint;
   const rel = entry.target_repo_path.split('#')[0];
   const dir = rel.split('/')[4];
   if (entry.kind === 'scene_ground') {
