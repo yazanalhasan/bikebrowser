@@ -13,6 +13,12 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 
 | File (under `public/game/audio/`) | Source | Licence | URL |
 |---|---|---|---|
+| `act2-andes/install_click.mp3` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
+| `act2-andes/install_click.ogg` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
+| `act2-andes/number_match.mp3` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
+| `act2-andes/number_match.ogg` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
+| `act2-andes/region_complete.mp3` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
+| `act2-andes/region_complete.ogg` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
 | `ambient/desert_wind.mp3` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
 | `ambient/desert_wind.ogg` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
 | `ambient/garage_ambience.mp3` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
