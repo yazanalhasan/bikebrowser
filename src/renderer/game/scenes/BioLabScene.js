@@ -89,6 +89,7 @@ export default class BioLabScene extends LocalSceneBase {
       this._module = null;
       this._bench = null;
       this._focus = 0;
+      this._lockedTap = null;
     }
     this._keepView = false;
     this._drag = null;
@@ -195,7 +196,11 @@ export default class BioLabScene extends LocalSceneBase {
 
   _renderMenu() {
     const state = this.registry.get('gameState');
-    this._renderHeader("Jamilla's Lab", 'Pick a bench.');
+    // A locked card is only a lock and a place; tapping it says how to open
+    // it, with the script's hint and a plain word for "module".
+    const tapped = this._lockedTap;
+    this._renderHeader("Jamilla's Lab",
+      tapped ? `${tapped.hint} (A module is a lab bench.)` : 'Pick a bench.');
     LAB_MODULES.forEach((module, i) => {
       const o = this.layout[`station_${module.stage}`];
       const open = isLabModuleUnlocked(module, state, LAB_MODULES);
@@ -206,7 +211,7 @@ export default class BioLabScene extends LocalSceneBase {
       });
       const note = open
         ? (module.rig ? 'Open' : 'Open. This bench is still being built.')
-        : `Locked. ${module.hint}`;
+        : 'Locked';
       // With a picture, the words move over to its right.
       const art = this.layout[`station_art_${module.stage}`];
       const picture = this._picture(module.art, art);
@@ -218,8 +223,9 @@ export default class BioLabScene extends LocalSceneBase {
           { x: art.x + art.w * 0.3, y: art.y + art.h * 0.2, w: art.w * 0.4, h: art.h * 0.5 }, 4);
       }
       const wrap = { wordWrap: { width: width - (picture ? 10 : 16) } };
-      this._text(left + width / 2, o.y - o.h * 0.24, `${module.region}: ${module.title}`, 15, { fontStyle: 'bold', ...wrap });
-      this._text(left + width / 2, o.y + o.h * 0.18, note, 12, wrap);
+      const name = open ? `${module.region}: ${module.title}` : module.region;
+      this._text(left + width / 2, o.y - o.h * 0.24, name, 15, { fontStyle: 'bold', ...wrap });
+      this._text(left + width / 2, o.y + o.h * 0.18, note, open ? 12 : 15, wrap);
     });
   }
 
@@ -227,7 +233,8 @@ export default class BioLabScene extends LocalSceneBase {
     const module = LAB_MODULES[i];
     this._focus = i;
     const open = isLabModuleUnlocked(module, this.registry.get('gameState'), LAB_MODULES);
-    // Locked and unbuilt benches keep the menu up; their card says why.
+    // Locked and unbuilt benches keep the menu up.
+    this._lockedTap = open ? null : module;
     if (open && module.rig) {
       this._module = module;
       this._bench = startBench(module);

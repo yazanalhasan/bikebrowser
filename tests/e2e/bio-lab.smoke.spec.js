@@ -294,6 +294,32 @@ for (const [name, viewport, touch] of VIEWPORTS) {
   });
 }
 
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`locked cards ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`a locked card is a lock and a place; a tap says how to open it (${name})`, async ({ page }) => {
+      await openLab(page);
+      const texts = () => scene(page, (s) => s._parts.filter((p) => p.type === 'Text').map((p) => p.text));
+      const before = await texts();
+      expect(before.filter((t) => t === 'Locked')).toHaveLength(7);
+      expect(before.join('|')).not.toMatch(/unlock|Alpine Microbe/);
+
+      await presser(page, touch)(await at(page, 'station_1'));
+      expect(await bench(page)).toBeFalsy();
+      expect(await texts()).toContain(
+        'Complete the Andes biology quest to unlock this module. (A module is a lab bench.)');
+      const clear = await scene(page, (s) => {
+        const [title, line] = s._parts.filter((p) => p.type === 'Text').map((p) => p.getBounds());
+        const card = s.layout.station_0;
+        return line.y >= title.bottom - 4 && line.bottom <= card.y - card.h / 2 + 2;
+      });
+      expect(clear).toBe(true);
+      await page.screenshot({ path: `${SHOTS}/${name}-5-locked-tap.png` });
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);
