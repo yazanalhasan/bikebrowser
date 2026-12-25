@@ -34,6 +34,11 @@ export const RIG_MODELS = {
   // Through the wall, speed stays in step with the difference. The helper
   // doors are much faster, until they are all busy.
   membrane: (v) => Math.round(v.doorsOpen ? Math.min(v.difference * 1.8, 85) : v.difference * 0.5),
+  // Coral colour: the algae leave in warm water, and also in too much light
+  // or dirty water.
+  'coral-reef': (v) => Math.round(Math.min(
+    fallsAfter(v.temperature, 55, 5), fallsAfter(v.light, 60, 35), fallsAfter(v.pollution, 10, 25),
+  )),
   // A cell stays full in a little salt and shrinks as salt goes up outside.
   'cell-water': (v) => Math.round(fallsAfter(v.salt, 25, 10)),
   // Folded through ordinary warmth, then it comes loose.

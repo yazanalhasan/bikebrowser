@@ -183,19 +183,26 @@ export const LAB_MODULES = [
     title: 'Coral Reef Tank',
     unlock: { type: 'quest', questId: 'swahili_biology' },
     hint: 'Complete the Swahili Coast biology quest to unlock this module.',
-    rig: null,
-    sliders: [{ id: 'temperature', label: 'Water heat' }, { id: 'light', label: 'Light' }, { id: 'pollution', label: 'Pollution' }],
-    indicator: { id: 'bleaching', label: 'Bleaching' },
+    rig: 'coral-reef',
+    // Warmth starts at the usual sea, light in the middle, the water clean.
+    sliders: [
+      { id: 'temperature', label: 'Water warmth', start: 45, good: 45, ends: ['cooler', 'warmer'] },
+      { id: 'light', label: 'Light', start: 55, good: 55 },
+      { id: 'pollution', label: 'Dirty water', start: 0, good: 0, ends: ['clean', 'dirty'] },
+    ],
+    // Bleaching shows as colour lost, so a full bar is a healthy coral.
+    indicator: { id: 'bleaching', label: 'Coral color', words: ['colorful', 'fading', 'white'] },
     predict: {
       question: 'The sea gets warmer than usual and stays warm for weeks. What happens to the coral?',
-      choices: ['It turns white', 'It turns bright green', 'It stays the same'],
-      answer: 0,
+      choices: ['It turns bright green', 'It stays the same', 'It turns white'],
+      answer: 2,
       feedback: [
-        'Yes! The stressed coral pushes out its tiny algae. They gave it color and food.',
         'Not quite. The coral loses its algae, so it loses color. Slide and watch.',
         'Not quite. Coral is picky about warmth. Watch it closely.',
+        'Yes! The stressed coral pushes out its tiny algae. They gave it color and food.',
       ],
     },
+    test: { slider: 'temperature', needAtLeast: 90, endAtLeast: 95, ask: 'Slide Water warmth all the way up. Watch the coral.' },
     concept: 'Coral and tiny algae are partners. Stress can break the team.',
     notebook: 'Algae live inside coral and share food. A white coral is not dead yet. If things cool down soon, it can get its partners back.',
     garage: 'A sailboat is a team too. The sail catches wind, and the mast holds the sail up. If one breaks, the boat is in trouble.',

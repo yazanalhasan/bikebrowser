@@ -103,6 +103,7 @@ const QUEST_BENCHES = [
   { stage: 3, quest: 'zagros_biology', answer: 1, slider: 0, end: 1 },
   { stage: 2, quest: 'anatolia_biology', answer: 0, slider: 0, end: 1 },
   { stage: 4, quest: 'arabia_biology', answer: 1, slider: 0, end: 1 },
+  { stage: 5, quest: 'swahili_biology', answer: 2, slider: 0, end: 1 },
 ];
 
 for (const b of QUEST_BENCHES) {

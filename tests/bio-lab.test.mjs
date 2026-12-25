@@ -83,7 +83,7 @@ test('stage 0 and the locked stages say what TEXT.md says', () => {
   assert.match(arabia.garage, /^Wind is air moving too\./);
   assert.match(reef.notebook, /^Algae live inside coral/);
   assert.match(air.garage, /^A plane feels thin air too\./);
-  for (const m of [zero, reef, air]) {
+  for (const m of [zero, air]) {
     assert.equal(m.predict.answer, 0, m.id);
     assert.equal(m.predict.feedback.length, m.predict.choices.length, m.id);
   }
@@ -155,6 +155,20 @@ test('stage 4: twice the difference, twice the speed; busy doors level off', () 
   assert.ok(at(30) > at(20), 'still speeding up');
   assert.equal(at(60), at(100), 'all doors busy');
   assert.equal(reading(m, toggleSwitch(m, bench)), 50);
+});
+
+test('stage 5: warm water bleaches, cooling brings colour back', () => {
+  const m = LAB_MODULES[5];
+  let bench = walk(m, 100);
+  assert.equal(reading(m, bench), 5);
+  bench = setSlider(m, bench, 'temperature', 45);
+  assert.equal(reading(m, bench), 100);
+  for (const [id, to] of [['light', 100], ['pollution', 100]]) {
+    bench = setSlider(m, bench, id, to);
+    assert.ok(reading(m, bench) < 70, `${id} stresses the coral`);
+    assert.equal(bench.values.temperature, 45, 'one change at a time');
+  }
+  assert.deepEqual(bench.values, { temperature: 45, light: 55, pollution: 100 });
 });
 
 test('each station names its own picture slot and every shape places it', () => {

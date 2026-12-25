@@ -487,6 +487,55 @@ function lifeNeedsPictures(scene, o, health, values) {
  * fill with their sliders.
  */
 const APPARATUS = {
+  // A tank with a branching coral. Its colour and the algae inside it go as
+  // the reading falls; the lost algae drift in the water.
+  'coral-reef': (scene, o, color, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const h = color / 100;
+    const left = o.x - o.w / 2;
+    const top = o.y - o.h / 2;
+    const warm = Math.max(0, (values.temperature - 45) / 55);
+    g.fillStyle(warm > 0.5 ? 0xcfe8e4 : 0xbfe0f5).fillRoundedRect(left, top, o.w, o.h, 8);
+    // Sun, thermometer, dirt.
+    g.fillStyle(0xffd84d, 0.2 + 0.8 * (values.light / 100)).fillCircle(left + o.w * 0.14, top + o.h * 0.12, o.w * 0.07);
+    const tube = o.h * 0.4;
+    const x = left + o.w * 0.9;
+    const bulb = top + o.h * 0.5;
+    g.fillStyle(0xffffff).fillRect(x - 4, bulb - tube, 8, tube);
+    g.fillStyle(0xe4572e).fillRect(x - 4, bulb - (tube * values.temperature) / 100, 8, (tube * values.temperature) / 100);
+    g.fillCircle(x, bulb, 8);
+    g.fillStyle(0xc9a86a).fillRect(left, top + o.h * 0.88, o.w, o.h * 0.12);
+    const mix = (from, to) => [16, 8, 0].reduce((out, shift) => {
+      const a = (from >> shift) & 0xff;
+      const b = (to >> shift) & 0xff;
+      return out | (Math.round(a + (b - a) * h) << shift);
+    }, 0);
+    const body = mix(0xffffff, 0xd9648a);
+    const base = top + o.h * 0.88;
+    const thick = Math.min(o.w, o.h) * 0.11;
+    const tips = [[-0.26, 0.5], [-0.08, 0.66], [0.12, 0.58], [0.28, 0.42]]
+      .map(([dx, up]) => ({ x: o.x + o.w * dx, y: base - o.h * up }));
+    const fork = { x: o.x, y: base - o.h * 0.16 };
+    // Dark edge first, so a white coral still shows.
+    for (const [width, tint] of [[thick + 4, 0x6b4a55], [thick, body]]) {
+      g.lineStyle(width, tint).lineBetween(o.x, base, fork.x, fork.y);
+      for (const tip of tips) {
+        g.lineBetween(fork.x, fork.y, tip.x, tip.y);
+        g.fillStyle(tint).fillCircle(tip.x, tip.y, width / 2);
+      }
+    }
+    const inside = Math.round(h * 16);
+    const dot = thick * 0.2;
+    for (let i = 0; i < 16; i += 1) {
+      const tip = tips[i % 4];
+      const along = 0.3 + 0.2 * Math.floor(i / 4);
+      const at = i < inside
+        ? { x: fork.x + (tip.x - fork.x) * along, y: fork.y + (tip.y - fork.y) * along }
+        : { x: left + o.w * (0.08 + 0.84 * ((i * 0.7549) % 1)), y: top + o.h * (0.14 + 0.3 * ((i * 0.5698) % 1)) };
+      g.fillStyle(0x6b7f2a).fillCircle(at.x, at.y, dot);
+    }
+    g.fillStyle(0x7a6a45, (values.pollution / 100) * 0.55).fillRoundedRect(left, top, o.w, o.h, 8);
+  },
   // Two sides of a wall: one crowded, one not. Pieces in the wall show how
   // fast they cross. The helper doors are the two gaps.
   membrane: (scene, o, speed, values) => {
