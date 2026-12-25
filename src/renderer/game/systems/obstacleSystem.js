@@ -21,6 +21,7 @@
 
 import { getSceneObstacles, checkObstacleCondition } from '../data/obstacles.js';
 import { saveGame } from './saveSystem.js';
+import ITEMS from '../data/items.js';
 import { transitionTo } from './sceneTransition.js';
 import { createWorldLabel } from '../../../game/ui/WorldLabel.js';
 import { createInteractionMarker } from '../../../game/ui/InteractionMarker.js';
@@ -413,7 +414,9 @@ function _solvePuzzle(scene, puzzle, state, matchedItem = null) {
   // One of them, the one that matched - not every germ-fighter he owns.
   const spent = cond?.type === 'item' ? cond.item
     : (cond?.type === 'itemAny' ? matchedItem : null);
-  if (spent) {
+  // A tool is used, not used up: the fence repair took the only wrench, and
+  // Mr. Chen's chain could then never be fixed.
+  if (spent && ITEMS[spent]?.category !== 'tool') {
     const inventory = [...(updated.inventory || [])];
     const at = inventory.indexOf(spent);
     if (at !== -1) {

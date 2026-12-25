@@ -203,6 +203,10 @@ export function createGameConfig(parent, width, height, startScene) {
         debug: false,
       },
     },
+    // Phaser would otherwise also read presses on the DOM controls over the
+    // canvas (movement pad, HUD buttons) as taps on the world under them.
+    // See systems/offCanvasRelease.js.
+    input: { windowEvents: false },
     scene: allScenes,
     disableContextMenu: true,
     pauseOnBlur: false,

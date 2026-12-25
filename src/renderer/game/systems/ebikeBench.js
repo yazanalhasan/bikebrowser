@@ -630,8 +630,12 @@ export function getEbikeState(gameState) {
   const base = defaultEbikeState();
   const s = gameState?.ebike;
   if (!s || typeof s !== 'object') return base;
+  let design = normalizeDesign(s.design);
+  // "My pack" is the pack in the workshop today, not a copy from the day it was picked.
+  const bike = design.built && cleanBuilt(gameState.batteryPack?.bike);
+  if (bike) design = { ...design, built: bike };
   return {
-    design: normalizeDesign(s.design),
+    design,
     plan: normalizePlan(s.plan),
     bench: s.bench && typeof s.bench === 'object' ? s.bench : null,
     trial: s.trial && typeof s.trial === 'object' ? s.trial : null,
@@ -748,7 +752,8 @@ export function completeProvingRun(gameState, markedSegment, now = Date.now()) {
   if (!trial.passed) {
     return { ok: false, reason: 'trial_not_passed', state: gameState, newlyCompleted: [], trial };
   }
-  if (!Number.isInteger(markedSegment) || markedSegment !== trial.limitingSegment) {
+  // Any segment that shows the hottest reading counts: two that read the same are both right.
+  if (!Number.isInteger(markedSegment) || trial.segments[markedSegment]?.peakControllerC !== trial.peaks.controllerC) {
     return { ok: false, reason: 'wrong_segment', state: gameState, newlyCompleted: [], trial };
   }
   if (cur.proven) {

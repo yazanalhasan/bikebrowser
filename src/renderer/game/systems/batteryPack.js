@@ -339,6 +339,16 @@ export function analyzePack(board) {
   };
 }
 
+/**
+ * The wiring fault the why-card should name, or null. A cell shorted onto
+ * itself is named at once; the other faults wait for a readable circuit.
+ */
+export function noteIssue(a) {
+  const shorted = a.issues.find((i) => i.code === 'cell_shorted');
+  if (shorted) return shorted;
+  return (a.status === 'ok' && a.issues.find((i) => i.code !== 'loose')) || null;
+}
+
 /** The pack is clean: it reads right and nothing fights or sits loose. */
 export function isHealthy(a) {
   return a.status === 'ok' && a.voltage > 0 && !a.issues.some((i) => i.code !== 'loose');

@@ -259,7 +259,10 @@ export const CAMERA = {
 // ---------------------------------------------------------------------------
 /**
  * Old saves used viewport-relative coords (roughly 0–800 x 0–600 range).
- * This helper detects and remaps them to the new world coordinates.
+ * This helper remaps those to the world coordinates. A current position in the
+ * top left of the map looks exactly the same, so only `loadGame` may call it,
+ * and only for a save old enough to hold viewport coords. The map itself uses
+ * `clampToWorld`.
  */
 export function remapLegacyPosition(pos) {
   if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') {
@@ -278,7 +281,14 @@ export function remapLegacyPosition(pos) {
     };
   }
 
-  // Already in new world coords — just clamp to bounds
+  return clampToWorld(pos);
+}
+
+/** A world position, kept inside the map. */
+export function clampToWorld(pos) {
+  if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') {
+    return SPAWNS.default;
+  }
   return {
     x: Math.max(BOUNDARY_PADDING.left, Math.min(WORLD.width - BOUNDARY_PADDING.right, pos.x)),
     y: Math.max(BOUNDARY_PADDING.top, Math.min(WORLD.height - BOUNDARY_PADDING.bottom, pos.y)),

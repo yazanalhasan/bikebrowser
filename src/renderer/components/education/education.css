@@ -115,6 +115,8 @@
   border: 2px solid #9fb0c4;
   border-radius: 8px;
   flex: 1;
+  /* without this the text box keeps its default width and pushes Check off a phone */
+  min-width: 0;
   font-size: 2rem;
   font-weight: 900;
   min-height: 58px;
@@ -326,8 +328,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .math-question-row,
-  .math-answer-form {
+  .math-question-row {
     grid-template-columns: 1fr;
+  }
+
+  .math-answer-form {
+    flex-direction: column;
   }
 }

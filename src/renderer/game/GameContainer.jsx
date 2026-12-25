@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router-dom';
 import Phaser from 'phaser';
 import { attachLayoutEditor, createGameConfig } from './config.js';
 import { loadGame, saveGame, resetGame, hasSave } from './systems/saveSystem.js';
+import { attachOffCanvasRelease } from './systems/offCanvasRelease.js';
 import { getQuestSummary, getInventoryDisplay, getJournalEntries } from './ui/gameHud.js';
 import { TOAST_LIFE_MS } from './ui/toastStyle.js';
 import GameToast from './GameToast.jsx';
@@ -25,7 +26,7 @@ import useGameAudio from './audio/useGameAudio.js';
 import { useLearningStore } from '../learning/learningStore.js';
 import { BAKED_TEXTURE_KEYS } from './systems/groundBake.js';
 import { getQuestBoard, getQuestRowGuidance, getNewlyUnlocked } from './data/questBoard.js';
-import { getShopItems } from './data/shop.js';
+import { getShopItems, purchaseGrant } from './data/shop.js';
 import { addItem, removeItem, hasItem } from './systems/inventorySystem.js';
 import { processEvent as processKnowledgeEvent } from './systems/knowledgeSystem.js';
 import { checkMilestones, applyRewards, getAvailableMilestones, getCompletedMilestones, getProgressionSummary } from './systems/milestoneEngine.js';
@@ -596,6 +597,7 @@ export default function GameContainer() {
     const config = createGameConfig(el, width, height, startScene);
     const game = new Phaser.Game(config);
     gameRef.current = game;
+    const detachOffCanvasRelease = attachOffCanvasRelease(game);
 
     // Console buffer for gameplay reports. It stays local to the browser
     // and only exports when the player copies a diagnostic report.
@@ -909,6 +911,7 @@ export default function GameContainer() {
     // Cleanup on unmount
     return () => {
       resizeObserver.disconnect();
+      detachOffCanvasRelease();
       game.destroy(true);
       gameRef.current = null;
       if (E2E_HANDLE_ENABLED && window.__phaserGame === game) {
@@ -2147,7 +2150,7 @@ export default function GameContainer() {
             const updated = {
               ...s,
               zuzubucks: s.zuzubucks - cost,
-              upgrades: [...(s.upgrades || []), itemId],
+              ...purchaseGrant(s, itemId),
               journal: [...s.journal, `Purchased: ${itemId} for ${cost} Zuzubucks`],
             };
             game.registry.set('gameState', updated);
