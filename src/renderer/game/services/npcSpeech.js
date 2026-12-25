@@ -14,6 +14,8 @@
  *     race that Electron/Chrome exhibits on first load.
  */
 
+import NPC_PROFILES from '../data/npcProfiles.js';
+
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
 
 let _enabled = true;
@@ -84,6 +86,25 @@ const CHARACTER_GENDER = {
   old_miner: 'male',         // "Old Miner Pete" — male given name
   desert_guide: 'female',    // "Ranger Nita" — female given name
   river_biologist: 'female', // "Dr. Maya" — female given name
+  mariam: 'female',          // approved brief — a woman, Zuzu's neighbor
+  jamilla: 'female',         // approved brief — Zuzu's older sister
+};
+
+/**
+ * The profile id for a dialog's speaker name ("Old Miner Pete" →
+ * 'old_miner'). Undefined for Zuzu, signs and anyone without a profile, so
+ * they keep the system default voice.
+ */
+export function resolveSpeakerToNpcId(speaker) {
+  if (typeof speaker !== 'string') return undefined;
+  const name = speaker.trim();
+  return Object.values(NPC_PROFILES).find((profile) => profile.name === name)?.id;
+}
+
+// Whole words only: "male" must not match "Google UK English Female".
+const VOICE_NAME_HINTS = {
+  female: /\b(female|woman|zira|samantha|karen|victoria|fiona|moira|tessa|hazel|susan|aria|jenny)\b/i,
+  male: /\b(male|man|david|daniel|james|mark|alex|fred|tom|guy|george)\b/i,
 };
 
 /**
@@ -102,19 +123,14 @@ function _pickVoiceByGender(gender) {
   const englishVoices = voices.filter((v) => v.lang.startsWith('en'));
 
   // Try to find a voice whose name hints at the right gender
-  const genderHints = gender === 'female'
-    ? ['female', 'woman', 'zira', 'samantha', 'karen', 'victoria', 'fiona', 'moira', 'tessa']
-    : ['male', 'man', 'david', 'daniel', 'james', 'mark', 'alex', 'fred', 'tom', 'guy'];
-
-  const match = englishVoices.find((v) => {
-    const lower = v.name.toLowerCase();
-    return genderHints.some((h) => lower.includes(h));
-  });
+  const match = englishVoices.find((v) => VOICE_NAME_HINTS[gender].test(v.name));
   if (match) return match;
 
-  // Fallback: prefer natural English voice
-  return englishVoices.find((v) => v.name.toLowerCase().includes('natural'))
-    || englishVoices[0]
+  // Fallback: a natural English voice, never one named as the other gender.
+  const other = VOICE_NAME_HINTS[gender === 'female' ? 'male' : 'female'];
+  const neutral = englishVoices.filter((v) => !other.test(v.name));
+  return neutral.find((v) => v.name.toLowerCase().includes('natural'))
+    || neutral[0]
     || null;
 }
 
@@ -299,18 +315,20 @@ export function resetLastSpoken() {
  * Speak NPC dialogue with persona voice settings.
  *
  * @param {string} text
- * @param {object} [voicePreference] - { rate, pitch } from NPC profile
+ * @param {object} [voicePreference] - { rate, pitch } overriding the
+ *   profile of options.npcId
  * @param {object} [options] - additional speak options
  */
 export function speakAsNpc(text, voicePreference = {}, options = {}) {
-  // Resolve gender from npcId if provided. Unknown ids fall through to
-  // 'default' so we never silently force a gendered voice.
+  // Resolve gender from npcId if provided. Anyone unknown, Zuzu included,
+  // gets 'default' so we never silently force a gendered voice.
   const gender = options.npcId
     ? (CHARACTER_GENDER[options.npcId] || 'default')
-    : options.gender;
+    : (options.gender || 'default');
+  const preference = { ...NPC_PROFILES[options.npcId]?.voicePreference, ...voicePreference };
   return speak(text, {
-    rate: voicePreference.rate || _rate,
-    pitch: voicePreference.pitch || _pitch,
+    rate: preference.rate || _rate,
+    pitch: preference.pitch || _pitch,
     gender,
     ...options,
   });

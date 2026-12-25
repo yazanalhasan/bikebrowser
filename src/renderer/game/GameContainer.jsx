@@ -39,6 +39,7 @@ import HudIcon from './components/HudIcon.jsx';
 import { itemSlot, shopSlot } from './ui/hudIcons.js';
 import {
   autoSpeak, speak, speakAsNpc, replay as replaySpeech, cancelSpeech, resetLastSpoken,
+  resolveSpeakerToNpcId,
   isSpeechAvailable, isSpeechEnabled, setSpeechEnabled,
   setAutoSpeak, isAutoSpeakEnabled,
 } from './services/npcSpeech.js';
@@ -250,30 +251,6 @@ function getDialogPrimaryAction(dialog, state) {
 // ---------------------------------------------------------------------------
 function isTouchDevice() {
   return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-}
-
-// ---------------------------------------------------------------------------
-// Speaker display name → npcId resolver
-// ---------------------------------------------------------------------------
-// Converts a dialog `speaker` display name (e.g. "Mrs. Ramirez",
-// "Old Miner Pete") into the snake_case key shape used by
-// CHARACTER_GENDER in services/npcSpeech.js (e.g. "mrs_ramirez",
-// "old_miner_pete"). Honorifics are stripped first because the
-// gender-map keys are constructed without them (e.g. "desert_guide",
-// not "ranger_nita"). Misses fall through to the upstream 'default'
-// voice — this resolver only needs to give gender lookup a fighting
-// chance when `dialog.npcId` is absent.
-function resolveSpeakerToNpcId(speaker) {
-  if (!speaker || typeof speaker !== 'string') return undefined;
-  const HONORIFIC_RE = /^(ranger)\.?\s+/i;
-  let s = speaker.trim();
-  while (HONORIFIC_RE.test(s)) {
-    s = s.replace(HONORIFIC_RE, '');
-  }
-  return s
-    .toLowerCase()
-    .replace(/\s+/g, '_')
-    .replace(/[^a-z0-9_]/g, '');
 }
 
 function getChoiceLabel(choice) {
