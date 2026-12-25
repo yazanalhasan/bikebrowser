@@ -12,7 +12,11 @@ import { getRegion } from '../data/regions.js';
 import { getRegionRecord, visitLandmark, REGION_QUESTS_TO_ADVANCE } from './regionSystem.js';
 import { GUIDE_BY_ROLE } from '../data/andesNpcs.js';
 import { getPhrase } from './languageSystem.js';
-import { getAndesState, withAndes } from './andesQuests.js';
+import {
+  getAndesState, withAndes, answerAltitude, altitudeAnswered, isAndesQuestDone,
+} from './andesQuests.js';
+import { ALTITUDE_QUESTIONS, RANGE_CARD } from '../data/andes.js';
+import { STORY_BEATS } from '../data/andesNpcs.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
 export const CLOSE = { t: 'close' };
@@ -53,7 +57,29 @@ function phraseLine(key) {
 }
 
 /** What a guide offers besides talk. Quest boards add their entries here. */
-const GUIDE_CHOICES = {};
+const GUIDE_CHOICES = {
+  altitude_guide: () => [{ label: 'Three questions about range', action: { t: 'andes_quiz' } }],
+};
+
+/** The siblings' words once a job is finished. */
+function beatText(questId) {
+  const beat = STORY_BEATS[questId];
+  return `\n\nZuzu: ${beat.zuzu}\nJamilla: ${beat.jamilla}`;
+}
+
+function quizDialog(state, note = '') {
+  if (altitudeAnswered(state)) {
+    const done = isAndesQuestDone(state, 'andes_altitude');
+    const tail = done ? beatText('andes_altitude') : '\n\nNow prove it on the road: plan the ride at the route board and make it home.';
+    return andesDialog('Sumaq', `${note}All three answered.${tail}`, null, CLOSE);
+  }
+  const i = getAndesState(state).altitude.answered;
+  const q = ALTITUDE_QUESTIONS[i];
+  return andesDialog('Sumaq', `${note}${RANGE_CARD}\n\nQuestion ${i + 1} of ${ALTITUDE_QUESTIONS.length}: ${q.ask}`, [
+    ...q.options.map((label, choice) => ({ label, action: { t: 'andes_answer', index: i, choice } })),
+    { label: 'Later', action: CLOSE },
+  ]);
+}
 
 function guideDialog(state, guide) {
   const text = `${phraseLine(guide.lines.greeting)}\n\n${guide.story}`;
@@ -94,6 +120,12 @@ export function applyAndesAction(state, action) {
       ]),
       effects: [],
     };
+  }
+  if (action.t === 'andes_quiz') return { state, dialog: quizDialog(state), effects: [] };
+  if (action.t === 'andes_answer') {
+    const res = answerAltitude(state, action.index, action.choice);
+    const note = res.right ? `Yes. ${ALTITUDE_QUESTIONS[action.index].why}\n\n` : 'Not that one. Read the card again.\n\n';
+    return { state: res.state, dialog: quizDialog(res.state, note), effects: [{ type: 'sfx', key: res.right ? 'ui_success' : 'ui_error' }] };
   }
   if (action.t === 'andes_visit') {
     const mark = landmark(action.landmark);

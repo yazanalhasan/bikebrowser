@@ -28,6 +28,7 @@ import {
 import { legSpeedKmh, failureText, bandForReserve } from './altiplanoRoute.js';
 import { specSheet, resolveDesign } from './ebikeBench.js';
 import { openAndesStation, applyAndesAction } from './andesFlow.js';
+import { syncAndesQuests } from './andesQuests.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
 
@@ -247,7 +248,7 @@ function routeIntro(state) {
   const legs = ROUTE.map((l, i) => `${i + 1}. ${l.name}: ${l.km} km, ${Math.round(l.grade * 100)}% grade, ${l.ambientC} °C, ${l.altitudeM.toLocaleString('en-US')} m`).join('\n');
   const total = ROUTE.reduce((s, l) => s + l.km, 0);
   const text = `Route board. Ride out to the brine ponds and back, ${total} km.\n${legs}\n\n${line}\nThe ponds close at dusk: ${ROUTE_LIMITS.daylightHours} hours of riding. Keep ${Math.round(ROUTE_LIMITS.reserveFraction * 100)}% of the pack in hand.`;
-  const choices = [{ label: 'Plan the ride', action: { t: 'plan_predict' } }];
+  const choices = [{ label: 'Plan the ride', action: { t: 'plan_predict' } }, { label: 'Three questions about range', action: { t: 'andes_quiz' } }];
   const own = verifiedRoute(state);
   if (own) choices.unshift({ label: `Your recorded ride: ${pct(own.reserve)} left. Plan another?`, action: { t: 'plan_predict' } });
   if (spec.errors.length) choices.unshift({ label: 'Your e-bike has a bench fault. Fix it at the bench first.', action: CLOSE });
@@ -352,6 +353,12 @@ function resourceDialog(state, itemId, name, blurb) {
 // ── The reducer ─────────────────────────────────────────────────────────────
 
 export function applyAction(state, action, now = Date.now()) {
+  const result = reduceAction(state, action, now);
+  // Any choice can finish a region job (a ride, an answer, a knot): record it.
+  return result.state === state ? result : { ...result, state: syncAndesQuests(result.state) };
+}
+
+function reduceAction(state, action, now) {
   const a = action || CLOSE;
   switch (a.t) {
     case 'close': return { state, dialog: null, effects: [] };

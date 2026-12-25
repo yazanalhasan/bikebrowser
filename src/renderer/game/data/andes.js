@@ -1,0 +1,48 @@
+/**
+ * Mexico & Andes quest data (boards #259 to #261). Text for a nine year old.
+ * Numbers about the ride are read from data/altiplano.js so the questions and
+ * the range card cannot disagree.
+ *
+ * Pure data, no Phaser.
+ */
+
+import { RECORDS, ROUTE } from './altiplano.js';
+
+const coldPoint = RECORDS.nmc.points[0];
+const climb = ROUTE.reduce((a, b) => (b.grade > a.grade ? b : a));
+const highest = Math.max(...ROUTE.map((l) => l.altitudeM));
+
+export const RANGE_CARD = [
+  'Range card',
+  `Cold: at ${coldPoint[0]} °C an NMC pack gives ${Math.round(coldPoint[1] * 100)}% of what it gives at 20 °C.`,
+  `Hill: "${climb.name}" climbs ${Math.round(climb.grade * 100)} metres for every 100 metres of road.`,
+  `Height: the road reaches ${highest.toLocaleString('en-US')} metres, where each breath holds less oxygen.`,
+].join('\n');
+
+export const ALTITUDE_QUESTIONS = Object.freeze([
+  Object.freeze({
+    ask: 'It is a freezing morning. With the same full battery, how far can you ride?',
+    options: Object.freeze(['Farther than on a warm day', 'Not as far as on a warm day', 'Exactly as far']),
+    answer: 1,
+    why: 'A cold pack gives back less of its energy. The card says how much less.',
+  }),
+  Object.freeze({
+    ask: 'The road goes steeply uphill. What happens to the battery?',
+    options: Object.freeze(['It empties faster', 'It empties more slowly', 'It fills up']),
+    answer: 0,
+    why: 'Going up means lifting you and the bike, and that takes energy.',
+  }),
+  Object.freeze({
+    ask: 'Up very high your legs cannot push as hard. To keep the same speed, what must the motor do?',
+    options: Object.freeze(['Do less work', 'Switch itself off', 'Do more of the work']),
+    answer: 2,
+    why: 'Thin air gives your muscles less oxygen, so the battery has to make up the difference. Thin air also drags on you a little less, but not enough to pay it back.',
+  }),
+]);
+
+/** The three region jobs. All are the engineering arm (#263). */
+export const ANDES_QUESTS = Object.freeze([
+  Object.freeze({ id: 'andes_altitude', journal: 'Andes: I worked out why a battery takes me less far up high, and rode the route.' }),
+  Object.freeze({ id: 'andes_counting', journal: 'Andes: I counted from one to ten in Quechua.' }),
+  Object.freeze({ id: 'andes_repair', journal: 'Andes: I tested wool cord and tied the cracked cargo rack with it.' }),
+]);
