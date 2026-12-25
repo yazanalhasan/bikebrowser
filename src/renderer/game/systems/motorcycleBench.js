@@ -51,11 +51,14 @@ export function clutchResult(setting) {
   };
 }
 
-/** Balance weights: 0 = very light, 10 = very heavy. */
+/**
+ * Balance weights: 0 = very light, 10 = very heavy. Shake is lowest at the
+ * matched middle weight and rises on both sides; engine weight only goes up.
+ */
 export function balancerResult(setting) {
   const s = clampSetting(setting);
   return {
-    vibration: 90 - s * 7,
+    vibration: 20 + Math.abs(s - 5) * 14,
     weight: 20 + s * 6,
     outcome: s <= 3 ? 'shaky' : s >= 7 ? 'heavy' : 'middle',
   };
@@ -125,9 +128,9 @@ export const MOTORCYCLE_SYSTEMS = Object.freeze([
     id: 'balancer',
     kind: 'slider',
     run: balancerResult,
-    needs: ['shaky', 'heavy'],
+    needs: ['shaky', 'middle', 'heavy'],
     predictions: ['shakes_less', 'shakes_more', 'shakes_same'],
-    names: ['calm_but_heavy', 'calm_and_light', 'heavy_shakes'],
+    names: ['calm_but_heavy', 'calm_and_light', 'bigger_smoother'],
     answer: 'calm_but_heavy',
   },
   {

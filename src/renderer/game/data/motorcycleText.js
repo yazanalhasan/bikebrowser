@@ -43,11 +43,11 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       shakes_more: 'It shakes more',
       shakes_same: 'It shakes the same',
     },
-    nameOrder: ['calm_and_light', 'calm_but_heavy', 'heavy_shakes'],
+    nameOrder: ['calm_and_light', 'calm_but_heavy', 'bigger_smoother'],
     names: {
       calm_but_heavy: 'Balance weights calm the shaking but add weight',
       calm_and_light: 'Balance weights calm the shaking for free',
-      heavy_shakes: 'Heavier weights make it shake more',
+      bigger_smoother: 'Bigger weights are always smoother',
     },
   },
   swingarm: {

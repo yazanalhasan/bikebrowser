@@ -26,7 +26,7 @@ const ALL = Array.from({ length: SETTING_MAX + 1 }, (_, i) => i);
 const INPUTS = {
   steering: [1, 9],
   clutch: [0, 4, 10],
-  balancer: [1, 9],
+  balancer: [1, 5, 9],
   swingarm: [1, 5, 9],
   countersteer: [{ push: 'left', speed: 'road' }, { push: 'right', speed: 'road' }],
 };
@@ -55,11 +55,23 @@ test('clutch: not only on or off; slipping it gently moves off without stalling'
   assert.ok(clutchResult(10).stallRisk > clutchResult(4).stallRisk);
 });
 
-test('balancer: less shake always costs weight', () => {
+test('balancer: a middle weight shakes least, and weight only goes up', () => {
+  const shakes = ALL.map((v) => balancerResult(v).vibration);
+  const best = shakes.indexOf(Math.min(...shakes));
+  assert.ok(best > 0 && best < SETTING_MAX);
   for (let i = 1; i < ALL.length; i += 1) {
-    assert.ok(balancerResult(ALL[i]).vibration < balancerResult(ALL[i - 1]).vibration);
+    if (i <= best) assert.ok(shakes[i] < shakes[i - 1], 'shake falls up to the best weight');
+    else assert.ok(shakes[i] > shakes[i - 1], 'too heavy shakes again');
     assert.ok(balancerResult(ALL[i]).weight > balancerResult(ALL[i - 1]).weight);
   }
+  assert.equal(balancerResult(best).outcome, 'middle');
+});
+
+test('balancer: both ends and the best middle have to be tried before naming', () => {
+  let s = recordPrediction({}, 'balancer', 'shakes_less').state;
+  for (const v of [1, 9]) s = recordTest(s, 'balancer', v).state;
+  assert.deepEqual(systemProgress(s, 'balancer').missing, ['middle']);
+  assert.equal(recordName(s, 'balancer', 'calm_but_heavy').reason, 'test_first');
 });
 
 test('chain and pivot: neither extreme gives the best grip', () => {
