@@ -522,4 +522,67 @@ if (specsMod && certMod && plannerMod) {
     assert.equal(SPECS_PRIMITIVES.consultsEnvironmental.includes('biome'), false);
     assert.equal(CERT_PRIMITIVES.consultsEnvironmental.includes('biome'), false);
   });
+
+  // A planner with the first `count` tiers certified through the public API.
+  const certifiedPlanner = (count) => {
+    const planner = createVehicleEngineeringPlanner();
+    const gameState = {
+      milestones: { ...defaultMilestoneState(), completed: Object.keys(MILESTONE_MAP) },
+    };
+    const assignments = qualifiedAssignments();
+    for (const spec of VEHICLE_LADDER_SPECS.slice(0, count)) {
+      for (const [moduleId, materialId] of Object.entries(assignments[spec.eraId])) {
+        planner.assignMaterial(spec.eraId, moduleId, materialId, gameState);
+      }
+      assert.equal(planner.certifyTier(spec.eraId, gameState).certified, true, spec.eraId);
+    }
+    return { planner, gameState };
+  };
+
+  test('23. Fitting a failing material revokes that certification and every tier built on it', () => {
+    const total = VEHICLE_LADDER_SPECS.length;
+    for (let i = 0; i < total; i += 1) {
+      const spec = VEHICLE_LADDER_SPECS[i];
+      const { planner, gameState } = certifiedPlanner(total);
+      const res = planner.assignMaterial(spec.eraId, spec.modules[0].id, 'potassium_ash', gameState);
+
+      assert.equal(res.accepted, true, spec.eraId);
+      assert.deepEqual(res.revokedEraIds, VEHICLE_ERA_ORDER.slice(i), spec.eraId);
+      assert.deepEqual(planner.serialize().certifiedEras, VEHICLE_ERA_ORDER.slice(0, i), spec.eraId);
+      assert.equal(planner.getTierSummary(spec.eraId, gameState).certified, false);
+      const next = VEHICLE_LADDER_SPECS[i + 1];
+      if (next) {
+        assert.equal(planner.getTierUnlockStatus(next.eraId, gameState).unlocked, false, next.eraId);
+      }
+    }
+  });
+
+  test('24. Swapping to another passing material keeps the certification', () => {
+    const { planner, gameState } = certifiedPlanner(3);
+    const first = VEHICLE_LADDER_SPECS[0];
+    const module = first.modules.find((m) => listQualifyingMaterials(m).length > 1);
+    assert.ok(module, 'first tier needs a module with two qualifying materials');
+    const res = planner.assignMaterial(first.eraId, module.id, listQualifyingMaterials(module)[1], gameState);
+
+    assert.deepEqual(res.revokedEraIds, []);
+    assert.deepEqual(planner.serialize().certifiedEras, VEHICLE_ERA_ORDER.slice(0, 3));
+  });
+
+  test('25. Loading a save re-derives certification from the saved materials', () => {
+    const forged = createVehicleEngineeringPlanner({ certifiedEras: [...VEHICLE_ERA_ORDER] });
+    assert.deepEqual(forged.serialize().certifiedEras, []);
+    assert.equal(forged.getLadderProgress().allCertified, false);
+
+    const assignments = qualifiedAssignments();
+    const third = VEHICLE_LADDER_SPECS[2];
+    assignments[third.eraId][third.modules[0].id] = 'potassium_ash';
+    const stale = createVehicleEngineeringPlanner({
+      certifiedEras: [...VEHICLE_ERA_ORDER],
+      assignments,
+    });
+    assert.deepEqual(stale.serialize().certifiedEras, VEHICLE_ERA_ORDER.slice(0, 2));
+
+    const honest = certifiedPlanner(VEHICLE_LADDER_SPECS.length).planner.serialize();
+    assert.deepEqual(createVehicleEngineeringPlanner(honest).serialize(), honest);
+  });
 }

@@ -75,18 +75,17 @@ function extractCompletedMilestoneSet(stateOrMilestones) {
   return new Set();
 }
 
-function sanitizeCertifiedEras(rawList) {
-  const rawSet = new Set(Array.isArray(rawList) ? rawList : []);
-  const valid = [];
-  for (const eraId of VEHICLE_ERA_ORDER) {
-    if (rawSet.has(eraId)) {
-      valid.push(eraId);
-    } else {
-      // Strict sequential invariant: stop as soon as any predecessor era is uncertified.
-      break;
-    }
+// A certificate only holds while the fitted materials still pass. Keep claimed
+// eras from the bottom of the ladder up and stop at the first that does not, so
+// no tier stays certified on top of an uncertified predecessor.
+function deriveCertifiedEras(claimed, assignments) {
+  const valid = new Set();
+  for (const spec of VEHICLE_LADDER_SPECS) {
+    if (!claimed.has(spec.eraId)) break;
+    if (!certifyTierMaterials(spec, assignments[spec.eraId] || {}).allCertified) break;
+    valid.add(spec.eraId);
   }
-  return new Set(valid);
+  return valid;
 }
 
 function sanitizeAssignments(rawAssignments) {
@@ -112,8 +111,19 @@ function sanitizeAssignments(rawAssignments) {
 }
 
 export function createVehicleEngineeringPlanner(initialState = null) {
-  const certifiedEras = sanitizeCertifiedEras(initialState?.certifiedEras);
   const assignments = sanitizeAssignments(initialState?.assignments);
+  // A save's certified list is only a claim; it is re-checked against its materials.
+  const certifiedEras = deriveCertifiedEras(
+    new Set(Array.isArray(initialState?.certifiedEras) ? initialState.certifiedEras : []),
+    assignments,
+  );
+
+  function revokeStaleCertifications() {
+    const stillValid = deriveCertifiedEras(certifiedEras, assignments);
+    const revoked = VEHICLE_ERA_ORDER.filter((id) => certifiedEras.has(id) && !stillValid.has(id));
+    for (const eraId of revoked) certifiedEras.delete(eraId);
+    return revoked;
+  }
 
   function getLadderOrder() {
     return [...VEHICLE_ERA_ORDER];
@@ -217,6 +227,7 @@ export function createVehicleEngineeringPlanner(initialState = null) {
       assignments[spec.eraId] = {};
     }
     assignments[spec.eraId][moduleId] = materialId;
+    const revokedEraIds = revokeStaleCertifications();
 
     return {
       accepted: true,
@@ -225,6 +236,7 @@ export function createVehicleEngineeringPlanner(initialState = null) {
       moduleId,
       materialId,
       certification,
+      revokedEraIds,
     };
   }
 
