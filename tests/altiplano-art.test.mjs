@@ -92,16 +92,18 @@ test('ground and backdrop: opaque, the backdrop is 1100x250, the ground tile is 
   const bd = readPng(path.join(ROOT, 'public/game/altiplano/altiplano_backdrop.png'));
   assert.deepEqual([bd.width, bd.height], [1100, 250]);
   for (const png of [g, bd]) for (let i = 3; i < png.data.length; i += 4) assert.equal(png.data[i], 255);
-  // Seam: the step across the wrap (last column to first) is no bigger than a typical neighbouring step.
+  // Seam: the step across the wrap (last column to first) is no bigger than a typical neighbouring step. The tile
+  // is pixel art in 2 px blocks (downsampled from 4 px renders), so neighbouring steps alternate between small
+  // (inside a block) and large (across blocks): take both phases at the middle and compare with the larger.
   const px = (x, y, c) => g.data[(y * g.width + x) * 4 + c];
-  let wrap = 0; let inner = 0;
-  for (let y = 0; y < g.height; y += 1) {
-    for (let c = 0; c < 3; c += 1) {
-      wrap += Math.abs(px(g.width - 1, y, c) - px(0, y, c));
-      inner += Math.abs(px(g.width / 2, y, c) - px(g.width / 2 + 1, y, c));
-    }
-  }
-  assert.ok(wrap < inner * 2.2 + 800, `ground tile seam: wrap step ${wrap} vs interior step ${inner}`);
+  const step = (x0, x1) => {
+    let sum = 0;
+    for (let y = 0; y < g.height; y += 1) for (let c = 0; c < 3; c += 1) sum += Math.abs(px(x0, y, c) - px(x1, y, c));
+    return sum;
+  };
+  const wrap = step(g.width - 1, 0);
+  const inner = Math.max(step(g.width / 2, g.width / 2 + 1), step(g.width / 2 + 1, g.width / 2 + 2));
+  assert.ok(wrap < inner * 1.5 + 800, `ground tile seam: wrap step ${wrap} vs interior step ${inner}`);
 });
 
 test('every station the layout names exists in the dialog flow and the scene draws it', () => {

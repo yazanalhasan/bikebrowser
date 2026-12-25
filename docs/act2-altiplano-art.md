@@ -22,6 +22,15 @@ Salt patch: ragged-edged, bone-toned (not white) crust cut from a seamless salt 
 and flattened 12% so it frames the scene without competing; the top 16 rows are cleaned to plain sky because the engine
 mirrors the backdrop into the apron.
 
+## Redone with the local SDXL chain (ground tile, salt patch, brine jar)
+
+After the machine restart GPU1 was usable again (GPU0 was not used). These three slots were regenerated through
+ComfyUI: sd_xl_base_1.0 + bbact1style_v2 + pixel-art-xl + sdxl_vae, text prompts only, 32 seeds each
+(`scripts/art/comfy_altiplano.py`), then `scripts/art/register_altiplano_local.py`. Picks: ground 91004 (rocky,
+45% contrast) over 91026 (quiet), salt 92101, jar 93024. The first salt wording (seeds 92000-92031) drew brick
+walling and was dropped. The ground and salt keep the mean colour of the tiles they replace. The jar's empty upper
+glass is transparent, and its sediment is recoloured to pale brine.
+
 ## Gates (`ebike_gates --clean`)
 
 Every sprite ends at 0 / 0 / 0 / 0 for `edge_purple, ring_purple, keyish, dark_violet`. The before-numbers are in
@@ -29,7 +38,7 @@ Every sprite ends at 0 / 0 / 0 / 0 for `edge_purple, ring_purple, keyish, dark_v
 
 ## Provenance table
 
-All rows: model `gpt-image-2`, host `api.openai.com`, text prompt only, status `reference`. Full prompts and raw-sheet
+Rows are model `gpt-image-2` (host `api.openai.com`) except the ground tile, salt patch and brine jar, which are local SDXL (next section). All are text prompt only, status `reference`. Full prompts and raw-sheet
 sha256 are in the JSON. Columns: slot, size, kind, sha256 prefix, gates before clean, gates after clean.
 
 | slot | size | kind | sha256 | before | after |
@@ -51,7 +60,7 @@ sha256 are in the JSON. Columns: slot, size, kind, sha256 prefix, gates before c
 | `altiplano_pond_b` | 146x120 | world_prop | `ff1d123ce571` | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_pond_c` | 146x120 | world_prop | `98cda3809013` | {"edge_purple":15,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_channel` | 108x97 | world_prop | `dfeac96adbce` | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
-| `altiplano_brine_jar` | 22x34 | item_icon | `bab9077dd326` | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
+| `altiplano_brine_jar` | 22x34 | item_icon | `45483d60314f` | {"edge_purple":0,"ring_purple":2,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_silver_ore` | 32x30 | item_icon | `524ec9f664f5` | {"edge_purple":2,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_quinoa_sack` | 38x36 | item_icon | `42342884e82a` | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_guide_post` | 59x82 | world_prop | `22cd506332b7` | {"edge_purple":4,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
@@ -62,8 +71,8 @@ sha256 are in the JSON. Columns: slot, size, kind, sha256 prefix, gates before c
 | `altiplano_rope_h` | 166x60 | world_prop | `b3472bc31a19` | {"edge_purple":87,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_rope_v` | 26x98 | world_prop | `7762ef7589bc` | {"edge_purple":21,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
 | `altiplano_badge` | 61x62 | map_icon | `91fa2f80a40b` | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} | {"edge_purple":0,"ring_purple":0,"keyish":0,"dark_violet":0} |
-| `altiplano_ground` | 256x256 | scene_ground | `d9c97e95d787` | - | - |
-| `altiplano_salt_patch` | 400x240 | world_prop | `0eeb62bf3cd9` | - | - |
+| `altiplano_ground` | 256x256 | scene_ground | `f4a923c71b41` | - | - |
+| `altiplano_salt_patch` | 400x240 | world_prop | `5b9908666a21` | - | - |
 | `altiplano_backdrop` | 1100x250 | scene_ground | `4530273c5675` | - | - |
 
 `tests/altiplano-art.test.mjs` re-checks every row: file present, sha256 equals the bytes, status `reference`, size within

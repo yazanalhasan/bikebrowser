@@ -10468,18 +10468,18 @@
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
-      "sha256": "bab9077dd3261767adf494329798a5d703bb9133fdab29edd2c7def20ba800e2",
+      "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
+      "sha256": "45483d60314fff4fb269d9a2ca5d65e67fb2b142487ad951ff30bec793d342d6",
       "qa": {
         "score": 4,
         "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
       },
       "provenance": {
-        "tool": "gpt-image-2 (hosted image model, text prompt only)",
-        "seed": "n/a (hosted model, not seedable)",
+        "tool": "sd_xl_base_1.0.safetensors + bbact1style_v2.safetensors + pixel-art-xl.safetensors (local ComfyUI)",
+        "seed": 93024,
         "date": "2026-12-24",
-        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
-        "raw_sha256": "cb6290ed195bf8d42452662577567e13521a0dd93bf6f11ed5ce596b7ec7cb14"
+        "post": "SDXL render -> keyed on its outline; empty glass made transparent; sediment recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "aa278918bdc7f60cf0fddcf282b18e16bee6b0f55742a215b19dd3ce34a94b70"
       }
     },
     {
@@ -10765,18 +10765,18 @@
       ],
       "anchor_hint": "tile",
       "status": "reference",
-      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
-      "sha256": "d9c97e95d7875c8f76eedef51e2cdd2879169222926b4d52bcfdaada768e78f5",
+      "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
+      "sha256": "f4a923c71b41fa6d7b9a1afe9ba265ab5a63ca4e3325c1f73c8a376371f82d5b",
       "qa": {
         "score": 4,
         "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
       },
       "provenance": {
-        "tool": "gpt-image-2 (hosted image model, text prompt only)",
-        "seed": "n/a (hosted model, not seedable)",
+        "tool": "sd_xl_base_1.0.safetensors + bbact1style_v2.safetensors + pixel-art-xl.safetensors (local ComfyUI)",
+        "seed": 91004,
         "date": "2026-12-24",
-        "post": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
-        "raw_sha256": "c10d1c6aef0d2338263675ffb8956f6cc4b4b6c8059d7b2997c0e24ac878a0b0"
+        "post": "two SDXL renders -> box downsample -> offset-blend seam -> ground-mix (rocky at 45% contrast + the quiet render speckle) -> mean colour matched to the reviewed tile -> palette lock",
+        "raw_sha256": "ad68bd02c50cd6734770b440035872d02fab1c8e5092433f400bd3599f1a06e8"
       }
     },
     {
@@ -10792,18 +10792,18 @@
       ],
       "anchor_hint": "icon",
       "status": "reference",
-      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
-      "sha256": "0eeb62bf3cd913c438227a54f5757234b7727cdec675eac9718cd999c7a490a5",
+      "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
+      "sha256": "5b9908666a212f17fa007114eaa4c1ade45afc0dde86645d290c018ce4e49671",
       "qa": {
         "score": 4,
         "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
       },
       "provenance": {
-        "tool": "gpt-image-2 (hosted image model, text prompt only)",
-        "seed": "n/a (hosted model, not seedable)",
+        "tool": "sd_xl_base_1.0.safetensors + bbact1style_v2.safetensors + pixel-art-xl.safetensors (local ComfyUI)",
+        "seed": 92101,
         "date": "2026-12-24",
-        "post": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
-        "raw_sha256": "e7b0648070fd34eb628069aed4bb689397dfce200fbc528453028695d048b5f0"
+        "post": "SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled tile, pulled toward warm bone, mean colour matched to the reviewed patch",
+        "raw_sha256": "4c2c1ae156a9332d5a187877877a2dfb085fd0f9c0ebd2ccab93af84dbb613a7"
       }
     },
     {

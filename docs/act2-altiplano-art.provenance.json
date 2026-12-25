@@ -451,21 +451,30 @@
    22,
    34
   ],
-  "sha256": "bab9077dd3261767adf494329798a5d703bb9133fdab29edd2c7def20ba800e2",
+  "sha256": "45483d60314fff4fb269d9a2ca5d65e67fb2b142487ad951ff30bec793d342d6",
   "date": "2026-12-24",
   "status": "reference",
   "what": "plain screw-lid glass jar of cloudy brine",
   "origin": "generated",
-  "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
-  "seed": "n/a (hosted model, not seedable)",
-  "prompt": "Pixel art game sprite sheet, 16-bit SNES era JRPG style, three-quarter top-down view like Zelda: A Link to the Past, chunky visible pixels, clean pixel clusters (not noisy), rich dithered shading in several tones, a dark warm-brown 1-pixel outline (#2a1a14) around every object, light from the top left, MUTED natural earthy palette (no neon, no pure white). The background is flat solid pure magenta (#FF00FF) with NO shadows on it, no ground, no text, no letters, no writing. Each object is a separate isolated whole object with clear magenta space between objects. Objects: (1) a plain clear glass jar with a screw lid, half full of cloudy pale brine water, the glass is clear grey-green with NO pink, NO purple, NO lavender tint anywhere, no label; (2) a loose pile of rough irregular stones of very different sizes and shapes and colours (grey, tan, rust brown), no neat stacking, a messy heap that looks just like fallen rocks, some small stones scattered around; (3) a round wooden-framed region emblem badge in warm earthy colours only: a simple rectangular shallow evaporation pond with a pale green-turquoise surface in the foreground, a stone berm, and one low volcano cone silhouette in dusty brown-violet behind it, a pale tan sky, thick dark brown wooden ring, no sun, no snow.",
-  "model": "gpt-image-2",
-  "host": "api.openai.com",
-  "loras": null,
-  "workflow": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
-  "raw_sha256": "cb6290ed195bf8d42452662577567e13521a0dd93bf6f11ed5ce596b7ec7cb14",
-  "gpu_index": null,
-  "reference_images": "none: text prompt only; no image of any kind was sent"
+  "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
+  "seed": 93024,
+  "prompt": "pixel art game item icon of one single clear glass jar with a plain grey metal screw lid, a little cloudy brine in the bottom third, the upper glass empty and see-through so the background shows through it, small white highlight on the glass, dark brown outline, centred, on a plain flat solid magenta background",
+  "model": "sd_xl_base_1.0.safetensors",
+  "host": "local ComfyUI (GPU1)",
+  "loras": [
+   {
+    "name": "bbact1style_v2.safetensors",
+    "weight": 0.6
+   },
+   {
+    "name": "pixel-art-xl.safetensors",
+    "weight": 1.1
+   }
+  ],
+  "workflow": "SDXL render -> keyed on its outline; empty glass made transparent; sediment recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline",
+  "raw_sha256": "aa278918bdc7f60cf0fddcf282b18e16bee6b0f55742a215b19dd3ce34a94b70",
+  "gpu_index": 1,
+  "reference_images": "none: text prompt only; no image of any kind was given to the model"
  },
  {
   "key": "altiplano_silver_ore",
@@ -728,8 +737,6 @@
   "reference_images": "none: text prompt only; no image of any kind was sent"
  },
  {
-  "also_from_raw_sha256": "580185391c669ac55b22c2fe8759e94130cec6b6f7b3a4975a476af8b750f800",
-  "also_from_prompt": "Pixel art game ground texture, top-down view from directly above, a SEAMLESS tileable square tile of flat dry high-altitude Andean plain: a smooth even layer of dusty tan and ochre packed earth, very LOW CONTRAST and quiet so that game objects placed on top stand out, with only fine small pebble speckles in slightly lighter and darker tan, a few tiny cream and rust pebbles, a few very thin faint cracks, and very sparse tiny golden dry-grass flecks. NO large stones, NO boulders, nothing bigger than a few pixels. Chunky visible pixels, 16-bit SNES era detailed pixel art in the style of a classic JRPG overworld, gentle dithered shading, soft light from the top left, warm palette. No horizon, no objects, no text, no border, no vignette; only flat ground filling the frame edge to edge, evenly textured.",
   "key": "altiplano_ground",
   "file": "public/game/altiplano/altiplano_ground.png",
   "kind": "scene_ground",
@@ -739,21 +746,32 @@
    256,
    256
   ],
-  "sha256": "d9c97e95d7875c8f76eedef51e2cdd2879169222926b4d52bcfdaada768e78f5",
+  "sha256": "f4a923c71b41fa6d7b9a1afe9ba265ab5a63ca4e3325c1f73c8a376371f82d5b",
   "date": "2026-12-24",
   "status": "reference",
   "what": "dusty altiplano gravel ground tile (seamless)",
   "origin": "generated",
-  "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
-  "seed": "n/a (hosted model, not seedable)",
-  "prompt": "Pixel art game ground texture, top-down view from directly above, a SEAMLESS tileable square tile of dry high-altitude Andean plain: dusty tan and ochre packed earth, with a scattering of LARGE chunky angular stones in warm grey, rust-brown and cream (some stones are as big as one eighth of the picture width, half buried, with a bright lit top-left face and a dark bottom-right face), plus patches of small gravel, two or three thin dark cracks, and a few short tufts of dry golden bunch-grass. Very coarse chunky pixels, each visible pixel large, 16-bit SNES era detailed pixel art in the style of a classic JRPG overworld, rich dithered shading in many tones, strong contrast between lit and shaded sides, soft light from the top left, warm palette. No horizon, no tall objects, no text, no border, no vignette; the picture is only flat ground filling the frame edge to edge.",
-  "model": "gpt-image-2",
-  "host": "api.openai.com",
-  "loras": null,
-  "workflow": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
-  "raw_sha256": "c10d1c6aef0d2338263675ffb8956f6cc4b4b6c8059d7b2997c0e24ac878a0b0",
-  "gpu_index": null,
-  "reference_images": "none: text prompt only; no image of any kind was sent"
+  "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
+  "seed": 91004,
+  "prompt": "pixel art, seamless dusty high desert ground texture, top-down view from directly above, flat packed tan earth with fine grit and many tiny small pebbles, muted warm ochre and light brown, very low contrast, quiet and even, flat lighting, 16-bit game ground tile, fills the whole image",
+  "model": "sd_xl_base_1.0.safetensors",
+  "host": "local ComfyUI (GPU1)",
+  "loras": [
+   {
+    "name": "bbact1style_v2.safetensors",
+    "weight": 0.35
+   },
+   {
+    "name": "pixel-art-xl.safetensors",
+    "weight": 1.1
+   }
+  ],
+  "workflow": "two SDXL renders -> box downsample -> offset-blend seam -> ground-mix (rocky at 45% contrast + the quiet render speckle) -> mean colour matched to the reviewed tile -> palette lock",
+  "raw_sha256": "ad68bd02c50cd6734770b440035872d02fab1c8e5092433f400bd3599f1a06e8",
+  "gpu_index": 1,
+  "reference_images": "none: text prompt only; no image of any kind was given to the model",
+  "also_from_raw_sha256": "6691b8f271d8ee9a298fce679cec843c87ea554f2794da23847180d585f60432",
+  "also_from_prompt": "pixel art, seamless dusty high desert ground texture, top-down view from directly above, flat packed tan earth with fine grit and many tiny small pebbles, muted warm ochre and light brown, very low contrast, quiet and even, flat lighting, 16-bit game ground tile, fills the whole image"
  },
  {
   "key": "altiplano_salt_patch",
@@ -765,21 +783,30 @@
    400,
    240
   ],
-  "sha256": "0eeb62bf3cd913c438227a54f5757234b7727cdec675eac9718cd999c7a490a5",
+  "sha256": "5b9908666a212f17fa007114eaa4c1ade45afc0dde86645d290c018ce4e49671",
   "date": "2026-12-24",
   "status": "reference",
   "what": "ragged-edged salt-crust ground patch (400x240) cut from a seamless salt tile; laid under the ponds",
   "origin": "generated",
-  "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
-  "seed": "n/a (hosted model, not seedable)",
-  "prompt": "Pixel art game ground texture, top-down view from directly above, a SEAMLESS tileable square tile of a dried salt-flat crust on the high Andean plain: cream-white and pale grey-blue salt crust broken into irregular polygon plates with raised rough ridges between them, thin dark grey-blue cracks, tiny sparkling crystal flecks, a few faint tan dust patches and small pink-beige mineral stains. Very coarse chunky pixels, each visible pixel large, 16-bit SNES era detailed pixel art in the style of a classic JRPG overworld, rich dithered shading in many tones, soft light from the top left, strong enough contrast that the ridges read clearly. No horizon, no tall objects, no water, no text, no border, no vignette; only flat ground filling the frame edge to edge.",
-  "model": "gpt-image-2",
-  "host": "api.openai.com",
-  "loras": null,
-  "workflow": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
-  "raw_sha256": "e7b0648070fd34eb628069aed4bb689397dfce200fbc528453028695d048b5f0",
-  "gpu_index": null,
-  "reference_images": "none: text prompt only; no image of any kind was sent"
+  "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
+  "seed": 92101,
+  "prompt": "pixel art, seamless deeply cracked dry lake bed texture, top-down view from directly above, large irregular polygonal plates of pale cream dried clay, thin soft tan crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
+  "model": "sd_xl_base_1.0.safetensors",
+  "host": "local ComfyUI (GPU1)",
+  "loras": [
+   {
+    "name": "bbact1style_v2.safetensors",
+    "weight": 0.3
+   },
+   {
+    "name": "pixel-art-xl.safetensors",
+    "weight": 1.1
+   }
+  ],
+  "workflow": "SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled tile, pulled toward warm bone, mean colour matched to the reviewed patch",
+  "raw_sha256": "4c2c1ae156a9332d5a187877877a2dfb085fd0f9c0ebd2ccab93af84dbb613a7",
+  "gpu_index": 1,
+  "reference_images": "none: text prompt only; no image of any kind was given to the model"
  },
  {
   "key": "altiplano_backdrop",
