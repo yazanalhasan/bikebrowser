@@ -6,6 +6,10 @@
  * (0/1)" — straight onto the screen.
  */
 
+import { MILESTONE_MAP } from '../data/milestones.js';
+import QUESTS from '../data/quests.js';
+import { itemName } from '../data/items.js';
+
 /**
  * @param {{ type: string, target?: string, current?: number, required?: number }} condition
  * @returns {string} something a seven-year-old can act on
@@ -20,13 +24,14 @@ export function describeCondition(condition) {
 
   switch (condition.type) {
     case 'mine': return `Mine some ${thing}${count}`;
-    case 'quest': return `Finish "${thing}"${count}`;
-    case 'item': return `Find ${thing}${count}`;
-    case 'craft': return `Craft ${thing}${count}`;
+    case 'quest': return `Finish "${QUESTS[condition.target]?.title || thing}"${count}`;
+    case 'item':
+    case 'collect': return `Find ${itemName(condition.target)}${count}`;
+    case 'craft': return `Craft ${itemName(condition.target)}${count}`;
     case 'visit': return `Visit ${thing}${count}`;
     case 'refine': return `Refine ${thing}${count}`;
     case 'bio': return `Collect ${thing}${count}`;
-    case 'milestone': return `Reach "${thing}" first${count}`;
+    case 'milestone': return `Reach "${MILESTONE_MAP[condition.target]?.name || thing}" first${count}`;
     case 'discover_region': return `Explore ${thing}${count}`;
     default: return `${thing || condition.type}${count}`;
   }

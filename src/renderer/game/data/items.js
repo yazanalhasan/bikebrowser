@@ -1,3 +1,5 @@
+import { SHOP_MAP } from './shop.js';
+
 /**
  * Item definitions for the bike adventure game.
  *
@@ -527,7 +529,8 @@ const ITEMS = {
  * @param {{ icon?: boolean }} [options] prefix the item's icon
  */
 export function itemName(itemId, options = {}) {
-  const item = ITEMS[itemId];
+  // Some things are only sold: they are in the shop's list and not above.
+  const item = ITEMS[itemId] || SHOP_MAP[itemId];
   const name = item?.name || String(itemId || '').replace(/_/g, ' ');
   return options.icon && item?.icon ? `${item.icon} ${name}` : name;
 }
