@@ -5,9 +5,10 @@ bicycle has a scene so far; the data for all eight builds is written.
 
 | Piece | File |
 |---|---|
-| Content: steps, tools, failures, concept, unlock, notebook card | `src/renderer/game/data/repairRigs.js` |
+| Content: goal, steps, hints, tools, concept, unlock, notebook card | `src/renderer/game/data/repairRigs.js` |
 | Step rules (pure, no Phaser, no save) | `src/renderer/game/systems/repairRigEngine.js` |
 | The shared scene | `src/renderer/game/scenes/RepairRigScene.js` |
+| Fact-checked child text and its sources | `docs/demo-rigs/TEXT.md`, `PROCEDURES.md` |
 | Every position | `public/layouts/repair-rig.layout.json` |
 | A build's scene | `src/renderer/game/scenes/BicycleDemoScene.js` |
 | Tests | `tests/repair-rigs.test.mjs`, `tests/e2e/repair-rigs.smoke.spec.js` |
@@ -32,13 +33,14 @@ The content is already in `REPAIR_BUILDS`. For `ebike`:
 4. `RepairRigScene.leaveScene()` returns to the garage. A build entered
    from its region needs to override it.
 
-No layout or engine change is needed for three rigs of up to 10 steps.
+No layout or engine change is needed for three rigs of up to 12 steps.
 
 ## Change or add a rig
 
-Edit `repairRigs.js`. The order of `steps` is the right order. Each step
-has an `action`: `tap`, `drag` (onto the bench) or `hold`. A `failures`
-entry gives a special hint when `attempt` is tried before `needs`.
+Change the words in `docs/demo-rigs/TEXT.md` first, then `repairRigs.js`;
+the unit test fails when they differ. The order of `steps` is the right order. Each step
+has an `action`: `tap`, `drag` (onto the bench) or `hold`. A step tried early
+shows the hint of the first missing step.
 `placeholder` picks the stand-in drawing (`_drawPlaceholder`).
 `node --test tests/repair-rigs.test.mjs` checks the shape of every rig.
 
@@ -67,6 +69,5 @@ The other builds are locked until the game records them:
 
 - Art: every rig picture is a shape drawn in code. No image files.
 - Progress is not saved; a station starts fresh each time it is opened.
-- The procedures have not been checked against a service manual or a
-  manufacturer datasheet (the spec asks for this where they are used
-  precisely).
+- Some steps are only partly checked or unverified. The status of each rig
+  is in `docs/demo-rigs/PROCEDURES.md`.

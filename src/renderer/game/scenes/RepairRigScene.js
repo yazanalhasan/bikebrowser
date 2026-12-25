@@ -57,6 +57,7 @@ const COL = {
   artDim: 0x9c8663,
   go: 0x2f855a,
   locked: 0x4a4038,
+  grownUp: 0xc0392b,
 };
 
 const TEXT = { dark: '#2b2118', light: '#fdf6e3', dim: '#d8c6a0', warn: '#fde68a' };
@@ -343,7 +344,7 @@ export default class RepairRigScene extends Phaser.Scene {
 
     this._centred(L.title, rig.title, TEXT.light, { fontStyle: 'bold' });
     this._centred(L.subtitle, `Tools: ${rig.tools.join(', ')}`, TEXT.dim);
-    this._centred(L.grownup, rig.grownUp || '', TEXT.warn);
+    this._centred(L.grownup, rig.note, TEXT.warn);
 
     this._bench = new Phaser.Geom.Rectangle(L.bench.x, L.bench.y, L.bench.w, L.bench.h);
     // The bench top is painted wood and concrete from the garage.
@@ -370,39 +371,51 @@ export default class RepairRigScene extends Phaser.Scene {
       `Jamilla's notebook. ${rig.card.animal}: ${rig.card.title}. ${rig.card.text}`,
       card.size, TEXT.dark, { wordWrap: { width: card.w - 16 } },
     );
+    for (let size = card.size - 1; this._cardText.height > card.h - 8 && size >= 9; size -= 1) {
+      this._cardText.setFontSize(`${size}px`);
+    }
 
     this._button(L.stations_btn, 'All stations', () => this._show({}), COL.panelEdge);
     this._buildTiles(rig);
     this._refresh();
-    this._say(this.run.done.length ? 'Carry on where you were.' : 'Put the steps in the right order. What comes first?');
+    this._say(this.run.done.length ? 'Carry on where you were.' : `Goal: ${rig.goal} What comes first?`);
   }
 
   _buildTiles(rig) {
     const tray = this.layout.tray;
     const order = tileOrder(rig);
-    const rows = Math.ceil(order.length / tray.cols);
-    const w = (tray.w - tray.gap * (tray.cols - 1)) / tray.cols;
+    const cols = order.length > 8 ? tray.colsLong : tray.cols;
+    const rows = Math.ceil(order.length / cols);
+    const w = (tray.w - tray.gap * (cols - 1)) / cols;
     const h = (tray.h - tray.gap * (rows - 1)) / rows;
 
     order.forEach((step, i) => {
-      const x = tray.x + (i % tray.cols) * (w + tray.gap) + w / 2;
-      const y = tray.y + Math.floor(i / tray.cols) * (h + tray.gap) + h / 2;
-      const bg = this.add.rectangle(0, 0, w, h, COL.tile).setStrokeStyle(2, COL.tileEdge);
+      const x = tray.x + (i % cols) * (w + tray.gap) + w / 2;
+      const y = tray.y + Math.floor(i / cols) * (h + tray.gap) + h / 2;
+      // A step a grown-up does keeps a red edge, done or not.
+      const grownUp = /grown-up/i.test(step.label);
+      const bg = this.add.rectangle(0, 0, w, h, COL.tile)
+        .setStrokeStyle(grownUp ? 4 : 2, grownUp ? COL.grownUp : COL.tileEdge);
       const bar = this.add.rectangle(-w / 2 + 3, h / 2 - 5, w - 6, 5, COL.go).setOrigin(0, 0.5);
       bar.scaleX = 0;
       const label = this._text(0, -5, step.label, tray.size, TEXT.dark, {
         align: 'center', fontStyle: 'bold', wordWrap: { width: w - 10 },
       }).setOrigin(0.5);
       const how = this._text(0, h / 2 - 12, ACTION_WORDS[step.action], 12, '#7a5c36').setOrigin(0.5);
-      // A long step keeps inside its tile: shrink, then drop the gesture word.
+      // The words sit above the gesture word. A long step shrinks to fit,
+      // and drops the gesture word only if it still cannot.
+      how.setY(h / 2 - how.height / 2 - 5);
+      const room = () => h - how.height - 10;
       let size = tray.size;
-      while (label.height > h - 16 && size > 11) {
+      while (label.height > room() && size > 10) {
         size -= 1;
         label.setFontSize(`${size}px`);
       }
-      if (label.height > h - 18) {
+      if (label.height > room()) {
         how.setVisible(false);
         label.setY(0);
+      } else {
+        label.setY(-(how.height + 4) / 2);
       }
 
       const tile = this.add.container(x, y, [bg, bar, label, how]).setSize(w, h).setDepth(2);
@@ -510,10 +523,19 @@ export default class RepairRigScene extends Phaser.Scene {
       this.input.setDraggable(entry.tile, false);
     }
     const lines = done.map((id, i) => `${i + 1}. ${this.rig.steps.find((s) => s.id === id).label}`);
-    this._doneText.setText([
+    // The newest steps, as many as the bench has room for.
+    const list = this.layout.bench_list;
+    const room = this._bench.bottom - list.y - 4;
+    let from = Math.max(0, lines.length - list.lines);
+    const write = () => this._doneText.setText([
       `On the bench: ${done.length} of ${this.rig.steps.length}`,
-      ...lines.slice(-this.layout.bench_list.lines),
+      ...lines.slice(from),
     ].join('\n'));
+    write();
+    while (this._doneText.height > room && from < lines.length) {
+      from += 1;
+      write();
+    }
     if (this.run.complete && !this._panel) this._showComplete();
   }
 

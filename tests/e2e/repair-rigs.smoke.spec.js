@@ -176,14 +176,16 @@ test.describe('Bike Practice Corner', () => {
     await openScene(page, { rigId: 'flat_tire' });
     const saved = () => page.evaluate(() => localStorage.getItem('bikebrowser_game_save'));
     const before = await saved();
-    const [first, , , clean, patch] = rigs[0].steps;
+    const [first, second] = rigs[0].steps;
+    const last = rigs[0].steps.at(-1);
+    const hold = rigs[0].steps.find((s) => s.action === 'hold');
     await mouseStep(page, first);
     await doneCount(page, 1);
-    await mouseStep(page, patch);
-    await expect.poll(async () => (await read(page)).hint).toContain('Clean and roughen');
+    await mouseStep(page, last);
+    await expect.poll(async () => (await read(page)).hint).toBe(second.hint);
     expect((await read(page)).done).toBe(1);
     // A hold let go early does nothing but say so.
-    const at = await tileAt(page, clean.id);
+    const at = await tileAt(page, hold.id);
     await page.mouse.click(at.x, at.y);
     await expect.poll(async () => (await read(page)).hint).toContain('Keep holding');
     await shot(page, 'desktop-3-hint');

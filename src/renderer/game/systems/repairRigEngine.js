@@ -32,15 +32,9 @@ export function attemptStep(rig, run, stepId) {
   const expected = nextStep(rig, run);
   if (!expected) return same;
 
+  // A step tried early is answered with the hint of the first missing step.
   if (expected.id !== stepId) {
-    const failure = (rig.failures || []).find(
-      (f) => f.attempt === stepId && !run.done.includes(f.needs),
-    );
-    return {
-      ...same,
-      run: { ...run, mistakes: run.mistakes + 1 },
-      hint: failure ? failure.message : `Not yet. ${expected.hint}`,
-    };
+    return { ...same, run: { ...run, mistakes: run.mistakes + 1 }, hint: expected.hint };
   }
 
   const done = [...run.done, stepId];
