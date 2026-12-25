@@ -8,11 +8,11 @@
 
 export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
   steering: {
-    question: 'Lean the front fork back more. What happens to turning?',
+    question: 'Zuzu (thinking): I lean the fork back more. What happens?',
     predictions: {
-      turns_quicker: 'It turns quicker',
-      turns_slower: 'It turns slower',
-      turns_same: 'It turns the same',
+      turns_quicker: 'It holds straight better and turns faster',
+      turns_slower: 'It holds straight better, but turns slower',
+      turns_same: 'Nothing changes',
     },
     // Display order, so the right sentence is not always first.
     nameOrder: ['no_change', 'stable_slower', 'stable_quicker'],

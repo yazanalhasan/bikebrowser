@@ -62,3 +62,13 @@ test('the three setup lines from the script come first', () => {
   ]);
   assert.match(scene, /data\?\.message \?\? T\.intro/);
 });
+
+test('the guess uses the words in the script', () => {
+  const { question, predictions } = MOTORCYCLE_SYSTEM_TEXT.steering;
+  assert.equal(question, 'Zuzu (thinking): I lean the fork back more. What happens?');
+  assert.deepEqual({ ...predictions }, {
+    turns_slower: 'It holds straight better, but turns slower',
+    turns_quicker: 'It holds straight better and turns faster',
+    turns_same: 'Nothing changes',
+  });
+});
