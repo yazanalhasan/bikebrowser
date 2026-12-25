@@ -36,7 +36,7 @@ test('cooling: lines one at a time, a wrong guess, three tests, name, camel', ()
   assert.equal(car.isCarQuestDone(game.session.state, 'cooling'), true);
   assert.deepEqual(game.heard.slice(-3), ['car.q1.parallel', 'car.q1.hump', 'car.q1.close']);
   assert.ok(game.view().done);
-  assert.deepEqual(game.view().sliders.map((s) => s.key), ['cooling', 'camel']);
+  assert.deepEqual(game.view().sliders.map((s) => s.key), ['camel']);
 });
 
 test('coming back: the short line, then carry on where it stopped', () => {
@@ -195,6 +195,7 @@ test('"failure point" and "starting point" are explained under the line that say
     }
   }
   assert.equal(seen, 12);
+  assert.match(text.CAMEL_TEXT.explain, /^Starting point means: /);
   const game = play(scene('cooling'));
   assert.match(game.view().text, /What's the failure point\?$/, 'the written line is unchanged');
   assert.equal(game.view().explain, 'Failure point means: what goes wrong first.');
@@ -244,6 +245,19 @@ test('braking shows the weight moving forward; a rough ride shakes the car', () 
   const soft = ride.view().art.shake;
   ride.slide('suspension', 100);
   assert.ok(ride.view().art.shake > soft && ride.view().art.shake > 0.5);
+});
+
+test('cooling: one task at a time, the camel comes when the engine is finished', () => {
+  const game = play(scene('cooling'));
+  game.choose('false').drain();
+  assert.equal(game.view().camel, null);
+  assert.deepEqual(game.view().sliders.map((s) => s.key), ['cooling']);
+  game.slide('cooling', 58).test().drain();
+  assert.equal(game.view().camel, null, 'not while the engine still needs a name');
+  game.choose('right');
+  assert.ok(game.view().camel, 'she talks about the camel with it on screen');
+  game.drain();
+  assert.deepEqual(game.view().sliders.map((s) => s.key), ['camel']);
 });
 
 test('the preview goes through every scene in the written order', () => {

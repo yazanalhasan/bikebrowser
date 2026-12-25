@@ -1,4 +1,4 @@
-/** Quest 1, too hot or too cold. Jamilla's camel slider sits in the same scene. */
+/** Quest 1, too hot or too cold. Jamilla's camel slider follows in the same scene. */
 import { questDef } from './flow.js';
 import { readCooling, readCamel } from '../carModel.js';
 import { CAR_QUEST_TEXT, COOLING_TEXT as T, CAMEL_TEXT, CAR_UI } from '../../data/carText.js';
@@ -36,11 +36,12 @@ export default questDef({
   },
   art: ({ ui, hidden }) => ({ kind: 'cooling', steam: !hidden && readCooling(ui.values.cooling).status === 'too_hot' }),
   extra({ ui, phase }) {
-    if (phase !== 'test' && phase !== 'done') return {};
+    // one task at a time: the camel comes when the engine is finished
+    if (phase !== 'done') return {};
     const { reserve, status } = readCamel(ui.values.camel);
     return {
       camel: { reserve: reserve / 100, status: CAMEL_TEXT.status[status], tone: TONE[status] },
-      sliders: phase === 'done' ? ['cooling', 'camel'] : ['camel'],
+      sliders: ['camel'],
     };
   },
 });

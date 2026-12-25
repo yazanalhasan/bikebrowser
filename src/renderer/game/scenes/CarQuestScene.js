@@ -195,7 +195,7 @@ export default class CarQuestScene extends Phaser.Scene {
     this._speaker = this._label('speaker', { fontSize: '12px', fontStyle: 'bold', color: C.warn });
     this._line = this._label('line', { fontSize: '16px' });
     this._explain = this._label('explain', { fontSize: '13px', color: C.dim });
-    this._camelTexts = ['camelLine', 'camelTitle', 'camelStatus', 'camelFact']
+    this._camelTexts = ['camelLine', 'camelTitle', 'camelStatus', 'camelFact', 'camelExplain']
       .map((name) => this._label(name, { fontSize: name === 'camelFact' ? '12px' : '13px', color: name === 'camelStatus' ? C.cream : C.dim }));
     this._tools = [0, 1, 2, 3, 4].map((i) => ({
       bg: this._rect(L[`tool${i}`], C.chip, C.chipEdge),
@@ -278,7 +278,7 @@ export default class CarQuestScene extends Phaser.Scene {
     this._sliders.forEach((slider, i) => this._drawSlider(slider, data[i]));
 
     this._camelBox.setVisible(Boolean(v.camel));
-    const camelText = v.camel ? [CAMEL_TEXT.line, CAMEL_TEXT.reserveTitle, v.camel.status, CAMEL_TEXT.fact] : [];
+    const camelText = v.camel ? [CAMEL_TEXT.line, CAMEL_TEXT.reserveTitle, v.camel.status, CAMEL_TEXT.fact, CAMEL_TEXT.explain] : [];
     this._camelTexts.forEach((label, i) => this._say(label, camelText[i] || ''));
 
     this._tools.forEach((tool, i) => {

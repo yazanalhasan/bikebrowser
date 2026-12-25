@@ -207,6 +207,7 @@ export const COOLING_TEXT = Object.freeze({
 
 export const CAMEL_TEXT = Object.freeze({
   line: "Jamilla: What's the starting point? How long until the camel drinks?",
+  explain: START,
   sliderLow: 'drink soon',
   sliderHigh: 'drink late',
   reserveTitle: 'Camel reserve',
