@@ -9579,7 +9579,7 @@
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9596,16 +9596,16 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
-      "sha256": "a2b28d5a5470952fde203bc819d3d63cf981ee7f6b037f46b347afb9d2b5adcf",
+      "sha256": "3568792e50ebf399361e50ea7afa1b643768eccf1e8495b482dc7e1765f2296b",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero hub motor, pixel-doubled: charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero hub motor, pixel-doubled with a 1 px outline: charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit"
       },
       "provenance": {
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9622,16 +9622,16 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
-      "sha256": "50605b50d9f42b87d822941d92f4019a82b3588793520aecc4e264d9d207894a",
+      "sha256": "b0fc52c997e26677d8307af5e2fa136cc7b013521366a91821c1851d842a9666",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero battery, pixel-doubled: rigid blue enclosure parallel to the down tube, dark rail, two straps, LED, connector end"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero battery doubled with Scale2x (1 px outline): rigid blue enclosure parallel to the down tube, dark rail, two straps, LED, connector end"
       },
       "provenance": {
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9648,16 +9648,16 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
-      "sha256": "021f05c353ce579b5501e824214e701dcd0f08e8dff3c877716effe28f766d80",
+      "sha256": "cde31d1c9e022344c7903badc36a8414054e39787718e5ce01cf50ec1be2fddd",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero controller, pixel-doubled: compact pale box with two mounting tabs, vent grooves, LED and cable tail"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero controller, pixel-doubled with a 1 px outline: compact pale box with two mounting tabs, vent grooves, LED and cable tail"
       },
       "provenance": {
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9725,16 +9725,16 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
-      "sha256": "9f129a248a245d5515484cd312412d5bd6a73a2e99c9536550e45ab03543993c",
+      "sha256": "f703aae2724fea4f34070fecc4f40a425e5b9e1a1543c47e209c8dd0981f5caf",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero display, pixel-doubled: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero display, pixel-doubled with a 1 px outline: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable"
       },
       "provenance": {
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9751,16 +9751,16 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
-      "sha256": "a9183cb92d33e0dc7749b0f15521ef0e93e158738667348b5e8363946cbd56bd",
+      "sha256": "37a2194cb4df88da488dff1532d37239be6b9aeb3e895b9a68826de486013e14",
       "qa": {
         "score": 4,
-        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled"
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled with a 1 px outline"
       },
       "provenance": {
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9786,7 +9786,7 @@
         "tool": "Pillow (scripts/art/author_ebike_bench.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {
@@ -9812,7 +9812,7 @@
         "tool": "Pillow (scripts/art/author_ebike_v6.py)",
         "seed": "deterministic",
         "date": "2026-12-24",
-        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+        "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
       }
     },
     {

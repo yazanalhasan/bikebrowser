@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Round 6: every e-bike part is authored ONCE (Pillow/numpy, no SDXL) and the same pixels are used twice:
     * 1x, composited onto the Act 1 Zuzu bike sprite -> ebike_complete_side
-    * 2x nearest-neighbour as the standalone prop  -> ebike_battery_pack / controller / display / motor_hub
+    * 2x with a 1 px outline as the standalone prop  -> ebike_battery_pack / controller / display / motor_hub
 ebike_frame is the bare base bike. complete_side = frame + added parts ONLY, so wheels, tubes, saddle, fork, crank,
 bars, baseline and bounding box are identical by construction (a test asserts this pixel-for-pixel).
 
@@ -287,6 +287,43 @@ def drop_isolated_purple(im):
     return Image.fromarray(a, 'RGBA')
 
 
+def scale2x(im):
+    """EPX / Scale2x: doubles the sprite using only its own colours, with diagonals smoothed."""
+    a = np.pad(np.asarray(im), ((1, 1), (1, 1), (0, 0)))
+    p = a[1:-1, 1:-1]
+    up_, down, left, right = a[:-2, 1:-1], a[2:, 1:-1], a[1:-1, :-2], a[1:-1, 2:]
+
+    def eq(x, y):
+        return (x == y).all(axis=2)
+
+    out = np.repeat(np.repeat(p, 2, axis=0), 2, axis=1).copy()
+    for (row, col, v, h, ov, oh) in ((0, 0, up_, left, down, right), (0, 1, up_, right, down, left),
+                                     (1, 0, down, left, up_, right), (1, 1, down, right, up_, left)):
+        take = eq(v, h) & ~eq(v, oh) & ~eq(h, ov)
+        out[row::2, col::2][take] = v[take]
+    return Image.fromarray(out, 'RGBA')
+
+
+def thin_outline(im):
+    """Doubling makes the outline 2 px; Act 1 uses 1. Outline pixels with no transparent neighbour take the
+    colour of an adjacent body pixel. The silhouette does not change."""
+    a = np.asarray(im).copy()
+    solid = a[..., 3] > 0
+    line = solid & (a[..., :3] == OUTLINE).all(axis=2)
+    pad = np.pad(solid, 1)
+    edge = solid & ~(pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:])
+    body = solid & ~line
+    h, w = solid.shape
+    src = a.copy()
+    for y, x in zip(*np.where(line & ~edge)):
+        for dy, dx in ((1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+            yy, xx = y + dy, x + dx
+            if 0 <= yy < h and 0 <= xx < w and body[yy, xx]:
+                a[y, x] = src[yy, xx]
+                break
+    return Image.fromarray(a, 'RGBA')
+
+
 def build(out):
     os.makedirs(out, exist_ok=True)
     base = drop_isolated_purple(Image.open(BASE).convert('RGBA'))
@@ -305,11 +342,12 @@ def build(out):
     paste(hero, parts['display'], 85, 6)
     hero.save(os.path.join(out, 'ebike_complete_side.png'))
     base.save(os.path.join(out, 'ebike_frame.png'))
-    # ---- standalone props: the same pixels, nearest 2x
-    def up(im, k=2):
+    # ---- standalone props: the same pixels doubled, outline kept 1 px wide (battery: diagonals also smoothed)
+    def up(im, smooth=False):
         im = im.crop(im.getbbox())
-        return im.resize((im.width * k, im.height * k), Image.NEAREST)
-    up(parts['battery']).save(os.path.join(out, 'ebike_battery_pack.png'))
+        big = scale2x(im) if smooth else im.resize((im.width * 2, im.height * 2), Image.NEAREST)
+        return thin_outline(big)
+    up(parts['battery'], smooth=True).save(os.path.join(out, 'ebike_battery_pack.png'))
     up(parts['controller']).save(os.path.join(out, 'ebike_controller.png'))
     up(parts['display']).save(os.path.join(out, 'ebike_display.png'))
     up(parts['hub']).save(os.path.join(out, 'ebike_motor_hub.png'))

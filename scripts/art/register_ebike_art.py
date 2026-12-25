@@ -49,11 +49,11 @@ DEVIATIONS = {
     'ebike_workbench_overlay': 'round 6b: EMPTY bench (no vehicle parts on the top or shelf): bare planked top, open shelf, drawers kept from round 5, bike-stand clamp under the frame position, one spanner, one multimeter; no pegboard rack',
     'ebike_frame': 'round 6: the Act 1 Zuzu bike sprite (128x112, same wheels, baseline and size as Act 1) with isolated purple noise removed and the rim halo cleaned; it is the base of ebike_complete_side',
     'ebike_complete_side': 'round 6: ebike_frame + the authored parts composited 1:1 (hub-motor drum, battery enclosure on the down tube, controller on the seat tube, handlebar display, three cables); nothing else differs from ebike_frame (asserted pixel-for-pixel by the test)',
-    'ebike_battery_pack': 'round 6: the hero battery, pixel-doubled: rigid blue enclosure parallel to the down tube, dark rail, two straps, LED, connector end',
-    'ebike_motor_hub': 'round 6: the hero hub motor, pixel-doubled: charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit',
-    'ebike_controller': 'round 6: the hero controller, pixel-doubled: compact pale box with two mounting tabs, vent grooves, LED and cable tail',
-    'ebike_display': 'round 6: the hero display, pixel-doubled: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable',
-    'ebike_wiring_loom': 'round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled',
+    'ebike_battery_pack': 'round 6: the hero battery doubled with Scale2x (1 px outline): rigid blue enclosure parallel to the down tube, dark rail, two straps, LED, connector end',
+    'ebike_motor_hub': 'round 6: the hero hub motor, pixel-doubled with a 1 px outline: charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit',
+    'ebike_controller': 'round 6: the hero controller, pixel-doubled with a 1 px outline: compact pale box with two mounting tabs, vent grooves, LED and cable tail',
+    'ebike_display': 'round 6: the hero display, pixel-doubled with a 1 px outline: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable',
+    'ebike_wiring_loom': 'round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled with a 1 px outline',
 }
 
 
@@ -106,7 +106,7 @@ def main():
                 'origin': 'authored', 'source': ('scripts/art/author_ebike_bench.py' if key == 'ebike_workbench_overlay' else ('scripts/art/author_ebike_v6.py' if key in V6 else 'scripts/art/author_ebike.py')) + ' (Pillow, deterministic, no model)',
                 'seed': None, 'prompt': None, 'model': None, 'loras': None, 'workflow': None,
                 'gpu_index': None,
-                'post': ('authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean' if key in V6 else 'shapes painted with per-part 1-px outline and top-left light/bottom-right shade'),
+                'post': ('authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean' if key in V6 else 'shapes painted with per-part 1-px outline and top-left light/bottom-right shade'),
             })
             if key == 'ebike_complete_side':
                 row['composites'] = {'ebike_frame': sha(os.path.join(OUT, 'ebike_frame.png'))}
@@ -178,7 +178,7 @@ def main():
         lines += ['', 'With the spoke gaps counted as transparency (what the Act 1 tools see on a bike): ' + gj['raw_note'], '']
     lines += ['## Authored (round 6)', '',
               'Seven sprites are authored in Pillow by `scripts/art/author_ebike_v6.py`, the six `icon_*` by `scripts/art/author_ebike.py`. '
-              'Each part is drawn ONCE; the hero uses it at 1x and the standalone prop is the same pixels nearest-doubled, so standalone and installed parts cannot disagree. '
+              'Each part is drawn ONCE; the hero uses it at 1x and the standalone prop is the same pixels doubled with a 1 px outline (the battery with Scale2x, which also smooths its diagonals), so standalone and installed parts cannot disagree. '
               '`ebike_frame` is the Act 1 Zuzu bike (same wheel diameter and ground baseline as Act 1); `ebike_complete_side` is that exact sprite plus the added parts only. '
               'No SDXL pass: round 5 used whole-object generation and ChatGPT review found the standalone parts and the hero parts were different designs and both bikes ~25% larger than Act 1.', '',
               '## ChatGPT image-edit trial (not shipped)', '',
