@@ -68,7 +68,7 @@ test('balancer: a middle weight shakes least, and weight only goes up', () => {
 });
 
 test('balancer: both ends and the best middle have to be tried before naming', () => {
-  let s = recordPrediction({}, 'balancer', 'shakes_less').state;
+  let s = recordPrediction({}, 'balancer', 'engine_lighter').state;
   for (const v of [1, 9]) s = recordTest(s, 'balancer', v).state;
   assert.deepEqual(systemProgress(s, 'balancer').missing, ['middle']);
   assert.equal(recordName(s, 'balancer', 'calm_but_heavy').reason, 'test_first');

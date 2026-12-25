@@ -129,7 +129,7 @@ export const MOTORCYCLE_SYSTEMS = Object.freeze([
     kind: 'slider',
     run: balancerResult,
     needs: ['shaky', 'middle', 'heavy'],
-    predictions: ['shakes_less', 'shakes_more', 'shakes_same'],
+    predictions: ['big_shakes_again', 'bigger_smoother', 'engine_lighter'],
     names: ['calm_but_heavy', 'calm_and_light', 'bigger_smoother'],
     answer: 'calm_but_heavy',
   },

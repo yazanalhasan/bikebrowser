@@ -37,11 +37,11 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
     },
   },
   balancer: {
-    question: 'Add heavier balance weights. What happens to the shaking?',
+    question: 'Zuzu (thinking): What if I use the biggest weight I can find?',
     predictions: {
-      shakes_less: 'It shakes less',
-      shakes_more: 'It shakes more',
-      shakes_same: 'It shakes the same',
+      big_shakes_again: 'Too big can shake again, and the engine gets heavy',
+      bigger_smoother: 'Bigger is always smoother',
+      engine_lighter: 'The engine gets lighter',
     },
     nameOrder: ['calm_and_light', 'calm_but_heavy', 'bigger_smoother'],
     names: {
@@ -162,4 +162,38 @@ export const MOTO_CLUTCH_TEXT = Object.freeze({
     'Zuzu: Slow hand, then go. Got it.',
   ],
   again: 'Zuzu: I can feel the spot now.',
+});
+
+/** Lines from docs/motorcycle/DIALOGUE.md section 5. */
+export const MOTO_BALANCER_TEXT = Object.freeze({
+  title: 'Engine balance bench',
+  intro: [
+    'Zuzu: My hands are buzzing. The mirror is a blur.',
+    'Jamilla: Parts inside move back and forth very fast. That shakes.',
+    'Jamilla: A spinning weight can push back against the shake.',
+  ],
+  replies: {
+    big_shakes_again: 'Jamilla: Good thinking. Now find the weight that fits.',
+    bigger_smoother: 'Jamilla: A push back must be the right size. Try the biggest one.',
+    engine_lighter: 'Jamilla: You are adding metal. Watch the weight meter.',
+  },
+  hint: 'Notebook: Go up slowly. Stop where the shake is smallest.',
+  testStep: 'Change the weight. Try light, middle and heavy.',
+  nameStep: 'You tried the weights. Now say what you found.',
+  doneStep: 'You found the balance trade.',
+  testButton: 'Run engine',
+  sliderLow: 'Light weight',
+  sliderHigh: 'Heavy weight',
+  meters: ['Shake', 'Engine weight'],
+  tried: { shaky: 'Light', middle: 'Middle', heavy: 'Heavy' },
+  outcome: {
+    shaky: 'Zuzu: Still buzzing. My teeth are buzzing!',
+    middle: 'Zuzu: Smooth. I can see the mirror.',
+    heavy: "Zuzu: It's shaking again, and it's heavy. Too much.",
+  },
+  done: [
+    'Notebook: This is balancing. It cuts the shake, but it adds weight.',
+    'Jamilla: Some shake is left. That is normal for an engine.',
+  ],
+  again: "Zuzu: Smooth costs weight. I'll take a little of both.",
 });
