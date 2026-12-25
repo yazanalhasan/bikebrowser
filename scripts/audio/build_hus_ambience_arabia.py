@@ -24,12 +24,12 @@ def peak1(y):
 
 def coast(rng):
     bed = s.Bed(SECONDS)
-    bed.add(h.surf(bed, rng, 0.16, waves=7))
+    bed.add(h.surf(bed, rng, 0.08, waves=7))
     bed.add(0.05 * bed.band(rng, 150, 800) * bed.swell(rng, 0.4))               # sea breeze
     bed.add(0.025 * bed.band(rng, 2200, 5500) * bed.swell(rng, 0.8, (4, 6, 9)))  # palm leaves
-    bed.place(peak1(h.grunt(rng, 72, 1.5)), 8.0, 0.15)
-    bed.place(peak1(h.grunt(rng, 80, 1.3)), 24.5, 0.12)
-    bed.place(peak1(h.nicker(rng, 1.0, 1.0, 0.8)), 16.0, 0.1)
+    bed.place(peak1(h.grunt(rng, 72, 1.5)), 8.0, 0.4)
+    bed.place(peak1(h.grunt(rng, 80, 1.3)), 24.5, 0.32)
+    bed.place(peak1(h.nicker(rng, 1.0, 1.0, 0.8)), 16.0, 0.4)
     h.insects(bed, rng, 3, 0.01, 4700)
     return bed.y
 
