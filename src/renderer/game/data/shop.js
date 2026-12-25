@@ -46,6 +46,7 @@ const SHOP_ITEMS = [
     icon: '🩹',
     cost: 10,
     type: 'consumable',
+    grants: 'patch_kit',
     requires: null,
   },
 ];
@@ -53,6 +54,18 @@ const SHOP_ITEMS = [
 export default SHOP_ITEMS;
 
 export const SHOP_MAP = Object.fromEntries(SHOP_ITEMS.map((i) => [i.id, i]));
+
+/**
+ * What buying `itemId` changes in the save, apart from the money. Something
+ * that gets used up goes in the toolbox; anything else is an upgrade.
+ * @returns {{ inventory: string[] } | { upgrades: string[] }}
+ */
+export function purchaseGrant(state, itemId) {
+  const grants = SHOP_MAP[itemId]?.grants;
+  return grants
+    ? { inventory: [...(state?.inventory || []), grants] }
+    : { upgrades: [...(state?.upgrades || []), itemId] };
+}
 
 /**
  * Get purchasable items based on current state.

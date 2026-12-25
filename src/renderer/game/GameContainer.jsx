@@ -26,7 +26,7 @@ import useGameAudio from './audio/useGameAudio.js';
 import { useLearningStore } from '../learning/learningStore.js';
 import { BAKED_TEXTURE_KEYS } from './systems/groundBake.js';
 import { getQuestBoard, getQuestRowGuidance, getNewlyUnlocked } from './data/questBoard.js';
-import { getShopItems } from './data/shop.js';
+import { getShopItems, purchaseGrant } from './data/shop.js';
 import { addItem, removeItem, hasItem } from './systems/inventorySystem.js';
 import { processEvent as processKnowledgeEvent } from './systems/knowledgeSystem.js';
 import { checkMilestones, applyRewards, getAvailableMilestones, getCompletedMilestones, getProgressionSummary } from './systems/milestoneEngine.js';
@@ -2148,7 +2148,7 @@ export default function GameContainer() {
             const updated = {
               ...s,
               zuzubucks: s.zuzubucks - cost,
-              upgrades: [...(s.upgrades || []), itemId],
+              ...purchaseGrant(s, itemId),
               journal: [...s.journal, `Purchased: ${itemId} for ${cost} Zuzubucks`],
             };
             game.registry.set('gameState', updated);

@@ -35,15 +35,17 @@ export function startInteraction(scene, config) {
 
   switch (type) {
     case 'inspect':
-    case 'dialogue':
+    case 'dialogue': {
       audioMgr?.playSfx('interaction_ping');
+      const heading = [icon, title].filter(Boolean).join(' ');
       scene.registry.set('dialogEvent', {
         speaker,
-        text: icon ? `${icon} ${title}\n\n${text}` : text,
+        text: heading ? `${heading}\n\n${text}` : text,
         choices,
         step,
       });
       break;
+    }
 
     case 'repair':
       audioMgr?.playSfx('toolbox_open');

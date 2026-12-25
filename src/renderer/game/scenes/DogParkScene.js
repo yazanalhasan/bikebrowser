@@ -250,7 +250,6 @@ export default class DogParkScene extends LocalSceneBase {
         startInteraction(this, {
           type: 'inspect',
           title: 'Lost collar',
-          icon: ART.dog_brown,
           text: 'The name on the tag is worn off. I will remember the collar and ask the neighbors. I am not starting a new job until I know whose dog it is.',
         });
       },

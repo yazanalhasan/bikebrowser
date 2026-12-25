@@ -20,6 +20,7 @@
 import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
 import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
+import { remapLegacyPosition } from '../data/neighborhoodLayout.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
 const CURRENT_VERSION = 8;
@@ -355,6 +356,12 @@ export function loadGame() {
       };
     }
 
+    // Only the outdoor map of saves older than version 3 could hold
+    // screen-sized coordinates. Anything newer is already in world pixels.
+    if (data.version < 3 && data.player?.scene === 'NeighborhoodScene') {
+      migrated = { ...migrated, player: { ...migrated.player, ...remapLegacyPosition(data.player) } };
+    }
+
     // Fill any fields that may be missing from older saves.
     const merged = {
       ...defaultSave(),
@@ -369,6 +376,12 @@ export function loadGame() {
     // rather than in a version migration because a save at ANY
     // version can be missing it.
     if (!merged.saveId) merged.saveId = newSaveId();
+
+    // The Dog Park fence used to use up the wrench. Every child starts with
+    // it and nothing else removes it, so a mended fence without one is that bug.
+    if (merged.solvedObstacles?.includes('broken_fence') && !merged.inventory?.includes('wrench')) {
+      merged.inventory = [...(merged.inventory || []), 'wrench'];
+    }
     setQuizSalt(merged.saveId);
 
     // Hydrate the discovery module from the merged save. Older saves without
