@@ -436,6 +436,9 @@ export default class ExplainerScene extends Phaser.Scene {
       this.holeMarker.setFillStyle(0xfacc15, 1).setStrokeStyle(4, 0xd97706);
       this._success(step.success);
     } else {
+      // Back to the tray: the part zones are above the patch, so one left on
+      // the wheel can never be picked up again.
+      this.patch.setPosition(this.layout.patch.x, this.layout.patch.y);
       this._wrong(step.hint);
     }
   }
