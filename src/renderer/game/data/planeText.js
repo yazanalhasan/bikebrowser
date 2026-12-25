@@ -109,3 +109,42 @@ export const PLANE_STALL_TEXT = Object.freeze({
   notebook: 'Stall: nose too high for the wing. Fix: lower the nose.',
   jamilla: "Yanking harder doesn't work on my buffalo either.",
 });
+
+const SIBSONGPANNA = ['Narrator', 'Sibsongpanna is warm, low and green. It is a long way south.'];
+
+export const PLANE_BALANCE_TEXT = Object.freeze({
+  title: 'The Tail-Heavy Plane',
+  intro: [
+    SIBSONGPANNA,
+    ['Narrator', 'Tea and bamboo are waiting to be loaded.'],
+    ['Zuzu', 'Just toss it all in the back. Faster that way.'],
+  ],
+  again: ['Zuzu', 'Cargo again. Where does it go?'],
+  story: { test: 'Put the cargo somewhere. Then try it!', done: 'You balanced the plane!' },
+  question: 'If all the cargo is at the back, will the plane fly straight?',
+  choices: { straight: 'Yes, weight is weight', tip_up: 'No, the nose will tip up', dive: 'No, the nose will dive' },
+  field: 'On the ground first',
+  dotLabel: 'Balance',
+  stallWarning: 'STALL!',
+  slider: { label: 'Cargo', marks: ['Far front', 'Front', 'Middle', 'Middle', 'Middle', 'Back', 'Far back'] },
+  action: 'Try it!',
+  busy: 'Rolling...',
+  idle: 'Watch the balance dot.',
+  lines: {
+    front: [['Zuzu', 'The nose weighs a ton. Get up!']],
+    back: [['Zuzu', "Nope nope nope. The tail's too heavy."]],
+    middle: [['Zuzu', "Smooth. Now we're talking."]],
+  },
+  checklist: { front: 'Load the front', back: 'Load the back', middle: 'Fly straight and level' },
+  name: [
+    ['Narrator', 'Where you put the weight decides how you fly. Keep the balance dot in the green zone.'],
+    ['Zuzu', 'Check the balance before you go. Fine. Worth it.'],
+  ],
+  feedback: {
+    tip_up: ['Zuzu', 'You saw it coming. Heavy tail, nose up.'],
+    straight: ['Narrator', 'The weight is the same. The spot changed. Spot matters.'],
+    dive: ['Narrator', 'That is what a heavy front does. A heavy back tips the nose up.'],
+  },
+  notebook: 'Balance point stays in the safe zone. Check on the ground.',
+  jamilla: 'Remember the camel back in Arabia? Too much load, or a load packed wrong, and it struggles. Your plane has limits too.',
+});

@@ -3,13 +3,14 @@ import Phaser from 'phaser';
 
 import PlaneRunwayScene from '../game/scenes/PlaneRunwayScene.js';
 import PlaneStallScene from '../game/scenes/PlaneStallScene.js';
+import PlaneBalanceScene from '../game/scenes/PlaneBalanceScene.js';
 import { PLANE_STORE_KEY, PREVIEW_STORE } from '../game/systems/planeStore.js';
 
 // Preview of the airplane quests on their own, before they are wired into
 // the game. Dev builds only, or a build made with VITE_PLANE_PREVIEW=true
 // (see App.jsx). It keeps its own preview save and never touches the player's.
 // ?quest=<id> picks the quest to start on; the runway is the default.
-const QUESTS = { runway: PlaneRunwayScene, stall: PlaneStallScene };
+const QUESTS = { runway: PlaneRunwayScene, stall: PlaneStallScene, balance: PlaneBalanceScene };
 
 export default function PlanePreviewPage() {
   const holder = useRef(null);

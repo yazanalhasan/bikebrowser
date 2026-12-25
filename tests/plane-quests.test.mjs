@@ -7,10 +7,11 @@ import { PLANE_QUEST_IDS } from '../src/renderer/game/systems/planeFlight.js';
 import { PLANE_SCENE_KEYS } from '../src/renderer/game/systems/planeQuest.js';
 import * as text from '../src/renderer/game/data/planeText.js';
 import stall from '../src/renderer/game/systems/planeStallQuest.js';
+import balance from '../src/renderer/game/systems/planeBalanceQuest.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-const QUESTS = [[stall, text.PLANE_STALL_TEXT]];
+const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT]];
 
 /** Intro read and a prediction made. */
 const ready = (quest, choice = quest.rightChoice) => quest.predict(quest.seeIntro({}), choice);
@@ -101,4 +102,16 @@ test('each built quest scene is on the preview only, and keeps off the save', ()
     assert.doesNotMatch(config, new RegExp(key));
     assert.doesNotMatch(read(`src/renderer/game/scenes/${key}.js`), /saveSystem|localStorage/);
   }
+});
+
+test('balance: only a middle load flies straight, and all three places are needed', () => {
+  let s = ready(balance);
+  assert.equal(run(balance, s, { position: 0 }).result.line, 'front');
+  s = run(balance, s, { position: 0 }).state;
+  s = run(balance, s, { position: 3 }).state;
+  assert.equal(balance.canName(s), false);
+  const back = run(balance, s, { position: 6 });
+  assert.equal(back.result.outcome, 'pitch_up');
+  s = balance.finish(back.state);
+  assert.equal(s.plane.quests.balance.predictedRight, true);
 });

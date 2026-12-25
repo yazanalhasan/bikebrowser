@@ -12,6 +12,7 @@ fs.mkdirSync(SHOT_DIR, { recursive: true });
 const SIZES = { desktop: [1280, 720], portrait: [390, 844], landscape: [844, 390] };
 const KEYS = {
   stall: 'PlaneStallScene',
+  balance: 'PlaneBalanceScene',
 };
 
 const sceneReady = (page, key) => page.waitForFunction((k) => {
@@ -80,8 +81,15 @@ const PLAYS = {
     expect(await said(page, key)).toContain('Lower the nose');
     await shot('3-recovered');
   },
+  balance: async (page, key, shot) => {
+    for (const position of [0, 6, 3]) {
+      await slide(page, key, 'position', position);
+      await fly(page, key);
+      await shot(`2-cargo-${position}`);
+    }
+  },
 };
-const PREDICT = { stall: 'stall' };
+const PREDICT = { stall: 'stall', balance: 'tip_up' };
 
 for (const [id, key] of Object.entries(KEYS)) {
   for (const [size, [width, height]] of Object.entries(SIZES)) {
