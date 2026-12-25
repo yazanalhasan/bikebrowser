@@ -27,7 +27,7 @@ export function describeCondition(condition) {
     case 'quest': return `Finish "${QUESTS[condition.target]?.title || thing}"${count}`;
     case 'item':
     case 'collect': return `Find ${itemName(condition.target)}${count}`;
-    case 'craft': return `Craft ${thing}${count}`;
+    case 'craft': return `Craft ${itemName(condition.target)}${count}`;
     case 'visit': return `Visit ${thing}${count}`;
     case 'refine': return `Refine ${thing}${count}`;
     case 'bio': return `Collect ${thing}${count}`;

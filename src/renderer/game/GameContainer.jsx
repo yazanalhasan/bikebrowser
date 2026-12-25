@@ -386,7 +386,7 @@ export default function GameContainer() {
   const [physicsHUD, setPhysicsHUD] = useState(null);
   const [showPhysicsHUD, setShowPhysicsHUD] = useState(false);
   const [physicsQuestion, setPhysicsQuestion] = useState(null);
-  const quizGuard = useTapGuard();
+  const quizGuard = useTapGuard(physicsQuestion);
 
   // Milestones panel
   const [showMilestones, setShowMilestones] = useState(false);
@@ -2414,8 +2414,9 @@ export default function GameContainer() {
               of a 390px-tall screen. A column layout keeps the answers
               and Skip pinned while the question itself scrolls. */}
           <div
-            key={physicsQuestion.question}
             ref={quizGuard.ref}
+            role="dialog"
+            aria-label="Physics Challenge"
             className="bg-white rounded-2xl shadow-2xl p-4 sm:p-5 max-w-sm mx-4
                        my-auto border-2 border-blue-300 flex flex-col"
             style={{ maxHeight: 'calc(100% - 0.5rem)' }}

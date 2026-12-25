@@ -11,6 +11,7 @@ import { describeCondition } from '../src/renderer/game/systems/milestoneText.js
 import MILESTONES, { MILESTONE_MAP } from '../src/renderer/game/data/milestones.js';
 import QUESTS from '../src/renderer/game/data/quests.js';
 import ITEMS from '../src/renderer/game/data/items.js';
+import { getJournalEntries } from '../src/renderer/game/ui/gameHud.js';
 
 test('a quest requirement uses the quest title', () => {
   const text = describeCondition({ type: 'quest', target: 'boat_puzzle' });
@@ -35,7 +36,8 @@ test('every quest, milestone and item requirement in the game resolves to a real
   for (const ms of MILESTONES) {
     for (const c of ms.conditions || []) {
       const table = tables[c.type];
-      if (!table?.[c.target]) continue;
+      if (!table) continue;
+      assert.ok(table[c.target], `${ms.id}: ${c.type}:${c.target} does not exist`);
       const name = table[c.target].title || table[c.target].name;
       assert.ok(describeCondition(c).includes(name), `${ms.id}: ${c.type}:${c.target}`);
       checked += 1;
@@ -53,4 +55,18 @@ test('the notebook writes reward items by name, not id', () => {
   assert.match(source, /`Received: \$\{itemName\(id\)\}`/);
   const container = fs.readFileSync(new URL('../src/renderer/game/GameContainer.jsx', import.meta.url), 'utf8');
   assert.match(container, /`Purchased: \$\{itemName\(itemId\)\}/);
+});
+
+test('a craft requirement uses the item name', () => {
+  assert.equal(describeCondition({ type: 'craft', target: 'healing_salve' }),
+    `Craft ${ITEMS.healing_salve.name}`);
+});
+
+test('notebook lines saved with ids are shown with names', () => {
+  const shown = getJournalEntries({
+    journal: ['Received: multi_tool', 'Purchased: basic_pump for 20 Zuzubucks', 'Received: Wrench'],
+  });
+  assert.ok(shown.includes(`Received: ${ITEMS.multi_tool.name}`));
+  assert.ok(shown.includes(`Purchased: ${ITEMS.basic_pump.name} for 20 Zuzubucks`));
+  assert.ok(shown.includes('Received: Wrench'));
 });

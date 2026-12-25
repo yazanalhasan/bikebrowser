@@ -86,6 +86,15 @@ for (const size of SIZES) {
     await page.waitForTimeout(150);
     await expect(title, 'an instant tap skipped the question').toBeVisible();
 
+    // Another question in place of the one on screen waits again, even
+    // when it reads the same.
+    await open();
+    await expect(answer).toBeEnabled();
+    await page.evaluate((q) => {
+      window.__phaserGame.registry.set('physicsQuestion', { ...q });
+    }, QUESTION);
+    await expect(answer).toBeDisabled({ timeout: 500 });
+
     // A deliberate tap still answers.
     await expect(answer).toBeEnabled();
     await page.screenshot({ path: info.outputPath(`${size.name}-challenge.png`) });
@@ -128,3 +137,34 @@ for (const size of SIZES) {
     expect(errors).toEqual([]);
   });
 }
+
+test.describe('touch', () => {
+  test.use({ hasTouch: true });
+
+  test('phone: a finger tap is ignored while the card is new, then answers', async ({ page }) => {
+    await page.addInitScript((save) => {
+      localStorage.setItem('bikebrowser_game_save', JSON.stringify(save));
+    }, SAVE);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await waitForGameBoot(page);
+    await page.waitForTimeout(1500);
+    await dismissDialogs(page);
+    await page.evaluate((q) => {
+      const { registry } = window.__phaserGame;
+      const physEd = registry.get('mcp').getSystem('physics_education');
+      physEd.activeQuestion = { ...q, difficulty: 1, topic: 'speed', explanation: 'Ten over two.' };
+      registry.set('physicsQuestion', { ...q });
+    }, QUESTION);
+    const title = page.getByText('Physics Challenge!');
+    const answer = page.getByRole('button', { name: '5 metres per second' });
+    await expect(title).toBeVisible();
+    const box = await answer.boundingBox();
+    const at = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.touchscreen.tap(...at);
+    await page.waitForTimeout(150);
+    await expect(title, 'an instant finger tap answered the question').toBeVisible();
+    await expect(answer).toBeEnabled();
+    await page.touchscreen.tap(...at);
+    await expect(title).toBeHidden();
+  });
+});
