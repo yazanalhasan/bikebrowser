@@ -18,9 +18,10 @@ import comfy_altiplano as ca
 
 NEG_ANIMAL = 'person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, '
 ce.SPECS.update({
-    'vicuna': dict(max_px=64, neg=NEG_ANIMAL + 'llama woolly, horse, deer, giraffe, ', prompt=(
-        'one single vicuna standing in side view, slim long neck, small head with large ears, short fine '
-        'tawny cinnamon-brown coat, white chest bib and white belly and legs, thin long legs, graceful')),
+    'vicuna': dict(max_px=64, neg=NEG_ANIMAL + 'deer, fawn, gazelle, antelope, antlers, horns, horse, giraffe, red, orange, ', prompt=(
+        'one single vicuna, a small slender wild camelid related to the llama and alpaca, long thin upright neck, '
+        'small head with small pointed ears, light sandy beige-tan coat, fluffy white chest bib hanging down, '
+        'white belly, thin legs, standing in side view')),
     'llama': dict(max_px=64, neg=NEG_ANIMAL + 'horse, sheep, deer, giraffe, saddle, ', prompt=(
         'one single llama standing in side view, long neck, banana-shaped ears, woolly cream and brown '
         'patched coat, thick wool on the body, thin legs, calm face')),

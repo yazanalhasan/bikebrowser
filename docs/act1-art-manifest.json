@@ -11231,6 +11231,303 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "andes_vicuna",
+      "target_repo_path": "public/game/ecology-andes/andes_vicuna.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        49,
+        62
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "22264bbcb8e6719242a84bdcb273145a5923a192782330d6b33ed6ea614d5a5c",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py generate()/cut() and comfy_andes_species.py",
+        "prompt": "one single vicuna, a small slender wild camelid related to the llama and alpaca, long thin upright neck, small head with small pointed ears, light sandy beige-tan coat, fluffy white chest bib hanging down, white belly, thin legs, standing in side view, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, deer, fawn, gazelle, antelope, antlers, horns, horse, giraffe, red, orange, ",
+        "seed": 105,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: saturation x0.62 and value +8%: the generated coat was ginger-orange, vicuna is sandy beige; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "43ba252281d2d7f90c8f566a7eee540700059d2969a6c7ec3bcd1084bb0265a9",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_llama",
+      "target_repo_path": "public/game/ecology-andes/andes_llama.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        34,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "f00dc9664d86e6e1723350bcb2831bd642232e7d9532df65709ecb7cf3608917",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py generate()/cut() and comfy_andes_species.py",
+        "prompt": "one single llama standing in side view, long neck, banana-shaped ears, woolly cream and brown patched coat, thick wool on the body, thin legs, calm face, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, horse, sheep, deer, giraffe, saddle, ",
+        "seed": 111,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: saturation x0.85 (kept: cream chest bib, brown patching); then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "241f250eb26699350ee7d3c193a82d2d5c7b3eb749e3e59cff4ae17598a38ea4",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_viscacha",
+      "target_repo_path": "public/game/ecology-andes/andes_viscacha.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        36,
+        40
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "71e016b6f76698e5898e754eb127695d5cc3c80c3d1648964566a4bdec6a8583",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py generate()/cut() and comfy_andes_species.py",
+        "prompt": "one single mountain viscacha sitting upright on a rock in side view, rabbit-like rodent with a long bushy curved tail, long soft grey-brown fur, pale belly, rounded head, dark eyes, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, rabbit ears short, squirrel, cat, dog, ",
+        "seed": 204,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: none beyond the shared cut (grey-brown rock rodent on its boulder); then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "8d19f1818aaf5fc15e65aa568afdf9cc6d57b02ce4bb5f0bc56ad525f7b53c2b",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_flamingo",
+      "target_repo_path": "public/game/ecology-andes/andes_flamingo.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        33,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "399f318c5cd39d9685b1c19fa1ed6a627e750ab0615e7059f601bf2837fb1440",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py generate()/cut() and comfy_andes_species.py",
+        "prompt": "one single Andean flamingo standing on its long thin yellow legs in side view, pale pink-white body, long curved S neck, bent black-tipped yellow bill, pink wing edge with a black stripe, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, duck, swan, heron, two birds, flock, water, ",
+        "seed": 213,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: pink body desaturated to pale (saturation x0.52, value +14%); legs and feet repainted yellow (Andean flamingo has yellow legs); bill base painted yellow; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "01fbe682749168db4c710a11ae03aa13513405cc29ea9ab67615523136d7ed4c",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_quenua",
+      "target_repo_path": "public/game/ecology-andes/andes_quenua.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        56,
+        94
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "3b1bed181f588ae92ff531a266739609d288ad0c478f575e1d2054f1f6ca3f01",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py generate()/cut() and comfy_andes_species.py",
+        "prompt": "one single small gnarled queñua polylepis tree, twisted trunk with peeling reddish-orange papery bark in layers, spreading crown of small dull blue-green leaflets, rocky base, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, cage, fence, text, several animals, group, herd, baby, pine, conifer, palm, flowers, fruit, leaves green bright, ",
+        "seed": 205,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then author_andes_eco.py: none beyond the shared cut (twisted trunk, peeling red bark, blue-green crown); then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "3a04e640ececb1b03703852ad0ba55f06d1985e24fb276a19fba22d37fce15a5",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_field_recorder",
+      "target_repo_path": "public/game/ecology-andes/andes_field_recorder.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        41,
+        54
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_eco.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "c1002af14129ca2f3ea6de4aa57c067eea752988bf8be8b390a16fc836f6cbd4",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_eco.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "andes_soil_sensor",
+      "target_repo_path": "public/game/ecology-andes/andes_soil_sensor.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Altiplano ecology)",
+      "scenes": "Altiplano field trip / ecology",
+      "size": [
+        44,
+        57
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_andes_eco.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "7ac91fd411bb30eab4261c086aa809aa4ac8d5151aacbac9601699c0cdc99ce4",
+      "qa": {
+        "score": 4,
+        "notes": "Altiplano species/kit 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_eco.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
     }
   ]
 }
