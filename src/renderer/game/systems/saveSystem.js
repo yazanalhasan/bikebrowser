@@ -20,6 +20,7 @@
 import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
 import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
+import { emptyPlaneState, migratePlaneFields } from './planeProgress.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
 const CURRENT_VERSION = 8;
@@ -126,6 +127,8 @@ function defaultSave() {
       lastVisited: null,
       visitCount: {},
     },
+    plane: emptyPlaneState(),  // airplane quests (systems/planeProgress.js)
+    spaceship_thrust: null,    // airplane lesson results, for the spaceship
     solvedObstacles: [],   // obstacle/puzzle IDs that have been solved
     milestones: {
       completed: [],       // milestone IDs
@@ -354,6 +357,9 @@ export function loadGame() {
         player: { ...migrated.player, scene: SCENE_MIGRATION[savedScene] },
       };
     }
+
+    // Airplane fields: added at any version, so no version bump is needed.
+    migrated = migratePlaneFields(migrated);
 
     // Fill any fields that may be missing from older saves.
     const merged = {
