@@ -1,4 +1,14 @@
 {
+  "generator_scripts": {
+    "status": "lost",
+    "checked": "2026-12-25 (board card #167)",
+    "scripts": {
+      "paint_map_kit.py": null
+    },
+    "recorded_location": "/workspace/bb-card67/tools/ (art studio scratch, outside repo)",
+    "searched": "every git blob up to 100 KB in the bikebrowser repo (by sha256); by file name, the i9 dev, temp, Documents, Downloads and OpenClaw folders and the Spark /tmp, /workspace and /home. The cloud box that ran the scripts was not reachable.",
+    "consequence": "These PNGs cannot be regenerated from this repository. The committed files, verified against the sha256 and byte sizes below, are the only source. Seeds or prompts recorded as null are not recoverable."
+  },
   "project": "bikebrowser",
   "card": 67,
   "card_title": "Act 2 Wave 1 (A1): Region-neutral global map art kit",
