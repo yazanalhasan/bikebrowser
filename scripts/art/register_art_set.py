@@ -43,7 +43,73 @@ def apply_ops(im, ops):
     """Documented hand post-process: flip (face right), recolour (species-accuracy HSV scale, outline/shadow ramp kept)."""
     import colorsys
     for op in ops or []:
-        if op['op'] == 'flip':
+        if op['op'] == 'hump':
+            # zebu: the generated cow has no shoulder hump; paint one (body colour, top-left light, bottom-right shade) and re-outline
+            a = np.array(im.convert('RGBA'))
+            pad = int(op.get('pad', 8))
+            a = np.pad(a, ((pad, 0), (0, 0), (0, 0)))
+            h, w = a.shape[:2]
+            cx = int(op.get('cx', 0.6) * w)
+            col = int(op.get('sample_x', cx))
+            ys = [y for y in range(h) if a[y, col, 3] > 0]
+            top = min(ys)
+            cand = [a[y, x, :3].astype(int) for y in range(h // 3, h) for x in range(w // 4, 3 * w // 4)
+                    if a[y, x, 3] > 0 and int(a[y, x, :3].astype(int).sum()) > 260]
+            body = np.median(np.array(cand), axis=0).astype(int)
+            rx, ry = int(op.get('rx', 0.14) * w), int(op.get('ry', 0.14) * h)
+            cy = top + int(0.35 * ry)
+            for y in range(h):
+                for x in range(w):
+                    d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+                    if d <= 1.0 and y <= top + int(0.7 * ry) + 2:
+                        k = 1.18 if (x - cx) + (y - cy) < -rx * 0.6 else 0.86 if (x - cx) > rx * 0.55 else 1.0
+                        a[y, x] = (*np.clip(body * k, 0, 255).astype(np.uint8), 255)
+            src = a.copy()
+            for y in range(h):
+                for x in range(w):
+                    if src[y, x, 3] == 0 and any(0 <= x + dx < w and 0 <= y + dy < h and src[y + dy, x + dx, 3] > 0 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        a[y, x] = (42, 26, 20, 255)
+            im = Image.fromarray(a, 'RGBA')
+            bb = im.getbbox()
+            im = im.crop(bb)
+        elif op['op'] == 'redfix':
+            # buffalo: the generator painted horns and eyes red; recolour the red pixels in the head band to dark horn grey (the halter rope below stays red)
+            a = np.array(im.convert('RGBA'))
+            lim = int(op.get('frac', 0.55) * a.shape[0])
+            to = np.array(op.get('to', [84, 74, 68]), float)
+            for y in range(lim):
+                for x in range(a.shape[1]):
+                    r, g, b, al = [int(v) for v in a[y, x]]
+                    if al and r > g + 40 and r > b + 40:
+                        k = max(0.55, min(1.4, r / 190.0))
+                        a[y, x, :3] = np.clip(to * k, 0, 255).astype(np.uint8)
+            im = Image.fromarray(a, 'RGBA')
+        elif op['op'] == 'halter':
+            # water buffalo (faces right): a plain red rope halter band around the muzzle and a loose lead rope hanging to the ground
+            a = np.array(im.convert('RGBA'))
+            pad = 3
+            a = np.pad(a, ((0, 0), (0, pad), (0, 0)))
+            h, w = a.shape[:2]
+            head = [(x, y) for y in range(int(0.35 * h), int(0.7 * h)) for x in range(w) if a[y, x, 3] > 0]
+            xr = max(x for x, _ in head)
+            ys = [y for x, y in head if x >= xr - 3]
+            ym = int(np.mean(ys)) + int(op.get('dy', 2))
+            red, red_hi, ol = (206, 58, 48, 255), (240, 120, 100, 255), (42, 26, 20, 255)
+            for dy in range(-4, 5):
+                for dx in (0, 1, 2):
+                    a[ym + dy, xr - 11 + dx] = red_hi if dx == 0 else red
+            rope = [(xr - 9, ym + 5), (xr - 8, ym + 7), (xr - 7, ym + 9), (xr - 6, ym + 11), (xr - 6, ym + 13), (xr - 7, ym + 15), (xr - 7, ym + 17)]
+            for x, y in rope:
+                if y < h - 1:
+                    a[y, x] = red
+                    a[y, x + 1] = red
+            src = a.copy()
+            for y in range(h):
+                for x in range(w):
+                    if src[y, x, 3] == 0 and any(0 <= x + dx < w and 0 <= y + dy < h and src[y + dy, x + dx, 3] > 0 and tuple(src[y + dy, x + dx, :3]) in ((206, 58, 48), (240, 120, 100)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        a[y, x] = ol
+            im = Image.fromarray(a, 'RGBA')
+        elif op['op'] == 'flip':
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         elif op['op'] == 'recolour':
             a = np.array(im.convert('RGBA'))
@@ -65,7 +131,7 @@ def apply_ops(im, ops):
 def ops_note(ops):
     bits = []
     for op in ops or []:
-        bits.append('mirrored to face right' if op['op'] == 'flip' else 'recolour sat x%s val x%s%s' % (op.get('sat', 1), op.get('val', 1), ' hue %+.2f' % op['hue'] if op.get('hue') else ''))
+        bits.append('shoulder hump hand-painted on (the generated cow had none), re-outlined' if op['op'] == 'hump' else 'red horn/eye pixels recoloured dark horn grey' if op['op'] == 'redfix' else 'plain red rope halter band and a loose lead rope painted on the muzzle (the generated halter was not legible)' if op['op'] == 'halter' else 'mirrored to face right' if op['op'] == 'flip' else 'recolour sat x%s val x%s%s' % (op.get('sat', 1), op.get('val', 1), ' hue %+.2f' % op['hue'] if op.get('hue') else ''))
     return '; '.join(bits)
 
 

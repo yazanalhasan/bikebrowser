@@ -20,7 +20,7 @@ NEG_A = 'person, human, rider, herder, farmer, cage, fence, barn, text, several 
 
 IDLE = 'standing still in exact side view, calm friendly face, '
 ACT = {
-    'graze': 'in exact side view with its head lowered to the ground grazing, ',
+    'graze': 'in exact side view bending its neck steeply down eating, muzzle touching the ground, head far below the level of its back, ',
     'walk': 'walking in exact side view with one front leg lifted mid-step, ',
 }
 
@@ -32,9 +32,9 @@ def A(prompt, neg, max_px, **kw):
 ce.SPECS.update({
     # ---- camelids and camels (#341)
     'llama_idle': A('one single llama ' + IDLE + 'long neck, banana-shaped curved ears, woolly cream and brown patched coat, thin legs, split upper lip', 'horse, sheep, deer, giraffe, saddle, ', 64),
-    'llama_act': A('one single llama ' + ACT['graze'] + 'woolly cream and brown patched coat, banana-shaped ears, thin legs', 'horse, sheep, deer, giraffe, saddle, ', 64),
+    'llama_act': A('one single llama ' + ACT['walk'] + 'woolly cream and brown patched coat, banana-shaped ears, thin legs', 'horse, sheep, deer, giraffe, saddle, ', 64),
     'alpaca_idle': A('one single alpaca ' + IDLE + 'very fluffy thick fleece all over the body and a fluffy topknot on the head, short straight spear-shaped ears, short neck, white and fawn fleece, small body', 'horse, sheep, llama, deer, giraffe, saddle, ', 64),
-    'alpaca_act': A('one single alpaca ' + ACT['graze'] + 'very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece', 'horse, sheep, llama, deer, giraffe, saddle, ', 64),
+    'alpaca_act': A('one single alpaca ' + ACT['walk'] + 'very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece', 'horse, sheep, llama, deer, giraffe, saddle, ', 64),
     'camel_idle': A('one single dromedary camel ' + IDLE + 'exactly ONE hump on the back, tan sandy coat, long curved neck, long legs, wide padded feet, small ears, no saddle no gear', 'two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, ', 64),
     'camel_act': A('one single dromedary camel ' + ACT['walk'] + 'exactly ONE hump on the back, tan sandy coat, long curved neck, long legs, no saddle no gear', 'two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, ', 64),
     # ---- small animals (#342)
@@ -50,8 +50,8 @@ ce.SPECS.update({
     # ---- bovids (#339)
     'cattle_idle': A('one single dairy cow ' + IDLE + 'black and white patches, pink nose, small horns, hanging tail with a tuft, no hump on the back', 'bull, hump, buffalo, horse, ring, ', 72),
     'cattle_act': A('one single dairy cow ' + ACT['graze'] + 'black and white patches, pink nose, small horns, no hump on the back', 'bull, hump, buffalo, horse, ring, ', 72),
-    'zebu_idle': A('one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders ' + IDLE + 'long drooping ears, loose skin under the neck, light grey coat, whole body visible', 'buffalo, bison, horse, ring, spotted, thin, skeleton, fragment, head only, front view, tree, ', 72),
-    'zebu_act': A('one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders ' + ACT['walk'] + 'long drooping ears, light grey coat, whole body visible', 'buffalo, bison, horse, ring, spotted, thin, skeleton, fragment, head only, front view, tree, ', 72),
+    'zebu_idle': A('one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders ' + IDLE + 'long drooping ears, loose skin under the neck, reddish-brown coat with a paler face, whole body visible', 'buffalo, bison, horse, ring, spotted, grey coat, thin, skeleton, fragment, head only, front view, tree, ', 72),
+    'zebu_act': A('one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders ' + ACT['walk'] + 'long drooping ears, reddish-brown coat with a paler face, whole body visible', 'buffalo, bison, horse, ring, spotted, grey coat, thin, skeleton, fragment, head only, front view, tree, ', 72),
     'buffalo_idle': A('one single water buffalo ' + IDLE + 'dark grey-black bulky body, sparse hair, long swept-back crescent horns, a clearly visible simple red rope halter around the muzzle and head with a loose rope hanging down', 'bison, cow with spots, hump, nose ring, ring, chain, ', 72),
     'buffalo_act': A('one single water buffalo ' + ACT['walk'] + 'dark grey-black bulky body, long swept-back crescent horns, a clearly visible simple red rope halter around the muzzle and head with a loose rope hanging down', 'bison, cow with spots, hump, nose ring, ring, chain, ', 72),
 })
