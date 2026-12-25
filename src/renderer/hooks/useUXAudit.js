@@ -45,7 +45,7 @@ export function useUXAudit() {
           );
         }
 
-        const onGameRoute = location.pathname === '/play';
+        const onGameRoute = location.pathname === '/play' || location.pathname === '/preview-plane';
         if (onGameRoute) return;
 
         auditUXState(serializableState, {
