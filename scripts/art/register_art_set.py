@@ -109,6 +109,7 @@ def apply_ops(im, ops):
                     if src[y, x, 3] == 0 and any(0 <= x + dx < w and 0 <= y + dy < h and src[y + dy, x + dx, 3] > 0 and tuple(src[y + dy, x + dx, :3]) in ((206, 58, 48), (240, 120, 100)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                         a[y, x] = ol
             im = Image.fromarray(a, 'RGBA')
+            im = im.crop(im.getbbox())
         elif op['op'] == 'flip':
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         elif op['op'] == 'recolour':
