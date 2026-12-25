@@ -351,6 +351,14 @@ export default class RepairRigScene extends Phaser.Scene {
         // the engine, its oil filter, and a drop going into the pan
         box(-0.8, -0.8, 1.4, 0.9); box(0.6, -0.55, 0.35, 0.45); line(-0.1, 0.1, -0.1, 0.35); ring(-0.1, 0.45, 0.1); box(-0.7, 0.65, 1.2, 0.25);
         break;
+      case 'fitting':
+        // the pipe lined up with its fitting, and the collar between them
+        box(-1.1, -0.2, 0.8, 0.4); box(-0.2, -0.4, 0.4, 0.8); box(0.3, -0.2, 0.8, 0.4); line(-0.1, -0.4, -0.1, 0.4); line(0.1, -0.4, 0.1, 0.4);
+        break;
+      case 'cartridge':
+        // the case, its lid and latch, the filter and the air going through
+        box(-0.6, -0.7, 1.2, 1.6); box(-0.7, -0.95, 1.4, 0.25); box(-0.4, -0.1, 0.8, 0.4); line(0, 0.75, 0, 0.45); line(-0.15, 0.58, 0, 0.45); line(0.15, 0.58, 0, 0.45);
+        break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
     }

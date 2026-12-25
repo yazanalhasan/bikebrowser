@@ -634,7 +634,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'propellant_line',
         title: 'Connect a propellant line',
-        placeholder: 'chain',
+        placeholder: 'fitting',
         tools: ['click wrench', 'bubble-beam tester'],
         note: GAME_NOTE,
         goal: 'Join a game pipe with no leaks.',
@@ -657,7 +657,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'life_support',
         title: 'Assemble a life-support cartridge',
-        placeholder: 'box',
+        placeholder: 'cartridge',
         tools: ['microbe pod', 'ring seal'],
         note: GAME_NOTE,
         goal: 'Build a game cartridge that cleans the air.',

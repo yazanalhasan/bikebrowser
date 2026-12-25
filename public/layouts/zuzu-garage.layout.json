@@ -354,6 +354,9 @@
     "airplane_stand_glyph": { "x": 160, "y": 340, "_note": "Opens the Highland Hangar (airplane rigs)." },
     "airplane_stand_label": { "x": 160, "y": 375 },
     "interact_airplane_stand": { "x": 160, "y": 350 },
+    "spaceship_stand_glyph": { "x": 270, "y": 340, "_note": "Opens the Launch-pad Assembly Bay (spaceship rigs)." },
+    "spaceship_stand_label": { "x": 270, "y": 375 },
+    "interact_spaceship_stand": { "x": 270, "y": 350 },
     "scene_title": {
       "x": 400,
       "y": 70,

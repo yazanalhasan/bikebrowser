@@ -25,6 +25,7 @@ export const INDOOR_SCENES = new Set([
   'DhowDemoScene',
   'MotorboatDemoScene',
   'AirplaneDemoScene',
+  'SpaceshipDemoScene',
   'CopperMineScene',
   'ExplainerScene',
   'CognitiveQuestScene',

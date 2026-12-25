@@ -74,6 +74,7 @@ const SCENES = {
       fromDhowStand: { x: 270, y: 440 },
       fromMotorboatStand: { x: 160, y: 440 },
       fromAirplaneStand: { x: 160, y: 370 },
+      fromSpaceshipStand: { x: 270, y: 370 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
@@ -249,6 +250,24 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromAirplaneStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  SpaceshipDemoScene: {
+    key: 'SpaceshipDemoScene',
+    layer: 'local',
+    name: 'Launch-pad Assembly Bay',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the spaceship.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromSpaceshipStand' },
     },
     unlockReq: null,
     region: 'home',

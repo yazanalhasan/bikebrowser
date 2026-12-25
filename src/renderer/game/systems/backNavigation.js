@@ -19,6 +19,7 @@ const PARENT_SCENE = {
   DhowDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromDhowStand' },
   MotorboatDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromMotorboatStand' },
   AirplaneDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromAirplaneStand' },
+  SpaceshipDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromSpaceshipStand' },
   StreetBlockScene: { targetScene: 'ZuzuGarageScene', spawn: 'default' },
 };
 
