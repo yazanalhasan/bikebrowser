@@ -210,11 +210,15 @@ def main():
                 gkey = gkey[:-4]
             g = log[(gkey, int(seed))]
             raw = os.path.join(args.stage, g['file'])
-            row.update({'source': 'ComfyUI (local, prompts only)', 'seed': g['seed'], 'prompt': g['prompt'], 'negative_prompt': g['negative_prompt'],
+            generated_source = ('ComfyUI (local, Blender Canny ControlNet pose reference)'
+                                if g.get('controlnet') else 'ComfyUI (local, prompts only)')
+            row.update({'source': generated_source, 'seed': g['seed'], 'prompt': g['prompt'], 'negative_prompt': g['negative_prompt'],
                         'model': g['model'], 'vae': g['vae'], 'loras': g['loras'], 'sampler': g['sampler'], 'scheduler': g['scheduler'],
                         'steps': g['steps'], 'cfg': g['cfg'], 'resolution': g['resolution'], 'workflow': cfg['workflow'],
                         'raw_sha256': sha(raw), 'raw_file': g['file'], 'gpu_index': g['gpu_index'], 'generation_seconds': g['seconds'],
                         'seeds_surveyed': cfg.get('seeds_surveyed', '')})
+            if g.get('controlnet'):
+                row['controlnet'] = g['controlnet']
         else:
             row.update({'source': cfg['authored_source'], 'seed': None, 'prompt': None, 'model': None, 'gpu_index': None})
         rows.append(row)
@@ -240,6 +244,8 @@ def main():
         if r['origin'] == 'generated':
             e['provenance'] = {k: r[k] for k in ('source', 'model', 'vae', 'loras', 'workflow', 'prompt', 'negative_prompt', 'seed', 'steps', 'cfg',
                                                  'sampler', 'scheduler', 'resolution', 'post', 'raw_sha256', 'gpu_index')}
+            if r.get('controlnet'):
+                e['provenance']['controlnet'] = r['controlnet']
             e['provenance'].update({'date': DATE, 'tool': 'COMFYUI'})
         else:
             e['provenance'] = {'tool': 'Pillow (%s)' % cfg['authored_source'], 'seed': 'deterministic', 'date': DATE, 'post': r['post']}
@@ -256,7 +262,8 @@ def main():
         if r['origin'] == 'generated':
             lines += ['### %s (seed %d, raw sha256 `%s`, GPU %d)' % (r['key'], r['seed'], r['raw_sha256'], r['gpu_index']), '',
                       'Prompt: %s' % r['prompt'], '', 'Negative: %s' % r['negative_prompt'], '', 'Post: %s' % r['post'], '']
-    lines += ['## Reproduce', '', '```'] + cfg['reproduce'] + ['python scripts/art/register_art_set.py --config %s --stage <dir> --finish' % cfg['picks'],
+    finish_arg = ' --finish' if cfg.get('register_finish', True) else ''
+    lines += ['## Reproduce', '', '```'] + cfg['reproduce'] + ['python scripts/art/register_art_set.py --config %s --stage <dir>%s' % (cfg['picks'], finish_arg),
                                                              'node scripts/generate-act1-art-registry.mjs', '```', '']
     with open(os.path.join(REPO, cfg['doc']), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('\n'.join(lines))
