@@ -1,0 +1,84 @@
+{
+  "title": "Husbandry art: cat and guinea pig",
+  "card": 342,
+  "const": "HUSBANDRY_SMALL_ANIMALS",
+  "fn": "husbandrySmallAnimalsArtKey",
+  "prefix": "husbandry",
+  "dir": "public/game/husbandry/small-animals",
+  "contract": "src/renderer/game/data/husbandrySmallAnimalsArt.js",
+  "provenance": "docs/husbandry-small-animals-art.provenance.json",
+  "doc": "docs/husbandry-small-animals-art.md",
+  "gates": "docs/husbandry-small-animals-art.gates.json",
+  "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+  "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+  "authored_source": "none",
+  "replaces": "procedural animal stand-in (Act 2 husbandry)",
+  "manifest_kind": {
+    "sprite": "world_prop"
+  },
+  "post_base": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+  "qa_note": "Husbandry small-animals 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation",
+  "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+  "reproduce": [
+    "python scripts/art/comfy_husbandry.py --stage <dir> --key <animal>_idle|<animal>_act --seed <seeds>   # server on GPU1 with --use-pytorch-cross-attention"
+  ],
+  "intro": "Husbandry art: cat and guinea pig (card #342). Every file is status **reference** (owner curation pending), **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, **GPU1 only**, GPU0 never used; no image of any kind reached the model; no paid call), picked by eye from contact sheets, cut to the Act 1 sprite style and given the documented species-accuracy post-process listed under each recipe. Idle plus one action frame per animal; no people drawn, no text; herders are role signs elsewhere. A GPU event watch (nvlddmkm / WHEA-17 in the System log) ran after every image: none. The idle and action frames of one animal come from separate generations, so coat details can differ slightly (placeholder-grade, owner curation pending).",
+  "items": [
+    {
+      "key": "hus_cat_idle",
+      "file": "hus_cat_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 40,
+      "origin": "generated",
+      "stem": "cat_idle_10",
+      "ops": [
+        {
+          "op": "flip"
+        }
+      ],
+      "description": "Cat staying: orange tabby sitting upright, white chest, faces right.",
+      "post": ""
+    },
+    {
+      "key": "hus_cat_act",
+      "file": "hus_cat_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 40,
+      "origin": "generated",
+      "stem": "cat_act_7",
+      "ops": [],
+      "description": "Cat visiting: orange tabby walking with tail up, faces right.",
+      "post": ""
+    },
+    {
+      "key": "hus_guineapig_idle",
+      "file": "hus_guineapig_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 32,
+      "origin": "generated",
+      "stem": "guineapig_idle_9",
+      "ops": [],
+      "description": "Guinea pig in its pen: round brown, orange and white patched, no tail.",
+      "post": ""
+    },
+    {
+      "key": "hus_guineapig_act",
+      "file": "hus_guineapig_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 32,
+      "origin": "generated",
+      "stem": "guineapig_act_5",
+      "ops": [
+        {
+          "op": "flip"
+        }
+      ],
+      "description": "Guinea pig nibbling a green leaf.",
+      "post": ""
+    }
+  ]
+}
