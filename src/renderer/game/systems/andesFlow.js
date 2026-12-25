@@ -10,6 +10,9 @@
 
 import { getRegion } from '../data/regions.js';
 import { getRegionRecord, visitLandmark, REGION_QUESTS_TO_ADVANCE } from './regionSystem.js';
+import { GUIDE_BY_ROLE } from '../data/andesNpcs.js';
+import { getPhrase } from './languageSystem.js';
+import { getAndesState, withAndes } from './andesQuests.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
 export const CLOSE = { t: 'close' };
@@ -40,13 +43,58 @@ function zoneDialog(state, mark) {
     seen ? null : [{ label: 'Write it in my journal', action: { t: 'andes_visit', landmark: mark.id } }], CLOSE);
 }
 
+export function guideLabel(role) {
+  return GUIDE_BY_ROLE[role]?.name || role;
+}
+
+function phraseLine(key) {
+  const p = getPhrase('andes', key);
+  return p ? `"${p.text}" (${p.sound}) means ${p.meaning}.` : '';
+}
+
+/** What a guide offers besides talk. Quest boards add their entries here. */
+const GUIDE_CHOICES = {};
+
+function guideDialog(state, guide) {
+  const text = `${phraseLine(guide.lines.greeting)}\n\n${guide.story}`;
+  const choices = [
+    ...(GUIDE_CHOICES[guide.role]?.(state) || []),
+    { label: 'Say thank you', action: { t: 'andes_say', role: guide.role, line: 'thanks' } },
+    { label: 'Ask how to say "help me"', action: { t: 'andes_say', role: guide.role, line: 'help' } },
+    { label: 'Goodbye', action: CLOSE },
+  ];
+  return andesDialog(guide.name, text, choices);
+}
+
+/** The legend, shown once on the first visit to the region. Null afterwards. */
+export function arrivalDialog(state) {
+  if (getAndesState(state).legendSeen) return null;
+  const guide = GUIDE_BY_ROLE.legend_guide;
+  return {
+    state: withAndes(state, { legendSeen: true }),
+    dialog: andesDialog(guide.name, `${phraseLine(guide.lines.greeting)}\n\n${guide.story}`, null, CLOSE),
+  };
+}
+
 export function openAndesStation(state, id) {
+  if (GUIDE_BY_ROLE[id]) return guideDialog(state, GUIDE_BY_ROLE[id]);
   const mark = landmark(id);
   if (mark) return zoneDialog(state, mark);
   return null;
 }
 
 export function applyAndesAction(state, action) {
+  if (action.t === 'andes_say') {
+    const guide = GUIDE_BY_ROLE[action.role];
+    if (!guide) return null;
+    return {
+      state,
+      dialog: andesDialog(guide.name, phraseLine(guide.lines[action.line]), [
+        { label: 'Back', action: { t: 'open', station: guide.role } }, { label: 'Goodbye', action: CLOSE },
+      ]),
+      effects: [],
+    };
+  }
   if (action.t === 'andes_visit') {
     const mark = landmark(action.landmark);
     if (!mark || !isZoneOpen(state, mark.id)) return { state, dialog: null, effects: [] };

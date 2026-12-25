@@ -362,6 +362,29 @@
       "w": 440,
       "h": 18,
       "_note": "the stretch of road joining the three landmark zones"
+    },
+    "guides": {
+      "legend_guide": {
+        "x": 225,
+        "y": 1000,
+        "art": "altiplano_cairn",
+        "maxPx": 40,
+        "radius": 52
+      },
+      "altitude_guide": {
+        "x": 120,
+        "y": 765,
+        "art": "altiplano_quinoa",
+        "maxPx": 60,
+        "radius": 56
+      },
+      "counting_guide": {
+        "x": 520,
+        "y": 620,
+        "art": "altiplano_quinoa_sack",
+        "maxPx": 40,
+        "radius": 56
+      }
     }
   }
 }

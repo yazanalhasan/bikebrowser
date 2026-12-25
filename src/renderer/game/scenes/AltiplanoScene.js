@@ -24,7 +24,7 @@ import { addSceneTitle } from '../ui/sceneTitle.js';
 import { openStation, applyAction, actionForChoice } from '../systems/altiplanoFlow.js';
 import { isSituationDone, pondsOpen, getAltiplanoState } from '../systems/altiplanoQuest.js';
 import { ITEM_IDS } from '../data/altiplano.js';
-import { zoneLabel } from '../systems/andesFlow.js';
+import { zoneLabel, guideLabel, arrivalDialog } from '../systems/andesFlow.js';
 
 const SCENE_KEY = 'AltiplanoScene';
 
@@ -133,7 +133,10 @@ export default class AltiplanoScene extends BaseSubScene {
     this._drawRoad(L.road);
     for (const [id, cfg] of Object.entries(L.zones)) this._station(id, { ...cfg, label: zoneLabel(id) });
 
+    for (const [id, cfg] of Object.entries(L.guides)) this._station(id, { ...cfg, label: guideLabel(id) });
+
     this._refreshWorld();
+    this._tellFirstStory();
     addSceneTitle(this, 'Altiplano Cooperative', { color: '#f5e6c8', stroke: '#3d2b1f' });
   }
 
@@ -148,6 +151,15 @@ export default class AltiplanoScene extends BaseSubScene {
     const shade = this.add.ellipse(x, y - 2, w, h, 0x2a1a14, 0.2);
     shade.setDepth(DEPTHS.shadows);
     return shade;
+  }
+
+  /** The first visit opens with the region's legend; it is remembered in the save. */
+  _tellFirstStory() {
+    const first = this._state() && arrivalDialog(this._state());
+    if (!first) return;
+    this.registry.set('gameState', first.state);
+    saveGame(first.state);
+    this.registry.set('dialogEvent', first.dialog);
   }
 
   /** Flat paving stones along the road rect, drawn under every prop and character. */
