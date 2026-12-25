@@ -1507,6 +1507,7 @@ export default class WorldMapScene extends Phaser.Scene {
     const hints = [];
     if (req.reputation) hints.push(`Need ${req.reputation} reputation (you have ${state?.reputation || 0})`);
     if (req.questsAny) hints.push(`Complete a quest: ${req.questsAny.join(' or ')}`);
+    if (loc.lockHint) hints.push(loc.lockHint);
     this.registry.set('dialogEvent', {
       speaker: NARRATOR,
       text: `${loc.name} is locked. ${hints.join('. ') || 'Keep exploring!'}`,

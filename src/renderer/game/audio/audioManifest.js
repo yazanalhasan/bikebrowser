@@ -183,6 +183,18 @@ export const MUSIC = [
     mood: 'quest',
     description: 'Lower intensity focused repair/problem-solving — light pulse with melodic fragments',
   },
+  // --- Act 2 region loops --------------------------------------------------
+  {
+    key: 'altiplano_loop',
+    path: '/game/audio/music/altiplano_loop',
+    category: 'music',
+    loop: true,
+    volume: 0.5,
+    bus: 'music',
+    style: 'modern',
+    mood: 'discovery',
+    description: 'Altiplano cooperative (Mexico & Andes): an original procedural loop, minor-pentatonic flute over a plucked strum and a soft drum. No voice. See scripts/audio/build_altiplano_loop.py',
+  },
   // --- Pixel Pedal Parade — real recorded tracks ---------------------------
   {
     key: 'pixel_pedal_parade',
@@ -443,6 +455,8 @@ export const SCENE_MUSIC = {
   DesertForagingScene: 'qanun_jar_lid',
   SaltRiverScene: 'warm_hands_quiet_gears',
   DryWashScene: 'pyramid_sandwalk',
+  // Act 2 regions
+  AltiplanoScene: 'altiplano_loop',
 };
 
 export const SCENE_MUSIC_ALT = {

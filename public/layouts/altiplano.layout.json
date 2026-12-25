@@ -1,0 +1,337 @@
+{
+  "scene": "AltiplanoScene",
+  "version": 1,
+  "_world": {
+    "width": 1100,
+    "height": 800,
+    "_note": "Matches getWorldSize() in AltiplanoScene.js."
+  },
+  "_note": "Every rect is CENTRE x,y with w,h in world pixels. Props are placed by their feet (x, y = ground contact). The yard is the walled cooperative compound (north). The plaza and the pond flats are outside it (south).",
+  "objects": {
+    "spawn": {
+      "x": 240,
+      "y": 650
+    },
+    "backdrop": {
+      "x": 550,
+      "y": 125,
+      "w": 1100,
+      "h": 250
+    },
+    "ground_plain": {
+      "x": 550,
+      "y": 525,
+      "w": 1100,
+      "h": 550,
+      "_note": "dusty altiplano gravel, y 250 to 800"
+    },
+    "ground_salt": {
+      "x": 890,
+      "y": 700,
+      "w": 400,
+      "h": 240,
+      "_note": "salt-crust patch (altiplano_salt_patch, drawn at its own size) around the brine ponds, south-east"
+    },
+    "yard_wall_left": {
+      "x": 190,
+      "y": 470,
+      "w": 330,
+      "h": 28
+    },
+    "yard_wall_right": {
+      "x": 800,
+      "y": 470,
+      "w": 550,
+      "h": 28
+    },
+    "gate_rope": {
+      "x": 440,
+      "y": 472,
+      "w": 170,
+      "h": 26,
+      "maxPx": 170,
+      "_note": "closed until the gate greeting is done"
+    },
+    "pond_rope": {
+      "x": 650,
+      "y": 646,
+      "w": 26,
+      "h": 292,
+      "maxPx": 100,
+      "_note": "a vertical rope line from the yard wall to the south edge, sprites repeated along it; closed until the cooperative trusts you and the ride is proven"
+    },
+    "boundary_top": {
+      "x": 550,
+      "y": 232,
+      "w": 1100,
+      "h": 30
+    },
+    "boundary_left": {
+      "x": 12,
+      "y": 500,
+      "w": 24,
+      "h": 560
+    },
+    "boundary_right": {
+      "x": 1088,
+      "y": 500,
+      "w": 24,
+      "h": 560
+    },
+    "boundary_bottom_left": {
+      "x": 255,
+      "y": 792,
+      "w": 510,
+      "h": 24
+    },
+    "boundary_bottom_right": {
+      "x": 825,
+      "y": 792,
+      "w": 510,
+      "h": 24
+    },
+    "exit": {
+      "x": 550,
+      "y": 774,
+      "w": 180,
+      "h": 40
+    },
+    "props": [
+      {
+        "art": "altiplano_adobe_hall",
+        "x": 690,
+        "y": 332,
+        "maxPx": 340,
+        "collider": {
+          "w": 290,
+          "h": 44
+        }
+      },
+      {
+        "art": "altiplano_terrace",
+        "x": 110,
+        "y": 318,
+        "maxPx": 170,
+        "collider": {
+          "w": 120,
+          "h": 28
+        }
+      },
+      {
+        "art": "altiplano_terrace",
+        "x": 300,
+        "y": 296,
+        "maxPx": 170,
+        "collider": {
+          "w": 120,
+          "h": 28
+        }
+      },
+      {
+        "art": "altiplano_quinoa",
+        "x": 150,
+        "y": 380,
+        "maxPx": 72
+      },
+      {
+        "art": "altiplano_cairn",
+        "x": 360,
+        "y": 300,
+        "maxPx": 40
+      },
+      {
+        "art": "altiplano_ichu",
+        "x": 80,
+        "y": 420,
+        "maxPx": 40
+      },
+      {
+        "art": "altiplano_ichu_b",
+        "x": 840,
+        "y": 420,
+        "maxPx": 40
+      },
+      {
+        "art": "altiplano_ichu_c",
+        "x": 40,
+        "y": 700,
+        "maxPx": 40
+      },
+      {
+        "art": "altiplano_ichu",
+        "x": 560,
+        "y": 730,
+        "maxPx": 40
+      },
+      {
+        "art": "altiplano_ichu_b",
+        "x": 1040,
+        "y": 540,
+        "maxPx": 40
+      },
+      {
+        "art": "altiplano_solar_post",
+        "x": 430,
+        "y": 660,
+        "maxPx": 76
+      },
+      {
+        "art": "altiplano_stone_wall",
+        "x": 80,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall_b",
+        "x": 190,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall_c",
+        "x": 300,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall_c",
+        "x": 580,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall",
+        "x": 690,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall_b",
+        "x": 800,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall",
+        "x": 910,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_stone_wall_c",
+        "x": 1020,
+        "y": 484,
+        "maxPx": 112
+      },
+      {
+        "art": "altiplano_coop_gate",
+        "x": 440,
+        "y": 486,
+        "maxPx": 170
+      },
+      {
+        "art": "altiplano_pond_a",
+        "x": 800,
+        "y": 650,
+        "maxPx": 150
+      },
+      {
+        "art": "altiplano_pond_b",
+        "x": 960,
+        "y": 650,
+        "maxPx": 150
+      },
+      {
+        "art": "altiplano_pond_c",
+        "x": 960,
+        "y": 790,
+        "maxPx": 150
+      },
+      {
+        "art": "altiplano_channel",
+        "x": 852,
+        "y": 714,
+        "maxPx": 110
+      }
+    ],
+    "stations": {
+      "guide": {
+        "x": 130,
+        "y": 610,
+        "art": "altiplano_guide_post",
+        "maxPx": 84,
+        "label": "Region guide"
+      },
+      "courtesy": {
+        "x": 250,
+        "y": 590,
+        "art": "altiplano_courtesy_board",
+        "maxPx": 84,
+        "label": "Courtesy board"
+      },
+      "gate": {
+        "x": 440,
+        "y": 510,
+        "art": null,
+        "label": "Cooperative gate",
+        "radius": 70
+      },
+      "weighhouse": {
+        "x": 540,
+        "y": 392,
+        "art": "altiplano_scale",
+        "maxPx": 64,
+        "label": "Weigh house"
+      },
+      "records": {
+        "x": 905,
+        "y": 362,
+        "art": "altiplano_records_window",
+        "maxPx": 72,
+        "label": "Records window"
+      },
+      "counter": {
+        "x": 380,
+        "y": 370,
+        "art": "altiplano_counter",
+        "maxPx": 110,
+        "label": "Trade counter"
+      },
+      "routeboard": {
+        "x": 300,
+        "y": 430,
+        "art": "altiplano_route_board",
+        "maxPx": 84,
+        "label": "Route board"
+      },
+      "ebike": {
+        "x": 340,
+        "y": 690,
+        "art": "ebike_complete_side",
+        "maxPx": 96,
+        "label": "Your e-bike"
+      },
+      "brine": {
+        "x": 700,
+        "y": 700,
+        "art": "altiplano_brine_jar",
+        "maxPx": 34,
+        "label": "Brine pond sample"
+      },
+      "silver": {
+        "x": 1020,
+        "y": 396,
+        "art": "altiplano_silver_ore",
+        "maxPx": 34,
+        "label": "Silver ore"
+      },
+      "quinoa": {
+        "x": 180,
+        "y": 360,
+        "art": "altiplano_quinoa_sack",
+        "maxPx": 40,
+        "label": "Quinoa"
+      }
+    }
+  }
+}

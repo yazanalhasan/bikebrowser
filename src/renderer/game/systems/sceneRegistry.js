@@ -427,6 +427,27 @@ const SCENES = {
     region: 'arizona_desert',
     defaultMusic: 'pyramid_sandwalk',
   },
+
+  // Act 2: Mexico & Andes, slice 1 (the altiplano cooperative).
+  AltiplanoScene: {
+    key: 'AltiplanoScene',
+    layer: 'local',
+    name: 'Altiplano Cooperative',
+    icon: '⛰️',
+    iconArt: ART.altiplano_badge,
+    description: 'A high-plain cooperative: ask politely, read the cold-pack records, ride the e-bike to the brine ponds.',
+    worldPos: null,        // visible via worldMapData.WORLD_LOCATIONS
+    spawns: {
+      default: { x: 240, y: 650 },
+      fromWorldMap: { x: 240, y: 650 },
+    },
+    exits: {
+      toWorldMap: { target: 'WorldMapScene', spawn: 'default' },
+    },
+    unlockReq: null,       // visibility gated through worldMapData.WORLD_LOCATIONS unlockReq
+    region: 'wider_earth',
+    defaultMusic: 'altiplano_loop',
+  },
 };
 
 export default SCENES;

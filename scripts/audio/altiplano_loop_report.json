@@ -1,0 +1,18 @@
+{
+ "file": "music/altiplano_loop",
+ "seconds": 38.4,
+ "bpm": 100,
+ "bars": 32,
+ "ogg": {
+  "lufs": -16.0,
+  "true_peak_dbtp": -5.8,
+  "bytes": 433596
+ },
+ "mp3": {
+  "lufs": -16.2,
+  "true_peak_dbtp": -6.1,
+  "bytes": 922968
+ },
+ "loop_point_jump": 0.0239,
+ "median_adjacent_jump": 0.00912
+}

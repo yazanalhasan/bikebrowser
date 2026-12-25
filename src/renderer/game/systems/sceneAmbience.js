@@ -23,9 +23,15 @@ export const INDOOR_SCENES = new Set([
   'CognitiveQuestScene',
 ]);
 
+/**
+ * Outdoor scenes where the Sonoran heat warning would be wrong. The Altiplano sits near 3,700 m with
+ * freezing nights; "Heat: High" there would teach the opposite of what the scene is about.
+ */
+const COLD_SCENES = new Set(['AltiplanoScene']);
+
 /** True when the heat warning makes sense in this scene. */
 export function isOutdoorScene(sceneKey) {
-  return !INDOOR_SCENES.has(sceneKey);
+  return !INDOOR_SCENES.has(sceneKey) && !COLD_SCENES.has(sceneKey);
 }
 
 /**

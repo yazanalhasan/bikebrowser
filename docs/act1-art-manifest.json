@@ -9995,6 +9995,909 @@
         "date": "2026-12-24",
         "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
       }
+    },
+    {
+      "slot": "altiplano_adobe_hall",
+      "target_repo_path": "public/game/altiplano/altiplano_adobe_hall.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        336,
+        132
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "314f9a8cd0646a42184d4238505ec0f1513d10454add93821f67cfdea83a63e8",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "17a8d415212c0e9df499a08c2a62fe1991e5450ecf73baf7b1186e6972f2033d"
+      }
+    },
+    {
+      "slot": "altiplano_stone_wall",
+      "target_repo_path": "public/game/altiplano/altiplano_stone_wall.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        108,
+        60
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "594046406545272354e420093aa10971137821d032b21da763c87f64b760b58a",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "9b9f5518e9c3fba5ffe7b6397dd1d14a22339a75138c6e86c34abc94eeac8f4b"
+      }
+    },
+    {
+      "slot": "altiplano_coop_gate",
+      "target_repo_path": "public/game/altiplano/altiplano_coop_gate.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        166,
+        122
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "87d0f550e579e2a0daa3cef8738d3217e53d681804ad3a9008a9800b48f732bc",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "0b57dca714bc0ef2a4827f383bb73311c710e6fe44fa8583ce27a6436de6baf2"
+      }
+    },
+    {
+      "slot": "altiplano_solar_post",
+      "target_repo_path": "public/game/altiplano/altiplano_solar_post.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        43,
+        78
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "b40f4aacda6ff68a48e9d8c7e97ce9109bdf8c8fc2b8c4b6e5ada272d4e549eb",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "17a8d415212c0e9df499a08c2a62fe1991e5450ecf73baf7b1186e6972f2033d"
+      }
+    },
+    {
+      "slot": "altiplano_counter",
+      "target_repo_path": "public/game/altiplano/altiplano_counter.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        108,
+        71
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "ddbb66806f59fcfa0f44869cdd8145ad0ebf5d8179ce9f6cb25df0d81855464f",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "17a8d415212c0e9df499a08c2a62fe1991e5450ecf73baf7b1186e6972f2033d"
+      }
+    },
+    {
+      "slot": "altiplano_terrace",
+      "target_repo_path": "public/game/altiplano/altiplano_terrace.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        168,
+        85
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "ab5c9dced678b500965cf9357bb687a5857bc663d496dc32c1ede924c9ef8119",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "3dbb9e2570629bc2930da5910e14c3ff5927c50da95b219f54ca7dcee403fe30"
+      }
+    },
+    {
+      "slot": "altiplano_quinoa",
+      "target_repo_path": "public/game/altiplano/altiplano_quinoa.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        38,
+        70
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "e8a3fdf90e757268f3864d0477ee1079ea9dc48026b456ba0720522a00eb8af8",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "53688bab5113a72a623b34afd7a40432856d746233b36deba62526af418e5485"
+      }
+    },
+    {
+      "slot": "altiplano_cairn",
+      "target_repo_path": "public/game/altiplano/altiplano_cairn.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        45,
+        31
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "80bed6f9f2c357b40566d61f56bf636ba743680a154fca0c025f258678381763",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "cb6290ed195bf8d42452662577567e13521a0dd93bf6f11ed5ce596b7ec7cb14"
+      }
+    },
+    {
+      "slot": "altiplano_stone_wall_b",
+      "target_repo_path": "public/game/altiplano/altiplano_stone_wall_b.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        110,
+        36
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "a68534b9a947e62f2ecf7ce6b41a085a350967e20bd4490e8b3520d9a8ed8897",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "3dbb9e2570629bc2930da5910e14c3ff5927c50da95b219f54ca7dcee403fe30"
+      }
+    },
+    {
+      "slot": "altiplano_stone_wall_c",
+      "target_repo_path": "public/game/altiplano/altiplano_stone_wall_c.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        110,
+        43
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "2c688c388d12555c1596ae46a07fdb303acf299840eba2c20a35f3fdf277027f",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "3dbb9e2570629bc2930da5910e14c3ff5927c50da95b219f54ca7dcee403fe30"
+      }
+    },
+    {
+      "slot": "altiplano_ichu_b",
+      "target_repo_path": "public/game/altiplano/altiplano_ichu_b.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        44,
+        26
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "44e6c059be03ce4b258513b0239e8707795bf73eaeb7c21c9ec97a5d838aef6c",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "3dbb9e2570629bc2930da5910e14c3ff5927c50da95b219f54ca7dcee403fe30"
+      }
+    },
+    {
+      "slot": "altiplano_ichu_c",
+      "target_repo_path": "public/game/altiplano/altiplano_ichu_c.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        44,
+        48
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "169c6312ee29b3bf0b3bb1dfe7f97efa009cb553b1017af72e9aca25fac3055b",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "3dbb9e2570629bc2930da5910e14c3ff5927c50da95b219f54ca7dcee403fe30"
+      }
+    },
+    {
+      "slot": "altiplano_ichu",
+      "target_repo_path": "public/game/altiplano/altiplano_ichu.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        30,
+        42
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "9fe8cf4e59a6eeda77afbb14ecdc47e48b5b512ab0aefece55e92a046ff94c2c",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "7b106ce1a9e91f457505bc18e27561dde1ad3307840f7ae289a57eb68ed59c96"
+      }
+    },
+    {
+      "slot": "altiplano_pond_a",
+      "target_repo_path": "public/game/altiplano/altiplano_pond_a.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        146,
+        120
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "62ff64877e397439cf3a9afa9f3bce9596a8890606b6437fc2c522511f8df896",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "53688bab5113a72a623b34afd7a40432856d746233b36deba62526af418e5485"
+      }
+    },
+    {
+      "slot": "altiplano_pond_b",
+      "target_repo_path": "public/game/altiplano/altiplano_pond_b.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        146,
+        120
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "ff1d123ce571da6ced2042e4aa62fee0ef8a4d2368006853ddff01448a3413e8",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "53688bab5113a72a623b34afd7a40432856d746233b36deba62526af418e5485"
+      }
+    },
+    {
+      "slot": "altiplano_pond_c",
+      "target_repo_path": "public/game/altiplano/altiplano_pond_c.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        146,
+        120
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "98cda380901364fc48770da2ae90649c15012652cf2bf102791719257a502a76",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "53688bab5113a72a623b34afd7a40432856d746233b36deba62526af418e5485"
+      }
+    },
+    {
+      "slot": "altiplano_channel",
+      "target_repo_path": "public/game/altiplano/altiplano_channel.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        108,
+        97
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "dfeac96adbcea6ba9fe7a8e502c399b70d8c00b8221a02ce86a7d08f9458cfe0",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "53688bab5113a72a623b34afd7a40432856d746233b36deba62526af418e5485"
+      }
+    },
+    {
+      "slot": "altiplano_brine_jar",
+      "target_repo_path": "public/game/altiplano/altiplano_brine_jar.png",
+      "origin": "generated",
+      "kind": "item_icon",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        22,
+        34
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "bab9077dd3261767adf494329798a5d703bb9133fdab29edd2c7def20ba800e2",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "cb6290ed195bf8d42452662577567e13521a0dd93bf6f11ed5ce596b7ec7cb14"
+      }
+    },
+    {
+      "slot": "altiplano_silver_ore",
+      "target_repo_path": "public/game/altiplano/altiplano_silver_ore.png",
+      "origin": "generated",
+      "kind": "item_icon",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        32,
+        30
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "524ec9f664f55ec9968faea0019eba60329ac73ab6ab228ddb9465c78c711260",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "0b57dca714bc0ef2a4827f383bb73311c710e6fe44fa8583ce27a6436de6baf2"
+      }
+    },
+    {
+      "slot": "altiplano_quinoa_sack",
+      "target_repo_path": "public/game/altiplano/altiplano_quinoa_sack.png",
+      "origin": "generated",
+      "kind": "item_icon",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        38,
+        36
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "42342884e82a007d04bcaf0826b469269ea955dfe366d0ad42195a95993b7446",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "1d3507c2a97fae22bcd488d333db01a9219c3fd95c74805b51b8cf596db03a7c"
+      }
+    },
+    {
+      "slot": "altiplano_guide_post",
+      "target_repo_path": "public/game/altiplano/altiplano_guide_post.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        59,
+        82
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "22cd506332b756bc934fb0778b222bf616fa0134c821441f8106eb23f71972ab",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "0b57dca714bc0ef2a4827f383bb73311c710e6fe44fa8583ce27a6436de6baf2"
+      }
+    },
+    {
+      "slot": "altiplano_courtesy_board",
+      "target_repo_path": "public/game/altiplano/altiplano_courtesy_board.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        62,
+        82
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "e75929f582cbd14e9fa43c3b9abc56ecf81f025ec1043a536a71c7f64b152330",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "17a8d415212c0e9df499a08c2a62fe1991e5450ecf73baf7b1186e6972f2033d"
+      }
+    },
+    {
+      "slot": "altiplano_scale",
+      "target_repo_path": "public/game/altiplano/altiplano_scale.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        62,
+        58
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "0c02390de749267ab7f52f8fbd6197fe7a60726d66f7fc2f10b25f99d9d77b06",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "1d3507c2a97fae22bcd488d333db01a9219c3fd95c74805b51b8cf596db03a7c"
+      }
+    },
+    {
+      "slot": "altiplano_records_window",
+      "target_repo_path": "public/game/altiplano/altiplano_records_window.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        70,
+        66
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "7476dd8ac1b6d1da30fc75cfbbe3fa799b9cf1ea017bea29f0219c3cb0e85104",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "17a8d415212c0e9df499a08c2a62fe1991e5450ecf73baf7b1186e6972f2033d"
+      }
+    },
+    {
+      "slot": "altiplano_route_board",
+      "target_repo_path": "public/game/altiplano/altiplano_route_board.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        62,
+        82
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "e42c8f729eafae7ff47385c9cc2f0b94f0926c83bc3ef029a666fa2c67cb2ed2",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "17a8d415212c0e9df499a08c2a62fe1991e5450ecf73baf7b1186e6972f2033d"
+      }
+    },
+    {
+      "slot": "altiplano_rope_h",
+      "target_repo_path": "public/game/altiplano/altiplano_rope_h.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        166,
+        60
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "b3472bc31a19747ace9bec83980a31faff6534dd2aed187193101a7eb9e8b57d",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "0b57dca714bc0ef2a4827f383bb73311c710e6fe44fa8583ce27a6436de6baf2"
+      }
+    },
+    {
+      "slot": "altiplano_rope_v",
+      "target_repo_path": "public/game/altiplano/altiplano_rope_v.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        26,
+        98
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "7762ef7589bc7ce936e5158c132ce25c13ff0a2e3a901108634cab047df8ce52",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "0b57dca714bc0ef2a4827f383bb73311c710e6fe44fa8583ce27a6436de6baf2"
+      }
+    },
+    {
+      "slot": "altiplano_badge",
+      "target_repo_path": "public/game/altiplano/altiplano_badge.png",
+      "origin": "generated",
+      "kind": "map_icon",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        61,
+        62
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "91fa2f80a40b2542391625117739a69392ff649a57804eecea53a8237774c373",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "sheet of whole objects on flat magenta -> key -> cut -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "raw_sha256": "cb6290ed195bf8d42452662577567e13521a0dd93bf6f11ed5ce596b7ec7cb14"
+      }
+    },
+    {
+      "slot": "altiplano_ground",
+      "target_repo_path": "public/game/altiplano/altiplano_ground.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        256,
+        256
+      ],
+      "anchor_hint": "tile",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "d9c97e95d7875c8f76eedef51e2cdd2879169222926b4d52bcfdaada768e78f5",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
+        "raw_sha256": "c10d1c6aef0d2338263675ffb8956f6cc4b4b6c8059d7b2997c0e24ac878a0b0"
+      }
+    },
+    {
+      "slot": "altiplano_salt_patch",
+      "target_repo_path": "public/game/altiplano/altiplano_salt_patch.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        400,
+        240
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "0eeb62bf3cd913c438227a54f5757234b7727cdec675eac9718cd999c7a490a5",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
+        "raw_sha256": "e7b0648070fd34eb628069aed4bb689397dfce200fbc528453028695d048b5f0"
+      }
+    },
+    {
+      "slot": "altiplano_backdrop",
+      "target_repo_path": "public/game/altiplano/altiplano_backdrop.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "new (Act 2 region slice 1)",
+      "scenes": "AltiplanoScene",
+      "size": [
+        1100,
+        250
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "scripts/art/gpt_generate.py then scripts/art/altiplano_cut.py",
+      "sha256": "4530273c56754b21b8c07c56be5129fc0bd975e174f64eb909d675c679c95d3b",
+      "qa": {
+        "score": 4,
+        "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "gpt-image-2 (hosted image model, text prompt only)",
+        "seed": "n/a (hosted model, not seedable)",
+        "date": "2026-12-24",
+        "post": "single image -> box downsample -> offset-blend seam -> ground-mix of two renders (rocky at 30% contrast + a quiet fine-speckle render) so props read -> palette lock (salt patch: ragged mask over the tiled salt tile)",
+        "raw_sha256": "0966f91ef1c2821d9502a3094e6da6da730fdc6497773ea5e0731ffb016851af"
+      }
+    },
+    {
+      "slot": "hud_icon_item_brine_sample_andes",
+      "hud_slot": "item:brine_sample_andes",
+      "target_repo_path": "public/assets/game/ui/icons/item_brine_sample_andes.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Act 2 slice 1",
+        "date": "2026-12-24",
+        "tool": "Pillow: downsized from the shipped Altiplano sprite",
+        "seed": "n/a",
+        "style": "32x32 RGBA, 1px dark-brown outline, warm palette"
+      },
+      "qa": {
+        "score": 3,
+        "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
+      }
+    },
+    {
+      "slot": "hud_icon_item_silver_ore_andes",
+      "hud_slot": "item:silver_ore_andes",
+      "target_repo_path": "public/assets/game/ui/icons/item_silver_ore_andes.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Act 2 slice 1",
+        "date": "2026-12-24",
+        "tool": "Pillow: downsized from the shipped Altiplano sprite",
+        "seed": "n/a",
+        "style": "32x32 RGBA, 1px dark-brown outline, warm palette"
+      },
+      "qa": {
+        "score": 3,
+        "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
+      }
+    },
+    {
+      "slot": "hud_icon_item_quinoa_grain",
+      "hud_slot": "item:quinoa_grain",
+      "target_repo_path": "public/assets/game/ui/icons/item_quinoa_grain.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "size": [
+        32,
+        32
+      ],
+      "provenance": {
+        "card": "Act 2 slice 1",
+        "date": "2026-12-24",
+        "tool": "Pillow hand-placed seed heap",
+        "seed": "n/a",
+        "style": "32x32 RGBA, 1px dark-brown outline, warm palette"
+      },
+      "qa": {
+        "score": 3,
+        "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
+      }
     }
   ]
 }

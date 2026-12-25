@@ -157,6 +157,29 @@ export const WORLD_LOCATIONS = {
     travelIcon: '🚲',
     travelIconArt: ART.map_travel_bike,
   },
+
+  // Act 2, Mexico & Andes, slice 1. arc.md section 3.1: the finished e-bike
+  // is what opens this road, so travel needs the e-bike proven at the bench
+  // (state.ebike.proven) as well as Act 1 complete.
+  andes_altiplano: {
+    id: 'andes_altiplano',
+    name: 'Altiplano Cooperative',
+    description: 'A high-plain cooperative in the Andes. Greet people in their languages, read the cold-pack records, ride the e-bike to the brine ponds.',
+    icon: '⛰️',
+    iconArt: ART.altiplano_badge,
+    region: 'wider_earth',
+    type: 'resource',
+    difficulty: 2,
+    entryScene: 'AltiplanoScene',
+    mapPos: { x: 0.88, y: 0.5 },
+    unlockReq: { act1Complete: true, ebikeProven: true },
+    lockHint: 'Finish Act 1 and prove your e-bike at the garage bench to ride this road.',
+    educationalDomain: 'batteries in cold thin air, energy budgeting, courtesy and trust',
+    rewards: ['brine_sample_andes', 'silver_ore_andes', 'quinoa_grain'],
+    travelTime: 'A long e-bike ride',
+    travelIcon: '🚲',
+    travelIconArt: ART.map_travel_bike,
+  },
 };
 
 // ── Helper Functions ────────────────────────────────────────────────────────
@@ -211,6 +234,7 @@ export function isLocationUnlocked(locationId, state) {
     for (const q of req.questsAll) { if (!completed.includes(q)) return false; }
   }
   if (req.act1Complete && !evaluateAct1(state).complete) return false;
+  if (req.ebikeProven && state?.ebike?.proven !== true) return false;
   return true;
 }
 
