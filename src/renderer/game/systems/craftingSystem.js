@@ -85,11 +85,11 @@ export const RECIPES = {
   hydration_jelly: {
     id: 'hydration_jelly',
     name: 'Cactus Water Jelly',
-    ingredients: ['prickly_pear_fruit', 'barrel_cactus_pulp'],
+    ingredients: ['prickly_pear_fruit'],
     processing: 'raw',
     result: 'hydration_jelly',
-    description: 'Emergency hydration from two cactus species.',
-    effectSources: ['prickly_pear', 'barrel_cactus'],
+    description: 'A juicy jelly from prickly pear fruit.',
+    effectSources: ['prickly_pear'],
     difficulty: 'beginner',
   },
 };

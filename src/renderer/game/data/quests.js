@@ -337,8 +337,8 @@ const QUESTS = {
     id: 'desert_survival',
     title: 'Desert Survival Basics',
     description:
-      'Learn how to find water and energy from desert plants — ' +
-      'essential knowledge for any desert adventurer!',
+      'Learn which desert plants give water and food, and which ones ' +
+      'to leave alone!',
     giver: 'jamilla',
     category: 'ecology',
     steps: [
@@ -346,7 +346,7 @@ const QUESTS = {
         id: 'talk_survival',
         type: 'dialogue',
         text:
-          'Zuzu, the desert is beautiful, but it can be dangerous. Do you know how to get water and food from plants out here? Stick with me and I\'ll show you the basics.',
+          'Zuzu, the desert is beautiful, but it can be dangerous. Do you know how to get water and food from plants out here? Stick with me and I\'ll show you the basics. Rule one: ask a grown-up before you touch or taste any wild plant.',
       },
       {
         id: 'find_prickly_pear',
@@ -359,27 +359,29 @@ const QUESTS = {
         id: 'learn_hydration',
         type: 'dialogue',
         text:
-          'Prickly pear fruit is full of water and natural sugar. People who live in the desert have used it to stay hydrated for thousands of years. You can even cook and eat the pads!',
+          'Prickly pear fruit is full of water and natural sugar. People who live in the desert have used it to stay hydrated for thousands of years. You can even cook and eat the pads! It has tiny spines, so a grown-up helps pick and peel it.',
       },
       {
         id: 'find_barrel',
-        type: 'forage',
-        text: 'Find a barrel cactus and carefully extract some pulp.',
-        requiredItem: 'barrel_cactus_pulp',
-        hint: 'Barrel cacti are round and grow in dry areas. Be careful — the pulp is bitter!',
+        // Looked at, never picked: the next line calls it emergency-only
+        // (card #418).
+        type: 'observe',
+        text: 'Find a barrel cactus. Just look: do not cut it, pick it or taste it.',
+        requiredObservation: 'barrel_cactus',
+        hint: 'Barrel cacti are round and grow in dry areas. Walk up and look at one.',
       },
       {
         id: 'learn_risk',
         type: 'dialogue',
         text:
-          'Barrel cactus pulp has some moisture, but it\'s sour and it can give you stomach cramps. It is for a real emergency only! Prickly pear is much safer.',
+          'Barrel cactus pulp has some moisture, but it\'s sour and it can give you stomach cramps. It is for a real emergency only, and only with a grown-up who knows how. We leave it growing. Prickly pear is much safer.',
       },
       {
         id: 'craft_jelly',
         type: 'craft',
-        text: 'Craft Cactus Water Jelly from prickly pear and barrel cactus.',
+        text: 'Make Cactus Water Jelly from the prickly pear fruit. Ask a grown-up to help with the spines.',
         requiredRecipe: 'hydration_jelly',
-        hint: 'Combine prickly pear fruit and barrel cactus pulp.',
+        hint: 'You need prickly pear fruit. Ask a grown-up to help.',
       },
       {
         id: 'quiz_survival',
@@ -395,7 +397,7 @@ const QUESTS = {
         id: 'complete_survival',
         type: 'complete',
         text:
-          'You now know desert survival basics!\n\nJamilla nods: "Knowing which plants help and which are risky. That\'s the difference between an adventurer and a tourist!"\n\nYou learned: Desert hydration and plant safety',
+          'You now know desert survival basics!\n\nJamilla nods: "Knowing which plants help and which are risky. That\'s the difference between an adventurer and a tourist! And always ask a grown-up before you taste a wild plant."\n\nYou learned: Desert hydration and plant safety',
       },
     ],
     reward: {

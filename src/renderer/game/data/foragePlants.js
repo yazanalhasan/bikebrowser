@@ -42,7 +42,8 @@ export const FORAGE_PLANTS = {
   barrel_cactus: {
     pick: 'It holds water, but it tastes bitter.',
     items: ['barrel_cactus_pulp'],
-    desc: 'Barrel cactus — it has moisture inside but the pulp is bitter and can cause nausea.',
+    desc: 'Barrel cactus — it has moisture inside but the pulp is bitter and can cause nausea. '
+      + 'Leave it growing, and ask a grown-up before touching it.',
   },
   jojoba: {
     pick: 'The seeds hold a slippery wax.',

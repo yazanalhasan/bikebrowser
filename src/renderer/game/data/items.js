@@ -278,7 +278,7 @@ const ITEMS = {
   hydration_jelly: {
     id: 'hydration_jelly',
     name: 'Cactus Water Jelly',
-    description: 'Prickly pear and barrel cactus gel — emergency hydration.',
+    description: 'Juicy prickly pear jelly. Helps you stay hydrated.',
     icon: '🧊',
     category: 'crafted',
     stackable: true,

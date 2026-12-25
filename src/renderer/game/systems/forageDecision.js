@@ -80,6 +80,9 @@ export function decideForage({ state, species, pickedThisVisit = false }) {
   const inventory = state?.inventory || [];
   const none = { item: null, reason: null, advancesStep: false, declined: null };
   if (!items.length) return none;
+  // Desert Survival calls the barrel cactus emergency-only and asks the child
+  // to look at it, so looking must not put its pulp in the pack (card #418).
+  if (species === 'barrel_cactus' && state?.activeQuest?.id === 'desert_survival') return none;
 
   const step = currentForageStep(state);
   if (step && items.includes(step.requiredItem)) {
