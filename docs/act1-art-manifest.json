@@ -11246,7 +11246,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "ee1f15adb590aa75eba76f12684c7e0e510e5086d1e09dc856cd63faf05a2844",
+      "sha256": "7a3617a51cc90c81b2215ec95844330427fdbd97b9f8589cbbdcdadf991fbcc7",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11254,7 +11254,7 @@
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 2074,
@@ -11275,7 +11275,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "66e34ffb71341905455d1064b066abe01b2d601d1f3b85dbaf57a80f9b954437",
+      "sha256": "43a10d9e9faa89177ec87548c0b4d956a92a7bbf197fdaed5df1ed76ccee010a",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11283,7 +11283,7 @@
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit). Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit).",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit). Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit). Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 4074,
@@ -11304,7 +11304,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "567acee6a812d4e0936391d45e19a7442f1b6a996a2c4e94549e25429a1a3f17",
+      "sha256": "e0116ad4b70723aa379bbcd89fd413ed000e164bd6055a46adc1a1b9dbfa9f0a",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11312,7 +11312,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728301,
@@ -11333,7 +11333,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "a78df82698319cae0d533b5458be517f8bbb1f47164c99ae2ced797388966ea7",
+      "sha256": "3197b817538f6da438983d0ec39fb3d9ee689bc3049b99d59844fc3fc52a4102",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11341,7 +11341,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728302,
@@ -11362,7 +11362,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "cf58a108e804940cfa1cb9c412c0a56f1454a2ad9d0b047d6a8f0a693258614a",
+      "sha256": "d8ca07a12c4d058a194292a397d2cac64f80ad35bf1546f0b3a13ea4cee08ff4",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11370,7 +11370,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728101,
@@ -11385,13 +11385,13 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        76,
+        75,
         67
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "ab30b7d0b0b815585bb27df443f82321b8d4226022a658c20688b4b2c4d1f0c8",
+      "sha256": "8253324a3dc87df7351af2c468585face24c84241b35c752ca0d5a0701f75e94",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11399,7 +11399,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit).",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit). Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728102,
@@ -11420,7 +11420,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "c2d6fd29f546c3162b13c01835a0ae48c5deb72f33c51703bd4df569340f0f3a",
+      "sha256": "7533ecee511fc62115a36bd7fd8cee14505c12cb6a01d4c4a3925f54ece3d423",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11428,7 +11428,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728401,
@@ -11449,7 +11449,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "16fe84541e9982710b9a2b15b2c5c45931d33a41df59a037633c0d6cc2248c84",
+      "sha256": "bcc2e9d046fb791d0a01cecd1506c57c3aa216358249c05c3cd03d348cb0b83d",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11457,7 +11457,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728402,

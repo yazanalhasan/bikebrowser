@@ -11,7 +11,7 @@
       54,
       64
     ],
-    "sha256": "ee1f15adb590aa75eba76f12684c7e0e510e5086d1e09dc856cd63faf05a2844",
+    "sha256": "7a3617a51cc90c81b2215ec95844330427fdbd97b9f8589cbbdcdadf991fbcc7",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -39,7 +39,7 @@
     "raw_sha256": "3bf20f6aa36d44d9961cd3c70037fea746bc67b97714379aeb65030cd0b07f0f",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337
   },
   {
@@ -54,7 +54,7 @@
       54,
       64
     ],
-    "sha256": "66e34ffb71341905455d1064b066abe01b2d601d1f3b85dbaf57a80f9b954437",
+    "sha256": "43a10d9e9faa89177ec87548c0b4d956a92a7bbf197fdaed5df1ed76ccee010a",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -82,7 +82,7 @@
     "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit). Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit).",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit). Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit). Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337
   },
   {
@@ -97,7 +97,7 @@
       56,
       46
     ],
-    "sha256": "567acee6a812d4e0936391d45e19a7442f1b6a996a2c4e94549e25429a1a3f17",
+    "sha256": "e0116ad4b70723aa379bbcd89fd413ed000e164bd6055a46adc1a1b9dbfa9f0a",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -125,7 +125,7 @@
     "raw_sha256": "ded1ce8086a8d7edaef7706ca1fd79905568332202fa82cbefa9b57d554cda28",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -148,7 +148,7 @@
       56,
       52
     ],
-    "sha256": "a78df82698319cae0d533b5458be517f8bbb1f47164c99ae2ced797388966ea7",
+    "sha256": "3197b817538f6da438983d0ec39fb3d9ee689bc3049b99d59844fc3fc52a4102",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -176,7 +176,7 @@
     "raw_sha256": "cef0de597b6343db885d6dbd2922369f725cbaf3151cb1c84febe31700e63a3f",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -199,7 +199,7 @@
       76,
       66
     ],
-    "sha256": "cf58a108e804940cfa1cb9c412c0a56f1454a2ad9d0b047d6a8f0a693258614a",
+    "sha256": "d8ca07a12c4d058a194292a397d2cac64f80ad35bf1546f0b3a13ea4cee08ff4",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -227,7 +227,7 @@
     "raw_sha256": "98f10fdd83a122341d6ee30937cc2cfc4f8b78b0f3aba179d7ae7e2fed231d82",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -247,10 +247,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      76,
+      75,
       67
     ],
-    "sha256": "ab30b7d0b0b815585bb27df443f82321b8d4226022a658c20688b4b2c4d1f0c8",
+    "sha256": "8253324a3dc87df7351af2c468585face24c84241b35c752ca0d5a0701f75e94",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -278,7 +278,7 @@
     "raw_sha256": "fbf7633ac071aee6f8aadcd8f89cf6129577c85d157cd96cbb6c574a56bcd830",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit).",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit). Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -301,7 +301,7 @@
       64,
       60
     ],
-    "sha256": "c2d6fd29f546c3162b13c01835a0ae48c5deb72f33c51703bd4df569340f0f3a",
+    "sha256": "7533ecee511fc62115a36bd7fd8cee14505c12cb6a01d4c4a3925f54ece3d423",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -329,7 +329,7 @@
     "raw_sha256": "42d37f1b0ef25dc9d36ad88393fb65fb39fa9c5d7f1fa1ac02ce76ce14d27809",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -352,7 +352,7 @@
       64,
       59
     ],
-    "sha256": "16fe84541e9982710b9a2b15b2c5c45931d33a41df59a037633c0d6cc2248c84",
+    "sha256": "bcc2e9d046fb791d0a01cecd1506c57c3aa216358249c05c3cd03d348cb0b83d",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -380,7 +380,7 @@
     "raw_sha256": "03b46da9daa14225cb7222a34c31b89c0238659ae37258de8e651f10b9025f8b",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: detached outline pixels removed (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",

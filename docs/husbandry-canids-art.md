@@ -4,14 +4,14 @@ The four dog pairs were painted from the `58db04c1~1` pre-render cuts. Blender s
 
 | key | size | sha256 | seed |
 |---|---:|---|---:|
-| `dog_sled_idle` | 54x64 | `ee1f15adb590aa75` | 2074 |
-| `dog_sled_action` | 54x64 | `66e34ffb71341905` | 4074 |
-| `dog_wool_idle` | 56x46 | `567acee6a812d4e0` | 728301 |
-| `dog_wool_action` | 56x52 | `a78df82698319cae` | 728302 |
-| `dog_mastiff_idle` | 76x66 | `cf58a108e804940c` | 728101 |
-| `dog_mastiff_action` | 76x67 | `ab30b7d0b0b81558` | 728102 |
-| `dog_swahili_idle` | 64x60 | `c2d6fd29f546c316` | 728401 |
-| `dog_swahili_action` | 64x59 | `16fe84541e998271` | 728402 |
+| `dog_sled_idle` | 54x64 | `7a3617a51cc90c81` | 2074 |
+| `dog_sled_action` | 54x64 | `43a10d9e9faa8917` | 4074 |
+| `dog_wool_idle` | 56x46 | `e0116ad4b70723aa` | 728301 |
+| `dog_wool_action` | 56x52 | `3197b817538f6da4` | 728302 |
+| `dog_mastiff_idle` | 76x66 | `d8ca07a12c4d058a` | 728101 |
+| `dog_mastiff_action` | 75x67 | `8253324a3dc87df7` | 728102 |
+| `dog_swahili_idle` | 64x60 | `7533ecee511fc621` | 728401 |
+| `dog_swahili_action` | 64x59 | `bcc2e9d046fb791d` | 728402 |
 | `fox_silver_idle` | 50x52 | `08e21403a1f05f53` | 2074 |
 | `fox_silver_action` | 49x52 | `b6b639d7012c83c6` | 4000 |
 

@@ -354,7 +354,7 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
-  "husbandry.dog_mastiff_action": Object.freeze({ key: "husbandry.dog_mastiff_action", path: "game/husbandry/canids/dog_mastiff_action.png", anchor: "ground", width: 76, height: 67, slot: "dog_mastiff_action" }),
+  "husbandry.dog_mastiff_action": Object.freeze({ key: "husbandry.dog_mastiff_action", path: "game/husbandry/canids/dog_mastiff_action.png", anchor: "ground", width: 75, height: 67, slot: "dog_mastiff_action" }),
   "husbandry.dog_mastiff_idle": Object.freeze({ key: "husbandry.dog_mastiff_idle", path: "game/husbandry/canids/dog_mastiff_idle.png", anchor: "ground", width: 76, height: 66, slot: "dog_mastiff_idle" }),
   "husbandry.dog_sled_action": Object.freeze({ key: "husbandry.dog_sled_action", path: "game/husbandry/canids/dog_sled_action.png", anchor: "ground", width: 54, height: 64, slot: "dog_sled_action" }),
   "husbandry.dog_sled_idle": Object.freeze({ key: "husbandry.dog_sled_idle", path: "game/husbandry/canids/dog_sled_idle.png", anchor: "ground", width: 54, height: 64, slot: "dog_sled_idle" }),

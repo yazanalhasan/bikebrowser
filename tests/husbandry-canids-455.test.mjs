@@ -34,3 +34,21 @@ test('action forelegs carry coat texture, not a flat post or bar', () => {
     assert.ok(n >= 10, `${name} leg: only ${n} tones`);
   }
 });
+
+test('dog sprites have no detached outline pixels', () => {
+  const keys = ['mastiff', 'sled', 'swahili', 'wool'].flatMap((k) => [`dog_${k}_idle`, `dog_${k}_action`]);
+  for (const key of keys) {
+    const png = load(key);
+    const isInk = ([r, g, b, a]) => a >= 128 && r === 42 && g === 26 && b === 20;
+    const isFill = (x, y) => x >= 0 && y >= 0 && x < png.width && y < png.height
+      && rgba(png, x, y)[3] >= 128 && !isInk(rgba(png, x, y));
+    let orphans = 0;
+    for (let y = 0; y < png.height; y++) {
+      for (let x = 0; x < png.width; x++) {
+        if (!isInk(rgba(png, x, y))) continue;
+        if (![-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => isFill(x + dx, y + dy)))) orphans++;
+      }
+    }
+    assert.equal(orphans, 0, `${key}: ${orphans} detached outline pixels`);
+  }
+});
