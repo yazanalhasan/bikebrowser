@@ -1,0 +1,206 @@
+# Local-name labels: signs, map, scene landmarks, codex (card #401, HUS-L4)
+
+**Status: DRAFT, awaiting `bikebrowser-lead` approval. No art is generated and nothing is wired until then.**
+
+Rulings: #394 (teach local names), #393 (Arabic names in Palestine / Bilad al-Sham), #392 (no colonial
+framing), #391, #368 (spec first), #363 (art is re-reviewed once wired), #111.
+Data: `src/renderer/game/data/localNames.js` (card #398, branch `eb/card-398` at `159797f3`, not yet merged).
+
+## 1. What a label says
+
+The record's own `localName` is always first and largest. Nothing else is ever above it or left of it
+in reading order.
+
+| Line | Content | Rule |
+|---|---|---|
+| 1 | `localName` | Exactly as stored. Never re-cased, abbreviated, letter-spaced or auto-transliterated. |
+| 2 (smaller) | `romanized` if it differs from `localName`, otherwise the first `alsoKnownAs[].name`, otherwise nothing | Exonyms and imposed names appear only here or lower. |
+| Detail card / codex only | every `alsoKnownAs` with its `note`, `meaning`, `pronunciation`, `scientificName` | In-world signs and map stay at two lines. |
+
+- On a detail card, a second name is introduced as "also called", never "real name" or "official name".
+- `meaning` is shown as "What it means: …". If `meaning` is `null`, the line is left out. Never write one to fill the space.
+- Art never supplies a name, meaning or pronunciation. All words come from the record at runtime.
+- **Palestine / Bilad al-Sham (#393):** line 1 is the Arabic name in Arabic script. Line 2 is its
+  romanization. Hebrew and colonial names are not stored in `alsoKnownAs` and never appear on a label;
+  they may occur only inside quoted source titles, citations and URLs. If the specific Arabic name is not
+  yet verified, the label shows the regional name, فلسطين (Palestine) or بلاد الشام (Bilad al-Sham).
+- **Unverified records (proposed, lead to confirm):** signs, map and landmarks show only
+  `verified:'source'` names. `verified:'unverified'` records appear only in the codex, with the badge
+  "not checked yet". Until a name is verified, the sign keeps the text it has today.
+- `nativeCheck:'pending'` (today: every record) shows the badge "waiting for a speaker to check" in the
+  codex. It does not add text to signs or the map.
+
+## 2. Label surfaces
+
+| # | Surface | Renderer today | Lines | Art needed |
+|---|---|---|---|---|
+| S1 | Station signs (street and exit signs, bench and station signs) | Phaser Text, `WorldLabel` | 2 | blank sign plate |
+| S2 | Region map (`WorldMapScene`: region and location names, locked nodes) | Phaser Text | 2 | blank name ribbon |
+| S3 | Scene landmarks (proximity captions on places, plants, animals, tools) | `WorldLabel` | 2 | blank caption plate (optional) |
+| S4 | Codex icons and entries (`NameCodex.jsx`, #400) | React DOM | 2 in list, all in detail | one icon per record, one entry frame |
+| S5 | Scene zone badge (`zoneLabel.js`, React HUD) | DOM | 2 | none |
+| S6 | Detail card after tapping S1–S3 | DOM preferred | all | reuses S4 |
+| S7 | Dialogue, quest and journal text that names a thing | DOM / Phaser | inline: `localName (romanized)` | none |
+
+Locked or undiscovered map nodes follow the existing fog and lock rules; a label must not reveal a place earlier.
+
+## 3. Sizes at 390x844 (CSS pixels)
+
+These are on-screen sizes after camera zoom. `WorldLabel` already counter-scales by `1/zoom`; plain
+Phaser Text must divide by zoom, as `titleFloorPx` in `ui/sceneTitle.js` does. **No label text is below
+12 CSS px.** (`LABEL_STYLE.fontSize` is 11 and the map uses 11 px today; local-name labels must not inherit that.)
+
+| Surface | Line 1 Latin / Arabic-script / Chinese / tall scripts | Line 2 | Max width | Padding x/y |
+|---|---|---|---|---|
+| S1 sign | 16 / 19 / 18 / 19 | 12 (Arabic-script 14) | 200 | 10 / 6 |
+| S2 map | 13 / 16 / 15 / 16 | 12 (Arabic-script 13) | 120 | 6 / 3 |
+| S3 landmark | 14 / 17 / 16 / 17 | 12 (Arabic-script 14) | 180 | 9 / 5 |
+| S4 list row | 20 / 24 / 22 / 24 | 14 (Arabic-script 16) | row width, min height 56 | 12 / 8 |
+| S4/S6 detail | 26 / 30 / 28 / 30 | 16; meaning 16 | card width 342 | 16 / 12 |
+
+"Tall scripts" means Tai Tham, Tai Le, New Tai Lue and Nastaliq.
+
+- Line height: Latin and Chinese 1.3; Latin with stacked marks 1.4; Arabic-script and tall scripts 1.6 (Nastaliq 2.0).
+- Plate width and height come from **measured text**, not character count. `WorldLabel` currently
+  estimates `length × 0.58 × fontSize`, caps at 164 and sets `fixedWidth`; that clips Chinese and Arabic.
+- Too wide: wrap line 1 at spaces to two rows, then grow the plate; then shrink to no less than the
+  Latin size in the row (never below 12). No ellipsis, no splitting a word.
+- Stay clear of the top 54 px, the 56 px right HUD rail, the touch D-pad and action buttons.
+- Signs and nodes that can be tapped have a hit area of at least 44 x 44. No hover-only information.
+- Two labels must not overlap; show the nearest landmark label only (`nearRadius`).
+- Cream plate, dark text (`uiCream` / `uiTextDark`), contrast at least 4.5:1. Colour alone never marks
+  "local" versus "other"; order and size do.
+
+Positions and plate anchors go in the scene's `public/layouts/<scene>.layout.json` (CLAUDE.md layout
+rule). Widths, sizes and padding above belong in one shared style module, not in scene files.
+
+## 4. Scripts and fonts
+
+### 4.1 What the repo's fonts cover
+
+Checked with fontTools on the fixtures below. OpenDyslexic (WOFF2) was **not** checked (no Brotli decoder here).
+
+| Font | Missing |
+|---|---|
+| Lexend | Arabic, Chinese, pinyin `ǜ`, several Lushootseed letters. Turkish, Quechua (incl. U+02BC), Aymara, Kurmanji fixtures covered. |
+| Atkinson Hyperlegible | Arabic, Chinese, `İ`, U+02BC, pinyin `ǎ ǐ ǔ ǜ`, Lushootseed |
+
+Canvas labels use `sans-serif` today, so the other scripts depend on whatever the device has.
+
+### 4.2 Requirement
+
+Bundle subsetted Noto fonts (SIL Open Font License; keep the licence file) under `public/fonts/noto/`,
+precached for offline play: Noto Sans (Latin and modifier letters), Noto Naskh Arabic (Arabic, Persian,
+Sorani, Hawrami, Jawi), Noto Nastaliq Urdu (only if Urdu text ships), Noto Sans SC (subset to characters
+used), and Noto Sans New Tai Lue / Tai Le / Tai Tham only if a sourced record needs one. One font stack,
+chosen per record from `language`. Where a reading font the child picked lacks a glyph, fall back to the
+Noto face for the whole line, never letter by letter. Adding the files is an engine card, not this one.
+
+### 4.3 Rendering rules
+
+- **Load first:** `await document.fonts.load(...)` with the actual string before creating Phaser Text;
+  otherwise the fallback glyphs are baked into the canvas texture.
+- **Arabic-script shaping:** draw each line as one string. In Phaser 4.2.1 a non-zero `letterSpacing`
+  draws letter by letter, which unjoins Arabic and can detach combining marks: keep it 0. Do not use
+  `useAdvancedWrap` (it can split inside a word) or BitmapText (no shaping).
+- **Direction:** line 1 and line 2 are separate objects, each with its own direction. Right-to-left lines
+  set `rtl: true`. Phaser's RTL mode attaches the text canvas to the DOM and changes the drawing origin,
+  so origin and alignment need a real-browser check at wiring.
+- **DOM:** every name is in its own element with `lang` and `dir` (`dir="auto"` or `<bdi>` inline), so
+  punctuation does not jump sides. Dyslexia-mode `letter-spacing` is reset to `normal` on Arabic-script and tall-script names.
+- **Casing:** no `uppercase` styling. Turkish `i/İ` and `ı/I` must survive (`lang="tr"`).
+- **Sharpness:** the game runs `pixelArt: true`. Label text needs device-pixel-ratio resolution and linear
+  filtering, or Arabic dots and accents break up.
+- **Stored text:** Unicode NFC. Keep the apostrophe the source uses (current data uses U+0027); the font
+  must also cover U+02BC. Keep zero-width non-joiner U+200C in Persian.
+- **Chinese:** wraps between characters only if allowed by the measuring code; the default space-only wrap
+  will not wrap it. Tone marks sit on the pinyin line, `lang="zh-Latn"`.
+
+### 4.4 Rendering test strings
+
+Two kinds. **Record** strings come from `localNames.js` or the rulings. **Glyph** strings are character
+inventories to test the font; they are not words or names and must never appear in the game.
+
+| Script / language | Kind | Test string | Pass when |
+|---|---|---|---|
+| Arabic, Palestine / Levant (`ar-apc`) | record (regional names) | `فلسطين` · `بلاد الشام` | joined, right to left |
+| Arabic (`ar-arb`) | record | `سمر` · `جمل` · `زيت` | joined, right to left |
+| Arabic with vowel marks | glyph | `بَ بُ بِ بْ بّ لا` | marks stay on their letters; lam-alef ligates |
+| Arabic + Latin, mixed direction | record | `فلسطين (Palestine) 1` | brackets and digit do not jump |
+| Persian (`fa`) | record | `درخت` · `بز` · `نمک` | joined, right to left |
+| Persian letters and U+200C | glyph | `پ چ ژ گ ک ی` · `ه‌ا` | all drawn; the pair after `ه` stays unjoined |
+| Kurdish, Sorani | glyph | `ڕ ڵ ۆ ێ ە ڤ` | all drawn |
+| Kurdish, Hawrami | glyph | `ڎ ۊ ۋ ێ` | all drawn |
+| Kurdish, Kurmanji | glyph | `Ç Ê Î Ş Û ç ê î ş û` | all drawn |
+| Urdu (`pakistan` region) | glyph | `ٹ ڈ ڑ ں ھ ے` | all drawn |
+| Jawi (`malay` region) | glyph | `چ ڠ ڤ ݢ ۏ ڽ` | all drawn |
+| Quechua (`qu`) | record + glyph | `Qhapaq Ñan` · `Q'eswachaka` · `chʼ kʼ pʼ qʼ tʼ` | tilde and apostrophes intact |
+| Aymara (`ay`) | glyph | `ä ï ü ñ chʼ khʼ phʼ qʼ tʼ Ä Ï Ü Ñ` | marks not clipped at the top |
+| Turkish (`tr`) | record + glyph | `Göbekli Tepe` · `Karacadağ` · `buğday` · `çay` · `İ ı Ş ş` | dotted and dotless i distinct |
+| Swahili (`sw`) | record + glyph | `Kilwa Kisiwani` · `ng'` | apostrophe intact |
+| Chinese, simplified (`zh-cmn`) | record | `竹` · `大象` · `茶` | no missing-glyph boxes |
+| Pinyin | record + glyph | `zhú` · `dàxiàng` · `chá` · `ǎ ǐ ǔ ǖ ǘ ǚ ǜ` | tones distinct at 12 px |
+| New Tai Lue / Tai Le / Tai Tham (Yunnan) | glyph | `ᦀ ᦁ ᦂ` · `ᥐ ᥑ ᥒ` · `ᨠ ᨡ ᨣ` | all drawn |
+| O'odham (`arizona` region) | glyph | `ḍ ṣ ḷ ñ ŋ Ḍ Ṣ :` | underdots not clipped |
+| Lushootseed (Coast Salish, #394) | glyph | `ʔ ʷ x̌ č ə ƛ̕ ɬ` | stacked marks stay on their letters |
+
+Every string is checked at 12 px and at line-1 size, in Phaser canvas and DOM, on Windows and Linux,
+with the network off. Glyph sets for Kurdish, Jawi, Tai, O'odham and Lushootseed need a speaker or an
+opened orthography source before any real text is written in them.
+
+## 5. `artLabelKey` and art hand-off
+
+One field, one meaning: **the key of the record's picture icon.** The picture has no text in it.
+
+    artLabelKey = 'ln_' + kind + '_' + id.replaceAll('-', '_')
+
+| Record `id` | `artLabelKey` |
+|---|---|
+| `andes-qhapaq-nan` | `ln_place_andes_qhapaq_nan` |
+| `turkish-cay` | `ln_food_turkish_cay` |
+| `persian-badgir` | `ln_tool_persian_badgir` |
+| `arabian-jamal` | `ln_animal_arabian_jamal` |
+
+Plates are shared per region and are **derived, not stored**: `ln_plate_sign_<regionId>`,
+`ln_plate_map_<regionId>`, `ln_plate_landmark_<regionId>`; codex frame `ln_frame_codex`.
+
+- `artLabelKey` stays `null` until the art is approved and loaded. Lookups go through the manifest
+  (`hasArt` / `addArt`); a missing key draws the code-made cream plate and no icon.
+- `tests/local-names.test.mjs` asserts `artLabelKey === null`; the card that sets the first key must
+  change that to "null or the formula above".
+
+**Art cards produce** (after approval):
+
+1. Plates: blank, transparent PNG, 9-slice (source 192 x 96, corners 24), flat quiet centre for text,
+   large enough for three rows of Arabic. No lettering, pseudo-lettering, flags or emblems.
+2. Icons: 128 x 128 transparent PNG, readable at 48 px (codex) and 24 px (map).
+3. Style per `ART_BIBLE.md`. No text baked into any image (Art Bible F); image generators also break
+   Arabic and tone marks.
+4. No real-person likeness. No costume, face or "typical person" standing for a people; no sacred or
+   religious motif as decoration. Regional motifs come from an opened source noted on the art card.
+   Ruling #111 applies.
+
+Review: `chatgpt-art-director` on the sheets, then again wired in at 1280x720, 1024x768 and 390x844 (#363).
+
+## 6. Order of work
+
+1. Lead approves this spec.
+2. Art cards make plates and icons (may start on approval; #368).
+3. Wiring and merge wait for HUS-L1 (#398) and the audits (#363); codex is #400, lint #399, audio #402.
+
+## 7. Check against #393, and open items
+
+| #393 requirement | Where met |
+|---|---|
+| Arabic name is the local name and comes first | §1, §3 |
+| No Hebrew or colonial name as a place name in our text or art | §1, §5 |
+| Unverified specific name: use the regional name, never guess | §1, §4.4 (only regional Arabic names used as fixtures) |
+
+Open (data or decisions this spec cannot supply):
+
+- **No Palestine / Bilad al-Sham records or `regionId` exist** in `localNames.js` / `regions.js`.
+  Sources are card #404; which `regionId` they use is for the lead.
+- **Some Arabic, Persian and Kurdish place and tool records are stored in Latin letters only** (for example
+  `arabian-taif`, `arabian-falaj`, `persian-neyshabur`, `persian-hawraman`). "Local script first" is not
+  met for them until a source for the script spelling is opened (cards #404–#406).
+- Lead to confirm: unverified names appear only in the codex (§1).
