@@ -361,3 +361,52 @@ test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.waitForTimeout(500);
   expect((await bench(page)).step).toBe('test');
 });
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`naming line ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`no naming line runs into the title, the lab tag or a control (${name})`, async ({ page }) => {
+      await openLab(page);
+      const bad = [];
+      for (const b of [{ stage: 0 }, ...QUEST_BENCHES]) {
+        await openBench(page, b.stage, b.quest || 'none');
+        const found = await scene(page, (s, stage) => {
+          s._bench = { ...s._bench, step: 'name', guess: 0 };
+          s._render();
+          const cam = s.cameras.main;
+          const rect = s.game.canvas.getBoundingClientRect();
+          const onPage = (b) => ({
+            left: rect.x + (b.x - cam.worldView.x) * cam.zoom,
+            top: rect.y + (b.y - cam.worldView.y) * cam.zoom,
+            right: rect.x + (b.right - cam.worldView.x) * cam.zoom,
+            bottom: rect.y + (b.bottom - cam.worldView.y) * cam.zoom,
+          });
+          const texts = s._parts.filter((p) => p.type === 'Text');
+          const line = texts.find((p) => p.text === s._module.concept);
+          const title = texts.find((p) => p.text === s._module.title);
+          const a = onPage(line.getBounds());
+          const others = [['title', onPage(title.getBounds())]];
+          for (const el of document.querySelectorAll('[data-testid="zone-label"], button')) {
+            const r = el.getBoundingClientRect();
+            if (r.width && r.height) others.push([el.textContent.trim() || el.title || 'button', r]);
+          }
+          for (const key of Object.keys(s.layout).filter((k) => /^bench_(plant|slider_\d|switch)$/.test(k))) {
+            const i = Number(key.split('_')[2]);
+            if (key === 'bench_switch' && !s._module.toggle) continue;
+            if (key.startsWith('bench_slider') && !s._module.sliders[i]) continue;
+            const o = s.layout[key];
+            others.push([key, onPage({ x: o.x - o.w / 2, y: o.y - o.h / 2, right: o.x + o.w / 2, bottom: o.y + o.h / 2 })]);
+          }
+          return others
+            .filter(([, o]) => a.left < o.right && o.left < a.right && a.top < o.bottom && o.top < a.bottom)
+            .map(([what, o]) => `stage ${stage}: ${what} (${Math.round(Math.min(a.bottom, o.bottom) - Math.max(a.top, o.top))}px)`);
+        }, b.stage);
+        bad.push(...found);
+        if (b.stage === 4) await page.screenshot({ path: `${SHOTS}/${name}-6-membrane-named.png` });
+        await scene(page, (s) => s._closeBench());
+      }
+      expect(bad).toEqual([]);
+    });
+  });
+}

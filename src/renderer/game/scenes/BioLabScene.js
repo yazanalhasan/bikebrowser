@@ -187,9 +187,9 @@ export default class BioLabScene extends LocalSceneBase {
     return this._keep(addArt(this, key, box.x, box.y, { scale, anchor: 'icon', depth }));
   }
 
-  _renderHeader(title, subtitle) {
+  _renderHeader(title, subtitle, slot = 'subtitle') {
     const t = this.layout.title;
-    const s = this.layout.subtitle;
+    const s = this.layout[slot];
     this._text(t.x, t.y, title, 24, { fontStyle: 'bold', wordWrap: { width: t.w } });
     this._text(s.x, s.y, subtitle, 16, { wordWrap: { width: s.w } });
   }
@@ -258,7 +258,8 @@ export default class BioLabScene extends LocalSceneBase {
     const module = this._module;
     const bench = this._bench;
     const value = reading(module, bench);
-    this._renderHeader(module.title, bench.step === 'name' ? module.concept : `${module.region} bench`);
+    if (bench.step === 'name') this._renderHeader(module.title, module.concept, 'bench_concept');
+    else this._renderHeader(module.title, `${module.region} bench`);
 
     const back = this.layout.benches_button;
     this._box(back, { onTap: () => this._closeBench() });
