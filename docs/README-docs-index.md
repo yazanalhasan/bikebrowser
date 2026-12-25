@@ -44,6 +44,7 @@ Status of every markdown/doc file, as of **2026-12-24** against `main` @ 63b9552
 | `docs/hud-icon-slots.md` | current (verified; note added) | 97 HUD/item/shop icon slots, all with art, behind `?hudicons` (off by default). |
 | `docs/art/ART_BIBLE.md`, `ASSET_GENERATION_PROMPTS.md`, `ASSET_PIPELINE.md` | stale (unverified, index-only, no banner) | Early art direction and prompts (painterly look; the shipped style is the pixel-art guide above). |
 | `docs/drywash-ground-manifest.json`, `purple-edge-audit.json`, `purple-ring-lab.json` | unverified | Data/audit outputs for the Dry Wash ground and purple-spoke edge checks. |
+| `docs/BIOLOGY_SPINE.md` | current as of 2026-12-25 (added after the refresh pass) | Biology spine stages 0-7 mapped to board cards, merge points, claim sources, open decisions (card #281). |
 
 ## Subsystem docs next to the code
 
