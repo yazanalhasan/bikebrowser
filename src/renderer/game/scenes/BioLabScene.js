@@ -226,6 +226,8 @@ export default class BioLabScene extends LocalSceneBase {
       this._module = module;
       this._bench = startBench(module);
       this._focus = 0;
+      // No answer looks chosen until a key is used on the choices.
+      this._ring = false;
       this.registry.get('audioManager')?.playSfx?.('ui_tap');
     }
     this._render();
@@ -348,7 +350,7 @@ export default class BioLabScene extends LocalSceneBase {
     this._text(p.x, p.y, `Guess first. ${module.predict.question}`, 18, wrap);
     module.predict.choices.forEach((choice, i) => {
       const o = this.layout[`bench_choice_${i}`];
-      this._box(o, { edge: i === this._focus ? FOCUS : EDGE, onTap: () => this._guess(i) });
+      this._box(o, { edge: this._ring && i === this._focus ? FOCUS : EDGE, onTap: () => this._guess(i) });
       this._text(o.x, o.y, `${i + 1}. ${choice}`, 16, { wordWrap: { width: o.w - 14 } });
     });
   }
@@ -410,7 +412,11 @@ export default class BioLabScene extends LocalSceneBase {
       this._closeBench();
     } else if (this._bench.step === 'predict') {
       const n = this._module.predict.choices.length;
-      if (step) {
+      if ((step || enter) && !this._ring) {
+        // The first press only shows where the keyboard is.
+        this._ring = true;
+        this._render();
+      } else if (step) {
         this._focus = (this._focus + step + n) % n;
         this._render();
       } else if (enter) this._guess(this._focus);

@@ -194,6 +194,38 @@ for (const [name, viewport, touch] of VIEWPORTS) {
   });
 }
 
+/** The colour of the middle of each choice card's left edge. */
+async function choiceEdges(page) {
+  const edges = [];
+  for (const i of [0, 1, 2]) {
+    const p = await at(page, `bench_choice_${i}`, 0, 0.5);
+    const shot = await page.screenshot({ clip: { x: p.x, y: p.y, width: 1, height: 1 } });
+    edges.push(shot.toString('base64'));
+  }
+  return edges;
+}
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`no pre-selected answer ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`all three choices look alike until a key is used (${name})`, async ({ page }) => {
+      await openLab(page);
+      await presser(page, touch)(await at(page, 'station_0'));
+      const fresh = await choiceEdges(page);
+      expect(new Set(fresh).size).toBe(1);
+
+      // The first key only shows the ring; it does not answer.
+      await page.keyboard.press('Enter', { delay: 120 });
+      await page.waitForTimeout(150);
+      expect((await bench(page)).step).toBe('predict');
+      const ringed = await choiceEdges(page);
+      expect(ringed[0]).not.toBe(fresh[0]);
+      expect(ringed[1]).toBe(fresh[1]);
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);
