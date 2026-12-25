@@ -238,15 +238,16 @@ test('Polish 7b: Act 1 completion prompt tells players to use the Bike GPS post 
 
 // ── Round 2: Phone heat pill lives in the top-left HUD stack ─────────────────
 
-test('Round 2 QA MUST: heat pill sits bottom-centre, above the phone d-pad, never pinned at top-14 over the Act 1 card', () => {
+test('Round 2 QA MUST: heat pill sits above the d-pad, clear of the bottom-centre exit signs, never pinned at top-14 over the Act 1 card', () => {
   const gcSrc = readSrc('src/renderer/game/GameContainer.jsx');
   const at = gcSrc.indexOf('data-testid="heat-hydration-pill"');
   assert.ok(at > 0, 'heat pill missing');
   assert.equal(gcSrc.indexOf('data-testid="heat-hydration-pill"', at + 1), -1, 'exactly one heat pill element');
   const block = gcSrc.slice(at, at + 900);
   assert.doesNotMatch(block, /top-14/, 'pill must not be pinned to the phone top-left');
-  assert.match(block, /bottom-\[11\.5rem\] sm:bottom-3/, 'phone pill sits above the d-pad; desktop/tablet stay at bottom-3');
-  assert.match(block, /left-1\/2 -translate-x-1\/2/, 'pill is bottom-centred');
+  assert.match(block, /bottom-\[11\.5rem\]/, 'pill sits above the d-pad');
+  assert.doesNotMatch(block, /sm:bottom-/, 'no size drops back onto the exit signs (card #535)');
+  assert.match(block, /left-1\/2 -translate-x-1\/2 sm:left-3 sm:translate-x-0/, 'centred on phones, left margin from sm up');
   assert.doesNotMatch(block, /truncate/, 'pill text must not be truncated');
 });
 
