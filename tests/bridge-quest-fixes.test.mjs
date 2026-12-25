@@ -122,9 +122,7 @@ test('6. Heat alert suppressed during payoff ride, phone readout stays unclipped
   assert.equal(shouldSuppressHeatAlert({ _bridgeRideActive: false, registry: { get: () => false } }), false);
 
   const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
-  const posMatch = dryWash.match(/export function computeReadoutScreenPos\(\{ camWidth, camHeight, rightRailPx = 64 \} = \{\}\)\s*\{[\s\S]*?\n\}/);
-  assert.ok(posMatch, 'computeReadoutScreenPos helper must exist');
-  const computeReadoutScreenPos = new Function('opts', posMatch[0].replace(/^export function computeReadoutScreenPos\([^)]*\)\s*\{/, 'const { camWidth, camHeight, rightRailPx = 64 } = opts || {};').replace(/\}$/, ''));
+  const computeReadoutScreenPos = loadHelper(dryWash, 'computeReadoutScreenPos');
 
   const phonePos = computeReadoutScreenPos({ camWidth: 390, camHeight: 844 });
   assert.ok(phonePos.x - phonePos.wrapWidth / 2 >= 16, 'phone readout must not clip left edge');
@@ -236,4 +234,28 @@ test('11. Collapse reset clears placed planks, saved slots, and remounts fresh o
   assert.equal(unmounted, 1, 'old construction system must be unmounted');
   assert.equal(scene._construction, null);
   assert.deepEqual(remounts, ['structural_steel'], 'fresh outlines must be remounted for retry');
+});
+
+test('12. Phone load-test readout starts below the HUD stack, toasts and material buttons (card #201)', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
+  const readout = loadHelper(src, 'computeReadoutScreenPos');
+  const picker = loadHelper(src, 'computeMaterialPickerLayout');
+  const size = { camWidth: 390, camHeight: 844 };
+  const height = 44; // two 12px lines plus padding
+  const topOf = (pos) => pos.y - (pos.originY ?? 0.5) * height;
+  // Measured on the audited phone: the Zuzubucks chip ends near y=238.
+  const hudStackBottom = 238;
+
+  // Mesquite ride: no buttons, only the HUD stack above.
+  const held = readout({ ...size, hudStackBottom });
+  assert.ok(topOf(held) >= hudStackBottom, 'readout top ' + topOf(held) + ' is under the HUD stack');
+
+  // Collapse: the material buttons come back below the stack.
+  const row = picker({ ...size, hudStackBottom });
+  const pickerBottom = row.y + row.pillH / 2;
+  const failed = readout({ ...size, hudStackBottom, pickerBottom });
+  assert.ok(topOf(failed) >= pickerBottom, 'readout top ' + topOf(failed) + ' is under the material buttons');
+
+  const toasted = readout({ ...size, hudStackBottom, toastBottom: 300 });
+  assert.ok(topOf(toasted) >= 300, 'readout is under a toast');
 });

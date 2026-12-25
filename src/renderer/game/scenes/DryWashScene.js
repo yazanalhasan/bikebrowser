@@ -110,17 +110,35 @@ export function computeBridgeRideRigY({
 /**
  * Compute a screen-fixed safe position and wrap width for the load-test
  * readout banner so it never clips on phone (390x844), tablet, or desktop.
+ *
+ * On a narrow screen the banner hangs by its top edge (originY 0) from the
+ * lowest thing above it: the measured HUD stack (quest card, Zuzubucks), a
+ * toast, or the material buttons. A fixed height put line 1 under the quest
+ * card and line 2 under the buttons (card #201).
+ *
+ * @param {{camWidth:number, camHeight:number, rightRailPx?:number,
+ *   hudStackBottom?:number|null, toastBottom?:number|null,
+ *   pickerBottom?:number|null}} opts
+ * @returns {{x:number, y:number, originY:number, wrapWidth:number}}
  */
-export function computeReadoutScreenPos({ camWidth, camHeight, rightRailPx = 64 } = {}) {
+export function computeReadoutScreenPos({
+  camWidth, camHeight, rightRailPx = 64,
+  hudStackBottom = null, toastBottom = null, pickerBottom = null,
+} = {}) {
   const leftPad = 16;
   const rightPad = camWidth < 640 ? rightRailPx + 12 : 24;
   const safeWidth = Math.max(180, camWidth - leftPad - rightPad);
   const wrapWidth = Math.min(360, safeWidth - 16);
   const x = leftPad + safeWidth / 2;
-  const y = camWidth < 640
-    ? Math.max(152, Math.min(camHeight * 0.27, 235))
-    : Math.max(108, Math.min(camHeight * 0.26, 200));
-  return { x, y, wrapWidth };
+  if (camWidth < 640) {
+    // 172: the same fallback the material picker uses when the DOM cannot
+    // be measured.
+    const stackBottom = Number.isFinite(hudStackBottom) ? hudStackBottom : 172;
+    const y = Math.max(stackBottom, toastBottom || 0, pickerBottom || 0) + 8;
+    return { x, y, originY: 0, wrapWidth };
+  }
+  const y = Math.max(108, Math.min(camHeight * 0.26, 200));
+  return { x, y, originY: 0.5, wrapWidth };
 }
 
 
@@ -873,10 +891,19 @@ export default class DryWashScene extends LocalSceneBase {
    * @private
    */
   _measureHudStackBottom() {
+    return this._measureDomBottom('[data-hud-fades-at-prop]');
+  }
+
+  /**
+   * Bottom (in camera/CSS px) of a DOM overlay, or null when it is absent or
+   * cannot be measured.
+   * @private
+   */
+  _measureDomBottom(selector) {
     try {
       if (typeof document === 'undefined') return null;
       const canvas = this.game?.canvas;
-      const stack = document.querySelector('[data-hud-fades-at-prop]');
+      const stack = document.querySelector(selector);
       if (!canvas || !stack) return null;
       const c = canvas.getBoundingClientRect();
       const r = stack.getBoundingClientRect();
@@ -1407,10 +1434,23 @@ export default class DryWashScene extends LocalSceneBase {
       this._loadTestReadout = null;
     }
     const cam = scene.cameras.main;
-    const { x, y, wrapWidth } = computeReadoutScreenPos({
-      camWidth: cam.width,
-      camHeight: cam.height,
-    });
+    // Measured again while the banner is up: the quest card changes height
+    // as the quest advances, and toasts come and go above it.
+    const place = () => {
+      // A collapse brings the material buttons back under the HUD stack.
+      const hudStackBottom = this._measureHudStackBottom();
+      const picker = result.held ? null : computeMaterialPickerLayout({
+        camWidth: cam.width, camHeight: cam.height, hudStackBottom,
+      });
+      return computeReadoutScreenPos({
+        camWidth: cam.width,
+        camHeight: cam.height,
+        hudStackBottom,
+        toastBottom: this._measureDomBottom('.game-toast-stack'),
+        pickerBottom: picker ? picker.y + picker.pillH / 2 : null,
+      });
+    };
+    const { x, y, originY, wrapWidth } = place();
     const text = scene.add.text(x, y, describeLoadTest(result), {
       fontSize: cam.width < 460 ? '12px' : '13px',
       fontFamily: 'sans-serif',
@@ -1420,7 +1460,17 @@ export default class DryWashScene extends LocalSceneBase {
       padding: { x: 10, y: 6 },
       align: 'center',
       wordWrap: { width: wrapWidth },
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(CALLOUT_TEXT_DEPTH + 4);
+    }).setOrigin(0.5, originY).setScrollFactor(0).setDepth(CALLOUT_TEXT_DEPTH + 4)
+      .setName('bridge_load_readout');
+    const follow = scene.time.addEvent({
+      delay: 100,
+      loop: true,
+      callback: () => {
+        const next = place();
+        text.setOrigin(0.5, next.originY).setPosition(next.x, next.y);
+      },
+    });
+    text.once('destroy', () => follow.remove());
     this._loadTestReadout = text;
     scene.time.delayedCall(5200, () => {
       try { text.destroy(); } catch { /* swallow */ }
