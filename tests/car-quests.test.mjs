@@ -273,6 +273,13 @@ test('every screen shape has a close button, clear of the title row and pictures
   }
 });
 
+test('the made-up numbers say what they are out of', async () => {
+  const { AERO_TEXT, VOLTAGE_TEXT } = await import('../src/renderer/game/data/carText.js');
+  assert.equal(AERO_TEXT.gaugeTitle, 'Air drag, out of 100');
+  assert.equal(VOLTAGE_TEXT.heatTitle, 'Wire heat, out of 100');
+  assert.equal(VOLTAGE_TEXT.priceTitle, 'Price (400 pack is 100)');
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

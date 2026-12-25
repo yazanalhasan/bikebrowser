@@ -294,8 +294,8 @@ export const STIFFNESS_TEXT = Object.freeze({
 
 export const VOLTAGE_TEXT = Object.freeze({
   captions: { chargerName: 'charger', wireName: 'wire', packName: 'battery' },
-  heatTitle: 'Wire heat',
-  priceTitle: 'Price of the 800 pack',
+  heatTitle: 'Wire heat, out of 100',
+  priceTitle: 'Price (400 pack is 100)',
   pack: { 400: '400 volt pack', 800: '800 volt pack' },
   packHint: 'Tap each pack. Same charging power. Watch the wire heat.',
   goalHint: 'Which trip is on your card?',
@@ -330,7 +330,7 @@ export const AERO_TEXT = Object.freeze({
   sliderTitle: 'Body shape',
   sliderLow: 'boxy',
   sliderHigh: 'streamlined',
-  gaugeTitle: 'Air drag',
+  gaugeTitle: 'Air drag, out of 100',
   useButton: 'Use this shape',
   offer: draft('The wind pushes hard on a box. But we have bags to carry. Pick a shape.'),
   hint: 'Move the slider. The blue boxes are your cargo.',
