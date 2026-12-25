@@ -83,6 +83,20 @@ for (const [size, [width, height]] of Object.entries(SIZES)) {
       expect([Math.round(box.y), Math.round(box.height)]).toEqual([0, height]);
     });
 
+    test('a stall warning on the ground says what it means', async ({ page }) => {
+      await open(page, 'balance', { plane: { balance: { introSeen: true, prediction: 'tip_up', position: 6 } } });
+      await ready(page, 'balance');
+      await page.evaluate(() => window.__planeGame.scene.getScene('PlaneBalanceScene')
+        ._controls.find((c) => c.id === 'action').onClick());
+      await ready(page, 'balance');
+      const words = await page.evaluate(() => window.__planeGame.scene.getScene('PlaneBalanceScene')
+        ._layer.list.filter((o) => o.type === 'Text').map((o) => o.text.replace(/\s+/g, ' ')));
+      expect(words).toContain('STALL!');
+      expect(words).toContain('In the air, it stalls.');
+      await page.screenshot({ path: test.info().outputPath('ground-stall.png') });
+      if (process.env.BB_SHOT_DIR) await page.screenshot({ path: `${process.env.BB_SHOT_DIR}/ground-stall-${width}.png` });
+    });
+
     test('reading the intro by keyboard does not leave an answer ringed', async ({ page }) => {
       await open(page, 'stall');
       await ready(page, 'stall');

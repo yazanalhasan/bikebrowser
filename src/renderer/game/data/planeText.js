@@ -127,6 +127,7 @@ export const PLANE_BALANCE_TEXT = Object.freeze({
   field: 'On the ground first',
   dotLabel: 'Balance',
   stallWarning: 'STALL!',
+  stallNote: 'In the air, it stalls.',
   slider: { label: 'Cargo', marks: ['Far front', 'Front', 'Middle', 'Middle', 'Middle', 'Back', 'Far back'] },
   action: 'Try it!',
   busy: 'Rolling...',

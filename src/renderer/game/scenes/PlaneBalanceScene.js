@@ -53,6 +53,10 @@ export default class PlaneBalanceScene extends PlaneQuestScene {
       this._text(f.x + f.w * 0.78, f.y + f.h * 0.5, TEXT.stallWarning, {
         fontSize: '28px', fontStyle: 'bold', color: '#8c1f10',
       }).setOrigin(0.5);
+      // The plane is still on the ground, so say what the warning means.
+      this._text(f.x + f.w * 0.78, f.y + f.h * 0.5 + 18, TEXT.stallNote, {
+        fontSize: '13px', fontStyle: 'bold', color: C.darkText, align: 'center', wordWrap: { width: f.w * 0.44 },
+      }).setOrigin(0.5, 0);
     }
   }
 }
