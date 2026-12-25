@@ -54,6 +54,16 @@ def init_image(key, stage):
     return path
 
 
+def gpu_fault_since(start_iso):
+    """Any nvlddmkm / Display event, or a WHEA event naming an NVIDIA device or a GPU root port, since start."""
+    ps = ("Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=[datetime]'%s'} -ErrorAction SilentlyContinue | "
+          "Where-Object { $_.ProviderName -eq 'nvlddmkm' -or $_.ProviderName -eq 'Display' -or "
+          "($_.ProviderName -eq 'Microsoft-Windows-WHEA-Logger' -and $_.Message -match 'VEN_10DE|DEV_AE4D|DEV_AE4E') } | "
+          "Select-Object -First 3 | ForEach-Object { '{0} {1} {2}' -f $_.TimeCreated, $_.ProviderName, $_.Id }" % start_iso)
+    out = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True, timeout=60)
+    return out.stdout.strip()
+
+
 def generate(key, seed, denoise, stage):
     cards = cb.check_gpus()
     cb.STYLE_LORA = 'bbact1style_v2.safetensors'
@@ -73,7 +83,7 @@ def generate(key, seed, denoise, stage):
             raise SystemExit('no result after 10 minutes')
         time.sleep(1)
     images = [i for node in hist[pid]['outputs'].values() for i in node.get('images', [])]
-    raw = '%s_%d_d%02d_raw.png' % (key, seed, round(denoise * 100))
+    raw = '%s_d%02d_%d_raw.png' % (key, round(denoise * 100), seed)
     with open(os.path.join(stage, raw), 'wb') as fh:
         fh.write(cb.fetch_image(images[0]))
     entry = {'key': PARTS[key][0], 'file': raw, 'seed': seed, 'denoise': denoise, 'prompt': prompt,
@@ -95,8 +105,12 @@ if __name__ == '__main__':
     ap.add_argument('--denoise', type=float, nargs='+', default=[0.7])
     a = ap.parse_args()
     os.makedirs(a.stage, exist_ok=True)
+    start = time.strftime('%Y-%m-%dT%H:%M:%S')
     for k in a.key:
         for d in a.denoise:
             for s in a.seed:
+                fault = gpu_fault_since(start)
+                if fault:
+                    raise SystemExit('GPU fault event, stopping: ' + fault)
                 generate(k, s, d, a.stage)
         print('done', k, flush=True)
