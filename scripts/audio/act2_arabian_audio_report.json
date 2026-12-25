@@ -1,0 +1,122 @@
+[
+ {
+  "file": "act2-arabian/dhow_cast_off",
+  "seconds": 1.9,
+  "lufs": -20.0,
+  "mp3_lufs": -20.3,
+  "max_momentary_lufs": -16.7,
+  "true_peak_dbtp": -7.5
+ },
+ {
+  "file": "act2-arabian/dhow_float_level",
+  "seconds": 3.1,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -15.9,
+  "true_peak_dbtp": -10.1
+ },
+ {
+  "file": "act2-arabian/fit_sail_rigging",
+  "seconds": 1.29,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -16.6,
+  "true_peak_dbtp": -10.3
+ },
+ {
+  "file": "act2-arabian/fit_hull_reinforcement",
+  "seconds": 1.34,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -16.7,
+  "true_peak_dbtp": -10.2
+ },
+ {
+  "file": "act2-arabian/fit_navigation_light",
+  "seconds": 1.39,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -11.7
+ },
+ {
+  "file": "act2-arabian/fit_cargo_hold",
+  "seconds": 1.44,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.0,
+  "true_peak_dbtp": -10.6
+ },
+ {
+  "file": "act2-arabian/guide_greet",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.4,
+  "true_peak_dbtp": -11.1
+ },
+ {
+  "file": "act2-arabian/guide_hint",
+  "seconds": 0.85,
+  "lufs": -20.0,
+  "mp3_lufs": -20.6,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -12.0
+ },
+ {
+  "file": "act2-arabian/word_pick",
+  "seconds": 0.38,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -19.6,
+  "true_peak_dbtp": -12.8
+ },
+ {
+  "file": "act2-arabian/word_match",
+  "seconds": 0.95,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -16.9,
+  "true_peak_dbtp": -10.6
+ },
+ {
+  "file": "act2-arabian/word_try_again",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.6,
+  "true_peak_dbtp": -12.4
+ },
+ {
+  "file": "act2-arabian/word_round_complete",
+  "seconds": 1.35,
+  "lufs": -19.9,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -17.5,
+  "true_peak_dbtp": -11.4
+ },
+ {
+  "file": "act2-arabian/region_complete",
+  "seconds": 2.75,
+  "lufs": -16.0,
+  "mp3_lufs": -16.5,
+  "max_momentary_lufs": -13.7,
+  "true_peak_dbtp": -7.6
+ },
+ {
+  "file": "act2-arabian/dhow_sailing",
+  "seconds": 12.0,
+  "lufs": -20.0,
+  "mp3_lufs": -20.3,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -9.9
+ },
+ {
+  "file": "act2-arabian/quiet_harbour",
+  "seconds": 32.0,
+  "lufs": -16.0,
+  "mp3_lufs": -16.3,
+  "max_momentary_lufs": -14.2,
+  "true_peak_dbtp": -6.3
+ }
+]
