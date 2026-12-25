@@ -144,3 +144,72 @@ test('video search with no query does not spin forever', async ({ page }) => {
   // Nothing was searched for, so nothing was "not found" either.
   await expect(page.getByText('No videos found')).toHaveCount(0);
 });
+
+/** Stand Zuzu by a garage station (setup only), press E, and wait for its controls. */
+async function openStation(page, id, key) {
+  const objects = JSON.parse(fs.readFileSync(path.join('public', 'layouts', 'ebike-garage.layout.json'), 'utf8')).objects;
+  const at = id === 'interact_battery'
+    ? { x: objects[id].x - 36, y: objects[id].y + 20 }
+    : { x: objects[id].x, y: objects[id].y };
+  await bootGarage(page);
+  await page.evaluate(({ x, y }) => window.__phaserGame.scene.getScene('ZuzuGarageScene').player.sprite.body.reset(x, y), at);
+  await page.waitForTimeout(400);
+  await dismissDialogs(page);
+  await page.keyboard.press('e', { delay: 150 });
+  await page.waitForFunction((k) => window.__phaserGame.scene.getScene(k)?.scene.isActive(), key, { timeout: 8000 });
+  await page.waitForTimeout(600);
+}
+
+async function control(page, key, id, touch) {
+  const find = () => page.evaluate(([k, i]) => window.__phaserGame.scene.getScene(k).debugControls().find((c) => c.id === i) || null, [key, id]);
+  await expect.poll(async () => Boolean(await find()), { timeout: 8000, message: `control ${id}` }).toBe(true);
+  const c = await find();
+  if (touch) await page.touchscreen.tap(c.x, c.y);
+  else await page.mouse.click(c.x, c.y);
+  await page.waitForTimeout(250);
+}
+
+for (const vp of VIEWPORTS) {
+  test.describe(`garage stations ${vp.tag} ${vp.width}x${vp.height}`, () => {
+    test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });
+
+    test('Proving Run: the later of two tied hottest segments can be logged (#151)', async ({ page }) => {
+      const bench = 'EbikeBenchScene';
+      await openStation(page, 'interact_ebike', bench);
+      await control(page, bench, 'opt_capacity_ah9', vp.touch);
+      await page.keyboard.press('2');
+      await control(page, bench, 'primary', vp.touch);
+      await page.keyboard.press('3');
+      await control(page, bench, 'assist_3_eco', vp.touch);
+      await control(page, bench, 'primary', vp.touch);
+      await shot(page, `${vp.tag}-bench-ridden`);
+      await control(page, bench, 'log_3', vp.touch);
+      await shot(page, `${vp.tag}-bench-logged`);
+      await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('bikebrowser_game_save')).ebike.proven)).toBe(true);
+    });
+
+    test('battery workshop: a shorted cell is called a short circuit and the text fits', async ({ page }) => {
+      const pack = 'BatteryPackScene';
+      await openStation(page, 'interact_battery', pack);
+      await control(page, pack, 'pred_v_14_8', vp.touch);
+      await control(page, pack, 'primary', vp.touch);
+      await control(page, pack, 'term_c1_p', vp.touch);
+      await control(page, pack, 'term_c1_m', vp.touch);
+      await page.waitForTimeout(600);
+      await shot(page, `${vp.tag}-battery-short`);
+      const { rects, panel } = await page.evaluate((k) => {
+        const s = window.__phaserGame.scene.getScene(k);
+        return { rects: s.debugTextRects(), panel: s.debugPanel() };
+      }, pack);
+      // debugTextRects cuts each string at 40 characters, so match the opening of the note.
+      const note = rects.find((r) => r.text.startsWith('One cell has its own plus'));
+      expect(note, 'the short-circuit note').toBeTruthy();
+      expect(note.y + note.h).toBeLessThanOrEqual(panel.y + panel.h + 1);
+      for (const r of rects.filter((q) => q !== note)) {
+        const ox = Math.min(r.x + r.w, note.x + note.w) - Math.max(r.x, note.x);
+        const oy = Math.min(r.y + r.h, note.y + note.h) - Math.max(r.y, note.y);
+        expect(ox > 3 && oy > 3, `note overlaps "${r.text}"`).toBe(false);
+      }
+    });
+  });
+}
