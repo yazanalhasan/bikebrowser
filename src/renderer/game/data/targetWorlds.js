@@ -3,7 +3,9 @@
  *
  * PURE data, from docs/SPACE_CAPSTONE.md s3 and s9.1. All four worlds are
  * invented. `conditions` are a GAME scale (0 = gentle, 100 = harshest the lab
- * models), not measurements. Only `realAnchor.facts` are real, each with a
+ * models), not measurements. `thriveAt` is also a game rule: the fitness a
+ * culture needs on the full world to count as established. It sits above what
+ * any one module reaches, so every world needs a combination. Only `realAnchor.facts` are real, each with a
  * source that was opened (checked in docs/spaceship/FACTS.md, rows W1-W6).
  */
 
@@ -65,6 +67,7 @@ export const TARGET_WORLDS = deepFreeze([
       poor_soil: 50,
     },
     swing: false,
+    thriveAt: 0.28,
     hazards: ['dust_storm'],
     nativeLife: 'none-known',
     protectionClass: 'open-with-checks',
@@ -89,6 +92,7 @@ export const TARGET_WORLDS = deepFreeze([
       poor_soil: 55,
     },
     swing: false,
+    thriveAt: 0.32,
     hazards: ['salt_storm'],
     nativeLife: 'none-known',
     protectionClass: 'open-with-checks',
@@ -113,6 +117,7 @@ export const TARGET_WORLDS = deepFreeze([
       poor_soil: 40,
     },
     swing: true,
+    thriveAt: 0.48,
     hazards: ['flare'],
     nativeLife: 'none-known',
     protectionClass: 'open-with-checks',
@@ -149,6 +154,7 @@ export const TARGET_WORLDS = deepFreeze([
       poor_soil: 60,
     },
     swing: false,
+    thriveAt: 0.1,
     hazards: ['radiation_burst'],
     nativeLife: 'unknown',
     protectionClass: 'sealed-only',
