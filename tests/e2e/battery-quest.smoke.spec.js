@@ -344,6 +344,31 @@ for (const vp of [
       await expect.poll(async () => (await saved(page)).ebike?.design?.pack).toBe('built');
       expect((await saved(page)).ebike.design.built).toEqual({ series: 12, parallel: 2, chemistry: 'nmc' });
       await shot(page, `${vp.tag}-14-bench-my-pack`);
+
+      // My pack is too small for the Proving Run: the bench says so, and why, on every stage.
+      const bench = () => page.evaluate(() => window.__phaserGame.scene.getScene('EbikeBenchScene').debugState());
+      const tap = async (id) => {
+        await expect.poll(async () => (await benchControls()).some((x) => x.id === id)).toBe(true);
+        const hit = (await benchControls()).find((x) => x.id === id);
+        if (vp.touch) await page.touchscreen.tap(hit.x, hit.y); else await page.mouse.click(hit.x, hit.y);
+        await page.waitForTimeout(250);
+      };
+      const SHORT = /My pack cannot pass the Proving Run: a ride takes over 250 Wh, but 222 Wh less the 20% reserve is 177/;
+      const footer = () => page.evaluate((src) => window.__phaserGame.scene.getScene('EbikeBenchScene')
+        ._layer.list.some((o) => new RegExp(src).test(o.text || '')), SHORT.source);
+      await expect.poll(footer).toBe(true);
+      await tap('opt_controller_c48');
+      await tap('tab_bench');
+      await tap('primary');
+      expect((await bench()).bench.passed).toBe(true);
+      expect((await bench()).message).toMatch(SHORT);
+      await shot(page, `${vp.tag}-15-my-pack-bench`);
+      await tap('tab_ride');
+      await expect.poll(footer).toBe(true);
+      await tap('primary');
+      expect((await bench()).trial.passed).toBe(false);
+      expect((await bench()).message).toMatch(SHORT);
+      await shot(page, `${vp.tag}-16-my-pack-ride`);
       await page.keyboard.press('Escape');
 
       expect(problems.filter((p) => !ignorable(p))).toEqual([]);
