@@ -49,7 +49,7 @@ test('saves that already completed boat/plane keep them and their rewards', () =
 });
 
 test('era ids and milestone ids are unchanged', () => {
-  assert.deepEqual(ERAS.map((e) => e.id).slice(0, 3), ['era_1_bikes', 'era_2_boats', 'era_3_ebikes']);
+  assert.deepEqual(ERAS.map((e) => e.id).slice(0, 3), ['era_1_bikes', 'era_3_ebikes', 'era_4_motorcycles']);
   assert.ok(ERAS.some((e) => e.id === 'era_5_cars') && ERAS.some((e) => e.id === 'era_6_planes'));
   assert.equal(MILESTONE_MAP.ms_boat_complete.phase, 5);
   assert.equal(MILESTONE_MAP.ms_plane_complete.phase, 6);
