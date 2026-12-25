@@ -3,5 +3,6 @@ import cooling from './cooling.js';
 import braking from './braking.js';
 import suspension from './suspension.js';
 import dream from './dream.js';
+import stiffness from './stiffness.js';
 
-export const CAR_SCENES = Object.freeze([cooling, braking, suspension, dream]);
+export const CAR_SCENES = Object.freeze([cooling, braking, suspension, dream, stiffness]);

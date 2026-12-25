@@ -73,7 +73,9 @@ export function readBody({ crumple, cabin } = {}) {
   const c = pct(crumple);
   const k = pct(cabin);
   const absorbed = Math.round(clamp(90 - Math.abs(c - 40) * 1.1, 0, 90));
-  const intrusionCm = Math.round(Math.max(0, 75 - k) * 0.4 + (90 - absorbed) * 0.2);
+  // a weak cabin bends; a front that squashes flat lets a little more through.
+  // A stiff front jolts the people but does not bend a strong cabin.
+  const intrusionCm = Math.round(Math.max(0, 75 - k) * 0.4 + Math.max(0, 40 - c) * 0.1);
   let status = 'just_right';
   if (absorbed < BODY_LIMITS.absorbedMin) status = c > 40 ? 'crumple_too_hard' : 'crumple_too_soft';
   else if (intrusionCm > BODY_LIMITS.intrusionMaxCm) status = 'cabin_too_soft';

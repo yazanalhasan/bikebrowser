@@ -4,7 +4,7 @@
  */
 
 const C = {
-  sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff, water: 0x3f8fd0,
+  sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff, burst: 0xf2a93b, water: 0x3f8fd0,
 };
 
 const at = (box) => ({ x: (f) => box.x + box.w * f, y: (f) => box.y + box.h * f });
@@ -67,6 +67,29 @@ const PICTURES = {
       g.fillStyle(C.tyre, 1).fillCircle(p.x(0.5), p.y(0.85) - r - L.picR.h * art.tire * 0.5, r);
       g.fillStyle(C.glass, 1).fillCircle(p.x(0.5), p.y(0.85) - r - L.picR.h * art.tire * 0.5, r * 0.4);
     }
+  },
+  crash(g, L, art) {
+    drawCar(g, L.art);
+    if (art.jolt === null) return;
+    // the jolt: a burst that grows with how suddenly the car stops
+    const j = at(L.picL);
+    const size = Math.min(L.picL.w, L.picL.h) * (0.12 + art.jolt * 0.36);
+    g.lineStyle(4, C.burst, 1);
+    for (let i = 0; i < 8; i += 1) {
+      const a = (i * Math.PI) / 4;
+      g.lineBetween(j.x(0.5) + Math.cos(a) * size * 0.35, j.y(0.5) + Math.sin(a) * size * 0.35,
+        j.x(0.5) + Math.cos(a) * size, j.y(0.5) + Math.sin(a) * size);
+    }
+    // the cabin from the front, its side pushed in toward the dummy
+    const p = at(L.picR);
+    const push = art.bend * 0.45;
+    g.lineStyle(5, C.glass, 1);
+    g.beginPath();
+    [[0.1, 0.9], [0.1, 0.15], [0.85, 0.15], [0.85 - push, 0.52], [0.85, 0.9], [0.1, 0.9]]
+      .forEach(([x, y], i) => (i ? g.lineTo(p.x(x), p.y(y)) : g.moveTo(p.x(x), p.y(y))));
+    g.strokePath();
+    g.fillStyle(C.sand, 1).fillCircle(p.x(0.32), p.y(0.38), L.picR.h * 0.09);
+    g.fillRect(p.x(0.27), p.y(0.5), L.picR.w * 0.1, L.picR.h * 0.3);
   },
 };
 

@@ -39,6 +39,11 @@ const SCRIPTS = {
     steps: [['p', '1-offer'], ['c', 'choiceA'], ['p', '2-cannot'], ['p', '3-tools'], ['c', 'choiceB'], ['p', '4-chosen']],
     done: (save) => save.carBuild.frame === 'buildable',
   },
+  stiffness: {
+    steps: [['p', '1-offer'], ['c', 'choiceA'], ['t'], ['p', '2-backward'], ['s', 'slider', 40], ['s', 'slider2', 70], ['t'],
+      ['p', '3-good'], ['c', 'choiceA'], ['p', '4-done']],
+    done: (save) => save.carBuild.quests.stiffness.named,
+  },
 };
 
 async function open(page, quest) {

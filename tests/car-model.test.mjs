@@ -70,6 +70,7 @@ test('body needs two different settings; the same value at either end fails', ()
   assert.equal(car.readBody({ crumple: 0, cabin: 0 }).status, 'crumple_too_soft');
   assert.equal(car.readBody({ crumple: 40, cabin: 20 }).status, 'cabin_too_soft');
   assert.equal(car.readBody({ crumple: 40, cabin: 100 }).status, 'too_heavy');
+  assert.equal(car.readBody({ crumple: 100, cabin: 75 }).intrusionCm, 0, 'a stiff front does not bend a strong cabin');
   for (const x of range) assert.equal(car.readBody({ crumple: x, cabin: x }).ok, false, `same setting ${x} for both zones`);
 });
 

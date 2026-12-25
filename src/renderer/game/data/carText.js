@@ -127,6 +127,35 @@ export const CAR_QUEST_TEXT = Object.freeze({
     close: zuzu('car.q3.close', "So the road and the grass both set limits. Good enough. Let's go!"),
   },
 
+  stiffness: {
+    title: 'The Narrow Pass',
+    offer: zuzu('car.q4.offer', "Tight pass, big rocks. If we crash, what's the failure point?"),
+    again: zuzu('car.q4.again', "The dummy is ready. Let's test it."),
+    safety: narrator('car.q4.safety', 'Only the dummy rides in crash tests. Real people wear seat belts on every trip.'),
+    jamilla: jamilla('car.q4.jamilla', "What's the starting point? Where do the people sit?"),
+    predict: {
+      question: 'How should we build the car?',
+      options: [
+        { id: 'all', label: 'Stiff everywhere.' },
+        { id: 'soft', label: 'Soft everywhere.' },
+        { id: 'parts', label: 'Soft front, strong cabin.' },
+      ],
+      feedback: {
+        all: zuzu('car.q4.a', 'Test it. The cabin holds, but watch how hard the dummy jolts.'),
+        soft: zuzu('car.q4.b', 'Test it. The jolt is gentle at first, then the cabin crushes.'),
+        parts: zuzu('car.q4.c', "Smart. Let's crash it and check."),
+      },
+    },
+    name: {
+      question: 'What did you find?',
+      options: [
+        { id: 'right', label: 'Soft parts soak up the hit. Strong parts protect. One car needs both.' },
+        { id: 'wrong', label: 'The stiffest car is the safest car.' },
+      ],
+    },
+    parallel: [jamilla('car.q4.parallel', 'A camel has parts with different jobs, too. Strong legs carry. The hump saves food for later.')],
+    close: zuzu('car.q4.close', 'Front squishy, middle tough. Done!'),
+  },
 });
 
 export const COOLING_TEXT = Object.freeze({
@@ -208,4 +237,18 @@ export const DREAM_TEXT = Object.freeze({
   tools: [['saw', 'Saw'], ['drill', 'Drill'], ['bolts', 'Bolts'], ['welder', 'Welder'], ['giant_oven', 'Giant oven']],
   have: 'on the wall',
   missing: 'not here',
+});
+
+export const STIFFNESS_TEXT = Object.freeze({
+  front: { title: 'Front zone', low: 'soft', high: 'stiff' },
+  cabin: { title: 'Cabin', low: 'soft', high: 'strong' },
+  readTitle: 'The jolt, and the cabin',
+  crashButton: 'Crash test',
+  hint: 'Set the front and the cabin. Then crash the dummy.',
+  allStiff: zuzu('car.q4.allstiff', "It stopped all at once. That's a big jolt for the dummy."),
+  allSoft: zuzu('car.q4.allsoft', "The cabin folded! There's no room left for the dummy."),
+  backward: zuzu('car.q4.backward', 'Worst one. A hard jolt and a bent cabin.'),
+  good: zuzu('car.q4.good', 'The front squished. The cabin kept its shape. The stop took longer.'),
+  tooSoftFront: draft('The front squashed flat too soon. Then we still hit hard.'),
+  tooHeavy: draft('That cabin is very heavy now. Strong enough is enough.'),
 });

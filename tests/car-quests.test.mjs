@@ -100,6 +100,27 @@ test('the dream frame: a choice, and only the buildable one is kept', () => {
   assert.ok(game.view().done);
 });
 
+test('body: two controls, a line for each way it fails, soft front and strong cabin passes', () => {
+  const game = play(scene('stiffness'));
+  game.choose('all');
+  assert.deepEqual(game.drain().sliders.map((s) => s.key), ['crumple', 'cabin']);
+  assert.equal(game.view().art.jolt, null);
+  const crash = (crumple, cabin) => game.slide('crumple', crumple).slide('cabin', cabin).test().view().text;
+  assert.match(crash(95, 15), /Worst one/);
+  assert.equal(game.view().lineId, 'car.q4.backward');
+  crash(95, 75);
+  assert.equal(game.view().lineId, 'car.q4.allstiff');
+  crash(30, 15);
+  assert.equal(game.view().lineId, 'car.q4.allsoft');
+  assert.match(crash(5, 75), /squashed flat/);
+  assert.match(crash(40, 100), /very heavy/);
+  assert.equal(car.getQuestRecord(game.session.state, 'stiffness').setting, null);
+  crash(40, 70);
+  assert.equal(game.view().lineId, 'car.q4.good');
+  game.choose('right').drain();
+  assert.deepEqual(car.getQuestRecord(game.session.state, 'stiffness').setting, { crumple: 40, cabin: 70 });
+});
+
 test('a control that is not on screen does nothing', () => {
   const game = createSession(scene('cooling'), {});
   for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {
