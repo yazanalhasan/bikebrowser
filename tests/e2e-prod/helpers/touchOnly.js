@@ -91,6 +91,8 @@ export async function touchDrag(page, from, to, { steps = 12 } = {}) {
 
 /** Tap the centre of a DOM element, by touch. */
 export async function tapElement(page, locator) {
+  // A new dialog's buttons ignore taps for a moment (card #278).
+  await expect(locator).toBeEnabled();
   const box = await locator.boundingBox();
   expect(box, 'element has a box to tap').not.toBeNull();
   await tapAt(page, box.x + box.width / 2, box.y + box.height / 2);

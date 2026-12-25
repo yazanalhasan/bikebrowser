@@ -52,7 +52,7 @@ import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWit
 import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
 import { resolveInGameBackAction } from './systems/backNavigation.js';
 import { describeCondition } from './systems/milestoneText.js';
-import useTapGuard from './components/useTapGuard.js';
+import useTapGuard, { DIALOG_TAP_GUARD_MS } from './components/useTapGuard.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
 import { getZoneLabel } from './ui/zoneLabel.js';
@@ -388,6 +388,8 @@ export default function GameContainer() {
   const [showPhysicsHUD, setShowPhysicsHUD] = useState(false);
   const [physicsQuestion, setPhysicsQuestion] = useState(null);
   const quizGuard = useTapGuard(physicsQuestion);
+  // Every new quest dialog waits out a double tap before its buttons work.
+  const dialogGuard = useTapGuard(dialog, DIALOG_TAP_GUARD_MS);
 
   // Milestones panel
   const [showMilestones, setShowMilestones] = useState(false);
@@ -2235,6 +2237,7 @@ export default function GameContainer() {
         >
           <div
             data-testid="dialog-box"
+            ref={dialogGuard.ref}
             className="bg-white rounded-2xl shadow-xl p-4 max-w-lg mx-auto border-2 border-blue-200"
             onPointerDown={(e) => e.stopPropagation()}
             onPointerUp={(e) => e.stopPropagation()}
@@ -2326,11 +2329,13 @@ export default function GameContainer() {
                   <button
                     type="button"
                     key={i}
-                    onPointerDown={(e) => { e.stopPropagation(); markDialogPointerDown(); }}
+                    disabled={!dialogGuard.armed}
+                    onPointerDown={(e) => { e.stopPropagation(); dialogGuard.onPointerDown(); markDialogPointerDown(); }}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       if (isGhostDialogClick(e)) return;
+                      if (!dialogGuard.accepts(e)) return;
                       handleDialogContinue(i);
                     }}
                     className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-3 text-base
@@ -2345,11 +2350,13 @@ export default function GameContainer() {
               <div className="flex gap-2 justify-end">
                 <button
                   type="button"
-                  onPointerDown={(e) => { e.stopPropagation(); markDialogPointerDown(); }}
+                  disabled={!dialogGuard.armed}
+                  onPointerDown={(e) => { e.stopPropagation(); dialogGuard.onPointerDown(); markDialogPointerDown(); }}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     if (isGhostDialogClick(e)) return;
+                    if (!dialogGuard.accepts(e)) return;
                     handleDialogContinue(null);
                   }}
                   className="bg-blue-500 text-white px-5 py-3 rounded-xl text-base min-h-12 font-semibold
@@ -2360,10 +2367,12 @@ export default function GameContainer() {
                 {primaryAction.label !== 'Close' && (
                   <button
                     type="button"
-                    onPointerDown={(e) => e.stopPropagation()}
+                    disabled={!dialogGuard.armed}
+                    onPointerDown={(e) => { e.stopPropagation(); dialogGuard.onPointerDown(); }}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
+                      if (!dialogGuard.accepts(e)) return;
                       handleDialogClose();
                     }}
                     className="bg-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm
