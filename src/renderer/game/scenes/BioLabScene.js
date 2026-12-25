@@ -23,7 +23,7 @@ import { addArt, addBackdrop, hasArt } from '../../../game/assets/act1Art.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { LAB_MODULES } from '../data/labModules.js';
 import {
-  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider, RIG_MODELS,
+  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider, toggleSwitch, RIG_MODELS,
 } from '../systems/lab/labBench.js';
 
 const SCENE_KEY = 'BioLabScene';
@@ -251,17 +251,25 @@ export default class BioLabScene extends LocalSceneBase {
     this._renderIndicator(value);
     module.sliders.forEach((slider, i) => this._renderSlider(slider, this.layout[`bench_slider_${i}`], i));
 
-    if (bench.step === 'name') this._renderCards();
-    else this._renderPrompt();
+    if (bench.step === 'name') {
+      this._renderSwitch();
+      this._renderCards();
+    } else this._renderPrompt();
   }
 
   _renderIndicator(value) {
     const o = this.layout.bench_health;
     this._box(o, { fill: 0xffffff });
-    const color = value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b;
+    const { indicator } = this._module;
+    // A fixed colour for readings where low is not bad, such as a speed.
+    const color = indicator.color ?? (value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b);
     const w = (o.w - 6) * (value / 100);
     if (w > 0) this._panel(o.x - o.w / 2 + 3 + w / 2, o.y, w, o.h - 6, color).setDepth(3);
-    const words = this._module.indicator.words || ['healthy', 'struggling', 'very sick'];
+    if (indicator.markStart) {
+      const x = o.x - o.w / 2 + 3 + ((o.w - 6) * reading(this._module, startBench(this._module))) / 100;
+      this._keep(this.add.rectangle(x, o.y, 4, o.h + 8, 0x1f2a24).setDepth(4));
+    }
+    const words = indicator.words || ['healthy', 'struggling', 'very sick'];
     const word = words[value >= 70 ? 0 : value >= 35 ? 1 : 2];
     // Wraps rather than run off a narrow bench.
     this._text(o.x, o.y + o.h / 2 + 3, `${this._module.indicator.label}: ${word}`, 15,
@@ -344,6 +352,23 @@ export default class BioLabScene extends LocalSceneBase {
     this._render();
   }
 
+  _renderSwitch() {
+    const module = this._module;
+    if (!module.toggle) return;
+    const on = this._bench.switchOn;
+    const o = this.layout.bench_switch;
+    this._box(o, { edge: FOCUS, onTap: () => this._flip() });
+    this._text(o.x, o.y, on ? module.toggle.on : module.toggle.off, 16, { fontStyle: 'bold' });
+    const line = this.layout.bench_second;
+    if (on) this._text(line.x, line.y, module.secondLook, 16, { wordWrap: { width: line.w } });
+  }
+
+  _flip() {
+    this._bench = toggleSwitch(this._module, this._bench);
+    this.registry.get('audioManager')?.playSfx?.('ui_tap');
+    this._render();
+  }
+
   _renderCards() {
     const module = this._module;
     const p = this.layout.bench_prompt;
@@ -393,6 +418,8 @@ export default class BioLabScene extends LocalSceneBase {
       }
       const id = sliders[this._focus].id;
       this._setValue(id, this._bench.values[id] + step * KEY_STEP);
+    } else if (enter && this._bench.step === 'name' && this._module.toggle) {
+      this._flip();
     }
   }
 }
@@ -460,6 +487,38 @@ function lifeNeedsPictures(scene, o, health, values) {
  * fill with their sliders.
  */
 const APPARATUS = {
+  // Two sides of a wall: one crowded, one not. Pieces in the wall show how
+  // fast they cross. The helper doors are the two gaps.
+  membrane: (scene, o, speed, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const top = o.y - o.h / 2;
+    g.fillStyle(0xdbeefa).fillRoundedRect(o.x - o.w / 2, top, o.w, o.h, 8);
+    const wall = o.w * 0.08;
+    g.fillStyle(0xd9b36c).fillRect(o.x - wall / 2, top, wall, o.h);
+    const size = Math.min(o.w, o.h) * 0.03;
+    const dot = (x, y) => g.fillStyle(0xd97706).fillCircle(x, y, size);
+    const side = (from, count) => {
+      for (let i = 0; i < count; i += 1) {
+        dot(from + o.w * (0.04 + 0.32 * ((i * 0.7549) % 1)), top + o.h * (0.06 + 0.88 * ((i * 0.5698) % 1)));
+      }
+    };
+    side(o.x - o.w / 2, 4 + Math.round(values.difference * 0.3));
+    side(o.x + wall, 4);
+    const open = scene._bench.switchOn;
+    for (const at of [0.3, 0.7]) {
+      const y = top + o.h * at;
+      g.fillStyle(0x7c5cbf).fillRoundedRect(o.x - wall, y - o.h * 0.09, wall * 2, o.h * 0.18, 4);
+      g.fillStyle(open ? 0xdbeefa : 0x4a3580).fillRect(o.x - wall, y - o.h * 0.025, wall * 2, o.h * 0.05);
+    }
+    const crossing = Math.round(speed / 10);
+    for (let i = 0; i < crossing; i += 1) {
+      // Open doors carry the pieces; closed, they slip through the wall.
+      const y = open
+        ? top + o.h * (i % 2 ? 0.7 : 0.3)
+        : top + o.h * (0.08 + 0.84 * ((i * 0.618) % 1));
+      dot(o.x + (open ? (i - crossing / 2) * size * 1.6 : 0), y);
+    }
+  },
   // A cell that shrinks, salt crowding the water around it, and a tray of
   // compatible solutes that show inside the cell once it is named.
   'cell-water': (scene, o, hydration, values) => {

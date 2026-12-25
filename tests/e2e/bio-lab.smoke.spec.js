@@ -102,6 +102,7 @@ const QUEST_BENCHES = [
   { stage: 1, quest: 'andes_biology', answer: 2, slider: 1, end: 0.5 },
   { stage: 3, quest: 'zagros_biology', answer: 1, slider: 0, end: 1 },
   { stage: 2, quest: 'anatolia_biology', answer: 0, slider: 0, end: 1 },
+  { stage: 4, quest: 'arabia_biology', answer: 1, slider: 0, end: 1 },
 ];
 
 for (const b of QUEST_BENCHES) {
@@ -139,6 +140,12 @@ for (const b of QUEST_BENCHES) {
           (24 + ((row.w - 48) * v) / 100) / row.w, (row.h / 2 + 12) / row.h));
         expect((await bench(page)).step).toBe('name');
         await shot('3-named');
+
+        if (await scene(page, (s) => !!s._module.toggle)) {
+          await press(await at(page, 'bench_switch'));
+          expect((await bench(page)).switchOn).toBe(true);
+          await shot('4-switched');
+        }
         expect(errors).toEqual([]);
       });
     });

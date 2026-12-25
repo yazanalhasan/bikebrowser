@@ -152,20 +152,24 @@ export const LAB_MODULES = [
     title: 'Membrane Bench',
     unlock: { type: 'quest', questId: 'arabia_biology' },
     hint: 'Complete the Arabia biology quest to unlock this module.',
-    rig: null,
-    sliders: [{ id: 'difference', label: 'Difference' }],
-    indicator: { id: 'diffusion', label: 'Speed across' },
+    rig: 'membrane',
+    sliders: [{ id: 'difference', label: 'Difference', start: 50, good: 50, ends: ['small', 'big'] }],
+    // markStart keeps a line on the meter, so "twice as fast" can be seen.
+    indicator: { id: 'diffusion', label: 'Speed across', words: ['fast', 'medium', 'slow'], color: 0x3b82c4, markStart: true },
     predict: {
       question: 'One side is crowded with tiny pieces. We make the difference twice as big. How fast do they cross now?',
-      choices: ['About twice as fast', 'The same speed', 'Slower'],
-      answer: 0,
+      choices: ['The same speed', 'About twice as fast', 'Slower'],
+      answer: 1,
       feedback: [
-        'Yes! A bigger difference means faster crossing.',
         'Not quite. More pieces on one side means more of them bump across. Try it.',
+        'Yes! A bigger difference means faster crossing.',
         'Not quite. A bigger difference pushes things along faster. Watch the meter.',
       ],
     },
-    // Shown once the helper doors open.
+    // The test starts with the helper doors closed.
+    test: { slider: 'difference', needAtLeast: 0, endAtLeast: 95, ask: 'Slide Difference all the way up. That is twice as big.' },
+    // A switch that appears after the naming line; secondLook shows while on.
+    toggle: { off: 'Open the helper doors', on: 'Close the helper doors' },
     secondLook: 'Helper doors let some pieces cross much faster. But when all the doors are busy, the speed stops going up.',
     concept: 'A difference in crowding drives diffusion. Diffusion means spreading out.',
     notebook: 'Things spread from crowded places to less crowded places. Cells have doors to help. To push the other way, a cell must spend energy.',

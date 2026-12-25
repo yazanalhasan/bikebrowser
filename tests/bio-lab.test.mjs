@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 import { LAB_MODULES } from '../src/renderer/game/data/labModules.js';
 import {
-  isLabModuleUnlocked, startBench, reading, makeGuess, setSlider, RIG_MODELS,
+  isLabModuleUnlocked, startBench, reading, makeGuess, setSlider, toggleSwitch, RIG_MODELS,
 } from '../src/renderer/game/systems/lab/labBench.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -83,7 +83,7 @@ test('stage 0 and the locked stages say what TEXT.md says', () => {
   assert.match(arabia.garage, /^Wind is air moving too\./);
   assert.match(reef.notebook, /^Algae live inside coral/);
   assert.match(air.garage, /^A plane feels thin air too\./);
-  for (const m of [zero, arabia, reef, air]) {
+  for (const m of [zero, reef, air]) {
     assert.equal(m.predict.answer, 0, m.id);
     assert.equal(m.predict.feedback.length, m.predict.choices.length, m.id);
   }
@@ -135,6 +135,26 @@ test('stage 3: more salt outside, less water in the cell', () => {
   assert.equal(reading(m, bench), 10);
   bench = setSlider(m, bench, 'salt', 20);
   assert.equal(reading(m, bench), 100);
+});
+
+test('stage 4: twice the difference, twice the speed; busy doors level off', () => {
+  const m = LAB_MODULES[4];
+  let bench = startBench(m);
+  assert.equal(toggleSwitch(m, bench), bench, 'no doors before the naming line');
+  bench = makeGuess(m, bench, m.predict.answer);
+  assert.equal(toggleSwitch(m, bench), bench);
+  const before = reading(m, bench);
+  bench = setSlider(m, bench, 'difference', 100);
+  assert.equal(bench.step, 'name');
+  assert.equal(reading(m, bench), before * 2);
+  assert.match(m.predict.feedback[m.predict.answer], /^Yes!/);
+
+  bench = toggleSwitch(m, bench);
+  const at = (d) => reading(m, setSlider(m, bench, 'difference', d));
+  assert.ok(at(30) > RIG_MODELS.membrane({ difference: 30 }), 'doors are faster');
+  assert.ok(at(30) > at(20), 'still speeding up');
+  assert.equal(at(60), at(100), 'all doors busy');
+  assert.equal(reading(m, toggleSwitch(m, bench)), 50);
 });
 
 test('each station names its own picture slot and every shape places it', () => {
