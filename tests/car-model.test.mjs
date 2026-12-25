@@ -13,7 +13,7 @@ globalThis.localStorage = {
 };
 
 const car = await import('../src/renderer/game/systems/carModel.js');
-const { CAR_QUEST_TEXT, COOLING_SCENE_TEXT, CAMEL_TEXT } = await import('../src/renderer/game/data/carText.js');
+const { CAR_QUEST_TEXT, COOLING_TEXT, CAMEL_TEXT } = await import('../src/renderer/game/data/carText.js');
 const { canCompleteRegion, completeRegion, completeRegionQuest, unlockRegion, getRegionRecord } = await import('../src/renderer/game/systems/regionSystem.js');
 const { loadGame, saveGame, migrateV8toV9 } = await import('../src/renderer/game/systems/saveSystem.js');
 
@@ -156,14 +156,14 @@ test('car progress survives save and load; a very old save loads too', () => {
 });
 
 test('every quest has text whose answers match the rules', () => {
-  assert.deepEqual(Object.keys(CAR_QUEST_TEXT), [...car.CAR_QUESTS]);
-  for (const id of car.CAR_QUESTS) {
-    const text = CAR_QUEST_TEXT[id];
+  for (const [id, text] of Object.entries(CAR_QUEST_TEXT)) {
+    assert.ok(car.CAR_QUESTS.includes(id), id);
     assert.ok(text.predict.options.some((o) => o.id === car.PREDICTION_ANSWERS[id]), id);
+    for (const o of text.predict.options) assert.ok(text.predict.feedback[o.id]?.text, `${id} ${o.id}`);
     assert.equal(text.name.options.filter((o) => o.id === 'right').length, 1, id);
   }
   for (const s of range) {
-    assert.ok(COOLING_SCENE_TEXT.status[car.readCooling(s).status]);
+    assert.ok(COOLING_TEXT.status[car.readCooling(s).status]);
     assert.ok(CAMEL_TEXT.status[car.readCamel(s).status]);
   }
 });

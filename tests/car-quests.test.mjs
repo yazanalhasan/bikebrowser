@@ -1,0 +1,81 @@
+/**
+ * The car scenes played in node (board #474), and the one layout they share.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { play } from './helpers/carPlay.mjs';
+
+const { CAR_SCENES } = await import('../src/renderer/game/systems/carQuests/index.js');
+const { createSession, view, act } = await import('../src/renderer/game/systems/carQuests/flow.js');
+const car = await import('../src/renderer/game/systems/carModel.js');
+
+const scene = (id) => CAR_SCENES.find((d) => d.id === id);
+
+test('cooling: lines one at a time, a wrong guess, three tests, name, camel', () => {
+  const game = play(scene('cooling'));
+  assert.equal(game.view().lineId, 'car.q1.offer');
+  assert.deepEqual(game.view().choices, [], 'no buttons while a line waits');
+  assert.equal(game.drain().choices.length, 3);
+  assert.deepEqual(game.heard, ['car.q1.offer', 'car.q1.safety', 'car.q1.jamilla']);
+  assert.equal(game.view().readout.value, '?', 'no answer before the guess');
+
+  game.choose('true');
+  assert.equal(game.view().lineId, 'car.q1.a');
+  assert.equal(game.test().session.state.carBuild.quests.cooling.setting, null, 'too hot saves nothing');
+  assert.equal(game.view().lineId, 'car.q1.low');
+  game.slide('cooling', 95).test();
+  assert.equal(game.view().lineId, 'car.q1.high');
+  game.slide('cooling', 58).test();
+  assert.equal(game.view().lineId, 'car.q1.good');
+  game.choose('wrong');
+  assert.ok(game.heard.includes('car.q1.real'));
+  assert.equal(car.isCarQuestDone(game.session.state, 'cooling'), false);
+  game.choose('right').drain();
+  assert.equal(car.isCarQuestDone(game.session.state, 'cooling'), true);
+  assert.deepEqual(game.heard.slice(-3), ['car.q1.parallel', 'car.q1.hump', 'car.q1.close']);
+  assert.ok(game.view().done);
+  assert.deepEqual(game.view().sliders.map((s) => s.key), ['cooling', 'camel']);
+});
+
+test('coming back: the short line, then carry on where it stopped', () => {
+  const first = play(scene('cooling'));
+  first.choose('false');
+  const back = createSession(scene('cooling'), first.session.state);
+  assert.equal(view(back).lineId, 'car.q1.again');
+  act(back, { type: 'next' });
+  assert.equal(view(back).test, 'Test');
+});
+
+test('a control that is not on screen does nothing', () => {
+  const game = createSession(scene('cooling'), {});
+  for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {
+    act(game, action);
+  }
+  assert.deepEqual(game.state, {});
+  assert.equal(game.ui.values.cooling, 10);
+});
+
+test('the layout has every box, inside the design, with fingers room', () => {
+  const layout = JSON.parse(readFileSync('public/layouts/car-quest.layout.json', 'utf8'));
+  const source = readFileSync('src/renderer/game/scenes/CarQuestScene.js', 'utf8');
+  for (const [name, block] of [['landscape', layout], ['portrait', { ...layout.portrait, objects: { ...layout.objects, ...layout.portrait.objects } }]]) {
+    for (const [key, r] of Object.entries(block.objects)) {
+      assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.w <= block.designWidth && r.y + r.h <= block.designHeight, `${name} ${key} is off the screen`);
+    }
+    // a 390 px phone draws the 400 wide design at 0.975
+    for (const key of ['choiceA', 'choiceB', 'choiceC', 'next', 'testButton', 'slider', 'slider2', 'camelSlider']) {
+      assert.ok(block.objects[key].h >= (name === 'portrait' ? 46 : 44), `${name} ${key} is too small to tap`);
+    }
+  }
+  for (const [, key] of source.matchAll(/\bL\.(\w+)|this\.layout\.(\w+)/g)) if (key) assert.ok(layout.objects[key], key);
+});
+
+test('the preview keeps its own save: no car scene or page touches the player save', () => {
+  for (const file of ['scenes/CarQuestScene.js', 'systems/carQuests/flow.js']) {
+    assert.doesNotMatch(readFileSync(`src/renderer/game/${file}`, 'utf8'), /saveSystem/, file);
+  }
+  const page = readFileSync('src/renderer/pages/CarPreviewPage.jsx', 'utf8');
+  assert.doesNotMatch(page, /saveSystem|bikebrowser_game_save/);
+  assert.match(page, /bikebrowser_car_preview_save/);
+});

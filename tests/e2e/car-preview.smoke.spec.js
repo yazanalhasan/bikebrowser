@@ -1,0 +1,128 @@
+/**
+ * The car build on its dev preview route, played with the mouse and, at phone
+ * size, real touch taps. The player's save must come out exactly as it went
+ * in. Screenshots go to BB_SHOT_DIR (default test-results/car).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { test, expect } from '../quietTest.js';
+
+const SHOT_DIR = process.env.BB_SHOT_DIR || path.join('test-results', 'car');
+fs.mkdirSync(SHOT_DIR, { recursive: true });
+
+const PLAYER_KEY = 'bikebrowser_game_save';
+const PREVIEW_KEY = 'bikebrowser_car_preview_save';
+const PLAYER_SAVE = '{"version":8,"zuzubucks":40,"inventory":["wrench"]}';
+
+const SIZES = [
+  { name: 'desktop', use: { viewport: { width: 1280, height: 720 }, hasTouch: false, isMobile: false } },
+  { name: 'phone', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+];
+
+/** `c` choose, `s` slide to a value, `t` test, `p` a picture, `n` the next quest. */
+const SCRIPTS = {
+  cooling: {
+    steps: [['p', '1-guess'], ['c', 'choiceA'], ['p', '2-feedback'], ['t'], ['p', '3-hot'], ['s', 'slider', 58], ['t'], ['p', '4-good'],
+      ['c', 'choiceB'], ['s', 'camelSlider', 55], ['p', '5-done']],
+    done: (save) => save.carBuild.quests.cooling.named,
+  },
+};
+
+async function open(page, quest) {
+  await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [PLAYER_KEY, PLAYER_SAVE]);
+  await page.goto(`/preview-car?quest=${quest}`);
+  await ready(page, quest);
+}
+
+/** Input is aimed through the camera matrix, which exists once a few frames have drawn. */
+async function ready(page, quest) {
+  await page.waitForFunction((id) => window.__carPreview?.loop.frame > 10
+    && window.__carPreview.scene.getScene(`CarQuest-${id}`)?.scene.isActive(), quest);
+}
+
+const ask = (page, quest, method) => page.evaluate(([id, m]) => window.__carPreview.scene.getScene(`CarQuest-${id}`)[m](), [quest, method]);
+/** Phaser acts on input at its next step, so let two go by before looking. */
+const settle = async (page) => {
+  const frame = await page.evaluate(() => window.__carPreview.loop.frame);
+  await page.waitForFunction((from) => window.__carPreview.loop.frame >= from + 2, frame);
+};
+const save = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), PREVIEW_KEY);
+
+for (const size of SIZES) {
+  test.describe(size.name, () => {
+    test.use(size.use);
+
+    for (const [quest, script] of Object.entries(SCRIPTS)) {
+      test(`${quest} plays through`, async ({ page }) => {
+        const problems = [];
+        page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+        page.on('console', (m) => { if (m.type() === 'error' && !/UX audit/.test(m.text())) problems.push(m.text()); });
+        page.on('response', (r) => { if (r.status() >= 400) problems.push(`http ${r.status()}: ${r.url()}`); });
+        await open(page, quest);
+
+        const press = async (name, fx = () => 0.5) => {
+          const c = (await ask(page, quest, 'debugControls'))[name];
+          expect(c, `control ${name}`).toBeTruthy();
+          expect(c.h, `${name} tap height`).toBeGreaterThanOrEqual(44);
+          const x = c.x + c.w * fx(c);
+          const y = c.y + c.h / 2;
+          if (size.use.hasTouch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
+          await settle(page);
+        };
+        const fits = async () => expect(await ask(page, quest, 'debugOverflow')).toEqual([]);
+        /** Read every waiting line, one press each. */
+        const drain = async () => {
+          for (let i = 0; i < 20; i += 1) {
+            const v = await ask(page, quest, 'debugView');
+            await fits();
+            if (!v.next) return;
+            await press('next');
+          }
+          throw new Error('the lines never ended');
+        };
+
+        for (const [verb, arg, value] of script.steps) {
+          if (verb === 'p') {
+            await fits();
+            await page.screenshot({ path: path.join(SHOT_DIR, `${size.name}-${quest}-${arg}.png`) });
+            continue;
+          }
+          await drain();
+          if (verb === 'c') await press(arg);
+          if (verb === 't') await press('testButton');
+          if (verb === 's') await press(arg, (c) => (c.h / 2 + (c.w - c.h) * (value / 100)) / c.w);
+        }
+        await drain();
+        await expect.poll(async () => script.done(await save(page))).toBeTruthy();
+        expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
+        expect(problems).toEqual([]);
+      });
+    }
+  });
+}
+
+test('cooling plays with the keyboard alone and stays done after a reload', async ({ page }) => {
+  await open(page, 'cooling');
+  const view = () => ask(page, 'cooling', 'debugView');
+  const key = async (name) => { await page.keyboard.press(name); await settle(page); };
+  const drain = async () => {
+    for (let i = 0; i < 20 && (await view()).next; i += 1) await key('Enter');
+  };
+  await drain();
+  await key('ArrowDown');
+  await key('Enter'); // the second guess
+  await expect.poll(async () => (await save(page))?.carBuild.quests.cooling.prediction).toBe('false');
+  await drain();
+  for (let i = 0; i < 12; i += 1) await key('ArrowRight'); // slider 10 -> 58
+  await key('ArrowDown'); // test
+  await key('Enter');
+  await expect.poll(async () => (await save(page)).carBuild.quests.cooling.setting).toBe(58);
+  await drain();
+  await key('ArrowDown');
+  await key('Enter'); // the second sentence
+  await expect.poll(async () => (await save(page)).carBuild.quests.cooling.named).toBe(true);
+  await page.reload();
+  await ready(page, 'cooling');
+  expect((await view()).done).toBe(true);
+  expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
+});

@@ -1,0 +1,47 @@
+/**
+ * Placeholder pictures for the car build, drawn in code. Everything is a
+ * fraction of a layout box, so the boxes in the layout JSON place it.
+ */
+
+const C = {
+  sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff,
+};
+
+const at = (box) => ({ x: (f) => box.x + box.w * f, y: (f) => box.y + box.h * f });
+
+export function drawCar(g, box, { nose = 0 } = {}) {
+  const p = at(box);
+  g.fillStyle(C.sand, 1).fillRect(box.x, p.y(0.86), box.w, box.h * 0.1);
+  g.fillStyle(C.car, 1).fillRect(p.x(0.08), p.y(0.5 + nose), box.w * 0.84, box.h * 0.25);
+  g.fillRect(p.x(0.26), p.y(0.28 + nose), box.w * 0.4, box.h * 0.24);
+  g.fillStyle(C.glass, 1).fillRect(p.x(0.3), p.y(0.33 + nose), box.w * 0.14, box.h * 0.16);
+  g.fillRect(p.x(0.48), p.y(0.33 + nose), box.w * 0.14, box.h * 0.16);
+  const r = Math.min(box.h * 0.12, box.w * 0.09);
+  g.fillStyle(C.tyre, 1).fillCircle(p.x(0.26), p.y(0.75), r);
+  g.fillCircle(p.x(0.74), p.y(0.75), r);
+}
+
+export function drawCamel(g, box) {
+  const p = at(box);
+  g.fillStyle(C.sand, 1);
+  g.fillEllipse(p.x(0.45), p.y(0.5), box.w * 0.6, box.h * 0.36);
+  g.fillEllipse(p.x(0.42), p.y(0.32), box.w * 0.26, box.h * 0.34);
+  g.fillRect(p.x(0.68), p.y(0.2), box.w * 0.08, box.h * 0.34);
+  g.fillEllipse(p.x(0.79), p.y(0.2), box.w * 0.22, box.h * 0.16);
+  [0.22, 0.34, 0.56, 0.66].forEach((f) => g.fillRect(p.x(f), p.y(0.6), box.w * 0.05, box.h * 0.36));
+}
+
+const PICTURES = {
+  cooling(g, L, art) {
+    drawCar(g, L.art);
+    if (!art.steam) return;
+    const p = at(L.art);
+    g.fillStyle(C.white, 0.6);
+    [[0.82, 0.38, 0.07], [0.87, 0.24, 0.09], [0.92, 0.1, 0.07]]
+      .forEach(([x, y, r]) => g.fillCircle(p.x(x), p.y(y), L.art.h * r));
+  },
+};
+
+export function drawArt(g, layout, art) {
+  if (art) PICTURES[art.kind]?.(g, layout, art);
+}
