@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":406};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,8 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.elephant_asian_action": Object.freeze({ key: "husbandry.elephant_asian_action", path: "game/husbandry/elephant/elephant_asian_action.png", anchor: "ground", width: 128, height: 73, slot: "elephant_asian_action" }),
+  "husbandry.elephant_asian_idle": Object.freeze({ key: "husbandry.elephant_asian_idle", path: "game/husbandry/elephant/elephant_asian_idle.png", anchor: "ground", width: 128, height: 82, slot: "elephant_asian_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -517,6 +519,8 @@ export const ART = Object.freeze({
   "ecology_terrain_rock": "ecology.terrain.rock",
   "ecology_terrain_sand": "ecology.terrain.sand",
   "ecology_yucca": "ecology.plant.yucca",
+  "elephant_asian_action": "husbandry.elephant_asian_action",
+  "elephant_asian_idle": "husbandry.elephant_asian_idle",
   "fence_broken": "act1.props.fence_broken",
   "fence_panel": "act1.props.fence_panel",
   "fence_rail_h": "act1.props.fence_rail_h",

@@ -11231,6 +11231,62 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "elephant_asian_idle",
+      "target_repo_path": "public/game/husbandry/elephant/elephant_asian_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry elephant)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        128,
+        82
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "f885e608b82644141c8ccfc6f2a5fb5959d6dc4aa0251b1170ca4a24ecd92f09",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry elephant 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 4185,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one calm Asian elephant walking gently to the left, (profile:1.4), long body, head on the left, one small rounded ear, domed head, trunk hanging down relaxed, no tusks, thin tail on the right, four sturdy legs, gray-brown skin, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "elephant_asian_action",
+      "target_repo_path": "public/game/husbandry/elephant/elephant_asian_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry elephant)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        128,
+        73
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "e2d7f16667091e58cfcaf6e146a2c0ef90d55386a076686a392ad4116ef2cf3c",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry elephant 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 8333,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one calm happy Asian elephant facing left, (profile:1.4), trunk raised up high in a gentle curl in greeting, one small rounded ear, domed head, no tusks, thin tail, sturdy legs, gray-brown skin, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
     }
   ]
 }
