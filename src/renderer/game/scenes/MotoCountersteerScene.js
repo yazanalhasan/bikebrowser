@@ -79,6 +79,8 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     // A wrong push is remarked on once the bike has been seen to turn.
     else if (a.correct || stage < T.steps.length - 1) this._say([]);
     else this._say(a.round === 1 ? T.wrong : T.round2Wrong, C.warnText);
+    // The slow motion keeps its own pace: show the newest line.
+    this._at = Math.max(0, this._lines().length - 1);
   }
 
   _finishPush() {
@@ -91,6 +93,8 @@ export default class MotoCountersteerScene extends MotoBenchScene {
       this._say(T.round2Right, C.goodText);
     }
     if (a.wasDone && a.correct) this._say([this._message, T.again].filter(Boolean));
+    // Then the child can read it again from the start.
+    this._at = 0;
     this._dirty = true;
   }
 
@@ -111,7 +115,7 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     this._drawRoad(L.road, bend, pose);
     this._drawRear(L.rear, pose);
 
-    const disabled = step === 'predict' || Boolean(a);
+    const disabled = step === 'predict' || Boolean(a) || this._unread();
     [[L.grip_left, 'left', T.gripLeft], [L.grip_right, 'right', T.gripRight]].forEach(([g, side, label]) => {
       // The grip being pushed stays lit; _push ignores a second press.
       const pushing = a?.side === side;

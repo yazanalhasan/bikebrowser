@@ -13,6 +13,7 @@ for (const view of VIEWS) {
       const saveBefore = await saveNow(page);
 
       await b.shot('1-guess');
+      await b.story();
       await b.press('guess_let_go_fast');
       for (const spot of ['track_start', 'track_mid', 'track_end']) {
         await b.press(spot);
@@ -34,6 +35,7 @@ for (const view of VIEWS) {
 
 test('keyboard alone finishes the clutch bench', async ({ page }) => {
   const b = await openBench(page, 'clutch', SCENE);
+  await b.story(b.choose);
   await b.choose('guess_ease_out');
   await b.choose('test'); // the middle
   for (let i = 0; i < 5; i += 1) await b.key('ArrowLeft');

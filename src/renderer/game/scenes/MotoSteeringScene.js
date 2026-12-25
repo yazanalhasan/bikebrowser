@@ -258,6 +258,9 @@ export default class MotoSteeringScene extends Phaser.Scene {
     });
     this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, T.close, () => this._close());
 
+    this._text(L.message.x, L.message.y, this._message, {
+      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
+    });
     const words = MOTORCYCLE_SYSTEM_TEXT[SYSTEM];
     const step = { predict: words.question, test: T.testStep, name: T.nameStep, done: T.doneStep }[progress.step];
     this._text(L.step.x, L.step.y, step, { fontSize: '15px', fontStyle: 'bold', wordWrap: { width: L.step.w } });
@@ -269,9 +272,6 @@ export default class MotoSteeringScene extends Phaser.Scene {
       selected: progress.step === 'test', disabled: progress.step === 'predict',
     });
     this._drawChoices(progress, words);
-    this._text(L.message.x, L.message.y, this._message, {
-      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
-    });
     this._drawFocus();
   }
 

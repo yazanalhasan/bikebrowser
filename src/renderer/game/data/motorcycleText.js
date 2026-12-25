@@ -114,6 +114,7 @@ export const MOTO_STEERING_TEXT = Object.freeze({
 /** Words shared by the benches built on MotoBenchScene. */
 export const MOTO_BENCH_TEXT = Object.freeze({
   close: 'X',
+  next: 'Next',
   guessHeading: 'First, guess',
   nameHeading: 'What did your tests show?',
   less: '-',

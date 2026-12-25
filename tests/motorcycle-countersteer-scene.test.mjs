@@ -13,7 +13,7 @@ checkScene({
   layoutFile: 'moto-countersteer.layout.json',
   files: ['src/renderer/game/scenes/MotoBenchScene.js', 'src/renderer/game/scenes/MotoCountersteerScene.js'],
   layoutFiles: ['src/renderer/game/scenes/MotoCountersteerScene.js'],
-  entries: ['panel', 'title', 'status', 'close', 'step', 'choices', 'message'],
+  entries: ['panel', 'title', 'status', 'close', 'step', 'choices', 'message', 'next'],
 });
 checkWords('MotoCountersteerScene', [T, words, MOTO_BENCH_TEXT]);
 

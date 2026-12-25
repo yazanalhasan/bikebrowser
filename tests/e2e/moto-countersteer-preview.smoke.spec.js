@@ -19,6 +19,7 @@ for (const view of VIEWS) {
       const saveBefore = await saveNow(page);
 
       await b.shot('1-guess');
+      await b.story();
       await b.press('guess_push_right');
       await b.press('push_right');
       await settled(b);
@@ -26,6 +27,7 @@ for (const view of VIEWS) {
       expect((await b.read('debugState')).message).toContain('I went right');
       await b.shot('2-wrong-way');
 
+      await b.story();
       await b.press('push_left');
       await page.waitForTimeout(1200);
       await b.shot('3-slow-motion');
@@ -35,6 +37,7 @@ for (const view of VIEWS) {
       expect((await b.read('debugState')).step).toBe('test');
       await b.shot('4-right-bend');
 
+      await b.story();
       await b.press('push_right');
       await settled(b);
       expect((await b.read('debugState')).step).toBe('name');
@@ -54,9 +57,11 @@ for (const view of VIEWS) {
 test('keyboard alone finishes the countersteering challenge', async ({ page }) => {
   test.setTimeout(60_000);
   const b = await openBench(page, 'countersteer', SCENE);
+  await b.story(b.choose);
   await b.choose('guess_push_left');
   await b.choose('push_left');
   await settled(b);
+  await b.story(b.choose);
   await b.choose('push_right');
   await settled(b);
   await b.choose('name_push_left_go_left');

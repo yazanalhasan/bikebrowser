@@ -70,6 +70,7 @@ export default class MotoBenchScene extends Phaser.Scene {
     this._ridden = data?.ridden ?? null;
     this._message = data?.message ?? this._t.intro.join('\n');
     this._messageColor = data?.messageColor ?? C.cream;
+    this._at = data?.at ?? 0;
     // Choices are shown in a shuffled order (DIALOGUE.md section 10).
     this._order = data?.order ?? {
       predictions: Phaser.Utils.Array.Shuffle([...system.predictions]),
@@ -143,7 +144,7 @@ export default class MotoBenchScene extends Phaser.Scene {
   _keep() {
     return {
       returnSceneKey: this._returnSceneKey, setting: this._setting, ridden: this._ridden,
-      message: this._message, messageColor: this._messageColor, order: this._order, keys: this._keys,
+      message: this._message, messageColor: this._messageColor, order: this._order, keys: this._keys, at: this._at,
     };
   }
 
@@ -171,6 +172,21 @@ export default class MotoBenchScene extends Phaser.Scene {
   _say(lines, color = C.cream) {
     this._message = [].concat(lines).join('\n');
     this._messageColor = color;
+    this._at = 0;
+    this._dirty = true;
+  }
+
+  // The story is read one line at a time, and the choices wait for the last.
+
+  _lines() { return this._message.split('\n').filter(Boolean); }
+
+  _unread() { return this._at < this._lines().length - 1; }
+
+  _next() {
+    if (!this._unread()) return;
+    this._at += 1;
+    // A keyboard reader pressing Next again and again must not land on an answer.
+    if (!this._unread()) this._keys = false;
     this._dirty = true;
   }
 
@@ -277,12 +293,16 @@ export default class MotoBenchScene extends Phaser.Scene {
       fontSize: '13px', color: C.dimText,
     });
     this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, B.close, () => this._close());
+    // Story first, then the question, then the choices.
+    this._text(L.message.x, L.message.y, this._lines()[this._at] ?? '', {
+      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
+    });
+    if (this._unread()) {
+      this._button('next', L.next.x, L.next.y, L.next.w, L.next.h, B.next, () => this._next(), { selected: true });
+    }
     this._text(L.step.x, L.step.y, this._stepLine(step), { fontSize: '15px', fontStyle: 'bold', wordWrap: { width: L.step.w } });
 
     this._drawBody(progress, step);
-    this._text(L.message.x, L.message.y, this._message, {
-      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
-    });
     this._drawFocus();
   }
 
@@ -322,7 +342,7 @@ export default class MotoBenchScene extends Phaser.Scene {
     } else if (step === 'name') {
       entries = this._order.names.map((id) => ({ id: `name_${id}`, label: words.names[id], press: () => this._name(id) }));
     }
-    if (!entries.length) return;
+    if (!entries.length || this._unread()) return;
     this._text(c.x, c.y, step === 'predict' ? B.guessHeading : B.nameHeading, { fontSize: '12px', color: C.dimText });
     this._row(entries);
   }
@@ -389,7 +409,7 @@ export default class MotoBenchScene extends Phaser.Scene {
     const live = this._controls.filter((c) => !c.disabled && c.id !== 'close');
     let c = this._controls.find((k) => k.id === this._focusId && !k.disabled);
     if (!c) {
-      c = live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
+      c = live.find((k) => k.id === 'next') || live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
       this._focusId = c?.id || null;
     }
     if (!c || !this._keys) return;
@@ -480,9 +500,17 @@ export default class MotoBenchScene extends Phaser.Scene {
     return problems;
   }
 
+  /** Where the story line starts, in CSS pixels. */
+  debugStoryTop() {
+    const cam = this.cameras.main;
+    const box = this.game.canvas.getBoundingClientRect();
+    return (this.layout.message.y - cam.worldView.y) * cam.zoom * (box.height / this.game.canvas.height) + box.top;
+  }
+
   debugState() {
     const p = this._progress();
     return { step: this._step(p), seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message,
+      line: this._lines()[this._at] ?? '', unread: this._unread(),
       ring: this._keys ? this._focusId : null };
   }
 }

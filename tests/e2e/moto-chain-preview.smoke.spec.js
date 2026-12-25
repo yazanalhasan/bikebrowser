@@ -13,6 +13,7 @@ for (const view of VIEWS) {
       const saveBefore = await saveNow(page);
 
       await b.shot('1-guess');
+      await b.story();
       await b.press('guess_higher_better');
       await b.press('track_start');
       await b.press('test');
@@ -39,6 +40,7 @@ for (const view of VIEWS) {
 
 test('keyboard alone finishes the chain bench', async ({ page }) => {
   const b = await openBench(page, 'swingarm', SCENE);
+  await b.story(b.choose);
   await b.choose('guess_middle_best');
   await b.choose('test'); // the middle
   for (let i = 0; i < 5; i += 1) await b.key('ArrowLeft');

@@ -49,10 +49,14 @@ export async function openBench(page, bench, sceneKey, view = VIEWS[0]) {
     }
     await key('Enter');
   };
+  /** Press Next until the story has been read. */
+  const story = async (by = press) => {
+    for (let i = 0; i < 8 && (await read('debugState')).unread; i += 1) await by('next');
+  };
   // Every screenshot is also a check that no sentence collides or spills.
   const shot = async (n) => {
     await page.screenshot({ path: path.join(SHOT_DIR, `${bench}-${view.name}-${n}.png`) });
     expect.soft(await read('debugTextProblems'), `${view.name} ${n}`).toEqual([]);
   };
-  return { read, press, key, choose, shot, problems };
+  return { read, press, key, choose, story, shot, problems };
 }
