@@ -7,6 +7,7 @@
 
 import { isQuestStartable } from '../data/questAvailability.js';
 import QUESTS from '../data/quests.js';
+import { itemName } from '../data/items.js';
 import { shownChoices } from './quiz/quizOrder.js';
 import { addItem, hasItem } from './inventorySystem.js';
 import { onRegionDiscovered } from './discoverySystem.js';
@@ -302,7 +303,7 @@ function finishQuest(state, quest) {
 
   const journalEntries = [
     `Quest complete: ${quest.title}`,
-    ...(quest.reward?.items || []).map((id) => `Received: ${id}`),
+    ...(quest.reward?.items || []).map((id) => `Received: ${itemName(id)}`),
   ];
   if (earnedBucks > 0) journalEntries.push(`Earned ${earnedBucks} Zuzubucks!`);
   if (earnedRep > 0) journalEntries.push(`Reputation +${earnedRep}`);

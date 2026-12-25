@@ -24,7 +24,6 @@ const SAVE = {
   completedQuests: ['flat_tire_repair'],
   activeQuest: null,
   hasSeenOnboarding: true,
-  milestones: {},
 };
 
 const QUESTION = {
@@ -50,11 +49,13 @@ for (const size of SIZES) {
     const answer = page.getByRole('button', { name: '5 metres per second' });
     const skip = page.getByRole('button', { name: 'Skip this one' });
     const open = async () => {
+      // Take down the card from the step before, so this one is new.
+      await page.evaluate(() => window.__phaserGame.registry.set('physicsQuestion', null));
+      await expect(title).toBeHidden();
       await page.evaluate((q) => {
         const { registry } = window.__phaserGame;
         const physEd = registry.get('mcp').getSystem('physics_education');
         physEd.activeQuestion = { ...q, difficulty: 1, topic: 'speed', explanation: 'Ten over two.' };
-        registry.set('physicsQuestion', null);
         registry.set('physicsQuestion', { ...q });
       }, QUESTION);
       await expect(title).toBeVisible();
@@ -90,5 +91,40 @@ for (const size of SIZES) {
     await page.screenshot({ path: info.outputPath(`${size.name}-challenge.png`) });
     await page.mouse.click(...await centre(answer));
     await expect(title).toBeHidden();
+  });
+}
+
+for (const size of SIZES) {
+  test(`${size.name}: keyboard answers the card, and milestones show names, with no errors`, async ({ page }, info) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+    await page.addInitScript((save) => {
+      localStorage.setItem('bikebrowser_game_save', JSON.stringify(save));
+    }, SAVE);
+    await page.setViewportSize(size);
+    await waitForGameBoot(page);
+    await setViewport(page, size);
+    await page.waitForTimeout(1500);
+    await dismissDialogs(page);
+
+    await page.evaluate((q) => {
+      const { registry } = window.__phaserGame;
+      const physEd = registry.get('mcp').getSystem('physics_education');
+      physEd.activeQuestion = { ...q, difficulty: 1, topic: 'speed', explanation: 'Ten over two.' };
+      registry.set('physicsQuestion', { ...q });
+    }, QUESTION);
+    const answer = page.getByRole('button', { name: '5 metres per second' });
+    await expect(answer).toBeEnabled();
+    await answer.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Physics Challenge!')).toBeHidden();
+
+    await page.getByTitle(/Milestones/).click();
+    await expect(page.getByText('Finish "', { exact: false }).first()).toBeVisible();
+    await page.screenshot({ path: info.outputPath(`${size.name}-milestones.png`) });
+    expect(await page.locator('body').innerText()).not.toMatch(/[a-z]+_[a-z]+|boat puzzle|multi tool/);
+    expect(errors).toEqual([]);
   });
 }

@@ -128,7 +128,8 @@ for (const vp of VIEWPORTS) {
         .toBeLessThanOrEqual(cardBox.y + cardBox.height + 1);
     }
 
-    // Answer it by touch.
+    // Answer it by touch, once the card takes taps.
+    await expect(answers.first()).toBeEnabled();
     const first = await answers.first().boundingBox();
     await tapAt(page, first.x + first.width / 2, first.y + first.height / 2);
     await page.waitForTimeout(500);

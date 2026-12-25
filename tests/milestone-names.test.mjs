@@ -5,6 +5,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 import { describeCondition } from '../src/renderer/game/systems/milestoneText.js';
 import MILESTONES, { MILESTONE_MAP } from '../src/renderer/game/data/milestones.js';
@@ -45,4 +46,11 @@ test('every quest, milestone and item requirement in the game resolves to a real
 
 test('an unknown id still reads as words', () => {
   assert.equal(describeCondition({ type: 'quest', target: 'no_such_quest' }), 'Finish "no such quest"');
+});
+
+test('the notebook writes reward items by name, not id', () => {
+  const source = fs.readFileSync(new URL('../src/renderer/game/systems/questSystem.js', import.meta.url), 'utf8');
+  assert.match(source, /`Received: \$\{itemName\(id\)\}`/);
+  const container = fs.readFileSync(new URL('../src/renderer/game/GameContainer.jsx', import.meta.url), 'utf8');
+  assert.match(container, /`Purchased: \$\{itemName\(itemId\)\}/);
 });
