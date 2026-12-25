@@ -11231,6 +11231,174 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "horse_light_idle",
+      "target_repo_path": "public/game/husbandry/equids/horse_light_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry equids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        88,
+        77
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "d36b6400b9efb8b75cfa360a1606637d4c3316a3e206a62896954fa807ed3637",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry equids 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 6111,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one slim bay horse standing still and square with all four hooves flat on the ground, facing left, long slender legs, glossy bay brown coat, black mane and tail, bare back, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "horse_light_action",
+      "target_repo_path": "public/game/husbandry/equids/horse_light_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry equids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        88,
+        72
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "4c481c3c67289bfbbc1b15867add3f2c533b996d0f0a7c9248c11c6413e0081a",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry equids 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 9074,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one light-built horse cantering fast to the left, both front legs lifted high and bent, mane and tail flying, slim body, bay brown coat, black mane and tail, no saddle, no bridle, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "horse_draft_idle",
+      "target_repo_path": "public/game/husbandry/equids/horse_draft_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry equids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        89,
+        100
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "b18020c57f19d325077263a1eba812e92fae2083cbeed6c9365212b5089bc4d6",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry equids 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 1037,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one heavy draft horse, very broad powerful body, thick strong legs with feathered white feet, chestnut coat with a pale flaxen mane and tail, no harness, no collar, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "horse_draft_action",
+      "target_repo_path": "public/game/husbandry/equids/horse_draft_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry equids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        100,
+        100
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "6d5fc8c04dbf39dc3129e4a47038bc80f405d6a247dcf4155339588f5401bbab",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry equids 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 5074,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one heavy draft horse, broad powerful body, thick legs with feathered white feet, chestnut coat, flaxen mane and tail, walking with one front leg lifted, no harness, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "horse_arabian_idle",
+      "target_repo_path": "public/game/husbandry/equids/horse_arabian_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry equids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        90,
+        92
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "b4bccbaae6b0cce196efa3512b042098ef60d7d2f408faf5a9f2d16313e3fdcf",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry equids 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 3037,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one Arabian horse standing, facing left, (pure white snow coat:1.3), flowing white mane, (tail raised high like a plume:1.4), dished concave face profile, small muzzle, large dark eyes, arched neck, slender legs, dark hooves, no saddle, no bridle, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "horse_arabian_action",
+      "target_repo_path": "public/game/husbandry/equids/horse_arabian_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry equids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        90,
+        92
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "1d9ca11519b5a02dca4a60c6516cbbb3b418ee7704885879972679519491a8f8",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry equids 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 5111,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one Arabian horse trotting to the left with one front leg lifted high, (pure white snow coat:1.3), flowing white mane, tail raised high like a plume, dished face, arched neck, dark hooves, no saddle, no bridle, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
     }
   ]
 }

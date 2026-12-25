@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":410};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,12 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.horse_arabian_action": Object.freeze({ key: "husbandry.horse_arabian_action", path: "game/husbandry/equids/horse_arabian_action.png", anchor: "ground", width: 90, height: 92, slot: "horse_arabian_action" }),
+  "husbandry.horse_arabian_idle": Object.freeze({ key: "husbandry.horse_arabian_idle", path: "game/husbandry/equids/horse_arabian_idle.png", anchor: "ground", width: 90, height: 92, slot: "horse_arabian_idle" }),
+  "husbandry.horse_draft_action": Object.freeze({ key: "husbandry.horse_draft_action", path: "game/husbandry/equids/horse_draft_action.png", anchor: "ground", width: 100, height: 100, slot: "horse_draft_action" }),
+  "husbandry.horse_draft_idle": Object.freeze({ key: "husbandry.horse_draft_idle", path: "game/husbandry/equids/horse_draft_idle.png", anchor: "ground", width: 89, height: 100, slot: "horse_draft_idle" }),
+  "husbandry.horse_light_action": Object.freeze({ key: "husbandry.horse_light_action", path: "game/husbandry/equids/horse_light_action.png", anchor: "ground", width: 88, height: 72, slot: "horse_light_action" }),
+  "husbandry.horse_light_idle": Object.freeze({ key: "husbandry.horse_light_idle", path: "game/husbandry/equids/horse_light_idle.png", anchor: "ground", width: 88, height: 77, slot: "horse_light_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -531,6 +537,12 @@ export const ART = Object.freeze({
   "hawk": "act1.animals.hawk",
   "heron": "act1.animals.heron",
   "hoop": "act1.props.basketball_hoop",
+  "horse_arabian_action": "husbandry.horse_arabian_action",
+  "horse_arabian_idle": "husbandry.horse_arabian_idle",
+  "horse_draft_action": "husbandry.horse_draft_action",
+  "horse_draft_idle": "husbandry.horse_draft_idle",
+  "horse_light_action": "husbandry.horse_light_action",
+  "horse_light_idle": "husbandry.horse_light_idle",
   "hud_icon_hud_assistant": "act1.icons.hud_assistant",
   "hud_icon_hud_crafting": "act1.icons.hud_crafting",
   "hud_icon_hud_home": "act1.icons.hud_home",
