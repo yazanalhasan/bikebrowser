@@ -80,3 +80,13 @@ test('the preview route is off in a shipped build', () => {
   assert.match(app, /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_PLANE_PREVIEW === 'true'/);
   assert.doesNotMatch(read('src/renderer/game/config.js'), /PlaneRunway/);
 });
+
+test('a finished runway quest is left on the runway that works', () => {
+  let s = predictRunway({}, 'longer');
+  s = run(s, 'low', 3).state;
+  s = run(s, 'high', 5).state;
+  s = run(s, 'high', 1).state;                 // the last thing tried ran off
+  const q = getRunwayQuest(finishRunway(s));
+  assert.equal(testRunway(finishRunway(s)).result.outcome, 'good');
+  assert.deepEqual([q.place, q.length], ['high', 5]);
+});

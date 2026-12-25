@@ -44,6 +44,36 @@ for (const [size, [width, height]] of Object.entries(SIZES)) {
       });
     }
 
+    test('turning never says "you can turn" over a stalled plane', async ({ page }) => {
+      const controls = {
+        introSeen: true, prediction: 'costs_speed', airspeed: 'slow', deflection: 4,
+        seen: { small: true, neat: true, big: true, slowStall: true },
+      };
+      await open(page, 'controls', { plane: { controls } });
+      await ready(page, 'controls');
+      const screen = () => page.evaluate(() => {
+        const s = window.__planeGame.scene.getScene('PlaneControlsScene');
+        const words = s._layer.list.filter((o) => o.type === 'Text').map((o) => o.text);
+        return { praised: words.includes('You can turn the plane!'), stalled: words.includes('STALL!') };
+      });
+      const act = (id) => page.evaluate((wanted) => window.__planeGame.scene.getScene('PlaneControlsScene')
+        ._controls.find((c) => c.id === wanted).onClick(), id);
+      const press = async (id) => { await act(id); await ready(page, 'controls'); };
+
+      await press('action');                       // stall it, then finish
+      await press('name');
+      while (await page.evaluate(() => window.__planeGame.scene.getScene('PlaneControlsScene')
+        ._controls.some((c) => c.id === 'next'))) await press('next');
+      await press('last');
+      expect(await screen()).toEqual({ praised: true, stalled: false });
+
+      await press('airspeed_slow');                // stall it again afterwards
+      await press('more');
+      await press('more');
+      await press('action');
+      expect(await screen()).toEqual({ praised: false, stalled: true });
+    });
+
     test('reading the intro by keyboard does not leave an answer ringed', async ({ page }) => {
       await open(page, 'stall');
       await ready(page, 'stall');

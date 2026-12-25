@@ -21,10 +21,10 @@ import { enforceReadableText } from '../systems/readableText.js';
 import { planeStore } from '../systems/planeStore.js';
 import { PLANE_SCENE_KEYS } from '../systems/planeQuest.js';
 import { PLANE_COMMON_TEXT as COMMON } from '../data/planeText.js';
-import { RUNWAY } from '../systems/planeFlight.js';
+import { RUNWAY, takeoff } from '../systems/planeFlight.js';
 import {
   EVIDENCE_IDS, getRunwayQuest, runwayPhase, predictRunway, setRunwayPlace,
-  setRunwayLength, testRunway, canName, finishRunway,
+  setRunwayLength, testRunway, canName, finishRunway, RUNWAY_SOLVED,
 } from '../systems/planeRunwayQuest.js';
 import { PLANE_RUNWAY_TEXT as TEXT } from '../data/planeText.js';
 
@@ -180,6 +180,8 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
   _finish() {
     this._naming = false;
+    // Leave the picture on the success, not on the last thing tried.
+    this._result = takeoff(RUNWAY_SOLVED);
     this._commit(finishRunway(this._gs()));
   }
 
@@ -239,7 +241,10 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     if (this._returnSceneKey) {
       this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, TEXT.close, () => this._close());
     }
-    this._text(L.story.x, L.story.y, TEXT.story[phase], { wordWrap: { width: L.story.w } });
+    // "You solved it" never sits over a miss tried afterwards.
+    const shown = this._roll?.result || this._result;
+    const story = phase === 'done' && shown && shown.outcome !== 'good' ? TEXT.story.test : TEXT.story[phase];
+    this._text(L.story.x, L.story.y, story, { wordWrap: { width: L.story.w } });
     this._drawField();
 
     // New answers start with no ring, so none of them looks chosen.

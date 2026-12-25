@@ -32,6 +32,8 @@ export function completesPlane(state, id) {
  *   id, choices, rightChoice, evidence
  *   controls  { name: { min, max, start } | { values, start } }
  *   run(q)    one test -> { line, seen: [evidence ids], flags?, ... }
+ *   solved    the slider values a finished quest is left on
+ *   failed(r) true when a test result must not sit under the "you did it" line
  *   onSet(q)  optional, after a slider moves -> { line, seen, flags } | null
  *   plan      optional step after testing:
  *             { choices, rightChoice, ready(q), apply: { controls, flags, seen } }
@@ -115,7 +117,7 @@ export function definePlaneQuest(def) {
     /** A no-op without the evidence. */
     finish(state) {
       if (!canName(state)) return state;
-      return recordPlaneQuest(state, id, { predictedRight: get(state).prediction === rightChoice });
+      return recordPlaneQuest(patch(state, def.solved), id, { predictedRight: get(state).prediction === rightChoice });
     },
   });
 }

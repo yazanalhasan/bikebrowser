@@ -15,6 +15,8 @@ export default definePlaneQuest({
     airspeed: { values: ['cruise', 'slow'], start: 'cruise' },
     deflection: { min: 1, max: 4, start: 1 },
   },
+  solved: { airspeed: 'cruise', deflection: 2 },
+  failed: (result) => result.stalled,
   run(q) {
     const result = controlSurface({ deflection: q.deflection, airspeed: q.airspeed });
     let line = 'slowTurn';

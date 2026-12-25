@@ -14,6 +14,8 @@ export default definePlaneQuest({
   rightChoice: 'tip_up',
   evidence: ['front', 'back', 'middle'],
   controls: { position: { min: 0, max: 6, start: 3 } },
+  solved: { position: 3 },
+  failed: (result) => result.outcome !== 'level',
   run(q) {
     const result = cargoBalance({ position: q.position });
     const line = LINE[result.outcome];

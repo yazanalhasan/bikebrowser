@@ -14,6 +14,8 @@ export default definePlaneQuest({
   rightChoice: 'less_room',
   evidence: ['boxy', 'sleek', 'fits'],
   controls: { shape: { min: 0, max: 4, start: 0 } },
+  solved: { shape: 1 },
+  failed: (result) => result.outcome !== 'good',
   run(q) {
     const result = streamlining({ shape: q.shape });
     const line = LINE[result.outcome];

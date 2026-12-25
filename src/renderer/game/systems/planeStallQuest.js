@@ -14,6 +14,8 @@ export default definePlaneQuest({
   rightChoice: 'stall',
   evidence: ['slow', 'better', 'stalled', 'recovered'],
   controls: { angle: { min: 0, max: 6, start: 1 } },
+  solved: { angle: 2 },
+  failed: (result) => result.stalled,
   run(q) {
     const result = noseAngle({ angle: q.angle });
     const line = LINE[result.outcome];

@@ -203,7 +203,12 @@ export default class PlaneQuestScene extends Phaser.Scene {
 
   _finish() {
     this._naming = null;
-    this._commit(this.quest.finish(this._gs()));
+    const next = this.quest.finish(this._gs());
+    // Leave the picture on the success, not on the last thing tried.
+    this._result = this.quest.run(this.quest.get(next));
+    this._lines = this.words.lines[this._result.line];
+    this._moveSaid = false;
+    this._commit(next);
   }
 
   _turnPage(lines, onLast) {
@@ -303,7 +308,9 @@ export default class PlaneQuestScene extends Phaser.Scene {
       this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, COMMON.close, () => this._close());
     }
     let story = '';
-    if (phase === 'done') story = W.story.done;
+    // "You did it" never sits over a stall or a miss tried afterwards.
+    const shown = this._view().result;
+    if (phase === 'done') story = shown && this.quest.failed(shown) ? W.story.test : W.story.done;
     else if (phase === 'test') story = this._returning ? `${W.again[0]}: ${W.again[1]}` : W.story.test;
     this._text(L.story.x, L.story.y, story, { wordWrap: { width: L.story.w } });
 

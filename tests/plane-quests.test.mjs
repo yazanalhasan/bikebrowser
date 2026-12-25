@@ -169,3 +169,22 @@ test('the sixth quest completes the plane for the spaceship', () => {
   s = recordPlaneQuest(s, 'controls');
   assert.equal(s.spaceship_thrust.complete, true);
 });
+
+test('a finished quest is left on a setting that works, whatever was tried last', () => {
+  const tried = {
+    stall: [{ angle: 1 }, { angle: 3 }, { angle: 6 }, { angle: 2 }, { angle: 6 }],
+    balance: [{ position: 0 }, { position: 3 }, { position: 6 }],
+    drag: [{ shape: 0 }, { shape: 1 }, { shape: 4 }],
+    engine: [{ place: 'low', throttle: 4 }, { place: 'high', throttle: 1 }, { place: 'high', throttle: 4 }],
+    controls: [{ airspeed: 'cruise', deflection: 1 }, { deflection: 2 }, { deflection: 4 }, { airspeed: 'slow' }],
+  };
+  for (const [quest] of QUESTS) {
+    let s = ready(quest);
+    for (const step of tried[quest.id]) s = run(quest, s, step).state;
+    if (quest.plan) s = quest.choosePlan(s, quest.plan.rightChoice).state;
+    s = quest.finish(s);
+    assert.equal(quest.phase(s), 'done', quest.id);
+    assert.equal(quest.failed(quest.run(quest.get(s))), false, quest.id);
+  }
+  assert.equal(controls.failed(controls.run({ airspeed: 'slow', deflection: 4 })), true);
+});

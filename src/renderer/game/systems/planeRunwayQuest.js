@@ -15,6 +15,8 @@ import { getPlaneState, recordPlaneQuest } from './planeProgress.js';
 export const PREDICTIONS = Object.freeze(['longer', 'shorter']);
 export const RIGHT_PREDICTION = 'longer';
 export const EVIDENCE_IDS = Object.freeze(['lowFlew', 'highRanOff', 'highGood']);
+/** What a finished quest is left showing: up high, flying, farms kept. */
+export const RUNWAY_SOLVED = Object.freeze({ place: 'high', length: 5 });
 
 export function getRunwayQuest(state) {
   const saved = getPlaneState(state).runway || {};
@@ -76,7 +78,7 @@ export function canName(state) {
 /** Finish the quest from the name step. A no-op without the evidence. */
 export function finishRunway(state) {
   if (!canName(state)) return state;
-  return recordPlaneQuest(state, 'runway', {
+  return recordPlaneQuest(withRunway(state, RUNWAY_SOLVED), 'runway', {
     predictedRight: getRunwayQuest(state).prediction === RIGHT_PREDICTION,
   });
 }

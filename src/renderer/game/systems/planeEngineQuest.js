@@ -17,6 +17,8 @@ export default definePlaneQuest({
     place: { values: ['low', 'high'], start: 'low' },
     throttle: { min: 0, max: FULL, start: 2 },
   },
+  solved: { place: 'high', throttle: FULL },
+  failed: (result) => result.outcome !== 'enough',
   run(q) {
     const load = q.flags.light ? 'light' : 'full';
     const result = enginePower({ throttle: q.throttle, place: q.place, load });
