@@ -18,7 +18,6 @@
   },
   "post_base": "",
   "qa_note": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review.",
-  "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
   "reproduce": [
     "python scripts/art/poses_sheep_goats/export.py"
   ],
