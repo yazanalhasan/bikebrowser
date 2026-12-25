@@ -7,6 +7,9 @@ Curriculum design, docs only. Board card #217. Nothing here is built, merged or 
 - **Signature resources (`regions.js`):** gold, copper, rock salt, phosphate, frankincense resin. `unlocks`: `alchemy_system`, `agriculture_system`.
 - **Rules applied:** ruling #111; kid-safe; owner update (teach preparation and dosing in depth; fictional compounds for anything medicinal; food-safe materials for real preparation).
 
+## Owner headline pair
+**Arabic greetings + buoyancy and sailing.** Language lesson: Arabic greetings (marhaba, shukran, plus the variety decision #218). STEM concept: why a boat floats and how sailors find their way. **Tied quest: 3.0 "Float, then find the port"**. Context note: buoyancy first appears in Build 5 (the boat you arrive in); this pack revisits it as a field problem on the coast and adds navigation by star height.
+
 Tags: **VERIFIED** = stated by a source I opened (list at the end). **PROPOSAL** = invented here. **NATIVE CHECK** = a speaker must confirm before it ships as authoritative.
 
 ## 1. The field problem
@@ -33,6 +36,16 @@ Speakers are places, as in the Altiplano slice; no new named NPC.
 ## 3. Six quests
 
 Each runs **predict → test → name**; predictions are saved, wrong guesses cost nothing, no quiz replaces the run.
+
+### 3.0 Headline quest: "Float, then find the port" (buoyancy and sailing)
+- **Language step:** greet the harbour board with marhaba and thank it with shukran to open the chart table; English is always available and loses nothing. Variety per #218, NATIVE CHECK.
+- **Need:** the survey team's supply boat sits too low with a new load; the chart is missing a port's latitude.
+- **Predict:** mark the waterline for the loaded hull before running it, and mark which cargo placement keeps the boat upright.
+- **Test:** displacement tank: same mass as a compact lump and as a hollow hull; add cargo one piece at a time; raise the heavy case and apply the same wave (arc.md s3.1 Build 5 logic, reused).
+- **Name:** displacement, buoyant force equals weight of water displaced, freeboard, stability.
+- **Sailing step:** make a virtual **kamal** and check the Pole Star height at two ports. VERIFIED (S2): Ahmad ibn Majid, born in Oman about 1432, wrote a 1490 navigation manual; the kamal is a small wooden rectangle on a knotted cord, each knot a port's latitude, aligned with the horizon and the Pole Star.
+- **Heritage hook:** VERIFIED (S11, UNESCO ICH, 2011, Urgent Safeguarding List): Iranian Lenj boats of the northern Persian Gulf are hand-built, and navigators used sun, moon and stars, named winds and weather signs; the tradition is passed from father to son and threatened by fibreglass boats. This is the *Iranian* side of the Gulf: say so, and show it beside the Omani kamal card as shared seafaring, not as one culture.
+- **Reuse:** Build 5 displacement tank and current arrow, a new virtual kamal.
 
 ### 3.1 Engineering: "Cool the box without adding weight"
 - **Need:** the sensor box passes its limit on the ramp.
@@ -61,38 +74,24 @@ Each runs **predict → test → name**; predictions are saved, wrong guesses co
 - **Fact base:** VERIFIED (S5): in a seedling study of *Avicennia marina*, growth was better at 200 mM salt, fell above 400 mM, and glands on the upper leaf surface pushed salt out. The study was run in China; cite it as a study of the species, not of this coast.
 - **Reuse:** `systems/biology/` Stage 2 (#183), ecology species record.
 
-### 3.4 Pharmacology: "Same label, different jar; same schedule, different patient"
-*Bellamar*, the *dune-bell* plant and the *sandhopper* animals are **made up**, and the screen says so. Math and units are real. Fixed line on the bench: "For real medicine, a grown-up with a pharmacist or doctor decides how much."
+### 3.4 Pharmacology: "Quinine, a bark and a pharmacist's list"
+Real history and real drug classes, taught in the lab simulation. No step uses a real plant, and the bench carries the line: "This is how scientists study a drug. For real medicine, a doctor or pharmacist decides."
 
-**Step 1, standards.** Halve a 8 mg/mL stock three times: 4, 2, 1 mg/mL. Predict the colour meter for each. Readings: 4 → 0.8, 2 → 0.4, 1 → 0.2. The player draws the calibration line.
+**Step 1, identity before strength.** VERIFIED (S6, NLM): Arabic writers compiled synonym lists of drug names in different languages to match plants in Greek books with local species; Ibn al-Baytar (died 1248) wrote an alphabetical guide of over 1,400 medicaments. The player gets three unlabeled sample cards, a name list in three languages and a pattern strip, and must match name to sample before any strength is read. A strong sample of the wrong plant fails.
 
-**Step 2, unknown jars.** All are labelled 2 mg/mL.
+**Step 2, one active ingredient from a bark.** VERIFIED (S15, Wellcome Collection): cinchona bark is first recorded as a medicine in Loja, Ecuador in the early 1600s; Pelletier and Caventou isolated the bark's active alkaloid, quinine, in 1820; chloroquine later largely replaced it because of fewer side effects, and quinine remains important for drug-resistant malaria. The player predicts, then compares "whole bark powder" and "isolated compound" cards on a strength meter: the isolated compound gives the same measured amount every time. Name: active ingredient, isolation, standardization.
+- Care: S15 notes no known record of use against malaria before the Spanish conquest and credits Indigenous botanical knowledge and describes the exploitation of Indigenous bark gatherers. A later paper search result says the Jesuit origin story is disputed (PMC9833075), but I did not open that paper, so the pack does not rely on it. Do not tell the Countess of Chinchon story.
 
-| Jar | Meter | Pattern strip | Verdict |
-|---|---|---|---|
-| A | 0.4 | matches | 2 mg/mL, as labelled |
-| B | 0.3 | matches | 1.5 mg/mL, too weak |
-| C | 0.4 | does not match | right colour strength, wrong plant |
+**Step 3, calibration and quality control (lab bench, neutral compound).** Dilute a stock 8, 4, 2, 1 mg/mL, read a colour meter (0.8, 0.4, 0.2... in game units), draw the line, then test three jars labelled 2 mg/mL: one correct, one weak (1.5 mg/mL), one the wrong plant. Corrections by C1V1 = C2V2. The compound is a neutral lab compound so the arithmetic does not borrow unsourced real doses.
 
-Jar C is the lesson: **identity and strength are separate tests.**
+**Step 4, patients differ.** Same dose and interval, half-life 6 h versus 12 h (model values): the slower-clearing patient reaches a level above the harm line on the fourth dose (peaks 4, 6.83, 8.83, 10.24 mg/L), and widening the interval to 12 h fixes it (4, 6, 7, 7.5). Name: clearance, accumulation, adjusting the interval.
 
-**Step 3, correct a weak jar.** For 20 mg: 10 mL of jar A, or 13.3 mL of jar B.
+**Step 5, a real number that bends.** VERIFIED (S14): aspirin about 0.25 h and salicylate about 2 h half-life, rising to about 30 h with dose as the liver pathway saturates. Reuse the Zagros saturating-clearance model (persian.md Z2) and compare to the fixed-half-life run in Step 4.
 
-**Step 4, dose by body mass.** 2 mg per kg for a 10 kg animal = 20 mg = 10 mL of standard stock. Model volume 0.5 L per kg = 5 L, so one dose gives 4 mg/L. Helps at 3 or more, harms at 10 or more.
+**Artemisinin (UNSOURCED, not claimed):** the Nobel page and an open-text page returned 403; search snippets describe an extraction-temperature story, but I did not open a source. Add a card only after a source is opened.
 
-**Step 5, two patients, one schedule.** Young sandhopper: half-life 6 h. Old sandhopper: 12 h (it clears the compound more slowly). Predict both curves for a dose every 6 h.
-
-| Animal, interval | Peaks (mg/L) | Result |
-|---|---|---|
-| young, 6 h | 4, 6, 7, 7.5 (limit 8) | useful |
-| old, 6 h | 4, 6.83, 8.83, **10.24** | harm on the fourth dose |
-| old, 12 h | 4, 6, 7, 7.5 (limit 8) | useful again |
-
-**Step 6, changed run.** A 15 kg old animal and only jar B: 30 mg = 20 mL, every 12 h.
-
-**Name:** calibration curve, quality control, adulteration, clearance, accumulation, adjusting the interval.
-**Real history:** VERIFIED (S6): the US National Library of Medicine describes Arabic writers compiling **synonym lists** of drug names in different languages, to match plants in Greek books with local species, and Ibn al-Baytar (died 1248) writing an alphabetical guide of over 1,400 medicaments. This is why the quest checks *which plant* before *how strong*.
-**Reuse:** dilution and repeat-dose module from the Zagros pack (Z2), Q7 curves (#189).
+**Dose sizes and blood-level ranges for real drugs are UNSOURCED here and are not shown.**
+**Reuse:** dilution and repeat-dose module (persian Z2), Q7 curves (#189).
 
 ### 3.5 Ethnobotany: "What the grower knows"
 - **Need:** the survey team wants to record how the oasis garden works.
@@ -147,7 +146,8 @@ All: draft PR only, new logic in new files, Act 1 and old saves unchanged, 0 con
 | # | Task | Agent | Priority | Depends-on | Acceptance | Verify |
 |---|---|---|---|---|---|---|
 | A1 | Region data, map node, scene shell, stations | bikebrowser-engine-gameplay | normal | #171, #220; region slice 1 merged | node opens only with `ms_boat_complete` | `node --test tests/region-arabian.test.mjs`; e2e walk-through |
-| A2 | Jar testing + two-patient dosing quest | bikebrowser-engine-gameplay | normal | A1, persian Z2, #189 | reproduces every number in s3.4; fictional flag and safety line shown | node tests + e2e spec |
+| A0 | Headline quest 3.0 buoyancy, kamal, greeting gate | bikebrowser-engine-gameplay | normal | A1, Build 5 displacement tank | greeting opens chart table, English always available; waterline prediction saved | node tests + e2e spec |
+| A2 | Identity-then-strength jar quest + two-patient dosing (s3.4) | bikebrowser-engine-gameplay | normal | A1, persian Z2, #189 | reproduces every number in s3.4; fictional flag and safety line shown | node tests + e2e spec |
 | A3 | Cooling box on thermal rig + crosswind leg + kamal | bikebrowser-engine-gameplay | normal | A1, #186 | one variable per run; heat log saved for Build 6 | node tests + e2e spec |
 | A4 | Salt, crystals and distillation bench | bikebrowser-engine-gameplay | low | A1, #181, #184 | food-safe materials only; no health claim | node tests + e2e spec |
 | A5 | Mangrove salinity in Stage 2 | bikebrowser-engine-gameplay | low | A1, #183 | labelled model; study cited | node tests + e2e spec |
@@ -155,7 +155,7 @@ All: draft PR only, new logic in new files, Act 1 and old saves unchanged, 0 con
 | A7 | Grove survey | bikebrowser-engine-gameplay | low | A1, #188, #182 | observation only until decided; 1998 date shown | node tests + e2e spec |
 | A8 | Art kit (s5) | bikebrowser-art-3d-studio | low | A1 layout | provenance per file; art review | provenance check + review card |
 | A9 | Loop and cues | bikebrowser-audio-voice | low | A1 | original, loudness matched, zero 404 | audio tests |
-| A10 | Accuracy, stereotype and kid-safety sweep | bikebrowser-qa-playtester | normal | A2 to A7 | claims traced to s7; no real medicine dose | findings list with file:line |
+| A10 | Accuracy, stereotype and kid-safety sweep | bikebrowser-qa-playtester | normal | A0, A2 to A7 | claims traced to s7; no real medicine dose | findings list with file:line |
 | A11 | Native-speaker review of s4 and `ar_*` rows | owner to name reviewers | low | #218 | each term confirmed or replaced | signed list on the card |
 
 ## 7. Sources opened
@@ -168,9 +168,12 @@ All: draft PR only, new logic in new files, Act 1 and old saves unchanged, 0 con
 - S7. UNESCO ICH, Date palm, knowledge, skills, traditions and practices. https://ich.unesco.org/en/RL/01509
 - S8. Wikipedia, "Boswellia sacra". https://en.wikipedia.org/wiki/Boswellia_sacra
 - S9. Phoenix Zoo, "Saving Species: Arabian Oryx". https://www.phoenixzoo.org/blog/zoo-news/saving-species-arabian-oryx/
+- S11. UNESCO ICH, Traditional skills of building and sailing Iranian Lenj boats in the Persian Gulf (2011). https://ich.unesco.org/en/USL/00534
+- S14. "Aspirin pharmacokinetic parameters", unil.ch pharmacology teaching page (operator not named on the page). https://sepia2.unil.ch/pharmacology/?p=209
+- S15. Wellcome Collection, "The cinchona tree, malaria and colonisation". https://wellcomecollection.org/stories/the-cinchona-tree--malaria-and-colonisation
 - S10. Wikipedia, "Aflaj Irrigation Systems of Oman" (the page carries a tag saying part may be machine-generated). https://en.wikipedia.org/wiki/Aflaj_Irrigation_Systems_of_Oman
 
-(There is no S1 in this pack.)
+(Numbers skip S1, S12 and S13: those sources are used only in persian.md.)
 
 **Weaker support:** S3, S8, S10 are encyclopedia pages; upgrade before game text quotes them. A 2025 conservation assessment of *B. sacra* in Oman appeared in search results, but I could not open it, so nothing here rests on it; someone should read it before the grove quest is written.
 
