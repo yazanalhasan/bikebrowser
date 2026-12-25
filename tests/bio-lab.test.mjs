@@ -28,7 +28,7 @@ test('lead notes: no percentages, thin air, channels level off, salt not heat', 
   assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa/i);
   assert.match(LAB_MODULES[6].concept, /thin air/i);
   assert.doesNotMatch(LAB_MODULES[6].concept, /pressure/i);
-  assert.match(LAB_MODULES[4].notebook, /levels off/);
+  assert.match(LAB_MODULES[4].secondLook, /speed stops going up/);
   assert.match(LAB_MODULES[3].notebook, /Salt is the problem here, not heat/);
   assert.match(LAB_MODULES[3].notebook, /hump holds fat, not water/);
 });
@@ -71,6 +71,22 @@ test('after naming, only one thing changes at a time', () => {
   bench = setSlider(life, bench, 'water', 100);
   bench = setSlider(life, bench, 'light', 0);
   assert.deepEqual(bench.values, { water: 55, light: 0, nutrient: 55 });
+});
+
+test('stage 0 and the locked stages say what TEXT.md says', () => {
+  const [zero, , , , arabia, reef, air] = LAB_MODULES;
+  assert.equal(zero.predict.question, 'You give the plant way too much water. What happens?');
+  assert.equal(zero.concept, 'Too little hurts. Too much hurts too. Life needs balance.');
+  assert.match(zero.notebook, /^A plant needs water, light, air and plant food\./);
+  assert.match(zero.garage, /^Bike tires need balance too\./);
+  assert.match(arabia.concept, /^A difference in crowding drives diffusion\./);
+  assert.match(arabia.garage, /^Wind is air moving too\./);
+  assert.match(reef.notebook, /^Algae live inside coral/);
+  assert.match(air.garage, /^A plane feels thin air too\./);
+  for (const m of [zero, arabia, reef, air]) {
+    assert.equal(m.predict.answer, 0, m.id);
+    assert.equal(m.predict.feedback.length, m.predict.choices.length, m.id);
+  }
 });
 
 // Stages 1-3 share one walk: guess, move the one slider to its end, name.
