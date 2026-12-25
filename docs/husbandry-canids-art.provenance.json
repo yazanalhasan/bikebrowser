@@ -54,7 +54,7 @@
       54,
       64
     ],
-    "sha256": "a993f78e87fe87a3ebd127cd7e77064ee87a79a554cff009737ea9a13a7077a9",
+    "sha256": "a0aa16dbf1e98732058cf2496cc7e39e894034f3167543fc57caf40c908abfd9",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -82,7 +82,7 @@
     "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
     "card": 337
   },
   {
@@ -140,7 +140,7 @@
       56,
       52
     ],
-    "sha256": "068e2c4e017bba5fbbcfafd8af3bfc72b20d799793aedda9b2370ea94e8dc008",
+    "sha256": "f2a609ccf8aadfc1daf8efbbacec935e475e8289eea313c3918bf3f53b7a7519",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -168,7 +168,7 @@
     "raw_sha256": "9f573ca8fe1ddff31f2123e1761502b55e683e19459ad9880f3ee8ad684178a8",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
     "card": 337
   },
   {
@@ -226,7 +226,7 @@
       76,
       67
     ],
-    "sha256": "5a21a5a0a6345730bc2a963c056d53702aa868ce715e3d4bb6b6998507f6071d",
+    "sha256": "85c1a5bf33e354e3fe28ca2b67388b35c38011bcaf433749aeb5b8fcde10e213",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -254,7 +254,7 @@
     "raw_sha256": "723993df13937f7dc0c57765268ec2fc91253acc46fcb21477005c22df0ccf28",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
     "card": 337
   },
   {
@@ -269,7 +269,7 @@
       64,
       61
     ],
-    "sha256": "1082958031ebf0cb6c65291d018e1665791d2fff171912337d488b8fd7b0eeaa",
+    "sha256": "474b618071180be01c1aaa6aa4636b3206469f94ff6352c6d6458c643b9acc21",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -297,7 +297,7 @@
     "raw_sha256": "67e52eae6783a9850cf2f0d46312c414a3d5fb94102d320040295671ae5cb730",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.",
     "card": 337
   },
   {
@@ -312,7 +312,7 @@
       64,
       58
     ],
-    "sha256": "873cb2ccf31f592e9572bd5344754414389250fc80dbe90145ff712ea4f23f27",
+    "sha256": "aca49e02deca5e4b3835d379102f8aba6a81f6ea5699fef406556d4a27d7d524",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -340,7 +340,7 @@
     "raw_sha256": "0b66215adea6eb675ee5be8649a14298ca5b8f3be4384972b63c417233777327",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
     "card": 337
   },
   {

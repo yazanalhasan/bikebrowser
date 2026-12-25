@@ -36,8 +36,7 @@ def main():
     spec = SPECS[a.group]
     out = os.path.join(REPO, 'public', 'game', 'husbandry', a.group)
     os.makedirs(out, exist_ok=True)
-    for f in os.listdir(out):
-        os.remove(os.path.join(out, f))
+
     log = [json.loads(l) for l in open(os.path.join(a.stage, 'gen_log.jsonl'), encoding='utf-8') if l.strip()]
     rows = []
     for p in a.pick:
@@ -49,7 +48,12 @@ def main():
             src = os.path.join(a.stage, name + '.png')
             raw = os.path.join(a.stage, name + '_raw.png')
             dst = os.path.join(out, slot + '.png')
-            shutil.copyfile(src, dst)
+            if a.group == 'canids':
+                from canid_stride import finish
+                correction = finish(src, dst, key, frame)
+            else:
+                shutil.copyfile(src, dst)
+                correction = ''
             e = [x for x in log if x['file'] == name + '_raw.png'][-1]
             b = open(dst, 'rb').read(26)
             w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
@@ -60,7 +64,7 @@ def main():
                          'sampler': e['sampler'], 'scheduler': e['scheduler'], 'steps': e['steps'], 'cfg': e['cfg'],
                          'denoise': e['denoise'], 'init_image': e['init_image'], 'raw_sha256': sha(raw), 'gpu_index': 0,
                          'source': 'scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)',
-                         'post': 'grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size%s' % (', mirrored to face left' if spec[key].get('mirror') else ''),
+                         'post': 'grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size%s' % (', mirrored to face left' if spec[key].get('mirror') else '') + correction,
                          'card': int(a.card)})
     prov = os.path.join(REPO, 'docs', 'husbandry-%s-art.provenance.json' % a.group)
     json.dump(rows, open(prov, 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)

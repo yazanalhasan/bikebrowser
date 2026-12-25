@@ -11274,7 +11274,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "a993f78e87fe87a3ebd127cd7e77064ee87a79a554cff009737ea9a13a7077a9",
+      "sha256": "a0aa16dbf1e98732058cf2496cc7e39e894034f3167543fc57caf40c908abfd9",
       "qa": {
         "score": 4,
         "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11283,7 +11283,7 @@
         "tool": "ComfyUI",
         "seed": 4074,
         "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
         "model": "sd_xl_base_1.0.safetensors",
         "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3), dark grey face mask, upright pointed ears, bushy curled tail, trotting with one front paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
       }
@@ -11330,7 +11330,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "068e2c4e017bba5fbbcfafd8af3bfc72b20d799793aedda9b2370ea94e8dc008",
+      "sha256": "f2a609ccf8aadfc1daf8efbbacec935e475e8289eea313c3918bf3f53b7a7519",
       "qa": {
         "score": 4,
         "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11339,7 +11339,7 @@
         "tool": "ComfyUI",
         "seed": 4000,
         "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
         "model": "sd_xl_base_1.0.safetensors",
         "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
       }
@@ -11386,7 +11386,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "5a21a5a0a6345730bc2a963c056d53702aa868ce715e3d4bb6b6998507f6071d",
+      "sha256": "85c1a5bf33e354e3fe28ca2b67388b35c38011bcaf433749aeb5b8fcde10e213",
       "qa": {
         "score": 4,
         "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11395,7 +11395,7 @@
         "tool": "ComfyUI",
         "seed": 4074,
         "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
         "model": "sd_xl_base_1.0.safetensors",
         "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
       }
@@ -11414,7 +11414,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "1082958031ebf0cb6c65291d018e1665791d2fff171912337d488b8fd7b0eeaa",
+      "sha256": "474b618071180be01c1aaa6aa4636b3206469f94ff6352c6d6458c643b9acc21",
       "qa": {
         "score": 4,
         "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11423,7 +11423,7 @@
         "tool": "ComfyUI",
         "seed": 1037,
         "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.",
         "model": "sd_xl_base_1.0.safetensors",
         "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
       }
@@ -11442,7 +11442,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "873cb2ccf31f592e9572bd5344754414389250fc80dbe90145ff712ea4f23f27",
+      "sha256": "aca49e02deca5e4b3835d379102f8aba6a81f6ea5699fef406556d4a27d7d524",
       "qa": {
         "score": 4,
         "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
@@ -11451,7 +11451,7 @@
         "tool": "ComfyUI",
         "seed": 4000,
         "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
         "model": "sd_xl_base_1.0.safetensors",
         "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
       }
