@@ -28,7 +28,7 @@ Card #406, under rulings #392, #393 and #394. Records: `src/renderer/game/data/l
 | `persian:wikt-guz` | [Wîkîferheng, gûz](https://ku.wiktionary.org/wiki/g%C3%BBz) | opened 2026-12-25. The word's entry. A volunteer-written dictionary. | gûz |
 | `persian:wikt-nan` | [Wîkîferheng, nan](https://ku.wiktionary.org/wiki/nan) | opened 2026-12-25. The word's entry. A volunteer-written dictionary. | nan |
 | `persian:wikt-bizin` | [Wîkîferheng, bizin](https://ku.wiktionary.org/wiki/bizin) | opened 2026-12-25. The word's entry. A volunteer-written dictionary. | bizin |
-| `persian:unesco-hawraman` | [UNESCO World Heritage Centre, Cultural Landscape of Hawraman/Uramanat](https://whc.unesco.org/en/list/1647/) | opened 2026-12-25. Page text downloaded and read around the name. | Hewraman |
+| `persian:unesco-hawraman` | [UNESCO World Heritage Centre, Cultural Landscape of Hawraman/Uramanat](https://whc.unesco.org/en/list/1647/) | opened 2026-12-25. Page text downloaded and read around the name. | Hewraman (this page writes Hawraman and Uramanat) |
 | `persian:gia-turquoise` | [GIA Gems & Gemology, Persian Turquoise: the ancient treasure of Neyshabur](https://www.gia.edu/gems-gemology/fall-2021-persian-turquoise-ancient-treasure-neyshabur) | opened 2026-12-25. Page text downloaded and read around the name. | Neyshabur |
 
 ## Names with a source

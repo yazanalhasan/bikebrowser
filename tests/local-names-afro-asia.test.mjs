@@ -53,7 +53,8 @@ test('each region file marks every cited source opened and lists the names it su
     const row = DOCS[s.pack].split('\n').find((l) => l.startsWith(`| \`${id}\` |`));
     assert.ok(row?.includes(s.url) && row.includes(`opened ${s.opened}`), `${id}: row`);
     // Only the names column: a name can also appear inside the id or the URL.
-    const listed = row.split('|').at(-2).trim().split(', ');
+    // A note in brackets says how the page itself writes the name.
+    const listed = row.split('|').at(-2).replace(/ \([^)]*\)/g, '').trim().split(', ');
     assert.deepEqual(listed, records.filter((r) => r.sourceIds.includes(id)).map((r) => r.localName), id);
   }
 });

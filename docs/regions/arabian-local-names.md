@@ -16,7 +16,7 @@ Card #406, under rulings #392, #393 and #394. Records: `src/renderer/game/data/l
 |---|---|---|---|
 | `arabian:unesco-ahsa` | [UNESCO World Heritage Centre (Arabic page), Al-Ahsa Oasis](https://whc.unesco.org/ar/list/1563/) | opened 2026-12-25. Page text downloaded and read around the name. | الأحساء |
 | `arabian:unesco-luban` | [UNESCO World Heritage Centre (Arabic page), Land of Frankincense](https://whc.unesco.org/ar/list/1010/) | opened 2026-12-25. Page text downloaded and read around the name. | اللبان |
-| `arabian:unesco-aflaj` | [UNESCO World Heritage Centre (Arabic page), Aflaj Irrigation Systems of Oman](https://whc.unesco.org/ar/list/1207/) | opened 2026-12-25. Page text downloaded and read around the name. | فلج |
+| `arabian:unesco-aflaj` | [UNESCO World Heritage Centre (Arabic page), Aflaj Irrigation Systems of Oman](https://whc.unesco.org/ar/list/1207/) | opened 2026-12-25. Page text downloaded and read around the name. | فلج (this page writes the plural أفلاج) |
 | `arabian:wiki-falaj` | [Arabic Wikipedia, فلج](https://ar.wikipedia.org/wiki/%D9%81%D9%84%D8%AC) | opened 2026-12-25. The opening of the article. A volunteer-written encyclopedia. | فلج |
 | `arabian:wiki-taif` | [Arabic Wikipedia, الطائف](https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81) | opened 2026-12-25. The opening of the article. A volunteer-written encyclopedia. | الطائف |
 | `arabian:wiki-ward` | [Arabic Wikipedia, ورد طائفي](https://ar.wikipedia.org/wiki/%D9%88%D8%B1%D8%AF_%D8%B7%D8%A7%D8%A6%D9%81%D9%8A) | opened 2026-12-25. The opening of the article. A volunteer-written encyclopedia. | الورد الطائفي |
