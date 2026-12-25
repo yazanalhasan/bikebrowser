@@ -13,8 +13,8 @@
  *   fitness = max(0, 1 - sum(weight * stress) / 100) * (1 - upkeep/100) * (1 - load)
  * Selection keeps the fittest fraction; their offspring vary by the mutation
  * knob and pick up a little harmful load. One generation is one day/night
- * cycle, so a `swing` world tests cold and heat in turn and a lineage needs
- * both.
+ * cycle, so a `swing` world tests cold and heat in turn. A lineage has to
+ * live through both halves, so their fitness multiplies.
  */
 
 import { mulberry32, normal } from '../husbandry/selectionSim.js';
@@ -142,7 +142,7 @@ function assess(lineage, world, effects, pressure) {
       total += weighted;
       if (weighted > 0 && (!worst || weighted > worst.stress)) worst = { id: c, stress: weighted };
     }
-    fitness = Math.min(fitness, Math.max(0, 1 - total / 100));
+    fitness *= Math.max(0, 1 - total / 100);
   }
   fitness *= Math.max(0, 1 - effects.upkeep / 100) * (1 - lineage.load);
   return { fitness, worst: worst?.id ?? null };

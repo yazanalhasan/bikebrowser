@@ -102,6 +102,15 @@ test('a swinging world needs cold and heat together', () => {
   assert.ok(both > one);
 });
 
+test('a swinging world charges for both halves, not only the worse one', () => {
+  const state = createCulture({ chassis: 'yeast', seed: 1 });
+  const without = (id) => ({ ...tidewarm, swing: false, conditions: { ...tidewarm.conditions, [id]: 0 } });
+  const at = { pressure: 0.7 };
+  const coldHalf = evaluate(state, without('heat'), at);
+  const heatHalf = evaluate(state, without('cold'), at);
+  assert.ok(evaluate(state, tidewarm, at) < Math.min(coldHalf, heatHalf) - 0.05);
+});
+
 test('a fading partner loses its bonus', () => {
   const state = createCulture({ chassis: 'yeast', modules: ['reef_partner'], seed: 1 });
   const soil = { ...ember, conditions: { ...ember.conditions, cold: 0, thin_air: 0, radiation: 0, dryness: 0, salt: 0, poor_soil: 80 } };
