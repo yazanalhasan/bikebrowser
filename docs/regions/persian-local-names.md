@@ -72,4 +72,4 @@ Nothing below has a sourced record from this card, and none of it may appear in 
 
 ## Still to decide
 
-- These records are not yet merged into `LOCAL_NAMES` (card #398 is not merged).
+- These records are not yet in `LOCAL_NAMES`. Card #398 is on `main`; this branch was cut before it, so the branch has to be brought up to `main` first. Where an id is in both, the record here is meant to replace the one there.

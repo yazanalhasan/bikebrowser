@@ -4,9 +4,11 @@
  * with the sources that were opened for them. Source notes and the unverified
  * lists are in docs/regions/<regionId>-local-names.md.
  *
- * Same record shape as data/localNames.js (card #398). Kept in its own file
- * until #398 is merged. Where an id here matches an id there, this record is
- * the one with the sources.
+ * Same record shape as data/localNames.js (card #398, on main). This branch was
+ * cut before that file, so these records are not in LOCAL_NAMES yet. Where an
+ * id here matches an id there, this record is meant to replace it: it has the
+ * opened source, the name in its own script where a source writes it (#394,
+ * local name first) and `ar` for written Modern Standard Arabic (#218).
  *
  * `meaning` is a plain-English shortening of what an opened source says; null
  * where none says it. `pronunciation` is filled only where a source prints one.
