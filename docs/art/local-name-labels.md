@@ -45,6 +45,11 @@ dialogue, quest, journal and pop-ups.
 
 ## 2. Label surfaces
 
+**How a sign finds its record.** The thing that is drawn carries a `localNameId` in its content data (the
+map location, exit or prop definition, item, species or scene entry). Positions stay in the layout JSON.
+Names are never matched by comparing text. No placement has a `localNameId` today, and current signs such as
+"E Trailside", "Neighborhood" and "Desert Edge" have no record, so they do not change until wiring adds one.
+
 The two-line rule applies wherever one of these surfaces names a thing that has a record. Text that names
 no record stays as it is (except under §1.1). Renderer paths are under `src/renderer/game/` unless they
 start with `src/`.
