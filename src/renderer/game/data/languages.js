@@ -178,8 +178,8 @@ export const VOCABULARY = [
   { id: 'sw_wind', regionId: 'swahili_coast', languageCode: 'sw', script: 'upepo', transliteration: 'upepo', englishGloss: 'wind', category: 'environment', difficultyTier: 2, pronunciation: 'oo-peh-poh', frequencyWeight: 0.7 },
   { id: 'sw_lion', regionId: 'swahili_coast', languageCode: 'sw', script: 'simba', transliteration: 'simba', englishGloss: 'lion', category: 'animal', difficultyTier: 1, pronunciation: 'sim-ba', frequencyWeight: 0.8 },
   { id: 'sw_elephant', regionId: 'swahili_coast', languageCode: 'sw', script: 'tembo', transliteration: 'tembo', englishGloss: 'elephant', category: 'animal', difficultyTier: 1, pronunciation: 'tem-boh', frequencyWeight: 0.75 },
-  { id: 'sw_hello', regionId: 'swahili_coast', languageCode: 'sw', script: 'jambo', transliteration: 'jambo', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'jahm-boh', frequencyWeight: 1.0 },
-  { id: 'sw_thanks', regionId: 'swahili_coast', languageCode: 'sw', script: 'asante', transliteration: 'asante', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'ah-sahn-teh', frequencyWeight: 0.95 },
+  { id: 'sw_hello', regionId: 'swahili_coast', languageCode: 'sw', script: 'hujambo', transliteration: 'hujambo', englishGloss: 'hello / how are you', category: 'greeting', difficultyTier: 1, pronunciation: 'hoo-JAHM-boh', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'sw_thanks', regionId: 'swahili_coast', languageCode: 'sw', script: 'asante', transliteration: 'asante', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'ah-sahn-teh', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'sw_build', regionId: 'swahili_coast', languageCode: 'sw', script: 'jenga', transliteration: 'jenga', englishGloss: 'build', category: 'action', difficultyTier: 1, pronunciation: 'jen-ga', frequencyWeight: 0.7 },
   { id: 'sw_fix', regionId: 'swahili_coast', languageCode: 'sw', script: 'tengeneza', transliteration: 'tengeneza', englishGloss: 'fix / repair', category: 'action', difficultyTier: 3, pronunciation: 'ten-geh-neh-za', frequencyWeight: 0.6 },
   // Starter pack additions
@@ -198,6 +198,11 @@ export const VOCABULARY = [
   { id: 'sw_give', regionId: 'swahili_coast', languageCode: 'sw', script: 'toa', transliteration: 'toa', englishGloss: 'give', category: 'action', difficultyTier: 1, pronunciation: 'toh-ah', frequencyWeight: 0.6 },
   { id: 'sw_big', regionId: 'swahili_coast', languageCode: 'sw', script: 'kubwa', transliteration: 'kubwa', englishGloss: 'big', category: 'descriptor', difficultyTier: 1, pronunciation: 'koob-wa', frequencyWeight: 0.55 },
   { id: 'sw_small', regionId: 'swahili_coast', languageCode: 'sw', script: 'ndogo', transliteration: 'ndogo', englishGloss: 'small', category: 'descriptor', difficultyTier: 1, pronunciation: 'nn-doh-goh', frequencyWeight: 0.55 },
+  // Region spine phrases (board #250, corrections per #239)
+  { id: 'sw_sijambo', regionId: 'swahili_coast', languageCode: 'sw', script: 'sijambo', transliteration: 'sijambo', englishGloss: 'I am fine (the reply to hujambo)', category: 'greeting', difficultyTier: 1, pronunciation: 'see-JAHM-boh', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'sw_help', regionId: 'swahili_coast', languageCode: 'sw', script: 'nisaidie', transliteration: 'nisaidie', englishGloss: 'help me', category: 'action', difficultyTier: 1, pronunciation: 'nee-sah-ee-DEE-eh', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'sw_bike', regionId: 'swahili_coast', languageCode: 'sw', script: 'baiskeli', transliteration: 'baiskeli', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'bah-ees-KEH-lee', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'sw_boat', regionId: 'swahili_coast', languageCode: 'sw', script: 'boti', transliteration: 'boti', englishGloss: 'boat', category: 'structure', difficultyTier: 1, pronunciation: 'BOH-tee', frequencyWeight: 0.8, needsNativeReview: true },
 
   // ════════════════════════════════════════════════════════════════════════════
   // ANATOLIA — Turkish

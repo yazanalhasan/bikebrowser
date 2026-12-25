@@ -186,12 +186,20 @@ export const REGION_SPINE = deepFreeze({
       features: ['grasslands', 'acacia_trees', 'coral_reefs', 'dhow_ports', 'baobabs', 'mangroves'],
       hazards: ['wildlife', 'monsoon_winds', 'reefs', 'long_distances'],
       materials: ['coral', 'mangrove_wood', 'cotton', 'spices'],
+      craftOnly: ['coral', 'mangrove_wood', 'cotton', 'spices'],
+      // Coral is looked at, never harvested.
+      observeOnly: ['coral'],
     },
     languages: {
       primary: 'swahili',
-      // No greeting yet: board #239 replaces "jambo" with hujambo / sijambo,
-      // and those rows arrive with this region's data card.
-      phrases: { thanks_swahili: 'sw_thanks' },
+      phrases: {
+        greeting_swahili: 'sw_hello',
+        reply_swahili: 'sw_sijambo',
+        thanks_swahili: 'sw_thanks',
+        help_swahili: 'sw_help',
+        bike_swahili: 'sw_bike',
+        boat_swahili: 'sw_boat',
+      },
     },
     vehicle: {
       type: 'boat',
@@ -199,6 +207,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['lateen_sail', 'hull_caulking', 'reef_keel', 'spice_cargo'],
       unlocks: ['chinese'],
     },
+    landmarks: [
+      { id: 'saadani_national_park', name: 'Saadani National Park', role: 'core_scene' },
+      { id: 'wami_river', name: 'Wami River', role: 'boat_navigation' },
+      { id: 'zanzibar_ports', name: 'Zanzibar', role: 'trading_ports' },
+    ],
+    // Role signs only, no names. A named figure needs a why-note and an opened source (#368 item 6).
+    guides: [
+      { role: 'monsoon_guide', real: false },
+      { role: 'story_guide', real: false },
+      { role: 'port_guardian', real: false },
+    ],
   },
   chinese: {
     template: false,
