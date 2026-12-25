@@ -762,6 +762,11 @@ export function recordTrial(gameState, now = Date.now()) {
 export function completeProvingRun(gameState, markedSegment, now = Date.now()) {
   const cur = getEbikeState(gameState);
   const key = designKey(cur.design);
+  // "My pack" counts only while the battery workshop holds it: a copy saved
+  // with the design is not a pack that was built.
+  if (cur.design.pack === BUILT_PACK_ID && !cleanBuilt(gameState?.batteryPack?.bike)) {
+    return { ok: false, reason: 'pack_not_built', state: gameState, newlyCompleted: [] };
+  }
   if (!benchPassedFor(cur)) {
     return { ok: false, reason: 'bench_first', state: gameState, newlyCompleted: [] };
   }

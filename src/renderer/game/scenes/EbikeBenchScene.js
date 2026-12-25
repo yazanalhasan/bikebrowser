@@ -704,6 +704,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
       this._say(`Not that one: segment ${i + 1} peaked at ${seg ? seg.peakControllerC : '—'} °C. Another segment ran the controller closer to ${LIMITS.controllerC} °C. Compare the controller column.`, 'warn');
     } else if (r.reason === 'ride_first') {
       this._say('Ride the route with this exact plan first, then log it.', 'warn');
+    } else if (r.reason === 'pack_not_built') {
+      this._say('The battery workshop has no pack of yours. Build one there, or pick another pack.', 'warn');
     } else if (r.reason === 'bench_first') {
       this._say('Pass the bench test on this exact build first.', 'warn');
     } else {

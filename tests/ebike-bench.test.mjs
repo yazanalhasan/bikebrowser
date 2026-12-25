@@ -307,3 +307,21 @@ test('a standard pack gets no My-pack warning', () => {
   assert.equal(provingRunShortfall(GOOD), null);
   assert.equal(provingRunShortfall({ ...GOOD, capacity: 'ah6', pack: 'v36' }), null);
 });
+
+test('My pack with no workshop record cannot complete the Proving Run', () => {
+  const built = { series: 12, parallel: 3, chemistry: 'nmc' };
+  let s = { ...freshState(), batteryPack: { bike: built } };
+  for (const [k, v] of Object.entries({ motor: 'm500', pack: 'built', controller: 'c48', wiring: 'awg12' })) s = setDesignChoice(s, k, v);
+  const ride = passingRides(built).find((r) => r.designKey === designKey(getEbikeState(s).design));
+  assert.ok(ride, 'this build has a passing ride');
+  ride.plan.forEach((p, i) => { s = setAssistChoice(s, i, p); });
+  s = recordTrial(recordBench(s).state).state;
+  assert.equal(completeProvingRun(s, ride.limitingSegment).ok, true);
+
+  // The same save, hand-edited: the design claims a pack the workshop never held.
+  const forged = { ...s, batteryPack: undefined };
+  const r = completeProvingRun(forged, ride.limitingSegment);
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'pack_not_built');
+  assert.equal(r.state, forged);
+});
