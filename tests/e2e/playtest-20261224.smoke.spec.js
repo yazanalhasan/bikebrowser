@@ -104,3 +104,32 @@ test.describe('B1 the reported repro', () => {
     expect(await activeScenes(page)).toContain('ZuzuGarageScene');
   });
 });
+
+for (const vp of VIEWPORTS) {
+  test.describe(`web pages ${vp.tag} ${vp.width}x${vp.height}`, () => {
+    test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });
+    const inside = async (locator) => {
+      const b = await locator.boundingBox();
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(vp.width);
+      return b;
+    };
+
+    test('Multiplication Garage: the answer box and Check are on screen and work (#153)', async ({ page }) => {
+      await page.goto('/multiplication-trainer');
+      const answer = page.getByLabel('Multiplication answer');
+      const check = page.getByRole('button', { name: 'Check' });
+      await expect(check).toBeVisible();
+      await page.waitForTimeout(500);
+      await shot(page, `${vp.tag}-multiplication`);
+      await inside(answer);
+      const b = await inside(check);
+      // The page does not open scrolled sideways either.
+      expect(await page.evaluate(() => window.scrollX)).toBe(0);
+      await answer.fill('999');
+      if (vp.touch) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+      else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+      await expect(page.getByText(/Try the split/)).toBeVisible();
+    });
+  });
+}
