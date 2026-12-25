@@ -54,7 +54,8 @@ function offences(source) {
   const ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', locations: true });
   walk(ast, (method) => {
     if (method.type !== 'MethodDefinition' || SHAPES.has(method.key.name)) return;
-    const placed = new Set();
+    // A helper's own x/y/w/h arguments are a position too (_button's `x + 8`).
+    const placed = new Set(method.value.params.map((q) => (q.left || q).name).filter((n) => GEOMETRY.has(n)));
     const isPlaced = (node) => {
       let hit = false;
       walk(node, (n) => {
@@ -90,6 +91,11 @@ for (const name of SCENES) {
 
 test('the check sees a typed offset', () => {
   const bad = 'class A { m() { const r = this.layout.a; let y = r.y + 24; y += 18; this._text(40, y, "t"); } }';
+  assert.equal(offences(bad).length, 3);
+});
+
+test('the check sees an offset typed onto a helper argument', () => {
+  const bad = 'class A { _button(x, y, w) { const tx = x + 8; const ty = y - 6; return [tx, ty, w - 12]; } }';
   assert.equal(offences(bad).length, 3);
 });
 
