@@ -12,6 +12,8 @@
  * Rarity affects spawn chance: common=60%, uncommon=25%, rare=10%, epic=5%.
  */
 
+import { createRegionLookup } from './regionSpine.js';
+
 // ── Biome enum ──────────────────────────────────────────────────────────────
 // Canonical biome tags consumed by terrain rendering and biome-aware quests.
 // Each region carries a `biome:` field set to one of these values.
@@ -708,6 +710,13 @@ export default REGIONS;
 // ── Indexes ─────────────────────────────────────────────────────────────────
 
 export const REGION_MAP = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
+
+// Region spine (order, aliases, vehicle / language data): data/regionSpine.js.
+export {
+  REGION_ORDER, REGION_ALIASES, REGION_SPINE, CAPSTONE, SPACE_PROGRAM,
+  resolveRegionId, validateRegion,
+} from './regionSpine.js';
+export const { getRegion, getNextRegion } = createRegionLookup(REGION_MAP);
 
 export function getRegionMaterial(regionId, materialId) {
   const region = REGION_MAP[regionId];
