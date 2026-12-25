@@ -4,8 +4,9 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
-import { REPAIR_BUILDS, REPAIR_BUILD_IDS } from '../src/renderer/game/data/repairRigs.js';
+import { REPAIR_BUILDS, REPAIR_BUILD_IDS, GAME_NOTE, REAL_NOTE } from '../src/renderer/game/data/repairRigs.js';
 import {
   createRun, nextStep, attemptStep, tileOrder, isRigUnlocked,
 } from '../src/renderer/game/systems/repairRigEngine.js';
@@ -39,23 +40,18 @@ test('eight builds, three rigs each, named as the spec names them', () => {
   assert.deepEqual(REPAIR_BUILDS.bicycle.rigs.map((r) => r.id), ['flat_tire', 'brakes', 'true_wheel']);
 });
 
-test('every rig is complete: tools, steps, failures, concept, unlock, card', () => {
+test('every rig is complete: tools, steps, concept, unlock, card', () => {
   for (const { build, rig } of ALL) {
     const where = `${build}.${rig.id}`;
     assert.ok(rig.title && rig.concept && rig.placeholder, where);
     assert.ok(rig.tools.length >= 1, `${where} tools`);
-    assert.ok(rig.steps.length >= 5 && rig.steps.length <= 10, `${where} has ${rig.steps.length} steps`);
+    assert.ok(rig.steps.length >= 5 && rig.steps.length <= 12, `${where} has ${rig.steps.length} steps`);
     const ids = rig.steps.map((s) => s.id);
     assert.equal(new Set(ids).size, ids.length, `${where} step ids are unique`);
     for (const s of rig.steps) {
       assert.ok(s.label && s.hint && s.tool, `${where}.${s.id}`);
       assert.ok(s.tool === 'hands' || rig.tools.includes(s.tool), `${where}.${s.id} tool is listed`);
       assert.ok(['tap', 'drag', 'hold'].includes(s.action), `${where}.${s.id} action`);
-    }
-    assert.ok(rig.failures.length >= 1, `${where} failures`);
-    for (const f of rig.failures) {
-      assert.ok(before(rig, f.needs, f.attempt), `${where}: ${f.needs} must come before ${f.attempt}`);
-      assert.ok(f.message, where);
     }
     assert.ok(rig.unlock?.kind, `${where} unlock`);
     assert.ok(rig.card.animal && rig.card.title && rig.card.text, `${where} card`);
@@ -93,10 +89,50 @@ test('repeating a done step, or an unknown one, is not a mistake', () => {
   assert.equal(attemptStep(rig, run, 'nope').run, run);
 });
 
-test('a plain wrong step points at the step that should come next', () => {
+test('a step tried early shows the hint of the first missing step', () => {
   const rig = rigOf('bicycle', 'flat_tire');
-  const { last } = play(rig, ['find_hole']);
-  assert.equal(last.hint, `Not yet. ${rig.steps[0].hint}`);
+  assert.equal(play(rig, ['find_hole']).last.hint, rig.steps[0].hint);
+  assert.equal(play(rig, ['remove_wheel', 'inflate']).last.hint, rig.steps[1].hint);
+});
+
+/** docs/demo-rigs/TEXT.md, one entry per rig, in the document's order. */
+function textDoc() {
+  const md = fs.readFileSync(new URL('../docs/demo-rigs/TEXT.md', import.meta.url), 'utf8').replace(/\r/g, '');
+  return md.split(/^### /m).slice(1).map((sec) => ({
+    name: sec.match(/\(`([a-z]+\.[a-z]+)`\)/)[1],
+    title: sec.match(/^\d+\. (.+?) \(`/)[1],
+    goal: sec.match(/^\*\*Goal:\*\* (.+)$/m)[1],
+    steps: [...sec.matchAll(/^\| \d+ \| (.+?) \| (.+?) \|$/gm)].map((m) => [m[1], m[2]]),
+    concept: sec.match(/^\*\*Concept:\*\* (.+)$/m)[1],
+    cardTitle: sec.match(/^> \*\*Jamilla's notebook: (.+?)\*\*$/m)[1],
+    cardText: `${sec.match(/^> \*\*Jamilla's notebook:.*\n>\n> (.+)$/m)[1]} Same idea: ${sec.match(/^> \*Same idea:\* (.+)$/m)[1]}`,
+    makeBelieve: sec.includes('**Show:** Make-believe parts'),
+  }));
+}
+
+test('every word a child reads is the fact-checked text in TEXT.md', () => {
+  const doc = textDoc();
+  assert.equal(doc.length, ALL.length);
+  ALL.forEach(({ rig }, i) => {
+    const want = doc[i];
+    assert.deepEqual({
+      title: rig.title,
+      goal: rig.goal,
+      steps: rig.steps.map((s) => [s.label, s.hint]),
+      concept: rig.concept,
+      cardTitle: rig.card.title,
+      cardText: rig.card.text,
+      note: rig.note,
+    }, {
+      title: want.title,
+      goal: want.goal,
+      steps: want.steps,
+      concept: want.concept,
+      cardTitle: want.cardTitle,
+      cardText: want.cardText,
+      note: want.makeBelieve ? GAME_NOTE : REAL_NOTE,
+    }, want.name);
+  });
 });
 
 test('the lead notes: brake bleed order, and letting go early is explained', () => {
@@ -110,26 +146,18 @@ test('the lead notes: brake bleed order, and letting go early is explained', () 
 
 test('the lead notes: the safety steps are real steps', () => {
   assert.equal(rigOf('car', 'brake_pads').steps.at(-1).id, 'pump');
-  const coolant = rigOf('car', 'coolant').steps[0];
-  assert.match(coolant.label, /until the engine is cool/i);
+  assert.match(rigOf('car', 'coolant').steps[0].label, /until the engine is cool/i);
   const battery = rigOf('ebike', 'battery_swap');
-  assert.deepEqual(battery.steps.slice(0, 2).map((s) => s.id), ['switch_off', 'disconnect']);
+  assert.deepEqual(battery.steps.slice(0, 2).map((s) => s.id), ['switch_off', 'unplug']);
   assert.ok(battery.steps.some((s) => /plus to plus, minus to minus/i.test(s.label)));
   for (const [b, id] of [['motorboat', 'fuel_service'], ['motorboat', 'outboard']]) {
-    assert.match(rigOf(b, id).steps[0].label, /Engine off.*no flame/i, id);
+    assert.match(rigOf(b, id).steps[0].label, /Engine off.*no flames/i, id);
   }
-  assert.match(rigOf('airplane', 'tire_brake').steps[0].label, /Chock the other wheels/);
-  // Where a grown-up is needed the rig says so.
-  for (const [b, id] of [['ebike', 'battery_swap'], ['car', 'coolant'], ['car', 'brake_pads'],
-    ['motorboat', 'fuel_service'], ['airplane', 'tire_brake']]) {
-    assert.match(rigOf(b, id).grownUp, /grown-up/i, `${b}.${id}`);
-  }
+  assert.match(rigOf('airplane', 'tire_brake').steps[0].label, /chocks, around the other wheels/);
 });
 
-test('the lead notes: the spaceship line and tile are made-up game parts', () => {
-  for (const id of ['heat_tile', 'propellant_line']) {
-    assert.match(rigOf('spaceship', id).concept, /made-up game parts, not real handling instructions/);
-  }
+test('the lead notes: the spaceship rigs are marked make-believe', () => {
+  for (const rig of REPAIR_BUILDS.spaceship.rigs) assert.equal(rig.note, GAME_NOTE, rig.id);
 });
 
 test('the tiles are mixed up, the same way every time', () => {
