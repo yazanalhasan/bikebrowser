@@ -113,7 +113,7 @@ export const STAGES = Object.freeze([
       }),
     ]),
     hint: 'Modules join the same way cells do: plus to the next minus.',
-    learn: 'A module is just a bigger cell. 3 x 14.8 V = 44.4 V, still 5 Ah. The e-bike bench can use this pack.',
+    learn: 'A module is just a bigger cell. 3 x 14.8 V = 44.4 V, still 5 Ah. The e-bike bench can test this pack.',
   }),
 ]);
 

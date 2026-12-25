@@ -11,7 +11,7 @@ import {
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
   completeProvingRun, savedTrialMatches, MOTORS, PACK_VOLTAGES, CHEMISTRIES, CAPACITIES,
-  CONTROLLERS, WIRINGS, capacityLabel,
+  CONTROLLERS, WIRINGS, capacityLabel, provingRunShortfall, PROVING_MIN_WH,
 } from '../src/renderer/game/systems/ebikeBench.js';
 import { defaultMilestoneState } from '../src/renderer/game/systems/milestoneEngine.js';
 
@@ -265,4 +265,45 @@ test('no design ever draws more than its pack allows', () => {
     assert.ok(simulateTrial(d, ['boost', 'boost', 'boost', 'boost']).peaks.amps <= max);
     assert.ok(runBenchTest(d).readings.find((r) => r.id === 'burst_a').value <= max);
   }
+});
+
+// ── "My pack": if it cannot pass the Proving Run, the game says so (card #152) ─
+
+const MY_PACK = Object.freeze({ series: 12, parallel: 2, chemistry: 'nmc' });
+
+/** Every motor, controller, wiring and assist plan on a built pack; returns the passing rides. */
+function passingRides(built) {
+  const levels = ['off', 'eco', 'tour', 'boost'];
+  const found = [];
+  for (const m of MOTORS) for (const c of CONTROLLERS) for (const w of WIRINGS) {
+    const design = { motor: m.id, pack: 'built', built, controller: c.id, wiring: w.id };
+    if (!runBenchTest(design).passed) continue;
+    for (let i = 0; i < 256; i += 1) {
+      const ride = simulateTrial(design, [0, 1, 2, 3].map((k) => levels[(i >> (2 * k)) & 3]));
+      if (ride.passed) found.push(ride);
+    }
+  }
+  return found;
+}
+
+test('My pack has no passing ride, and the shortfall text says so and why', () => {
+  assert.equal(passingRides(MY_PACK).length, 0, 'if this passes now, remove the shortfall text');
+  const text = provingRunShortfall({ pack: 'built', built: MY_PACK });
+  assert.match(text, /222 Wh less the 20% reserve is 177/);
+  assert.match(text, /cannot pass the Proving Run/);
+  assert.match(text, new RegExp(`a ride takes over ${PROVING_MIN_WH} Wh`));
+});
+
+test('the quoted energy floor holds: bigger 44.4 V packs never pass on less', () => {
+  for (const parallel of [3, 4]) {
+    const rides = passingRides({ ...MY_PACK, parallel });
+    assert.ok(rides.length > 0, `12S${parallel}P can pass`);
+    assert.ok(Math.min(...rides.map((r) => r.totalWh)) > PROVING_MIN_WH);
+    assert.equal(provingRunShortfall({ pack: 'built', built: { ...MY_PACK, parallel } }), null);
+  }
+});
+
+test('a standard pack gets no My-pack warning', () => {
+  assert.equal(provingRunShortfall(GOOD), null);
+  assert.equal(provingRunShortfall({ ...GOOD, capacity: 'ah6', pack: 'v36' }), null);
 });
