@@ -22,6 +22,7 @@ import ThermalRigScene from './scenes/ThermalRigScene.js';
 import BicycleDemoScene from './scenes/BicycleDemoScene.js';
 import EbikeDemoScene from './scenes/EbikeDemoScene.js';
 import CarDemoScene from './scenes/CarDemoScene.js';
+import MotorcycleDemoScene from './scenes/MotorcycleDemoScene.js';
 import StreetBlockScene from './scenes/StreetBlockScene.js';
 import DesertEdgeScene from './scenes/DesertEdgeScene.js';
 import DogParkScene from './scenes/DogParkScene.js';
@@ -73,6 +74,7 @@ export const SCENE_LIST = [
   { key: 'BicycleDemoScene', scene: BicycleDemoScene },
   { key: 'EbikeDemoScene', scene: EbikeDemoScene },
   { key: 'CarDemoScene', scene: CarDemoScene },
+  { key: 'MotorcycleDemoScene', scene: MotorcycleDemoScene },
   { key: 'OverworldScene', scene: OverworldScene },
   { key: 'StreetBlockScene', scene: StreetBlockScene },
   { key: 'DesertEdgeScene', scene: DesertEdgeScene },

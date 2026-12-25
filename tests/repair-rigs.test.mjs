@@ -12,6 +12,9 @@ import {
 } from '../src/renderer/game/systems/repairRigEngine.js';
 import QUESTS from '../src/renderer/game/data/quests.js';
 
+/** The builds whose demo scene is in the game. */
+const DEMO_BUILDS = ['bicycle', 'ebike', 'car', 'motorcycle'];
+
 const ALL = REPAIR_BUILD_IDS.flatMap((b) => REPAIR_BUILDS[b].rigs.map((rig) => ({ build: b, rig })));
 const rigOf = (build, id) => REPAIR_BUILDS[build].rigs.find((r) => r.id === id);
 
@@ -179,4 +182,24 @@ test('rigs unlock one after another: the build, its first quest, its region', ()
   assert.equal(isRigUnlocked(three, fixed, { ...ctx, isRegionComplete: (r) => r === 'home' }), true);
   // A build the child does not have stays shut.
   for (const rig of REPAIR_BUILDS.car.rigs) assert.equal(isRigUnlocked(rig, {}, {}), false);
+});
+
+test('every demo scene is registered, has a way in and a way back', () => {
+  const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const G = 'src/renderer/game';
+  const garage = JSON.parse(read('public/layouts/zuzu-garage.layout.json')).objects;
+  const stands = [];
+  for (const build of DEMO_BUILDS) {
+    const key = `${build[0].toUpperCase()}${build.slice(1)}DemoScene`;
+    assert.match(read(`${G}/scenes/${key}.js`), new RegExp(`super\\('${key}', '${build}'`), key);
+    for (const file of ['config', 'systems/sceneRegistry', 'ui/zoneLabel', 'systems/sceneAmbience',
+      'systems/backNavigation', 'scenes/ZuzuGarageScene']) {
+      assert.ok(read(`${G}/${file}.js`).includes(key), `${key} is missing from ${file}.js`);
+    }
+    const spot = garage[build === 'bicycle' ? 'interact_practice' : `interact_${build}_stand`];
+    assert.ok(spot, `${build} has no stand in the garage`);
+    // Far enough from every other stand that a child opens the one they face.
+    for (const other of stands) assert.ok(Math.hypot(spot.x - other.x, spot.y - other.y) >= 110, build);
+    stands.push(spot);
+  }
 });

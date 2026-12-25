@@ -307,6 +307,12 @@ export default class RepairRigScene extends Phaser.Scene {
         box(-1, 0.1, 1.2, 0.6); line(-1.1, 0.8, 0.3, 0.8); box(0.45, -0.7, 0.5, 0.5);
         line(-0.4, 0.1, -0.4, -0.45); line(-0.4, -0.45, 0.45, -0.45);
         break;
+      case 'airbox':
+        // the box, its pleated filter, and the two cover screws
+        box(-1, -0.7, 2, 1.4); box(-0.7, -0.4, 1.4, 0.8);
+        for (let i = 1; i < 7; i += 1) line(-0.7 + i * 0.2, -0.4, -0.7 + i * 0.2, 0.4);
+        ring(-0.85, -0.55, 0.07); ring(0.85, 0.55, 0.07);
+        break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
     }

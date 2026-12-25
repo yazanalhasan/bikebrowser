@@ -70,6 +70,7 @@ const SCENES = {
       fromPracticeStand: { x: 640, y: 450 },
       fromEbikeStand: { x: 660, y: 370 },
       fromCarStand: { x: 540, y: 370 },
+      fromMotorcycleStand: { x: 540, y: 440 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
@@ -173,6 +174,24 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromCarStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  MotorcycleDemoScene: {
+    key: 'MotorcycleDemoScene',
+    layer: 'local',
+    name: 'Steppe Workshop',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the motorcycle.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromMotorcycleStand' },
     },
     unlockReq: null,
     region: 'home',

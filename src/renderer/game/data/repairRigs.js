@@ -206,7 +206,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'air_filter',
         title: 'Clean or swap the air filter',
-        placeholder: 'box',
+        placeholder: 'airbox',
         tools: ['screwdriver'],
         note: REAL_NOTE,
         goal: 'Let the engine breathe clean air.',
