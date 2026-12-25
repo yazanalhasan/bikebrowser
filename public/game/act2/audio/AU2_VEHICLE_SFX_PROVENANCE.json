@@ -1,0 +1,106 @@
+{
+ "schema": "bikebrowser-audio-provenance/1",
+ "card": 70,
+ "generator": "scripts/audio/build_act2_au2_vehicle_sfx.py",
+ "method": "original additive / modal-resonator / filtered-noise synthesis written sample by sample with Python, NumPy and SciPy; encoded with FFmpeg (libvorbis q4, libmp3lame 96 kbps)",
+ "third_party_samples": "none - nothing sampled, no recordings, no generative model",
+ "licence": "CC0 1.0 (made for this game)",
+ "culture_gate": "Universal engineering / workshop UI sounds only. No voice lines, no speech, no music, no culturally specific instruments or content (arc.md sections 4 and 8, Act 2 Wave 1 culture gate; arc.md v1.5 vehicle ladder ruling).",
+ "rescope": "Re-scoped Dec 24 2026 from spacecraft-only SFX to generalized Vehicle Planner & Workbench SFX (arc.md v1.5). The earlier spacecraft files were removed by a forward commit; no spacecraft-only files remain.",
+ "masters": "48 kHz mono, silence-padded and faded in/out, levelled to -16 LUFS (short clips repeated end to end for measurement), true peak ceiling -1.6 dBTP before coding",
+ "delivery": "44.1 kHz mono, .ogg (Vorbis) + .mp3 (LAME 96 kbps), metadata stripped",
+ "measurements": [
+  {
+   "key": "vehicle_select",
+   "seconds": 0.19,
+   "lufs": -16.32,
+   "mp3_lufs": -16.4,
+   "true_peak_dbtp": -3.1,
+   "mp3_true_peak_dbtp": -3.7
+  },
+  {
+   "key": "vehicle_attach",
+   "seconds": 0.67,
+   "lufs": -16.13,
+   "mp3_lufs": -16.46,
+   "true_peak_dbtp": -2.6,
+   "mp3_true_peak_dbtp": -3.3
+  },
+  {
+   "key": "vehicle_test",
+   "seconds": 1.25,
+   "lufs": -15.97,
+   "mp3_lufs": -16.43,
+   "true_peak_dbtp": -4.0,
+   "mp3_true_peak_dbtp": -4.5
+  },
+  {
+   "key": "vehicle_pass",
+   "seconds": 1.4,
+   "lufs": -15.98,
+   "mp3_lufs": -16.45,
+   "true_peak_dbtp": -2.3,
+   "mp3_true_peak_dbtp": -2.8
+  },
+  {
+   "key": "vehicle_retry",
+   "seconds": 0.71,
+   "lufs": -16.08,
+   "mp3_lufs": -16.45,
+   "true_peak_dbtp": -4.1,
+   "mp3_true_peak_dbtp": -4.6
+  }
+ ],
+ "files": [
+  {
+   "file": "vehicle/vehicle_select.ogg",
+   "bytes": 4652,
+   "sha256": "893a423c6e66f774efa5f030645f2f571683519161e852c9e12429b1f709e61c"
+  },
+  {
+   "file": "vehicle/vehicle_select.mp3",
+   "bytes": 3178,
+   "sha256": "41a6b716e5f8b687918ef40f556295233e8ec8a3f9cd9d4cc3d1ef08887ab47c"
+  },
+  {
+   "file": "vehicle/vehicle_attach.ogg",
+   "bytes": 7241,
+   "sha256": "7e8ff781217d2edfb75b19b305554cef3bfc942fdb972bb72942509b01d43c14"
+  },
+  {
+   "file": "vehicle/vehicle_attach.mp3",
+   "bytes": 8821,
+   "sha256": "7b83a224bee03872dae9f0e085044692acd03c772e21d54f842ccc47e31f86ca"
+  },
+  {
+   "file": "vehicle/vehicle_test.ogg",
+   "bytes": 9726,
+   "sha256": "ed40cecf597f02bf4ad7f85968ca5b07d7c7b3b920984244d42d7b313be2ae67"
+  },
+  {
+   "file": "vehicle/vehicle_test.mp3",
+   "bytes": 15717,
+   "sha256": "2068821363bfd5fa8616bf6324e5a41981fc2dfd83919745ae22a4ff417de307"
+  },
+  {
+   "file": "vehicle/vehicle_pass.ogg",
+   "bytes": 8896,
+   "sha256": "508168dcae7e87b3c73b1c4cbb84b468217e3e818e473bace92f957e9115f3f1"
+  },
+  {
+   "file": "vehicle/vehicle_pass.mp3",
+   "bytes": 17598,
+   "sha256": "4e5fc1b7a18e1e0959245183de468e5be1adda1f9276901d88070305944ec2d9"
+  },
+  {
+   "file": "vehicle/vehicle_retry.ogg",
+   "bytes": 5693,
+   "sha256": "4463df3774efc89cf418f05746c8d8884063e6833fad2599071660f4f8505df7"
+  },
+  {
+   "file": "vehicle/vehicle_retry.mp3",
+   "bytes": 9448,
+   "sha256": "63e3fd1aa24379466f2682ac08e3d672d23f098099bd1e4308120f201bc5d288"
+  }
+ ]
+}
