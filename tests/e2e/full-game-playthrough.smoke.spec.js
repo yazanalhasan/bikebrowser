@@ -2,7 +2,7 @@
 //
 // This is the "play the whole game every time" safety net. It boots the
 // browser game, loads the real quest data + quest system modules, and walks
-// every shipped quest from first step to completion. For action-gated steps,
+// every startable quest from first step to completion. For action-gated steps,
 // it records the same save-state facts that the scene interaction would have
 // produced: required inventory items, observations, crafted recipes, and the
 // correct quiz choice.
@@ -102,13 +102,17 @@ async function playAllQuests(page, { sabotageQuiz = false } = {}) {
   await waitForGameBoot(page);
 
   return page.evaluate(async (sabotageQuiz) => {
-    const [{ default: QUESTS }, questSystem, { shownChoices }] = await Promise.all([
+    const [{ default: QUESTS }, questSystem, { shownChoices }, { isQuestStartable }] = await Promise.all([
       import('/src/renderer/game/data/quests.js'),
       import('/src/renderer/game/systems/questSystem.js'),
       import('/src/renderer/game/systems/quiz/quizOrder.js'),
+      import('/src/renderer/game/data/questAvailability.js'),
     ]);
 
-    const questIds = Object.keys(QUESTS);
+    // Held-back and "coming later" quests (data/questAvailability.js) are
+    // not playable yet; they are checked for refusing to start instead.
+    const questIds = Object.keys(QUESTS).filter(isQuestStartable);
+    const unavailableIds = Object.keys(QUESTS).filter((id) => !isQuestStartable(id));
 
     // Mutation check: strip the correct flag from the first quiz in the game.
     let sabotaged = null;
@@ -124,6 +128,12 @@ async function playAllQuests(page, { sabotageQuiz = false } = {}) {
 
     const failures = [];
     let state = window.__phaserGame.registry.get('gameState');
+
+    for (const questId of unavailableIds) {
+      if (questSystem.startQuest({ ...state, activeQuest: null }, questId)) {
+        failures.push(`${questId}: unavailable quest could be started`);
+      }
+    }
 
     const addUnique = (list, value) => (
       value && !list.includes(value) ? [...list, value] : list
@@ -229,7 +239,7 @@ async function playAllQuests(page, { sabotageQuiz = false } = {}) {
 }
 
 test.describe('full game playthrough', () => {
-  test('every shipped quest can be completed in the browser runtime', async ({ page }) => {
+  test('every startable quest can be completed in the browser runtime', async ({ page }) => {
     const runtimeErrors = [];
     page.on('pageerror', (err) => runtimeErrors.push(err.message));
     page.on('console', (msg) => {
@@ -242,6 +252,7 @@ test.describe('full game playthrough', () => {
       result.failures,
       `Full playthrough failures:\n${result.failures.join('\n')}`,
     ).toEqual([]);
+    expect(result.questCount).toBeGreaterThan(0);
     expect(result.completedCount).toBe(result.questCount);
 
     const relevantErrors = runtimeErrors.filter((message) =>
