@@ -1,0 +1,74 @@
+/**
+ * Husbandry sprite groups (cards #336-#344): for every group that has a provenance file, every contract key has a
+ * transparent, trimmed PNG within its size cap, a provenance row, a sha256 that matches the bytes, a manifest entry,
+ * a registry key the preloader loads and zero Act 1 purple/key-residue numbers. Also: each animal has idle + action.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import url from 'node:url';
+import { PNG } from 'pngjs';
+import { pngAlphaBounds } from '../scripts/lib/pngAlphaBounds.mjs';
+import { ART, ACT1_IMAGE_LOADS } from '../src/game/assets/act1ArtRegistry.js';
+
+const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'act1-art-manifest.json'), 'utf8'));
+const CONTRACTS = path.join(ROOT, 'src', 'renderer', 'game', 'data', 'husbandryArt');
+const groups = fs.existsSync(CONTRACTS) ? fs.readdirSync(CONTRACTS).filter((f) => f.endsWith('Art.js')).map((f) => f.replace(/Art\.js$/, '')) : [];
+
+test('at least one husbandry art group is registered', () => {
+  assert.ok(groups.length >= 1, 'no src/renderer/game/data/husbandryArt/<group>Art.js');
+});
+
+for (const group of groups) {
+  test(`husbandry ${group}: files, provenance, size caps, trim, sha256, gates`, async () => {
+    const { SLOTS } = await import(url.pathToFileURL(path.join(CONTRACTS, `${group}Art.js`)).href);
+    const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', `husbandry-${group}-art.provenance.json`), 'utf8'));
+    const gates = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', `husbandry-${group}-art.gates.json`), 'utf8'));
+    assert.ok(SLOTS.length >= 2);
+    const animals = new Map();
+    for (const slot of SLOTS) {
+      const row = PROV.find((r) => r.key === slot.key);
+      assert.ok(row, `${slot.key}: no provenance row`);
+      assert.equal(row.status, 'reference');
+      assert.ok(['authored', 'generated'].includes(row.origin));
+      if (row.origin === 'generated') for (const k of ['prompt', 'seed', 'model', 'raw_sha256']) assert.ok(row[k] != null, `${slot.key}: generated but no ${k}`);
+      const file = path.join(ROOT, 'public', 'game', 'husbandry', group, slot.file);
+      assert.ok(fs.existsSync(file), `${slot.file} missing`);
+      const bytes = fs.readFileSync(file);
+      assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), row.sha256, `${slot.key}: sha256 differs`);
+      const png = PNG.sync.read(bytes);
+      assert.ok(Math.max(png.width, png.height) <= slot.maxPx, `${slot.key}: ${png.width}x${png.height} over ${slot.maxPx}`);
+      const a = (x, y) => png.data[(y * png.width + x) * 4 + 3];
+      const edge = [
+        [...Array(png.width).keys()].some((x) => a(x, 0) > 0),
+        [...Array(png.width).keys()].some((x) => a(x, png.height - 1) > 0),
+        [...Array(png.height).keys()].some((y) => a(0, y) > 0),
+        [...Array(png.height).keys()].some((y) => a(png.width - 1, y) > 0),
+      ];
+      assert.deepEqual(edge, [true, true, true, true], `${slot.key}: not trimmed`);
+      assert.equal(pngAlphaBounds(file).left ?? 0, 0);
+      assert.equal(png.colorType, 6, `${slot.key}: not an RGBA PNG`);
+      const g = gates[slot.file];
+      assert.ok(g, `${slot.file}: no gate numbers`);
+      for (const [k, v] of Object.entries(g)) assert.equal(v, 0, `${slot.file}: ${k} = ${v}`);
+      if (slot.animal) animals.set(slot.animal, (animals.get(slot.animal) ?? new Set()).add(slot.frame));
+    }
+    for (const [animal, frames] of animals) assert.deepEqual([...frames].sort(), ['action', 'idle'], `${animal}: needs idle + action`);
+  });
+
+  test(`husbandry ${group}: manifest entries and registry keys load`, async () => {
+    const { SLOTS } = await import(url.pathToFileURL(path.join(CONTRACTS, `${group}Art.js`)).href);
+    const loads = JSON.stringify(ACT1_IMAGE_LOADS);
+    for (const slot of SLOTS) {
+      const e = MANIFEST.entries.find((x) => x.slot === slot.key);
+      assert.ok(e, `${slot.key}: not in the manifest`);
+      assert.equal(e.status, 'reference');
+      assert.equal(e.target_repo_path, `public/game/husbandry/${group}/${slot.file}`);
+      assert.equal(ART[slot.key], `husbandry.${slot.key}`, `${slot.key}: registry key`);
+      assert.ok(loads.includes(`game/husbandry/${group}/${slot.file}`), `${slot.key}: not preloaded`);
+    }
+  });
+}
