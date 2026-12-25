@@ -58,13 +58,14 @@ export const C = Object.freeze({
 const TONE = Object.freeze({ good: C.good, mid: C.amber, bad: C.bad });
 
 export default class MotoBenchScene extends Phaser.Scene {
-  constructor({ key, systemId, text, layoutKey, layoutPath }) {
+  constructor({ key, systemId, text, layoutKey, layoutPath, success = null }) {
     super({ key });
     this._key = key;
     this._systemId = systemId;
     this._t = text;
     this._layoutKey = layoutKey;
     this._layoutPath = layoutPath;
+    this._success = success;
   }
 
   init(data) {
@@ -237,6 +238,17 @@ export default class MotoBenchScene extends Phaser.Scene {
     if (!r.ok) { this._say(B.wrongName, C.warnText); return; }
     this._say(this._t.done, C.goodText);
     this._commit(r.state);
+    this._showSuccess();
+  }
+
+  /** A finished bench rests on a setting that worked, one the child tried. */
+  _showSuccess() {
+    if (!this._success) return;
+    const { run } = getMotorcycleSystem(this._systemId);
+    const worked = this._progress().runs.find((s) => run(s).outcome === this._success);
+    if (worked === undefined) return;
+    this._setting = worked;
+    this._ridden = worked;
   }
 
   // ── drawing ────────────────────────────────────────────────────────────────

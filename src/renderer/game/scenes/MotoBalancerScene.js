@@ -17,6 +17,7 @@ export default class MotoBalancerScene extends MotoBenchScene {
       text: MOTO_BALANCER_TEXT,
       layoutKey: 'motoBenchLayout',
       layoutPath: 'layouts/moto-bench.layout.json',
+      success: 'middle',
     });
   }
 

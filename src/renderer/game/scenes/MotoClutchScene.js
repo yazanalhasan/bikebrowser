@@ -16,6 +16,7 @@ export default class MotoClutchScene extends MotoBenchScene {
       text: MOTO_CLUTCH_TEXT,
       layoutKey: 'motoBenchLayout',
       layoutPath: 'layouts/moto-bench.layout.json',
+      success: 'smooth',
     });
   }
 

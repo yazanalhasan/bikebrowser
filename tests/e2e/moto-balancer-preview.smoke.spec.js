@@ -29,6 +29,8 @@ for (const view of VIEWS) {
       expect((await b.read('debugState')).step).toBe('name');
       await b.press('name_calm_but_heavy');
       expect((await b.read('debugState')).step).toBe('done');
+      // The finished bench rests on the setting that worked, not on the last test.
+      expect((await b.read('debugState')).tones).toEqual(['good', 'good']);
       await b.shot('3-done');
 
       expect(await saveNow(page)).toBe(saveBefore);

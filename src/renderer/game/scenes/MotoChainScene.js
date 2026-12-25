@@ -16,6 +16,7 @@ export default class MotoChainScene extends MotoBenchScene {
       text: MOTO_CHAIN_TEXT,
       layoutKey: 'motoBenchLayout',
       layoutPath: 'layouts/moto-bench.layout.json',
+      success: 'sweet',
     });
   }
 
