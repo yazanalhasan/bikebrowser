@@ -43,6 +43,7 @@ import {
   isSpeechAvailable, isSpeechEnabled, setSpeechEnabled,
   setAutoSpeak, isAutoSpeakEnabled,
 } from './services/npcSpeech.js';
+import { buildQuestionSpeechText, isQuestionDialog, nextDialogSpeech } from './services/dialogSpeech.js';
 import { clearDialogueCache } from './services/npcAiClient.js';
 import { setBusy, recordQuestionDismissed } from './systems/gameplayArbiter.js';
 import { runRuntimeAudit } from './systems/runtimeAudit.js';
@@ -251,30 +252,6 @@ function getDialogPrimaryAction(dialog, state) {
 // ---------------------------------------------------------------------------
 function isTouchDevice() {
   return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-}
-
-function getChoiceLabel(choice) {
-  if (typeof choice === 'string') return choice;
-  return choice?.label || choice?.text || '';
-}
-
-function buildQuestionSpeechText(stem, choices) {
-  const cleanStem = (stem || '').trim();
-  const optionText = (Array.isArray(choices) ? choices : [])
-    .map(getChoiceLabel)
-    .filter(Boolean)
-    .map((label, i) => `Option ${i + 1}: ${label}`)
-    .join('. ');
-
-  if (!optionText) return cleanStem;
-  if (!cleanStem) return `${optionText}.`;
-  const separator = cleanStem && /[.!?]$/.test(cleanStem) ? ' ' : '. ';
-  return `${cleanStem}${separator}${optionText}.`;
-}
-
-function isQuestionDialog(dialog) {
-  return dialog?.step?.type === 'quiz'
-    || (Array.isArray(dialog?.choices) && dialog.choices.length > 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -1260,38 +1237,32 @@ export default function GameContainer() {
   }, []);
 
   // Auto-speak NPC dialogue when dialog changes
-  const prevDialogTextRef = useRef(null);
+  const prevDialogSpeechRef = useRef(null);
   useEffect(() => {
     // However the box closed (Continue, a choice, the scene clearing it),
     // its line stops with it. Only when a box was open: a physics question
     // is read aloud with no dialog on screen.
     if (!dialog) {
-      if (prevDialogTextRef.current !== null) cancelSpeech();
-      prevDialogTextRef.current = null;
+      if (prevDialogSpeechRef.current !== null) cancelSpeech();
+      prevDialogSpeechRef.current = null;
       return;
     }
-    const stem = dialog.aiDialogue?.spokenLine || dialog.text;
-    const question = isQuestionDialog(dialog);
-    const textToSpeak = question
-      ? buildQuestionSpeechText(stem, dialog.choices)
-      : stem;
+    const said = nextDialogSpeech(dialog, prevDialogSpeechRef.current);
+    if (!said) return;
+    prevDialogSpeechRef.current = said;
+    if (!said.text) return;
 
-    if (textToSpeak && textToSpeak !== prevDialogTextRef.current) {
-      prevDialogTextRef.current = textToSpeak;
-      cancelSpeech(); // the last line, even when auto-speak is off
-      const voiceOptions = {
-        npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
-      };
+    cancelSpeech(); // the last line, even when auto-speak is off
+    const voiceOptions = {
+      npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
+    };
 
-      if (question && isSpeechEnabled()) {
-        speakAsNpc(textToSpeak, dialog.voicePreference, voiceOptions);
-        return;
-      }
-
-      autoSpeak(textToSpeak, dialog.voicePreference, {
-        ...voiceOptions,
-      });
+    if (isQuestionDialog(dialog) && isSpeechEnabled()) {
+      speakAsNpc(said.text, dialog.voicePreference, voiceOptions);
+      return;
     }
+
+    autoSpeak(said.text, dialog.voicePreference, voiceOptions);
   }, [dialog]);
 
   // Speech toggle state for UI
@@ -2437,11 +2408,15 @@ export default function GameContainer() {
                         setPhysicsQuestion(null);
                         recordQuestionDismissed();
                         cancelSpeech(); // stop reading the question
+                        const verdict = result.correct
+                          ? `Correct! ${result.explanation}`
+                          : `Not quite. ${result.explanation}`;
+                        if (isSpeechEnabled()) speak(verdict, { rate: 0.85, pitch: 1.0 });
                         game.registry.set('mcpAlert', {
                           id: 'physics_answer',
                           message: result.correct
-                            ? `Correct! ${result.explanation} (+${result.xpGained} XP)`
-                            : `Not quite. ${result.explanation}`,
+                            ? `${verdict} (+${result.xpGained} XP)`
+                            : verdict,
                           severity: result.correct ? 'info' : 'warning',
                         });
                         if (result.correct) audio?.playSfx('ui_success');
