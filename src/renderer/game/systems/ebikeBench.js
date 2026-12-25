@@ -90,17 +90,22 @@ export const MOTORS = Object.freeze(Object.entries(MOTOR_EXTRA).map(([variant, e
 export const PACK_VOLTAGES = Object.freeze([
   Object.freeze({ id: 'v36', label: '36 V', short: '10S NMC / 11S LFP', nominalV: 36, series: Object.freeze({ nmc: 10, lfp: 11 }) }),
   Object.freeze({ id: 'v48', label: '48 V', short: '13S NMC / 15S LFP', nominalV: 48, series: Object.freeze({ nmc: 13, lfp: 15 }) }),
+  // The pack the child wired in the battery workshop (batteryPack.js). Its series count,
+  // parallel count and cell type come from design.built, not from this record.
+  Object.freeze({ id: 'built', label: 'My pack', short: 'you built it', nominalV: null, series: Object.freeze({}) }),
 ]);
+
+export const BUILT_PACK_ID = 'built';
 
 export const CHEMISTRIES = Object.freeze([
   Object.freeze({
     id: 'nmc', label: 'NMC', short: 'more energy',
-    cellV: 3.7, fullCellV: 4.2, cellAh: 2.5, cellKg: 0.045, cellRohm: 0.06,
+    cellV: 3.7, fullCellV: 4.2, cellAh: 2.5, cellKg: 0.045, cellRohm: 0.06, cellMaxA: 5,
     tempLimitC: 60, vSag: 0.12, description: 'Lithium nickel-manganese-cobalt cells: the most energy for the weight, but they dislike heat.',
   }),
   Object.freeze({
     id: 'lfp', label: 'LFP', short: 'heat tolerant',
-    cellV: 3.2, fullCellV: 3.65, cellAh: 1.5, cellKg: 0.042, cellRohm: 0.045,
+    cellV: 3.2, fullCellV: 3.65, cellAh: 1.5, cellKg: 0.042, cellRohm: 0.045, cellMaxA: 3,
     tempLimitC: 70, vSag: 0.04, description: 'Lithium iron-phosphate cells: less energy for the weight, but steady voltage and a higher heat limit.',
   }),
 ]);
@@ -110,6 +115,18 @@ export const CAPACITIES = Object.freeze([
   Object.freeze({ id: 'ah9', label: '9 Ah', ah: 9 }),
   Object.freeze({ id: 'ah12', label: '12 Ah', ah: 12 }),
 ]);
+
+/** Cells in parallel needed to reach a capacity choice: cells come whole, so round up. */
+function parallelFor(capacityAh, chem) {
+  return Math.max(1, Math.ceil(capacityAh / chem.cellAh));
+}
+
+/** The capacity button says what the pack will really hold with the chosen cells. */
+export function capacityLabel(capacityId, chemistryId) {
+  const capacity = byId(CAPACITIES, capacityId) || CAPACITIES[0];
+  const chem = byId(CHEMISTRIES, chemistryId) || CHEMISTRIES[0];
+  return `${round1(parallelFor(capacity.ah, chem) * chem.cellAh)} Ah`;
+}
 
 export const CONTROLLERS = Object.freeze([
   Object.freeze({ id: 'c36', label: 'Compact', short: '36 V · 15 A', ratedV: 36, maxInputV: 42, maxCurrentA: 15, ronOhm: 0.035, rthKW: 6.0, weightKg: 0.4 }),
@@ -159,12 +176,36 @@ function byId(list, id) {
   return list.find((o) => o.id === id) || null;
 }
 
+/** A valid built-pack record ({series, parallel, chemistry}) or null. */
+function cleanBuilt(b) {
+  if (!b || typeof b !== 'object') return null;
+  const chem = byId(CHEMISTRIES, b.chemistry);
+  const series = Number(b.series);
+  const parallel = Number(b.parallel);
+  if (!chem || !Number.isInteger(series) || !Number.isInteger(parallel)) return null;
+  if (series < 1 || series > 30 || parallel < 1 || parallel > 12) return null;
+  return { series, parallel, chemistry: chem.id };
+}
+
 /** Resolve a design (ids) to the option records; unknown ids fall back to the default. */
 export function resolveDesign(design) {
   const d = { ...DEFAULT_DESIGN, ...(design || {}) };
+  const built = d.pack === BUILT_PACK_ID ? cleanBuilt(d.built) : null;
+  if (built) {
+    const chem = byId(CHEMISTRIES, built.chemistry);
+    return {
+      motor: byId(MOTORS, d.motor) || byId(MOTORS, DEFAULT_DESIGN.motor),
+      pack: { ...byId(PACK_VOLTAGES, BUILT_PACK_ID), series: { [chem.id]: built.series } },
+      chemistry: chem,
+      capacity: { id: 'built', label: `${built.parallel}P`, ah: built.parallel * chem.cellAh },
+      controller: byId(CONTROLLERS, d.controller) || byId(CONTROLLERS, DEFAULT_DESIGN.controller),
+      wiring: byId(WIRINGS, d.wiring) || byId(WIRINGS, DEFAULT_DESIGN.wiring),
+      built,
+    };
+  }
   return {
     motor: byId(MOTORS, d.motor) || byId(MOTORS, DEFAULT_DESIGN.motor),
-    pack: byId(PACK_VOLTAGES, d.pack) || byId(PACK_VOLTAGES, DEFAULT_DESIGN.pack),
+    pack: (d.pack !== BUILT_PACK_ID && byId(PACK_VOLTAGES, d.pack)) || byId(PACK_VOLTAGES, DEFAULT_DESIGN.pack),
     chemistry: byId(CHEMISTRIES, d.chemistry) || byId(CHEMISTRIES, DEFAULT_DESIGN.chemistry),
     capacity: byId(CAPACITIES, d.capacity) || byId(CAPACITIES, DEFAULT_DESIGN.capacity),
     controller: byId(CONTROLLERS, d.controller) || byId(CONTROLLERS, DEFAULT_DESIGN.controller),
@@ -175,15 +216,18 @@ export function resolveDesign(design) {
 /** Normalise to ids only (what is saved). */
 export function normalizeDesign(design) {
   const r = resolveDesign(design);
-  return {
+  const out = {
     motor: r.motor.id, pack: r.pack.id, chemistry: r.chemistry.id,
     capacity: r.capacity.id, controller: r.controller.id, wiring: r.wiring.id,
   };
+  if (r.built) out.built = { ...r.built };
+  return out;
 }
 
 export function designKey(design) {
   const d = normalizeDesign(design);
-  return `${d.motor}|${d.pack}|${d.chemistry}|${d.capacity}|${d.controller}|${d.wiring}`;
+  const base = `${d.motor}|${d.pack}|${d.chemistry}|${d.capacity}|${d.controller}|${d.wiring}`;
+  return d.built ? `${base}|${d.built.series}S${d.built.parallel}P${d.built.chemistry}` : base;
 }
 
 export function normalizePlan(plan) {
@@ -209,7 +253,7 @@ function baseBikeKg() {
 export function specSheet(design) {
   const r = resolveDesign(design);
   const series = r.pack.series[r.chemistry.id];
-  const parallel = Math.max(1, Math.ceil(r.capacity.ah / r.chemistry.cellAh));
+  const parallel = r.built ? r.built.parallel : parallelFor(r.capacity.ah, r.chemistry);
   const nominalV = series * r.chemistry.cellV;
   const fullV = series * r.chemistry.fullCellV;
   const ah = parallel * r.chemistry.cellAh;
@@ -269,6 +313,8 @@ export function specSheet(design) {
     motorPowerW: r.motor.powerW,
     controllerLimitA: r.controller.maxCurrentA,
     wireAmpacityA: r.wiring.ampacityA,
+    // The pack's BMS limit: each parallel cell adds its own rating (same rule as the workshop).
+    packMaxA: parallel * r.chemistry.cellMaxA,
     chargeHours: round1((ah / 4) * 1.15), // the bench charger delivers 4 A
     ratedRangeKm,
     errors, warnings,
@@ -296,7 +342,8 @@ export function runBenchTest(design) {
 
   const openV = spec.nominalV * (r.chemistry.id === 'nmc' ? 1.05 : 1.02);
   // A burst against the stalled wheel at the controller's current limit.
-  const burstA = Math.min(r.controller.maxCurrentA, r.motor.maxCurrentA * 1.3);
+  const demandA = Math.min(r.controller.maxCurrentA, r.motor.maxCurrentA * 1.3);
+  const burstA = Math.min(demandA, spec.packMaxA); // the BMS holds the pack to its rating
   const sagV = burstA * spec.packRohm;
   const wireRun = r.wiring.ohmPerM * WIRE_RUN_M;
   const wireDropV = burstA * wireRun;
@@ -324,7 +371,9 @@ export function runBenchTest(design) {
     designKey: designKey(design),
     readings,
     faults,
-    warnings: spec.warnings,
+    warnings: demandA > spec.packMaxA
+      ? [...spec.warnings, { code: 'pack_current_limit', text: `The pack's BMS held the burst to ${spec.packMaxA} A.` }]
+      : spec.warnings,
     passed: faults.length === 0,
   };
 }
@@ -428,7 +477,7 @@ export function simulateTrial(design, plan) {
       // Electrical side: motor, controller, wiring, pack.
       const motorEl = motorMech > 0 ? motorMech / r.motor.efficiency + r.motor.ironLossW : 0;
       let pIn = motorEl / 0.95;
-      const ilimit = r.controller.maxCurrentA;
+      const ilimit = Math.min(r.controller.maxCurrentA, spec.packMaxA);
       let current = 0;
       let sagV = 0;
       if (pIn > 0) {
@@ -449,6 +498,7 @@ export function simulateTrial(design, plan) {
           if (disc < 0) { current = voc / (2 * spec.packRohm); break; }
           current = (voc - Math.sqrt(disc)) / (2 * spec.packRohm);
         }
+        current = Math.min(current, spec.packMaxA); // wiring losses cannot push past the BMS
         sagV = current * spec.packRohm;
       }
 
@@ -598,7 +648,18 @@ export function withEbikeState(gameState, patch, now = Date.now()) {
 
 export function setDesignChoice(gameState, slotId, optionId) {
   const cur = getEbikeState(gameState);
-  const design = normalizeDesign({ ...cur.design, [slotId]: optionId });
+  let base = { ...cur.design, [slotId]: optionId };
+  if (slotId === 'pack' && optionId === BUILT_PACK_ID) {
+    // Only a pack that was really built and tested in the battery workshop can be chosen.
+    const bike = cleanBuilt(gameState?.batteryPack?.bike);
+    if (!bike) return gameState;
+    base = { ...base, built: bike };
+  } else if ((slotId === 'chemistry' || slotId === 'capacity') && cur.design.pack === BUILT_PACK_ID) {
+    // The built pack decides its own cells and capacity; picking either goes back to a standard pack.
+    const v = (cur.design.built?.series || 0) * 3.7;
+    base = { ...base, pack: v >= 42 ? 'v48' : 'v36', built: undefined };
+  }
+  const design = normalizeDesign(base);
   // Changing the design invalidates the bench and trial records for the old one.
   const changed = designKey(design) !== designKey(cur.design);
   return withEbikeState(gameState, { design, ...(changed ? { bench: null, trial: null } : {}) });
@@ -608,7 +669,10 @@ export function setAssistChoice(gameState, segmentIndex, assistId) {
   const cur = getEbikeState(gameState);
   const plan = [...cur.plan];
   plan[segmentIndex] = assistId;
-  return withEbikeState(gameState, { plan: normalizePlan(plan) });
+  const nextPlan = normalizePlan(plan);
+  // A ride belongs to the plan it was ridden with: a different plan has not been ridden.
+  const changed = nextPlan.some((p, k) => p !== cur.plan[k]);
+  return withEbikeState(gameState, { plan: nextPlan, ...(changed ? { trial: null } : {}) });
 }
 
 export function recordBench(gameState, now = Date.now()) {
@@ -624,9 +688,26 @@ export function recordBench(gameState, now = Date.now()) {
  * Run the proving ride. A ride on a design that has not passed the bench
  * test is refused: the stand test comes first.
  */
+/**
+ * The bench test counts only if one was run for this exact design AND the rules
+ * pass it today. The saved `passed` flag is never believed: it is re-derived.
+ */
+function benchPassedFor(cur) {
+  if (!cur.bench || cur.bench.designKey !== designKey(cur.design)) return false;
+  return runBenchTest(cur.design).passed;
+}
+
+/** A ride was recorded for exactly the current design and the current plan. */
+export function savedTrialMatches(cur) {
+  const t = cur.trial;
+  if (!t || t.designKey !== designKey(cur.design)) return false;
+  if (!Array.isArray(t.plan) || t.plan.length !== cur.plan.length) return false;
+  return t.plan.every((p, k) => p === cur.plan[k]);
+}
+
 export function recordTrial(gameState, now = Date.now()) {
   const cur = getEbikeState(gameState);
-  if (!cur.bench || cur.bench.designKey !== designKey(cur.design) || !cur.bench.passed) {
+  if (!benchPassedFor(cur)) {
     return { ok: false, reason: 'bench_first', state: gameState, trial: null };
   }
   const trial = simulateTrial(cur.design, cur.plan);
@@ -647,8 +728,8 @@ export function recordTrial(gameState, now = Date.now()) {
  * Log the proving run: the player marks the segment where the controller
  * ran closest to its limit. Completion needs, all re-derived here and never
  * taken on trust from the caller:
- *   1. the bench test passed on this exact design,
- *   2. the ride passed on this exact design and plan,
+ *   1. the bench test, re-run here, passes on this exact design,
+ *   2. a ride was recorded for this exact design and plan, and the rules pass it,
  *   3. the marked segment is the one the telemetry shows.
  * On success: state.builds.ebike is written, the milestone engine runs
  * (completing ms_ebike_proving_run) and the proof is recorded.
@@ -656,8 +737,12 @@ export function recordTrial(gameState, now = Date.now()) {
 export function completeProvingRun(gameState, markedSegment, now = Date.now()) {
   const cur = getEbikeState(gameState);
   const key = designKey(cur.design);
-  if (!cur.bench || cur.bench.designKey !== key || !cur.bench.passed) {
+  if (!benchPassedFor(cur)) {
     return { ok: false, reason: 'bench_first', state: gameState, newlyCompleted: [] };
+  }
+  // The ride must have been ridden: a saved trial for exactly this design AND plan.
+  if (!savedTrialMatches(cur)) {
+    return { ok: false, reason: 'ride_first', state: gameState, newlyCompleted: [] };
   }
   const trial = simulateTrial(cur.design, cur.plan);
   if (!trial.passed) {

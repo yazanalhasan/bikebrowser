@@ -25,14 +25,16 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
+import { startBatteryWorkshop } from './BatteryPackScene.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { ebikeArtKey, EBIKE_ART_BY_KEY } from '../data/ebikeArt.js';
 import {
   DESIGN_SLOTS, ASSIST_LEVELS, ROUTE, LIMITS,
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
-  completeProvingRun,
+  completeProvingRun, savedTrialMatches, capacityLabel,
 } from '../systems/ebikeBench.js';
+import { getBatteryState, unlockedStageCount } from '../systems/batteryPack.js';
 
 export const EBIKE_BENCH_SCENE_KEY = 'EbikeBenchScene';
 export const EBIKE_BENCH_LAYOUT_KEY = 'ebikeBenchLayout';
@@ -120,6 +122,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       }).zoom || 1);
     }
 
+    this.events.on('resume', () => { this._dirty = true; }); // back from the battery workshop
     this.registry.set('overlayOpen', true);
     this.events.once('shutdown', () => this.registry.set('overlayOpen', false));
     this.scale.on('resize', this._refit, this);
@@ -130,7 +133,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const eb = getEbikeState(this.registry.get('gameState'));
     const key = designKey(eb.design);
     if (eb.bench && eb.bench.designKey === key) this._bench = runBenchTest(eb.design);
-    if (eb.trial && eb.trial.designKey === key) this._trial = simulateTrial(eb.design, eb.trial.plan);
+    // Only a ride that matches the current design AND plan is shown (and loggable).
+    if (savedTrialMatches(eb)) this._trial = simulateTrial(eb.design, eb.plan);
 
     const fit = applyOverlayCameraFit(this, this._design);
     const b = fit.cover;
@@ -448,8 +452,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
       const cw = (a.w - a.labelW - gap * (n - 1)) / n;
       slot.options.forEach((opt, i) => {
         const x = a.x + a.labelW + i * (cw + gap);
-        this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, opt.label, () => this._choose(slot.id, opt.id), {
-          selected: design[slot.id] === opt.id, sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
+        this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, slot.id === 'capacity' ? capacityLabel(opt.id, design.chemistry) : opt.label, () => this._choose(slot.id, opt.id), {
+          selected: design[slot.id] === opt.id && !(design.pack === 'built' && slot.id === 'capacity'), // a built pack sets its own capacity sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
         });
       });
     });
@@ -461,6 +465,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
   }
 
   _choose(slotId, optionId) {
+    if (slotId === 'pack' && optionId === 'built') {
+      const hasPack = Boolean(getBatteryState(this._gs()).bike);
+      if (!hasPack) {
+        // Nothing built yet: the "My pack" choice opens the battery workshop (at the bike-pack stage when it is open).
+        startBatteryWorkshop(this, { stage: Math.max(0, unlockedStageCount(this._gs()) - 1) });
+        return;
+      }
+    }
     const next = setDesignChoice(this._gs(), slotId, optionId);
     if (designKey(getEbikeState(next).design) !== designKey(this._eb.design)) {
       this._bench = null;
@@ -476,7 +488,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       `Pack  ${s.series}S${s.parallel}P · ${s.nominalV} V (${s.fullV} V full)`,
       `Energy  ${s.wh} Wh · ${s.ah} Ah · ${s.packKg} kg`,
       `Parts on frame  ${s.addedKg} / ${LIMITS.addedMassKg} kg`,
-      `Controller limit  ${s.controllerLimitA} A · wiring rated ${s.wireAmpacityA} A`,
+      `Amp limits  controller ${s.controllerLimitA} A · pack ${s.packMaxA} A · wiring ${s.wireAmpacityA} A`,
       `Quoted range  ${s.ratedRangeKm} km (level, 20 km/h, motor only)`,
     ];
     let y = r.y + 24;
@@ -594,7 +606,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
     this._panelBox(info, 'On the stand');
     const body = [
       'The bike is clamped on the stand with the rear wheel free.',
-      'The test spins the wheel, then bursts the motor against the brake for 30 seconds at the controller\'s current limit. The garage is 22 °C.',
+      'The test spins the wheel, then bursts the motor against the brake for 30 seconds, never above the controller\'s or the pack\'s current limit. The garage is 22 °C.',
       'It reports meters, not verdicts. It cannot load the wheel on a hill, and it cannot heat the bench to a summer morning.',
     ];
     let y = info.y + 26;
@@ -673,6 +685,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     if (r.reason === 'wrong_segment') {
       const seg = this._trial?.segments[i];
       this._say(`Not that one: segment ${i + 1} peaked at ${seg ? seg.peakControllerC : '—'} °C. Another segment ran the controller closer to ${LIMITS.controllerC} °C. Compare the controller column.`, 'warn');
+    } else if (r.reason === 'ride_first') {
+      this._say('Ride the route with this exact plan first, then log it.', 'warn');
     } else if (r.reason === 'bench_first') {
       this._say('Pass the bench test on this exact build first.', 'warn');
     } else {
@@ -734,6 +748,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _drawResults(r, t) {
     const eb = this._eb;
+    this._resultTexts = [];
     if (!t) {
       this._text(r.x + 8, r.y + 26, this._bench?.passed ? 'Plan assist, then ride.' : 'Pass the bench test first.', { fontSize: '12px', color: C.dimText, wordWrap: { width: r.w - 16 } });
       return;
@@ -748,12 +763,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
     let y = r.y + 24;
     lines.forEach(([ln, col]) => {
       const tx = this._text(r.x + 8, y, ln, { fontSize: '12px', color: col, wordWrap: { width: r.w - 16 } });
+      this._resultTexts.push(tx);
       y += tx.height + 3;
     });
     const stackedMode = this.layout.c_plan.stacked;
     t.events.slice(0, stackedMode ? 0 : 2).forEach((ev) => {
       if (y > r.y + r.h - 30) return;
       const tx = this._text(r.x + 8, y, `${fmtTime(ev.t)}  ${ev.text}`, { fontSize: '11px', color: C.badText, wordWrap: { width: r.w - 16 } });
+      this._resultTexts.push(tx);
       y += tx.height + 2;
     });
     if (this.layout.c_plan.stacked && t.passed && !eb.proven) {
@@ -888,6 +905,20 @@ export default class EbikeBenchScene extends Phaser.Scene {
         focused: this._controls[this._focusIndex] === c,
       };
     });
+  }
+
+  /** Result lines as CSS-pixel rects, for the 'nothing sits under a button' check. */
+  debugResultRects() {
+    const cam = this.cameras.main;
+    const box = this.game.canvas.getBoundingClientRect();
+    const sx = box.width / this.game.canvas.width;
+    const sy = box.height / this.game.canvas.height;
+    return (this._resultTexts || []).filter((t) => t.active).map((t) => ({
+      text: t.text,
+      x: (t.x - cam.worldView.x) * cam.zoom * sx + box.left,
+      y: (t.y - cam.worldView.y) * cam.zoom * sy + box.top,
+      w: t.width * cam.zoom * sx, h: t.height * cam.zoom * sy,
+    }));
   }
 
   debugState() {

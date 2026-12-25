@@ -1,0 +1,2 @@
+APPROVE — bench is empty of vehicle parts; the clamp, post, and base clearly read as a bike repair stand holding the bike; style and scale match Act 1.
+exit 0

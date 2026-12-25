@@ -174,6 +174,38 @@ async function playFullBuild(page, tag, { touch = false } = {}) {
   expect(st.trial.passed).toBe(true);
   await shot(page, `${tag}-07-ride-passed`);
 
+  // B2: every result line (Time included) is visible and none sits under a Log button.
+  const logs = (await benchControls(page)).filter((c) => c.id.startsWith('log_'));
+  expect(logs.length).toBe(4);
+  const lines = await page.evaluate(() => window.__phaserGame.scene.getScene('EbikeBenchScene').debugResultRects());
+  expect(lines.some((l) => /^Time /.test(l.text))).toBe(true);
+  for (const l of lines) {
+    for (const b of logs) {
+      const bx0 = b.x - b.w / 2, bx1 = b.x + b.w / 2, by0 = b.y - b.h / 2, by1 = b.y + b.h / 2;
+      const overlaps = l.x < bx1 && l.x + l.w > bx0 && l.y < by1 - 1 && l.y + l.h > by0 + 1;
+      expect(overlaps, `result line "${l.text}" overlaps ${b.id}`).toBe(false);
+    }
+  }
+
+  // B1: ride passed -> change one segment to Eco -> close and reopen: the old ride must
+  // not be loggable for the new plan until it is ridden again.
+  await press(page, 'assist_0_eco', touch);
+  expect((await saved(page)).ebike.trial ?? null).toBeNull();
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => (await garage(page)).paused).toBe(false);
+  await openBenchFromGarage(page);
+  await page.keyboard.press('3');
+  await page.waitForTimeout(300);
+  expect((await benchControls(page)).some((c) => c.id.startsWith('log_'))).toBe(false);
+  expect((await benchState(page)).trial).toBeNull();
+  expect((await saved(page)).ebike.proven ?? false).toBe(false);
+  await shot(page, `${tag}-07b-replan-needs-reride`);
+  // Put the plan back and ride again; Log returns.
+  await press(page, 'assist_0_tour', touch);
+  await press(page, 'primary', touch);
+  st = await benchState(page);
+  expect(st.trial.passed).toBe(true);
+
   // Log the wrong segment: nothing completes.
   const wrong = (st.trial.limitingSegment + 1) % 4;
   await press(page, `log_${wrong}`, touch);

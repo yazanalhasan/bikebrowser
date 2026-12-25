@@ -21,6 +21,7 @@ import MaterialLabScene from './scenes/MaterialLabScene.js';
 import ThermalRigScene from './scenes/ThermalRigScene.js';
 import EbikeBenchScene from './scenes/EbikeBenchScene.js';
 import AltiplanoScene from './scenes/AltiplanoScene.js';
+import BatteryPackScene from './scenes/BatteryPackScene.js';
 import StreetBlockScene from './scenes/StreetBlockScene.js';
 import DesertEdgeScene from './scenes/DesertEdgeScene.js';
 import DogParkScene from './scenes/DogParkScene.js';
@@ -80,6 +81,7 @@ export const SCENE_LIST = [
   { key: 'MountainScene', scene: MountainScene },
   { key: 'ExplainerScene', scene: ExplainerScene },
   { key: 'EbikeBenchScene', scene: EbikeBenchScene },
+  { key: 'BatteryPackScene', scene: BatteryPackScene },
   { key: 'CognitiveQuestScene', scene: CognitiveQuestScene },
   // World map + sub-scenes
   { key: 'WorldMapScene', scene: WorldMapScene },

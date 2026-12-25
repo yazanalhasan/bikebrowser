@@ -198,44 +198,21 @@
     "max_px": 192,
     "size": [
       176,
-      124
+      115
     ],
-    "sha256": "cad587f9370c941eaef22c56bfde007d3cc9d1feb12ee19cfc94c5a05a2721f8",
+    "sha256": "ace3a8a3cc2e595647c4f04cf7276381acfbdec3e3bea6361e554c7008007f89",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": "bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack",
-    "origin": "generated",
-    "source": "ComfyUI (local, prompts only)",
-    "seed": 2004,
-    "prompt": "a sturdy wooden e-bike assembly workbench seen from the front, wood grain, on top a blue-grey lithium battery pack, a small silver motor controller box, a yellow multimeter with two probe leads, a coil of red and black cable, a charger with a green light, spanners and pliers and a parts tray of screws, drawers below, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture",
-    "negative_prompt": "text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, ",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "resolution": "1536x1280",
-    "init_image": "Act 1 sprite props/workbench.png enlarged 11x nearest on flat grey with e-bike part collage (bench); init sha256 b83011d5524d694e7dfedb5aa94040c1a373ccd864054a4b68a683caa68dc772",
-    "denoise": 0.6,
-    "mode": "img2img",
-    "workflow": "scripts/art/comfy_backdrop.py workflow() with the empty latent replaced by LoadImage+VAEEncode, via scripts/art/comfy_ebike_i2i.py",
-    "post": "scripts/art/comfy_ebike_i2i.py cut() with EBIKE_NOFIX=1 EBIKE_NOLIFT=1 EBIKE_SMOOTH=2 (1 for the small parts) EBIKE_BOOST=1 (bikes): key flat grey ground, 8x centre sample, largest shape, snap to the 160-colour Act 1 prop + icon palette plus Zuzu purples, majority-colour smoothing, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha; then scripts/art/ebike_spokes.py on the bikes (18 one-pixel Zuzu-purple rays per wheel from the hub to the rim, only over dark or see-through interior pixels; Act 1 has 1499 purple px on its 128 px sprite, the generation only 435 on 192 px) and scripts/art/ebike_gates.py --clean (Act 1 detint_outline / dekey_fringe / peel_key_shadow rules on the outer silhouette)",
-    "raw_sha256": "272e4148cf709ef7def88500bbd8c1a655d17a4b15011a41561aef5d874a8cc1",
-    "raw_file": "ebike_workbench_overlay_i2i_2004_raw.png",
-    "gpu_index": 1,
-    "host": "i9-windows-local",
-    "generation_seconds": 6.1
+    "deviation_from_contract": "round 6b: EMPTY bench (no vehicle parts on the top or shelf): bare planked top, open shelf, drawers kept from round 5, bike-stand clamp under the frame position, one spanner, one multimeter; no pegboard rack",
+    "origin": "authored",
+    "source": "scripts/art/author_ebike_bench.py (Pillow, deterministic, no model)",
+    "seed": null,
+    "prompt": null,
+    "model": null,
+    "loras": null,
+    "workflow": null,
+    "gpu_index": null,
+    "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_complete_side",
