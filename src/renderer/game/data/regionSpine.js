@@ -92,10 +92,16 @@ export const REGION_SPINE = deepFreeze({
       features: ['canyons', 'salt_flats', 'ancient_ruins', 'bridge_roads', 'fairy_chimneys'],
       hazards: ['headwind', 'long_distances', 'dust_storms'],
       materials: ['iron', 'limestone', 'tuff', 'carpet_fiber'],
+      craftOnly: ['limestone', 'tuff', 'carpet_fiber'],
     },
     languages: {
       primary: 'turkish',
-      phrases: { greeting_turkish: 'tr_hello', thanks_turkish: 'tr_thanks' },
+      phrases: {
+        greeting_turkish: 'tr_hello',
+        thanks_turkish: 'tr_thanks',
+        help_turkish: 'tr_help',
+        bike_turkish: 'tr_bike',
+      },
     },
     vehicle: {
       type: 'motorcycle',
@@ -103,6 +109,18 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['fuel_tank', 'knobby_tires', 'windshield', 'tool_roll'],
       unlocks: ['persian'],
     },
+    landmarks: [
+      { id: 'cappadocia', name: 'Cappadocia', role: 'sky_backdrop' },
+      { id: 'pamukkale', name: 'Pamukkale', role: 'rest_stop' },
+      { id: 'gobekli_tepe', name: 'Göbekli Tepe', role: 'ruins_exploration' },
+      { id: 'caravanserai_routes', name: 'Caravanserai Routes', role: 'resupply_and_repair' },
+    ],
+    // Role signs only, no names. A named figure needs a why-note and an opened source (#368 item 6).
+    guides: [
+      { role: 'story_mentor', primary: true, real: false },
+      { role: 'fable_guide', real: false },
+      { role: 'quiet_mentor', real: false },
+    ],
   },
   persian: {
     template: false,

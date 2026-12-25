@@ -209,8 +209,8 @@ export const VOCABULARY = [
   { id: 'tr_wind', regionId: 'anatolia', languageCode: 'tr', script: 'rüzgar', transliteration: 'rüzgar', englishGloss: 'wind', category: 'environment', difficultyTier: 2, pronunciation: 'rooz-gar', frequencyWeight: 0.65 },
   { id: 'tr_tree', regionId: 'anatolia', languageCode: 'tr', script: 'ağaç', transliteration: 'ağaç', englishGloss: 'tree', category: 'plant', difficultyTier: 1, pronunciation: 'ah-ahch', frequencyWeight: 0.8 },
   { id: 'tr_horse', regionId: 'anatolia', languageCode: 'tr', script: 'at', transliteration: 'at', englishGloss: 'horse', category: 'animal', difficultyTier: 1, pronunciation: 'aht', frequencyWeight: 0.7 },
-  { id: 'tr_hello', regionId: 'anatolia', languageCode: 'tr', script: 'merhaba', transliteration: 'merhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mer-ha-ba', frequencyWeight: 1.0 },
-  { id: 'tr_thanks', regionId: 'anatolia', languageCode: 'tr', script: 'teşekkürler', transliteration: 'teşekkürler', englishGloss: 'thank you', category: 'greeting', difficultyTier: 2, pronunciation: 'teh-shek-kur-ler', frequencyWeight: 0.9 },
+  { id: 'tr_hello', regionId: 'anatolia', languageCode: 'tr', script: 'merhaba', transliteration: 'merhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mer-ha-ba', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'tr_thanks', regionId: 'anatolia', languageCode: 'tr', script: 'teşekkürler', transliteration: 'teşekkürler', englishGloss: 'thank you', category: 'greeting', difficultyTier: 2, pronunciation: 'teh-shek-kur-ler', frequencyWeight: 0.9, needsNativeReview: true },
   { id: 'tr_build', regionId: 'anatolia', languageCode: 'tr', script: 'inşa', transliteration: 'inşa', englishGloss: 'build', category: 'action', difficultyTier: 2, pronunciation: 'in-sha', frequencyWeight: 0.6 },
   // Starter pack additions
   { id: 'tr_sun', regionId: 'anatolia', languageCode: 'tr', script: 'güneş', transliteration: 'güneş', englishGloss: 'sun', category: 'environment', difficultyTier: 1, pronunciation: 'goo-nesh', frequencyWeight: 0.8 },
@@ -226,6 +226,9 @@ export const VOCABULARY = [
   { id: 'tr_wool', regionId: 'anatolia', languageCode: 'tr', script: 'yün', transliteration: 'yün', englishGloss: 'wool', category: 'material', difficultyTier: 2, pronunciation: 'yoon', frequencyWeight: 0.5 },
   { id: 'tr_clay', regionId: 'anatolia', languageCode: 'tr', script: 'kil', transliteration: 'kil', englishGloss: 'clay', category: 'material', difficultyTier: 1, pronunciation: 'kil', frequencyWeight: 0.6 },
   { id: 'tr_farm', regionId: 'anatolia', languageCode: 'tr', script: 'çiftlik', transliteration: 'çiftlik', englishGloss: 'farm', category: 'environment', difficultyTier: 2, pronunciation: 'chift-lik', frequencyWeight: 0.5 },
+  // Region spine phrases (board #247, corrections per #239)
+  { id: 'tr_help', regionId: 'anatolia', languageCode: 'tr', script: 'yardım edin', transliteration: 'yardım edin', englishGloss: 'help me (please)', category: 'action', difficultyTier: 1, pronunciation: 'yar-DUM eh-deen', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'tr_bike', regionId: 'anatolia', languageCode: 'tr', script: 'bisiklet', transliteration: 'bisiklet', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'bee-see-KLET', frequencyWeight: 0.8, needsNativeReview: true },
 
   // ════════════════════════════════════════════════════════════════════════════
   // ZAGROS — Kurdish (Kurmanji primary) + Persian (Farsi)
