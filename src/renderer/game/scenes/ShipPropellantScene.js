@@ -28,6 +28,7 @@ import { PROPELLANT, SETTING_RANGE, readPropellant } from '../systems/shipModel.
 import {
   QUEST_RULES, questProgress, recordName, recordPrediction, recordTest, shipInputs,
 } from '../systems/shipProgress.js';
+import { placeBench } from '../systems/shipBenchLayout.js';
 import { SHIP_PROPELLANT_TEXT as T } from '../data/shipText.js';
 
 export const SHIP_PROPELLANT_SCENE_KEY = 'ShipPropellantScene';
@@ -67,8 +68,13 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || null;
     this._setting = data?.setting ?? SETTING_MIN;
     this._launched = data?.launched ?? null;
-    this._message = data?.message ?? '';
+    this._message = data?.message ?? null;
     this._messageColor = data?.messageColor ?? C.cream;
+    if (this._message === null) {
+      // The welcome plays once; coming back gets the short line.
+      this._message = this.registry.get('shipWelcomed_propellant') ? T.repeat : `${T.open} ${T.task}`;
+      this.registry.set('shipWelcomed_propellant', true);
+    }
     this._focusId = null;
     // The focus ring is for the keyboard. Until a key is pressed nothing is
     // ringed, so no answer looks already chosen.
@@ -89,6 +95,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._smallScreen = Math.min(cam.width, cam.height) < 500;
     this._design = loadResponsiveLayout(this, SHIP_PROPELLANT_LAYOUT_KEY);
     this.layout = this._design.objects;
+    this._storyBox = null;
 
     if (this._smallScreen) {
       enforceReadableText(this, overlayCameraFit({
@@ -253,8 +260,9 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._dirty = false;
     this._layer.removeAll(true);
     this._controls = [];
-    const L = this.layout;
     const progress = questProgress(this._gs(), QUEST);
+    this.layout = placeBench(this._design.objects, progress.step);
+    const L = this.layout;
 
     this._box(L.panel.x, L.panel.y, L.panel.w, L.panel.h, C.panel, C.panelEdge);
     this._text(L.title.x, L.title.y, T.title, { fontSize: '22px', fontStyle: 'bold', color: '#ffd27a' });
@@ -271,9 +279,12 @@ export default class ShipPropellantScene extends Phaser.Scene {
       selected: progress.step === 'test', disabled: progress.step === 'predict',
     });
     this._drawChoices(progress);
-    this._text(L.message.x, L.message.y, this._message, {
-      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
+    // Before the guess the message is the story, and it reads first.
+    const at = progress.step === 'predict' ? L.story : L.message;
+    const said = this._text(at.x, at.y, this._message, {
+      fontSize: '14px', color: this._messageColor, wordWrap: { width: at.w },
     });
+    this._storyBox = at === L.story ? { top: said.y, bottom: said.y + said.height } : null;
     this._drawFocus();
   }
 
@@ -474,7 +485,8 @@ export default class ShipPropellantScene extends Phaser.Scene {
     const p = questProgress(this._gs(), QUEST);
     const last = this._lastReading();
     return {
-      ring: this._keyNav ? this._focusId : null, step: p.step, seen: p.seen, setting: this._setting, launched: this._launched,
+      ring: this._keyNav ? this._focusId : null, story: this._storyBox,
+      questionY: this.layout.step.y, choicesY: this.layout.choices.y, step: p.step, seen: p.seen, setting: this._setting, launched: this._launched,
       startPush: last?.startPush ?? null, finalSpeed: last?.finalSpeed ?? null, message: this._message,
     };
   }

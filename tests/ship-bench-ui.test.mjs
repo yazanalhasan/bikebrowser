@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { placeBench } from '../src/renderer/game/systems/shipBenchLayout.js';
+import { SHIP_PROPELLANT_TEXT } from '../src/renderer/game/data/shipText.js';
+
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const SCENES = ['ShipBenchScene', 'ShipPropellantScene']
   .map((name) => [name, read(`src/renderer/game/scenes/${name}.js`)]);
@@ -15,4 +18,25 @@ test('no answer looks chosen: the focus ring waits for a key', () => {
     assert.match(source, /if \(!c \|\| !this\._keyNav\) return;/, name);
     assert.match(source, /this\._keyNav = data\?\.keyNav \?\? false;/, name);
   }
+});
+
+test('the story sits above the question, and everything still fits in the panel', () => {
+  for (const slug of ['propellant', 'oxidizer', 'staging', 'heatshield', 'launchwindow']) {
+    const file = JSON.parse(read(`public/layouts/ship-${slug}.layout.json`));
+    for (const shape of [file, file.portrait, file.landscapeCompact]) {
+      const L = placeBench(shape.objects, 'predict');
+      assert.ok(L.story.y + L.story.h <= L.step.y, `${slug}: story then question`);
+      assert.ok(L.step.y < L.choices.y, `${slug}: question then choices`);
+      const c = L.choices;
+      const rows = c.stacked ? 3 : 1;
+      const bottom = c.y + c.headH + rows * c.btnH + (rows - 1) * c.gap;
+      assert.ok(bottom <= L.panel.y + L.panel.h, `${slug}: choices end at ${bottom}`);
+      assert.equal(placeBench(shape.objects, 'test'), shape.objects);
+    }
+  }
+});
+
+test('the fuel bench has its story too, in the script\'s words', () => {
+  assert.equal(SHIP_PROPELLANT_TEXT.open, 'A real ship on a real pad. Can we launch it now?');
+  assert.equal(SHIP_PROPELLANT_TEXT.task, 'Not yet. Pick how much fuel to load.');
 });

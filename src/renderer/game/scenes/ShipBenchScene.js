@@ -25,6 +25,7 @@ import { SETTING_RANGE, readShip } from '../systems/shipModel.js';
 import {
   QUEST_RULES, questProgress, recordName, recordPrediction, recordTest, shipInputs,
 } from '../systems/shipProgress.js';
+import { placeBench } from '../systems/shipBenchLayout.js';
 
 const FONT = 'sans-serif';
 // Same warm workshop palette as the other benches.
@@ -93,6 +94,7 @@ export default class ShipBenchScene extends Phaser.Scene {
     this._smallScreen = Math.min(cam.width, cam.height) < 500;
     this._design = loadResponsiveLayout(this, this.bench.layoutKey);
     this.layout = this._design.objects;
+    this._storyBox = null;
 
     if (this._smallScreen) {
       enforceReadableText(this, overlayCameraFit({
@@ -267,9 +269,10 @@ export default class ShipBenchScene extends Phaser.Scene {
     this._dirty = false;
     this._layer.removeAll(true);
     this._controls = [];
-    const L = this.layout;
     const { quest, text } = this.bench;
     const progress = questProgress(this._gs(), quest);
+    this.layout = placeBench(this._design.objects, progress.step);
+    const L = this.layout;
 
     this._box(L.panel.x, L.panel.y, L.panel.w, L.panel.h, C.panel, C.panelEdge);
     this._text(L.title.x, L.title.y, text.title, { fontSize: '22px', fontStyle: 'bold', color: '#ffd27a' });
@@ -287,9 +290,12 @@ export default class ShipBenchScene extends Phaser.Scene {
       selected: progress.step === 'test', disabled: progress.step === 'predict',
     });
     this._drawChoices(progress);
-    this._text(L.message.x, L.message.y, this._message, {
-      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
+    // Before the guess the message is the story, and it reads first.
+    const at = progress.step === 'predict' ? L.story : L.message;
+    const said = this._text(at.x, at.y, this._message, {
+      fontSize: '14px', color: this._messageColor, wordWrap: { width: at.w },
     });
+    this._storyBox = at === L.story ? { top: said.y, bottom: said.y + said.height } : null;
     this._drawFocus();
   }
 
@@ -457,7 +463,8 @@ export default class ShipBenchScene extends Phaser.Scene {
   debugState() {
     const p = questProgress(this._gs(), this.bench.quest);
     return {
-      ring: this._keyNav ? this._focusId : null, step: p.step, seen: p.seen, setting: this._setting, tested: this._tested,
+      ring: this._keyNav ? this._focusId : null, story: this._storyBox,
+      questionY: this.layout.step.y, choicesY: this.layout.choices.y, step: p.step, seen: p.seen, setting: this._setting, tested: this._tested,
       reading: this._lastReading(), message: this._message,
     };
   }

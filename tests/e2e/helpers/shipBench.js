@@ -68,6 +68,10 @@ export function playShipBench(test, { quest, sceneKey, guess, settings, wrongNam
         };
 
         await shot('1-guess');
+        const first = await read(page, 'debugState');
+        expect(first.story, 'the story is on screen').not.toBeNull();
+        expect(first.story.bottom, 'story above the question').toBeLessThanOrEqual(first.questionY);
+        expect(first.questionY, 'question above the choices').toBeLessThan(first.choicesY);
         expect((await read(page, 'debugState')).ring, 'no answer looks chosen').toBeNull();
         await press(`guess_${guess}`);
         for (const [i, value] of settings.entries()) {

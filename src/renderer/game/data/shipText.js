@@ -8,6 +8,10 @@
 export const SHIP_PROPELLANT_TEXT = Object.freeze({
   title: 'Rocket bench: fuel',
   close: 'X',
+  // docs/spaceship/DIALOGUE.md, Q1.open, Q1.task and Q1.repeat.
+  open: 'A real ship on a real pad. Can we launch it now?',
+  task: 'Not yet. Pick how much fuel to load.',
+  repeat: 'Fuel first. Then we fly.',
   question: 'You add more fuel. What happens to your ship?',
   testStep: 'Load fuel and launch. Try a little, a good amount, and a lot.',
   nameStep: 'What did your launches show?',

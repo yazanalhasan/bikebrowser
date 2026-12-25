@@ -46,6 +46,10 @@ for (const view of VIEWS) {
       const shot = (n) => page.screenshot({ path: path.join(SHOT_DIR, `${view.name}-${n}.png`) });
 
       await shot('1-guess');
+      const first = await read(page, 'debugState');
+      expect(first.story, 'the story is on screen').not.toBeNull();
+      expect(first.story.bottom, 'story above the question').toBeLessThanOrEqual(first.questionY);
+      expect(first.questionY, 'question above the choices').toBeLessThan(first.choicesY);
       expect((await read(page, 'debugState')).ring, 'no answer looks chosen').toBeNull();
       await press('guess_both_up');
       await press('track_start');
