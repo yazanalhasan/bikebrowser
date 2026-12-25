@@ -173,7 +173,7 @@ export const REPAIR_BUILDS = {
       },
       {
         id: 'brake_cable',
-        title: 'Replace a brake cable',
+        title: 'Replace the brake cable',
         placeholder: 'cable_board',
         tools: ['hex key', 'cable cutter'],
         note: REAL_NOTE,
@@ -205,7 +205,7 @@ export const REPAIR_BUILDS = {
     rigs: rigsFor('motorcycle', 'anatolia', null, [
       {
         id: 'air_filter',
-        title: 'Clean the air filter',
+        title: 'Clean or swap the air filter',
         placeholder: 'box',
         tools: ['screwdriver'],
         note: REAL_NOTE,
@@ -227,7 +227,7 @@ export const REPAIR_BUILDS = {
       },
       {
         id: 'chain_tension',
-        title: 'Adjust the chain tension',
+        title: 'Adjust the chain',
         placeholder: 'chain',
         tools: ['rear stand', 'axle wrench', 'ruler'],
         note: REAL_NOTE,
@@ -284,7 +284,7 @@ export const REPAIR_BUILDS = {
     rigs: rigsFor('car', 'zagros', null, [
       {
         id: 'coolant',
-        title: 'Refill and bleed the cooling system',
+        title: 'Fill and bleed the cooling system',
         placeholder: 'radiator',
         tools: ['coolant', 'small wrench'],
         note: REAL_NOTE,
@@ -412,7 +412,7 @@ export const REPAIR_BUILDS = {
       },
       {
         id: 'hull_patch',
-        title: 'Patch a hull puncture',
+        title: 'Patch a hole in the hull',
         placeholder: 'plank',
         tools: ['sandpaper', 'cloth', 'gloves and epoxy', 'board and clamps', 'bucket'],
         note: REAL_NOTE,
@@ -525,7 +525,7 @@ export const REPAIR_BUILDS = {
     rigs: rigsFor('airplane', 'yunnan', null, [
       {
         id: 'tire_brake',
-        title: 'Replace a tire and check the brake',
+        title: 'Change a tire and check the brake',
         placeholder: 'wheel',
         tools: ['chocks', 'jack', 'valve tool', 'wrench', 'support block', 'torque wrench', 'safety wire'],
         note: REAL_NOTE,
@@ -552,7 +552,7 @@ export const REPAIR_BUILDS = {
       },
       {
         id: 'wing_patch',
-        title: 'Inspect and patch the wing fabric',
+        title: 'Patch the wing fabric',
         placeholder: 'wing',
         tools: ['tape measure', 'sandpaper', 'zigzag scissors', 'glue', 'iron', 'fabric tape', 'paint brush'],
         note: REAL_NOTE,

@@ -100,6 +100,7 @@ function textDoc() {
   const md = fs.readFileSync(new URL('../docs/demo-rigs/TEXT.md', import.meta.url), 'utf8').replace(/\r/g, '');
   return md.split(/^### /m).slice(1).map((sec) => ({
     name: sec.match(/\(`([a-z]+\.[a-z]+)`\)/)[1],
+    title: sec.match(/^\d+\. (.+?) \(`/)[1],
     goal: sec.match(/^\*\*Goal:\*\* (.+)$/m)[1],
     steps: [...sec.matchAll(/^\| \d+ \| (.+?) \| (.+?) \|$/gm)].map((m) => [m[1], m[2]]),
     concept: sec.match(/^\*\*Concept:\*\* (.+)$/m)[1],
@@ -115,6 +116,7 @@ test('every word a child reads is the fact-checked text in TEXT.md', () => {
   ALL.forEach(({ rig }, i) => {
     const want = doc[i];
     assert.deepEqual({
+      title: rig.title,
       goal: rig.goal,
       steps: rig.steps.map((s) => [s.label, s.hint]),
       concept: rig.concept,
@@ -122,6 +124,7 @@ test('every word a child reads is the fact-checked text in TEXT.md', () => {
       cardText: rig.card.text,
       note: rig.note,
     }, {
+      title: want.title,
       goal: want.goal,
       steps: want.steps,
       concept: want.concept,
