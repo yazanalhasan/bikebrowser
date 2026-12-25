@@ -159,17 +159,27 @@ test('the registry is generated, not hand-edited', () => {
   // The review pointed maya_talk at the idle png by hand and nothing
   // caught it. Regenerating must be a no-op: if the committed file
   // differs from what the generator produces, someone edited it.
-  const before = REGISTRY;
+  // Line endings are not an edit: a checkout made before .gitattributes
+  // pinned this file to LF still holds CRLF, and the generator writes LF.
+  const lf = (text) => text.replace(/\r\n/g, '\n');
+  const before = lf(REGISTRY);
   // fileURLToPath, not pathname-with-the-slash-chopped-off. The old
   // line turned file:///C:/dev/... into "C:/dev/..." on Windows and
   // "home/..." on Linux — a relative path that does not exist, so the
   // test failed on the reviewer's box and nowhere else.
   execFileSync('node', ['scripts/generate-act1-art-registry.mjs'],
     { cwd: fileURLToPath(root), stdio: 'pipe' });
-  const after = readText('src/game/assets/act1ArtRegistry.js');
+  const after = lf(readText('src/game/assets/act1ArtRegistry.js'));
   assert.equal(after, before,
     'act1ArtRegistry.js differs from what the generator writes — it was '
     + 'hand-edited, or the manifest changed without regenerating');
+});
+
+test('the registry is checked out with the line endings the generator writes', () => {
+  const attr = execFileSync('git', ['check-attr', 'eol', '--', 'src/game/assets/act1ArtRegistry.js'],
+    { cwd: fileURLToPath(root), encoding: 'utf8' });
+  assert.match(attr, /: eol: lf\s*$/,
+    '.gitattributes must pin act1ArtRegistry.js to eol=lf');
 });
 
 test('each character sheet points at its own file', () => {
