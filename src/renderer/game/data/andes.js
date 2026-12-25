@@ -77,3 +77,18 @@ export const REPAIR = Object.freeze({
     Object.freeze({ id: 'twisted', label: 'twisted together' }),
   ]),
 });
+
+/**
+ * The four e-bike upgrades for the region (#262). Which four is the region
+ * data's list; this says what each one changes. GAME VALUES.
+ */
+export const VEHICLE_BASE_STATS = Object.freeze({
+  gravelComfort: 1, cargoKg: 5, thinAirLossPct: 7, wheelLoadKg: 100,
+});
+
+export const VEHICLE_UPGRADES = Object.freeze({
+  suspension: Object.freeze({ label: 'Suspension fork', effect: 'Softer on loose gravel', stat: 'gravelComfort', value: 3 }),
+  cargo_rack: Object.freeze({ label: 'Cargo rack', effect: 'Carries 15 kg, not 5 kg', stat: 'cargoKg', value: 15 }),
+  altitude_battery: Object.freeze({ label: 'Altitude battery', effect: 'Loses less up in thin air', stat: 'thinAirLossPct', value: 4 }),
+  spoke_reinforcement: Object.freeze({ label: 'Stronger spokes', effect: 'Wheels hold 130 kg', stat: 'wheelLoadKg', value: 130 }),
+});
