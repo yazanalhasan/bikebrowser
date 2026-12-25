@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":419};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,21 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.bench_concept_stamp": Object.freeze({ key: "husbandry.bench_concept_stamp", path: "game/husbandry/bench-ui/bench_concept_stamp.png", anchor: "icon", width: 48, height: 48, slot: "bench_concept_stamp" }),
+  "husbandry.bench_cross": Object.freeze({ key: "husbandry.bench_cross", path: "game/husbandry/bench-ui/bench_cross.png", anchor: "icon", width: 20, height: 20, slot: "bench_cross" }),
+  "husbandry.bench_dot_empty": Object.freeze({ key: "husbandry.bench_dot_empty", path: "game/husbandry/bench-ui/bench_dot_empty.png", anchor: "icon", width: 10, height: 10, slot: "bench_dot_empty" }),
+  "husbandry.bench_dot_full": Object.freeze({ key: "husbandry.bench_dot_full", path: "game/husbandry/bench-ui/bench_dot_full.png", anchor: "icon", width: 10, height: 10, slot: "bench_dot_full" }),
+  "husbandry.bench_gen_marker": Object.freeze({ key: "husbandry.bench_gen_marker", path: "game/husbandry/bench-ui/bench_gen_marker.png", anchor: "icon", width: 14, height: 14, slot: "bench_gen_marker" }),
+  "husbandry.bench_gen_strip": Object.freeze({ key: "husbandry.bench_gen_strip", path: "game/husbandry/bench-ui/bench_gen_strip.png", anchor: "icon", width: 128, height: 28, slot: "bench_gen_strip" }),
+  "husbandry.bench_herd_bar_fill_a": Object.freeze({ key: "husbandry.bench_herd_bar_fill_a", path: "game/husbandry/bench-ui/bench_herd_bar_fill_a.png", anchor: "icon", width: 88, height: 8, slot: "bench_herd_bar_fill_a" }),
+  "husbandry.bench_herd_bar_fill_b": Object.freeze({ key: "husbandry.bench_herd_bar_fill_b", path: "game/husbandry/bench-ui/bench_herd_bar_fill_b.png", anchor: "icon", width: 88, height: 8, slot: "bench_herd_bar_fill_b" }),
+  "husbandry.bench_herd_bar_frame": Object.freeze({ key: "husbandry.bench_herd_bar_frame", path: "game/husbandry/bench-ui/bench_herd_bar_frame.png", anchor: "icon", width: 96, height: 14, slot: "bench_herd_bar_frame" }),
+  "husbandry.bench_predict_card": Object.freeze({ key: "husbandry.bench_predict_card", path: "game/husbandry/bench-ui/bench_predict_card.png", anchor: "icon", width: 80, height: 56, slot: "bench_predict_card" }),
+  "husbandry.bench_slider_knob": Object.freeze({ key: "husbandry.bench_slider_knob", path: "game/husbandry/bench-ui/bench_slider_knob.png", anchor: "icon", width: 18, height: 18, slot: "bench_slider_knob" }),
+  "husbandry.bench_slider_rail": Object.freeze({ key: "husbandry.bench_slider_rail", path: "game/husbandry/bench-ui/bench_slider_rail.png", anchor: "icon", width: 96, height: 14, slot: "bench_slider_rail" }),
+  "husbandry.bench_tick": Object.freeze({ key: "husbandry.bench_tick", path: "game/husbandry/bench-ui/bench_tick.png", anchor: "icon", width: 20, height: 20, slot: "bench_tick" }),
+  "husbandry.bench_trait_bar_fill": Object.freeze({ key: "husbandry.bench_trait_bar_fill", path: "game/husbandry/bench-ui/bench_trait_bar_fill.png", anchor: "icon", width: 88, height: 8, slot: "bench_trait_bar_fill" }),
+  "husbandry.bench_trait_bar_frame": Object.freeze({ key: "husbandry.bench_trait_bar_frame", path: "game/husbandry/bench-ui/bench_trait_bar_frame.png", anchor: "icon", width: 96, height: 14, slot: "bench_trait_bar_frame" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -443,6 +458,21 @@ export const ART = Object.freeze({
   "bat_lead_neg": "battery.bat_lead_neg",
   "bat_lead_pos": "battery.bat_lead_pos",
   "bat_station": "battery.bat_station",
+  "bench_concept_stamp": "husbandry.bench_concept_stamp",
+  "bench_cross": "husbandry.bench_cross",
+  "bench_dot_empty": "husbandry.bench_dot_empty",
+  "bench_dot_full": "husbandry.bench_dot_full",
+  "bench_gen_marker": "husbandry.bench_gen_marker",
+  "bench_gen_strip": "husbandry.bench_gen_strip",
+  "bench_herd_bar_fill_a": "husbandry.bench_herd_bar_fill_a",
+  "bench_herd_bar_fill_b": "husbandry.bench_herd_bar_fill_b",
+  "bench_herd_bar_frame": "husbandry.bench_herd_bar_frame",
+  "bench_predict_card": "husbandry.bench_predict_card",
+  "bench_slider_knob": "husbandry.bench_slider_knob",
+  "bench_slider_rail": "husbandry.bench_slider_rail",
+  "bench_tick": "husbandry.bench_tick",
+  "bench_trait_bar_fill": "husbandry.bench_trait_bar_fill",
+  "bench_trait_bar_frame": "husbandry.bench_trait_bar_frame",
   "bike_pannier": "act1.props.bike_pannier",
   "bleachers": "act1.props.bleachers",
   "bolts": "act1.props.parts_bin",

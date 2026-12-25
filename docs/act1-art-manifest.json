@@ -11231,6 +11231,396 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "bench_trait_bar_frame",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_trait_bar_frame.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        96,
+        14
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "dc8d2a4a73f9025b3f0097505225cedd9b2c705f9c3733ec9c701ba2bf2fc6e5",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_trait_bar_fill",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_trait_bar_fill.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        88,
+        8
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "0280e22ee2739d379c443378338f3935a984984ba8a176e98bc6cfb7fd9ee6d8",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_slider_rail",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_slider_rail.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        96,
+        14
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "e1d8cd4b2a2762b92f75d316ad95519d88b169f12e774f69df4ba657febbcbc7",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_slider_knob",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_slider_knob.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        18,
+        18
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "f3b590ccd85940c849d4d743e5ea3d98d8051c901d4c93bbe7e3375d62314016",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_predict_card",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_predict_card.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        80,
+        56
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "5eff12929c64aaed1804337895a2311d1a8732111c261c94e6eaf3e50dfa4676",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_herd_bar_frame",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_herd_bar_frame.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        96,
+        14
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "dc8d2a4a73f9025b3f0097505225cedd9b2c705f9c3733ec9c701ba2bf2fc6e5",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_herd_bar_fill_a",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_herd_bar_fill_a.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        88,
+        8
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "c4508690e02233e85e758d3b5a156971486c1164a6ed148e0705c878cedc14dd",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_herd_bar_fill_b",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_herd_bar_fill_b.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        88,
+        8
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "4b95650f75e110dabf27a919f8f20ae2dc7878f5c59b5ebddee07cb68db061c3",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_gen_strip",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_gen_strip.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        128,
+        28
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "7b5ea1705e8a2fdab3570466f3bd31bbc5179458fa06b8b973692a70e3c5c1b7",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_gen_marker",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_gen_marker.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        14,
+        14
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "f61b3bdf7e68b48495567572a32a256bc3305b4b0def7c1613a69142b136d535",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_concept_stamp",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_concept_stamp.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "06b07981a162e46bc84584c0bdc53ff81e35f7f11c0b1d62ff7f4a06ec9f1129",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_tick",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_tick.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        20,
+        20
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "3072044ebb3bbec0e728bcbe35cdff625a1fa9f3df370f1b6a1aebf4300510ed",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_cross",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_cross.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        20,
+        20
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "43d5faecd9d79ba9054d83470b975f8323a4b5b8839859a543fdd865d8cfd0ad",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_dot_full",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_dot_full.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        10,
+        10
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "977b7a09b89ec8f361b3781fce518a145aa0c96efb0f857d408775ba5f812779",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
+    },
+    {
+      "slot": "bench_dot_empty",
+      "target_repo_path": "public/game/husbandry/bench-ui/bench_dot_empty.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry breeding bench UI)",
+      "scenes": "husbandry breeding bench",
+      "size": [
+        10,
+        10
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_husbandry_bench_ui.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "fd80942bc15166cd86b9c5a2d3ea82cf37023eaf449e8f224d37eb0c1e3e9b8f",
+      "qa": {
+        "score": 4,
+        "notes": "Bench UI 2026-12-25: reviewed on a contact sheet and in a scratch composite at 3 viewports and 3x beside the biology workbench art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_husbandry_bench_ui.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade, trimmed to the bounding box"
+      }
     }
   ]
 }
