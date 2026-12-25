@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router-dom';
 import Phaser from 'phaser';
 import { attachLayoutEditor, createGameConfig } from './config.js';
 import { loadGame, saveGame, resetGame, hasSave } from './systems/saveSystem.js';
+import { attachOffCanvasRelease } from './systems/offCanvasRelease.js';
 import { getQuestSummary, getInventoryDisplay, getJournalEntries } from './ui/gameHud.js';
 import { TOAST_LIFE_MS } from './ui/toastStyle.js';
 import GameToast from './GameToast.jsx';
@@ -596,6 +597,7 @@ export default function GameContainer() {
     const config = createGameConfig(el, width, height, startScene);
     const game = new Phaser.Game(config);
     gameRef.current = game;
+    const detachOffCanvasRelease = attachOffCanvasRelease(game);
 
     // Console buffer for gameplay reports. It stays local to the browser
     // and only exports when the player copies a diagnostic report.
@@ -907,6 +909,7 @@ export default function GameContainer() {
     // Cleanup on unmount
     return () => {
       resizeObserver.disconnect();
+      detachOffCanvasRelease();
       game.destroy(true);
       gameRef.current = null;
       if (E2E_HANDLE_ENABLED && window.__phaserGame === game) {
