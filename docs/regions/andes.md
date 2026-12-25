@@ -13,7 +13,7 @@ Base: `feat/act2-region-slice1` (the Altiplano cooperative slice, `docs/act2-alt
 2. **Real, well-characterised pharmacology is taught with real numbers** as printed in drug references: compounds, mechanisms, targets, half-life, protein binding, therapeutic index, accumulation, and the real history of how a plant became a drug (salicin to aspirin, cinchona to quinine). Every number shown must carry a source from section 9 or be labelled a game value.
 3. **The one exclusion:** no step-by-step home foraging, extraction or dosing protocol for a toxic or psychoactive plant that a child could follow with a real plant, and no medical advice for a real person. The same science is taught in the lab simulation (relative units, simulated samples). A "talk to a doctor or pharmacist" line sits on every pharmacology screen.
 4. Observation before collecting. No tasting wild plants. No sacred or restricted knowledge. Credit the knowledge holders.
-5. Owner culture ruling (board #111): no Zionist/Israeli propaganda, nothing anti-Palestinian or anti-Muslim, no stereotypes.
+5. Owner culture ruling (board #111): no Zionist/Israeli propaganda, nothing anti-Palestinian or anti-Muslim, no stereotypes. <!-- content-lint:ok -->
 6. Quechua never gates the main path.
 
 These rules are newer than cards #183-#198, which say "no real-world dosing or preparation recipes ... unitless values". Rules 1-3 come from the owner's updates of 2026-12-25 as relayed by the lead session; the last update replaced an earlier "fictional compounds only" limit. See task A0. Card #189 ("unitless values only") needs rewording.
