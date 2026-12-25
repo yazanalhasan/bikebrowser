@@ -28,7 +28,7 @@ test('validateRegion names a dropped field', () => {
 });
 
 test('phrases are ids of languages.js rows for that region\'s languages', () => {
-  const codes = { quechua: 'qu', spanish: 'es', turkish: 'tr', kurdish: 'ku', arabic: 'ar', swahili: 'sw', mandarin: 'zh' };
+  const codes = { quechua: 'qu', spanish: 'es', turkish: 'tr', kurdish: 'ku', persian: 'fa', arabic: 'ar', swahili: 'sw', mandarin: 'zh' };
   for (const id of REGION_ORDER) {
     const { languages } = getRegion(id);
     for (const [key, vocabId] of Object.entries(languages.phrases)) {
