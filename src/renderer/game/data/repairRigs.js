@@ -413,7 +413,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'hull_patch',
         title: 'Patch a hole in the hull',
-        placeholder: 'plank',
+        placeholder: 'hull_patch',
         tools: ['sandpaper', 'cloth', 'gloves and epoxy', 'board and clamps', 'bucket'],
         note: REAL_NOTE,
         goal: 'Close a hole so the boat stays dry.',

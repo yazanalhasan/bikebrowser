@@ -322,6 +322,11 @@ export default class RepairRigScene extends Phaser.Scene {
         for (let i = 1; i < 7; i += 1) line(-0.7 + i * 0.2, -0.4, -0.7 + i * 0.2, 0.4);
         ring(-0.85, -0.55, 0.07); ring(0.85, 0.55, 0.07);
         break;
+      case 'hull_patch':
+        // the curved hull, the hole, and the patch going over it
+        line(-1.1, -0.4, -0.7, 0.6); line(-0.7, 0.6, 0.7, 0.6); line(0.7, 0.6, 1.1, -0.4); line(-1.1, -0.4, 1.1, -0.4);
+        ring(-0.3, 0.1, 0.18); box(0.15, -0.15, 0.5, 0.5);
+        break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
     }

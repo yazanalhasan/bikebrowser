@@ -71,6 +71,7 @@ const SCENES = {
       fromEbikeStand: { x: 660, y: 370 },
       fromCarStand: { x: 540, y: 370 },
       fromMotorcycleStand: { x: 540, y: 440 },
+      fromDhowStand: { x: 270, y: 440 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
@@ -192,6 +193,24 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromMotorcycleStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  DhowDemoScene: {
+    key: 'DhowDemoScene',
+    layer: 'local',
+    name: 'Coastal Boatyard',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the dhow.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromDhowStand' },
     },
     unlockReq: null,
     region: 'home',

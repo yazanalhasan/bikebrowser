@@ -345,6 +345,9 @@
     "motorcycle_stand_glyph": { "x": 540, "y": 470, "_note": "Opens the Steppe Workshop (motorcycle rigs)." },
     "motorcycle_stand_label": { "x": 540, "y": 505 },
     "interact_motorcycle_stand": { "x": 540, "y": 480 },
+    "dhow_stand_glyph": { "x": 270, "y": 470, "_note": "Opens the Coastal Boatyard (dhow rigs)." },
+    "dhow_stand_label": { "x": 270, "y": 505 },
+    "interact_dhow_stand": { "x": 270, "y": 480 },
     "scene_title": {
       "x": 400,
       "y": 70,
