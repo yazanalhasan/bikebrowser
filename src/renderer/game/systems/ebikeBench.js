@@ -748,7 +748,8 @@ export function completeProvingRun(gameState, markedSegment, now = Date.now()) {
   if (!trial.passed) {
     return { ok: false, reason: 'trial_not_passed', state: gameState, newlyCompleted: [], trial };
   }
-  if (!Number.isInteger(markedSegment) || markedSegment !== trial.limitingSegment) {
+  // Any segment that shows the hottest reading counts: two that read the same are both right.
+  if (!Number.isInteger(markedSegment) || trial.segments[markedSegment]?.peakControllerC !== trial.peaks.controllerC) {
     return { ok: false, reason: 'wrong_segment', state: gameState, newlyCompleted: [], trial };
   }
   if (cur.proven) {
