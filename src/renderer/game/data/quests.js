@@ -84,6 +84,7 @@ const QUESTS = {
         type: 'complete',
         text:
           'The tire is fixed! Mrs. Ramirez is so happy.\n\n' +
+          'You pulled out the nail, checked inside the tire, put the tube and tire back on the rim and pumped it up.\n\n' +
           '"Thank you so much, Zuzu! You\'re a real bike mechanic! ' +
           'Here, take this pump — every mechanic needs one."\n\n' +
           'You earned: Basic Pump!',

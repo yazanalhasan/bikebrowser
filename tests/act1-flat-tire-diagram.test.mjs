@@ -60,3 +60,12 @@ test('the puncture callout leaves the nail head in view', () => {
   // The callout box is drawn 18 wider than its text width.
   assert.ok(o.label_hole.x - (o.label_hole.w + 18) / 2 > headRight);
 });
+
+test('the finished repair pulls the nail, refits the tire and inflates it', () => {
+  for (const path of ['quests.js', 'npcDialogueTemplates.js']) {
+    const src = readFileSync(new URL(`../src/renderer/game/data/${path}`, import.meta.url), 'utf8');
+    const done = src.match(/The tire is fixed! Mrs\. Ramirez is (so happy|impressed)\./g).length;
+    const refit = src.match(/pulled out the nail[^'"]*back on the rim and pumped it up/g)?.length;
+    assert.equal(refit, done, `${path}: every ending says how the wheel went back together`);
+  }
+});

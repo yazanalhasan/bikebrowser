@@ -203,25 +203,25 @@ const TEMPLATES = {
     complete: {
       starter: {
         spokenLine: "You fixed it! Thank you Zuzu! Here, take this pump!",
-        captionLine: "The tire is fixed! Mrs. Ramirez is so happy.\n\n\"Thank you Zuzu! You're a real bike mechanic! Here, take this pump!\"\n\nYou earned: Basic Pump!",
+        captionLine: "The tire is fixed! Mrs. Ramirez is so happy.\n\nYou pulled out the nail, checked inside the tire, put the tube and tire back on the rim and pumped it up.\n\n\"Thank you Zuzu! You're a real bike mechanic! Here, take this pump!\"\n\nYou earned: Basic Pump!",
         hintLine: null,
         encouragementLine: "You're amazing!",
       },
       guided: {
         spokenLine: "The tire is fixed! Thank you so much, Zuzu! You're a real bike mechanic! Here, take this pump — every mechanic needs one.",
-        captionLine: "The tire is fixed! Mrs. Ramirez is so happy.\n\n\"Thank you so much, Zuzu! You're a real bike mechanic! Here, take this pump — every mechanic needs one.\"\n\nYou earned: Basic Pump!",
+        captionLine: "The tire is fixed! Mrs. Ramirez is so happy.\n\nYou pulled out the nail, checked inside the tire, put the tube and tire back on the rim and pumped it up.\n\n\"Thank you so much, Zuzu! You're a real bike mechanic! Here, take this pump — every mechanic needs one.\"\n\nYou earned: Basic Pump!",
         hintLine: null,
         encouragementLine: "You did an amazing job!",
       },
       builder: {
         spokenLine: "Perfect repair! The tire holds air and the wheel spins true. Thank you Zuzu — you really understand how tires work. Take this pump, you've earned it!",
-        captionLine: "The tire is fixed! Mrs. Ramirez is so happy.\n\n\"Perfect repair! The tire holds air and the wheel spins true. You really understand how tires work. Take this pump — you've earned it!\"\n\nYou earned: Basic Pump!",
+        captionLine: "The tire is fixed! Mrs. Ramirez is so happy.\n\nYou pulled out the nail, checked inside the tire, put the tube and tire back on the rim and pumped it up.\n\n\"Perfect repair! The tire holds air and the wheel spins true. You really understand how tires work. Take this pump — you've earned it!\"\n\nYou earned: Basic Pump!",
         hintLine: null,
         encouragementLine: "You're becoming a real mechanic!",
       },
       advanced: {
         spokenLine: "Excellent work! The patch is holding, the tire is properly seated on the rim, and the pressure is right. You diagnosed the problem and executed a proper repair. Here's a pump — essential equipment for any mechanic.",
-        captionLine: "The tire is fixed! Mrs. Ramirez is impressed.\n\n\"Excellent work! The patch is holding, the tire is seated properly, and the pressure is spot-on. You diagnosed the problem and executed a professional repair. Here's a pump — essential equipment.\"\n\nYou earned: Basic Pump!",
+        captionLine: "The tire is fixed! Mrs. Ramirez is impressed.\n\nYou pulled out the nail, checked inside the tire, put the tube and tire back on the rim and pumped it up.\n\n\"Excellent work! The patch is holding, the tire is seated properly, and the pressure is spot-on. You diagnosed the problem and executed a professional repair. Here's a pump — essential equipment.\"\n\nYou earned: Basic Pump!",
         hintLine: null,
         encouragementLine: "Outstanding work from start to finish!",
       },
