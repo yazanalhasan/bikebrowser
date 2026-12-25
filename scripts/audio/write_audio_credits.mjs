@@ -72,6 +72,21 @@ for (const r of bridge) {
   }
 }
 
+// Act 2 Altiplano loop: the rows below are the ones the region slice wrote by hand.
+rows.push(["music/altiplano_loop.mp3", "original, made with Python (`scripts/audio/build_altiplano_loop.py`: a Karplus-Strong plucked string, a sine-and-noise flute, a soft drum and a bass written sample by sample with NumPy and SciPy; no recording, no model, no voice) and encoded with FFmpeg", "CC0 1.0 (made for this game)", "`scripts/audio/build_altiplano_loop.py`"]);
+rows.push(["music/altiplano_loop.ogg", "original, made with Python (`scripts/audio/build_altiplano_loop.py`: same render as the mp3) and encoded with FFmpeg", "CC0 1.0 (made for this game)", "`scripts/audio/build_altiplano_loop.py`"]);
+
+// Act 2 workshop effects (card #45), from scripts/audio/act2_sfx_report.json.
+const act2ReportPath = join(root, 'scripts', 'audio', 'act2_sfx_report.json');
+const act2 = existsSync(act2ReportPath) ? JSON.parse(readFileSync(act2ReportPath, 'utf8')) : [];
+for (const r of act2) {
+  for (const ext of ['.ogg', '.mp3']) {
+    rows.push([`${r.file}${ext}`,
+      'original, made with Python, NumPy and SciPy (`scripts/audio/build_act2_sfx.py`: synthesised sample by sample; nothing sampled, no model, no voice)',
+      'CC0 1.0 (made for this game)', '`scripts/audio/build_act2_sfx.py`']);
+  }
+}
+
 rows.push(['music/desert_discovery.ogg',
   'an empty placeholder (0 bytes), kept because this pull request may not delete music. It is not audio and no scene plays it; the key is played by the built-in synthesizer.',
   'n/a', 'n/a']);
@@ -133,6 +148,20 @@ if (postAt >= 0) {
   post = '\n' + previous.slice(postAt + 1, bridgeAt >= 0 ? bridgeAt : undefined).replace(/\s+$/, '') + '\n';
 }
 
+// The Altiplano note was written by hand by the region slice: keep it.
+const altiAt = previous.indexOf('## Altiplano region loop');
+const altiEnd = previous.indexOf('## Act 2 workshop effects');
+const alti = altiAt >= 0 ? '\n' + previous.slice(altiAt, altiEnd > altiAt ? altiEnd : undefined).replace(/\s+$/, '') + '\n' : '';
+const act2Section = act2.length ? `
+## Act 2 workshop effects (card #45)
+
+Made on the CPU by \`scripts/audio/build_act2_sfx.py\`; levels measured on the shipped files. Licence: CC0 1.0.
+
+| File | Length | LUFS (.ogg / .mp3) | True peak (dBTP) | What it is |
+|---|---|---|---|---|
+${act2.map((r) => `| \`${r.file}\` | ${r.seconds.toFixed(2)} s | ${r.lufs.toFixed(1)} / ${r.mp3_lufs.toFixed(1)} | ${r.true_peak_dbtp.toFixed(1)} | ${r.what} |`).join('\n')}
+` : '';
+
 const out = `# Audio credits
 
 Every audio file in the game, where it came from, and its licence. A file that is not in this list must not ship; \`tests/audio-files-present.test.mjs\` fails if a file here is missing or a file on disk is not here.
@@ -159,7 +188,7 @@ Measured on the shipped \`.ogg\` (true peak is the higher of the \`.ogg\` and th
 ${levels.join('\n')}
 
 The music and the five older original files were not re-levelled: this pass makes no music changes.
-${post}${bridge.length ? BRIDGE_SECTION(bridge) : ''}`;
+${post}${bridge.length ? BRIDGE_SECTION(bridge) : ''}${alti}${act2Section}`;
 
 writeFileSync(join(audio, 'AUDIO_CREDITS.md'), out);
 console.log(`AUDIO_CREDITS.md: ${rows.length} files`);

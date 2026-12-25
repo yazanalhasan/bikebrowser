@@ -318,7 +318,7 @@ function runPlan(state, { plan, useSleeve, prediction }) {
       { label: 'Plan it again', action: { t: 'plan_predict' } },
       closeChoice('Leave the board'),
     ]),
-    effects: [{ type: 'sfx', key: ride.passed && res.predictionRight ? 'ui_success' : 'ui_error' }],
+    effects: [{ type: 'sfx', key: 'ebike_motor_whirr' }, { type: 'sfx', key: ride.passed && res.predictionRight ? 'ui_success' : 'ui_error' }],
   };
 }
 

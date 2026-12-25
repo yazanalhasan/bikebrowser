@@ -210,6 +210,7 @@ export default class AltiplanoScene extends BaseSubScene {
     for (const fx of result.effects || []) {
       if (fx.type === 'sfx') audioMgr?.playSfx?.(fx.key);
     }
+    if (!isSituationDone(before, 'gate_arrive') && isSituationDone(result.state, 'gate_arrive')) audioMgr?.playSfx?.('door_interact');
     this.registry.set('dialogEvent', result.dialog || null);
     this._refreshWorld();
     return undefined;

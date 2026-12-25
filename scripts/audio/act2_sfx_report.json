@@ -1,0 +1,24 @@
+[
+ {
+  "file": "sfx/bike/ebike_motor_whirr",
+  "kind": "sfx",
+  "seconds": 1.3,
+  "lufs": -13.95,
+  "mp3_lufs": -14.45,
+  "true_peak_dbtp": -4.4,
+  "ogg_bytes": 10131,
+  "mp3_bytes": 16345,
+  "what": "hub motor spinning up and easing off (bench test and rides)"
+ },
+ {
+  "file": "sfx/world/battery_lead_clip",
+  "kind": "sfx",
+  "seconds": 0.18,
+  "lufs": -16.93,
+  "mp3_lufs": -17.48,
+  "true_peak_dbtp": -1.6,
+  "ogg_bytes": 4810,
+  "mp3_bytes": 2866,
+  "what": "a lead clipping onto a cell terminal in the battery workshop"
+ }
+]

@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 import { ALL_ASSETS, ASSET_MAP, SCENE_MUSIC, SCENE_MUSIC_ALT, SCENE_AMBIENT } from '../src/renderer/game/audio/audioManifest.js';
 import { getDefaultAudioSettings } from '../src/renderer/game/audio/audioSettings.js';
+import { formatsFor } from '../src/renderer/game/audio/AudioManager.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const audioDir = join(root, 'public', 'game', 'audio');
@@ -77,6 +78,16 @@ test('the first format the loader asks for is always there, so no request fails'
     }
   }
   assert.deepEqual(wouldFail, []);
+});
+
+test('every format the loader may fall back to is on disk (an .ogg-only track must say so)', () => {
+  // The loader stops at the first format that decodes, so a browser that cannot
+  // decode .ogg goes on to ask for .mp3. Both must exist unless the entry says
+  // it ships in one format only.
+  const missing = ALL_ASSETS.flatMap((asset) => formatsFor(asset)
+    .filter((ext) => !existsSync(fileFor(asset, ext)))
+    .map((ext) => `${asset.key}: ${asset.path}${ext}`));
+  assert.deepEqual(missing, []);
 });
 
 test('effects, ambient loops and stingers ship as .ogg with an .mp3 fallback', () => {

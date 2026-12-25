@@ -29,6 +29,7 @@ import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../u
 import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
 import { saveGame } from '../systems/saveSystem.js';
+import { cue, preloadCues, newFault } from '../systems/act2Cues.js';
 import { batteryArtKey, lampSlotFor } from '../data/batteryArt.js';
 import { ebikeArtKey } from '../data/ebikeArt.js';
 import {
@@ -91,6 +92,8 @@ export function startBatteryWorkshop(scene, { stage } = {}) {
   scene.registry.set('dialogEvent', null);
   scene.scene.pause(returnSceneKey);
   scene.scene.launch(BATTERY_PACK_SCENE_KEY, { returnSceneKey, stage });
+  preloadCues(scene);
+  cue(scene, 'open');
   return true;
 }
 
@@ -193,6 +196,7 @@ export default class BatteryPackScene extends Phaser.Scene {
   _say(text, tone = 'info') { this._message = text; this._tone = tone; this._dirty = true; }
 
   _close() {
+    cue(this, 'close');
     this.scene.stop(BATTERY_PACK_SCENE_KEY);
     if (this._returnSceneKey) this.scene.resume(this._returnSceneKey);
   }
@@ -213,10 +217,12 @@ export default class BatteryPackScene extends Phaser.Scene {
   _setStage(i) {
     if (i < 0 || i >= STAGES.length) return;
     if (i >= unlockedStageCount(this._gs())) {
+      cue(this, 'fail');
       this._say(`Next lesson: log the ${STAGES[i - 1].tab} stage first and this one opens.`, 'warn');
       return;
     }
     if (i === this._stageIdx && this._view === 'stage') return;
+    cue(this, 'tap');
     this._view = 'stage';
     this._stageIdx = i;
     this._sel = null;
@@ -332,6 +338,7 @@ export default class BatteryPackScene extends Phaser.Scene {
     } else {
       const board = this._board();
       this._analysis = analyzePack({ units: stageUnits(st), links: board.links });
+      this._faults = newFault(this, this._faults, this._analysis);
       this._drawBoard(st, board, true);
       this._drawWhy(st, bs);
       this._drawMeters(this._analysis, st);
@@ -458,7 +465,8 @@ export default class BatteryPackScene extends Phaser.Scene {
   _lockPrediction() {
     if (!this._predictionComplete()) { this._say('Pick an answer for each question first.', 'warn'); return; }
     const r = lockPrediction(this._gs(), this._stage.id, this._pred);
-    if (!r.ok) { this._say('That stage is not open yet.', 'warn'); return; }
+    if (!r.ok) { cue(this, 'fail'); this._say('That stage is not open yet.', 'warn'); return; }
+    cue(this, 'tap');
     this._pred = {};
     this._message = '';
     this._commit(r.state);
@@ -846,13 +854,14 @@ export default class BatteryPackScene extends Phaser.Scene {
 
   _tapTerminal(name) {
     const board = this._board();
-    if (this._sel == null) { this._sel = name; this._dirty = true; return; }
+    if (this._sel == null) { cue(this, 'tap'); this._sel = name; this._dirty = true; return; }
     if (this._sel === name) { this._sel = null; this._dirty = true; return; }
     const a = this._sel;
     this._sel = null;
     const i = board.links.findIndex(([x, y]) => (x === a && y === name) || (x === name && y === a));
-    if (i >= 0) board.links.splice(i, 1);
+    if (i >= 0) { board.links.splice(i, 1); cue(this, 'tap'); }
     else {
+      cue(this, 'leadClip');
       board.links.push([a, name]);
       this._startConnectAnim(board.links.length - 1);
     }
@@ -876,6 +885,7 @@ export default class BatteryPackScene extends Phaser.Scene {
   _flip(unitId) {
     const board = this._board();
     board.flipped[unitId] = !board.flipped[unitId];
+    cue(this, 'partFit');
     this._sel = null;
     this._justDone = null;
     this._dirty = true;
@@ -883,7 +893,7 @@ export default class BatteryPackScene extends Phaser.Scene {
 
   _undo() {
     const board = this._board();
-    if (board.links.length) board.links.pop();
+    if (board.links.length) { board.links.pop(); cue(this, 'tap'); }
     this._sel = null;
     this._justDone = null;
     this._dirty = true;
@@ -891,6 +901,7 @@ export default class BatteryPackScene extends Phaser.Scene {
 
   _clear() {
     const board = this._board();
+    if (board.links.length) cue(this, 'tap');
     board.links = [];
     this._sel = null;
     this._justDone = null;
@@ -1222,9 +1233,11 @@ export default class BatteryPackScene extends Phaser.Scene {
     const r = completeStage(this._gs(), st.id, board.links);
     if (!r.ok) {
       const why = r.reason === 'predict_first' ? 'Make a prediction first.' : 'That is not the goal yet. Check the meters.';
+      cue(this, 'fail');
       this._say(why, 'warn');
       return;
     }
+    cue(this, r.newlyCompleted?.length ? 'proven' : 'pass');
     const milestone = r.newlyCompleted?.length ? ' Milestone: Pack Builder.' : '';
     const extra = st.id === 'bike' ? `Open the e-bike bench and choose "My pack". ${SAFETY_NOTE}` : (st.id === 'parallel' ? 'Now try the Compare tab: the same cells, wired both ways.' : '');
     this._justDone = { stageId: st.id, feedback: `${r.feedback}${milestone}`, extra };
