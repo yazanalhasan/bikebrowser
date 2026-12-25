@@ -53,3 +53,12 @@ test('preview only: not registered in the game, and it never saves', () => {
   assert.doesNotMatch(read('src/renderer/game/config.js'), /MotoSteering/);
   assert.doesNotMatch(scene, /saveSystem|saveGame\(|localStorage/);
 });
+
+test('the three setup lines from the script come first', () => {
+  assert.deepEqual([...MOTO_STEERING_TEXT.intro], [
+    'Zuzu: This bike wobbles on the long road.',
+    'Zuzu: And it has to make the tight bends too.',
+    'Jamilla: Look at the fork. It can lean back more or less.',
+  ]);
+  assert.match(scene, /data\?\.message \?\? T\.intro/);
+});

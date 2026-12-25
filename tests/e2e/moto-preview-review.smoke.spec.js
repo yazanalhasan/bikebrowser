@@ -31,6 +31,7 @@ for (const view of VIEWS) {
 }
 
 const STORY = [
+  ['steering', 'MotoSteeringScene'],
   ['clutch', 'MotoClutchScene'],
   ['balancer', 'MotoBalancerScene'],
   ['swingarm', 'MotoChainScene'],

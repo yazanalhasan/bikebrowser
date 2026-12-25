@@ -82,6 +82,13 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
 export const MOTO_STEERING_TEXT = Object.freeze({
   title: 'Steering bench',
   close: 'X',
+  next: 'Next',
+  // DIALOGUE.md section 3, moto.steer.need1 to need3.
+  intro: [
+    'Zuzu: This bike wobbles on the long road.',
+    'Zuzu: And it has to make the tight bends too.',
+    'Jamilla: Look at the fork. It can lean back more or less.',
+  ],
   guessHeading: 'First, guess',
   testStep: 'Move the fork. Test ride it steep and laid back.',
   nameHeading: 'What did your rides show?',

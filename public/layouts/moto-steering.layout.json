@@ -18,7 +18,8 @@
     "slider": { "x": 36, "y": 398, "w": 440, "h": 62, "buttonW": 48, "buttonH": 44, "trackPad": 16, "knobR": 14 },
     "test": { "x": 490, "y": 398, "w": 274, "h": 44 },
     "choices": { "x": 36, "y": 470, "w": 728, "headH": 22, "btnH": 52, "gap": 8, "stacked": false },
-    "message": { "x": 36, "y": 70, "w": 728 }
+    "message": { "x": 36, "y": 70, "w": 626 },
+    "next": { "x": 674, "y": 66, "w": 90, "h": 42 }
   },
   "portrait": {
     "designWidth": 400,
@@ -37,7 +38,8 @@
       "slider": { "x": 14, "y": 532, "w": 372, "h": 66, "buttonW": 48, "buttonH": 48, "trackPad": 16, "knobR": 15 },
       "test": { "x": 14, "y": 606, "w": 372, "h": 48 },
       "choices": { "x": 14, "y": 662, "w": 372, "headH": 22, "btnH": 46, "gap": 6, "stacked": true },
-      "message": { "x": 20, "y": 78, "w": 360 }
+      "message": { "x": 20, "y": 78, "w": 278 },
+      "next": { "x": 306, "y": 76, "w": 80, "h": 46 }
     }
   },
   "landscapeCompact": {
@@ -57,7 +59,8 @@
       "slider": { "x": 22, "y": 244, "w": 440, "h": 56, "buttonW": 48, "buttonH": 42, "trackPad": 16, "knobR": 13 },
       "test": { "x": 474, "y": 244, "w": 304, "h": 44 },
       "choices": { "x": 22, "y": 302, "w": 756, "headH": 18, "btnH": 40, "gap": 8, "stacked": false },
-      "message": { "x": 22, "y": 38, "w": 710 }
+      "message": { "x": 22, "y": 38, "w": 618 },
+      "next": { "x": 650, "y": 36, "w": 90, "h": 40 }
     }
   }
 }

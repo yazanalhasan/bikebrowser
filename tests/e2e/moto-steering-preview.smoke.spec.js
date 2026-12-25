@@ -42,6 +42,7 @@ for (const view of VIEWS) {
       };
       const shot = (n) => page.screenshot({ path: path.join(SHOT_DIR, `${view.name}-${n}.png`) });
 
+      for (let i = 0; i < 2; i += 1) await press('next');
       await shot('1-guess');
       await press('guess_turns_quicker');
       await press('track_start');
@@ -68,6 +69,8 @@ test('keyboard alone finishes the bench', async ({ page }) => {
   await page.waitForFunction(() => window.__motoPreview?.scene.getScene('MotoSteeringScene')?.debugControls().length > 2);
   const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(100); };
   await key('Enter'); // shows the ring
+  for (let i = 0; i < 2; i += 1) await key('Enter'); // reads the setup lines
+  await key('Enter'); // shows the ring again
   await key('Enter'); // the first guess has the focus
   for (let i = 0; i < 10; i += 1) await key('ArrowLeft');
   await key('Enter'); // test ride

@@ -68,8 +68,9 @@ export default class MotoSteeringScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || null;
     this._setting = data?.setting ?? Math.round((SETTING_MIN + SETTING_MAX) / 2);
     this._ridden = data?.ridden ?? null;
-    this._message = data?.message ?? '';
+    this._message = data?.message ?? T.intro.join('\n');
     this._messageColor = data?.messageColor ?? C.cream;
+    this._at = data?.at ?? 0;
     this._focusId = null;
     // The focus ring is for a keyboard; on touch it would look like a picked answer.
     this._keys = data?.keys ?? false;
@@ -142,7 +143,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
     if (portrait !== Boolean(this._design.portrait) || compact !== Boolean(this._design.compact)) {
       this.scene.restart({
         returnSceneKey: this._returnSceneKey, setting: this._setting, ridden: this._ridden,
-        message: this._message, messageColor: this._messageColor, keys: this._keys,
+        message: this._message, messageColor: this._messageColor, keys: this._keys, at: this._at,
       });
       return;
     }
@@ -159,6 +160,21 @@ export default class MotoSteeringScene extends Phaser.Scene {
   _say(text, color = C.cream) {
     this._message = text;
     this._messageColor = color;
+    this._at = 0;
+    this._dirty = true;
+  }
+
+  // The story is read one line at a time, and the choices wait for the last.
+
+  _lines() { return this._message.split('\n').filter(Boolean); }
+
+  _unread() { return this._at < this._lines().length - 1; }
+
+  _next() {
+    if (!this._unread()) return;
+    this._at += 1;
+    // A keyboard reader pressing Next again and again must not land on an answer.
+    if (!this._unread()) this._keys = false;
     this._dirty = true;
   }
 
@@ -261,9 +277,13 @@ export default class MotoSteeringScene extends Phaser.Scene {
     });
     this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, T.close, () => this._close());
 
-    this._text(L.message.x, L.message.y, this._message, {
+    // Story first, then the question, then the choices.
+    this._text(L.message.x, L.message.y, this._lines()[this._at] ?? '', {
       fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
     });
+    if (this._unread()) {
+      this._button('next', L.next.x, L.next.y, L.next.w, L.next.h, T.next, () => this._next(), { selected: true });
+    }
     const words = MOTORCYCLE_SYSTEM_TEXT[SYSTEM];
     const step = { predict: words.question, test: T.testStep, name: T.nameStep, done: T.doneStep }[progress.step];
     this._text(L.step.x, L.step.y, step, { fontSize: '15px', fontStyle: 'bold', wordWrap: { width: L.step.w } });
@@ -295,7 +315,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
       }).setOrigin(0.5);
       return;
     }
-    if (!entries.length) return;
+    if (!entries.length || this._unread()) return;
     this._text(c.x, c.y, heading, { fontSize: '12px', color: C.dimText });
     const n = entries.length;
     const bw = c.stacked ? c.w : (c.w - c.gap * (n - 1)) / n;
@@ -404,7 +424,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
     const live = this._controls.filter((c) => !c.disabled && c.id !== 'close');
     let c = this._controls.find((k) => k.id === this._focusId && !k.disabled);
     if (!c) {
-      c = live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
+      c = live.find((k) => k.id === 'next') || live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
       this._focusId = c?.id || null;
     }
     if (!c || !this._keys) return;
@@ -474,9 +494,34 @@ export default class MotoSteeringScene extends Phaser.Scene {
     ];
   }
 
+  /** Sentences that collide with each other or leave the panel. */
+  debugTextProblems() {
+    const p = this.layout.panel;
+    const texts = this._layer.list
+      .filter((o) => o.type === 'Text' && o.text)
+      .map((o) => ({ text: o.text.slice(0, 40), b: o.getBounds() }));
+    const problems = texts
+      .filter(({ b }) => b.x < p.x || b.y < p.y || b.right > p.x + p.w || b.bottom > p.y + p.h)
+      .map(({ text }) => `outside the panel: ${text}`);
+    texts.forEach((a, i) => texts.slice(i + 1).forEach((c) => {
+      const w = Math.min(a.b.right, c.b.right) - Math.max(a.b.x, c.b.x);
+      const h = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.y, c.b.y);
+      if (w > 1 && h > 1) problems.push(`overlap: ${a.text} / ${c.text}`);
+    }));
+    return problems;
+  }
+
+  /** Where the story line starts, in CSS pixels. */
+  debugStoryTop() {
+    const cam = this.cameras.main;
+    const box = this.game.canvas.getBoundingClientRect();
+    return (this.layout.message.y - cam.worldView.y) * cam.zoom * (box.height / this.game.canvas.height) + box.top;
+  }
+
   debugState() {
     const p = systemProgress(this._gs(), SYSTEM);
     return { step: p.step, seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message,
+      line: this._lines()[this._at] ?? '', unread: this._unread(),
       ring: this._keys ? this._focusId : null };
   }
 }
