@@ -40,6 +40,15 @@ const PICTURES = {
     [[0.82, 0.38, 0.07], [0.87, 0.24, 0.09], [0.92, 0.1, 0.07]]
       .forEach(([x, y, r]) => g.fillCircle(p.x(x), p.y(y), L.art.h * r));
   },
+  braking(g, L, art) {
+    drawCar(g, L.art, { nose: art.dip });
+    if (!art.skid) return;
+    const p = at(L.art);
+    // skid marks trail behind the locked wheel; the car faces right
+    const wheel = art.skid === 'rear' ? 0.26 : 0.74;
+    g.fillStyle(C.tyre, 1);
+    [0.2, 0.14, 0.08].forEach((back) => g.fillRect(p.x(wheel - back), p.y(0.87), L.art.w * 0.05, L.art.h * 0.05));
+  },
 };
 
 export function drawArt(g, layout, art) {

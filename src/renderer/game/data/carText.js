@@ -69,6 +69,35 @@ export const CAR_QUEST_TEXT = Object.freeze({
     ],
     close: zuzu('car.q1.close', 'So we both ask how much it can take. Engine fixed. Next!'),
   },
+  braking: {
+    title: 'The Downhill Stop',
+    offer: zuzu('car.q2.offer', "I braked and the back wheels skidded first. What's the failure point?"),
+    again: zuzu('car.q2.again', "Skid marks. Let's test the brakes."),
+    safety: narrator('car.q2.safety', 'This is a closed test road. No people, no animals on it.'),
+    jamilla: jamilla('car.q2.jamilla', "What's the starting point? Where is the weight before you brake?"),
+    predict: {
+      question: 'When a car brakes, which end gets more weight?',
+      options: [
+        { id: 'front', label: 'The front.' },
+        { id: 'rear', label: 'The back.' },
+        { id: 'same', label: 'Both stay the same.' },
+      ],
+      feedback: {
+        front: zuzu('car.q2.a', 'Yes. Watch the nose dip. Now test the brakes.'),
+        rear: zuzu('car.q2.b', 'Not quite. Watch the nose of the car when I brake. It dips.'),
+        same: zuzu('car.q2.c', "Not quite. When you stop on a bike, you lean forward. So does the car's weight."),
+      },
+    },
+    name: {
+      question: 'What did you find?',
+      options: [
+        { id: 'right', label: 'Weight shifts forward when you brake. The front brakes do more work, but not all of it.' },
+        { id: 'wrong', label: 'The back brakes should do all the work.' },
+      ],
+    },
+    parallel: [jamilla('car.q2.parallel', "Before we walk downhill, I check the camel's bags. I want both sides even.")],
+    close: zuzu('car.q2.close', 'So first we find where the weight goes. Stops great. Next!'),
+  },
 });
 
 export const COOLING_TEXT = Object.freeze({
@@ -95,4 +124,17 @@ export const CAMEL_TEXT = Object.freeze({
     just_right: 'Good. Some reserve is left.',
   },
   fact: 'A camel can go thirsty for a while. Its hump holds fat, not water.',
+});
+
+export const BRAKING_TEXT = Object.freeze({
+  sliderTitle: 'Brake share',
+  sliderLow: 'more front',
+  sliderHigh: 'more back',
+  gaugeTitle: 'Stopping distance',
+  metres: 'm',
+  status: { front_locks: 'Front wheels locked.', rear_locks: 'Back wheels locked.', just_right: 'No skid.' },
+  rear: zuzu('car.q2.rear', 'Back wheels locked! The car wants to spin. Move some braking forward.'),
+  front: zuzu('car.q2.front', "Front wheels locked. It slides, and I can't steer. Give the back some work."),
+  good: zuzu('car.q2.good', 'Short stop, no skid. The front does more, and the back still helps.'),
+  real: zuzu('car.q2.real', 'Many real cars have a helper called ABS. It stops the wheels from locking.'),
 });

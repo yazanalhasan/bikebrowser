@@ -47,6 +47,24 @@ test('coming back: the short line, then carry on where it stopped', () => {
   assert.equal(view(back).test, 'Test');
 });
 
+test('braking: three answers, both ends lock, the middle stops short', () => {
+  const game = play(scene('braking'));
+  game.choose('same');
+  assert.equal(game.view().lineId, 'car.q2.c');
+  assert.equal(game.drain().readout.value, '?', 'no distance before the first test');
+  game.test();
+  assert.equal(game.view().lineId, 'car.q2.rear');
+  assert.equal(game.view().art.skid, 'rear');
+  game.slide('braking', 0).test();
+  assert.equal(game.view().lineId, 'car.q2.front');
+  game.slide('braking', 40).test();
+  assert.equal(game.view().lineId, 'car.q2.good');
+  assert.equal(game.view().art.skid, null);
+  game.choose('right').drain();
+  assert.equal(car.isCarQuestDone(game.session.state, 'braking'), true);
+  assert.deepEqual(game.heard.slice(-3), ['car.q2.real', 'car.q2.parallel', 'car.q2.close']);
+});
+
 test('a control that is not on screen does nothing', () => {
   const game = createSession(scene('cooling'), {});
   for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {
