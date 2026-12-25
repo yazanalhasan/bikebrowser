@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":411};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,13 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "ecologyAndes.andes_field_recorder": Object.freeze({ key: "ecologyAndes.andes_field_recorder", path: "game/ecology-andes/andes_field_recorder.png", anchor: "icon", width: 41, height: 54, slot: "andes_field_recorder" }),
+  "ecologyAndes.andes_flamingo": Object.freeze({ key: "ecologyAndes.andes_flamingo", path: "game/ecology-andes/andes_flamingo.png", anchor: "ground", width: 33, height: 64, slot: "andes_flamingo" }),
+  "ecologyAndes.andes_llama": Object.freeze({ key: "ecologyAndes.andes_llama", path: "game/ecology-andes/andes_llama.png", anchor: "ground", width: 34, height: 64, slot: "andes_llama" }),
+  "ecologyAndes.andes_quenua": Object.freeze({ key: "ecologyAndes.andes_quenua", path: "game/ecology-andes/andes_quenua.png", anchor: "ground", width: 56, height: 94, slot: "andes_quenua" }),
+  "ecologyAndes.andes_soil_sensor": Object.freeze({ key: "ecologyAndes.andes_soil_sensor", path: "game/ecology-andes/andes_soil_sensor.png", anchor: "ground", width: 44, height: 57, slot: "andes_soil_sensor" }),
+  "ecologyAndes.andes_vicuna": Object.freeze({ key: "ecologyAndes.andes_vicuna", path: "game/ecology-andes/andes_vicuna.png", anchor: "ground", width: 49, height: 62, slot: "andes_vicuna" }),
+  "ecologyAndes.andes_viscacha": Object.freeze({ key: "ecologyAndes.andes_viscacha", path: "game/ecology-andes/andes_viscacha.png", anchor: "ground", width: 43, height: 40, slot: "andes_viscacha" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -430,6 +437,13 @@ export const ART = Object.freeze({
   "altiplano_stone_wall_b": "altiplano.altiplano_stone_wall_b",
   "altiplano_stone_wall_c": "altiplano.altiplano_stone_wall_c",
   "altiplano_terrace": "altiplano.altiplano_terrace",
+  "andes_field_recorder": "ecologyAndes.andes_field_recorder",
+  "andes_flamingo": "ecologyAndes.andes_flamingo",
+  "andes_llama": "ecologyAndes.andes_llama",
+  "andes_quenua": "ecologyAndes.andes_quenua",
+  "andes_soil_sensor": "ecologyAndes.andes_soil_sensor",
+  "andes_vicuna": "ecologyAndes.andes_vicuna",
+  "andes_viscacha": "ecologyAndes.andes_viscacha",
   "animal_skull": "act1.props.animal_skull",
   "bat_cell_lfp": "battery.bat_cell_lfp",
   "bat_cell_nmc": "battery.bat_cell_nmc",
