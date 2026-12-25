@@ -147,9 +147,9 @@ test.describe('flat tire repair flow', () => {
       return window.__phaserGame.registry.get('gameState').activeQuest?.stepIndex;
     })).toBe(4);
 
-    await page.evaluate(() => {
-      window.__phaserGame.scene.getScene('StreetBlockScene').advanceFromDialog(0);
-    });
+    // By its words, not its position: answer order is shuffled per child, so
+    // "choice 0" is whichever answer this save happens to show first.
+    await page.getByRole('button', { name: 'A hole lets the air out', exact: true }).click();
 
     await expect.poll(async () => page.evaluate(() => {
       return window.__phaserGame.registry.get('gameState').activeQuest?.stepIndex;
