@@ -5,6 +5,8 @@
 import { test, expect } from '../quietTest.js';
 import { bootToScene, tapElement } from './helpers/touchOnly.js';
 
+const NARRATOR = "Zuzu's notebook";
+
 async function stubSpeech(page) {
   await page.addInitScript(() => {
     window.__said = [];
@@ -131,6 +133,8 @@ test('the chain repair result stays until Continue', async ({ page }) => {
   await page.waitForTimeout(2000);
   await expect(dialog(page)).toContainText('eases the derailleur');
   expect(await said(page)).toEqual(['The wrench eases the derailleur straight again.']);
+  await expect(dialog(page)).toContainText(NARRATOR);
+  await expect(dialog(page)).not.toContainText('Mr. Chen');
 
   await choose(page, /^Continue/);
   await expect(dialog(page)).toContainText('What does the chain do');
@@ -159,6 +163,8 @@ for (const [stepId, stepIndex, result] of [
     await page.waitForTimeout(2000);
     await expect(dialog(page)).toContainText(result);
     expect(await said(page)).toHaveLength(1);
+    await expect(dialog(page)).toContainText(NARRATOR);
+    await expect(dialog(page)).not.toContainText('Mrs. Ramirez🔊');
     await choose(page, /^Continue/);
     await expect(dialog(page)).not.toContainText(result);
     await expect.poll(async () => (await said(page)).length).toBe(2);
