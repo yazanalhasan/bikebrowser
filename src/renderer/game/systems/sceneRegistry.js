@@ -67,6 +67,14 @@ const SCENES = {
       fromOverworld: { x: 400, y: 350 },
       fromMaterialLab: { x: 400, y: 350 },
       fromThermalRig: { x: 100, y: 250 },
+      fromPracticeStand: { x: 640, y: 450 },
+      fromEbikeStand: { x: 660, y: 370 },
+      fromCarStand: { x: 540, y: 370 },
+      fromMotorcycleStand: { x: 540, y: 440 },
+      fromDhowStand: { x: 270, y: 440 },
+      fromMotorboatStand: { x: 160, y: 440 },
+      fromAirplaneStand: { x: 160, y: 370 },
+      fromSpaceshipStand: { x: 270, y: 370 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
@@ -116,6 +124,150 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromThermalRig' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  BicycleDemoScene: {
+    key: 'BicycleDemoScene',
+    layer: 'local',
+    name: 'Bike Practice Corner',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the bicycle.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromPracticeStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  EbikeDemoScene: {
+    key: 'EbikeDemoScene',
+    layer: 'local',
+    name: 'Andes Workshop',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the e-bike.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromEbikeStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  CarDemoScene: {
+    key: 'CarDemoScene',
+    layer: 'local',
+    name: 'Salt-flat Garage',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the car.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromCarStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  MotorcycleDemoScene: {
+    key: 'MotorcycleDemoScene',
+    layer: 'local',
+    name: 'Steppe Workshop',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the motorcycle.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromMotorcycleStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  DhowDemoScene: {
+    key: 'DhowDemoScene',
+    layer: 'local',
+    name: 'Coastal Boatyard',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the dhow.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromDhowStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  MotorboatDemoScene: {
+    key: 'MotorboatDemoScene',
+    layer: 'local',
+    name: 'Reef-side Dock',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the motor boat.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromMotorboatStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  AirplaneDemoScene: {
+    key: 'AirplaneDemoScene',
+    layer: 'local',
+    name: 'Highland Hangar',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the airplane.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromAirplaneStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  SpaceshipDemoScene: {
+    key: 'SpaceshipDemoScene',
+    layer: 'local',
+    name: 'Launch-pad Assembly Bay',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the spaceship.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromSpaceshipStand' },
     },
     unlockReq: null,
     region: 'home',

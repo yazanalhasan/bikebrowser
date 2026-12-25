@@ -884,6 +884,41 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     this._ebikeBench = mountEbikeBench(this, loadLayout(this, EBIKE_GARAGE_LAYOUT_KEY));
     // Battery workshop (series vs parallel): its own station, also reachable from the bench.
     mountBatteryStation(this, loadLayout(this, EBIKE_GARAGE_LAYOUT_KEY));
+    // === REPAIR STANDS: one demo scene of repair rigs per build ===
+    for (const stand of [
+      { name: 'Practice Stand', scene: 'BicycleDemoScene', art: ART.wrench,
+        glyph: this.layout.practice_stand_glyph, sign: this.layout.practice_stand_label, spot: this.layout.interact_practice },
+      { name: 'E-bike Stand', scene: 'EbikeDemoScene', art: ART.hud_icon_item_ebike_conversion_kit,
+        glyph: this.layout.ebike_stand_glyph, sign: this.layout.ebike_stand_label, spot: this.layout.interact_ebike_stand },
+      { name: 'Car Stand', scene: 'CarDemoScene', art: ART.toolbox,
+        glyph: this.layout.car_stand_glyph, sign: this.layout.car_stand_label, spot: this.layout.interact_car_stand },
+      { name: 'Motorcycle Stand', scene: 'MotorcycleDemoScene', art: ART.hud_icon_item_chain_lube,
+        glyph: this.layout.motorcycle_stand_glyph, sign: this.layout.motorcycle_stand_label, spot: this.layout.interact_motorcycle_stand },
+      { name: 'Dhow Stand', scene: 'DhowDemoScene', art: ART.hud_icon_item_reed_fiber,
+        glyph: this.layout.dhow_stand_glyph, sign: this.layout.dhow_stand_label, spot: this.layout.interact_dhow_stand },
+      { name: 'Boat Stand', scene: 'MotorboatDemoScene', art: ART.hud_icon_item_basic_pump,
+        glyph: this.layout.motorboat_stand_glyph, sign: this.layout.motorboat_stand_label, spot: this.layout.interact_motorboat_stand },
+      { name: 'Plane Stand', scene: 'AirplaneDemoScene', art: ART.hud_icon_item_frame_components,
+        glyph: this.layout.airplane_stand_glyph, sign: this.layout.airplane_stand_label, spot: this.layout.interact_airplane_stand },
+      { name: 'Ship Stand', scene: 'SpaceshipDemoScene', art: ART.hud_icon_item_circuit_boards,
+        glyph: this.layout.spaceship_stand_glyph, sign: this.layout.spaceship_stand_label, spot: this.layout.interact_spaceship_stand },
+    ]) {
+      this.addProp(stand.art, stand.glyph.x, stand.glyph.y + 12, { maxPx: 34, depth: 3 });
+      this.add.text(stand.sign.x, stand.sign.y, stand.name, {
+        fontSize: '12px', fontFamily: 'sans-serif', color: '#5a3e28', fontStyle: 'bold',
+        stroke: '#fef3c7', strokeThickness: 2,
+      }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
+      this.addInteractable({
+        x: stand.spot.x, y: stand.spot.y,
+        label: stand.name,
+        icon: null, // drawn above
+        showNameLabel: false,
+        radius: 60,
+        onInteract: () => {
+          this.scene.start(stand.scene);
+        },
+      });
+    }
 
     // === CENTER AREA DECORATIONS ===
     // Oil stain

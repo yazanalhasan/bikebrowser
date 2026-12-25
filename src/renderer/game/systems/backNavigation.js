@@ -12,6 +12,14 @@ const PARENT_SCENE = {
   DesertEdgeScene: { targetScene: 'StreetBlockScene', spawn: 'fromDesert' },
   MaterialLabScene: { targetScene: 'ZuzuGarageScene', spawn: 'default' },
   ThermalRigScene: { targetScene: 'ZuzuGarageScene', spawn: 'default' },
+  BicycleDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromPracticeStand' },
+  EbikeDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromEbikeStand' },
+  CarDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromCarStand' },
+  MotorcycleDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromMotorcycleStand' },
+  DhowDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromDhowStand' },
+  MotorboatDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromMotorboatStand' },
+  AirplaneDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromAirplaneStand' },
+  SpaceshipDemoScene: { targetScene: 'ZuzuGarageScene', spawn: 'fromSpaceshipStand' },
   StreetBlockScene: { targetScene: 'ZuzuGarageScene', spawn: 'default' },
 };
 
