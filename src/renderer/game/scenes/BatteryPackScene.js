@@ -31,6 +31,7 @@ import { expandSmallTapTargets } from '../systems/phoneReadable.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { batteryArtKey, lampSlotFor } from '../data/batteryArt.js';
 import { ebikeArtKey } from '../data/ebikeArt.js';
+import { provingRunShortfall } from '../systems/ebikeBench.js';
 import {
   STAGES, ISSUE_COPY, STATUS_COPY, SAFETY_NOTE, LAMP_LEVEL_COPY, UNIT_WORDS, COMPARE_COPY,
 } from '../data/batteryPackStages.js';
@@ -82,6 +83,12 @@ const C = Object.freeze({
 
 function fmt(n, digits = 1) {
   return Number(n).toFixed(digits).replace(/\.0$/, '');
+}
+
+/** What to do with the finished bike pack, without promising a ride it cannot make. */
+function bikePackNote(gameState) {
+  const short = provingRunShortfall({ pack: 'built', built: gameState.batteryPack.bike });
+  return short || 'Open the e-bike bench and choose "My pack".';
 }
 
 /** Open the workshop over a running scene. Returns true if it was launched. */
@@ -1226,7 +1233,7 @@ export default class BatteryPackScene extends Phaser.Scene {
       return;
     }
     const milestone = r.newlyCompleted?.length ? ' Milestone: Pack Builder.' : '';
-    const extra = st.id === 'bike' ? `Open the e-bike bench and choose "My pack". ${SAFETY_NOTE}` : (st.id === 'parallel' ? 'Now try the Compare tab: the same cells, wired both ways.' : '');
+    const extra = st.id === 'bike' ? `${bikePackNote(r.state)} ${SAFETY_NOTE}` : (st.id === 'parallel' ? 'Now try the Compare tab: the same cells, wired both ways.' : '');
     this._justDone = { stageId: st.id, feedback: `${r.feedback}${milestone}`, extra };
     this._message = '';
     this._commit(r.state);

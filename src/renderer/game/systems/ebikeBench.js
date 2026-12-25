@@ -324,6 +324,27 @@ export function specSheet(design) {
 function round1(x) { return Math.round(x * 10) / 10; }
 function round2(x) { return Math.round(x * 100) / 100; }
 
+// ── Can the child's own pack finish the route? ───────────────────────────────
+
+/**
+ * No passing ride on a 44.4 V pack draws less than this. The simulator sets
+ * the figure; tests/ebike-bench.test.mjs searches every plan to hold it.
+ */
+export const PROVING_MIN_WH = 250;
+
+/**
+ * Why "My pack" cannot pass the Proving Run, in the child's words, or null
+ * when it is not chosen or holds enough energy.
+ */
+export function provingRunShortfall(design) {
+  if (!resolveDesign(design).built) return null;
+  const { wh } = specSheet(design);
+  const usable = Math.floor(wh * (1 - RESERVE_REQUIRED));
+  if (usable >= PROVING_MIN_WH) return null;
+  return `My pack cannot pass the Proving Run: a ride takes over ${PROVING_MIN_WH} Wh, but ${wh} Wh `
+    + `less the ${Math.round(RESERVE_REQUIRED * 100)}% reserve is ${usable}. Pick a bigger pack.`;
+}
+
 // ── Bench test (static, 22 C, bike on the stand) ─────────────────────────────
 
 const BENCH_AMBIENT_C = 22;

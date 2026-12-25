@@ -32,7 +32,7 @@ import {
   DESIGN_SLOTS, ASSIST_LEVELS, ROUTE, LIMITS,
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
-  completeProvingRun, savedTrialMatches, capacityLabel,
+  completeProvingRun, savedTrialMatches, capacityLabel, provingRunShortfall,
 } from '../systems/ebikeBench.js';
 import { getBatteryState, unlockedStageCount } from '../systems/batteryPack.js';
 
@@ -415,10 +415,12 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _drawFooter() {
     const f = this.layout.footer;
-    const toneColor = { info: C.cream, good: C.goodText, bad: C.badText, warn: C.warnText }[this._messageTone] || C.cream;
+    const shortfall = provingRunShortfall(this._eb.design);
+    const tone = !this._message && shortfall ? 'warn' : this._messageTone;
+    const toneColor = { info: C.cream, good: C.goodText, bad: C.badText, warn: C.warnText }[tone] || C.cream;
     const msgW = f.stacked ? f.w : f.w - f.buttonW - 12;
-    this._text(f.x, f.y, this._message || this._defaultHint(), {
-      fontSize: '12px', color: this._message ? toneColor : C.dimText, wordWrap: { width: msgW },
+    this._text(f.x, f.y, this._message || shortfall || this._defaultHint(), {
+      fontSize: '12px', color: this._message || shortfall ? toneColor : C.dimText, wordWrap: { width: msgW },
     });
     const by = f.stacked ? f.y + f.h - f.buttonH : f.y + (f.h - f.buttonH) / 2;
     const bx = f.stacked ? f.x : f.x + f.w - f.buttonW;
@@ -596,7 +598,10 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const r = recordBench(this._gs());
     this._bench = r.bench;
     this._commit(r.state);
-    if (r.bench.passed) this._say('Bench test passed on this build. Ride it on the road: stage 3.', 'good');
+    // A pack that is too small must not be sent out on the road as if it could pass.
+    const shortfall = provingRunShortfall(getEbikeState(r.state).design);
+    if (r.bench.passed && shortfall) this._say(shortfall, 'warn');
+    else if (r.bench.passed) this._say('Bench test passed on this build. Ride it on the road: stage 3.', 'good');
     else this._say('The bench test stopped the build. Read the faults, change a part, test again.', 'bad');
   }
 
@@ -657,7 +662,9 @@ export default class EbikeBenchScene extends Phaser.Scene {
     }
     this._trial = r.trial;
     this._commit(r.state);
-    if (r.trial.passed) this._say('The ride passed. Log the segment where the controller ran closest to its limit.', 'good');
+    const shortfall = provingRunShortfall(getEbikeState(r.state).design);
+    if (shortfall) this._say(shortfall, 'bad');
+    else if (r.trial.passed) this._say('The ride passed. Log the segment where the controller ran closest to its limit.', 'good');
     else this._say(`Did not pass: ${r.trial.faults.map((f) => f.text).join(' ')}`, 'bad');
   }
 
