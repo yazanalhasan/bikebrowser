@@ -1,0 +1,46 @@
+# Andean llama domestication and vertical trade: fact check (card #302)
+
+Checked 2026-12-25 by bikebrowser-lead. Docs only. Rulings #286 (real facts need an opened source) and #284 apply.
+Verdicts: VERIFIED / CORRECTED / UNVERIFIED (UNVERIFIED stays out of game text).
+DeepSeek's labels were not used as evidence. Search snippets were not used as evidence; every line below came from a page I opened.
+Method note: pages were read through a fetch tool that summarises; the quoted lines are the ones it returned from the page. Where a PDF came back as binary I extracted its text locally and quote from that.
+
+## Claim table
+
+| # | Claim (from #292) | Verdict | Source opened and exact supporting line |
+|---|---|---|---|
+| 1 | Llamas were domesticated about 5,000 years ago | **CORRECTED** (older, and a range) | Review "The domestication of South American camelids: a review" https://pmc.ncbi.nlm.nih.gov/articles/PMC8214430 : "made its first appearance in the Southern Andes at approximately 7100 yr cal. BP." and "early domestication indicators in the Puna de Junín occurred between 5470 and 3480 cal. BP". Ancient-DNA paper "Ancient DNA reveals the lost domestication history of South American camelids in Northern Chile and across the Andes" https://pmc.ncbi.nlm.nih.gov/articles/PMC8032396 : "the domestic llama and alpaca are assumed to have been domesticated 6,000 to 7,000 years ago". Florida Museum page https://www.floridamuseum.ufl.edu/envarch/research/peruvian-zooarchaeology/origins-of-animal-domestication-in-the-andes/ : "Llamas, alpacas, and guinea pigs were domesticated in the highlands approximately 6000 years ago." So "about 5,000" is not wrong for the later Junín signals but the usual figure is 6,000-7,000 years and dates differ by region. |
+| 2 | The llama comes from the guanaco (the alpaca from the vicuña) | VERIFIED | PMC8214430: "these studies concluded that the llama was derived from the guanaco and the alpaca from the vicuña". Wikipedia Llama https://en.wikipedia.org/wiki/Llama : "DNA analysis has confirmed that the guanaco is the wild ancestor of the llama, while the vicuña is the wild ancestor of the alpaca." The same review notes the alpaca may be a llama x vicuña product ("alpacas ... resulted from introgressions of llamas with vicuñas"), so game text should not say it is settled. |
+| 3 | Llamas were pack animals (Inca: the only beasts of burden) | VERIFIED | Wikipedia Llama: "In the Inca Empire, llamas were the only beasts of burden." Review PMC8214430: "as llamas were used as pack animals, their mobility remained to be high." |
+| 4 | A pack llama carries a fixed fraction of its weight over a stated distance | VERIFIED (reference page only) | Wikipedia Llama: "When using a pack, they can carry about 25 to 30% of their body weight for 8 to 13 km (5-8 miles)." Not checked against a primary study. |
+| 5 | Llama caravans moved goods between highlands and lower valleys | VERIFIED | Tripcevich, "Exotic Goods, Chivay Obsidian, and Sociopolitical Change in the South-Central Andes" (UC Berkeley, Springer 2010) https://escholarship.org/uc/item/3ms9c4tb (PDF text extracted locally): "The development of sustained regional interaction through the regular movement of llama caravans appears linked to an increase in the circulation of goods." and "visita ... relates how local elites in the Lake Titicaca Basin would have their constituents organize llama caravans for trading expeditions to adjacent, lower elevation regions where corn, fruits, and other products were sweeter, faster growing, and more abundant". Also: "While the long-distance trade of heavy staple foods by way of llama caravans would have been costly, relatively portable goods of limited geographical availability such as peppers, herbs, dried fruit, salt, and obsidian were conveyed". So caravans carried salt, obsidian, dried fruit and the like, not heavy staples. |
+| 6 | The "vertical archipelago" is a model of Andean TRADE | **CORRECTED** | It is a model of direct control, not trade. Murra Morgan-lectures introduction https://haubooks.org/wp-content/uploads/2017/09/Murra_LHM_lectures_introduction.pdf (text extracted locally): "direct control of a maximum number of ecological tiers by a single community meant sending its people to the resources, not bringing resources to the people; arrangements that normally exist in long distance trade or with the establishment of central marketplaces." The same text says the archipelago worked by reciprocity and redistribution, and lists "the absence of markets". Llama caravans are not part of the model as stated there (the word "caravan" does not appear in that introduction; "llama" appears once, only as freeze-dried llama meat (charki) in a passage on food storage). Say "vertical control of ecological tiers". |
+| 7 | Murra proposed it in 1972 and it is the leading explanation | VERIFIED (date); "leading" is contested | Garaycochea Mejía, "Los límites del modelo económico de Murra", Allpanchis 76 (2010) https://revistas.ucsp.edu.pe/index.php/Allpanchis/article/download/283/307/893 (PDF text extracted locally): "Como parte de su vasta obra John Murra propuso en 1972 un modelo ... basado en un enfoque de control vertical de pisos ecológicos que se convirtió en la hipótesis más aceptada en este campo." The same article is a critique of the model's limits. Wikipedia Vertical archipelago https://en.wikipedia.org/wiki/Vertical_archipelago adds that some scholars hold "inter-ethnic trade and barter may have been more important than the model suggests" (page reported by the fetch tool, not a primary text). |
+| 8 | Guinea pigs were domesticated in the Andes (about 5000 BC) | **CORRECTED** (range) | Scientific Reports paper on ancient guinea-pig DNA https://pmc.ncbi.nlm.nih.gov/articles/PMC7264122 : "guinea pigs were domesticated sometime between 6000 and 2000 BC", "which probably occurred in southern Peru/northern Chile", "Cavia tschudii was the probable ancestor of the domestic C. porcellus". The same paper's abstract also argues for "an independent centre of domestication of Cavia in the eastern Colombian Highlands". Wikipedia Guinea pig https://en.wikipedia.org/wiki/Guinea_pig gives "as early as 5000 BC", a single point inside that range. |
+| 9 | Guinea pigs were a household animal: food, ritual and medicine | VERIFIED (use and households); "kept in the kitchen" is UNVERIFIED | PMC7264122: "Central Andean peoples used guinea pigs (Cavia species) as a food source and for ritual and medicinal purposes". Wikipedia Guinea pig: "many households in the Andean highlands raise the animal". No opened page says they live inside the kitchen or house; the one page that does (Rofes and Wheeler on mummified guinea pigs under house floors at El Yaral) I saw only in a search snippet and did not open. |
+| 10 | Llamas can work at very high altitude (a specific height) | UNVERIFIED | The llama page gave no altitude. The only altitude line I opened is for the vicuña: PMC8032396 "Vicuñas are constrained to the upper Andes High Plateau at altitudes above 3,500 masl". Keep any llama altitude number out of game text. |
+
+Pages that failed or were not worked around: eLife article on camelid aDNA (page error), Journals of Andean Past PDF (access-denied page), Britannica (fetch blocked), Smithsonian Magazine (HTTP 403), uwinnipeg caravan page (HTTP 403).
+
+## Allowed game text (safe as real-world facts)
+
+- "Llamas and alpacas were domesticated in the Andes roughly 6,000 to 7,000 years ago. Dates differ from place to place."
+- "The llama came from the wild guanaco. The alpaca came from the wild vicuña, and it may have mixed with llamas along the way."
+- "In the Inca Empire the llama was the only beast of burden."
+- "A llama can carry about a quarter to a third of its own weight for a day's short walk." (source: 25-30% of body weight for 8-13 km; keep it as "about a quarter to a third" and "a short walk", not a daily range.)
+- "Llama caravans carried light, valuable things such as salt, dried fruit, herbs and volcanic glass (obsidian) between high and low country. Heavy food was too costly to move this way."
+- "Andean communities often kept people and fields in several height zones, so they could get potatoes and wool from high up and maize and fruit from lower down. A scholar named John Murra called this vertical control." (Murra's model: sending people to the resources.)
+- "Guinea pigs were domesticated in the Andes thousands of years ago, somewhere between 6000 and 2000 BC. Families used them for food, for ceremonies and for medicine."
+- "Many Andean households still raise guinea pigs."
+
+## Keep OUT of game text
+
+- "Llamas were domesticated about 5,000 years ago" as a flat fact.
+- "Vertical archipelago = trade" or "llama caravans were the vertical archipelago". Murra's model is about direct control, not trade; some scholars add that trade mattered more than he allowed.
+- "Guinea pigs lived in the kitchen" as a real fact.
+- Any altitude record for llamas.
+- Any statement that the vertical archipelago explains the whole Andean economy (Garaycochea Mejía argues it does not).
+
+## Imagination note (#286)
+
+Invented llama breeds, a named caravan leader, a made-up high-pass shortcut or a talking llama are fine, as long as the real dates and the "control, not trade" point above are not stretched.
