@@ -38,7 +38,7 @@ const TONE = Object.freeze({ good: C.good, bad: C.hot, cold: C.cold, warn: C.amb
 const SLIDER_SLOTS = Object.freeze(['slider', 'slider2']);
 const CHOICE_SLOTS = Object.freeze(['choiceA', 'choiceB', 'choiceC']);
 /** Small names under parts of a picture; a quest's view says which show. */
-const CAPTION_SLOTS = Object.freeze(['frameDrawName', 'frameSteelName', 'chargerName', 'wireName', 'packName', 'hitName', 'cabinName']);
+const CAPTION_SLOTS = Object.freeze(['frameDrawName', 'frameSteelName', 'chargerName', 'wireName', 'packName', 'hitName', 'cabinName', 'weightName']);
 
 export default class CarQuestScene extends Phaser.Scene {
   constructor(questId) {

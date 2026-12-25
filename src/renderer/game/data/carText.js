@@ -223,6 +223,7 @@ export const BRAKING_TEXT = Object.freeze({
   sliderLow: 'more front',
   sliderHigh: 'more back',
   gaugeTitle: 'Stopping distance',
+  captions: { weightName: 'weight' },
   metres: 'm',
   status: { front_locks: 'Front wheels locked.', rear_locks: 'Back wheels locked.', just_right: 'No skid.' },
   rear: zuzu('car.q2.rear', 'Back wheels locked! The car wants to spin. Move some braking forward.'),

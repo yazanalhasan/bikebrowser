@@ -26,12 +26,16 @@ export default questDef({
       tone: status === 'just_right' ? 'good' : 'bad',
     };
   },
+  extra({ ui, phase }) {
+    const shown = phase === 'name' || phase === 'done' || (phase === 'test' && ui.tried);
+    return { captions: shown ? T.captions : {} };
+  },
   art({ ui, hidden, phase }) {
     const shown = !hidden && (ui.tried || phase !== 'test');
     const { status } = readBrakes(ui.values.braking);
     return {
       kind: 'braking',
-      dip: shown ? 0.05 : 0,
+      dip: shown ? 0.09 : 0,
       skid: shown && status === 'rear_locks' ? 'rear' : shown && status === 'front_locks' ? 'front' : null,
     };
   },

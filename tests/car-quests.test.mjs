@@ -231,6 +231,21 @@ test('the crash test: the car hits a rock, and the two pictures are named', () =
   assert.equal(game.view().captions.cabinName, 'dummy in cabin');
 });
 
+test('braking shows the weight moving forward; a rough ride shakes the car', () => {
+  const braking = play(scene('braking'));
+  braking.choose('same').drain();
+  assert.deepEqual(braking.view().captions, {});
+  braking.test();
+  assert.deepEqual(braking.view().captions, { weightName: 'weight' });
+  assert.ok(braking.view().art.dip >= 0.08, 'the nose dips enough to see');
+
+  const ride = play(scene('suspension'));
+  ride.choose('no').drain();
+  const soft = ride.view().art.shake;
+  ride.slide('suspension', 100);
+  assert.ok(ride.view().art.shake > soft && ride.view().art.shake > 0.5);
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

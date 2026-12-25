@@ -43,6 +43,12 @@ const PICTURES = {
   },
   braking(g, L, art) {
     drawCar(g, L.art, { nose: art.dip });
+    if (art.dip) {
+      // an arrow pressing down on the front: where the weight goes
+      const a = at(L.art);
+      g.fillStyle(C.burst, 1).fillRect(a.x(0.8), a.y(0.06), L.art.w * 0.05, L.art.h * 0.2);
+      g.fillTriangle(a.x(0.765), a.y(0.26), a.x(0.885), a.y(0.26), a.x(0.825), a.y(0.42));
+    }
     if (!art.skid) return;
     const p = at(L.art);
     // skid marks trail behind the locked wheel; the car faces right
@@ -52,6 +58,14 @@ const PICTURES = {
   },
   suspension(g, L, art) {
     drawCar(g, L.art);
+    // shake marks over and behind the car: more of them the rougher the ride
+    const s = at(L.art);
+    g.lineStyle(2, C.white, 0.8);
+    for (let i = 0; i < Math.round(art.shake * 6); i += 1) {
+      const x = 0.12 + (i % 3) * 0.28;
+      const y = i < 3 ? 0.14 : 0.04;
+      g.strokePoints([[x, y + 0.08], [x + 0.05, y], [x + 0.1, y + 0.08], [x + 0.15, y]].map(([fx, fy]) => ({ x: s.x(fx), y: s.y(fy) })));
+    }
     if (art.cup !== null) {
       // the more shake, the more water jumps out of the cup
       const p = at(L.picL);

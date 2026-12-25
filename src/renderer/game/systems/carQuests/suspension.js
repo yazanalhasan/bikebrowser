@@ -44,6 +44,7 @@ export default questDef({
     const where = shown(ui, line, phase);
     return {
       kind: 'suspension',
+      shake: hidden || where === 'bend' ? 0 : 1 - comfort / 100,
       cup: hidden || where === 'bend' ? null : 1 - comfort / 100,
       tire: hidden || where === 'bumps' ? null : 1 - grip / 100,
     };
