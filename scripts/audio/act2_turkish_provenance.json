@@ -1,0 +1,279 @@
+{
+ "card": 470,
+ "region": "turkish",
+ "build_script": "scripts/audio/build_act2_turkish_audio.py",
+ "seed": 4700,
+ "note": "Original sound. No recording or sample, no AI model, no voice, no borrowed or traditional tune.",
+ "files": [
+  {
+   "file": "public/game/audio/act2-turkish/fit_fuel_tank.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "1e2fece4d92511d842afc59817c0772b9a94fd4816f6613ae1932fb4424c488b"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_fuel_tank.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "608e6ca4ca1e9971c699179e9d2caca18fb720d8382a0f3bd2b607a34e75728c"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_knobby_tires.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "9789fb4d745fcc791e07dcd7bf06e723dc43af9e6c61f3f0eca4bc029a3ce526"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_knobby_tires.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "829c43df41fd62419a83242bce2bf92f4bedb73193005260dc62b0fdb20245ad"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_tool_roll.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d0297ff29594e860eafb9ca4d734593b76a2755397796c9a14adbf1c1a39fb2a"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_tool_roll.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f825cae418bf8f820f31846f0cc70ad50a8a996f8828a4af14f7d2c664bf599a"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_windshield.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6ad641b3f0026f48250d2db24167aea2a2bc1658d86a78338c174a0ba797a4b7"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/fit_windshield.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "917e0a5435b7b4a245dda55274466396d14bda6e6a1d6893e9ddcbb942dc68ca"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/guide_greet.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "9e84c0f7f9ca6108784ccf2e6e28fdf85d23eb77d105d206231e5f299061b1b2"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/guide_greet.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "b2e826ee5aa6f12004107a4aa72cccbb2259d80eb5563028d5b296148581f99a"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/guide_hint.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "1686c6e8c47841e3e307d6cf67daa4d160c91a2e087edb65f75a558bc0eca377"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/guide_hint.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "319589f7a4d6a7aa291caa28e34e70beac88a70a2999bc1f1cc619c4379a41bb"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/motorcycle_climb.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f4c5ae9117c2edef225246d15b0bb128023990b9c70addc28cc679bba5cccd61"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/motorcycle_climb.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f4566ace09bd8e2d02bb960d6812c5356a13845060e7e3faec777a3504a94641"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/motorcycle_ride.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "bd33dc69082a8c0dde012b68362c01ed8c87f41be9fdf22acdf4ca405b7e1086"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/motorcycle_ride.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c988090cf6c33c30f5441601641640329da95544696d140d96c9b821b0757d8e"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/motorcycle_start.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "0b3cda08326f914844d805a995791bdeeb810dd14a36807d6b78b0db0c770960"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/motorcycle_start.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "fe70e59f2875e6daeb42a08c2c66e8d5f65bd5d9deae0c92d6db7624ec969943"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/mountain_road.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "fc3b3cbe40c7173387cc08887952a3d8c6b5213c068704f9b3c953d021a8764a"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/mountain_road.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "646a12cd1fd97972e9c9b21d19d16871d88f3e94722e91c818f16bc1ba7f3c3c"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/region_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "bcd04f9c66e96143d676fb3778956d0cbbaaed29c47be4b206fa37aa621e8c5d"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/region_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c3a3f52283a7d6e237dba2938fb487de9b8cb82483cf464c92cf56b30972df11"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_match.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "cdabf417cb84060e420e48435fb0e03a2fc5b861b0bdd22f7ca15ab7288ef66a"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_match.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f30180ccae5660771e5b8a7c2f93b373ace5531ff99d7b0d76cae96db54cbcf7"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_pick.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "a3ae1974f8ea09e7ddf803f9699b30e37a26ffa1e2d016c1c3b2378cd48d53ab"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_pick.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "542e95952f118f64dc6caea223b94d207bd5bdea0c3a2134a815d7827903fcd9"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_round_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "152d67ef370717c1293746f0360b4fa3c9ab79a01e4a0e10517ad316a3c97ba1"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_round_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "45690ef1917459453b08a660e8ccb99a041801908f07b45c1b64f98cd9c4bd73"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_try_again.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "a6ab4fe22fcfc3d357324c1681db8e001f1e0730bfbdbe5f14597628c6e4c289"
+  },
+  {
+   "file": "public/game/audio/act2-turkish/word_try_again.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "9ba6cbd7de6d1a84e770cb211755b770725eb2211fa6220851528f4097ab08d3"
+  }
+ ]
+}
