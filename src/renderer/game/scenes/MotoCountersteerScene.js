@@ -11,6 +11,7 @@
 import Phaser from 'phaser';
 import MotoBenchScene, { C } from './MotoBenchScene.js';
 import { countersteerResult, recordTest } from '../systems/motorcycleBench.js';
+import { rearBikeParts } from '../systems/motoRearBike.js';
 import { MOTORCYCLE_SYSTEM_TEXT, MOTO_COUNTERSTEER_TEXT as T } from '../data/motorcycleText.js';
 
 /** One stage of the slow motion, in milliseconds. */
@@ -191,7 +192,7 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     const g = this._graphics();
     const cx = r.x + r.w / 2;
     const ground = r.y + r.h * 0.9;
-    const tall = r.h * 0.62;
+    const tall = r.h * 0.72;
     // How far the tire has rolled out, in the wheel-first direction.
     const out = pose ? (pose.wheelFirst === 'left' ? -1 : 1) * [0, 0.3, 0.55, 0.55][pose.stage] * tall : 0;
     const foot = { x: cx + out, y: ground };
@@ -200,12 +201,7 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     g.lineStyle(2, C.metal, 1);
     g.lineBetween(r.x + 8, ground, r.x + r.w - 8, ground);
     for (let y = r.y + r.h * 0.12; y < ground; y += 12) g.lineBetween(cx, y, cx, y + 6);
-    g.lineStyle(12, C.rubber, 1);
-    g.lineBetween(foot.x, foot.y, foot.x + (top.x - foot.x) * 0.35, foot.y + (top.y - foot.y) * 0.35);
-    g.lineStyle(7, C.frame, 1);
-    g.lineBetween(foot.x + (top.x - foot.x) * 0.35, foot.y + (top.y - foot.y) * 0.35, top.x, top.y);
-    g.fillStyle(C.amber, 1);
-    g.fillCircle(top.x, top.y, r.h * 0.09);
+    this._drawRider(g, rearBikeParts(foot, top));
     if (pose?.stage === 1) {
       const tip = foot.x + Math.sign(out) * 26;
       g.lineStyle(4, C.good, 1);
@@ -214,6 +210,40 @@ export default class MotoCountersteerScene extends MotoBenchScene {
       g.fillTriangle(tip + Math.sign(out) * 10, ground + 4, tip, ground - 3, tip, ground + 11);
     }
     this._text(r.x + 8, r.y + 6, T.viewBehind, { fontSize: '12px', color: C.dimText });
+  }
+
+  /** Back tire, the bike's tail, then the rider hunched to the handlebar. */
+  _drawRider(g, b) {
+    const limb = (points, width, color) => {
+      g.lineStyle(width, color, 1);
+      for (let i = 1; i < points.length; i += 1) {
+        g.lineBetween(points[i - 1].x, points[i - 1].y, points[i].x, points[i].y);
+      }
+    };
+    const shape = (points, color) => {
+      g.fillStyle(color, 1);
+      g.fillPoints(points, true);
+    };
+    const thick = b.helmet.radius * 0.55;
+
+    b.legs.forEach((leg) => limb(leg, thick * 1.25, C.trousers));
+    limb([b.tire.from, b.tire.to], b.tire.width, C.rubber);
+    limb(b.handlebar, thick * 0.6, C.metal);
+    b.grips.forEach((at, i) => limb([at, b.handlebar[i]], thick, C.rubber));
+    b.mirrors.forEach((at, i) => {
+      limb([b.handlebar[i], at], 2, C.metal);
+      g.fillStyle(C.light, 1);
+      g.fillCircle(at.x, at.y, thick * 0.6);
+    });
+    shape(b.body, C.frame);
+    g.fillStyle(C.bad, 1);
+    g.fillCircle(b.tail.at.x, b.tail.at.y, b.tail.radius);
+    shape(b.torso, C.amber);
+    b.arms.forEach((arm) => limb(arm, thick * 0.8, C.amber));
+    g.fillStyle(C.light, 1);
+    g.fillCircle(b.helmet.at.x, b.helmet.at.y, b.helmet.radius);
+    g.lineStyle(2, C.darkMetal, 1);
+    g.strokeCircle(b.helmet.at.x, b.helmet.at.y, b.helmet.radius);
   }
 
   debugState() {

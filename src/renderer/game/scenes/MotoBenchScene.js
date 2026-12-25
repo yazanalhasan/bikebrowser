@@ -52,6 +52,7 @@ export const C = Object.freeze({
   frame: 0xc9a368,
   light: 0xf1e3c4,
   bad: 0xc8553d,
+  trousers: 0x5f7fa8,
 });
 
 const TONE = Object.freeze({ good: C.good, mid: C.amber, bad: C.bad });
