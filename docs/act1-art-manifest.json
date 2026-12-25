@@ -11293,12 +11293,12 @@
       "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
       "size": [
         54,
-        48
+        50
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
-      "sha256": "f4d16c455e9f7b1d07802d99103d46bab307eae9ce88b96c16b35e739270fde9",
+      "sha256": "fef88869ace7124f30d3f5f4e926e1844975c40a88d276121e2e08f20d89a182",
       "qa": {
         "score": 4,
         "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
@@ -11319,12 +11319,12 @@
       "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
       "size": [
         54,
-        47
+        49
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
-      "sha256": "b5ba4c967082df38a4bc7beaee389f88e1e750d7b10d3f46eb79dd7d305d7393",
+      "sha256": "4e867963d7a99b232be3bbcb34395fe933c8589585e94126db8de40bb3888cd5",
       "qa": {
         "score": 4,
         "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."

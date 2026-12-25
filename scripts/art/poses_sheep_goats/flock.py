@@ -83,14 +83,19 @@ def build(key, act):
     oval(p(0, 0, 0), (5.7, 4.6, 5.2), face, angle)
     oval(p(3, 0, -.4), (5, 3.55, 3.55), face, angle)
     if goat:
-        cone(p(4.4, 0, -2.4), p(4.2, 0, -7.6), 1.9, .18, dark)
-        for side in (-1, 1):
-            a = p(-2, side*2, 3)
-            b = p(-4.5, side*2.5, 6.3)
-            tip = p(-8.7 if side < 0 else -7, side*3, 6.1 if side < 0 else 7.8)
-            cone(a, b, 1.65, 1.1, dark)
-            oval(b, (1.13, 1.13, 1.13), dark)
-            cone(b, tip, 1.12, .15, dark)
+        # The beard hangs by gravity from the chin, so it does not rotate with
+        # the skull: that would tuck it back into the neck outline.
+        bx, _, bz = p(3.6, 0, -2.8)
+        cone((bx, -1, bz), (bx+.8, -1, bz-8), 2.3, .7, dark)
+        # Two horns splayed apart (far upright, near swept back) so both read.
+        for side, x, mid, end, color in ((1, .8, (-.2, 8.5), (-2.5, 12), chestnut),
+                                         (-1, -2.6, (-5, 6.4), (-9.6, 6), dark)):
+            a = p(x, side*2, 3)
+            b = p(mid[0], side*2.5, mid[1])
+            tip = p(end[0], side*3, end[1])
+            cone(a, b, 1.6, 1.15, color)
+            oval(b, (1.15, 1.15, 1.15), color)
+            cone(b, tip, 1.15, .4, color)
         oval(p(3.6, -2, 2.1), (3.5, 1.3, 1.05), shadow, angle-20)
     else:
         for x, z in [(-4, 3), (-1, 4.5), (2.2, 4.1)]:
