@@ -82,6 +82,8 @@ export const SHIP_OXIDIZER_TEXT = Object.freeze({
   open: "We're in space. I'm hitting go. Why is nothing happening?",
   task: 'A plane takes oxygen from the air. There is no air here.',
   repeat: 'Come on, engine. You need something to burn with.',
+  // Not in the script: a child has not met the word yet (preview review).
+  explain: 'Oxidizer is the oxygen the rocket carries.',
   question: 'With no air outside, can a rocket still burn fuel?',
   testStep: 'Set the oxidizer and hit go. Try none, a good mix, and a lot.',
   testButton: 'Go',

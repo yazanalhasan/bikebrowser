@@ -72,7 +72,9 @@ export default class ShipBenchScene extends Phaser.Scene {
     if (this._message === null) {
       // The welcome plays once; coming back gets the short line.
       const flag = `shipWelcomed_${quest}`;
-      this._message = this.registry.get(flag) ? text.repeat : `${text.open} ${text.task}`;
+      const lines = this.registry.get(flag) ? [text.repeat] : [text.open, text.task];
+      // `explain` says what a new word means, both times.
+      this._message = [...lines, text.explain].filter(Boolean).join(' ');
       this.registry.set(flag, true);
     }
     this._focusId = null;

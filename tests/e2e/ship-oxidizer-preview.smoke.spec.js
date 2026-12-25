@@ -2,6 +2,18 @@
 import { test, expect } from '../quietTest.js';
 import { playShipBench } from './helpers/shipBench.js';
 
+test('the story says what oxidizer is, on a sideways phone too', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto('/ship-preview.html?quest=oxidizer');
+  const read = () => page.evaluate(
+    () => window.__shipPreview.scene.getScene('ShipOxidizerScene').debugState(),
+  );
+  await page.waitForFunction(
+    () => window.__shipPreview?.scene.getScene('ShipOxidizerScene')?.debugControls().length > 2,
+  );
+  expect((await read()).message).toContain('Oxidizer is the oxygen the rocket carries.');
+});
+
 playShipBench(test, {
   quest: 'oxidizer',
   sceneKey: 'ShipOxidizerScene',

@@ -1,3 +1,7 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
 import { SHIP_OXIDIZER_TEXT } from '../src/renderer/game/data/shipText.js';
 import { checkShipBench } from './helpers/shipBenchChecks.mjs';
 
@@ -16,4 +20,12 @@ checkShipBench({
     'A plane borrows air. A rocket brings its own. And the mix has to be right.',
     'Mix saved. The ship can push in space.',
   ],
+});
+
+test('oxidizer is explained before the guess', () => {
+  assert.equal(SHIP_OXIDIZER_TEXT.explain, 'Oxidizer is the oxygen the rocket carries.');
+  assert.match(
+    readFileSync(new URL('../src/renderer/game/scenes/ShipBenchScene.js', import.meta.url), 'utf8'),
+    /\[\.\.\.lines, text\.explain\]/,
+  );
 });
