@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import { describeCondition } from '../src/renderer/game/systems/milestoneText.js';
 import MILESTONES, { MILESTONE_MAP } from '../src/renderer/game/data/milestones.js';
 import QUESTS from '../src/renderer/game/data/quests.js';
-import ITEMS from '../src/renderer/game/data/items.js';
+import ITEMS, { itemName } from '../src/renderer/game/data/items.js';
+import SHOP_ITEMS from '../src/renderer/game/data/shop.js';
 import { getJournalEntries } from '../src/renderer/game/ui/gameHud.js';
 
 test('a quest requirement uses the quest title', () => {
@@ -69,4 +70,13 @@ test('notebook lines saved with ids are shown with names', () => {
   assert.ok(shown.includes(`Received: ${ITEMS.multi_tool.name}`));
   assert.ok(shown.includes(`Purchased: ${ITEMS.basic_pump.name} for 20 Zuzubucks`));
   assert.ok(shown.includes('Received: Wrench'));
+});
+
+// Three of the four shop ids are not in data/items.js (QA #229).
+test('every shop purchase is written by the shop name, new saves and old', () => {
+  for (const { id, name } of SHOP_ITEMS) {
+    assert.equal(itemName(id), name, id);
+    const shown = getJournalEntries({ journal: [`Purchased: ${id} for 10 Zuzubucks`] });
+    assert.ok(shown.includes(`Purchased: ${name} for 10 Zuzubucks`), id);
+  }
 });
