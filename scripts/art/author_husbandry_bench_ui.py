@@ -140,14 +140,15 @@ def knob(d):
 def predict_card(w, h):
     im = plate(w, h, CREAM, 3)
     fold = 12
-    for y in range(fold):          # folded top-right corner
-        for x in range(w - fold, w):
-            if (x - (w - fold)) >= (fold - 1 - y):
-                put(im, x, y, CREAM[3] if (x - (w - fold)) + y < 2 * fold - 3 else OL)
-    for y in range(h):
-        for x in range(w - fold, w):
-            if y < fold and (x - (w - fold)) < (fold - 1 - y):
+    for y in range(fold):
+        for dx in range(fold):
+            x = w - fold + dx
+            if dx > y:  # outside the diagonal edge
                 put(im, x, y, (0, 0, 0, 0))
+            elif dx == y or dx == 0 or y == fold - 1:
+                put(im, x, y, OL)
+            else:
+                put(im, x, y, CREAM[3])
     for i in range(3):             # blank ruled lines (no letters)
         rect(im, 8, 14 + i * 9, w - 10 - (i == 2) * 18, 14 + i * 9, CREAM[4])
     # a target box to place the guess in
