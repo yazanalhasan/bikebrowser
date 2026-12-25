@@ -258,3 +258,7 @@ Open (data or decisions this spec cannot supply):
   `arabian-taif`, `arabian-falaj`, `persian-neyshabur`, `persian-hawraman`). "Local script first" is not
   met for them until a source for the script spelling is opened (cards #404–#406).
 - Lead to confirm: unverified names appear only in the codex (§1).
+- **Map region ids do not match.** `WorldMapScene` takes regions from `data/worldMapData.js`
+  (`arizona_desert`, `mountain_range`, `wider_earth`); `localNames.js` and `ln_plate_map_<regionId>` use
+  the `data/regions.js` ids (`arizona`, `andes`, …). Wiring needs an explicit mapping; it must not be
+  guessed from the text.
