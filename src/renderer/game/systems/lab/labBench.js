@@ -39,6 +39,9 @@ export const RIG_MODELS = {
   'coral-reef': (v) => Math.round(Math.min(
     fallsAfter(v.temperature, 55, 5), fallsAfter(v.light, 60, 35), fallsAfter(v.pollution, 10, 25),
   )),
+  // Lettuce in thinner air: smaller leaves, more red. Game scales only.
+  'thin-air': (v) => Math.round(100 - v.air * 0.55),
+  'thin-air-red': (v) => Math.round(20 + v.air * 0.7),
   // A cell stays full in a little salt and shrinks as salt goes up outside.
   'cell-water': (v) => Math.round(fallsAfter(v.salt, 25, 10)),
   // Folded through ordinary warmth, then it comes loose.

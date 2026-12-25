@@ -83,7 +83,7 @@ test('stage 0 and the locked stages say what TEXT.md says', () => {
   assert.match(arabia.garage, /^Wind is air moving too\./);
   assert.match(reef.notebook, /^Algae live inside coral/);
   assert.match(air.garage, /^A plane feels thin air too\./);
-  for (const m of [zero, air]) {
+  for (const m of [zero]) {
     assert.equal(m.predict.answer, 0, m.id);
     assert.equal(m.predict.feedback.length, m.predict.choices.length, m.id);
   }
@@ -104,7 +104,7 @@ function walk(module, end) {
   assert.equal(module.predict.feedback.length, module.predict.choices.length);
   assert.match(module.predict.feedback[module.predict.answer], /^Yes!/);
   module.predict.feedback.forEach((line, i) => {
-    if (i !== module.predict.answer) assert.match(line, /^Not quite/);
+    if (i !== module.predict.answer) assert.match(line, /^(Not quite|Good guess)/);
   });
   return bench;
 }
@@ -169,6 +169,17 @@ test('stage 5: warm water bleaches, cooling brings colour back', () => {
     assert.equal(bench.values.temperature, 45, 'one change at a time');
   }
   assert.deepEqual(bench.values, { temperature: 45, light: 55, pollution: 100 });
+});
+
+test('stage 6: thin air, smaller leaves and more red', () => {
+  const m = LAB_MODULES[6];
+  const red = RIG_MODELS[m.secondIndicator.model];
+  const before = red(startBench(m).values);
+  const bench = walk(m, 100);
+  assert.equal(reading(m, bench), 45);
+  assert.ok(red(bench.values) > before);
+  const { id, ...shown } = m;
+  assert.doesNotMatch(JSON.stringify(shown), /pressure(?! toward)/i, 'lead note 1: say thin air');
 });
 
 test('each station names its own picture slot and every shape places it', () => {

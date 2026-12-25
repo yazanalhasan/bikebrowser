@@ -249,6 +249,10 @@ export default class BioLabScene extends LocalSceneBase {
     if (module.rig !== 'life-needs') this._picture(module.art, this.layout.bench_art);
     APPARATUS[module.rig]?.(this, this.layout.bench_plant, value, bench.values);
     this._renderIndicator(value);
+    const second = module.secondIndicator;
+    if (second) {
+      this._renderIndicator(RIG_MODELS[second.model](bench.values), second, this.layout.bench_health_2);
+    }
     module.sliders.forEach((slider, i) => this._renderSlider(slider, this.layout[`bench_slider_${i}`], i));
 
     if (bench.step === 'name') {
@@ -257,10 +261,8 @@ export default class BioLabScene extends LocalSceneBase {
     } else this._renderPrompt();
   }
 
-  _renderIndicator(value) {
-    const o = this.layout.bench_health;
+  _renderIndicator(value, indicator = this._module.indicator, o = this.layout.bench_health) {
     this._box(o, { fill: 0xffffff });
-    const { indicator } = this._module;
     // A fixed colour for readings where low is not bad, such as a speed.
     const color = indicator.color ?? (value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b);
     const w = (o.w - 6) * (value / 100);
@@ -272,7 +274,7 @@ export default class BioLabScene extends LocalSceneBase {
     const words = indicator.words || ['healthy', 'struggling', 'very sick'];
     const word = words[value >= 70 ? 0 : value >= 35 ? 1 : 2];
     // Wraps rather than run off a narrow bench.
-    this._text(o.x, o.y + o.h / 2 + 3, `${this._module.indicator.label}: ${word}`, 15,
+    this._text(o.x, o.y + o.h / 2 + 3, `${indicator.label}: ${word}`, 15,
       { wordWrap: { width: o.w + 16 } }).setOrigin(0.5, 0);
   }
 
@@ -487,6 +489,32 @@ function lifeNeedsPictures(scene, o, health, values) {
  * fill with their sliders.
  */
 const APPARATUS = {
+  // A sealed chamber with a lettuce. Leaves shrink and redden as the air
+  // thins, and there are fewer dots of air around it.
+  'thin-air': (scene, o, size, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const left = o.x - o.w / 2;
+    const top = o.y - o.h / 2;
+    g.fillStyle(0xeef7ff).fillRoundedRect(left, top, o.w, o.h, 24);
+    g.lineStyle(4, 0x1f2a24).strokeRoundedRect(left, top, o.w, o.h, 24);
+    const air = 30 - Math.round(values.air * 0.22);
+    for (let i = 0; i < air; i += 1) {
+      g.fillStyle(0x7fb2d9).fillCircle(
+        left + o.w * (0.08 + 0.84 * ((i * 0.7549) % 1)), top + o.h * (0.08 + 0.6 * ((i * 0.5698) % 1)), 3,
+      );
+    }
+    const base = top + o.h * 0.76;
+    g.fillStyle(0xb5623c).fillRect(o.x - o.w * 0.2, base, o.w * 0.4, o.h * 0.18);
+    const red = RIG_MODELS['thin-air-red'](values) / 100;
+    const leaf = Math.min(o.w, o.h) * 0.42 * (size / 100);
+    for (const [dx, dy] of [[-0.6, -0.3], [0.6, -0.3], [-0.3, -0.75], [0.3, -0.75], [0, -0.4]]) {
+      const x = o.x + dx * leaf;
+      const y = base + dy * leaf;
+      g.fillStyle(0x5cab4a).fillEllipse(x, y, leaf, leaf * 0.8);
+      g.fillStyle(0xa3324b, red).fillEllipse(x, y - leaf * 0.08, leaf * 0.75, leaf * 0.55);
+      g.lineStyle(2, 0x2f5a2a).strokeEllipse(x, y, leaf, leaf * 0.8);
+    }
+  },
   // A tank with a branching coral. Its colour and the algae inside it go as
   // the reading falls; the lost algae drift in the water.
   'coral-reef': (scene, o, color, values) => {
