@@ -69,7 +69,7 @@ test('the quests the brief leaves with the neighbours are still theirs', () => {
 });
 
 test('the salve and the treatment need Mrs. Ramirez there, not Jamilla', () => {
-  for (const [questId, stepId] of [['desert_healer', 'use_salve'], ['desert_infection', 'treat_infection']]) {
+  for (const [questId, stepId] of [['desert_healer', 'use_salve']]) {
     const step = QUESTS[questId].steps.find((s) => s.id === stepId);
     assert.equal(requiredNpcFor(step), 'mrs_ramirez');
     assert.equal('requiresGiver' in step, false, `${stepId} must not use requiresGiver`);

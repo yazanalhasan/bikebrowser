@@ -831,7 +831,7 @@ const QUESTS = {
     id: 'desert_infection',
     title: 'Desert Infection',
     description:
-      'Mrs. Ramirez ate berries off the ground and feels sick. Help Jamilla find the right germ-fighting plant — the wrong choice will not help!',
+      'Mrs. Ramirez ate berries off the ground and feels sick. Help Jamilla work out what happened, and get Mrs. Ramirez the right help.',
     giver: 'jamilla',
     category: 'science',
     steps: [
@@ -845,14 +845,13 @@ const QUESTS = {
         id: 'learn_contamination',
         type: 'dialogue',
         text:
-          'Here\'s what happened. Tiny germs called bacteria grow on food. Food that is on the ground, damp, and warm? They grow fast. And the "five-second rule" is a myth: germs get on right away! Some plants can fight bacteria. We need one of those.',
+          'Here\'s what happened. Tiny germs called bacteria grow on food. Food that is on the ground, damp, and warm? They grow fast. And the "five-second rule" is a myth: germs get on right away!',
       },
       {
-        id: 'find_antimicrobial',
-        type: 'forage',
-        text: 'Find a plant with strong antimicrobial properties to treat the infection.',
-        requiredItem: 'creosote_leaves',
-        hint: 'Creosote has 50% antimicrobial strength. Its resin kills bacteria on contact.',
+        id: 'learn_no_wild_medicine',
+        type: 'dialogue',
+        text:
+          'Here\'s the most important part. We are not doctors, and a wild plant is not medicine for someone who is sick. It could make things much worse. Sick people need a grown-up and a doctor.',
       },
       {
         id: 'quiz_contamination',
@@ -865,15 +864,14 @@ const QUESTS = {
         ],
       },
       {
-        id: 'treat_infection',
-        type: 'use_item',
-        // The patient, not the quest giver: Jamilla gives and teaches this
-        // quest, but the treatment goes on Mrs. Ramirez, so she is the one
-        // who has to be standing there.
-        requiresNpc: 'mrs_ramirez',
-        text: 'Apply creosote\'s antimicrobial compounds to treat the infection.',
-        requiredItem: 'creosote_leaves',
-        hint: 'Use the creosote leaves you harvested.',
+        id: 'get_help',
+        type: 'quiz',
+        text: 'Mrs. Ramirez has a fever and her stomach hurts. What should you do?',
+        choices: [
+          { label: 'Tell a grown-up and call a doctor', correct: true },
+          { label: 'Give her leaves from a wild plant', correct: false },
+          { label: 'Wait, and keep it a secret', correct: false },
+        ],
       },
       {
         id: 'complete_infection',
@@ -881,7 +879,7 @@ const QUESTS = {
         // Finished at the patient's side.
         requiresNpc: 'mrs_ramirez',
         text:
-          'Mrs. Ramirez is feeling better!\n\nJamilla explains: "The creosote fought the bacteria. But remember, too much creosote is harmful too. The dose makes the poison!"\n\nYou learned: Contamination + Antimicrobial Treatment',
+          'You told a grown-up, and they called a doctor. The doctor took care of Mrs. Ramirez, and now she is feeling better!\n\nJamilla says: "You did the right thing. Never treat a sick person with a wild plant, and never eat berries you find."\n\nYou learned: Germs on Food + Get Help When Someone Is Sick',
       },
     ],
     reward: { items: [], xp: 80, zuzubucks: 40, reputation: 25 },
