@@ -10,16 +10,18 @@ Each stage has two surfaces: a **lab bench** (Jamilla's lab, `LAB-*` cards) and 
 
 | Stage, region | Theme | Lab bench | Region lesson | Pack quest (kept as well) | Engineering pair | Gene module |
 |---|---|---|---|---|---|---|
-| 0 Neighborhood | needs of life, balance | #617, built | #463 | none; Act 1 `desert_healer`, `medicine_balance` stay | bike chain oil (lab card) | chassis choice, no module |
+| 0 Neighborhood | needs of life, balance | #617, built | #463 | none; Act 1 `desert_healer`, `medicine_balance` stay | bike tire pressure (lab card) | chassis choice, no module |
 | 1 Andes | energy in extreme conditions | #619, built | #464 | Andes Q3 "warm the seed bed" | altitude vs battery, #259 | `slow_burner`, `repair_crew` |
 | 2 Anatolia | protecting proteins from heat | #620, built | #468, blocked | T3 "where wheat was first tamed" | engine heat, #466 | `fold_keeper` |
 | 3 Zagros | osmotic balance | #621, built | #476, blocked | 3.3 "who can live on the spoil heap?" | coolant curve, #474 | `salt_shield` |
-| 4 Arabia | transport across membranes | #622, blocked | #484, blocked | 3.3 "a tree that drinks the sea" | sail and buoyancy, #482 | `gate_pumps` |
-| 5 Swahili coast | symbiosis, networks | #623, blocked | #492, blocked | 2.2 "who can drink salty water?" | reef boat, #490 | `reef_partner` |
-| 6 Yunnan | photosynthesis, low pressure | #624, blocked | #500, blocked | 2.2 "life in the second storey" | thin air and lift, #498 | `thin_air_leaf`, `sun_pigment` |
+| 4 Arabia | transport across membranes | #622, built | #484, blocked | 3.3 "a tree that drinks the sea" | sail and buoyancy, #482 | `gate_pumps` |
+| 5 Swahili coast | symbiosis, networks | #623, built | #492, blocked | 2.2 "who can drink salty water?" | reef boat, #490 | `reef_partner` |
+| 6 Yunnan | photosynthesis, low pressure | #624, built | #500, blocked | 2.2 "life in the second storey" | thin air and lift, #498 | `thin_air_leaf`, `sun_pigment` |
 | 7 Space | design life | #625, blocked (opens the capstone bench) | #378 and capstone cards #369-#380 | `capstone-and-act3.md` | ship plus life support, #377, #603 | all, plus antioxidant (#652) |
 
-"Built" means a commit exists on an unmerged branch (`feat/bio-lab`, `feat/bio-lab-modules`) and the card is waiting for QA.
+"Built" means a commit exists on an unmerged branch (`feat/bio-lab`, `feat/bio-lab-modules`, `feat/bio-lab-4-6`) and the card is waiting for QA.
+
+The stage 2-6 region lessons (#468, #476, #484, #492, #500) are held until #268 passes.
 
 Lesson data and sources for stages 0-6: #515. Lab fact check and card text: #618.
 
@@ -50,6 +52,9 @@ Lesson data and sources for stages 0-6: #515. Lab fact check and card text: #618
 | Merge point: Andes altitude data to microbe energy | #464 with #259 |
 | Merge points: Anatolia, Zagros, Arabia, Swahili, Yunnan | #651 |
 | Merge point: Space, ship plus life support | #377, #603 |
+| Merge point: stage 0 | none carded; #651 covers other regions, and bike tire pressure is the lab card's comparison |
+
+Some pairs are analogies only: oil vs heat-shock proteins, coolant vs salt, and sail vs membrane do not share a mechanism (LAB-F S2-7, S3-6, S4-6). No screen text may claim one; #651 records this.
 
 Order: stage 0 first (bench built, lesson #463), Andes as the shared-data template (#464), space last.
 
