@@ -51,11 +51,11 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
     },
   },
   swingarm: {
-    question: 'Set the swingarm pivot low and speed up. What does the back do?',
+    question: 'Zuzu (thinking): So should I put the hinge as high as it goes?',
     predictions: {
-      back_sinks: 'The back sinks',
-      back_rises: 'The back rises',
-      back_stays: 'The back stays put',
+      middle_best: 'No. Somewhere in the middle works best',
+      higher_better: 'Yes. Higher is always better',
+      no_difference: 'The hinge makes no difference',
     },
     nameOrder: ['higher_better', 'lower_better', 'best_between'],
     names: {
@@ -196,4 +196,39 @@ export const MOTO_BALANCER_TEXT = Object.freeze({
     'Jamilla: Some shake is left. That is normal for an engine.',
   ],
   again: "Zuzu: Smooth costs weight. I'll take a little of both.",
+});
+
+/** Lines from docs/motorcycle/DIALOGUE.md section 6. */
+export const MOTO_CHAIN_TEXT = Object.freeze({
+  title: 'Chain bench',
+  intro: [
+    'Zuzu: I give it gas and the back end drops!',
+    'Jamilla: Speeding up pushes weight onto the back wheel.',
+    'Jamilla: The chain pulls too. It can help hold the back up.',
+    'Jamilla: How much help depends on where this hinge sits.',
+  ],
+  replies: {
+    middle_best: 'Jamilla: Yes. Now find that middle spot.',
+    higher_better: 'Jamilla: Too much help lifts the back and makes it stiff. Try it.',
+    no_difference: 'Jamilla: Move the hinge, then give it gas. Watch the back.',
+  },
+  hint: 'Notebook: Change the hinge. Then press Go and watch.',
+  testStep: 'Move the hinge. Press Go with it low, middle and high.',
+  nameStep: 'You tried the hinge. Now say what you found.',
+  doneStep: 'You found the hinge sweet spot.',
+  testButton: 'Go',
+  sliderLow: 'Low hinge',
+  sliderHigh: 'High hinge',
+  meters: ['Back sinks', 'Rear grip'],
+  tried: { squat: 'Low', sweet: 'Middle', lift: 'High' },
+  outcome: {
+    squat: 'Zuzu: The back sinks and the front feels floaty.',
+    sweet: 'Zuzu: It stays put. The tire holds on.',
+    lift: 'Zuzu: Now the back pops up and feels stiff. The tire slips!',
+  },
+  done: [
+    'Notebook: Sinking is called squat. The chain can fight squat. The hinge sets how much.',
+    'Zuzu: Not too low, not too high. Good.',
+  ],
+  again: "Zuzu: Gas on, back steady. That's the one.",
 });

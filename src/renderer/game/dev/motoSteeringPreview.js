@@ -10,11 +10,13 @@ import Phaser from 'phaser';
 import MotoSteeringScene from '../scenes/MotoSteeringScene.js';
 import MotoClutchScene from '../scenes/MotoClutchScene.js';
 import MotoBalancerScene from '../scenes/MotoBalancerScene.js';
+import MotoChainScene from '../scenes/MotoChainScene.js';
 
 const BENCHES = {
   steering: MotoSteeringScene,
   clutch: MotoClutchScene,
   balancer: MotoBalancerScene,
+  swingarm: MotoChainScene,
 };
 const asked = new URLSearchParams(window.location.search).get('bench');
 const Bench = Object.hasOwn(BENCHES, asked) ? BENCHES[asked] : MotoSteeringScene;

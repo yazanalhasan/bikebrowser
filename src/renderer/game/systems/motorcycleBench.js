@@ -138,7 +138,7 @@ export const MOTORCYCLE_SYSTEMS = Object.freeze([
     kind: 'slider',
     run: swingarmResult,
     needs: ['squat', 'sweet', 'lift'],
-    predictions: ['back_sinks', 'back_rises', 'back_stays'],
+    predictions: ['middle_best', 'higher_better', 'no_difference'],
     names: ['best_between', 'higher_better', 'lower_better'],
     answer: 'best_between',
   },
