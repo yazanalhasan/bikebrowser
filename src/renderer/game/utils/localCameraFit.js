@@ -141,6 +141,37 @@ export function localCameraFit({
 }
 
 /**
+ * Camera centre Y that keeps a room's north gate out from under the HUD.
+ *
+ * On an upright screen the HUD cards cover the top third, so the view has to
+ * reach above the room's north edge. North of `holdY` the camera holds with
+ * `topY` (the highest thing that must be seen) `gap` below the HUD; walking
+ * south it follows one for one until the room's south edge is in view.
+ *
+ * All values are world pixels; `hudBottom` is measured from the view's top.
+ *
+ * @returns {number} world-space view centre Y
+ */
+export function northGateCenterY({
+  playerY, holdY, viewHeight, worldHeight, hudBottom, topY, gap = 0,
+}) {
+  const atGate = topY - hudBottom - gap + viewHeight / 2;
+  const atSouth = Math.max(atGate, worldHeight - viewHeight / 2);
+  return Math.min(atGate + Math.max(0, playerY - holdY), atSouth);
+}
+
+/**
+ * The nearest x to `x` at which something `width` wide, centred there, is
+ * wholly inside the view with `margin` to spare. World pixels.
+ */
+export function keepInViewX({
+  x, width, centerX, viewWidth, margin = 0,
+}) {
+  const reach = Math.max(0, (viewWidth - width) / 2 - margin);
+  return Math.min(Math.max(x, centerX - reach), centerX + reach);
+}
+
+/**
  * Where the camera should be CENTRED for a given fit.
  *
  * Centre, not scroll, on purpose. Phaser's `camera.scrollX` is the left edge

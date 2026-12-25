@@ -24,10 +24,28 @@
       "h": 28,
       "_note": "Back up to Home Street. Lines up with the street's south gap."
     },
+    "exit_zone_sign": {
+      "x": 369,
+      "y": 14,
+      "w": 122,
+      "h": 28,
+      "_note": "The same way out, west of the gate (x 308-430), so walking north into any part of the landscape Home Street sign leaves too."
+    },
     "street_sign": {
       "x": 400,
       "y": 64,
       "_note": "Left of the gate. Not on the spawn (530,90), and well inside the area the viewport frame leaves visible on a wide window - at x=760 the board was cut off by the right-hand band."
+    },
+    "street_sign_portrait": {
+      "x": 530,
+      "y": -62,
+      "_note": "Upright screens: on the apron over the gate, so Zuzu standing in the gate does not cover it. Landscape has no room above y=0 and uses street_sign."
+    },
+    "north_gate_view": {
+      "y": 160,
+      "gap": 16,
+      "side": 4,
+      "_note": "Upright screens: while Zuzu is north of y the camera holds with the sign `gap` px below the HUD cards. y is south of both spawns. The sign slides sideways to stay `side` px inside the view."
     },
     "scene_label": {
       "x": 640,

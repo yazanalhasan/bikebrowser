@@ -19,6 +19,8 @@ import OverworldScene from './scenes/OverworldScene.js';
 import ZuzuGarageScene from './scenes/ZuzuGarageScene.js';
 import MaterialLabScene from './scenes/MaterialLabScene.js';
 import ThermalRigScene from './scenes/ThermalRigScene.js';
+import EbikeBenchScene from './scenes/EbikeBenchScene.js';
+import BatteryPackScene from './scenes/BatteryPackScene.js';
 import StreetBlockScene from './scenes/StreetBlockScene.js';
 import DesertEdgeScene from './scenes/DesertEdgeScene.js';
 import DogParkScene from './scenes/DogParkScene.js';
@@ -77,6 +79,8 @@ export const SCENE_LIST = [
   { key: 'DesertTrailScene', scene: DesertTrailScene },
   { key: 'MountainScene', scene: MountainScene },
   { key: 'ExplainerScene', scene: ExplainerScene },
+  { key: 'EbikeBenchScene', scene: EbikeBenchScene },
+  { key: 'BatteryPackScene', scene: BatteryPackScene },
   { key: 'CognitiveQuestScene', scene: CognitiveQuestScene },
   // World map + sub-scenes
   { key: 'WorldMapScene', scene: WorldMapScene },
@@ -196,6 +200,10 @@ export function createGameConfig(parent, width, height, startScene) {
         debug: false,
       },
     },
+    // Phaser would otherwise also read presses on the DOM controls over the
+    // canvas (movement pad, HUD buttons) as taps on the world under them.
+    // See systems/offCanvasRelease.js.
+    input: { windowEvents: false },
     scene: allScenes,
     disableContextMenu: true,
     pauseOnBlur: false,

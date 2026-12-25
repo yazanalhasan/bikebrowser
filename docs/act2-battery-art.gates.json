@@ -1,0 +1,74 @@
+{
+ "bat_cell_lfp.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_cell_nmc.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_clamp_neg.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_clamp_pos.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lamp_bright.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lamp_dim.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lamp_glare.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lamp_half.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lamp_off.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lead_neg.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_lead_pos.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "bat_station.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ }
+}

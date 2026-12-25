@@ -57,6 +57,8 @@ test('a correct answer below the top scores correct at 390x844',
     // which is what a child does, and what index 0 cannot be.
     const answer = page.locator('button', { hasText: staged.correctLabel });
     await expect(answer.first()).toBeVisible();
+    // The card ignores taps for a moment after it opens.
+    await expect(answer.first()).toBeEnabled();
     const box = await answer.first().boundingBox();
     expect(box, 'the correct answer is on the screen').not.toBeNull();
     expect(box.height, 'and is finger-sized').toBeGreaterThanOrEqual(44);
@@ -104,6 +106,7 @@ test('a wrong answer below the top is still marked wrong at 390x844',
     expect(staged.wrongAt).toBeGreaterThan(0);
 
     const answer = page.locator('button', { hasText: staged.wrongLabel });
+    await expect(answer.first()).toBeEnabled();
     const box = await answer.first().boundingBox();
     expect(box).not.toBeNull();
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);

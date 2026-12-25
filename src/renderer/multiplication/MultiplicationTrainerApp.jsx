@@ -177,7 +177,7 @@ export default function MultiplicationTrainerApp() {
           reactionTimeMs: timing.reactionTimeMs,
         }
       ].slice(-12));
-      setFeedback(`Close. ${currentQuestion.expression} is ${currentQuestion.answer}. Try the split: ${currentQuestion.explanation}`);
+      setFeedback(`Not yet. ${currentQuestion.expression} is ${currentQuestion.answer}. Try the split: ${currentQuestion.explanation}`);
     } else {
       setFeedback(`${currentQuestion.expression} = ${currentQuestion.answer}. ${scenario.story}`);
     }

@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { spawnObstacles } from '../src/renderer/game/systems/obstacleSystem.js';
+import { loadGame } from '../src/renderer/game/systems/saveSystem.js';
 import { SCENE_OBSTACLES } from '../src/renderer/game/data/obstacles.js';
 import { getSceneObstacles } from '../src/renderer/game/data/obstacles.js';
 
@@ -153,4 +154,32 @@ test('the wilted plant no longer promises a path it does not open', () => {
     puzzle.successMessage, /hidden path/i,
     'no hidden path is opened, so do not send a child looking for one',
   );
+});
+
+test('mending the fence does not use up the wrench (#159)', () => {
+  const scene = makeScene('DogParkScene', baseState({ inventory: ['wrench'] }));
+  spawnObstacles(scene);
+  scene._interactables.find((i) => i.label === 'Broken Fence').onInteract();
+
+  const after = scene.registry.get('gameState');
+  assert.ok(after.solvedObstacles.includes('broken_fence'));
+  assert.deepEqual(after.inventory, ['wrench'], 'a tool stays in the toolbox');
+});
+
+test('a save that already lost the wrench to the fence gets it back (#159)', () => {
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => store.get(k) ?? null,
+    setItem: (k, v) => store.set(k, v),
+    removeItem: (k) => store.delete(k),
+  };
+  const load = (save) => {
+    store.set('bikebrowser_game_save', JSON.stringify({ version: 8, ...save }));
+    return loadGame().inventory;
+  };
+  assert.deepEqual(load({ inventory: ['tire_lever'], solvedObstacles: ['broken_fence'] }), ['tire_lever', 'wrench']);
+  // Never a second one, and never to a save the fence did not touch.
+  assert.deepEqual(load({ inventory: ['wrench'], solvedObstacles: ['broken_fence'] }), ['wrench']);
+  assert.deepEqual(load({ inventory: ['tire_lever'], solvedObstacles: [] }), ['tire_lever']);
+  delete globalThis.localStorage;
 });

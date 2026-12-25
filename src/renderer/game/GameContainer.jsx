@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router-dom';
 import Phaser from 'phaser';
 import { attachLayoutEditor, createGameConfig } from './config.js';
 import { loadGame, saveGame, resetGame, hasSave } from './systems/saveSystem.js';
+import { attachOffCanvasRelease } from './systems/offCanvasRelease.js';
 import { getQuestSummary, getInventoryDisplay, getJournalEntries } from './ui/gameHud.js';
 import { TOAST_LIFE_MS } from './ui/toastStyle.js';
 import GameToast from './GameToast.jsx';
@@ -25,7 +26,7 @@ import useGameAudio from './audio/useGameAudio.js';
 import { useLearningStore } from '../learning/learningStore.js';
 import { BAKED_TEXTURE_KEYS } from './systems/groundBake.js';
 import { getQuestBoard, getQuestRowGuidance, getNewlyUnlocked } from './data/questBoard.js';
-import { getShopItems } from './data/shop.js';
+import { getShopItems, purchaseGrant } from './data/shop.js';
 import { addItem, removeItem, hasItem } from './systems/inventorySystem.js';
 import { processEvent as processKnowledgeEvent } from './systems/knowledgeSystem.js';
 import { checkMilestones, applyRewards, getAvailableMilestones, getCompletedMilestones, getProgressionSummary } from './systems/milestoneEngine.js';
@@ -33,7 +34,7 @@ import { CATEGORY_ICONS, PHASE_NAMES } from './data/milestones.js';
 import { canCraft, craft, getAllRecipes } from './systems/craftingSystem.js';
 import { completeFieldLesson } from './systems/interactionManager.js';
 import { evaluateAct1 } from './systems/act1Progress.js';
-import ITEMS from './data/items.js';
+import ITEMS, { itemName } from './data/items.js';
 import MaterialLogEntry from './components/MaterialLogEntry.jsx';
 import HudIcon from './components/HudIcon.jsx';
 import { itemSlot, shopSlot } from './ui/hudIcons.js';
@@ -51,6 +52,7 @@ import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWit
 import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
 import { resolveInGameBackAction } from './systems/backNavigation.js';
 import { describeCondition } from './systems/milestoneText.js';
+import useTapGuard from './components/useTapGuard.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
 import { getZoneLabel } from './ui/zoneLabel.js';
@@ -216,7 +218,7 @@ function getDialogPrimaryAction(dialog, state) {
       label: hasRequiredItem
         ? 'Continue'
         : craftCheck.canCraft
-          ? `Craft ${step.requiredRecipe.replace(/_/g, ' ')}`
+          ? `Craft ${itemName(step.requiredRecipe)}`
           : 'Close',
       canAdvance: hasRequiredItem || craftCheck.canCraft,
       craftRecipe: !hasRequiredItem && craftCheck.canCraft ? step.requiredRecipe : null,
@@ -227,7 +229,7 @@ function getDialogPrimaryAction(dialog, state) {
   if (step.type === 'use_item') {
     const hasRequiredItem = hasItem(inventory, step.requiredItem);
     return {
-      label: hasRequiredItem ? `Use ${step.requiredItem.replace(/_/g, ' ')}` : 'Close',
+      label: hasRequiredItem ? `Use ${itemName(step.requiredItem)}` : 'Close',
       canAdvance: hasRequiredItem,
       hint: step.hint || 'Find the required item first.',
     };
@@ -385,6 +387,7 @@ export default function GameContainer() {
   const [physicsHUD, setPhysicsHUD] = useState(null);
   const [showPhysicsHUD, setShowPhysicsHUD] = useState(false);
   const [physicsQuestion, setPhysicsQuestion] = useState(null);
+  const quizGuard = useTapGuard(physicsQuestion);
 
   // Milestones panel
   const [showMilestones, setShowMilestones] = useState(false);
@@ -596,6 +599,7 @@ export default function GameContainer() {
     const config = createGameConfig(el, width, height, startScene);
     const game = new Phaser.Game(config);
     gameRef.current = game;
+    const detachOffCanvasRelease = attachOffCanvasRelease(game);
 
     // Console buffer for gameplay reports. It stays local to the browser
     // and only exports when the player copies a diagnostic report.
@@ -916,6 +920,7 @@ export default function GameContainer() {
       window.removeEventListener('pagehide', cancelSpeech);
       cancelSpeech(); // Exit Game, Home
       resizeObserver.disconnect();
+      detachOffCanvasRelease();
       game.destroy(true);
       gameRef.current = null;
       if (E2E_HANDLE_ENABLED && window.__phaserGame === game) {
@@ -2159,8 +2164,8 @@ export default function GameContainer() {
             const updated = {
               ...s,
               zuzubucks: s.zuzubucks - cost,
-              upgrades: [...(s.upgrades || []), itemId],
-              journal: [...s.journal, `Purchased: ${itemId} for ${cost} Zuzubucks`],
+              ...purchaseGrant(s, itemId),
+              journal: [...s.journal, `Purchased: ${itemName(itemId)} for ${cost} Zuzubucks`],
             };
             game.registry.set('gameState', updated);
             saveGame(updated);
@@ -2426,6 +2431,9 @@ export default function GameContainer() {
               of a 390px-tall screen. A column layout keeps the answers
               and Skip pinned while the question itself scrolls. */}
           <div
+            ref={quizGuard.ref}
+            role="dialog"
+            aria-label="Physics Challenge"
             className="bg-white rounded-2xl shadow-2xl p-4 sm:p-5 max-w-sm mx-4
                        my-auto border-2 border-blue-300 flex flex-col"
             style={{ maxHeight: 'calc(100% - 0.5rem)' }}
@@ -2450,7 +2458,10 @@ export default function GameContainer() {
               {physicsQuestion.choices.map((choice, i) => (
                 <button
                   key={i}
-                  onClick={() => {
+                  disabled={!quizGuard.armed}
+                  onPointerDown={quizGuard.onPointerDown}
+                  onClick={(event) => {
+                    if (!quizGuard.accepts(event)) return;
                     const game = gameRef.current;
                     const mcp = game?.registry?.get('mcp');
                     const physEd = mcp?.getSystem('physics_education');
@@ -2478,7 +2489,7 @@ export default function GameContainer() {
                   className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-2
                              min-h-[44px] text-[13px] leading-snug
                              font-medium text-blue-800 hover:bg-blue-100
-                             active:scale-[0.98] text-left"
+                             active:scale-[0.98] disabled:opacity-60 text-left"
                 >
                   {choice.label}
                 </button>
@@ -2488,9 +2499,14 @@ export default function GameContainer() {
             {/* A real control: it was an 11px grey line 16px tall, which
                 is neither readable nor hittable on a phone. */}
             <button
-              onClick={() => { setPhysicsQuestion(null); recordQuestionDismissed(); cancelSpeech(); }}
+              disabled={!quizGuard.armed}
+              onPointerDown={quizGuard.onPointerDown}
+              onClick={(event) => {
+                if (!quizGuard.accepts(event)) return;
+                setPhysicsQuestion(null); recordQuestionDismissed(); cancelSpeech();
+              }}
               className="mt-2 min-h-[44px] w-full shrink-0 rounded-xl text-[13px] font-medium
-                         text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                         text-gray-500 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-60"
             >Skip this one</button>
           </div>
         </div>

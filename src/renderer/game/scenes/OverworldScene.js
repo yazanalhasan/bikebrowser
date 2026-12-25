@@ -22,7 +22,7 @@ import { getLocalScenes, isSceneUnlocked, getSpawn } from '../systems/sceneRegis
 import { sceneHasActiveQuestTarget } from '../systems/questZoneHints.js';
 import { formatInteractPrompt } from '../ui/interactPrompt.js';
 import {
-  WORLD, BOUNDARY_PADDING, CAMERA, remapLegacyPosition,
+  WORLD, BOUNDARY_PADDING, CAMERA, clampToWorld,
 } from '../data/neighborhoodLayout.js';
 import MCPSystem from '../systems/MCPSystem.js';
 import { getUnlockProgress } from '../systems/sceneRegistry.js';
@@ -189,9 +189,9 @@ export default class OverworldScene extends Phaser.Scene {
     // --- Player ---
     let spawnX, spawnY;
     if (state?.player?.scene === SCENE_KEY) {
-      const remapped = remapLegacyPosition(state.player);
-      spawnX = remapped.x;
-      spawnY = remapped.y;
+      const saved = clampToWorld(state.player);
+      spawnX = saved.x;
+      spawnY = saved.y;
     } else {
       // Try to find a named spawn based on where the player came from
       const spawn = getSpawn(SCENE_KEY, this._resolveSpawnName(state));

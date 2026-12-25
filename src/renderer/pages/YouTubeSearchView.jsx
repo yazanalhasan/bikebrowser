@@ -54,7 +54,7 @@ function YouTubeSearchView() {
   const publicPagesHost = isPublicPagesHost();
 
   const [videos, setVideos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(query));
   const [error, setError] = useState(null);
   const [warning, setWarning] = useState(null);
   const [searchInput, setSearchInput] = useState(query);
@@ -70,7 +70,13 @@ function YouTubeSearchView() {
       return () => {};
     }
 
-    if (query && backendReady) {
+    if (!query) {
+      // Arriving here from a finished search: nothing from it belongs on the blank page.
+      setVideos([]);
+      setError(null);
+      setWarning(null);
+      setLoading(false);
+    } else if (backendReady) {
       performSearch(query);
     }
 
@@ -250,7 +256,7 @@ function YouTubeSearchView() {
         </form>
         
         <div className="mt-3 flex items-center justify-between flex-wrap gap-2">
-          <div className="text-gray-600">
+          <div className={query ? 'text-gray-600' : 'invisible'}>
             Searching for: <span className="font-semibold text-gray-800">{query}</span>
             {searchMode === 'ai' && (
               <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
@@ -355,7 +361,7 @@ function YouTubeSearchView() {
           </div>
         )}
 
-        {!publicPagesHost && !loading && !error && videos.length === 0 && (
+        {!publicPagesHost && query && !loading && !error && videos.length === 0 && (
           <div className="bg-yellow-100 border-2 border-yellow-400 rounded-xl p-8 text-center">
             <p className="text-2xl text-yellow-800 font-semibold mb-4">
               🔍 No videos found
