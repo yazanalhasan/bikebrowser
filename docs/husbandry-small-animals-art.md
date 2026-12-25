@@ -5,7 +5,7 @@ Husbandry art: cat and guinea pig (card #342). Every file is status **reference*
 | key | origin | size | max | anchor | sha256 |
 |---|---|---|---|---|---|
 | `hus_cat_idle` | generated | 40x40 | 40 | ground | `45690b7c42e14ca0014466984a590a435ff1f1103f54bff0a62dd38fd408d3ca` |
-| `hus_cat_act` | generated | 39x25 | 40 | ground | `5b8b6e4683128e2aef9d3edc8e17225bb7a0e01485b0129b0358094baf244685` |
+| `hus_cat_act` | generated | 39x25 | 40 | ground | `162a8485a3bb86b8c871b3b48b5cc4a9cfd8bf53d2531ea65d00e4c7a37f4f3e` |
 | `hus_guineapig_idle` | generated | 30x21 | 32 | ground | `946c8a8cea4efc9aef33b54b665e5d16cf243f7bffc1b3bf92dce619ba511e6b` |
 | `hus_guineapig_act` | generated | 32x25 | 32 | ground | `ee507378adb32042ae1d8dcd53cbdfcc713dee63dc8b2b9c0efc190c3dd0c89c` |
 
@@ -25,7 +25,7 @@ Prompt: one single house cat in side view walking with its tail held high, orang
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, dog, lion, tiger, kitten, blood, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right
 
 ### hus_guineapig_idle (seed 9, raw sha256 `5690a94272b7c6320044c69af2fc923bb7e72198f77f6500bca9ec132d60a7f4`, GPU 1)
 

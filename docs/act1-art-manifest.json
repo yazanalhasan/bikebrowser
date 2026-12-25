@@ -11295,7 +11295,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "5b8b6e4683128e2aef9d3edc8e17225bb7a0e01485b0129b0358094baf244685",
+      "sha256": "162a8485a3bb86b8c871b3b48b5cc4a9cfd8bf53d2531ea65d00e4c7a37f4f3e",
       "qa": {
         "score": 4,
         "notes": "Husbandry small-animals 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11323,7 +11323,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right",
         "raw_sha256": "783fdaf1bc9bd2d7fbca3cbf2b5c0b58a4ee639c27582cd7be56675638d3822c",
         "gpu_index": 1,
         "date": "2026-12-25",

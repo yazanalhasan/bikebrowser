@@ -48,7 +48,11 @@
       "max_px": 40,
       "origin": "generated",
       "stem": "cat_act_7",
-      "ops": [],
+      "ops": [
+        {
+          "op": "flip"
+        }
+      ],
       "description": "Cat visiting: orange tabby walking with tail up, faces right.",
       "post": ""
     },
