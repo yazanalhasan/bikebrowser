@@ -35,7 +35,9 @@ export function checkArtSet(set) {
       assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), row.sha256, `${slot.key}: sha256 differs from provenance`);
       const png = PNG.sync.read(bytes);
       assert.ok(Math.max(png.width, png.height) <= slot.maxPx, `${slot.key}: ${png.width}x${png.height} over ${slot.maxPx}`);
-      if (slot.kind === 'zone') {
+      if (slot.kind === 'icon') {
+        assert.deepEqual([png.width, png.height], [32, 32], `${slot.key}: icons are 32x32`);
+      } else if (slot.kind === 'zone') {
         assert.ok(png.width >= 256 && png.height >= 128, `${slot.key}: zone backdrop too small`);
       } else {
         const a = (x, y) => png.data[(y * png.width + x) * 4 + 3];
