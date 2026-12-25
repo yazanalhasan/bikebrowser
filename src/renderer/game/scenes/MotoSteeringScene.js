@@ -27,7 +27,7 @@ import { expandSmallTapTargets } from '../systems/phoneReadable.js';
 import { METER_TONES } from '../systems/motoMeterTones.js';
 import {
   MOTORCYCLE_SYSTEMS, SETTING_MIN, SETTING_MAX, steeringResult, systemProgress,
-  completedSystems, recordPrediction, recordTest, recordName,
+  completedSystems, getMotorcycleSystem, recordPrediction, recordTest, recordName,
 } from '../systems/motorcycleBench.js';
 import { MOTORCYCLE_SYSTEM_TEXT, MOTO_STEERING_TEXT as T } from '../data/motorcycleText.js';
 
@@ -71,6 +71,12 @@ export default class MotoSteeringScene extends Phaser.Scene {
     this._message = data?.message ?? T.intro.join('\n');
     this._messageColor = data?.messageColor ?? C.cream;
     this._at = data?.at ?? 0;
+    // Choices are shown in a shuffled order (DIALOGUE.md section 10).
+    const system = getMotorcycleSystem(SYSTEM);
+    this._order = data?.order ?? {
+      predictions: Phaser.Utils.Array.Shuffle([...system.predictions]),
+      names: Phaser.Utils.Array.Shuffle([...system.names]),
+    };
     this._focusId = null;
     // The focus ring is for a keyboard; on touch it would look like a picked answer.
     this._keys = data?.keys ?? false;
@@ -143,7 +149,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
     if (portrait !== Boolean(this._design.portrait) || compact !== Boolean(this._design.compact)) {
       this.scene.restart({
         returnSceneKey: this._returnSceneKey, setting: this._setting, ridden: this._ridden,
-        message: this._message, messageColor: this._messageColor, keys: this._keys, at: this._at,
+        message: this._message, messageColor: this._messageColor, keys: this._keys, at: this._at, order: this._order,
       });
       return;
     }
@@ -304,10 +310,10 @@ export default class MotoSteeringScene extends Phaser.Scene {
     let heading = '';
     if (progress.step === 'predict') {
       heading = T.guessHeading;
-      entries = Object.entries(words.predictions).map(([id, label]) => ({ id: `guess_${id}`, label, press: () => this._guess(id) }));
+      entries = this._order.predictions.map((id) => ({ id: `guess_${id}`, label: words.predictions[id], press: () => this._guess(id) }));
     } else if (progress.step === 'name') {
       heading = T.nameHeading;
-      entries = words.nameOrder.map((id) => ({ id: `name_${id}`, label: words.names[id], press: () => this._name(id) }));
+      entries = this._order.names.map((id) => ({ id: `name_${id}`, label: words.names[id], press: () => this._name(id) }));
     } else if (progress.step === 'done') {
       this._box(c.x, c.y + c.headH, c.w, c.btnH, C.inset, C.good);
       this._text(c.x + c.w / 2, c.y + c.headH + c.btnH / 2, words.names[progress.named], {

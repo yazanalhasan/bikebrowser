@@ -14,8 +14,6 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       turns_slower: 'It holds straight better, but turns slower',
       turns_same: 'Nothing changes',
     },
-    // Display order, so the right sentence is not always first.
-    nameOrder: ['no_change', 'stable_slower', 'stable_quicker'],
     names: {
       stable_slower: 'More stable means slower to turn',
       stable_quicker: 'More stable means quicker to turn',
@@ -29,7 +27,6 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       let_go_fast: 'Let go of the lever fast',
       keep_in: 'Keep the lever pulled in the whole time',
     },
-    nameOrder: ['only_on_off', 'makes_power', 'little_at_a_time'],
     names: {
       little_at_a_time: 'The clutch lets power through a little at a time',
       only_on_off: 'The clutch is only ever on or off',
@@ -43,7 +40,6 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       bigger_smoother: 'Bigger is always smoother',
       engine_lighter: 'The engine gets lighter',
     },
-    nameOrder: ['calm_and_light', 'calm_but_heavy', 'bigger_smoother'],
     names: {
       calm_but_heavy: 'Balance weights calm the shaking but add weight',
       calm_and_light: 'Balance weights calm the shaking for free',
@@ -57,7 +53,6 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       higher_better: 'Yes. Higher is always better',
       no_difference: 'The hinge makes no difference',
     },
-    nameOrder: ['higher_better', 'lower_better', 'best_between'],
     names: {
       best_between: 'The best grip is between too low and too high',
       higher_better: 'Higher is always better',
@@ -70,7 +65,6 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       push_left: 'Push the left grip',
       push_right: 'Push the right grip',
     },
-    nameOrder: ['push_right_go_left', 'bars_do_nothing', 'push_left_go_left'],
     names: {
       push_left_go_left: 'To turn left, push left. The bike leans, then turns',
       push_right_go_left: 'To turn left, push right',

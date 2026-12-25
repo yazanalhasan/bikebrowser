@@ -39,7 +39,6 @@ test('every choice in the model has words, and each name is shown once', () => {
     const words = MOTORCYCLE_SYSTEM_TEXT[system.id];
     assert.deepEqual(Object.keys(words.predictions).sort(), [...system.predictions].sort(), system.id);
     assert.deepEqual(Object.keys(words.names).sort(), [...system.names].sort(), system.id);
-    assert.deepEqual([...words.nameOrder].sort(), [...system.names].sort(), system.id);
   }
 });
 
@@ -71,4 +70,10 @@ test('the guess uses the words in the script', () => {
     turns_quicker: 'It holds straight better and turns faster',
     turns_same: 'Nothing changes',
   });
+});
+
+test('the guesses and the names are shuffled, and keep their order on rotation', () => {
+  assert.equal(scene.match(/Phaser\.Utils\.Array\.Shuffle/g)?.length, 2);
+  assert.doesNotMatch(scene, /nameOrder|Object\.entries\(words\.predictions\)/);
+  assert.match(scene, /order: this\._order/);
 });
