@@ -97,7 +97,7 @@ export const VEHICLE_UPGRADES = Object.freeze({
 export const NEXT_REGION_MARKER = Object.freeze({
   region: 'turkish',
   name: 'Anatolia',
-  mapPos: Object.freeze({ x: 0.9, y: 0.18 }),
+  mapPos: Object.freeze({ x: 0.76, y: 0.08 }),
   hint: 'Needs a finished motorcycle.',
 });
 

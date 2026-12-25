@@ -92,7 +92,7 @@ function zoneDialog(state, mark) {
 
 /** Dots in fives, so a child can count them at a glance. */
 function dots(n) {
-  return Array.from({ length: n }, (_, i) => `●${(i + 1) % 5 === 0 ? '  ' : ' '}`).join('').trim();
+  return Array.from({ length: n }, (_, i) => `⬤${(i + 1) % 5 === 0 ? '   ' : ' '}`).join('').trim();
 }
 
 function countingDialog(state, note = '') {

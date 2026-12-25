@@ -28,7 +28,7 @@ test('every tray offers three different signs with the right one among them', ()
 
 test('the dots match the tray, and only the matching sign moves on', () => {
   const s = readyState();
-  assert.equal((openStation(s, 'counting_guide') && applyAction(s, { t: 'andes_count' }).dialog.text.match(/●/g)).length, COUNTING_ROUNDS[0]);
+  assert.equal((openStation(s, 'counting_guide') && applyAction(s, { t: 'andes_count' }).dialog.text.match(/⬤/g)).length, COUNTING_ROUNDS[0]);
   const wrong = countingSigns(countingTarget(s)).find((n) => n.value !== countingTarget(s));
   assert.equal(applyAction(s, { t: 'andes_number', value: wrong.value }).state, s);
 });
