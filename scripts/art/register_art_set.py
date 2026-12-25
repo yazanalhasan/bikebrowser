@@ -187,6 +187,14 @@ def main():
                 arr, _n = eg.clean_sprite(np.array(im))
                 im = Image.fromarray(arr, 'RGBA')
             im.save(os.path.join(out, it['file']))
+        if cfg.get('pose_edits'):
+            import importlib
+            pose_edits = importlib.import_module(cfg["pose_edits"])
+            def load(key):
+                return Image.open(os.path.join(out, key + '.png')).convert('RGBA')
+            for key in pose_edits.NOTES:
+                image = pose_edits.render(key, load)
+                Image.fromarray(eg.clean_sprite(np.array(image))[0]).save(os.path.join(out, key + '.png'))
     rows = []
     for it in cfg['items']:
         f = os.path.join(out, it['file'])

@@ -11246,7 +11246,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "7fcd3f5c0aeb5fd47ccc40dd65ecdbc03a3a4b49e672c66c26ceea95796cf028",
+      "sha256": "c4daf95a3c8ea312208ce3ee75741ab2694f77b5cd673491ac3a6733f2472338",
       "qa": {
         "score": 4,
         "notes": "Husbandry camelids-camels 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11274,7 +11274,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; Remove ground stripe and face right in camelid_poses.py.",
         "raw_sha256": "6db76d1a72deb91183204cfb45db35f045d7a997165e356e2790b6f910d618ed",
         "gpu_index": 1,
         "date": "2026-12-25",
@@ -11295,7 +11295,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, img2img from our own idle render)",
-      "sha256": "03f9b390ef3e7423a0372f32e77939e87eee54229d30bd9b8a0183a59d40ef70",
+      "sha256": "a76ade89649baf20941da09a836b83b92294599e70b26ba68adec6c7fc240204",
       "qa": {
         "score": 4,
         "notes": "Husbandry camelids-camels 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11323,7 +11323,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py Face right in camelid_poses.py.",
         "raw_sha256": "f6213965342d81eea27d20dbc9501d45867ece3080ea4a4be61d4a75465ef9e4",
         "gpu_index": 1,
         "init_image": "llama_graze_init.png (sha256 ff4a239232fb13adac8d7b7dce92e82123458e1e32ba85273ec9387d96229189)",
@@ -11495,7 +11495,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "ceb822aa224bbef8165b46dbdea4bf045ad12a53cb5e905ad6f9709764a585cc",
+      "sha256": "b3c3c9e4e2a49729f92419d6931f03e8f3f386e2a08d5a658c1e4a5cf5e1ef89",
       "qa": {
         "score": 4,
         "notes": "Husbandry camelids-camels 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11523,7 +11523,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; recolour sat x0.7 val x1.04",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; recolour sat x0.7 val x1.04; Remove ground stripe in camelid_poses.py.",
         "raw_sha256": "3172728a4f329e2c2ddfa6f34d09a9f2394ecaf19a2aa663ca1c1948937ba0ce",
         "gpu_index": 1,
         "date": "2026-12-25",

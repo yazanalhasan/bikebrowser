@@ -4,12 +4,12 @@ Husbandry art: camelids and camels (card #341). Every file is status **reference
 
 | key | origin | size | max | anchor | sha256 |
 |---|---|---|---|---|---|
-| `hus_llama_idle` | generated | 50x62 | 64 | ground | `7fcd3f5c0aeb5fd47ccc40dd65ecdbc03a3a4b49e672c66c26ceea95796cf028` |
-| `hus_llama_act` | generated | 62x35 | 64 | ground | `03f9b390ef3e7423a0372f32e77939e87eee54229d30bd9b8a0183a59d40ef70` |
+| `hus_llama_idle` | generated | 50x62 | 64 | ground | `c4daf95a3c8ea312208ce3ee75741ab2694f77b5cd673491ac3a6733f2472338` |
+| `hus_llama_act` | generated | 62x35 | 64 | ground | `a76ade89649baf20941da09a836b83b92294599e70b26ba68adec6c7fc240204` |
 | `hus_alpaca_idle` | generated | 46x64 | 64 | ground | `465beed040b023b915e1f053326fa15b30f3967a1b115a2dbed45b86e2955587` |
 | `hus_alpaca_act` | generated | 64x44 | 64 | ground | `5549bffd97ea261af3ef7c1d971f77e099af591358ba2081c360e5917fb445c9` |
 | `hus_camel_idle` | generated | 62x60 | 64 | ground | `dab513ea939052c1894e8ba32ffb42d46d176ce7bd6a41c4e5de82dd82683bdb` |
-| `hus_camel_act` | generated | 62x57 | 64 | ground | `ceb822aa224bbef8165b46dbdea4bf045ad12a53cb5e905ad6f9709764a585cc` |
+| `hus_camel_act` | generated | 62x57 | 64 | ground | `b3c3c9e4e2a49729f92419d6931f03e8f3f386e2a08d5a658c1e4a5cf5e1ef89` |
 
 ## Generated recipes
 
@@ -19,7 +19,7 @@ Prompt: one single llama standing still in exact side view, calm friendly face, 
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, deer, giraffe, saddle, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; Remove ground stripe and face right in camelid_poses.py.
 
 ### hus_llama_act (seed 66, raw sha256 `f6213965342d81eea27d20dbc9501d45867ece3080ea4a4be61d4a75465ef9e4`, GPU 1)
 
@@ -27,7 +27,7 @@ Prompt: one single llama in exact side view bending its neck steeply down eating
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, deer, giraffe, saddle, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py Face right in camelid_poses.py.
 
 ### hus_alpaca_idle (seed 8, raw sha256 `9c990de3404be692f6bfcba9ecd38ca6dc065abcbd82b235a8b8a1627da250ab`, GPU 1)
 
@@ -59,7 +59,7 @@ Prompt: one single dromedary camel walking in exact side view with one front leg
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; recolour sat x0.7 val x1.04
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; recolour sat x0.7 val x1.04; Remove ground stripe in camelid_poses.py.
 
 ## Reproduce
 

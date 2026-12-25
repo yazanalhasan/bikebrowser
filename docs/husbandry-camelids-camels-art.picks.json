@@ -42,7 +42,7 @@
         }
       ],
       "description": "Llama standing: woolly cream and brown coat, banana ears, long neck, faces right.",
-      "post": ""
+      "post": "Remove ground stripe and face right in camelid_poses.py."
     },
     {
       "key": "hus_llama_act",
@@ -60,7 +60,7 @@
         }
       ],
       "description": "Llama grazing: neck bent down, muzzle at the ground, same coat as the idle frame.",
-      "post": "img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py"
+      "post": "img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py Face right in camelid_poses.py."
     },
     {
       "key": "hus_alpaca_idle",
@@ -138,7 +138,8 @@
         }
       ],
       "description": "Dromedary camel walking: one hump, sandy coat, mid-step, gear-free.",
-      "post": ""
+      "post": "Remove ground stripe in camelid_poses.py."
     }
-  ]
+  ],
+  "pose_edits": "camelid_poses"
 }
