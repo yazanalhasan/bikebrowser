@@ -320,6 +320,35 @@ for (const [name, viewport, touch] of VIEWPORTS) {
   });
 }
 
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`cards ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`notebook and garage words sit inside their cards (${name})`, async ({ page }) => {
+      await openLab(page);
+      const tight = [];
+      for (const b of [{ stage: 0 }, ...QUEST_BENCHES]) {
+        await openBench(page, b.stage, b.quest || 'none');
+        tight.push(...await scene(page, (s, stage) => {
+          s._bench = { ...s._bench, step: 'name', guess: 0 };
+          s._render();
+          const texts = s._parts.filter((p) => p.type === 'Text');
+          return ['card_notebook', 'card_garage'].map((key, i) => {
+            const card = s.layout[key];
+            const t = texts.find((p) => p.text.startsWith(i ? "Zuzu's garage card" : "Jamilla's notebook"));
+            const box = t.getBounds();
+            // 5px of air above and below the words.
+            const room = Math.min(box.y - (card.y - card.h / 2), card.y + card.h / 2 - box.bottom);
+            return room < 5 ? `stage ${stage} ${key}: ${Math.round(room)}` : null;
+          }).filter(Boolean);
+        }, b.stage));
+        await scene(page, (s) => s._closeBench());
+      }
+      expect(tight).toEqual([]);
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);

@@ -80,7 +80,7 @@
       "bench_choice_1": { "x": 200, "y": 702, "w": 360, "h": 48 },
       "bench_choice_2": { "x": 200, "y": 756, "w": 360, "h": 48 },
       "card_notebook": { "x": 200, "y": 653, "w": 376, "h": 98 },
-      "card_garage": { "x": 200, "y": 742, "w": 376, "h": 70 }
+      "card_garage": { "x": 200, "y": 747, "w": 376, "h": 80 }
     }
   },
   "landscapeCompact": {
