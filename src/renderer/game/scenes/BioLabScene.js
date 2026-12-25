@@ -225,7 +225,9 @@ export default class BioLabScene extends LocalSceneBase {
     if (w > 0) this._panel(o.x - o.w / 2 + 3 + w / 2, o.y, w, o.h - 6, color).setDepth(3);
     const words = this._module.indicator.words || ['healthy', 'struggling', 'very sick'];
     const word = words[value >= 70 ? 0 : value >= 35 ? 1 : 2];
-    this._text(o.x, o.y + o.h / 2 + 12, `${this._module.indicator.label}: ${word}`, 15);
+    // Wraps rather than run off a narrow bench.
+    this._text(o.x, o.y + o.h / 2 + 3, `${this._module.indicator.label}: ${word}`, 15,
+      { wordWrap: { width: o.w + 16 } }).setOrigin(0.5, 0);
   }
 
   _track(o) {
@@ -380,6 +382,37 @@ function drawCurve(g, module, values, id, box) {
  * fill with their sliders.
  */
 const APPARATUS = {
+  // A cell that shrinks, salt crowding the water around it, and a tray of
+  // compatible solutes that show inside the cell once it is named.
+  'cell-water': (scene, o, hydration, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const top = o.y - o.h / 2;
+    const h = o.h * 0.74;
+    const cy = top + h / 2;
+    g.fillStyle(0xbfe0f5).fillRoundedRect(o.x - o.w / 2, top, o.w, h, 8);
+    const full = Math.min(o.w, h) * 0.66;
+    const size = full * (0.5 + 0.5 * (hydration / 100));
+    g.fillStyle(0x8fd19e).fillCircle(o.x, cy, size / 2);
+    g.lineStyle(4, 0x3f6b52).strokeCircle(o.x, cy, size / 2);
+    g.fillStyle(0x3f6b52).fillCircle(o.x, cy, size * 0.12);
+    // Salt stays outside the cell.
+    const salt = Math.round((values.salt / 100) * 24);
+    for (let i = 0; i < salt; i += 1) {
+      const angle = i * 2.4;
+      const ring = i % 2 ? 0.46 : 0.4;
+      const x = o.x + Math.cos(angle) * o.w * ring;
+      const y = cy + Math.sin(angle) * h * ring;
+      g.fillStyle(0xffffff).fillRect(x - 4, y - 4, 8, 8);
+      g.lineStyle(1, 0x1f2a24).strokeRect(x - 4, y - 4, 8, 8);
+    }
+    const dot = (x, y) => g.fillStyle(0xd97706).fillCircle(x, y, full * 0.04);
+    const trayY = o.y + o.h * 0.42;
+    g.lineStyle(3, 0x3f6b52).strokeRect(o.x - o.w * 0.4, trayY - o.h * 0.07, o.w * 0.8, o.h * 0.14);
+    for (let i = 0; i < 7; i += 1) dot(o.x + (i - 3) * o.w * 0.1, trayY);
+    if (scene._bench.step === 'name') {
+      for (let i = 0; i < 6; i += 1) dot(o.x + Math.cos(i) * size * 0.3, cy + Math.sin(i) * size * 0.3);
+    }
+  },
   // A chain that is bunched up when folded and strung out when not, a heat
   // source, and a tray of helpers that come to the chain once it is named.
   'protein-folding': (scene, o, folded, values) => {

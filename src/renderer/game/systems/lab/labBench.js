@@ -31,6 +31,8 @@ export const RIG_MODELS = {
   'alpine-microbes': (v) => Math.round(Math.min(
     needScore(v.temperature), v.oxygen, fallsAfter(v.uv, 55, 20),
   )),
+  // A cell stays full in a little salt and shrinks as salt goes up outside.
+  'cell-water': (v) => Math.round(fallsAfter(v.salt, 25, 10)),
   // Folded through ordinary warmth, then it comes loose.
   'protein-folding': (v) => Math.round(fallsAfter(v.temperature, 50, 0)),
 };

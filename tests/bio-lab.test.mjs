@@ -25,12 +25,12 @@ test('eight stages, each with a concept and both cards', () => {
 });
 
 test('lead notes: no percentages, thin air, channels level off, salt not heat', () => {
-  assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa|hump/i);
+  assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa/i);
   assert.match(LAB_MODULES[6].concept, /thin air/i);
   assert.doesNotMatch(LAB_MODULES[6].concept, /pressure/i);
   assert.match(LAB_MODULES[4].notebook, /levels off/);
-  assert.match(LAB_MODULES[3].notebook, /Salt/);
-  assert.doesNotMatch(LAB_MODULES[3].notebook, /heat/i);
+  assert.match(LAB_MODULES[3].notebook, /Salt is the problem here, not heat/);
+  assert.match(LAB_MODULES[3].notebook, /hump holds fat, not water/);
 });
 
 test('only stage 0 is open with no state; quests open the rest; 7 needs them all', () => {
@@ -110,6 +110,14 @@ test('stage 2: more heat unfolds the chain; cooling lets it fold again', () => {
   let bench = walk(m, 100);
   assert.equal(reading(m, bench), 0);
   bench = setSlider(m, bench, 'temperature', 30);
+  assert.equal(reading(m, bench), 100);
+});
+
+test('stage 3: more salt outside, less water in the cell', () => {
+  const m = LAB_MODULES[3];
+  let bench = walk(m, 100);
+  assert.equal(reading(m, bench), 10);
+  bench = setSlider(m, bench, 'salt', 20);
   assert.equal(reading(m, bench), 100);
 });
 
