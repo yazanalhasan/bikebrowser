@@ -11290,12 +11290,12 @@
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
         70,
-        47
+        59
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "4ff0e7970d34e095f1eedb8ff62427f0683fd77f2f28e43d41db770eddf36197",
+      "sha256": "9cea3d895a7139e2382236646fd91a123257864f5b27bdfb54cfdce2d05c73ce",
       "qa": {
         "score": 4,
         "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11323,7 +11323,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; Match grazing shoulder height to the standing cow in bovid_poses.py.",
         "raw_sha256": "47f343e016144f893e2631a525ee1286451cab0da98becb9600a84d5eac01c0e",
         "gpu_index": 1,
         "date": "2026-12-25",
@@ -11338,13 +11338,13 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        49,
-        43
+        65,
+        57
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "d9dc411f3a44dc044a1e6fd2e658e3edb83dca5075aec35b71fb14b234faaff2",
+      "sha256": "bcc9bf2fbb59d4b9325f74be618305cdfa706f953bd1328e011cb1fe1fb5bcd8",
       "qa": {
         "score": 4,
         "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11372,7 +11372,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; shoulder hump hand-painted on (the generated cow had none), re-outlined",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; shoulder hump hand-painted on (the generated cow had none), re-outlined; Scale the original zebu to herd proportions in bovid_poses.py.",
         "raw_sha256": "d358a2e9f0faa49bde78f7a47f596f2b86dc3df43fd29d04af84cb65384bcb07",
         "gpu_index": 1,
         "date": "2026-12-25",
@@ -11387,13 +11387,13 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        41,
-        36
+        65,
+        57
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "7aee5aeb35507b1044223da86839c22fbbb25fdaecaf4ab7170383e8a5575b28",
+      "sha256": "18628bbd617ac3c0bd47f09440c00096b40c8270280f7ccedfe975d49b5147c0",
       "qa": {
         "score": 4,
         "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11421,7 +11421,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); shoulder hump hand-painted on (the generated cow had none), re-outlined",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); shoulder hump hand-painted on (the generated cow had none), re-outlined; Walking pose rearticulated from final idle coat and hump by bovid_poses.py. Earlier walking candidate superseded.",
         "raw_sha256": "3a94c14287a9cdc05799d5607aa08a84af99315e288b14b9f5c1e09142b51190",
         "gpu_index": 1,
         "date": "2026-12-25",
@@ -11486,12 +11486,12 @@
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
         70,
-        41
+        59
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "857c48b10dd17004165be3f69d040c04187de70f874e7deb6aebec3a2eadf436",
+      "sha256": "916e10d7c6dfe328bf64f62bfb8e011157834795c0cf1ce7e510faeea0585f4a",
       "qa": {
         "score": 4,
         "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11519,7 +11519,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; red horn/eye pixels recoloured dark horn grey; plain red rope halter band and a loose lead rope painted on the muzzle (the generated halter was not legible)",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; red horn/eye pixels recoloured dark horn grey; plain red rope halter band and a loose lead rope painted on the muzzle (the generated halter was not legible); Walking pose rearticulated from final idle horns and halter by bovid_poses.py. Earlier walking candidate superseded.",
         "raw_sha256": "18fe759a50367ecb966bd6b54d93440679f6a4723a26602c5df22f4320201982",
         "gpu_index": 1,
         "date": "2026-12-25",

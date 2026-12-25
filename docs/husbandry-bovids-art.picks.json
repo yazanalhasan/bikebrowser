@@ -50,7 +50,7 @@
         }
       ],
       "description": "Cattle grazing on a grass patch, no hump.",
-      "post": ""
+      "post": "Match grazing shoulder height to the standing cow in bovid_poses.py."
     },
     {
       "key": "hus_zebu_idle",
@@ -72,7 +72,7 @@
         }
       ],
       "description": "Zebu standing: red-brown cow with a shoulder hump, faces right.",
-      "post": ""
+      "post": "Scale the original zebu to herd proportions in bovid_poses.py."
     },
     {
       "key": "hus_zebu_act",
@@ -91,7 +91,7 @@
         }
       ],
       "description": "Zebu walking: red-brown cow with a shoulder hump.",
-      "post": ""
+      "post": "Walking pose rearticulated from final idle coat and hump by bovid_poses.py. Earlier walking candidate superseded."
     },
     {
       "key": "hus_buffalo_idle",
@@ -137,7 +137,8 @@
         }
       ],
       "description": "Water buffalo walking with its halter and rope.",
-      "post": ""
+      "post": "Walking pose rearticulated from final idle horns and halter by bovid_poses.py. Earlier walking candidate superseded."
     }
-  ]
+  ],
+  "pose_edits": "bovid_poses"
 }
