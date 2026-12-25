@@ -1,0 +1,50 @@
+{
+ "fruit_fly_action.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "fruit_fly_idle.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "lab_mouse_action.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "lab_mouse_idle.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "lab_rat_action.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "lab_rat_idle.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "zebrafish_action.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "zebrafish_idle.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ }
+}
