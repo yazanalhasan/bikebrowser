@@ -7,7 +7,7 @@
  * once with regionSystem, which owns unlocking and completion.
  */
 
-import { ALTITUDE_QUESTIONS, ANDES_QUESTS } from '../data/andes.js';
+import { ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS } from '../data/andes.js';
 import { completeRegion, completeRegionQuest } from './regionSystem.js';
 import { verifiedRoute } from './altiplanoQuest.js';
 
@@ -16,6 +16,7 @@ export function getAndesState(state) {
   return {
     legendSeen: s?.legendSeen === true,
     altitude: { answered: s?.altitude?.answered || 0 },
+    counting: { round: s?.counting?.round || 0 },
   };
 }
 
@@ -35,7 +36,29 @@ export function altitudeAnswered(state) {
   return getAndesState(state).altitude.answered >= ALTITUDE_QUESTIONS.length;
 }
 
+/** The number on the tray now, or null when every tray is counted. */
+export function countingTarget(state) {
+  return COUNTING_ROUNDS[getAndesState(state).counting.round] ?? null;
+}
+
+/** Three number signs for a tray: the right one among two near neighbours. */
+export function countingSigns(value) {
+  const near = [value - 1, value + 1, value - 2, value + 2]
+    .filter((v) => v >= 1 && v <= QUECHUA_NUMBERS.length).slice(0, 2);
+  const signs = [...near];
+  signs.splice(value % 3, 0, value);
+  return signs.map((v) => QUECHUA_NUMBERS[v - 1]);
+}
+
+/** Match the tray. A wrong sign costs nothing. */
+export function answerCounting(state, value) {
+  if (value !== countingTarget(state)) return { right: false, state };
+  const { round } = getAndesState(state).counting;
+  return { right: true, state: withAndes(state, { counting: { round: round + 1 } }) };
+}
+
 const DONE = {
+  andes_counting: (state) => countingTarget(state) === null,
   // A quiz never stands in for the run: the proven ride is half the job.
   andes_altitude: (state) => altitudeAnswered(state) && verifiedRoute(state) !== null,
 };

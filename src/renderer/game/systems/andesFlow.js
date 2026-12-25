@@ -14,8 +14,9 @@ import { GUIDE_BY_ROLE } from '../data/andesNpcs.js';
 import { getPhrase } from './languageSystem.js';
 import {
   getAndesState, withAndes, answerAltitude, altitudeAnswered, isAndesQuestDone,
+  countingTarget, countingSigns, answerCounting,
 } from './andesQuests.js';
-import { ALTITUDE_QUESTIONS, RANGE_CARD } from '../data/andes.js';
+import { ALTITUDE_QUESTIONS, RANGE_CARD, QUECHUA_NUMBERS, COUNTING_ROUNDS } from '../data/andes.js';
 import { STORY_BEATS } from '../data/andesNpcs.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
@@ -47,6 +48,25 @@ function zoneDialog(state, mark) {
     seen ? null : [{ label: 'Write it in my journal', action: { t: 'andes_visit', landmark: mark.id } }], CLOSE);
 }
 
+/** Dots in fives, so a child can count them at a glance. */
+function dots(n) {
+  return Array.from({ length: n }, (_, i) => `●${(i + 1) % 5 === 0 ? '  ' : ' '}`).join('').trim();
+}
+
+function countingDialog(state, note = '') {
+  const speaker = GUIDE_BY_ROLE.counting_guide.name;
+  const target = countingTarget(state);
+  if (target === null) {
+    const list = QUECHUA_NUMBERS.map((n) => `${n.value} ${n.quechua} (${n.spanish})`).join('\n');
+    return andesDialog(speaker, `${note}You counted every tray.\n\n${list}${beatText('andes_counting')}`, null, CLOSE);
+  }
+  const round = getAndesState(state).counting.round;
+  return andesDialog(speaker, `${note}Tray ${round + 1} of ${COUNTING_ROUNDS.length}:\n\n${dots(target)}\n\nWhich sign says how many?`, [
+    ...countingSigns(target).map((n) => ({ label: `${n.quechua}  (Spanish: ${n.spanish})`, action: { t: 'andes_number', value: n.value } })),
+    { label: 'Later', action: CLOSE },
+  ]);
+}
+
 export function guideLabel(role) {
   return GUIDE_BY_ROLE[role]?.name || role;
 }
@@ -58,6 +78,7 @@ function phraseLine(key) {
 
 /** What a guide offers besides talk. Quest boards add their entries here. */
 const GUIDE_CHOICES = {
+  counting_guide: (state) => [{ label: countingTarget(state) === null ? 'Show me the numbers' : 'Count the trays', action: { t: 'andes_count' } }],
   altitude_guide: () => [{ label: 'Three questions about range', action: { t: 'andes_quiz' } }],
 };
 
@@ -120,6 +141,13 @@ export function applyAndesAction(state, action) {
       ]),
       effects: [],
     };
+  }
+  if (action.t === 'andes_count') return { state, dialog: countingDialog(state), effects: [] };
+  if (action.t === 'andes_number') {
+    const said = QUECHUA_NUMBERS[action.value - 1];
+    const res = answerCounting(state, action.value);
+    const note = res.right ? `Yes: ${said.quechua} is ${said.value}.\n\n` : 'Not that sign. Count the dots again.\n\n';
+    return { state: res.state, dialog: countingDialog(res.state, note), effects: [{ type: 'sfx', key: res.right ? 'ui_success' : 'ui_error' }] };
   }
   if (action.t === 'andes_quiz') return { state, dialog: quizDialog(state), effects: [] };
   if (action.t === 'andes_answer') {

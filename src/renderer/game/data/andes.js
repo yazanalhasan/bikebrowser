@@ -46,3 +46,16 @@ export const ANDES_QUESTS = Object.freeze([
   Object.freeze({ id: 'andes_counting', journal: 'Andes: I counted from one to ten in Quechua.' }),
   Object.freeze({ id: 'andes_repair', journal: 'Andes: I tested wool cord and tied the cracked cargo rack with it.' }),
 ]);
+
+/**
+ * Cuzco (Southern) Quechua numbers, as listed at
+ * https://www.omniglot.com/language/numbers/quechua.htm (read 2026-12-25).
+ * No native speaker has checked them; spelling and sound change by valley.
+ */
+export const QUECHUA_NUMBERS = Object.freeze([
+  ['huk', 'uno'], ['iskay', 'dos'], ['kinsa', 'tres'], ['tawa', 'cuatro'], ['pisqa', 'cinco'],
+  ['soqta', 'seis'], ['qanchis', 'siete'], ['pusaq', 'ocho'], ['isqon', 'nueve'], ['chunka', 'diez'],
+].map(([quechua, spanish], i) => Object.freeze({ value: i + 1, quechua, spanish, needsNativeReview: true })));
+
+/** The order the trays come in: every number once, easy ones early. */
+export const COUNTING_ROUNDS = Object.freeze([2, 1, 3, 5, 4, 7, 6, 10, 8, 9]);
