@@ -21,10 +21,10 @@
  * shown as abstract bars and dots only.
  */
 import { useEffect, useMemo, useReducer, useRef } from 'react';
-import { getHusbandrySpecies, HUSBANDRY_SPECIES } from '../data/husbandryProgress.js';
+import { getHusbandrySpecies, curveFraction, HUSBANDRY_SPECIES } from '../data/husbandryProgress.js';
 import {
   PREDICTIONS, createBench, reduceBench, nameOptions, safeLines, actualOutcome,
-  completionPayload, pushedTrait,
+  completionPayload, pushedTrait, isAltitude, altitudeFor,
 } from '../systems/husbandry/benchModel.js';
 
 const MIN_TARGET = 44;
@@ -116,6 +116,10 @@ function Bench({ record, onComplete, art, onClose }) {
   }, [state.step, state.attempts]);
 
   const { step } = state;
+  const climb = isAltitude(record);
+  const metres = climb ? `${altitudeFor(record, state.sliderValue).toLocaleString('en-US')} m` : '';
+  const curveNow = climb ? curveFraction(record.meetingPoint.curveId, altitudeFor(record, state.sliderValue)) : 0;
+  const flat = climb && state.result && state.result.shift.a >= 0;
   const pressure = (state.sliderValue - record.slider.min) / (record.slider.max - record.slider.min);
   const pushed = pushedTrait(state.sliderValue, record);
   const last = state.result ? state.result.history[state.result.history.length - 1] : null;
@@ -157,8 +161,12 @@ function Bench({ record, onComplete, art, onClose }) {
       {step === 'predict' && (
         <div role="group" aria-labelledby="tob-q">
           <p id="tob-q" style={{ fontSize: 20, fontWeight: 700 }}>
-            When you push toward one side, what happens to the other side? The two sides are
-            “{lines.lowLabel}” and “{lines.highLabel}”.
+            {climb ? record.bench.question : (
+              <>
+                When you push toward one side, what happens to the other side? The two sides are
+                “{lines.lowLabel}” and “{lines.highLabel}”.
+              </>
+            )}
           </p>
           <div style={{ display: 'grid', gap: 10 }}>
             {PREDICTIONS.map((p) => (
@@ -176,18 +184,18 @@ function Bench({ record, onComplete, art, onClose }) {
             <button type="button" style={{ ...BTN, minHeight: 44, fontSize: 16 }} data-testid="change-guess" onClick={() => dispatch({ type: 'changeGuess' })}>Change my guess</button>
           </p>
           <label htmlFor="tob-slider" style={{ display: 'block', fontSize: 20, fontWeight: 700, marginTop: 8 }}>
-            Which side do you pick parents from?
+            {climb ? record.bench.sliderLabel : 'Which side do you pick parents from?'}
           </label>
           <input id="tob-slider" className="tob-range" type="range" data-testid="bench-slider"
             min={record.slider.min} max={record.slider.max} step={1} value={state.sliderValue}
-            aria-valuetext={`${state.sliderValue} ${lines.unit}${pushed ? `, toward ${sideWord(pushed)}` : ', no push'}`}
+            aria-valuetext={climb ? metres : `${state.sliderValue} ${lines.unit}${pushed ? `, toward ${sideWord(pushed)}` : ', no push'}`}
             onChange={(e) => dispatch({ type: 'setSlider', value: Number(e.target.value) })} />
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 700 }}>
-            <span>{lines.lowLabel}</span><span data-testid="slider-readout">{state.sliderValue} {lines.unit}</span><span>{lines.highLabel}</span>
+            <span>{lines.lowLabel}</span><span data-testid="slider-readout">{climb ? metres : `${state.sliderValue} ${lines.unit}`}</span><span>{lines.highLabel}</span>
           </div>
           <ArtSlot slot="population" art={art} label="">
             <div data-placeholder="population">
-              <DotRow value={pressure} color={COL_A} />
+              <DotRow value={climb ? curveNow : pressure} color={COL_A} />
             </div>
           </ArtSlot>
           <p style={{ fontSize: 16 }}>{lines.observable}</p>
@@ -199,11 +207,15 @@ function Bench({ record, onComplete, art, onClose }) {
         <div>
           <div aria-live="polite" data-testid="bench-result">
             <p style={{ fontSize: 18 }}>
-              After {state.result.history.length - 1} generations, picking parents toward{' '}
-              <strong>{pushed ? sideWord(pushed) : 'neither side'}</strong>:
+              {climb ? `At ${metres}:` : (
+                <>
+                  After {state.result.history.length - 1} generations, picking parents toward{' '}
+                  <strong>{pushed ? sideWord(pushed) : 'neither side'}</strong>:
+                </>
+              )}
             </p>
-            <Bar testId="bar-a" label={`${lines.highLabel} side`} start={first0.a} value={last.a} color={COL_A} />
-            <Bar testId="bar-b" label={`${lines.lowLabel} side`} start={first0.b} value={last.b} color={COL_B} />
+            <Bar testId="bar-a" label={climb ? record.bench.loadLabel : `${lines.highLabel} side`} start={first0.a} value={last.a} color={COL_A} />
+            <Bar testId="bar-b" label={climb ? record.bench.zuzuLabel : `${lines.lowLabel} side`} start={first0.b} value={last.b} color={COL_B} />
             <p style={{ fontSize: 14, color: '#475569' }}>The dark line marks where each bar started.</p>
             <ArtSlot slot="population" art={art} label="">
               <div data-placeholder="population">
@@ -212,7 +224,9 @@ function Bench({ record, onComplete, art, onClose }) {
               </div>
             </ArtSlot>
             <p data-testid="guess-verdict" data-correct={state.predictedCorrect ? 'true' : 'false'} style={{ fontSize: 18, fontWeight: 700 }}>
-              {state.predictedCorrect
+              {flat ? 'The path stayed low, so nothing changed. Climb higher and test again.' : climb
+                ? `${state.predictedCorrect ? 'Your guess was right!' : 'Not this time. That is how we learn.'} Higher up, both bars go down.`
+                : state.predictedCorrect
                 ? `Your guess was right! The other side ${PREDICTIONS.find((p) => p.id === outcome).label.toLowerCase().replace('it ', '')}.`
                 : `Not this time. The other side ${PREDICTIONS.find((p) => p.id === outcome).label.toLowerCase().replace('it ', '')}. That is how we learn.`}
             </p>
@@ -220,7 +234,7 @@ function Bench({ record, onComplete, art, onClose }) {
 
           {step === 'compare' && (
             <div style={{ display: 'grid', gap: 10 }}>
-              <button type="button" style={BTN_MAIN} data-testid="to-name" onClick={() => dispatch({ type: 'toName' })}>Name what I found</button>
+              {!flat && <button type="button" style={BTN_MAIN} data-testid="to-name" onClick={() => dispatch({ type: 'toName' })}>Name what I found</button>}
               <button type="button" style={BTN} data-testid="retry" onClick={() => dispatch({ type: 'retry' })}>Try a different slider</button>
             </div>
           )}

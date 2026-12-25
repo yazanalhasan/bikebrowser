@@ -35,6 +35,24 @@
  */
 
 export const SCIENCE_BENCH = 'science_bench';
+/**
+ * Meeting-point curves (#303): ONE table that the husbandry bench and the Zuzu
+ * side both read. Game figures, not measurements.
+ *   andes_altitude_load: the share of full push left at a height. Nothing is
+ *   lost up to baseM, then lossPerKm for each 1000 m, never below floor.
+ *   Read by altiplanoRoute.riderPower (Zuzu's legs) and the llama bench.
+ */
+export const MEETING_CURVES = Object.freeze({
+  andes_altitude_load: Object.freeze({ baseM: 1500, lossPerKm: 0.07, floor: 0.4 }),
+});
+
+export function curveFraction(curveId, altitudeM) {
+  const c = MEETING_CURVES[curveId];
+  if (!c) throw new RangeError(`unknown curve ${curveId}`);
+  const above = Math.max(0, altitudeM - c.baseM) / 1000;
+  return Math.max(c.floor, 1 - c.lossPerKm * above);
+}
+
 export const HUSBANDRY_LAYERS = Object.freeze(['science_bench', 'culture', 'flagship']);
 
 function deepFreeze(o) {
@@ -285,8 +303,8 @@ const RECORDS = [
     "species": "Llama and alpaca",
     "layer": "flagship",
     "regionId": "andes",
-    "culturalAnchor": "High Andes herders and their animals; dating and 'vertical trade' wording wait for the Andes fact card.",
-    "lesson": "Thin air limits what a body or a battery can carry.",
+    "culturalAnchor": "High Andes herders and their llamas and alpacas.",
+    "lesson": "Up high, each breath holds less oxygen.",
     "slider": {
       "id": "altitude",
       "lowLabel": "low ground",
@@ -295,11 +313,11 @@ const RECORDS = [
       "max": 10,
       "unit": "game units"
     },
-    "observable": "A load-capacity bar shrinks as the altitude climbs.",
-    "concept": "Life and machines lose efficiency when oxygen is thin.",
-    "zuzuParallel": "Cold-pack altitude ride: altitude vs battery range.",
+    "observable": "A load bar shrinks as the herd path climbs.",
+    "concept": "Thin air gives a body less oxygen, so it has less push up high.",
+    "zuzuParallel": "Up high Zuzu's legs push less too, so the e-bike motor has to do more.",
     "meetingPoint": {
-      "zuzuSystem": "ebikeSystem.computeRange",
+      "zuzuSystem": "altiplanoRoute.riderPower",
       "curveId": "andes_altitude_load"
     },
     "factKeys": [
@@ -307,6 +325,15 @@ const RECORDS = [
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
+    "bench": {
+      "kind": "altitude",
+      "baseM": 1500,
+      "stepM": 300,
+      "question": "Jamilla's herd walks up the mountain path. What happens to the load a llama can carry?",
+      "sliderLabel": "How high is the path?",
+      "loadLabel": "Llama's load",
+      "zuzuLabel": "Zuzu's push on the pedals"
+    },
     "verified": false
   },
   {

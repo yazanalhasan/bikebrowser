@@ -22,6 +22,31 @@
  * text written as in-game / imagination.
  */
 import { runGenerations, configFromSpecies, conceptIdFor } from './selectionSim.js';
+import { curveFraction } from '../../data/husbandryProgress.js';
+
+/** A record with an altitude bench reads a meeting curve instead of breeding (#303). */
+export const isAltitude = (record) => record?.bench?.kind === 'altitude';
+
+export function altitudeFor(record, sliderValue) {
+  return record.bench.baseM + (sliderValue - record.slider.min) * record.bench.stepM;
+}
+
+/** Same shape as runGenerations(): a = the animal's load, b = Zuzu's push, both off one curve. */
+function runAltitude(record, sliderValue) {
+  const at = (m) => curveFraction(record.meetingPoint.curveId, m);
+  // One point per slider step climbed, from the foot of the path to the chosen height.
+  const history = Array.from({ length: sliderValue - record.slider.min + 1 }, (_, i) => {
+    const f = at(altitudeFor(record, record.slider.min + i));
+    return { generation: i, a: f, b: f };
+  });
+  const start = history[0].a;
+  const end = history[history.length - 1].a;
+  return {
+    history,
+    shift: { a: end - start, b: end - start },
+    conceptId: conceptIdFor(record),
+  };
+}
 
 export const STEPS = Object.freeze(['predict', 'adjust', 'compare', 'name', 'done']);
 
@@ -62,6 +87,7 @@ export function pushedTrait(sliderValue, record) {
 
 /** 'drops' | 'rises' | 'same': what really happened to the trait that was not pushed. */
 export function actualOutcome(result, sliderValue, record) {
+  if (isAltitude(record)) return result.shift.a < 0 ? 'drops' : 'same';
   const pushed = pushedTrait(sliderValue, record);
   if (!pushed) return 'same';
   const other = pushed === 'a' ? result.shift.b : result.shift.a;
@@ -126,7 +152,9 @@ export function reduceBench(state, action, record) {
     }
     case 'run': {
       if (state.step !== 'adjust' || !state.prediction) return state;
-      const result = runGenerations(configFromSpecies(record, state.sliderValue));
+      const result = isAltitude(record)
+        ? runAltitude(record, state.sliderValue)
+        : runGenerations(configFromSpecies(record, state.sliderValue));
       return Object.freeze({
         ...state,
         step: 'compare',
@@ -136,6 +164,8 @@ export function reduceBench(state, action, record) {
     }
     case 'toName': {
       if (state.step !== 'compare') return state;
+      // A path that never climbed has shown nothing to name.
+      if (isAltitude(record) && state.result.shift.a >= 0) return state;
       return Object.freeze({ ...state, step: 'name' });
     }
     case 'name': {
