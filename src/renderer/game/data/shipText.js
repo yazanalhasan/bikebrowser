@@ -91,6 +91,8 @@ export const SHIP_OXIDIZER_TEXT = Object.freeze({
   lot: 'too much',
   status: (n) => `Oxidizer loaded: ${n}`,
   push: 'Push',
+  fuelTank: 'Fuel',
+  oxidizerTank: 'Oxidizer (oxygen)',
   predictions: Object.freeze({
     own_oxidizer: 'Yes, if it brings its own oxidizer.',
     nothing_burns: 'No, nothing burns in space.',

@@ -29,3 +29,11 @@ test('oxidizer is explained before the guess', () => {
     /\[\.\.\.lines, text\.explain\]/,
   );
 });
+
+test('both tanks are drawn and named, so blue is not mistaken for fuel', () => {
+  assert.equal(SHIP_OXIDIZER_TEXT.fuelTank, 'Fuel');
+  assert.equal(SHIP_OXIDIZER_TEXT.oxidizerTank, 'Oxidizer (oxygen)');
+  const source = readFileSync(new URL('../src/renderer/game/scenes/ShipOxidizerScene.js', import.meta.url), 'utf8');
+  assert.match(source, /T\.fuelTank/);
+  assert.match(source, /T\.oxidizerTank/);
+});

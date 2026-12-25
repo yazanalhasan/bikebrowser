@@ -23,6 +23,7 @@ playShipBench(test, {
   name: 'own_supply',
   check: (state, value) => {
     expect(state.reading.thrust > 0).toBe(value > 0);
+    expect(state.tanks).toEqual({ fuel: 1, oxidizer: value / 10 }); // fuel stays full
     // "I put oxidizer in the tank, and it burns" waits until it does burn.
     if (value === 0) expect(state.message).not.toContain('it burns');
     if (value === 10) expect(state.message).toContain('it burns');
