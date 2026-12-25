@@ -27,6 +27,7 @@ import {
 import { MOTORCYCLE_SYSTEM_TEXT, MOTO_BENCH_TEXT as B } from '../data/motorcycleText.js';
 
 const FONT = 'sans-serif';
+const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab', 'Enter', ' '];
 // Same warm workshop palette as the other benches.
 export const C = Object.freeze({
   dim: 0x120c08,
@@ -75,6 +76,8 @@ export default class MotoBenchScene extends Phaser.Scene {
       names: Phaser.Utils.Array.Shuffle([...system.names]),
     };
     this._focusId = null;
+    // The focus ring is for a keyboard; on touch it would look like a picked answer.
+    this._keys = data?.keys ?? false;
     this._controls = [];
     this._dragging = false;
     this._dirty = true;
@@ -140,7 +143,7 @@ export default class MotoBenchScene extends Phaser.Scene {
   _keep() {
     return {
       returnSceneKey: this._returnSceneKey, setting: this._setting, ridden: this._ridden,
-      message: this._message, messageColor: this._messageColor, order: this._order,
+      message: this._message, messageColor: this._messageColor, order: this._order, keys: this._keys,
     };
   }
 
@@ -250,6 +253,7 @@ export default class MotoBenchScene extends Phaser.Scene {
     const control = { id, x, y, w, h, label, disabled, onClick };
     zone.on('pointerdown', () => {
       if (disabled) return;
+      this._pointing();
       this._focusId = id;
       onClick();
     });
@@ -376,7 +380,7 @@ export default class MotoBenchScene extends Phaser.Scene {
     g.fillStyle(C.amber, 1);
     g.fillCircle(t.x + t.w * share, t.y, s.knobR);
     const zone = this._add(this.add.zone(t.x + t.w / 2, t.y, t.w + s.knobR * 2, s.buttonH).setInteractive({ useHandCursor: true }));
-    zone.on('pointerdown', (pointer) => { this._dragging = true; this._slideTo(pointer.worldX); });
+    zone.on('pointerdown', (pointer) => { this._pointing(); this._dragging = true; this._slideTo(pointer.worldX); });
     this._text(t.x, s.y + s.h - 16, this._t.sliderLow, { fontSize: '12px', color: C.dimText });
     this._text(t.x + t.w, s.y + s.h - 16, this._t.sliderHigh, { fontSize: '12px', color: C.dimText }).setOrigin(1, 0);
   }
@@ -388,7 +392,7 @@ export default class MotoBenchScene extends Phaser.Scene {
       c = live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
       this._focusId = c?.id || null;
     }
-    if (!c) return;
+    if (!c || !this._keys) return;
     const g = this._graphics();
     g.lineStyle(3, C.focus, 1);
     g.strokeRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
@@ -396,18 +400,32 @@ export default class MotoBenchScene extends Phaser.Scene {
 
   // ── keyboard ───────────────────────────────────────────────────────────────
 
+  /** A mouse or finger needs no ring. */
+  _pointing() {
+    if (!this._keys) return;
+    this._keys = false;
+    this._dirty = true;
+  }
+
   _onKey(ev) {
     const k = ev.key;
     if (k === 'Escape') { this._close(); return; }
+    if (!KEYS.includes(k)) return;
+    ev.preventDefault?.();
+    // The first key shows the ring and presses nothing.
+    if (!this._keys) {
+      this._keys = true;
+      this._dirty = true;
+      if (k !== 'ArrowLeft' && k !== 'ArrowRight') return;
+    }
     if (k === 'ArrowLeft') this._nudge(-1);
     else if (k === 'ArrowRight') this._nudge(1);
     else if (k === 'ArrowUp' || (k === 'Tab' && ev.shiftKey)) this._moveFocus(-1);
     else if (k === 'ArrowDown' || k === 'Tab') this._moveFocus(1);
-    else if (k === 'Enter' || k === ' ') {
+    else {
       const c = this._controls.find((x) => x.id === this._focusId);
       if (c && !c.disabled) c.onClick();
-    } else return;
-    ev.preventDefault?.();
+    }
   }
 
   _moveFocus(step) {
@@ -464,6 +482,7 @@ export default class MotoBenchScene extends Phaser.Scene {
 
   debugState() {
     const p = this._progress();
-    return { step: this._step(p), seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message };
+    return { step: this._step(p), seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message,
+      ring: this._keys ? this._focusId : null };
   }
 }

@@ -40,6 +40,8 @@ export async function openBench(page, bench, sceneKey, view = VIEWS[0]) {
   const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(100); };
   /** Walk the focus ring to a control and press Enter. */
   const choose = async (id) => {
+    // The first key only shows the ring.
+    if (!(await read('debugState')).ring) await key('ArrowDown');
     for (let i = 0; i < 12; i += 1) {
       const focused = await page.evaluate((s) => window.__motoPreview.scene.getScene(s)._focusId, sceneKey);
       if (focused === id) break;

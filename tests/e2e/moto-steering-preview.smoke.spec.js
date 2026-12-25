@@ -67,6 +67,7 @@ test('keyboard alone finishes the bench', async ({ page }) => {
   await page.goto('/moto-preview.html');
   await page.waitForFunction(() => window.__motoPreview?.scene.getScene('MotoSteeringScene')?.debugControls().length > 2);
   const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(100); };
+  await key('Enter'); // shows the ring
   await key('Enter'); // the first guess has the focus
   for (let i = 0; i < 10; i += 1) await key('ArrowLeft');
   await key('Enter'); // test ride
