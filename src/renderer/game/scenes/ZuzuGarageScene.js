@@ -886,6 +886,8 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         glyph: this.layout.motorcycle_stand_glyph, sign: this.layout.motorcycle_stand_label, spot: this.layout.interact_motorcycle_stand },
       { name: 'Dhow Stand', scene: 'DhowDemoScene', art: ART.fish,
         glyph: this.layout.dhow_stand_glyph, sign: this.layout.dhow_stand_label, spot: this.layout.interact_dhow_stand },
+      { name: 'Boat Stand', scene: 'MotorboatDemoScene', art: ART.fishing_spot,
+        glyph: this.layout.motorboat_stand_glyph, sign: this.layout.motorboat_stand_label, spot: this.layout.interact_motorboat_stand },
     ]) {
       this.addProp(stand.art, stand.glyph.x, stand.glyph.y + 12, { maxPx: 34, depth: 3 });
       this.add.text(stand.sign.x, stand.sign.y, stand.name, {

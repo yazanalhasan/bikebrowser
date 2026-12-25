@@ -24,6 +24,7 @@ import EbikeDemoScene from './scenes/EbikeDemoScene.js';
 import CarDemoScene from './scenes/CarDemoScene.js';
 import MotorcycleDemoScene from './scenes/MotorcycleDemoScene.js';
 import DhowDemoScene from './scenes/DhowDemoScene.js';
+import MotorboatDemoScene from './scenes/MotorboatDemoScene.js';
 import StreetBlockScene from './scenes/StreetBlockScene.js';
 import DesertEdgeScene from './scenes/DesertEdgeScene.js';
 import DogParkScene from './scenes/DogParkScene.js';
@@ -77,6 +78,7 @@ export const SCENE_LIST = [
   { key: 'CarDemoScene', scene: CarDemoScene },
   { key: 'MotorcycleDemoScene', scene: MotorcycleDemoScene },
   { key: 'DhowDemoScene', scene: DhowDemoScene },
+  { key: 'MotorboatDemoScene', scene: MotorboatDemoScene },
   { key: 'OverworldScene', scene: OverworldScene },
   { key: 'StreetBlockScene', scene: StreetBlockScene },
   { key: 'DesertEdgeScene', scene: DesertEdgeScene },

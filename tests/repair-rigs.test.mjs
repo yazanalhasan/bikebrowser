@@ -13,7 +13,7 @@ import {
 import QUESTS from '../src/renderer/game/data/quests.js';
 
 /** The builds whose demo scene is in the game. */
-const DEMO_BUILDS = ['bicycle', 'ebike', 'car', 'motorcycle', 'dhow'];
+const DEMO_BUILDS = ['bicycle', 'ebike', 'car', 'motorcycle', 'dhow', 'motorboat'];
 
 const ALL = REPAIR_BUILD_IDS.flatMap((b) => REPAIR_BUILDS[b].rigs.map((rig) => ({ build: b, rig })));
 const rigOf = (build, id) => REPAIR_BUILDS[build].rigs.find((r) => r.id === id);
@@ -109,6 +109,7 @@ function textDoc() {
     concept: sec.match(/^\*\*Concept:\*\* (.+)$/m)[1],
     cardTitle: sec.match(/^> \*\*Jamilla's notebook: (.+?)\*\*$/m)[1],
     cardText: `${sec.match(/^> \*\*Jamilla's notebook:.*\n>\n> (.+)$/m)[1]} Same idea: ${sec.match(/^> \*Same idea:\* (.+)$/m)[1]}`,
+    cardNumber: sec.match(/^\*\*Card number:\*\* (\d+) \(game number\)$/m)?.[1],
     makeBelieve: sec.includes('**Show:** Make-believe parts'),
   }));
 }
@@ -126,6 +127,7 @@ test('every word a child reads is the fact-checked text in TEXT.md', () => {
       cardTitle: rig.card.title,
       cardText: rig.card.text,
       note: rig.note,
+      cardNumber: rig.cardNumber?.toString(),
     }, {
       title: want.title,
       goal: want.goal,
@@ -133,9 +135,18 @@ test('every word a child reads is the fact-checked text in TEXT.md', () => {
       concept: want.concept,
       cardTitle: want.cardTitle,
       cardText: want.cardText,
+      cardNumber: want.cardNumber,
       note: want.makeBelieve ? GAME_NOTE : REAL_NOTE,
     }, want.name);
   });
+});
+
+test('a step that names the card\'s number has one to show', () => {
+  for (const { build, rig } of ALL) {
+    const asks = rig.steps.some((s) => /card's number/.test(s.label));
+    if (!DEMO_BUILDS.includes(build)) continue;
+    assert.equal(Number.isInteger(rig.cardNumber), asks, `${build}.${rig.id}`);
+  }
 });
 
 test('the lead notes: brake bleed order, and letting go early is explained', () => {

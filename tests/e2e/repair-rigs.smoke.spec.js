@@ -14,6 +14,7 @@ const DEMOS = [
   { build: 'car', scene: 'CarDemoScene', stand: 'interact_car_stand' },
   { build: 'motorcycle', scene: 'MotorcycleDemoScene', stand: 'interact_motorcycle_stand' },
   { build: 'dhow', scene: 'DhowDemoScene', stand: 'interact_dhow_stand' },
+  { build: 'motorboat', scene: 'MotorboatDemoScene', stand: 'interact_motorboat_stand' },
 ];
 /** The scene under test; each describe block sets it. */
 let SCENE = DEMOS[0].scene;
@@ -312,6 +313,10 @@ for (const demo of DEMOS) {
         await boot(page);
         await openScene(page, { rigId: rig.id });
         await shot(page, `${demo.build}-desktop-2-${rig.id}`);
+        if (rig.cardNumber) {
+          const bench = await page.evaluate((key) => window.__phaserGame.scene.getScene(key)._doneText.text, SCENE);
+          expect(bench).toContain(`Card number: ${rig.cardNumber}`);
+        }
         for (const [i, step] of rig.steps.entries()) {
           await mouseStep(page, step);
           await doneCount(page, i + 1);

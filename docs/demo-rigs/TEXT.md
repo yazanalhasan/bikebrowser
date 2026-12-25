@@ -415,6 +415,8 @@ Card source: [Practical Action, pack transport with donkeys](https://sampleconte
 
 **Goal:** Take off the bent propeller and fit a good one.
 
+**Card number:** 7 (game number)
+
 | # | Step | Hint if this step is skipped |
 |---|---|---|
 | 1 | Engine off. Put it in neutral and take out the key. | The propeller could spin. Make the engine safe first. |

@@ -348,6 +348,9 @@
     "dhow_stand_glyph": { "x": 270, "y": 470, "_note": "Opens the Coastal Boatyard (dhow rigs)." },
     "dhow_stand_label": { "x": 270, "y": 505 },
     "interact_dhow_stand": { "x": 270, "y": 480 },
+    "motorboat_stand_glyph": { "x": 160, "y": 470, "_note": "Opens the Reef-side Dock (motor boat rigs)." },
+    "motorboat_stand_label": { "x": 160, "y": 505 },
+    "interact_motorboat_stand": { "x": 160, "y": 480 },
     "scene_title": {
       "x": 400,
       "y": 70,

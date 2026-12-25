@@ -446,7 +446,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'outboard',
         title: 'Mount the outboard motor',
-        placeholder: 'frame',
+        placeholder: 'outboard',
         tools: ['clamp screws', 'safety cable', 'fuel line'],
         note: REAL_NOTE,
         goal: 'Fix the motor to the back of the boat.',
@@ -469,9 +469,10 @@ export const REPAIR_BUILDS = {
       {
         id: 'propeller',
         title: 'Replace the propeller',
-        placeholder: 'wheel',
+        placeholder: 'propeller',
         tools: ['pliers', 'wood block', 'prop wrench', 'grease', 'new cotter pin'],
         note: REAL_NOTE,
+        cardNumber: 7,
         goal: 'Take off the bent propeller and fit a good one.',
         steps: [
           step('engine_safe', 'tap', 'Engine off. Put it in neutral and take out the key.', 'hands', 'The propeller could spin. Make the engine safe first.'),
@@ -494,7 +495,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'fuel_service',
         title: 'Service the fuel system',
-        placeholder: 'box',
+        placeholder: 'fuel_filter',
         tools: ['hose clamps', 'rag', 'new fuel filter'],
         note: REAL_NOTE,
         goal: 'Put in a clean fuel filter with no leaks.',

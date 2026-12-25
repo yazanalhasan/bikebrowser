@@ -327,6 +327,22 @@ export default class RepairRigScene extends Phaser.Scene {
         line(-1.1, -0.4, -0.7, 0.6); line(-0.7, 0.6, 0.7, 0.6); line(0.7, 0.6, 1.1, -0.4); line(-1.1, -0.4, 1.1, -0.4);
         ring(-0.3, 0.1, 0.18); box(0.15, -0.15, 0.5, 0.5);
         break;
+      case 'outboard':
+        // the transom board, the motor clamped over it, its leg and propeller
+        box(-1, -0.1, 0.9, 0.25); box(-0.2, -0.9, 0.8, 0.6); line(0.2, -0.3, 0.2, 0.7); ring(0.2, 0.8, 0.2); line(-0.2, -0.3, -0.2, 0.3);
+        break;
+      case 'propeller':
+        // the hub and three tilted blades
+        ring(0, 0, 0.2);
+        for (let i = 0; i < 3; i += 1) {
+        const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+        ring(Math.cos(a) * 0.6, Math.sin(a) * 0.6, 0.38);
+        }
+        break;
+      case 'fuel_filter':
+        // the hose, the filter in the middle of it, and the squeeze bulb
+        line(-1.1, 0, -0.75, 0); ring(-0.55, 0, 0.2); line(-0.35, 0, 0, 0); box(0, -0.4, 0.5, 0.8); line(0.5, 0, 1.1, 0);
+        break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
     }
@@ -591,6 +607,8 @@ export default class RepairRigScene extends Phaser.Scene {
     const room = this._bench.bottom - list.y - 4;
     let from = Math.max(0, lines.length - list.lines);
     const write = () => this._doneText.setText([
+      // Some steps say "the card's number". It is made up, never a real torque.
+      ...(this.rig.cardNumber ? [`Card number: ${this.rig.cardNumber} (game number)`] : []),
       `On the bench: ${done.length} of ${this.rig.steps.length}`,
       ...lines.slice(from),
     ].join('\n'));
