@@ -585,4 +585,23 @@ if (specsMod && certMod && plannerMod) {
     const honest = certifiedPlanner(VEHICLE_LADDER_SPECS.length).planner.serialize();
     assert.deepEqual(createVehicleEngineeringPlanner(honest).serialize(), honest);
   });
+
+  // Buoyancy depends on the loaded mass and displaced volume of the whole boat,
+  // so a material's own density must not decide whether it can be a hull.
+  test('26. The boat hull is screened for strength and corrosion, not material density', () => {
+    const hull = getVehicleTierSpec('era_2_boats').modules.find((m) => m.id === 'boat_hull');
+    assert.deepEqual(
+      hull.tests.map((t) => [t.propertyPath, t.min ?? null, t.max ?? null]),
+      [
+        ['structural.strength', 0.35, null],
+        ['chemical.contaminationResistance', 0.7, null],
+      ]
+    );
+    assert.equal(/buoyan/i.test(hull.label), false, 'no buoyancy claim without a displacement model');
+    assert.deepEqual(
+      evaluateMaterialForModule('steel', hull).failedTests.map((t) => t.testId),
+      ['boat_hull_contam']
+    );
+    assert.deepEqual(listQualifyingMaterials(hull), ['aluminum', 'abs_plastic']);
+  });
 }

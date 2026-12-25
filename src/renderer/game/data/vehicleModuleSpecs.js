@@ -296,11 +296,13 @@ export const VEHICLE_MODULE_SPECS = Object.freeze({
       Object.freeze({
         id: 'boat_hull',
         eraId: 'era_2_boats',
-        label: 'Buoyant Corrosion-Resistant Hull',
+        // Flotation depends on the whole boat's loaded mass and displaced volume
+        // (arc.md: steel ships float). It is not modeled here, so no material
+        // density test claims to decide it.
+        label: 'Corrosion-Resistant Hull',
         role: 'structural',
         allowedCategories: Object.freeze(['metal', 'polymer', 'wood']),
         tests: Object.freeze([
-          Object.freeze({ id: 'boat_hull_density', label: 'Buoyancy-Compatible Density', propertyPath: 'physical.density', max: 0.6 }),
           Object.freeze({ id: 'boat_hull_strength', label: 'Wave Impact Strength', propertyPath: 'structural.strength', min: 0.35 }),
           Object.freeze({ id: 'boat_hull_contam', label: 'Marine Corrosion Resistance', propertyPath: 'chemical.contaminationResistance', min: 0.7 }),
         ]),
