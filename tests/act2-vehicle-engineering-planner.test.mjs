@@ -623,4 +623,25 @@ if (specsMod && certMod && plannerMod) {
     assert.equal(evaluateMaterialForModule('bio_carbon', mod).passed, false, 'charcoal burns in hot air');
     assert.deepEqual(listQualifyingMaterials(mod), ['steel']);
   });
+
+  test('28. A certified predecessor still needs its completion milestone', () => {
+    const assignments = qualifiedAssignments();
+    for (let i = 0; i + 1 < VEHICLE_LADDER_SPECS.length; i += 1) {
+      const spec = VEHICLE_LADDER_SPECS[i];
+      const next = VEHICLE_LADDER_SPECS[i + 1];
+      const { planner, gameState } = certifiedPlanner(i + 1);
+      gameState.milestones.completed = Object.keys(MILESTONE_MAP).filter(
+        (id) => id !== spec.completionMilestoneId
+      );
+
+      const status = planner.getTierUnlockStatus(next.eraId, gameState);
+      assert.equal(status.unlocked, false, next.eraId);
+      assert.equal(status.reason, 'previous_tier_milestone_missing', next.eraId);
+      assert.deepEqual(status.missingMilestones, [spec.completionMilestoneId]);
+
+      const [moduleId, materialId] = Object.entries(assignments[next.eraId])[0];
+      assert.equal(planner.assignMaterial(next.eraId, moduleId, materialId, gameState).reason, 'tier_locked');
+      assert.equal(planner.certifyTier(next.eraId, gameState).reason, 'tier_locked');
+    }
+  });
 }
