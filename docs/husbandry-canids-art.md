@@ -5,7 +5,7 @@ The four dog pairs were painted from the `58db04c1~1` pre-render cuts. Blender s
 | key | size | sha256 | seed |
 |---|---:|---|---:|
 | `dog_sled_idle` | 54x64 | `ee1f15adb590aa75` | 2074 |
-| `dog_sled_action` | 54x64 | `4a69ad75c18c4d1e` | 4074 |
+| `dog_sled_action` | 54x64 | `ea430761497cb65b` | 4074 |
 | `dog_wool_idle` | 56x46 | `567acee6a812d4e0` | 728301 |
 | `dog_wool_action` | 56x52 | `a78df82698319cae` | 728302 |
 | `dog_mastiff_idle` | 76x66 | `cf58a108e804940c` | 728101 |

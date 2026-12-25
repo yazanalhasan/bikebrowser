@@ -54,7 +54,7 @@
       54,
       64
     ],
-    "sha256": "4a69ad75c18c4d1eac9732f432cc1e257d6972c8149d73f9023938a91b041f75",
+    "sha256": "ea430761497cb65bef00831ab1e0609986bc720c6f623ff2ac9fa26f29a7d977",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -82,7 +82,7 @@
     "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit).",
     "card": 337
   },
   {
