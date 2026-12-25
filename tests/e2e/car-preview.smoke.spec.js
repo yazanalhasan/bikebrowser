@@ -44,6 +44,11 @@ const SCRIPTS = {
       ['p', '3-good'], ['c', 'choiceA'], ['p', '4-done']],
     done: (save) => save.carBuild.quests.stiffness.named,
   },
+  voltage: {
+    steps: [['p', '1-offer'], ['c', 'choiceA'], ['c', 'choiceA'], ['p', '2-heat-400'], ['c', 'choiceB'], ['p', '3-heat-800'],
+      ['c', 'choiceA'], ['p', '4-goal'], ['c', 'choiceA'], ['p', '5-fit'], ['c', 'choiceB'], ['p', '6-done']],
+    done: (save) => save.carBuild.quests.voltage.named && save.spaceship_power?.volts === 400,
+  },
 };
 
 async function open(page, quest) {

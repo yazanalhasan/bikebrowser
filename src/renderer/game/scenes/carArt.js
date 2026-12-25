@@ -91,6 +91,15 @@ const PICTURES = {
     g.fillStyle(C.sand, 1).fillCircle(p.x(0.32), p.y(0.38), L.picR.h * 0.09);
     g.fillRect(p.x(0.27), p.y(0.5), L.picR.w * 0.1, L.picR.h * 0.3);
   },
+  battery(g, L, art) {
+    // one box per cell in the row: the 800 pack has twice as many
+    const p = at(L.art);
+    const w = L.art.w / 8;
+    for (let i = 0; i < art.cells; i += 1) {
+      g.fillStyle(C.water, 1).fillRect(L.art.x + i * w + 2, p.y(0.35), w - 4, L.art.h * 0.45);
+      g.fillStyle(C.white, 1).fillRect(L.art.x + i * w + w * 0.35, p.y(0.28), w * 0.3, L.art.h * 0.07);
+    }
+  },
 };
 
 export function drawArt(g, layout, art) {

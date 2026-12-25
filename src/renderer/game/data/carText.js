@@ -156,6 +156,36 @@ export const CAR_QUEST_TEXT = Object.freeze({
     parallel: [jamilla('car.q4.parallel', 'A camel has parts with different jobs, too. Strong legs carry. The hump saves food for later.')],
     close: zuzu('car.q4.close', 'Front squishy, middle tough. Done!'),
   },
+  voltage: {
+    title: 'Electric Heart',
+    offer: zuzu('car.q5.offer', "This old engine wastes so much. Let's make the car electric!"),
+    again: zuzu('car.q5.again', "Two battery packs on the bench. Let's test them."),
+    safety: narrator('car.q5.safety', 'Car batteries can give a deadly shock. Only a trained adult touches them. You test on the screen.'),
+    jamilla: jamilla('car.q5.jamilla', "What's the starting point? Where do you drive, and how often?"),
+    power: zuzu('car.q5.power', 'Volts are the push. Amps are the flow. Push times flow is power.'),
+    predict: {
+      question: 'Same charging power, double the voltage. What happens to the heat in the wire?',
+      options: [
+        { id: 'double', label: 'It doubles.' },
+        { id: 'same', label: 'It stays the same.' },
+        { id: 'quarter', label: 'It drops to one quarter.' },
+      ],
+      feedback: {
+        double: zuzu('car.q5.a', 'Not quite. Look at the flow. Double the push means half the flow.'),
+        same: zuzu('car.q5.b', 'Not quite. The flow drops by half, so the heat drops too.'),
+        quarter: zuzu('car.q5.c', 'Yes! Half the flow, and only a quarter of the heat.'),
+      },
+    },
+    name: {
+      question: 'What did you find?',
+      options: [
+        { id: 'wrong', label: 'More volts is free and always better.' },
+        { id: 'right', label: 'Same power, double the voltage, one quarter the wire heat. But it costs more.' },
+      ],
+    },
+    parallel: [jamilla('car.q5.parallel', 'A bigger animal may carry more, but you must care for more. Ask what the trip needs.')],
+    close: zuzu('car.q5.space', "One day I'll need this for something that flies really high."),
+  },
 });
 
 export const COOLING_TEXT = Object.freeze({
@@ -251,4 +281,35 @@ export const STIFFNESS_TEXT = Object.freeze({
   good: zuzu('car.q4.good', 'The front squished. The cabin kept its shape. The stop took longer.'),
   tooSoftFront: draft('The front squashed flat too soon. Then we still hit hard.'),
   tooHeavy: draft('That cabin is very heavy now. Strong enough is enough.'),
+});
+
+export const VOLTAGE_TEXT = Object.freeze({
+  heatTitle: 'Wire heat',
+  priceTitle: 'Price of the 800 pack',
+  pack: { 400: '400 volt pack', 800: '800 volt pack' },
+  packHint: 'Tap each pack. Same charging power. Watch the wire heat.',
+  goalHint: 'Which trip is on your card?',
+  choose: 'Pick a pack for the goal on the card. Both can be right.',
+  goals: { village: 'Card: village trips', long: 'Card: long road' },
+  tried: {
+    400: zuzu('car.q5.v400', "Wire heat: 100. That's our 400 pack."),
+    800: zuzu('car.q5.v800', 'Wire heat: 25! Same power, half the flow.'),
+  },
+  cost: zuzu('car.q5.cost', 'Wait. The 800 pack costs more. Its parts are harder to find.'),
+  cells: zuzu('car.q5.cells', 'It has more cells in a row. Each one has to be good.'),
+  sameFlow: zuzu('car.q5.sameflow', 'Same flow, double push: double the power. The wire heat stays the same.'),
+  goalLine: {
+    village: jamilla('car.q5.goal1', 'Short trips, and we charge all night. Do we need the costly one?'),
+    long: jamilla('car.q5.goal2', 'A long road, with fast stops to charge. What matters now?'),
+  },
+  fit: {
+    village: {
+      400: zuzu('car.q5.g1.400', 'Good fit. Cheaper, easy parts, and all night to charge.'),
+      800: zuzu('car.q5.g1.800', "It works. But we paid for speed we don't use."),
+    },
+    long: {
+      800: zuzu('car.q5.g2.800', 'Good fit, if the charger can do it. Less heat on fast stops.'),
+      400: zuzu('car.q5.g2.400', 'It works. But fast charging needs a big flow, so more heat.'),
+    },
+  },
 });

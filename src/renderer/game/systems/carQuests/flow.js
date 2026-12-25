@@ -100,7 +100,7 @@ export function questDef({ id, text, sliders, savedValue, slid, test, testView, 
       const phase = phaseOf(state);
       if (phase === 'done') return [];
       // said once; a child who comes back hears the short one
-      return phase === 'predict' ? [text.offer, text.safety, text.jamilla].filter(Boolean) : [text.again];
+      return phase === 'predict' ? [text.offer, text.safety, text.jamilla, text.power].filter(Boolean) : [text.again];
     },
 
     view(ctx) {

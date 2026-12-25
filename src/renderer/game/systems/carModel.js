@@ -27,8 +27,7 @@ export const ENGINE_WINDOW_C = Object.freeze({ min: 80, max: 95 });
 export const BRAKE_FRONT_WINDOW = Object.freeze({ min: 66, max: 74 });
 export const SUSPENSION_FLOOR = 55;
 export const BODY_LIMITS = Object.freeze({ absorbedMin: 75, intrusionMaxCm: 5, cabinMax: 85 });
-export const VOLTAGE_RANGE = Object.freeze({ min: 400, max: 800, step: 50 });
-export const VOLTAGE_LIMITS = Object.freeze({ heatMaxKw: 2, priceMax: 150 });
+export const VOLTAGE_PACKS = Object.freeze([400, 800]);
 export const AERO_LIMITS = Object.freeze({ dragMax: 70, boxesMin: 5 });
 export const CAMEL_RESERVE_WINDOW = Object.freeze({ min: 30, max: 60 });
 
@@ -83,14 +82,16 @@ export function readBody({ crumple, cabin } = {}) {
   return reading({ absorbed, intrusionCm }, status);
 }
 
-/** Charging at the SAME power: double the volts, half the current, a quarter of the heat. */
+/**
+ * Charging at the SAME power: double the volts, half the current, a quarter of
+ * the wire heat, and a higher price. Both packs are real choices: which one
+ * fits depends on the trip, so neither is refused.
+ */
 export function readVoltage(volts) {
-  const v = clamp(volts, VOLTAGE_RANGE.min, VOLTAGE_RANGE.max);
-  const heatKw = Math.round(40 * (VOLTAGE_RANGE.min / v) ** 2) / 10;
-  const price = Math.round(100 + (v - VOLTAGE_RANGE.min) / 5); // rarer parts, stricter cells
-  const status = heatKw > VOLTAGE_LIMITS.heatMaxKw ? 'too_much_heat'
-    : price > VOLTAGE_LIMITS.priceMax ? 'too_costly' : 'just_right';
-  return reading({ heatKw, price }, status);
+  if (!VOLTAGE_PACKS.includes(volts)) return reading({ heatKw: null, price: null }, 'not_a_pack');
+  const heatKw = 4 * (VOLTAGE_PACKS[0] / volts) ** 2;
+  const price = 100 + (volts - VOLTAGE_PACKS[0]) / 5; // rarer parts, stricter cells
+  return reading({ heatKw, price }, 'just_right');
 }
 
 /** Body shape 0 (boxy) .. 100 (streamlined). */

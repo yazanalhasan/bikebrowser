@@ -121,6 +121,35 @@ test('body: two controls, a line for each way it fails, soft front and strong ca
   assert.deepEqual(car.getQuestRecord(game.session.state, 'stiffness').setting, { crumple: 40, cabin: 70 });
 });
 
+test('voltage: both packs, cost and cells, a goal card, then either pack is kept', () => {
+  for (const [goal, volts, fit] of [['village', 400, 'car.q5.g1.400'], ['long', 800, 'car.q5.g2.800'], ['village', 800, 'car.q5.g1.800'], ['long', 400, 'car.q5.g2.400']]) {
+    const game = play(scene('voltage'));
+    game.choose('double').drain();
+    assert.ok(game.heard.includes('car.q5.safety'), 'the shock warning comes before the guess');
+    game.choose('400');
+    assert.equal(game.view().readout.value, '100');
+    assert.equal(game.drain().choices.length, 2, 'the other pack is still to try');
+    game.choose('800');
+    assert.equal(game.view().readout.value, '25');
+    game.drain();
+    for (const id of ['car.q5.cost', 'car.q5.cells', 'car.q5.sameflow']) assert.ok(game.heard.includes(id), id);
+    game.choose(goal).drain();
+    game.choose(String(volts)).drain();
+    assert.equal(game.heard.at(-1), fit);
+    game.choose('right').drain();
+    assert.equal(game.session.state.spaceship_power.volts, volts);
+    assert.ok(!game.heard.includes('car.done.zuzu'), 'the other four are not done');
+  }
+});
+
+test('the fifth quest named says the car is built', () => {
+  const state = car.CAR_QUESTS.filter((id) => id !== 'voltage').reduce((s, id) => car.nameCar(car.testCar(car.predictCar(s, id, 'x'), id,
+    { cooling: 58, braking: 40, suspension: 45, stiffness: { crumple: 40, cabin: 70 } }[id]), id, 'right'), {});
+  const game = play(scene('voltage'), state);
+  game.choose('quarter').choose('400').choose('800').choose('long').choose('800').choose('right').drain();
+  assert.deepEqual(game.heard.slice(-4), ['car.done.zuzu', 'car.done.jamilla', 'car.done.lesson', 'car.done.note']);
+});
+
 test('a control that is not on screen does nothing', () => {
   const game = createSession(scene('cooling'), {});
   for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {
