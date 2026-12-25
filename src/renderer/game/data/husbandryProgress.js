@@ -25,6 +25,7 @@
  *   meetingPoint       flagships: {zuzuSystem, curveId} naming ONE shared
  *                      curve the Zuzu-side system also reads; others null
  *   factKeys           stems of docs/husbandry/facts/<stem>.md fact cards
+ *                      (on the docs/husbandry-facts-* branches until merged)
  *   verified           false until every real-world claim a record's text
  *                      leans on is cleared by its fact card (ruling #286)
  *   designLife         reserved, null
@@ -175,7 +176,7 @@ const RECORDS = [
     "zuzuParallel": null,
     "meetingPoint": null,
     "factKeys": [
-      "dog-breeds"
+      "dogs"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Animals shown as friendly or wary sprites; nothing is hunted or hurt.",
@@ -201,7 +202,7 @@ const RECORDS = [
     "zuzuParallel": null,
     "meetingPoint": null,
     "factKeys": [
-      "fox-tameness"
+      "silver-fox"
     ],
     "designLife": null,
     "kidSafeNote": "Foxes are friendly or wary sprites only.",
@@ -227,7 +228,7 @@ const RECORDS = [
     "zuzuParallel": null,
     "meetingPoint": null,
     "factKeys": [
-      "horse-domestication"
+      "horse"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Animals shown as friendly or wary sprites; nothing is hunted or hurt.",
@@ -279,7 +280,7 @@ const RECORDS = [
     "zuzuParallel": null,
     "meetingPoint": null,
     "factKeys": [
-      "cat-history"
+      "cat"
     ],
     "designLife": null,
     "kidSafeNote": "Mice are dots and nothing is hunted on screen.",
@@ -366,7 +367,7 @@ const RECORDS = [
       "curveId": "anatolia_input_ceiling"
     },
     "factKeys": [
-      "anatolia-herding",
+      "sheep-goat",
       "kulluoba"
     ],
     "designLife": null,
@@ -426,8 +427,7 @@ const RECORDS = [
       "curveId": "zagros_water_endurance"
     },
     "factKeys": [
-      "camel-endurance",
-      "anatolia-herding"
+      "camel"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -456,7 +456,7 @@ const RECORDS = [
       "curveId": "zagros_water_endurance"
     },
     "factKeys": [
-      "anatolia-herding"
+      "sheep-goat"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -485,7 +485,7 @@ const RECORDS = [
       "curveId": "arabia_load_range"
     },
     "factKeys": [
-      "camel-endurance"
+      "camel"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -514,7 +514,7 @@ const RECORDS = [
       "curveId": "arabia_load_range"
     },
     "factKeys": [
-      "horse-domestication"
+      "horse"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -543,7 +543,8 @@ const RECORDS = [
       "curveId": "swahili_monsoon_window"
     },
     "factKeys": [
-      "swahili-herds"
+      "cattle-zebu",
+      "sheep-goat"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -572,8 +573,7 @@ const RECORDS = [
       "curveId": "swahili_monsoon_window"
     },
     "factKeys": [
-      "dog-breeds",
-      "swahili-herds"
+      "dogs"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -602,7 +602,7 @@ const RECORDS = [
       "curveId": "yunnan_supply_capacity"
     },
     "factKeys": [
-      "yunnan-elephant"
+      "dai-elephant"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",
@@ -631,7 +631,7 @@ const RECORDS = [
       "curveId": "yunnan_control_point"
     },
     "factKeys": [
-      "yunnan-elephant"
+      "dai-elephant"
     ],
     "designLife": null,
     "kidSafeNote": "Humane framing. Herd numbers are abstract bars; herders are role signs, no drawn people.",

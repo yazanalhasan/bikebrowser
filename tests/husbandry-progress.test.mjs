@@ -16,6 +16,12 @@ const REQUIRED = [
   'id', 'species', 'layer', 'regionId', 'culturalAnchor', 'lesson', 'slider', 'observable',
   'concept', 'zuzuParallel', 'meetingPoint', 'factKeys', 'designLife', 'kidSafeNote', 'verified',
 ];
+// File stems of docs/husbandry/facts/<stem>.md, one per docs/husbandry-facts-*
+// branch. The cards are not merged here yet, so the list is written out.
+const FACT_CARD_STEMS = new Set([
+  'andes-llama', 'camel', 'cat', 'cattle-zebu', 'dai-elephant', 'dogs',
+  'horse', 'kulluoba', 'lab-strains', 'sheep-goat', 'silver-fox',
+]);
 const TEXT_FIELDS = ['species', 'culturalAnchor', 'lesson', 'observable', 'concept', 'zuzuParallel', 'kidSafeNote'];
 
 test('21 species: 4 lab, 5 culture, 12 flagship', () => {
@@ -82,10 +88,10 @@ test('meeting points: flagships have {zuzuSystem, curveId}; others are null', ()
   assert.equal(getHusbandrySpecies('llama').meetingPoint.curveId, 'andes_altitude_load');
 });
 
-test('factKeys: non-empty arrays of fact-card stems; verified stays false until the card clears it', () => {
+test('factKeys: non-empty arrays naming real fact cards; verified stays false until the card clears it', () => {
   for (const r of HUSBANDRY_SPECIES) {
     assert.ok(Array.isArray(r.factKeys) && r.factKeys.length > 0, `${r.id}.factKeys`);
-    for (const k of r.factKeys) assert.match(k, /^[a-z][a-z0-9-]*$/);
+    for (const k of r.factKeys) assert.ok(FACT_CARD_STEMS.has(k), `${r.id}: no fact card "${k}"`);
     assert.equal(typeof r.verified, 'boolean');
     assert.equal(r.verified, false, `${r.id}: flip verified only with its fact card`);
   }
