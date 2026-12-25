@@ -207,12 +207,12 @@ async function pressReaches(page, key, point, id) {
 /**
  * Scenes a child can only walk through.
  *
- * Both extend Phaser.Scene directly instead of LocalSceneBase, so
- * they have no tappable exit and no interactable: on a phone the
- * only way through them is the d-pad. Named, counted and reported
- * rather than skipped.
+ * It extends Phaser.Scene directly instead of LocalSceneBase, so it
+ * has no tappable exit and no interactable: on a phone the only way
+ * through it is the d-pad. Named, counted and reported rather than
+ * skipped.
  */
-const WALK_ONLY = ['OverworldScene', 'DesertEdgeScene'];
+const WALK_ONLY = ['OverworldScene'];
 
 // Every viewport, not only the phones: the World Map regression that
 // started this spec was reported at a desktop size (review item 6).
@@ -231,13 +231,13 @@ for (const vp of VIEWPORTS) {
         // them being pressable - the label-less exits in Desert Edge
         // and Street Block are exactly that case.
         //
-        // WALK_ONLY is the honest exception, not a skip: these two
-        // scenes extend Phaser.Scene directly rather than
-        // LocalSceneBase, so they have no exits and no interactables
-        // at all and a child moves through them with the d-pad. That
-        // is a GAP on a phone — the owner's MUST 1 was exactly this
-        // complaint about the lab rigs — and it is named here so it
-        // cannot be forgotten, with the count pinned at two.
+        // WALK_ONLY is the honest exception, not a skip: that scene
+        // extends Phaser.Scene directly rather than LocalSceneBase, so
+        // it has no exits and no interactables at all and a child moves
+        // through it with the d-pad. That is a GAP on a phone — the
+        // owner's MUST 1 was exactly this complaint about the lab rigs —
+        // and it is named here so it cannot be forgotten, with the count
+        // pinned at one.
         if (WALK_ONLY.includes(key)) {
           expect(controls.length,
             `${key} has gained a control — take it off WALK_ONLY`).toBe(0);
