@@ -1,0 +1,104 @@
+/** Airplane quests 2-6: rules, words and the shared layout. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import { PLANE_QUEST_IDS } from '../src/renderer/game/systems/planeFlight.js';
+import { PLANE_SCENE_KEYS } from '../src/renderer/game/systems/planeQuest.js';
+import * as text from '../src/renderer/game/data/planeText.js';
+import stall from '../src/renderer/game/systems/planeStallQuest.js';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+const QUESTS = [[stall, text.PLANE_STALL_TEXT]];
+
+/** Intro read and a prediction made. */
+const ready = (quest, choice = quest.rightChoice) => quest.predict(quest.seeIntro({}), choice);
+const run = (quest, state, controls) => {
+  let s = state;
+  for (const [name, value] of Object.entries(controls)) s = quest.set(s, name, value).state;
+  return quest.test(s);
+};
+
+test('each quest goes intro, predict, test; no test before predicting', () => {
+  for (const [quest] of QUESTS) {
+    assert.ok(PLANE_QUEST_IDS.includes(quest.id));
+    assert.equal(quest.phase({}), 'intro');
+    assert.equal(quest.phase(quest.seeIntro({})), 'predict');
+    assert.equal(quest.test(quest.seeIntro({})).result, null);
+    const s = ready(quest, quest.choices[0]);
+    assert.equal(quest.phase(s), 'test');
+    assert.equal(quest.get(quest.predict(s, quest.choices[1])).prediction, quest.choices[0], 'locked');
+    assert.equal(quest.finish(s), s, 'cannot finish without the evidence');
+  }
+});
+
+test('stall: climb, stall, then lower the nose to recover', () => {
+  let s = ready(stall);
+  s = run(stall, s, { angle: 1 }).state;
+  s = run(stall, s, { angle: 3 }).state;
+  const stalled = run(stall, s, { angle: 6 });
+  assert.equal(stalled.result.outcome, 'stall');
+  s = stalled.state;
+  assert.equal(stall.canName(s), false, 'not until the nose comes down');
+  assert.equal(stall.set(s, 'angle', 5).line, null, 'still too high');
+  const down = stall.set(s, 'angle', 2);
+  assert.equal(down.line, 'recovered');
+  s = stall.finish(down.state);
+  assert.equal(stall.phase(s), 'done');
+  assert.equal(s.plane.quests.stall.predictedRight, true);
+  assert.equal(s.spaceship_thrust.complete, false);
+});
+
+test('every outcome, choice and checklist item has its words', () => {
+  for (const [quest, words] of QUESTS) {
+    assert.deepEqual(Object.keys(words.choices).sort(), [...quest.choices].sort());
+    assert.deepEqual(Object.keys(words.feedback).sort(), [...quest.choices].sort());
+    assert.deepEqual(Object.keys(words.checklist).sort(), [...quest.evidence].sort());
+    for (const [name, c] of Object.entries(quest.controls)) {
+      if (c.values) c.values.forEach((v) => assert.ok(words.toggle[v], `${name} ${v}`));
+      else assert.equal(words.slider.marks.length, c.max - c.min + 1);
+    }
+  }
+});
+
+test('words: short sentences, no formulas or figures, no speech', () => {
+  const strings = [];
+  const walk = (v) => {
+    if (typeof v === 'string') strings.push(v);
+    else if (v) Object.values(v).forEach(walk);
+  };
+  walk(text.PLANE_COMMON_TEXT);
+  QUESTS.forEach(([, words]) => walk(words));
+  for (const s of strings) {
+    assert.doesNotMatch(s, /[%=]|\d/, s);
+    for (const sentence of s.split(/[.!?]+/)) {
+      assert.ok(sentence.trim().split(/\s+/).length <= 18, `too long: ${sentence}`);
+    }
+  }
+  for (const file of ['scenes/PlaneQuestScene.js', 'data/planeText.js']) {
+    assert.doesNotMatch(read(`src/renderer/game/${file}`), /speechSynthesis|SpeechSynthesisUtterance|npcSpeech/);
+  }
+});
+
+test('the shared layout has every key the scene reads, in all three shapes', () => {
+  const layout = JSON.parse(read('public/layouts/plane-quest.layout.json'));
+  const scene = read('src/renderer/game/scenes/PlaneQuestScene.js');
+  const used = [...scene.matchAll(/\bL\.(\w+)|this\.layout\.(\w+)/g)].map((m) => m[1] || m[2]);
+  assert.ok(used.length > 8);
+  for (const key of used) assert.ok(key in layout.objects, `missing ${key}`);
+  for (const block of [layout.portrait, layout.landscapeCompact]) {
+    assert.deepEqual(Object.keys(block.objects).sort(), Object.keys(layout.objects).sort());
+  }
+});
+
+test('each built quest scene is on the preview only, and keeps off the save', () => {
+  const page = read('src/renderer/pages/PlanePreviewPage.jsx');
+  const config = read('src/renderer/game/config.js');
+  for (const [quest] of QUESTS) {
+    const key = PLANE_SCENE_KEYS[quest.id];
+    assert.match(page, new RegExp(`${quest.id}: ${key}`));
+    assert.doesNotMatch(config, new RegExp(key));
+    assert.doesNotMatch(read(`src/renderer/game/scenes/${key}.js`), /saveSystem|localStorage/);
+  }
+});

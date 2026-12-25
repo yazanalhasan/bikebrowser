@@ -19,6 +19,8 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
 import { planeStore } from '../systems/planeStore.js';
+import { PLANE_SCENE_KEYS } from '../systems/planeQuest.js';
+import { PLANE_COMMON_TEXT as COMMON } from '../data/planeText.js';
 import { RUNWAY } from '../systems/planeFlight.js';
 import {
   EVIDENCE_IDS, getRunwayQuest, runwayPhase, predictRunway, setRunwayPlace,
@@ -72,7 +74,8 @@ export default class PlaneRunwayScene extends Phaser.Scene {
   }
 
   create() {
-    if (!this.registry.get('gameState')) this.registry.set('gameState', planeStore(this.registry).load());
+    // Always from the store: another quest may have written since.
+    this.registry.set('gameState', planeStore(this.registry).load());
     const cam = this.cameras.main;
     this._design = loadResponsiveLayout(this, PLANE_RUNWAY_LAYOUT_KEY);
     this.layout = this._design.objects;
@@ -397,6 +400,12 @@ export default class PlaneRunwayScene extends Phaser.Scene {
       this._button('takeoff', f.x, f.y, half2, f.h, rolling ? TEXT.rolling : TEXT.takeOff, () => this._takeOff(), { disabled: rolling });
       this._button('name', f.x + half2 + 10, f.y, half2, f.h, TEXT.nameButton, () => this._openName(),
         { selected: true, disabled: rolling, fontSize: 14 });
+    } else if (phase === 'done' && !this._returnSceneKey && this.scene.manager.keys[PLANE_SCENE_KEYS.stall]) {
+      // On the preview, the way on to the next quest.
+      const half2 = (f.w - 10) / 2;
+      this._button('takeoff', f.x, f.y, half2, f.h, rolling ? TEXT.rolling : TEXT.takeOff, () => this._takeOff(), { disabled: rolling });
+      this._button('lesson', f.x + half2 + 10, f.y, half2, f.h, COMMON.nextLesson,
+        () => this.scene.start(PLANE_SCENE_KEYS.stall), { selected: true, disabled: rolling });
     } else {
       this._button('takeoff', f.x, f.y, f.w, f.h, rolling ? TEXT.rolling : TEXT.takeOff, () => this._takeOff(),
         { selected: true, disabled: rolling, fontSize: 18 });
