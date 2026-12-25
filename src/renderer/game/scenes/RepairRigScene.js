@@ -218,7 +218,16 @@ export default class RepairRigScene extends Phaser.Scene {
     this._panelShape(at.x - at.w / 2, at.y - at.h / 2, at.w, at.h, fill, COL.tile);
     const bg = this._hitArea(at.x, at.y, at.w, at.h).setInteractive({ useHandCursor: true });
     const text = this._text(at.x, at.y, label, 14, TEXT.light, { fontStyle: 'bold' }).setOrigin(0.5);
-    bg.on('pointerup', onPress);
+    // Only a press that starts on the button counts: the finger that held
+    // the last step is still down when the finish panel appears under it.
+    let pressed = false;
+    bg.on('pointerdown', () => { pressed = true; });
+    bg.on('pointerout', () => { pressed = false; });
+    bg.on('pointerup', () => {
+      if (!pressed) return;
+      pressed = false;
+      onPress();
+    });
     this._focusables.push({ target: bg, press: onPress });
     return [bg, text];
   }
@@ -306,6 +315,49 @@ export default class RepairRigScene extends Phaser.Scene {
         // the battery box on its tray, a cable, and the controller
         box(-1, 0.1, 1.2, 0.6); line(-1.1, 0.8, 0.3, 0.8); box(0.45, -0.7, 0.5, 0.5);
         line(-0.4, 0.1, -0.4, -0.45); line(-0.4, -0.45, 0.45, -0.45);
+        break;
+      case 'airbox':
+        // the box, its pleated filter, and the two cover screws
+        box(-1, -0.7, 2, 1.4); box(-0.7, -0.4, 1.4, 0.8);
+        for (let i = 1; i < 7; i += 1) line(-0.7 + i * 0.2, -0.4, -0.7 + i * 0.2, 0.4);
+        ring(-0.85, -0.55, 0.07); ring(0.85, 0.55, 0.07);
+        break;
+      case 'hull_patch':
+        // the curved hull, the hole, and the patch going over it
+        line(-1.1, -0.4, -0.7, 0.6); line(-0.7, 0.6, 0.7, 0.6); line(0.7, 0.6, 1.1, -0.4); line(-1.1, -0.4, 1.1, -0.4);
+        ring(-0.3, 0.1, 0.18); box(0.15, -0.15, 0.5, 0.5);
+        break;
+      case 'outboard':
+        // the transom board, the motor clamped over it, its leg and propeller
+        box(-1, -0.1, 0.9, 0.25); box(-0.2, -0.9, 0.8, 0.6); line(0.2, -0.3, 0.2, 0.7); ring(0.2, 0.8, 0.2); line(-0.2, -0.3, -0.2, 0.3);
+        break;
+      case 'propeller':
+        // the hub and three tilted blades
+        ring(0, 0, 0.2);
+        for (let i = 0; i < 3; i += 1) {
+        const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+        ring(Math.cos(a) * 0.6, Math.sin(a) * 0.6, 0.38);
+        }
+        break;
+      case 'fuel_filter':
+        // the hose, the filter in the middle of it, and the squeeze bulb
+        line(-1.1, 0, -0.75, 0); ring(-0.55, 0, 0.2); line(-0.35, 0, 0, 0); box(0, -0.4, 0.5, 0.8); line(0.5, 0, 1.1, 0);
+        break;
+      case 'landing_gear':
+        // the leg coming down from the wing, the axle and the tire
+        line(-0.6, -0.9, 0.6, -0.9); line(0, -0.9, 0, 0.3); line(-0.4, -0.9, 0, -0.2); ring(0, 0.35, 0.6); ring(0, 0.35, 0.15);
+        break;
+      case 'engine':
+        // the engine, its oil filter, and a drop going into the pan
+        box(-0.8, -0.8, 1.4, 0.9); box(0.6, -0.55, 0.35, 0.45); line(-0.1, 0.1, -0.1, 0.35); ring(-0.1, 0.45, 0.1); box(-0.7, 0.65, 1.2, 0.25);
+        break;
+      case 'fitting':
+        // the pipe lined up with its fitting, and the collar between them
+        box(-1.1, -0.2, 0.8, 0.4); box(-0.2, -0.4, 0.4, 0.8); box(0.3, -0.2, 0.8, 0.4); line(-0.1, -0.4, -0.1, 0.4); line(0.1, -0.4, 0.1, 0.4);
+        break;
+      case 'cartridge':
+        // the case, its lid and latch, the filter and the air going through
+        box(-0.6, -0.7, 1.2, 1.6); box(-0.7, -0.95, 1.4, 0.25); box(-0.4, -0.1, 0.8, 0.4); line(0, 0.75, 0, 0.45); line(-0.15, 0.58, 0, 0.45); line(0.15, 0.58, 0, 0.45);
         break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
@@ -571,6 +623,8 @@ export default class RepairRigScene extends Phaser.Scene {
     const room = this._bench.bottom - list.y - 4;
     let from = Math.max(0, lines.length - list.lines);
     const write = () => this._doneText.setText([
+      // Some steps say "the card's number". It is made up, never a real torque.
+      ...(this.rig.cardNumber ? [`Card number: ${this.rig.cardNumber} (game number)`] : []),
       `On the bench: ${done.length} of ${this.rig.steps.length}`,
       ...lines.slice(from),
     ].join('\n'));

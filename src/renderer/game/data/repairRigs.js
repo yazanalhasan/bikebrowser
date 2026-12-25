@@ -206,7 +206,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'air_filter',
         title: 'Clean or swap the air filter',
-        placeholder: 'box',
+        placeholder: 'airbox',
         tools: ['screwdriver'],
         note: REAL_NOTE,
         goal: 'Let the engine breathe clean air.',
@@ -413,7 +413,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'hull_patch',
         title: 'Patch a hole in the hull',
-        placeholder: 'plank',
+        placeholder: 'hull_patch',
         tools: ['sandpaper', 'cloth', 'gloves and epoxy', 'board and clamps', 'bucket'],
         note: REAL_NOTE,
         goal: 'Close a hole so the boat stays dry.',
@@ -446,7 +446,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'outboard',
         title: 'Mount the outboard motor',
-        placeholder: 'frame',
+        placeholder: 'outboard',
         tools: ['clamp screws', 'safety cable', 'fuel line'],
         note: REAL_NOTE,
         goal: 'Fix the motor to the back of the boat.',
@@ -469,9 +469,10 @@ export const REPAIR_BUILDS = {
       {
         id: 'propeller',
         title: 'Replace the propeller',
-        placeholder: 'wheel',
+        placeholder: 'propeller',
         tools: ['pliers', 'wood block', 'prop wrench', 'grease', 'new cotter pin'],
         note: REAL_NOTE,
+        cardNumber: 7,
         goal: 'Take off the bent propeller and fit a good one.',
         steps: [
           step('engine_safe', 'tap', 'Engine off. Put it in neutral and take out the key.', 'hands', 'The propeller could spin. Make the engine safe first.'),
@@ -494,7 +495,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'fuel_service',
         title: 'Service the fuel system',
-        placeholder: 'box',
+        placeholder: 'fuel_filter',
         tools: ['hose clamps', 'rag', 'new fuel filter'],
         note: REAL_NOTE,
         goal: 'Put in a clean fuel filter with no leaks.',
@@ -526,9 +527,10 @@ export const REPAIR_BUILDS = {
       {
         id: 'tire_brake',
         title: 'Change a tire and check the brake',
-        placeholder: 'wheel',
+        placeholder: 'landing_gear',
         tools: ['chocks', 'jack', 'valve tool', 'wrench', 'support block', 'torque wrench', 'safety wire'],
         note: REAL_NOTE,
+        cardNumber: 5,
         goal: 'Swap a worn tire on the plane safely.',
         steps: [
           step('chock', 'drag', 'Ask a grown-up. Put blocks, called chocks, around the other wheels.', 'chocks', 'The plane could roll. Chock the other wheels first.'),
@@ -577,7 +579,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'oil_change',
         title: 'Change the engine oil and filter',
-        placeholder: 'reservoir',
+        placeholder: 'engine',
         tools: ['screwdriver', 'drain pan', 'wrench', 'safety wire', 'oil'],
         note: REAL_NOTE,
         goal: 'Give the engine fresh oil.',
@@ -632,7 +634,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'propellant_line',
         title: 'Connect a propellant line',
-        placeholder: 'chain',
+        placeholder: 'fitting',
         tools: ['click wrench', 'bubble-beam tester'],
         note: GAME_NOTE,
         goal: 'Join a game pipe with no leaks.',
@@ -655,7 +657,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'life_support',
         title: 'Assemble a life-support cartridge',
-        placeholder: 'box',
+        placeholder: 'cartridge',
         tools: ['microbe pod', 'ring seal'],
         note: GAME_NOTE,
         goal: 'Build a game cartridge that cleans the air.',

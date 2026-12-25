@@ -415,6 +415,8 @@ Card source: [Practical Action, pack transport with donkeys](https://sampleconte
 
 **Goal:** Take off the bent propeller and fit a good one.
 
+**Card number:** 7 (game number)
+
 | # | Step | Hint if this step is skipped |
 |---|---|---|
 | 1 | Engine off. Put it in neutral and take out the key. | The propeller could spin. Make the engine safe first. |
@@ -466,6 +468,8 @@ Card source: [donkeys.ie, questions and answers](https://donkeys.ie/html/questio
 ### 1. Change a tire and check the brake (`airplane.tire`)
 
 **Goal:** Swap a worn tire on the plane safely.
+
+**Card number:** 5 (game number)
 
 | # | Step | Hint if this step is skipped |
 |---|---|---|

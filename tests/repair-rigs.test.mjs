@@ -12,6 +12,9 @@ import {
 } from '../src/renderer/game/systems/repairRigEngine.js';
 import QUESTS from '../src/renderer/game/data/quests.js';
 
+/** The builds whose demo scene is in the game. */
+const DEMO_BUILDS = ['bicycle', 'ebike', 'car', 'motorcycle', 'dhow', 'motorboat', 'airplane', 'spaceship'];
+
 const ALL = REPAIR_BUILD_IDS.flatMap((b) => REPAIR_BUILDS[b].rigs.map((rig) => ({ build: b, rig })));
 const rigOf = (build, id) => REPAIR_BUILDS[build].rigs.find((r) => r.id === id);
 
@@ -106,6 +109,7 @@ function textDoc() {
     concept: sec.match(/^\*\*Concept:\*\* (.+)$/m)[1],
     cardTitle: sec.match(/^> \*\*Jamilla's notebook: (.+?)\*\*$/m)[1],
     cardText: `${sec.match(/^> \*\*Jamilla's notebook:.*\n>\n> (.+)$/m)[1]} Same idea: ${sec.match(/^> \*Same idea:\* (.+)$/m)[1]}`,
+    cardNumber: sec.match(/^\*\*Card number:\*\* (\d+) \(game number\)$/m)?.[1],
     makeBelieve: sec.includes('**Show:** Make-believe parts'),
   }));
 }
@@ -123,6 +127,7 @@ test('every word a child reads is the fact-checked text in TEXT.md', () => {
       cardTitle: rig.card.title,
       cardText: rig.card.text,
       note: rig.note,
+      cardNumber: rig.cardNumber?.toString(),
     }, {
       title: want.title,
       goal: want.goal,
@@ -130,9 +135,18 @@ test('every word a child reads is the fact-checked text in TEXT.md', () => {
       concept: want.concept,
       cardTitle: want.cardTitle,
       cardText: want.cardText,
+      cardNumber: want.cardNumber,
       note: want.makeBelieve ? GAME_NOTE : REAL_NOTE,
     }, want.name);
   });
+});
+
+test('a step that names the card\'s number has one to show', () => {
+  for (const { build, rig } of ALL) {
+    const asks = rig.steps.some((s) => /card's number/.test(s.label));
+    if (!DEMO_BUILDS.includes(build)) continue;
+    assert.equal(Number.isInteger(rig.cardNumber), asks, `${build}.${rig.id}`);
+  }
 });
 
 test('the lead notes: brake bleed order, and letting go early is explained', () => {
@@ -179,4 +193,24 @@ test('rigs unlock one after another: the build, its first quest, its region', ()
   assert.equal(isRigUnlocked(three, fixed, { ...ctx, isRegionComplete: (r) => r === 'home' }), true);
   // A build the child does not have stays shut.
   for (const rig of REPAIR_BUILDS.car.rigs) assert.equal(isRigUnlocked(rig, {}, {}), false);
+});
+
+test('every demo scene is registered, has a way in and a way back', () => {
+  const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const G = 'src/renderer/game';
+  const garage = JSON.parse(read('public/layouts/zuzu-garage.layout.json')).objects;
+  const stands = [];
+  for (const build of DEMO_BUILDS) {
+    const key = `${build[0].toUpperCase()}${build.slice(1)}DemoScene`;
+    assert.match(read(`${G}/scenes/${key}.js`), new RegExp(`super\\('${key}', '${build}'`), key);
+    for (const file of ['config', 'systems/sceneRegistry', 'ui/zoneLabel', 'systems/sceneAmbience',
+      'systems/backNavigation', 'scenes/ZuzuGarageScene']) {
+      assert.ok(read(`${G}/${file}.js`).includes(key), `${key} is missing from ${file}.js`);
+    }
+    const spot = garage[build === 'bicycle' ? 'interact_practice' : `interact_${build}_stand`];
+    assert.ok(spot, `${build} has no stand in the garage`);
+    // Far enough from every other stand that a child opens the one they face.
+    for (const other of stands) assert.ok(Math.hypot(spot.x - other.x, spot.y - other.y) >= 110, build);
+    stands.push(spot);
+  }
 });

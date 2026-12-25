@@ -12,6 +12,11 @@ const DEMOS = [
   { build: 'bicycle', scene: 'BicycleDemoScene', stand: 'interact_practice' },
   { build: 'ebike', scene: 'EbikeDemoScene', stand: 'interact_ebike_stand' },
   { build: 'car', scene: 'CarDemoScene', stand: 'interact_car_stand' },
+  { build: 'motorcycle', scene: 'MotorcycleDemoScene', stand: 'interact_motorcycle_stand' },
+  { build: 'dhow', scene: 'DhowDemoScene', stand: 'interact_dhow_stand' },
+  { build: 'motorboat', scene: 'MotorboatDemoScene', stand: 'interact_motorboat_stand' },
+  { build: 'airplane', scene: 'AirplaneDemoScene', stand: 'interact_airplane_stand' },
+  { build: 'spaceship', scene: 'SpaceshipDemoScene', stand: 'interact_spaceship_stand' },
 ];
 /** The scene under test; each describe block sets it. */
 let SCENE = DEMOS[0].scene;
@@ -201,6 +206,33 @@ test.describe('Bike Practice Corner', () => {
     }
   });
 
+  // A last step that is "press and hold" puts the finish panel under the finger.
+  test('letting go over a finish button does not press it', async ({ page }) => {
+    await page.setViewportSize(VIEWPORTS.desktop);
+    await boot(page);
+    const rig = rigs[2];
+    await openScene(page, { rigId: rig.id });
+    for (const [i, step] of rig.steps.entries()) {
+      await mouseStep(page, step);
+      await doneCount(page, i + 1);
+    }
+    // "More stations" is the right-hand button of the panel.
+    const spot = await page.evaluate((key) => {
+      const p = window.__phaserGame.scene.getScene(key).layout.panel;
+      return { x: p.x + p.w * 0.75, y: p.y + p.h - 32 };
+    }, SCENE);
+    const button = await toPage(page, spot.x, spot.y);
+    await page.mouse.move(5, 300);
+    await page.mouse.down();
+    await page.mouse.move(button.x, button.y, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    expect((await read(page)).concept).toBe(rig.concept);
+    // A press on the button itself still works.
+    await page.mouse.click(button.x, button.y);
+    await expect.poll(async () => (await read(page)).concept).toBe('');
+  });
+
   test('turning the phone keeps the work done', async ({ page }) => {
     await page.setViewportSize(VIEWPORTS.phone);
     await boot(page);
@@ -283,6 +315,10 @@ for (const demo of DEMOS) {
         await boot(page);
         await openScene(page, { rigId: rig.id });
         await shot(page, `${demo.build}-desktop-2-${rig.id}`);
+        if (rig.cardNumber) {
+          const bench = await page.evaluate((key) => window.__phaserGame.scene.getScene(key)._doneText.text, SCENE);
+          expect(bench).toContain(`Card number: ${rig.cardNumber}`);
+        }
         for (const [i, step] of rig.steps.entries()) {
           await mouseStep(page, step);
           await doneCount(page, i + 1);
