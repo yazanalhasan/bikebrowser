@@ -28,10 +28,18 @@ def main():
     for short, (slot, _prompt) in cp.PARTS.items():
         authored = Image.open(os.path.join(cp.INIT_DIR, slot + '.png')).convert('RGBA')
         done = []
-        for raw in sorted(glob.glob(os.path.join(stage, short + '_d*_raw.png'))):
+        for raw in sorted(glob.glob(os.path.join(stage, short + '*_d[0-9][0-9]_*_raw.png'))):
             tag, seed = re.match(r'(.*_d\d+)_(\d+)_raw', os.path.basename(raw)).groups()
-            ce.SPECS[tag] = {'max_px': max(authored.size)}
-            path = ce.cut(tag, int(seed), stage)
+            # Sample on the init's own pixel grid, so the candidate is 1:1 with
+            # the authored part instead of being resampled twice.
+            z = 800 // max(authored.size)
+            off = [(1024 - side * z) // 2 % z for side in authored.size]
+            img = np.array(Image.open(raw).convert('RGB'))
+            Image.fromarray(np.roll(img, (-off[1], -off[0]), axis=(0, 1))).save(
+                os.path.join(stage, '%sg_%s_raw.png' % (tag, seed)))
+            ce.SCALE = z
+            ce.SPECS[tag + 'g'] = {'max_px': max(authored.size) + 4}
+            path = ce.cut(tag + 'g', int(seed), stage)
             clean, _n = eg.clean_sprite(np.array(Image.open(path).convert('RGBA')))
             Image.fromarray(clean, 'RGBA').save(path)
             done.append((os.path.basename(path)[:-4], Image.open(path)))
