@@ -115,7 +115,7 @@ export default class DesertEdgeScene extends LocalSceneBase {
     // === SIGNS ===
     {
       const o = this.layout.scene_label;
-      createWorldLabel(this, o.x, o.y, 'Desert Edge', { depth: 20, fontSize: 13 });
+      this._sceneLabel = createWorldLabel(this, o.x, o.y, 'Desert Edge', { depth: 20, fontSize: 13 });
     }
     {
       const o = this.layout.street_sign;
@@ -199,6 +199,9 @@ export default class DesertEdgeScene extends LocalSceneBase {
       this._streetSign.setPosition(o.x, o.y);
       this._streetSign.setData('hudHomeX', null).setData('hudHomeY', null);
     }
+    // Upright, the title pill already names the scene, and this copy of it
+    // would draw over Zuzu at the east side of the gate.
+    if (this._sceneLabel) this._sceneLabel.visible = !fit.portrait;
     if (!fit.portrait) return;
 
     // The HUD cards in the top-left column, as they are on the page now.

@@ -69,6 +69,10 @@ function boxes(page) {
       sign: onScreen(board),
       zuzu: onScreen(scene.player.container),
       name: onScreen(scene.player.label),
+      // The in-world scene name, if it is showing.
+      caption: scene.children.list
+        .filter((o) => o.visible && o.list?.some((c) => c.text === 'Desert Edge'))
+        .map(onScreen),
       hud: [...document.querySelectorAll('[data-hud-card], button')]
         .map((e) => e.getBoundingClientRect())
         .filter((r) => r.width && r.height)
@@ -98,6 +102,9 @@ for (const size of SIZES) {
         expect(box.top, `${key} under the toast`).toBeGreaterThanOrEqual(TOAST_BOTTOM);
         expect(box.bottom, `${key} bottom`).toBeLessThanOrEqual(size.height);
         expect(b.hud.filter((r) => overlaps(box, r)), `HUD over ${key}`).toEqual([]);
+      }
+      for (const key of ['zuzu', 'name']) {
+        expect(b.caption.filter((r) => overlaps(b[key], r)), `caption over ${key}`).toEqual([]);
       }
     });
   }
