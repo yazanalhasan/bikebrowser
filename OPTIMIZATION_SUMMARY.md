@@ -1,3 +1,5 @@
+> **UNMEASURED CLAIMS - banner added 2026-12-24.** April 2026 "second-pass" optimization summary. Its percentages, before/after tables, the "Benchmarking Results" section (stated hardware: mid-range laptop i5/8GB; dataset: 50 videos, 20 searches) and the "3-4x faster" bottom line are **not backed by any benchmark script or raw results in the repo** (no bench script under `scripts/` or `tests/`), so treat every figure as **unmeasured / author's estimate**, not as evidence. The code it describes does partly exist (`src/workers/{rankingWorker,workerManager,workerPool}.js`, `src/services/optimizedRankingEngine.js`, `src/cache/lruCache.js`, `src/renderer/components/VirtualGrid.jsx`, `src/main/performance-monitor.js`); whether it is wired in and delivers the stated gains was not verified. The text below is preserved unedited as a record. Index: `docs/README-docs-index.md`.
+
 # 🚀 BikeBrowser Performance Optimization Summary
 
 ## Executive Summary

@@ -424,6 +424,7 @@ const MILESTONES = [
     phase: 5,
     conditions: [
       { type: 'milestone', target: 'ms_water_propulsion' },
+      { type: 'milestone', target: 'ms_car_complete' },
       { type: 'reputation', value: 50 },
     ],
     rewards: [
@@ -431,7 +432,7 @@ const MILESTONES = [
       { type: 'unlock', target: 'docks' },
       { type: 'zone', target: 'lake' },
     ],
-    dependencies: ['ms_water_propulsion'],
+    dependencies: ['ms_water_propulsion', 'ms_car_complete'],
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -492,6 +493,7 @@ const MILESTONES = [
     phase: 6,
     conditions: [
       { type: 'milestone', target: 'ms_flight_propulsion' },
+      { type: 'milestone', target: 'ms_boat_complete' },
       { type: 'reputation', value: 800 },
     ],
     rewards: [
@@ -499,7 +501,7 @@ const MILESTONES = [
       { type: 'unlock', target: 'airways' },
       { type: 'zone', target: 'islands' },
     ],
-    dependencies: ['ms_flight_propulsion'],
+    dependencies: ['ms_flight_propulsion', 'ms_boat_complete'],
   },
 
   // ═══════════════════════════════════════════════════════════════════════════

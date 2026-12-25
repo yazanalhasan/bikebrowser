@@ -1,3 +1,5 @@
+> **UNMEASURED CLAIMS - banner added 2026-12-24.** April 2026 quick-reference for the performance work. The headline percentages (e.g. startup "50-60% faster", "~85%" cache hit) and the Before/After comparison in this file are **not backed by any benchmark script or recorded measurement in the repo** (no bench script under `scripts/` or `tests/`), so treat every figure as **unmeasured / author's estimate**, not as evidence. The code it describes does partly exist (`src/workers/{rankingWorker,workerManager,workerPool}.js`, `src/services/optimizedRankingEngine.js`, `src/cache/lruCache.js`, `src/renderer/components/VirtualGrid.jsx`, `src/main/performance-monitor.js`); whether it is wired in and delivers the stated gains was not verified. The text below is preserved unedited as a record. Index: `docs/README-docs-index.md`.
+
 # ⚡ BikeBrowser Performance Optimizations - Quick Reference
 
 ## 🎯 What Was Optimized

@@ -1,3 +1,5 @@
+> **STALE (April 2026).** Not re-verified 2026-12-24; says Node 18+, CI uses Node 22. For current commands see `docs/ARCHITECTURE.md`. (Banner added 2026-12-24.)
+
 # BikeBrowser Setup Guide
 
 ## Prerequisites

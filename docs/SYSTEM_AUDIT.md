@@ -1,3 +1,5 @@
+> **DATED SNAPSHOT - April 2026 (2026-04-14).** This audit's central finding ("only 8 of 32 systems are wired into scenes; ~75% not integrated", "12 scenes") described the codebase eight months ago and is **no longer true as a description of `main`**: the game now has 19 registered scenes and Act 1 shipped, and `knowledgeState/` is imported by `interactionManager.js`. Not everything the April audit listed as unwired has since been wired: on `main` @ 63b95522 `ebikeSystem.js` has no importer anywhere in `src` and `batterySystem.js` is imported only by `ebikeSystem.js`, so the battery and e-bike systems still have no scene or UI caller (a draft PR, #53, wires them into the e-bike bench; it is in review, not on `main`). Do not use this audit's counts as current. For the current picture see `docs/README-docs-index.md`; the 2026-12-24 Claude+EB audit lives in the maintainer handoff folder `C:\dev\bikebrowser-handoff` (not in the repo, so not linkable). (Banner added 2026-12-24; body unedited.)
+
 # BikeBrowser Game — Full System Audit Report
 
 **Date:** 2026-04-14

@@ -1,3 +1,5 @@
+> **STALE (April 2026) - not re-verified 2026-12-24.** Describes the MVP implementation; file paths mentioned may have moved. (Not re-checked against the code.) Index: `docs/README-docs-index.md`.
+
 # 🔌 External API Integration Guide
 
 ## Overview

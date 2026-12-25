@@ -1,3 +1,5 @@
+> **STALE - April 2026 MVP development notes** ("MVP Status: COMPLETE", known-issues and roadmap sections predate the game). The ranking/search descriptions were not re-verified against the code on 2026-12-24. Current architecture: `docs/ARCHITECTURE.md`; current backlog: `docs/BACKLOG.md`.
+
 # Development Notes
 
 ## MVP Status: ✅ COMPLETE
