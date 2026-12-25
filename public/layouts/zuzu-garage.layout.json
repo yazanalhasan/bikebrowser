@@ -336,6 +336,9 @@
     "practice_stand_glyph": { "x": 660, "y": 470, "_note": "Wrench that opens the Bike Practice Corner." },
     "practice_stand_label": { "x": 660, "y": 505 },
     "interact_practice": { "x": 660, "y": 480 },
+    "ebike_stand_glyph": { "x": 660, "y": 340, "_note": "Opens the Andes Workshop (e-bike rigs)." },
+    "ebike_stand_label": { "x": 660, "y": 375 },
+    "interact_ebike_stand": { "x": 660, "y": 350 },
     "scene_title": {
       "x": 400,
       "y": 70,

@@ -7,7 +7,13 @@ import { waitForGameBoot } from './helpers/gameBoot.js';
 import { REPAIR_BUILDS } from '../../src/renderer/game/data/repairRigs.js';
 
 const SHOTS = process.env.BB_RIG_SHOTS || '';
-const SCENE = 'BicycleDemoScene';
+// Every build that has a demo scene.
+const DEMOS = [
+  { build: 'bicycle', scene: 'BicycleDemoScene', stand: 'interact_practice', name: 'bicycle' },
+  { build: 'ebike', scene: 'EbikeDemoScene', stand: 'interact_ebike_stand', name: 'ebike' },
+];
+/** The scene under test; each describe block sets it. */
+let SCENE = DEMOS[0].scene;
 const rigs = REPAIR_BUILDS.bicycle.rigs;
 
 const VIEWPORTS = {
@@ -140,31 +146,11 @@ async function keyStep(page, step) {
 test.describe('Bike Practice Corner', () => {
   test.setTimeout(120_000);
 
-  test('the garage stand opens it, and leaving comes back', async ({ page }) => {
-    await page.setViewportSize(VIEWPORTS.desktop);
-    await boot(page);
-    // The welcome, closed the way a child closes it.
-    await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.evaluate(() => {
-      const g = window.__phaserGame;
-      const garage = g.scene.getScene('ZuzuGarageScene');
-      const spot = garage.layout.interact_practice;
-      garage.player.sprite.setPosition(spot.x, spot.y);
-    });
-    await page.waitForTimeout(900);
-    await shot(page, 'desktop-0-garage');
-    await page.keyboard.press('e', { delay: 120 });
-    await expect.poll(() => activeScenes(page)).toContain(SCENE);
-    await expect(page.getByTestId('leave-scene')).toBeVisible();
-    await page.getByTestId('leave-scene').click();
-    await expect.poll(() => activeScenes(page)).toContain('ZuzuGarageScene');
-  });
-
   test('a new child finds station one open and the others locked', async ({ page }) => {
     await page.setViewportSize(VIEWPORTS.desktop);
     await boot(page);
     await openScene(page);
-    await shot(page, 'desktop-1-stations');
+    await shot(page, 'bicycle-desktop-1-stations');
     const open = await page.evaluate((key) => window.__phaserGame.scene.getScene(key)
       ._stations.map((s) => s.open), SCENE);
     expect(open).toEqual([true, false, false]);
@@ -188,7 +174,7 @@ test.describe('Bike Practice Corner', () => {
     const at = await tileAt(page, hold.id);
     await page.mouse.click(at.x, at.y);
     await expect.poll(async () => (await read(page)).hint).toContain('Keep holding');
-    await shot(page, 'desktop-3-hint');
+    await shot(page, 'bicycle-desktop-3-hint');
     expect(await saved()).toBe(before);
   });
 
@@ -207,7 +193,7 @@ test.describe('Bike Practice Corner', () => {
         // "Practice again", pressed from the keyboard.
         await page.keyboard.press('ArrowRight');
         await page.keyboard.press('ArrowRight');
-        await shot(page, 'desktop-5-focus-ring');
+        await shot(page, 'bicycle-desktop-5-focus-ring');
         await page.keyboard.press('Enter', { delay: 60 });
         await doneCount(page, 0);
       }
@@ -227,87 +213,118 @@ test.describe('Bike Practice Corner', () => {
     await mouseStep(page, rigs[0].steps[1]);
     await doneCount(page, 2);
   });
-
-  for (const [name, viewport] of Object.entries({
-    ...VIEWPORTS,
-    'small-phone': { width: 375, height: 667 },
-    tablet: { width: 820, height: 1180 },
-    'tablet-wide': { width: 1180, height: 820 },
-  })) {
-    test(`every tile is on screen and clear of the leave button at ${name}`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await boot(page);
-      // The rig with the most tiles of the three.
-      for (const rig of rigs) {
-        await openScene(page, { rigId: rig.id });
-        await shot(page, `fit-${name}-${rig.id}`);
-        const leave = await page.getByTestId('leave-scene').boundingBox();
-        for (const step of rig.steps) {
-          const corners = await page.evaluate(([key, id]) => {
-            const b = window.__phaserGame.scene.getScene(key)._tiles.get(id).tile.getBounds();
-            return [b.x, b.y, b.right, b.bottom];
-          }, [SCENE, step.id]);
-          const a = await toPage(page, corners[0], corners[1]);
-          const z = await toPage(page, corners[2], corners[3]);
-          expect(a.x, step.id).toBeGreaterThanOrEqual(0);
-          expect(z.x, step.id).toBeLessThanOrEqual(viewport.width + 1);
-          expect(z.y, step.id).toBeLessThanOrEqual(viewport.height + 1);
-          const overlaps = a.x < leave.x + leave.width && z.x > leave.x
-            && a.y < leave.y + leave.height && z.y > leave.y;
-          expect(overlaps, `${step.id} under the leave button`).toBe(false);
-        }
-      }
-    });
-  }
-
-  for (const rig of rigs) {
-    test(`${rig.id}: completes with a mouse on a desktop and shows its concept`, async ({ page }) => {
-      await page.setViewportSize(VIEWPORTS.desktop);
-      await boot(page);
-      await openScene(page, { rigId: rig.id });
-      await shot(page, `desktop-2-${rig.id}`);
-      for (const [i, step] of rig.steps.entries()) {
-        await mouseStep(page, step);
-        await doneCount(page, i + 1);
-      }
-      const end = await read(page);
-      expect(end.complete).toBe(true);
-      expect(end.concept).toBe(rig.concept);
-      await shot(page, `desktop-4-${rig.id}-complete`);
-    });
-
-    test(`${rig.id}: completes with the keyboard alone`, async ({ page }) => {
-      await page.setViewportSize(VIEWPORTS.desktop);
-      await boot(page);
-      await openScene(page, { rigId: rig.id });
-      for (const [i, step] of rig.steps.entries()) {
-        await keyStep(page, step);
-        await doneCount(page, i + 1);
-      }
-      expect((await read(page)).concept).toBe(rig.concept);
-    });
-  }
-
-  for (const size of ['phone', 'sideways']) {
-    test.describe(`${size} touch`, () => {
-      test.use({ hasTouch: true, isMobile: true, viewport: VIEWPORTS[size] });
-
-      for (const rig of rigs) {
-        test(`${rig.id}: completes by finger`, async ({ page, context }) => {
-          await boot(page);
-          await openScene(page);
-          if (rig === rigs[0]) await shot(page, `${size}-1-stations`);
-          await openScene(page, { rigId: rig.id });
-          await shot(page, `${size}-2-${rig.id}`);
-          const cdp = await context.newCDPSession(page);
-          for (const [i, step] of rig.steps.entries()) {
-            await touchStep(page, cdp, step);
-            await doneCount(page, i + 1);
-          }
-          expect((await read(page)).concept).toBe(rig.concept);
-          await shot(page, `${size}-4-${rig.id}-complete`);
-        });
-      }
-    });
-  }
 });
+
+for (const demo of DEMOS) {
+  test.describe(`${demo.build} demo scene`, () => {
+    test.setTimeout(120_000);
+    const rigs = REPAIR_BUILDS[demo.build].rigs;
+    test.beforeEach(() => { SCENE = demo.scene; });
+    test.afterEach(() => { SCENE = DEMOS[0].scene; });
+
+    test('the garage stand opens it, and leaving comes back', async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await boot(page);
+      // The welcome, closed the way a child closes it.
+      await page.getByRole('button', { name: 'Close', exact: true }).click();
+      await page.evaluate((stand) => {
+        const g = window.__phaserGame;
+        const garage = g.scene.getScene('ZuzuGarageScene');
+        const spot = garage.layout[stand];
+        garage.player.sprite.setPosition(spot.x, spot.y);
+      }, demo.stand);
+      await page.waitForTimeout(900);
+      await shot(page, `${demo.build}-desktop-0-garage`);
+      await page.keyboard.press('e', { delay: 120 });
+      await expect.poll(() => activeScenes(page)).toContain(SCENE);
+      await page.waitForTimeout(600);
+      await shot(page, `${demo.build}-desktop-1-stations`);
+      await expect(page.getByTestId('leave-scene')).toBeVisible();
+      await page.getByTestId('leave-scene').click();
+      await expect.poll(() => activeScenes(page)).toContain('ZuzuGarageScene');
+    });
+
+    for (const [name, viewport] of Object.entries({
+      ...VIEWPORTS,
+      'small-phone': { width: 375, height: 667 },
+      tablet: { width: 820, height: 1180 },
+      'tablet-wide': { width: 1180, height: 820 },
+    })) {
+      test(`every tile is on screen and clear of the leave button at ${name}`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await boot(page);
+        // The rig with the most tiles of the three.
+        for (const rig of rigs) {
+          await openScene(page, { rigId: rig.id });
+          await shot(page, `${demo.build}-fit-${name}-${rig.id}`);
+          const leave = await page.getByTestId('leave-scene').boundingBox();
+          for (const step of rig.steps) {
+            const corners = await page.evaluate(([key, id]) => {
+              const b = window.__phaserGame.scene.getScene(key)._tiles.get(id).tile.getBounds();
+              return [b.x, b.y, b.right, b.bottom];
+            }, [SCENE, step.id]);
+            const a = await toPage(page, corners[0], corners[1]);
+            const z = await toPage(page, corners[2], corners[3]);
+            expect(a.x, step.id).toBeGreaterThanOrEqual(0);
+            expect(z.x, step.id).toBeLessThanOrEqual(viewport.width + 1);
+            expect(z.y, step.id).toBeLessThanOrEqual(viewport.height + 1);
+            const overlaps = a.x < leave.x + leave.width && z.x > leave.x
+              && a.y < leave.y + leave.height && z.y > leave.y;
+            expect(overlaps, `${step.id} under the leave button`).toBe(false);
+          }
+        }
+      });
+    }
+
+    for (const rig of rigs) {
+      test(`${rig.id}: completes with a mouse on a desktop and shows its concept`, async ({ page }) => {
+        await page.setViewportSize(VIEWPORTS.desktop);
+        await boot(page);
+        await openScene(page, { rigId: rig.id });
+        await shot(page, `${demo.build}-desktop-2-${rig.id}`);
+        for (const [i, step] of rig.steps.entries()) {
+          await mouseStep(page, step);
+          await doneCount(page, i + 1);
+        }
+        const end = await read(page);
+        expect(end.complete).toBe(true);
+        expect(end.concept).toBe(rig.concept);
+        await shot(page, `${demo.build}-desktop-4-${rig.id}-complete`);
+      });
+
+      test(`${rig.id}: completes with the keyboard alone`, async ({ page }) => {
+        await page.setViewportSize(VIEWPORTS.desktop);
+        await boot(page);
+        await openScene(page, { rigId: rig.id });
+        for (const [i, step] of rig.steps.entries()) {
+          await keyStep(page, step);
+          await doneCount(page, i + 1);
+        }
+        expect((await read(page)).concept).toBe(rig.concept);
+      });
+    }
+
+    for (const size of ['phone', 'sideways']) {
+      test.describe(`${size} touch`, () => {
+        test.use({ hasTouch: true, isMobile: true, viewport: VIEWPORTS[size] });
+
+        for (const rig of rigs) {
+          test(`${rig.id}: completes by finger`, async ({ page, context }) => {
+            await boot(page);
+            await openScene(page);
+            if (rig === rigs[0]) await shot(page, `${demo.build}-${size}-1-stations`);
+            await openScene(page, { rigId: rig.id });
+            await shot(page, `${demo.build}-${size}-2-${rig.id}`);
+            const cdp = await context.newCDPSession(page);
+            for (const [i, step] of rig.steps.entries()) {
+              await touchStep(page, cdp, step);
+              await doneCount(page, i + 1);
+            }
+            expect((await read(page)).concept).toBe(rig.concept);
+            await shot(page, `${demo.build}-${size}-4-${rig.id}-complete`);
+          });
+        }
+      });
+    }
+  });
+}

@@ -17,6 +17,7 @@ const ZONE_OVERRIDES = {
   MaterialLabScene: 'Materials Test Lab',
   ThermalRigScene: 'Thermal Lab',
   BicycleDemoScene: 'Bike Practice Corner',
+  EbikeDemoScene: 'Andes Workshop',
   DryWashScene: 'Dry Wash',
   LakeEdgeScene: 'Lake Edge',
   DesertTrailScene: 'Desert Trail',

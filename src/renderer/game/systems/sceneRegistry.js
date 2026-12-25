@@ -68,6 +68,7 @@ const SCENES = {
       fromMaterialLab: { x: 400, y: 350 },
       fromThermalRig: { x: 100, y: 250 },
       fromPracticeStand: { x: 640, y: 450 },
+      fromEbikeStand: { x: 660, y: 370 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
@@ -135,6 +136,24 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromPracticeStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  EbikeDemoScene: {
+    key: 'EbikeDemoScene',
+    layer: 'local',
+    name: 'Andes Workshop',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the e-bike.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromEbikeStand' },
     },
     unlockReq: null,
     region: 'home',

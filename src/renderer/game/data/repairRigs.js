@@ -129,7 +129,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'battery_swap',
         title: 'Swap the battery pack',
-        placeholder: 'box',
+        placeholder: 'cradle',
         tools: ['pack key'],
         note: REAL_NOTE,
         goal: 'Put a charged battery in the bike.',
@@ -152,7 +152,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'cargo_rack',
         title: 'Install a cargo rack',
-        placeholder: 'frame',
+        placeholder: 'rack',
         tools: ['hex key', 'test bag'],
         note: REAL_NOTE,
         goal: 'Add a rack so the bike can carry things.',
@@ -174,7 +174,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'brake_cable',
         title: 'Replace a brake cable',
-        placeholder: 'brake',
+        placeholder: 'cable_board',
         tools: ['hex key', 'cable cutter'],
         note: REAL_NOTE,
         goal: 'Swap the worn cable for a new one.',

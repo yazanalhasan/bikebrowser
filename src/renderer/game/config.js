@@ -20,6 +20,7 @@ import ZuzuGarageScene from './scenes/ZuzuGarageScene.js';
 import MaterialLabScene from './scenes/MaterialLabScene.js';
 import ThermalRigScene from './scenes/ThermalRigScene.js';
 import BicycleDemoScene from './scenes/BicycleDemoScene.js';
+import EbikeDemoScene from './scenes/EbikeDemoScene.js';
 import StreetBlockScene from './scenes/StreetBlockScene.js';
 import DesertEdgeScene from './scenes/DesertEdgeScene.js';
 import DogParkScene from './scenes/DogParkScene.js';
@@ -69,6 +70,7 @@ export const SCENE_LIST = [
   { key: 'MaterialLabScene', scene: MaterialLabScene },
   { key: 'ThermalRigScene', scene: ThermalRigScene },
   { key: 'BicycleDemoScene', scene: BicycleDemoScene },
+  { key: 'EbikeDemoScene', scene: EbikeDemoScene },
   { key: 'OverworldScene', scene: OverworldScene },
   { key: 'StreetBlockScene', scene: StreetBlockScene },
   { key: 'DesertEdgeScene', scene: DesertEdgeScene },

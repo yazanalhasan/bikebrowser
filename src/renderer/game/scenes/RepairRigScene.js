@@ -65,9 +65,17 @@ const TEXT = { dark: '#2b2118', light: '#fdf6e3', dim: '#d8c6a0', warn: '#fde68a
 const ACTION_WORDS = { tap: 'tap', drag: 'drag to bench', hold: 'press and hold' };
 
 export default class RepairRigScene extends Phaser.Scene {
-  constructor(key, buildId) {
+  /**
+   * @param {string} key scene key
+   * @param {string} buildId a key of REPAIR_BUILDS
+   * @param {{spawn?: string, backdrop?: number}} [place] where the garage
+   *   puts the child on the way out, and the colour of this workshop
+   */
+  constructor(key, buildId, { spawn = 'fromPracticeStand', backdrop = COL.bg } = {}) {
     super({ key });
     this.buildId = buildId;
+    this.returnSpawn = spawn;
+    this.backdrop = backdrop;
     this.leaveSceneLabel = 'Back to Garage';
   }
 
@@ -137,7 +145,7 @@ export default class RepairRigScene extends Phaser.Scene {
   /** The HUD's leave control (GameContainer) calls this. */
   leaveScene() {
     if (this._transitioning) return false;
-    transitionTo(this, 'ZuzuGarageScene', 'fromPracticeStand', { sfx: 'door_interact' });
+    transitionTo(this, 'ZuzuGarageScene', this.returnSpawn, { sfx: 'door_interact' });
     return true;
   }
 
@@ -173,7 +181,7 @@ export default class RepairRigScene extends Phaser.Scene {
     const x = width / 2 - w / 2;
     const y = height / 2 - h / 2;
     addGround(this, ART.zuzugarage_floor, x, y, w, h, { depth: -2 });
-    this.add.graphics().setDepth(-1).fillStyle(COL.bg, 0.72).fillRect(x, y, w, h);
+    this.add.graphics().setDepth(-1).fillStyle(this.backdrop, 0.72).fillRect(x, y, w, h);
   }
 
   /** A rounded UI panel behind words. (x, y) is its top-left corner. */
@@ -263,6 +271,26 @@ export default class RepairRigScene extends Phaser.Scene {
         break;
       case 'tile':
         box(-0.9, -0.9, 0.85, 0.85); box(0.05, -0.9, 0.85, 0.85); box(-0.9, 0.05, 0.85, 0.85);
+        break;
+      case 'cradle':
+        // the frame's cradle, and a pack sliding down into it
+        line(-0.7, 0.2, -0.7, 0.9); line(-0.7, 0.9, 0.7, 0.9); line(0.7, 0.9, 0.7, 0.2);
+        box(-0.5, -0.7, 1, 1.4); box(-0.3, -0.9, 0.2, 0.2); box(0.1, -0.9, 0.2, 0.2);
+        break;
+      case 'rack': {
+        // the rack's top and legs; the numbers are the order to tighten in
+        box(-1, -0.35, 2, 0.2); line(-0.8, -0.15, -0.35, 0.8); line(0.8, -0.15, 0.35, 0.8);
+        const bolts = [[-0.8, -0.65], [0.8, -0.65], [-0.6, 0.8], [0.6, 0.8]];
+        bolts.forEach(([bx, by], i) => {
+          this._text(x + bx * r, y + by * r, String(i + 1), Math.max(10, Math.round(r / 3)), TEXT.light,
+            { fontStyle: 'bold' }).setOrigin(0.5);
+        });
+        break;
+      }
+      case 'cable_board':
+        // a board with a lever, the cable's path and the brake
+        box(-1, -0.8, 2, 1.6); box(-0.8, -0.55, 0.45, 0.2); box(0.45, 0.2, 0.3, 0.4);
+        line(-0.35, -0.45, 0.1, -0.45); line(0.1, -0.45, 0.1, 0.4); line(0.1, 0.4, 0.45, 0.4);
         break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
