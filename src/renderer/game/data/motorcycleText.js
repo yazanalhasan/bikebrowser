@@ -65,10 +65,10 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
     },
   },
   countersteer: {
-    question: 'You are riding fast. To turn left, which side do you push?',
+    question: 'Zuzu (thinking): I want to go left. Which grip do I push forward?',
     predictions: {
-      push_left: 'Push the left side',
-      push_right: 'Push the right side',
+      push_left: 'Push the left grip',
+      push_right: 'Push the right grip',
     },
     nameOrder: ['push_right_go_left', 'bars_do_nothing', 'push_left_go_left'],
     names: {
@@ -76,7 +76,6 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
       push_right_go_left: 'To turn left, push right',
       bars_do_nothing: 'The handlebar does nothing when you ride fast',
     },
-    why: 'Pushing moves the tyres out from under you, so the bike leans.',
   },
 });
 
@@ -231,4 +230,40 @@ export const MOTO_CHAIN_TEXT = Object.freeze({
     'Zuzu: Not too low, not too high. Good.',
   ],
   again: "Zuzu: Gas on, back steady. That's the one.",
+});
+
+/** Lines from docs/motorcycle/DIALOGUE.md section 7. */
+export const MOTO_COUNTERSTEER_TEXT = Object.freeze({
+  title: 'Countersteering',
+  intro: [
+    'Zuzu: Left bend coming. Easy. I turn left.',
+    'Jamilla: At speed there is a trick. Guess first.',
+  ],
+  safety: 'Jamilla: Try this in the game only, not on your real bike.',
+  replies: {
+    push_left: 'Jamilla: Yes! Now watch the tires.',
+    push_right: 'Jamilla: Most people guess that. Try it and watch.',
+  },
+  testStep: 'Left bend. Push a grip and watch.',
+  round2Step: 'Zuzu (thinking): Right bend now. Which grip?',
+  nameStep: 'You rode both bends. Now say what you found.',
+  doneStep: 'You found the trick.',
+  gripLeft: 'Push left grip',
+  gripRight: 'Push right grip',
+  viewAbove: 'From above',
+  viewBehind: 'From behind',
+  steps: [
+    'Notebook: Push left. The front wheel points a tiny bit right.',
+    'Notebook: The tires roll out to the right, from under you.',
+    'Notebook: So the bike leans left.',
+    'Notebook: Now it turns left.',
+  ],
+  wrong: ['Zuzu: Hey! I went right!', 'Notebook: To go left, push left.'],
+  round2Right: "Jamilla: Push right. You've got the pattern.",
+  round2Wrong: 'Jamilla: Think of the tires. Which way must the bike lean?',
+  done: [
+    'Notebook: This is countersteering. Push left, lean left, go left.',
+    'Zuzu: Weird. But it works. Again!',
+  ],
+  again: "Zuzu: Push left, go left. I've got it.",
 });

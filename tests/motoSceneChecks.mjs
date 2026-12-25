@@ -16,12 +16,14 @@ export const strings = (value) => (typeof value === 'string' ? [value]
   : typeof value === 'function' ? [String(value('', ''))]
     : Object.values(value).flatMap(strings));
 
-export function checkScene({ name, layoutFile, files }) {
+/** `entries` are layout names used through the shared shell, when only part of it is drawn. */
+export function checkScene({ name, layoutFile, files, layoutFiles = files, entries = [] }) {
   const code = files.map((f) => read(f)).join('\n');
   const layout = JSON.parse(read(`public/layouts/${layoutFile}`));
 
   test(`${name}: every layout entry used exists, on all three screen shapes`, () => {
-    const used = [...code.matchAll(/\bL\.([a-z_]+)|this\.layout\.([a-z_]+)/g)].map((m) => m[1] || m[2]);
+    const drawing = layoutFiles.map((f) => read(f)).join('\n');
+    const used = [...drawing.matchAll(/\bL\.([a-z_]+)|this\.layout\.([a-z_]+)/g)].map((m) => m[1] || m[2]).concat(entries);
     for (const entry of new Set(used)) assert.ok(layout.objects[entry], entry);
     for (const block of [layout.portrait, layout.landscapeCompact]) {
       assert.deepEqual(Object.keys(block.objects).sort(), Object.keys(layout.objects).sort());

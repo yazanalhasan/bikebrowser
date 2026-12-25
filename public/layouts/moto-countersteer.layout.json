@@ -1,0 +1,57 @@
+{
+  "scene": "MotoCountersteerScene",
+  "version": 1,
+  "designWidth": 800,
+  "designHeight": 600,
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (close: centre x,y with r).",
+  "objects": {
+    "panel": {"x": 16, "y": 12, "w": 768, "h": 576},
+    "title": {"x": 36, "y": 26},
+    "status": {"x": 280, "y": 34, "w": 420},
+    "close": {"x": 748, "y": 42, "r": 20},
+    "step": {"x": 36, "y": 72, "w": 728},
+    "safety": {"x": 36, "y": 98, "w": 728},
+    "road": {"x": 36, "y": 122, "w": 250, "h": 230},
+    "rear": {"x": 300, "y": 122, "w": 464, "h": 230},
+    "grip_left": {"x": 36, "y": 362, "w": 360, "h": 52},
+    "grip_right": {"x": 404, "y": 362, "w": 360, "h": 52},
+    "choices": {"x": 36, "y": 424, "w": 728, "headH": 20, "btnH": 52, "gap": 8, "stacked": false},
+    "message": {"x": 36, "y": 506, "w": 728}
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 860,
+    "objects": {
+      "panel": {"x": 6, "y": 6, "w": 388, "h": 848},
+      "title": {"x": 20, "y": 22},
+      "status": {"x": 20, "y": 52, "w": 372},
+      "close": {"x": 362, "y": 36, "r": 22},
+      "step": {"x": 20, "y": 74, "w": 360},
+      "safety": {"x": 20, "y": 118, "w": 360},
+      "road": {"x": 14, "y": 158, "w": 372, "h": 126},
+      "rear": {"x": 14, "y": 290, "w": 372, "h": 156},
+      "grip_left": {"x": 14, "y": 454, "w": 183, "h": 54},
+      "grip_right": {"x": 203, "y": 454, "w": 183, "h": 54},
+      "choices": {"x": 14, "y": 516, "w": 372, "headH": 20, "btnH": 46, "gap": 6, "stacked": true},
+      "message": {"x": 20, "y": 698, "w": 360}
+    }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "objects": {
+      "panel": {"x": 6, "y": 4, "w": 788, "h": 372},
+      "title": {"x": 22, "y": 12},
+      "status": {"x": 280, "y": 18, "w": 420},
+      "close": {"x": 764, "y": 30, "r": 22},
+      "step": {"x": 22, "y": 40, "w": 700},
+      "safety": {"x": 22, "y": 62, "w": 756},
+      "road": {"x": 22, "y": 84, "w": 250, "h": 108},
+      "rear": {"x": 280, "y": 84, "w": 498, "h": 108},
+      "grip_left": {"x": 22, "y": 198, "w": 374, "h": 42},
+      "grip_right": {"x": 404, "y": 198, "w": 374, "h": 42},
+      "choices": {"x": 22, "y": 244, "w": 756, "headH": 18, "btnH": 40, "gap": 8, "stacked": false},
+      "message": {"x": 22, "y": 306, "w": 756}
+    }
+  }
+}

@@ -422,6 +422,7 @@ export default class MotoBenchScene extends Phaser.Scene {
 
   /** Controls with centres in CSS pixels, so a browser test can click for real. Read-only. */
   debugControls() {
+    if (!this.layout) return [];
     const cam = this.cameras.main;
     const box = this.game.canvas.getBoundingClientRect();
     const sx = box.width / this.game.canvas.width;
