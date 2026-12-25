@@ -236,7 +236,9 @@ async function playSlice(page, tag, how) {
   await closeDialog(page, how);
 
   // --- 6. Route board: predict, assist per leg, ride ---
-  await walkPath(page, [[540, 412], [300, 425]]);
+  // Stay above the left yard wall's east end (x 355, top y 456): arriving at y 425 +/- the walk tolerance could
+  // snag the child's feet on its corner and stop them there.
+  await walkPath(page, [[540, 412], [300, 405]]);
   await interact(page, 300, 425);
   await expectDialog(page, /Route board/);
   await shot(page, `${tag}-11-route-board`);

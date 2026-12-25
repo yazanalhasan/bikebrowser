@@ -147,9 +147,18 @@ test.describe('flat tire repair flow', () => {
       return window.__phaserGame.registry.get('gameState').activeQuest?.stepIndex;
     })).toBe(4);
 
-    await page.evaluate(() => {
-      window.__phaserGame.scene.getScene('StreetBlockScene').advanceFromDialog(0);
+    // The quiz answers are shown in a seeded shuffle, so button 0 is not always the right one (this test failed
+    // about two runs in three when it assumed so). Press the right answer where the child is actually shown it.
+    const answer = await page.waitForFunction(() => {
+      const choices = window.__phaserGame.registry.get('dialogEvent')?.choices || [];
+      const index = choices.findIndex((c) => /A hole lets the air out/.test(c?.label ?? c));
+      return index < 0 ? null : { index };
     });
+    const { index } = await answer.jsonValue();
+
+    await page.evaluate((i) => {
+      window.__phaserGame.scene.getScene('StreetBlockScene').advanceFromDialog(i);
+    }, index);
 
     await expect.poll(async () => page.evaluate(() => {
       return window.__phaserGame.registry.get('gameState').activeQuest?.stepIndex;
