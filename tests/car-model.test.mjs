@@ -84,7 +84,7 @@ test('voltage: a quarter of the heat at double the volts, and 800 V costs too mu
 
 test('the ideal frame cannot be built here; the buildable one costs weight', () => {
   assert.equal(car.readBuild('ideal').status, 'cannot_build');
-  assert.deepEqual(car.readBuild('ideal').missing, ['aluminium_welder', 'frame_jig']);
+  assert.deepEqual(car.readBuild('ideal').missing, ['giant_oven']);
   assert.equal(car.readBuild('buildable').ok, true);
   assert.ok(car.readBuild('buildable').kg > car.readBuild('ideal').kg);
   assert.equal(car.readBuild('toString').status, 'not_chosen');

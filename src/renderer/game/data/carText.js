@@ -126,6 +126,7 @@ export const CAR_QUEST_TEXT = Object.freeze({
     parallel: [jamilla('car.q3.parallel', 'What a sheep eats matters. Poor pasture, and even a good sheep grows less.')],
     close: zuzu('car.q3.close', "So the road and the grass both set limits. Good enough. Let's go!"),
   },
+
 });
 
 export const COOLING_TEXT = Object.freeze({
@@ -177,4 +178,34 @@ export const SUSPENSION_TEXT = Object.freeze({
   softTurn: zuzu('car.q3.softturn', 'Whoa, it leans way over in the turn.'),
   stiff: zuzu('car.q3.stiff', "Too stiff! The tires hop off the bumps. A tire in the air can't grip."),
   good: zuzu('car.q3.good', 'A little shake, a little lean. Tires stay down.'),
+});
+
+export const DREAM_TEXT = Object.freeze({
+  title: 'The Dream Frame',
+  intro: [
+    zuzu('car.dream.offer', 'Look at my drawing! The lightest frame ever. Let\'s build it!'),
+    jamilla('car.dream.jamilla', "What's the starting point? What tools are on the wall?"),
+    narrator('car.dream.tools', 'The dream frame needs a giant oven. The garage has a saw, a drill, bolts and a welder.'),
+    zuzu('car.dream.failure', "What's the failure point? ...Oh. We don't have the oven."),
+  ],
+  question: 'We leave in three days. Which frame gets us there?',
+  options: [
+    { id: 'ideal', label: 'The dream frame. It is the best design.' },
+    { id: 'buildable', label: 'The steel tube frame we can make here.' },
+    { id: 'wait', label: 'Wait until someone gives us an oven.' },
+  ],
+  again: zuzu('car.dream.again', 'I still love that drawing. Which one can we build?'),
+  feedback: {
+    ideal: [zuzu('car.dream.a', "I tried. Without the oven, it stays a drawing. A drawing can't drive.")],
+    wait: [jamilla('car.dream.c', 'Three days go by, and we still have no car.')],
+    buildable: [
+      zuzu('car.dream.b', 'Yes. Heavier, but real. We can fix it here, too.'),
+      narrator('car.dream.safety', 'A trained grown-up does the welding.'),
+      zuzu('car.dream.name', 'The best design is one we can really build, in time.'),
+      zuzu('car.dream.keep', "I'm keeping the drawing. One day, with an oven."),
+    ],
+  },
+  tools: [['saw', 'Saw'], ['drill', 'Drill'], ['bolts', 'Bolts'], ['welder', 'Welder'], ['giant_oven', 'Giant oven']],
+  have: 'on the wall',
+  missing: 'not here',
 });

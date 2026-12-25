@@ -88,6 +88,18 @@ test('suspension: the bumps then the bend, one picture at a time', () => {
   assert.equal(car.isCarQuestDone(game.session.state, 'suspension'), true);
 });
 
+test('the dream frame: a choice, and only the buildable one is kept', () => {
+  const game = play(scene('dream'));
+  assert.equal(game.drain().checklist.filter((t) => t.on).length, 4);
+  assert.deepEqual(game.heard, ['car.dream.offer', 'car.dream.jamilla', 'car.dream.tools', 'car.dream.failure']);
+  game.choose('ideal').drain();
+  game.choose('wait').drain();
+  assert.equal(car.getCarState(game.session.state).frame, null);
+  game.choose('buildable').drain();
+  assert.equal(car.getCarState(game.session.state).frame, 'buildable');
+  assert.ok(game.view().done);
+});
+
 test('a control that is not on screen does nothing', () => {
   const game = createSession(scene('cooling'), {});
   for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {

@@ -32,10 +32,10 @@ export const VOLTAGE_LIMITS = Object.freeze({ heatMaxKw: 2, priceMax: 150 });
 export const AERO_LIMITS = Object.freeze({ dragMax: 70, boxesMin: 5 });
 export const CAMEL_RESERVE_WINDOW = Object.freeze({ min: 30, max: 60 });
 
-export const GARAGE_TOOLS = Object.freeze(['wrench', 'drill', 'steel_welder']);
+export const GARAGE_TOOLS = Object.freeze(['saw', 'drill', 'bolts', 'welder']);
 export const FRAME_OPTIONS = Object.freeze({
-  ideal: Object.freeze({ kg: 60, needs: Object.freeze(['aluminium_welder', 'frame_jig']) }),
-  buildable: Object.freeze({ kg: 95, needs: Object.freeze(['steel_welder', 'wrench']) }),
+  ideal: Object.freeze({ kg: 60, needs: Object.freeze(['giant_oven']) }),
+  buildable: Object.freeze({ kg: 95, needs: Object.freeze(['saw', 'drill', 'bolts', 'welder']) }),
 });
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(n) ? n : lo));

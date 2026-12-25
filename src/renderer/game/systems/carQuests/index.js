@@ -2,5 +2,6 @@
 import cooling from './cooling.js';
 import braking from './braking.js';
 import suspension from './suspension.js';
+import dream from './dream.js';
 
-export const CAR_SCENES = Object.freeze([cooling, braking, suspension]);
+export const CAR_SCENES = Object.freeze([cooling, braking, suspension, dream]);

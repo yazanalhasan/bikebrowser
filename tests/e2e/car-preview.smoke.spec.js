@@ -35,6 +35,10 @@ const SCRIPTS = {
       ['s', 'slider', 45], ['t'], ['t'], ['p', '4-good'], ['c', 'choiceB'], ['p', '5-done']],
     done: (save) => save.carBuild.quests.suspension.named,
   },
+  dream: {
+    steps: [['p', '1-offer'], ['c', 'choiceA'], ['p', '2-cannot'], ['p', '3-tools'], ['c', 'choiceB'], ['p', '4-chosen']],
+    done: (save) => save.carBuild.frame === 'buildable',
+  },
 };
 
 async function open(page, quest) {
