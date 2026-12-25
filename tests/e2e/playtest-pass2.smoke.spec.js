@@ -112,8 +112,9 @@ for (const vp of VIEWPORTS) {
       });
       expect(await at()).toEqual({ x: 770, y: 220 });
       await shot(page, `${vp.tag}-160-exit`);
-      await page.reload();
-      await page.waitForFunction(() => window.__phaserGame?.scene.getScene('OverworldScene')?.scene.isActive());
+      // Opening the game again goes through the title screen.
+      await waitForGameBoot(page);
+      await page.waitForFunction(() => window.__phaserGame.scene.getScene('OverworldScene')?.scene.isActive());
       await page.waitForTimeout(1200);
       expect(await at()).toEqual({ x: 770, y: 220 });
     });
