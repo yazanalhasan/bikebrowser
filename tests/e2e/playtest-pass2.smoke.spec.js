@@ -89,7 +89,9 @@ for (const vp of VIEWPORTS) {
       const mended = await game(page);
       expect(mended.inventory).toContain('wrench');
 
-      // The same toolbox, now at Mr. Chen's bike on the wrench step.
+      // The same toolbox, now at Mr. Chen's bike on the wrench step. Leave the
+      // first game before seeding: it saves as it goes out of sight.
+      await page.goto('about:blank');
       const next = await context.newPage();
       await boot(next, {
         ...mended,
