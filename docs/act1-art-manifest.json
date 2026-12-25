@@ -11235,175 +11235,163 @@
     {
       "slot": "dog_sled_idle",
       "target_repo_path": "public/game/husbandry/canids/dog_sled_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        54,
+        55,
         64
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "48349b7ccbebc2e9e8f75d6bb3686d241d4d91177b9cfd31cc8ea2937f788322",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "082dfaf4d411d074ede8b603c5a6d141c1d9bfda30ca5a1e6c996aa006366378",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 2074,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3) with a dark grey face mask, thick double coat, upright pointed ears, a bushy tail curled over its back, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_sled_action",
       "target_repo_path": "public/game/husbandry/canids/dog_sled_action.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        54,
+        55,
         64
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "a0aa16dbf1e98732058cf2496cc7e39e894034f3167543fc57caf40c908abfd9",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "3fd777312e01529ad9bc0500dc4e7f30830512b1456de79db75d3b34138cb6bb",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 4074,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3), dark grey face mask, upright pointed ears, bushy curled tail, trotting with one front paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_wool_idle",
       "target_repo_path": "public/game/husbandry/canids/dog_wool_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
         56,
-        46
+        49
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "93ad34dd50766f8fc829883aaa738ee95849f4526c965fea4f417bcb22923ebf",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "9312ba6291ae693745fd1e377cd2d6cb28d04ecb3fd96bb096687d9ae4d0aab6",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 1074,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog with a thick woolly coat like a shorn-sheep cloud, floppy ears, short curled tail, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_wool_action",
       "target_repo_path": "public/game/husbandry/canids/dog_wool_action.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
         56,
-        52
+        49
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "f2a609ccf8aadfc1daf8efbbacec935e475e8289eea313c3918bf3f53b7a7519",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "28096f184b353cce5fde0d1270bc2eade152b9eeb673f8703832db4a3644acd9",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 4000,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_mastiff_idle",
       "target_repo_path": "public/game/husbandry/canids/dog_mastiff_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        76,
+        77,
         66
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "61cda8dd14a2f6cdb6dd998ca1fbd61fef2def6d4b56f853b652b4e35212c0e7",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "4a201577f8f268603cb48b093ba2832ab6bb726c93bf6bfc531891ea2ec4f51a",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 1037,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, broad head with a dark muzzle, drooping ears, thick legs, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_mastiff_action",
       "target_repo_path": "public/game/husbandry/canids/dog_mastiff_action.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        76,
-        67
+        77,
+        66
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "85c1a5bf33e354e3fe28ca2b67388b35c38011bcaf433749aeb5b8fcde10e213",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "65050897262d4740e9e2e3f70b98c5ecc106614ec3f818f0858eca4e7ddeb5ea",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 4074,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_swahili_idle",
       "target_repo_path": "public/game/husbandry/canids/dog_swahili_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
@@ -11413,47 +11401,43 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "474b618071180be01c1aaa6aa4636b3206469f94ff6352c6d6458c643b9acc21",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "07e1a5e99a58762deb39b215b5b265ba8b8a7f5ce032cfd5a595694984d11d96",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 1037,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "dog_swahili_action",
       "target_repo_path": "public/game/husbandry/canids/dog_swahili_action.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
         64,
-        58
+        61
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "aca49e02deca5e4b3835d379102f8aba6a81f6ea5699fef406556d4a27d7d524",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "82aa776b1128dc1ed69159bdefdd29305d3cc83334d82c1bc4d6c0f90e471840",
       "qa": {
         "score": 4,
-        "notes": "Husbandry canids 2026-12-25: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "tool": "ComfyUI",
-        "seed": 4000,
-        "date": "2026-12-25",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-        "model": "sd_xl_base_1.0.safetensors",
-        "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_canids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {

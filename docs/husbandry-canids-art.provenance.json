@@ -7,40 +7,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
-      54,
+      55,
       64
     ],
-    "sha256": "48349b7ccbebc2e9e8f75d6bb3686d241d4d91177b9cfd31cc8ea2937f788322",
+    "sha256": "082dfaf4d411d074ede8b603c5a6d141c1d9bfda30ca5a1e6c996aa006366378",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 2074,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3) with a dark grey face mask, thick double coat, upright pointed ears, a bushy tail curled over its back, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 1.0,
-    "init_image": null,
-    "raw_sha256": "3bf20f6aa36d44d9961cd3c70037fea746bc67b97714379aeb65030cd0b07f0f",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_sled_action",
@@ -50,40 +27,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
-      54,
+      55,
       64
     ],
-    "sha256": "a0aa16dbf1e98732058cf2496cc7e39e894034f3167543fc57caf40c908abfd9",
+    "sha256": "3fd777312e01529ad9bc0500dc4e7f30830512b1456de79db75d3b34138cb6bb",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 4074,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3), dark grey face mask, upright pointed ears, bushy curled tail, trotting with one front paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 0.8,
-    "init_image": "dog_sled_idle_2074_raw.png",
-    "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_wool_idle",
@@ -93,40 +47,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
       56,
-      46
+      49
     ],
-    "sha256": "93ad34dd50766f8fc829883aaa738ee95849f4526c965fea4f417bcb22923ebf",
+    "sha256": "9312ba6291ae693745fd1e377cd2d6cb28d04ecb3fd96bb096687d9ae4d0aab6",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 1074,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog with a thick woolly coat like a shorn-sheep cloud, floppy ears, short curled tail, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 1.0,
-    "init_image": null,
-    "raw_sha256": "f41817b6245dd4fb2d19bfb76c894115e702c4c303eff12556907d1938f520ab",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_wool_action",
@@ -136,40 +67,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
       56,
-      52
+      49
     ],
-    "sha256": "f2a609ccf8aadfc1daf8efbbacec935e475e8289eea313c3918bf3f53b7a7519",
+    "sha256": "28096f184b353cce5fde0d1270bc2eade152b9eeb673f8703832db4a3644acd9",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 4000,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 0.8,
-    "init_image": "dog_wool_idle_1074_raw.png",
-    "raw_sha256": "9f573ca8fe1ddff31f2123e1761502b55e683e19459ad9880f3ee8ad684178a8",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_mastiff_idle",
@@ -179,40 +87,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
-      76,
+      77,
       66
     ],
-    "sha256": "61cda8dd14a2f6cdb6dd998ca1fbd61fef2def6d4b56f853b652b4e35212c0e7",
+    "sha256": "4a201577f8f268603cb48b093ba2832ab6bb726c93bf6bfc531891ea2ec4f51a",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 1037,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, broad head with a dark muzzle, drooping ears, thick legs, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 1.0,
-    "init_image": null,
-    "raw_sha256": "b7382d981e2a87be2b485f92138be95dc990094e774bc60786a4924348095c24",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_mastiff_action",
@@ -222,40 +107,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
-    "size": [
-      76,
-      67
-    ],
-    "sha256": "85c1a5bf33e354e3fe28ca2b67388b35c38011bcaf433749aeb5b8fcde10e213",
-    "date": "2026-12-25",
     "status": "reference",
-    "origin": "generated",
-    "seed": 4074,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
+    "origin": "authored",
+    "size": [
+      77,
+      66
     ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 0.8,
-    "init_image": "dog_mastiff_idle_1037_raw.png",
-    "raw_sha256": "723993df13937f7dc0c57765268ec2fc91253acc46fcb21477005c22df0ccf28",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-    "card": 337
+    "sha256": "65050897262d4740e9e2e3f70b98c5ecc106614ec3f818f0858eca4e7ddeb5ea",
+    "date": "2026-12-25",
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_swahili_idle",
@@ -265,40 +127,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
       64,
       61
     ],
-    "sha256": "474b618071180be01c1aaa6aa4636b3206469f94ff6352c6d6458c643b9acc21",
+    "sha256": "07e1a5e99a58762deb39b215b5b265ba8b8a7f5ce032cfd5a595694984d11d96",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 1037,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 1.0,
-    "init_image": null,
-    "raw_sha256": "67e52eae6783a9850cf2f0d46312c414a3d5fb94102d320040295671ae5cb730",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "dog_swahili_action",
@@ -308,40 +147,17 @@
     "kind": "prop",
     "anchor": "ground",
     "max_px": 128,
+    "status": "reference",
+    "origin": "authored",
     "size": [
       64,
-      58
+      61
     ],
-    "sha256": "aca49e02deca5e4b3835d379102f8aba6a81f6ea5699fef406556d4a27d7d524",
+    "sha256": "82aa776b1128dc1ed69159bdefdd29305d3cc83334d82c1bc4d6c0f90e471840",
     "date": "2026-12-25",
-    "status": "reference",
-    "origin": "generated",
-    "seed": 4000,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
-    "model": "sd_xl_base_1.0.safetensors",
-    "vae": "sdxl_vae.safetensors",
-    "loras": [
-      {
-        "name": "bbact1style_v2.safetensors",
-        "weight": 0.6
-      },
-      {
-        "name": "pixel-art-xl.safetensors",
-        "weight": 1.0
-      }
-    ],
-    "sampler": "dpmpp_2m",
-    "scheduler": "karras",
-    "steps": 30,
-    "cfg": 7.0,
-    "denoise": 0.8,
-    "init_image": "dog_swahili_idle_1037_raw.png",
-    "raw_sha256": "0b66215adea6eb675ee5be8649a14298ca5b8f3be4384972b63c417233777327",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left. Mirrored to face left.. Forepaw and planted leg drawn in scripts/art/canid_stride.py.",
-    "card": 337
+    "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+    "workflow": "scripts/art/poses_canids/export.py",
+    "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
   },
   {
     "key": "fox_silver_idle",

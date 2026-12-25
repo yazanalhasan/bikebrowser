@@ -1,28 +1,27 @@
-# Husbandry sprites, group canids (card #337): provenance
+# Canids artwork
 
-Every file is status **reference** (owner curation pending) and **generated** locally on the i9 (gpu0): ComfyUI, SDXL base + `bbact1style_v2` + `pixel-art-xl`, prompts only for idle frames; action frames are image-to-image from the picked idle frame. No people, no text, no scenery in any sprite. Machine-readable copy: `docs/husbandry-canids-art.provenance.json`; contract `src/renderer/game/data/husbandryArt/CanidsArt.js`; texture keys `husbandry.<slot>`. `tests/husbandry-art-registry.test.mjs` fails on a missing file, wrong size cap, opaque PNG, missing provenance, sha mismatch or a non-zero Act 1 gate number.
+The paired frames for dog_mastiff, dog_sled, dog_wool, dog_swahili use Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2. Each animal keeps one mesh recipe, camera scale and facing across both poses. Unchanged frames retain the sources in the per-file JSON. All assets have reference status pending curation.
 
-CPU pose pass on the original cuts. Dogs step with one forepaw raised. Both working dog poses face left.
+| Frame | Size | SHA-256 |
+|---|---|---|
+| dog_sled_idle | 55x64 | 082dfaf4d411d074ede8b603c5a6d141c1d9bfda30ca5a1e6c996aa006366378 |
+| dog_sled_action | 55x64 | 3fd777312e01529ad9bc0500dc4e7f30830512b1456de79db75d3b34138cb6bb |
+| dog_wool_idle | 56x49 | 9312ba6291ae693745fd1e377cd2d6cb28d04ecb3fd96bb096687d9ae4d0aab6 |
+| dog_wool_action | 56x49 | 28096f184b353cce5fde0d1270bc2eade152b9eeb673f8703832db4a3644acd9 |
+| dog_mastiff_idle | 77x66 | 4a201577f8f268603cb48b093ba2832ab6bb726c93bf6bfc531891ea2ec4f51a |
+| dog_mastiff_action | 77x66 | 65050897262d4740e9e2e3f70b98c5ecc106614ec3f818f0858eca4e7ddeb5ea |
+| dog_swahili_idle | 64x61 | 07e1a5e99a58762deb39b215b5b265ba8b8a7f5ce032cfd5a595694984d11d96 |
+| dog_swahili_action | 64x61 | 82aa776b1128dc1ed69159bdefdd29305d3cc83334d82c1bc4d6c0f90e471840 |
+| fox_silver_idle | 50x52 | 08e21403a1f05f53eb2baad98f502f20fa6069cc58e9410491facdcb360e3084 |
+| fox_silver_action | 49x52 | b6b639d7012c83c6fda6af70bd692e19b71bbf46f64a10063fea874e3a5e357f |
 
-| key | size | sha256 | seed | init |
-|---|---|---|---|---|
-| `dog_sled_idle` | 54x64 | `48349b7ccbebc2e9` | 2074 | none |
-| `dog_sled_action` | 54x64 | `a0aa16dbf1e98732` | 4074 | dog_sled_idle_2074_raw.png |
-| `dog_wool_idle` | 56x46 | `93ad34dd50766f8f` | 1074 | none |
-| `dog_wool_action` | 56x52 | `f2a609ccf8aadfc1` | 4000 | dog_wool_idle_1074_raw.png |
-| `dog_mastiff_idle` | 76x66 | `61cda8dd14a2f6cd` | 1037 | none |
-| `dog_mastiff_action` | 76x67 | `85c1a5bf33e354e3` | 4074 | dog_mastiff_idle_1037_raw.png |
-| `dog_swahili_idle` | 64x61 | `474b618071180be0` | 1037 | none |
-| `dog_swahili_action` | 64x58 | `aca49e02deca5e4b` | 4000 | dog_swahili_idle_1037_raw.png |
-| `fox_silver_idle` | 50x52 | `08e21403a1f05f53` | 2074 | none |
-| `fox_silver_action` | 49x52 | `b6b639d7012c83c6` | 4000 | fox_silver_idle_2074_raw.png |
+## Rebuild the paired poses
 
-## Reproduce
+Run from the repository root with Blender and Aseprite installed. The exporter uses the executable paths in BLENDER and ASEPRITE when provided.
 
 ```
-python scripts/art/comfy_husbandry.py --group canids --stage <dir> idle
-python scripts/art/comfy_husbandry.py --group canids --stage <dir> action --pick key=seed ...
-python scripts/art/finish_husbandry.py --group canids --stage <dir> --card 337 --pick key=idleSeed:actionSeed ...
-python scripts/art/ebike_gates.py --files public/game/husbandry/canids/*.png --json docs/husbandry-canids-art.gates.json
+python scripts/art/poses_canids/export.py
 node scripts/generate-act1-art-registry.mjs
 ```
+
+Use the per-frame provenance JSON for the untouched source assets. Refresh the art gates and screenshots after changing poses.
