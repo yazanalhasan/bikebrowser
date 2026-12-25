@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
 
 import PlaneRunwayScene from '../game/scenes/PlaneRunwayScene.js';
+import { PLANE_STORE_KEY, PREVIEW_STORE } from '../game/systems/planeStore.js';
 
 // Preview of the airplane quests on their own, before they are wired into
 // the game. Dev builds only, or a build made with VITE_PLANE_PREVIEW=true
-// (see App.jsx). It reads and writes the normal game save.
+// (see App.jsx). It keeps its own preview save and never touches the player's.
 export default function PlanePreviewPage() {
   const holder = useRef(null);
 
@@ -21,6 +22,7 @@ export default function PlanePreviewPage() {
       audio: { noAudio: true },
       scale: { mode: Phaser.Scale.RESIZE },
       scene: [PlaneRunwayScene],
+      callbacks: { preBoot: (g) => g.registry.set(PLANE_STORE_KEY, PREVIEW_STORE) },
     });
     if (import.meta.env.DEV) window.__planeGame = game;
     return () => {

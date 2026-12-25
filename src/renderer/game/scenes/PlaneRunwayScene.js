@@ -18,7 +18,7 @@ import Phaser from 'phaser';
 import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
-import { loadGame, saveGame } from '../systems/saveSystem.js';
+import { planeStore } from '../systems/planeStore.js';
 import { RUNWAY } from '../systems/planeFlight.js';
 import {
   EVIDENCE_IDS, getRunwayQuest, runwayPhase, predictRunway, setRunwayPlace,
@@ -72,7 +72,7 @@ export default class PlaneRunwayScene extends Phaser.Scene {
   }
 
   create() {
-    if (!this.registry.get('gameState')) this.registry.set('gameState', loadGame());
+    if (!this.registry.get('gameState')) this.registry.set('gameState', planeStore(this.registry).load());
     const cam = this.cameras.main;
     this._design = loadResponsiveLayout(this, PLANE_RUNWAY_LAYOUT_KEY);
     this.layout = this._design.objects;
@@ -130,7 +130,7 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
   _commit(next) {
     this.registry.set('gameState', next);
-    saveGame(next);
+    planeStore(this.registry).save(next);
     this._dirty = true;
   }
 

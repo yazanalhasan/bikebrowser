@@ -42,6 +42,8 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
       if (m.type() === 'error' && !/UX audit service/.test(m.text())) problems.push(m.text());
     });
     await page.setViewportSize({ width, height });
+    // A player's save that the preview must leave exactly as it was.
+    await page.addInitScript(() => localStorage.setItem('bikebrowser_game_save', 'PLAYER'));
     await page.goto('/preview-plane');
     const shot = (label) => page.screenshot({ path: path.join(SHOT_DIR, `${name}-${label}.png`) });
 
@@ -77,7 +79,8 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
 
     await expect.poll(async () => (await state(page)).plane.quests.runway?.done).toBe(true);
     await shot('6-done');
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bikebrowser_game_save')));
+    expect(await page.evaluate(() => localStorage.getItem('bikebrowser_game_save'))).toBe('PLAYER');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bikebrowser_plane_preview')));
     expect(saved.spaceship_thrust.complete).toBe(false);
     expect(saved.spaceship_thrust.lessons.runway.predictedRight).toBe(true);
     expect(problems).toEqual([]);
