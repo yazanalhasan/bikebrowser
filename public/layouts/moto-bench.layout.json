@@ -1,0 +1,63 @@
+{
+  "scene": "MotoBenchScene",
+  "version": 1,
+  "designWidth": 800,
+  "designHeight": 600,
+  "_note": "Shared by the slider benches. Every rect is TOP-LEFT x,y with w,h in design pixels (close: centre x,y with r).",
+  "objects": {
+    "panel": {"x": 16, "y": 12, "w": 768, "h": 576},
+    "title": {"x": 36, "y": 26},
+    "status": {"x": 280, "y": 34, "w": 420},
+    "close": {"x": 748, "y": 42, "r": 20},
+    "step": {"x": 36, "y": 74, "w": 728},
+    "picture": {"x": 36, "y": 104, "w": 440, "h": 216},
+    "meters": {"x": 490, "y": 104, "w": 274, "h": 216},
+    "meter_a": {"x": 504, "y": 116, "w": 246, "h": 48, "barH": 18},
+    "meter_b": {"x": 504, "y": 174, "w": 246, "h": 48, "barH": 18},
+    "tried": {"x": 504, "y": 234, "w": 246, "h": 80},
+    "slider": {"x": 36, "y": 328, "w": 440, "h": 62, "buttonW": 48, "buttonH": 44, "trackPad": 16, "knobR": 14},
+    "test": {"x": 490, "y": 328, "w": 274, "h": 44},
+    "choices": {"x": 36, "y": 396, "w": 728, "headH": 20, "btnH": 52, "gap": 8, "stacked": false},
+    "message": {"x": 36, "y": 478, "w": 728}
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 860,
+    "objects": {
+      "panel": {"x": 6, "y": 6, "w": 388, "h": 848},
+      "title": {"x": 20, "y": 22},
+      "status": {"x": 20, "y": 52, "w": 372},
+      "close": {"x": 362, "y": 36, "r": 22},
+      "step": {"x": 20, "y": 74, "w": 360},
+      "picture": {"x": 14, "y": 116, "w": 372, "h": 128},
+      "meters": {"x": 14, "y": 250, "w": 372, "h": 166},
+      "meter_a": {"x": 28, "y": 258, "w": 344, "h": 40, "barH": 14},
+      "meter_b": {"x": 28, "y": 304, "w": 344, "h": 40, "barH": 14},
+      "tried": {"x": 28, "y": 350, "w": 344, "h": 62},
+      "slider": {"x": 14, "y": 422, "w": 372, "h": 64, "buttonW": 48, "buttonH": 46, "trackPad": 16, "knobR": 15},
+      "test": {"x": 14, "y": 492, "w": 372, "h": 46},
+      "choices": {"x": 14, "y": 546, "w": 372, "headH": 20, "btnH": 46, "gap": 6, "stacked": true},
+      "message": {"x": 20, "y": 724, "w": 360}
+    }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "objects": {
+      "panel": {"x": 6, "y": 4, "w": 788, "h": 372},
+      "title": {"x": 22, "y": 12},
+      "status": {"x": 280, "y": 18, "w": 420},
+      "close": {"x": 764, "y": 30, "r": 22},
+      "step": {"x": 22, "y": 42, "w": 700},
+      "picture": {"x": 22, "y": 64, "w": 440, "h": 116},
+      "meters": {"x": 474, "y": 64, "w": 304, "h": 116},
+      "meter_a": {"x": 486, "y": 68, "w": 170, "h": 32, "barH": 10},
+      "meter_b": {"x": 486, "y": 108, "w": 170, "h": 32, "barH": 10},
+      "tried": {"x": 664, "y": 70, "w": 112, "h": 104},
+      "slider": {"x": 22, "y": 184, "w": 440, "h": 56, "buttonW": 48, "buttonH": 42, "trackPad": 16, "knobR": 13},
+      "test": {"x": 474, "y": 184, "w": 304, "h": 44},
+      "choices": {"x": 22, "y": 244, "w": 756, "headH": 18, "btnH": 40, "gap": 8, "stacked": false},
+      "message": {"x": 22, "y": 308, "w": 756}
+    }
+  }
+}

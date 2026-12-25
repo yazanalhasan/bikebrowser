@@ -135,7 +135,7 @@ test('a tampered save cannot claim a finished system', () => {
   const fake = {
     motorcycleBench: {
       steering: { named: 'stable_slower', done: true },
-      clutch: { prediction: 'creeps', runs: ['x', null, 4], named: 'little_at_a_time', done: true },
+      clutch: { prediction: 'ease_out', runs: ['x', null, 4], named: 'little_at_a_time', done: true },
       balancer: { runs: [1, 9], named: 'calm_but_heavy' },
     },
   };

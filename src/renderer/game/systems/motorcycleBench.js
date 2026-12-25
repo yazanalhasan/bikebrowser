@@ -120,7 +120,7 @@ export const MOTORCYCLE_SYSTEMS = Object.freeze([
     kind: 'slider',
     run: clutchResult,
     needs: ['still', 'smooth', 'stall'],
-    predictions: ['jumps_away', 'stalls', 'creeps'],
+    predictions: ['ease_out', 'let_go_fast', 'keep_in'],
     names: ['little_at_a_time', 'only_on_off', 'makes_power'],
     answer: 'little_at_a_time',
   },

@@ -23,11 +23,11 @@ export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
     },
   },
   clutch: {
-    question: 'Let the clutch go all at once from a stop. What happens?',
+    question: 'Zuzu (thinking): How do I start without stopping the engine?',
     predictions: {
-      jumps_away: 'The bike zooms off',
-      stalls: 'The engine stops',
-      creeps: 'The bike creeps',
+      ease_out: 'Let the lever out slowly',
+      let_go_fast: 'Let go of the lever fast',
+      keep_in: 'Keep the lever pulled in the whole time',
     },
     nameOrder: ['only_on_off', 'makes_power', 'little_at_a_time'],
     names: {
@@ -110,4 +110,56 @@ export const MOTO_STEERING_TEXT = Object.freeze({
   wrongName: 'Look at the two bars again. Which one went down?',
   done: 'Riders pick the setup that fits the road. Nothing wins at both.',
   partsDone: (n, total) => `Motorcycle parts done: ${n} of ${total}`,
+});
+
+/** Words shared by the benches built on MotoBenchScene. */
+export const MOTO_BENCH_TEXT = Object.freeze({
+  close: 'X',
+  guessHeading: 'First, guess',
+  nameHeading: 'What did your tests show?',
+  less: '-',
+  more: '+',
+  notTested: 'Test it',
+  tried: 'tried',
+  notTried: 'not yet',
+  guessFirst: 'Make a guess first.',
+  wrongName: 'Think about what you saw. Try another one.',
+  partsDone: (n, total) => `Motorcycle parts done: ${n} of ${total}`,
+});
+
+/** Lines from docs/motorcycle/DIALOGUE.md section 4. */
+export const MOTO_CLUTCH_TEXT = Object.freeze({
+  title: 'Clutch bench',
+  intro: [
+    "Zuzu: Engine's on. In gear. Here we go!",
+    'Notebook: The engine stopped.',
+    'Zuzu: What? I only let go of the lever!',
+    "Jamilla: All at once. Let's think before round two.",
+  ],
+  replies: {
+    ease_out: 'Jamilla: Yes. Now try it. Slow hand.',
+    let_go_fast: 'Jamilla: That is what just happened. The wheel asked for too much, too soon.',
+    keep_in: 'Jamilla: The engine stays on, but no power gets to the wheel.',
+  },
+  hint: 'Notebook: Find the spot where the bike starts to creep.',
+  testStep: 'Move the lever. Try in, a little out, and all the way out.',
+  nameStep: 'You tried the lever. Now say what you found.',
+  doneStep: 'You found how the clutch works.',
+  testButton: 'Try it',
+  sliderLow: 'Pulled in',
+  sliderHigh: 'Let out',
+  meters: ['Power to wheel', 'Stall danger'],
+  tried: { still: 'Lever in', smooth: 'Eased out', stall: 'All the way out' },
+  outcome: {
+    still: "Zuzu: It's running, but we're just sitting here.",
+    smooth: "Zuzu: It's creeping... it's moving!",
+    stall: 'Zuzu: Stalled again. Okay, okay. Slower.',
+  },
+  done: [
+    'Notebook: This is the clutch. It lets the power through a little at a time.',
+    'Jamilla: Inside are flat plates. Springs squeeze them together.',
+    'Jamilla: Pull the lever and the squeeze lets up. The plates can slip.',
+    'Zuzu: Slow hand, then go. Got it.',
+  ],
+  again: 'Zuzu: I can feel the spot now.',
 });
