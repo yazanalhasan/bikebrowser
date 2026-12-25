@@ -20,6 +20,7 @@
 import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
 import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
+import { remapLegacyPosition } from '../data/neighborhoodLayout.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
 const CURRENT_VERSION = 8;
@@ -353,6 +354,12 @@ export function loadGame() {
         ...migrated,
         player: { ...migrated.player, scene: SCENE_MIGRATION[savedScene] },
       };
+    }
+
+    // Only the outdoor map of saves older than version 3 could hold
+    // screen-sized coordinates. Anything newer is already in world pixels.
+    if (data.version < 3 && data.player?.scene === 'NeighborhoodScene') {
+      migrated = { ...migrated, player: { ...migrated.player, ...remapLegacyPosition(data.player) } };
     }
 
     // Fill any fields that may be missing from older saves.
