@@ -45,12 +45,16 @@
       "economy",
       "reward cost",
       "zuzubuck",
-      "recipe cost"
+      "recipe cost",
+      "resource budget",
+      "parts budget"
     ],
     "exploration-discovery-designer": [
       "fog",
       "discovery",
-      "explore"
+      "explore",
+      "map visibility",
+      "unvisited region"
     ],
     "puzzle-designer": [
       "puzzle"
@@ -91,7 +95,9 @@
       "inspect",
       "quiz",
       "mis-tap",
-      "button"
+      "button",
+      "drop target",
+      "drop zone"
     ],
     "npc-behavior-engineer": [
       "npc",
@@ -102,13 +108,17 @@
       "inventory",
       "craft",
       "parts",
-      "equip"
+      "equip",
+      "item consumption",
+      "consumable count"
     ],
     "world-generation-engineer": [
       "terrain",
       "biome",
       "world generation",
-      "seed"
+      "seed",
+      "unreachable quest resource",
+      "resource spawn"
     ],
     "save-system-engineer": [
       "save",
@@ -130,7 +140,9 @@
       "memory",
       "frame time",
       "slow",
-      "bundle"
+      "bundle",
+      "optimi[sz]e scene loading",
+      "load latency"
     ],
     "game-integration-engineer": [
       "integrat",
@@ -147,7 +159,9 @@
     "character-artist": [
       "character art",
       "portrait",
-      "likeness"
+      "likeness",
+      "model sheet",
+      "character turnaround"
     ],
     "character-animator": [
       "animation",
@@ -158,7 +172,9 @@
       "vehicle art",
       "sprite of the bike",
       "frame art",
-      "wheel art"
+      "wheel art",
+      "battery sprite",
+      "vehicle sprite"
     ],
     "mechanical-illustrator": [
       "cutaway",
@@ -179,7 +195,9 @@
       "particle",
       "vfx",
       "dust",
-      "spark"
+      "spark",
+      "leak bubbles",
+      "puncture bubbles"
     ],
     "terrain-artist": [
       "terrain art",
@@ -204,18 +222,24 @@
       "texture",
       "registry",
       "provenance",
-      "licens"
+      "licens",
+      "atlas packing",
+      "atlas export"
     ],
     "visual-quality-reviewer": [
       "art",
       "visual",
       "placeholder",
-      "clipping"
+      "clipping",
+      "sprite quality",
+      "broken silhouette"
     ],
     "art-consistency-reviewer": [
       "art",
       "style",
-      "palette"
+      "palette",
+      "cross[- ]scene consistency",
+      "mismatched outlines"
     ],
     "composition-reviewer": [
       "hidden under",
@@ -225,12 +249,16 @@
       "overlap"
     ],
     "animation-quality-reviewer": [
-      "animation"
+      "animation",
+      "foot sliding",
+      "loop seam"
     ],
     "visual-reference-comparator": [
       "reference image",
       "concept art",
-      "mockup"
+      "mockup",
+      "reference overlay",
+      "approved viewpoint"
     ],
     "visual-truth-agent": [
       "manifest",
@@ -253,11 +281,15 @@
       "dialogue",
       "line",
       "caption",
-      "hint text"
+      "hint text",
+      "spoken hint",
+      "spoken response"
     ],
     "quest-narrative-designer": [
       "quest story",
-      "story response"
+      "story response",
+      "return conversation",
+      "quest reaction"
     ],
     "lore-continuity-keeper": [
       "lore",
@@ -269,7 +301,9 @@
       "place name",
       "local name",
       "ecology",
-      "custom"
+      "custom",
+      "regional fact check",
+      "regional accuracy"
     ],
     "language-localization-specialist": [
       "arabic",
@@ -341,13 +375,16 @@
       "drag",
       "orbit",
       "spacecraft",
-      "spaceship"
+      "spaceship",
+      "eclipse power",
+      "survey flight"
     ],
     "marine-engineering-expert": [
       "boat",
       "buoyan",
       "dhow",
-      "hull"
+      "hull",
+      "displacement volume"
     ],
     "mathematics-expert": [
       "math",
@@ -374,7 +411,9 @@
       "child",
       "frustrat",
       "reading load",
-      "kid"
+      "kid",
+      "working memory",
+      "cognitive load"
     ],
     "dyslexia-accessibility-specialist": [
       "dyslexia",
@@ -409,13 +448,17 @@
       "assessment",
       "transfer",
       "quiz",
-      "milestone"
+      "milestone",
+      "mastery criteria",
+      "mastery evidence"
     ],
     "touch-interface-specialist": [
       "touch target",
       "one-handed",
       "orientation",
-      "tap target"
+      "tap target",
+      "tap alternative",
+      "drag alternative"
     ],
     "tts-voice-config": [
       "voice",
@@ -436,18 +479,24 @@
     "audio-asset-cleanup": [
       "orphan",
       "audio cleanup",
-      "stale url"
+      "stale url",
+      "audio 404",
+      "missing cue file"
     ],
     "automated-game-playtester": [
       "playtest",
       "smoke",
-      "playthrough"
+      "playthrough",
+      "gameplay regression",
+      "automated walkthrough"
     ],
     "exploratory-playtester": [
       "playtest",
       "unusual order",
       "backtrack",
-      "exploratory"
+      "exploratory",
+      "explore edge cases",
+      "unscripted"
     ],
     "child-experience-reviewer": [
       "child",
@@ -498,7 +547,9 @@
     "code-quality-reviewer": [
       "refactor",
       "code quality",
-      "duplicate"
+      "duplicate",
+      "code diff",
+      "maintainability"
     ],
     "critical-game-reviewer": [
       "repetitive",
