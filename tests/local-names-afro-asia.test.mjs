@@ -8,7 +8,7 @@ import REGIONS from '../src/renderer/game/data/regions.js';
 
 const REGION_IDS = ['turkish', 'persian', 'arabian', 'swahili', 'chinese'];
 const DOCS = Object.fromEntries(REGION_IDS.map((id) => [
-  id, fs.readFileSync(new URL(`../docs/regions/${id}-local-names.md`, import.meta.url), 'utf8'),
+  id, fs.readFileSync(new URL(`../docs/regions/${id}-local-names.md`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'),
 ]));
 const records = Object.values(AFRO_ASIA_NAMES);
 // The record shape of card #398, in order.
