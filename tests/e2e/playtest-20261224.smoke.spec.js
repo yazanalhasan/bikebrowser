@@ -129,7 +129,7 @@ for (const vp of VIEWPORTS) {
       await answer.fill('999');
       if (vp.touch) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
       else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
-      await expect(page.getByText(/Try the split/)).toBeVisible();
+      await expect(page.getByText(/^Not yet\. .*Try the split/)).toBeVisible();
     });
   });
 }
