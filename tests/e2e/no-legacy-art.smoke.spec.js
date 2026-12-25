@@ -24,7 +24,10 @@ const FLAT_RECT_BUDGET = {
   WorldMapScene: 1, CopperMineScene: 4,
 };
 // Known debt, not part of 0.15: DogParkScene's floor is not painted art (0% cover).
-const COVER_EXEMPT = new Set(['DogParkScene']);
+// EbikeBenchScene and BatteryPackScene are not places: each is a panel drawn over
+// the paused garage (which this spec audits for cover itself), so they have no
+// floor to paint. Their textures and flat rectangles are still audited.
+const COVER_EXEMPT = new Set(['DogParkScene', 'EbikeBenchScene', 'BatteryPackScene']);
 
 const base = (over = {}) => ({
   version: 7,
