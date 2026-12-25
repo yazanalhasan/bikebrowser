@@ -209,6 +209,16 @@ test('the dream frame: the drawing and the steel frame are both pictured and nam
   assert.equal(game.view().art.built, true);
 });
 
+test('electric heart: a car, a charger and a wire that shows its heat after the guess', () => {
+  const game = play(scene('voltage'));
+  assert.equal(game.view().art.heat, null, 'no heat on the wire before the guess');
+  assert.deepEqual(game.view().captions, { chargerName: 'charger', wireName: 'wire', packName: 'battery' });
+  game.choose('double').choose('400');
+  assert.equal(game.view().art.heat, 1);
+  game.choose('800');
+  assert.equal(game.view().art.heat, 0.25);
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

@@ -289,6 +289,7 @@ export const STIFFNESS_TEXT = Object.freeze({
 });
 
 export const VOLTAGE_TEXT = Object.freeze({
+  captions: { chargerName: 'charger', wireName: 'wire', packName: 'battery' },
   heatTitle: 'Wire heat',
   priceTitle: 'Price of the 800 pack',
   pack: { 400: '400 volt pack', 800: '800 volt pack' },

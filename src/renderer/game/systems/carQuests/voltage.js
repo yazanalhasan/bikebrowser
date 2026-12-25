@@ -55,8 +55,9 @@ export default questDef({
       meter: !hidden && volts ? heat(volts) / 100 : 0,
     };
   },
-  art({ state, ui, line }) {
+  art({ state, ui, line, hidden }) {
     const volts = line?.cells ? 800 : ui.volts || getQuestRecord(state, 'voltage').setting;
-    return { kind: 'battery', cells: (volts || 400) / 100 };
+    return { kind: 'battery', cells: (volts || 400) / 100, heat: !hidden && volts ? heat(volts) / 100 : null };
   },
+  extra: () => ({ captions: T.captions }),
 });

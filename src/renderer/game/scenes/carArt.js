@@ -5,7 +5,7 @@
 
 const C = {
   sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff, burst: 0xf2a93b, water: 0x3f8fd0,
-  paper: 0xf1e3c4, pencil: 0x5b4a3a, steel: 0xaab4bc, built: 0x7bbf5a,
+  paper: 0xf1e3c4, pencil: 0x5b4a3a, steel: 0xaab4bc, built: 0x7bbf5a, hot: 0xe0624a,
 };
 
 const at = (box) => ({ x: (f) => box.x + box.w * f, y: (f) => box.y + box.h * f });
@@ -93,12 +93,27 @@ const PICTURES = {
     g.fillRect(p.x(0.27), p.y(0.5), L.picR.w * 0.1, L.picR.h * 0.3);
   },
   battery(g, L, art) {
-    // one box per cell in the row: the 800 pack has twice as many
+    // right of the charger and above the labels, so the wire shows against the dark
     const p = at(L.art);
-    const w = L.art.w / 8;
+    drawCar(g, { x: p.x(0.24), y: L.art.y, w: L.art.w * 0.76, h: L.art.h * 0.84 });
+    // one box per cell in the row, under the floor: the 800 pack has twice as many
+    const left = p.x(0.34);
+    const w = (L.art.w * 0.56) / 8;
     for (let i = 0; i < art.cells; i += 1) {
-      g.fillStyle(C.water, 1).fillRect(L.art.x + i * w + 2, p.y(0.35), w - 4, L.art.h * 0.45);
-      g.fillStyle(C.white, 1).fillRect(L.art.x + i * w + w * 0.35, p.y(0.28), w * 0.3, L.art.h * 0.07);
+      g.fillStyle(C.water, 1).fillRect(left + i * w + 1, p.y(0.45), w - 2, L.art.h * 0.12);
+      g.fillStyle(C.white, 1).fillRect(left + i * w + w * 0.3, p.y(0.42), w * 0.4, L.art.h * 0.03);
+    }
+    // the charger, and the wire from it to the pack
+    g.fillStyle(C.steel, 1).fillRect(p.x(0), p.y(0.22), L.art.w * 0.1, L.art.h * 0.58);
+    g.fillStyle(C.tyre, 1).fillRect(p.x(0.02), p.y(0.28), L.art.w * 0.06, L.art.h * 0.14);
+    const hot = art.heat !== null && art.heat > 0.5;
+    const color = art.heat === null ? C.pencil : hot ? C.hot : C.burst;
+    g.lineStyle(hot ? 7 : 5, color, 1).strokePoints([{ x: p.x(0.1), y: p.y(0.54) }, { x: left, y: p.y(0.54) }]);
+    // heat rising off the wire: more heat, more squiggles
+    g.lineStyle(2, color, 1);
+    for (let i = 0; i < Math.round((art.heat || 0) * 4); i += 1) {
+      const x = 0.11 + i * 0.05;
+      g.strokePoints([[x, 0.46], [x + 0.025, 0.39], [x, 0.32], [x + 0.025, 0.25]].map(([fx, fy]) => ({ x: p.x(fx), y: p.y(fy) })));
     }
   },
   frame(g, L, art) {
