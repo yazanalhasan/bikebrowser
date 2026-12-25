@@ -15,7 +15,8 @@
  * Where no opened source romanizes a name, `romanized` is the spelling already
  * in the region pack or data/languages.js, or a plain transliteration.
  * Yunnan names are the Chinese writing the source uses, also for names that
- * come from Dai or Naxi. Every record is nativeCheck 'pending'.
+ * come from Dai or Naxi; their `romanized` is Mandarin pinyin of that writing,
+ * not the Dai or Naxi sound. Every record is nativeCheck 'pending'.
  */
 
 const OPENED = '2026-12-25';
@@ -192,8 +193,8 @@ const ENTRIES = [
   }),
   zh('jinghong', 'place', '景洪', 'Jinghong', 'zh-cmn', 'In the Dai language, the city of dawn.', ['jinghong-30']),
   zh('jingmai', 'place', '景迈', 'Jingmai', 'zh-cmn', 'From Dai words: the new village, where people came to live.', ['jingmai-thepaper', 'unesco-jingmai']),
-  zh('igu-dui', 'place', '衣古堆', '衣古堆', 'und', 'The Naxi name for Lijiang: the land in the bend of the river.', ['yang-lijiang']),
-  zh('igu-zhi', 'place', '衣古芝', '衣古芝', 'und', 'An early Naxi name for Lijiang old town: the market of Igu.', ['yang-lijiang']),
+  zh('igu-dui', 'place', '衣古堆', 'Yigudui', 'und', 'The Naxi name for Lijiang: the land in the bend of the river.', ['yang-lijiang']),
+  zh('igu-zhi', 'place', '衣古芝', 'Yiguzhi', 'und', 'An early Naxi name for Lijiang old town: the market of the land in the river bend.', ['yang-lijiang']),
   zh('gu-cha-shu', 'plant', '古茶树', 'gǔ cháshù', 'zh-cmn', 'Old tea trees.', ['unesco-jingmai']),
   zh('cha', 'food', '茶', 'chá', 'zh-cmn', 'Tea.', ['unesco-jingmai']),
 ];

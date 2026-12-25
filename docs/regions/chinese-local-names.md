@@ -8,7 +8,7 @@ Card #406, under rulings #392, #393 and #394. Records: `src/renderer/game/data/l
 - A name is recorded only when an opened source writes it. A meaning is recorded only when an opened source gives it; the game wording is a plain-English shortening.
 - Every name is **nativeCheck: pending**. No native speaker has checked any of them. No audio should be made from these yet.
 - Records are the Chinese writing the sources use. Where a name comes from Dai or Naxi, the Dai or Naxi spelling and sound are **not** recorded, and Mandarin pinyin is not how Dai or Naxi people say it. The pack warns against presenting Mandarin words as Dai or Blang words.
-- The Naxi names have no romanization in the source, so `romanized` repeats the Chinese characters.
+- The Naxi names have no romanization in the source. `romanized` is Mandarin pinyin of the Chinese writing (Yigudui, Yiguzhi), which is not how Naxi people say them.
 
 ## Sources
 
@@ -28,7 +28,7 @@ Card #406, under rulings #392, #393 and #394. Records: `src/renderer/game/data/l
 | 景洪 | zh-cmn | place | In the Dai language, the city of dawn. | jinghong-30 | pending |
 | 景迈 | zh-cmn | place | From Dai words: the new village, where people came to live. | jingmai-thepaper, unesco-jingmai | pending |
 | 衣古堆 | und | place | The Naxi name for Lijiang: the land in the bend of the river. | yang-lijiang | pending |
-| 衣古芝 | und | place | An early Naxi name for Lijiang old town: the market of Igu. | yang-lijiang | pending |
+| 衣古芝 | und | place | An early Naxi name for Lijiang old town: the market of the land in the river bend. | yang-lijiang | pending |
 | 古茶树 | zh-cmn | plant | Old tea trees. | unesco-jingmai | pending |
 | 茶 | zh-cmn | food | Tea. | unesco-jingmai | pending |
 

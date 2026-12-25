@@ -59,6 +59,10 @@ test('each region file marks every cited source opened and lists the names it su
   }
 });
 
+test('romanized names are in Latin letters', () => {
+  for (const r of records) assert.match(r.romanized, /^[\p{Script=Latin}\p{M} '’-]+$/u, r.id);
+});
+
 test('each region publishes an unverified list, and no name on it has a record', () => {
   for (const id of REGION_IDS) assert.match(DOCS[id], /## Unverified list\n[\s\S]*\|---\|---\|\n\| /, id);
   const names = records.flatMap((r) => [r.localName, r.romanized, ...r.alsoKnownAs.map((a) => a.name)]).map((n) => n.toLowerCase());
