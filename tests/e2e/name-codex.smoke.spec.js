@@ -33,6 +33,14 @@ for (const vp of VIEWPORTS) {
         expect(wide).toBe(0);
       };
 
+      const tabLabelsCut = () => codex.locator('[data-jump] span').evaluateAll((all) => all
+        .filter((s) => {
+          const label = s.getBoundingClientRect();
+          const tab = s.parentElement.getBoundingClientRect();
+          return label.left < tab.left || label.right > tab.right;
+        })
+        .map((s) => s.textContent));
+
       await page.goto('/play');
       await assertBikeBrowser(page);
       await expect(page.getByRole('button', { name: /Names Book/ })).toBeVisible();
@@ -60,6 +68,29 @@ for (const vp of VIEWPORTS) {
         }
         await press(codex.getByRole('button', { name: /Back to regions/ }));
       }
+
+      // The book uses a wide screen, and every category is one press away (art review).
+      const book = await page.getByTestId('name-codex-book').boundingBox();
+      expect(book.width).toBeGreaterThanOrEqual(vp.width * 0.85);
+      await press(codex.locator('[data-region-id="palestine"]'));
+      const palestine = buildNameCodex().find((r) => r.id === 'palestine');
+      // Last group first, so each jump has to move.
+      for (const { kind } of [...palestine.groups].reverse()) {
+        await press(codex.locator(`[data-jump="${kind}"]`));
+        const heading = codex.locator(`section[data-kind="${kind}"] h3`);
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        // Not merely on screen: nothing (the sticky tabs) may cover it.
+        expect(await heading.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.x + 8, r.y + r.height / 2));
+        }), `${kind} heading is not covered`).toBe(true);
+        for (const tab of await codex.locator('[data-jump]').all()) {
+          await expect(tab).toBeInViewport({ ratio: 1 });
+        }
+        expect(await tabLabelsCut(), 'tab labels fit their tabs').toEqual([]);
+        await shot(`02-jump-${kind}`);
+      }
+      await press(codex.getByRole('button', { name: /Back to regions/ }));
 
       // A finger can scroll a long region (the game root sets touch-action: none).
       if (vp.touch) {

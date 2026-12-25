@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 import { build } from 'esbuild';
 
 import REGIONS from '../src/renderer/game/data/regions.js';
@@ -112,4 +113,17 @@ test('an unchecked Palestine place is shown only by the regional name (#393)', (
   const html = render({ records: [record], initialRegionId: 'palestine' });
   assert.ok(!html.includes('Unchecked'));
   assert.equal(textOf([...entriesIn(html).values()][0]).split('\n')[0], 'Palestine');
+});
+
+test('each region has a jump tab for every category it holds, with art on disk', () => {
+  for (const region of buildNameCodex()) {
+    const html = render({ initialRegionId: region.id });
+    const jumps = [...html.matchAll(/data-jump="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(jumps, region.groups.map((g) => g.kind), region.id);
+    const art = [...html.matchAll(/(?:src="|url\()(\/assets\/[^")]+\.png)/g)].map((m) => m[1]);
+    assert.ok(art.length > 0, region.id);
+    for (const path of art) {
+      assert.ok(existsSync(new URL(`../public${path}`, import.meta.url)), path);
+    }
+  }
 });
