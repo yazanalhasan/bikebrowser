@@ -33,6 +33,8 @@ export function completesPlane(state, id) {
  *   controls  { name: { min, max, start } | { values, start } }
  *   run(q)    one test -> { line, seen: [evidence ids], flags?, ... }
  *   onSet(q)  optional, after a slider moves -> { line, seen, flags } | null
+ *   plan      optional step after testing:
+ *             { choices, rightChoice, ready(q), apply: { controls, flags, seen } }
  */
 export function definePlaneQuest(def) {
   const { id, choices, rightChoice, evidence, controls } = def;
@@ -101,6 +103,14 @@ export function definePlaneQuest(def) {
       if (!q.prediction) return { state, result: null };
       const result = def.run(q);
       return { state: apply(state, result), result };
+    },
+    /** Choose a plan. Only the right one changes anything. */
+    choosePlan(state, choice) {
+      const { plan } = def;
+      if (!plan?.choices.includes(choice)) throw new RangeError(`unknown plan: ${choice}`);
+      if (!plan.ready(get(state)) || choice !== plan.rightChoice) return { state, right: false };
+      const next = apply(patch(state, plan.apply.controls), plan.apply);
+      return { state: next, right: true };
     },
     /** A no-op without the evidence. */
     finish(state) {

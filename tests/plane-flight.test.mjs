@@ -64,9 +64,10 @@ test('full throttle gives less power up high', () => {
   const low = enginePower({ throttle: 4, place: 'low' });
   const high = enginePower({ throttle: 4, place: 'high' });
   assert.ok(high.power < low.power);
-  assert.equal(enginePower({ throttle: 3, place: 'low' }).outcome, 'enough');
+  assert.equal(enginePower({ throttle: 4, place: 'low' }).outcome, 'enough');
   assert.equal(enginePower({ throttle: 3, place: 'high' }).outcome, 'too_weak');
-  assert.equal(enginePower({ throttle: 4, place: 'high' }).outcome, 'enough');
+  assert.equal(enginePower({ throttle: 4, place: 'high' }).outcome, 'too_weak', 'full load stays put');
+  assert.equal(enginePower({ throttle: 4, place: 'high', load: 'light' }).outcome, 'enough');
 });
 
 test('a bigger deflection turns faster and costs speed; it stalls only when slow', () => {

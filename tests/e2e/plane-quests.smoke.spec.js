@@ -14,6 +14,7 @@ const KEYS = {
   stall: 'PlaneStallScene',
   balance: 'PlaneBalanceScene',
   drag: 'PlaneDragScene',
+  engine: 'PlaneEngineScene',
 };
 
 const sceneReady = (page, key) => page.waitForFunction((k) => {
@@ -96,8 +97,23 @@ const PLAYS = {
       await shot(`2-shape-${shape}`);
     }
   },
+  engine: async (page, key, shot) => {
+    for (const [place, throttle] of [['low', 4], ['high', 1], ['high', 4]]) {
+      await press(page, key, `place_${place}`);
+      await slide(page, key, 'throttle', throttle);
+      await fly(page, key);
+    }
+    await shot('2-weak');
+    await press(page, key, 'plan');
+    await press(page, key, 'plan_push');
+    await shot('3-plan');
+    await press(page, key, 'plan_lighter');
+    await sceneReady(page, key);
+    expect(await said(page, key)).toContain("we're over");
+    await shot('3-cleared');
+  },
 };
-const PREDICT = { stall: 'stall', balance: 'tip_up', drag: 'less_room' };
+const PREDICT = { stall: 'stall', balance: 'tip_up', drag: 'less_room', engine: 'less' };
 
 for (const [id, key] of Object.entries(KEYS)) {
   for (const [size, [width, height]] of Object.entries(SIZES)) {

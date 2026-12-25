@@ -135,13 +135,14 @@ export function streamlining({ shape }) {
 // ── 5. Engine power vs. altitude ───────────────────────────────────────────
 
 /** Power the climb over the pass takes, on the throttle's own scale. */
-export const PASS_POWER_NEEDED = 2.5;
+export const PASS_POWER_NEEDED = Object.freeze({ full: 3.5, light: 2.5 });
 
 /** Throttle 0 to 4. */
-export function enginePower({ throttle, place }) {
+export function enginePower({ throttle, place, load = 'full' }) {
   level(throttle, 0, 4, 'throttle');
   const power = throttle * density(place);
-  return { power, outcome: power >= PASS_POWER_NEEDED ? 'enough' : 'too_weak' };
+  if (!(load in PASS_POWER_NEEDED)) throw new RangeError(`unknown load: ${load}`);
+  return { power, outcome: power >= PASS_POWER_NEEDED[load] ? 'enough' : 'too_weak' };
 }
 
 // ── 6. Control surfaces ────────────────────────────────────────────────────

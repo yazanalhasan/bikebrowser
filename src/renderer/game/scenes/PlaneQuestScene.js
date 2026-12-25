@@ -60,6 +60,7 @@ export default class PlaneQuestScene extends Phaser.Scene {
     this._moveSaid = false;  // that line came from a slider move: keep it
     this._page = 0;          // line shown in the intro or name box
     this._naming = null;     // the name step's lines, while it is open
+    this._planning = false;  // the plan step is open
   }
 
   preload() {
@@ -165,6 +166,21 @@ export default class PlaneQuestScene extends Phaser.Scene {
     this._result = result;
     this._lines = this.words.lines[result.line];
     this._commit(next);
+  }
+
+  _choosePlan(choice) {
+    const { state, right } = this.quest.choosePlan(this._gs(), choice);
+    this._lines = this.words.lines[`plan_${choice}`];
+    if (!right) { this._dirty = true; return; }
+    // Fly it: the plan's own test run, with its lines.
+    this._planning = false;
+    this.registry.set('gameState', state);
+    const run = this.quest.test(state);
+    this._anim = { t: 0, result: run.result, next: run.state };
+    this._result = null;
+    this._lines = null;
+    planeStore(this.registry).save(state);
+    this._dirty = true;
   }
 
   _openName() {
@@ -293,6 +309,7 @@ export default class PlaneQuestScene extends Phaser.Scene {
     if (phase === 'intro') this._drawBox(W.intro, COMMON.next, () => this._commit(this.quest.seeIntro(this._gs())));
     else if (phase === 'predict') this._drawPredict();
     else if (this._naming) this._drawBox(this._naming, COMMON.gotIt, () => this._finish());
+    else if (this._planning) this._drawPlan();
     else this._drawTest(phase);
 
     const keep = prevId ? this._controls.findIndex((c) => c.id === prevId) : -1;
@@ -332,6 +349,26 @@ export default class PlaneQuestScene extends Phaser.Scene {
     list.forEach((choice, i) => {
       this._button(`predict_${choice}`, stacked ? x : x + i * (cw + gap), stacked ? y + i * (h + gap) : y, cw, h,
         this.words.choices[choice], () => this._predict(choice), { fontSize: 16 });
+    });
+  }
+
+  /** The question and its answers share the box under the picture. */
+  _drawPlan() {
+    const card = this.layout.nameCard;
+    const P = this.words.plan;
+    this._box(card, C.inset, C.insetEdge);
+    const said = (this._lines || [['Narrator', P.question]]);
+    let y = card.y + 8;
+    for (const [speaker, line] of said) {
+      const t = this._text(card.x + 12, y, `${speaker}: ${line}`, { fontSize: '15px', wordWrap: { width: card.w - 24 } });
+      y += t.height + 4;
+    }
+    const gap = 6;
+    const h = 36;
+    const list = this.quest.plan.choices;
+    list.forEach((choice, i) => {
+      this._button(`plan_${choice}`, card.x + 12, card.y + card.h - (list.length - i) * (h + gap), card.w - 24, h,
+        P.choices[choice], () => this._choosePlan(choice), { fontSize: 14 });
     });
   }
 
@@ -395,11 +432,16 @@ export default class PlaneQuestScene extends Phaser.Scene {
     const next = PLANE_SCENE_KEYS[Object.keys(PLANE_SCENE_KEYS)[Object.keys(PLANE_SCENE_KEYS).indexOf(this.quest.id) + 1]];
     const label = busy ? this.words.busy : this.words.action;
     const offerName = phase !== 'done' && this.quest.canName(this._gs());
+    const offerPlan = phase !== 'done' && Boolean(this.quest.plan?.ready(q));
     const offerNext = phase === 'done' && !this._returnSceneKey && Boolean(next && this.scene.manager.keys[next]);
     const half = (f.w - 10) / 2;
-    this._button('action', f.x, f.y, offerName || offerNext ? half : f.w, f.h, label, () => this._runTest(),
-      { selected: !offerName, disabled: busy, fontSize: 18 });
-    if (offerName) {
+    this._button('action', f.x, f.y, offerName || offerNext || offerPlan ? half : f.w, f.h, label, () => this._runTest(),
+      { selected: !offerName && !offerPlan, disabled: busy, fontSize: 18 });
+    if (offerPlan) {
+      this._button('plan', f.x + half + 10, f.y, half, f.h, COMMON.planButton,
+        () => { this._planning = true; this._lines = null; this._focusIndex = 0; this._dirty = true; },
+        { selected: true, disabled: busy, fontSize: 16 });
+    } else if (offerName) {
       this._button('name', f.x + half + 10, f.y, half, f.h, COMMON.nameButton, () => this._openName(),
         { selected: true, disabled: busy, fontSize: 14 });
     } else if (offerNext) {

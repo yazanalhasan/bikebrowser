@@ -9,10 +9,11 @@ import * as text from '../src/renderer/game/data/planeText.js';
 import stall from '../src/renderer/game/systems/planeStallQuest.js';
 import balance from '../src/renderer/game/systems/planeBalanceQuest.js';
 import drag from '../src/renderer/game/systems/planeDragQuest.js';
+import engine from '../src/renderer/game/systems/planeEngineQuest.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT], [drag, text.PLANE_DRAG_TEXT]];
+const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT], [drag, text.PLANE_DRAG_TEXT], [engine, text.PLANE_ENGINE_TEXT]];
 
 /** Intro read and a prediction made. */
 const ready = (quest, choice = quest.rightChoice) => quest.predict(quest.seeIntro({}), choice);
@@ -57,6 +58,9 @@ test('every outcome, choice and checklist item has its words', () => {
     assert.deepEqual(Object.keys(words.choices).sort(), [...quest.choices].sort());
     assert.deepEqual(Object.keys(words.feedback).sort(), [...quest.choices].sort());
     assert.deepEqual(Object.keys(words.checklist).sort(), [...quest.evidence].sort());
+    for (const id of quest.plan?.choices || []) {
+      assert.ok(words.plan.choices[id] && words.lines[`plan_${id}`], id);
+    }
     for (const [name, c] of Object.entries(quest.controls)) {
       if (c.values) c.values.forEach((v) => assert.ok(words.toggle[v], `${name} ${v}`));
       else assert.equal(words.slider.marks.length, c.max - c.min + 1);
@@ -126,4 +130,20 @@ test('drag: only a shape that carries all six in time does the job', () => {
   assert.equal(fits.result.line, 'fits');
   s = drag.finish(fits.state);
   assert.equal(s.plane.quests.drag.predictedRight, true);
+});
+
+test('engine: thin air is too weak at full throttle until the cargo is lighter', () => {
+  let s = ready(engine);
+  s = run(engine, s, { place: 'low', throttle: 4 }).state;
+  s = run(engine, s, { place: 'high', throttle: 1 }).state;
+  assert.equal(engine.plan.ready(engine.get(s)), false);
+  const full = run(engine, s, { place: 'high', throttle: 4 });
+  assert.equal(full.result.outcome, 'too_weak');
+  s = full.state;
+  for (const wrong of ['push', 'wait']) assert.equal(engine.choosePlan(s, wrong).state, s, 'costs nothing');
+  assert.equal(engine.canName(s), false);
+  s = engine.choosePlan(s, 'lighter').state;
+  assert.equal(engine.test(s).result.line, 'cleared');
+  s = engine.finish(s);
+  assert.equal(s.plane.quests.engine.predictedRight, true);
 });
