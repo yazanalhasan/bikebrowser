@@ -11,6 +11,7 @@ playShipBench(test, {
   name: 'aim_ahead',
   check: (state, value) => {
     expect(state.reading.reaches).toBe(value === 5);
+    expect(state.key).toEqual(['Our ship', 'Our path']);
     if (value === 1) expect(state.message).toContain('Tomorrow is still the wrong spot');
   },
 });

@@ -1,3 +1,6 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
 import { SHIP_LAUNCH_WINDOW_TEXT } from '../src/renderer/game/data/shipText.js';
 import { checkShipBench } from './helpers/shipBenchChecks.mjs';
 
@@ -15,4 +18,11 @@ checkShipBench({
     'You aim where Mars will be. Miss the day, and you wait.',
     'Launch day saved.',
   ],
+});
+
+test('the ship, its path and the chosen day are named', () => {
+  assert.equal(SHIP_LAUNCH_WINDOW_TEXT.shipKey, 'Our ship');
+  assert.equal(SHIP_LAUNCH_WINDOW_TEXT.pathKey, 'Our path');
+  assert.equal(SHIP_LAUNCH_WINDOW_TEXT.status(0), 'Launch day: 1');
+  assert.equal(SHIP_LAUNCH_WINDOW_TEXT.status(10), 'Launch day: 11');
 });

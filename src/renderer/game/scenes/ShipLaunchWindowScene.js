@@ -51,6 +51,10 @@ export default class ShipLaunchWindowScene extends ShipBenchScene {
     this._sky = { r, g: this._add(this.add.graphics()) };
     this._sky.earthLabel = this._text(0, 0, T.earth, { fontSize: '12px', color: C.cream });
     this._sky.marsLabel = this._text(0, 0, T.mars, { fontSize: '12px', color: C.cream });
+    // A key in the corner names the white dot and the dotted line.
+    this._sky.key = [T.shipKey, T.pathKey].map(
+      (words, i) => this._text(r.x + 24, r.y + 8 + i * 18, words, { fontSize: '13px' }),
+    );
     this._drawSky();
   }
 
@@ -98,12 +102,21 @@ export default class ShipLaunchWindowScene extends ShipBenchScene {
         g.fillCircle(dot.x, dot.y, 2);
       }
       g.fillStyle(0xd9dee4, 1);
-      g.fillCircle(p.ship.x, p.ship.y, 5);
+      const [shipKey, pathKey] = this._sky.key;
+      g.fillCircle(shipKey.x - 11, shipKey.y + shipKey.height / 2, 5);
+      g.fillStyle(C.amber, 1);
+      for (let i = 0; i < 3; i += 1) g.fillCircle(pathKey.x - 17 + i * 6, pathKey.y + pathKey.height / 2, 2);
     }
     g.fillStyle(0x6fb6e8, 1);
     g.fillCircle(p.earth.x, p.earth.y, 8);
     g.fillStyle(0xe2603f, 1);
     g.fillCircle(p.mars.x, p.mars.y, 7);
+    // The ship goes on top, so it still shows when it reaches Mars.
+    if (p.flown) {
+      g.fillStyle(0xd9dee4, 1);
+      g.fillCircle(p.ship.x, p.ship.y, 4);
+    }
+    for (const label of this._sky.key) label.setVisible(p.flown);
     earthLabel.setPosition(p.earth.x + 9, p.earth.y + 4);
     marsLabel.setPosition(p.mars.x + 9, p.mars.y - 16);
   }
@@ -113,6 +126,7 @@ export default class ShipLaunchWindowScene extends ShipBenchScene {
     return {
       ...super.debugState(), flight: this._flight, ship: sky.ship, mars: sky.mars,
       marsStart: this._positions(0).mars,
+      key: this._sky.key.filter((label) => label.visible).map((label) => label.text),
     };
   }
 }
