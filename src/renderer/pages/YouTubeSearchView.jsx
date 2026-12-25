@@ -54,7 +54,7 @@ function YouTubeSearchView() {
   const publicPagesHost = isPublicPagesHost();
 
   const [videos, setVideos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(query));
   const [error, setError] = useState(null);
   const [warning, setWarning] = useState(null);
   const [searchInput, setSearchInput] = useState(query);
@@ -70,7 +70,9 @@ function YouTubeSearchView() {
       return () => {};
     }
 
-    if (query && backendReady) {
+    if (!query) {
+      setLoading(false);
+    } else if (backendReady) {
       performSearch(query);
     }
 
@@ -355,7 +357,7 @@ function YouTubeSearchView() {
           </div>
         )}
 
-        {!publicPagesHost && !loading && !error && videos.length === 0 && (
+        {!publicPagesHost && query && !loading && !error && videos.length === 0 && (
           <div className="bg-yellow-100 border-2 border-yellow-400 rounded-xl p-8 text-center">
             <p className="text-2xl text-yellow-800 font-semibold mb-4">
               🔍 No videos found

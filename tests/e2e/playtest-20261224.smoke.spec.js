@@ -133,3 +133,14 @@ for (const vp of VIEWPORTS) {
     });
   });
 }
+
+test('video search with no query does not spin forever', async ({ page }) => {
+  await page.goto('/youtube/search');
+  await expect(page.getByPlaceholder('Search for videos...')).toBeVisible();
+  await page.waitForTimeout(5000);
+  await shot(page, 'youtube-no-query');
+  await expect(page.getByText('Finding the best videos for you...')).toHaveCount(0);
+  await expect(page.locator('.spinner')).toHaveCount(0);
+  // Nothing was searched for, so nothing was "not found" either.
+  await expect(page.getByText('No videos found')).toHaveCount(0);
+});
