@@ -287,9 +287,12 @@ export default class ExplainerScene extends Phaser.Scene {
     const headA = at(nail.rOuter, nail.headWidth / 2);
     const headB = at(nail.rOuter, -nail.headWidth / 2);
     const gfx = this.add.graphics().setDepth(103.5);
-    gfx.lineStyle(nail.lineWidth, 0x78716c, 1);
-    gfx.lineBetween(tip.x, tip.y, head.x, head.y);
-    gfx.lineBetween(headA.x, headA.y, headB.x, headB.y);
+    // Dark edge under a light shaft, to read on the tire, the tube and the panel.
+    for (const [extra, color] of [[3, 0x0f172a], [0, 0xe7e5e4]]) {
+      gfx.lineStyle(nail.lineWidth + extra, color, 1);
+      gfx.lineBetween(tip.x, tip.y, head.x, head.y);
+      gfx.lineBetween(headA.x, headA.y, headB.x, headB.y);
+    }
   }
 
   _createElementZones() {

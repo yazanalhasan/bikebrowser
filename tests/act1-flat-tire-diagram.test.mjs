@@ -52,3 +52,11 @@ test('the exercise marks the puncture; patching waits for the tire to come off',
   assert.doesNotMatch(`${step.instruction} ${step.success}`, /seals|nice repair/i);
   assert.match(step.success, /comes off the rim/);
 });
+
+test('the puncture callout leaves the nail head in view', () => {
+  const o = file.objects;
+  const angle = Math.atan2(o.hole.y - o.wheel.y, o.hole.x - o.wheel.x);
+  const headRight = o.wheel.x + Math.cos(angle) * o.nail.rOuter + o.nail.headWidth / 2;
+  // The callout box is drawn 18 wider than its text width.
+  assert.ok(o.label_hole.x - (o.label_hole.w + 18) / 2 > headRight);
+});
