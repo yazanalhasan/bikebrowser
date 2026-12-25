@@ -34,7 +34,7 @@
     256
    ],
    "mode": "RGBA",
-   "sha256_16": "8ea199f9ab4d7a0c",
+   "sha256_16": "43fad9be024729a8",
    "description": "Tier 1 bicycle: sporty coral-red and brushed-silver frame, brown saddle, clean spokes, 3/4 view facing right",
    "provenance": {
     "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source",
@@ -50,7 +50,12 @@
     "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
     "date": "2026-12-24",
     "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
-    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+    "cleanup": {
+     "source": "41b78bba93864c9b8917b495e6170baa27136358",
+     "script": "scripts/art/clean_vehicle_spokes.cjs",
+     "purpose": "Remove white matte between rear spokes"
+    }
    },
    "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
    "tier": "bike",
@@ -59,8 +64,8 @@
     64,
     64
    ],
-   "bytes": 56449,
-   "sha256": "8ea199f9ab4d7a0c20c8a92d85aa2c81948646b0074932e11b929dbf59665c9a",
+   "bytes": 59023,
+   "sha256": "43fad9be024729a80e033c35a2f4d5f30c67eb65e25864ce3c1d8c652ea6f8c5",
    "alpha": "soft anti-aliased RGBA alpha"
   },
   {
@@ -74,7 +79,7 @@
     256
    ],
    "mode": "RGBA",
-   "sha256_16": "52ebda85c00a75b9",
+   "sha256_16": "9da338f170c27933",
    "description": "Tier 2 e-bike: ocean-teal and matte-white frame, integrated downtube battery pack, cyan accent strip, thick modern tires",
    "provenance": {
     "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon",
@@ -90,7 +95,12 @@
     "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
     "date": "2026-12-24",
     "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
-    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+    "cleanup": {
+     "source": "41b78bba93864c9b8917b495e6170baa27136358",
+     "script": "scripts/art/clean_vehicle_spokes.cjs",
+     "purpose": "Remove white matte between rear spokes"
+    }
    },
    "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
    "tier": "e-bike",
@@ -99,8 +109,8 @@
     64,
     64
    ],
-   "bytes": 55797,
-   "sha256": "52ebda85c00a75b9afad729ae3613c589799cfc80cad0503ff28008954c5ce09",
+   "bytes": 57840,
+   "sha256": "9da338f170c27933826a9ab95b2a739fc8f8e8282d05c9ec2757a49eba3dacfe",
    "alpha": "soft anti-aliased RGBA alpha"
   },
   {
@@ -114,7 +124,7 @@
     256
    ],
    "mode": "RGBA",
-   "sha256_16": "ca22d65f505c832b",
+   "sha256_16": "14434cba6b8697f2",
    "description": "Tier 3 motorcycle: sunset-amber-orange and dark-graphite sporty electric street motorcycle, aerodynamic fairing, warm-white LED headlight",
    "provenance": {
     "tool": "Grok Bot built-in image generation (GenerateImage), 1:1, 1024x1024 JPEG source, style-referenced on the generated bicycle icon",
@@ -130,7 +140,12 @@
     "scripts_location": "/tmp/bb-card68-modern/ (outside repo)",
     "date": "2026-12-24",
     "author": "BikeBrowser Art & 3D Studio (Card #68, modern redesign)",
-    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets"
+    "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+    "cleanup": {
+     "source": "41b78bba93864c9b8917b495e6170baa27136358",
+     "script": "scripts/art/clean_vehicle_spokes.cjs",
+     "purpose": "Remove white matte between rear spokes"
+    }
    },
    "culture_gate": "neutral engineering/vehicle art; no flags, brand logos, national emblems, lettering, or cultural motifs",
    "tier": "motorcycle",
@@ -139,8 +154,8 @@
     64,
     64
    ],
-   "bytes": 59535,
-   "sha256": "ca22d65f505c832be154154969fbcc5fde76ec6d0a2bdef4aad790f598171a2b",
+   "bytes": 62474,
+   "sha256": "14434cba6b8697f2018a9cb20d4dbe4a15ddd7c90f6fd2e01a9a7d576a247cd4",
    "alpha": "soft anti-aliased RGBA alpha"
   },
   {
