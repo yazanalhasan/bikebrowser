@@ -50,6 +50,7 @@ import { getCurrentStep, initDiscoveryQuestBridge, startQuest, syncForageStepWit
 
 import { acceptQuestOffer, dialogForStep, recordDeclinedQuestOffer } from './systems/questDialog.js';
 import { resolveInGameBackAction } from './systems/backNavigation.js';
+import NameCodex from './components/NameCodex.jsx';
 import { describeCondition } from './systems/milestoneText.js';
 import QUEST_DEFS from './data/quests.js';
 import { getNpcProfile } from './data/npcProfiles.js';
@@ -388,6 +389,7 @@ export default function GameContainer() {
 
   // Milestones panel
   const [showMilestones, setShowMilestones] = useState(false);
+  const [showNameCodex, setShowNameCodex] = useState(false);
 
   // AI Assistant panel
   const [showAssistant, setShowAssistant] = useState(false);
@@ -1341,7 +1343,8 @@ export default function GameContainer() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (confirmNewGame) { setConfirmNewGame(false); }
+      if (showNameCodex) { setShowNameCodex(false); }
+      else if (confirmNewGame) { setConfirmNewGame(false); }
       else if (showAudioSettings) { setShowAudioSettings(false); }
       else if (showGameSettings) { setShowGameSettings(false); }
       else if (showWhere) { setShowWhere(false); }
@@ -1363,7 +1366,7 @@ export default function GameContainer() {
   }, [
     confirmNewGame, showAudioSettings, showGameSettings, showWhere,
     showQuestBoard, showShop, showInventory, showNotebook, showCrafting,
-    showMilestones, showAssistant, showReportPanel, paused, togglePause, audio,
+    showMilestones, showAssistant, showReportPanel, paused, togglePause, audio, showNameCodex,
   ]);
 
   // A panel is covering the game. The 💬 button used to sit on top of
@@ -1544,6 +1547,14 @@ export default function GameContainer() {
                 Start Adventure!
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setShowNameCodex(true)}
+              className="mt-3 min-h-[44px] w-full rounded-2xl bg-sky-100 px-6 text-base font-semibold text-sky-800 hover:bg-sky-200 active:scale-95 cursor-pointer"
+            >
+              Names Book
+            </button>
 
             <p className="text-sky-400 text-xs mt-4">A bike repair learning game</p>
           </div>
@@ -2189,6 +2200,12 @@ export default function GameContainer() {
                 📓 Notebook
               </button>
               <button
+                onClick={() => setShowNameCodex(true)}
+                className="bg-sky-100 text-sky-800 px-6 py-2 min-h-[44px] rounded-xl text-sm font-semibold hover:bg-sky-200 active:scale-95 w-full"
+              >
+                Names Book
+              </button>
+              <button
                 onClick={() => { togglePause(); setShowAudioSettings(true); setShowInventory(false); setShowNotebook(false); }}
                 className="bg-green-100 text-green-800 px-6 py-2 rounded-xl text-sm font-semibold hover:bg-green-200 active:scale-95 w-full"
               >
@@ -2215,6 +2232,11 @@ export default function GameContainer() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* ---- Names Book (card #400) ---- */}
+      {showNameCodex && (
+        <NameCodex onClose={() => setShowNameCodex(false)} muted={Boolean(audioSettings?.masterMute)} />
       )}
 
       {/* ---- Dialog overlay (quest steps) ---- */}
