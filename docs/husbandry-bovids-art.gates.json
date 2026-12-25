@@ -1,23 +1,5 @@
 {
- "hus_cattle_idle.png": {
-  "edge_purple": 0,
-  "ring_purple": 0,
-  "keyish": 0,
-  "dark_violet": 0
- },
- "hus_cattle_act.png": {
-  "edge_purple": 0,
-  "ring_purple": 0,
-  "keyish": 0,
-  "dark_violet": 0
- },
- "hus_zebu_idle.png": {
-  "edge_purple": 0,
-  "ring_purple": 0,
-  "keyish": 0,
-  "dark_violet": 0
- },
- "hus_zebu_act.png": {
+ "hus_buffalo_act.png": {
   "edge_purple": 0,
   "ring_purple": 0,
   "keyish": 0,
@@ -29,7 +11,25 @@
   "keyish": 0,
   "dark_violet": 0
  },
- "hus_buffalo_act.png": {
+ "hus_cattle_act.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "hus_cattle_idle.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "hus_zebu_act.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "hus_zebu_idle.png": {
   "edge_purple": 0,
   "ring_purple": 0,
   "keyish": 0,

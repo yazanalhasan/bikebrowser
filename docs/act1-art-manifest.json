@@ -11235,295 +11235,157 @@
     {
       "slot": "hus_cattle_idle",
       "target_repo_path": "public/game/husbandry/bovids/hus_cattle_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        70,
-        64
+        69,
+        63
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "8bb489dc39173d59fbc31f5b6f69d7689851de3f27382356fba4c604dd632c9d",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "00e0a4d2f669ccb5f75636efaa3ded7e7cde08292138add74c3e89803fb1b411",
       "qa": {
         "score": 4,
-        "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single dairy cow standing still in exact side view, calm friendly face, black and white patches, pink nose, small horns, hanging tail with a tuft, no hump on the back, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, bull, hump, buffalo, horse, ring, ",
-        "seed": 8,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
-        "raw_sha256": "afb2542284cbb386e15a5b21fc1b01c7a21bb509dd34ccfb5df1a547e9127a19",
-        "gpu_index": 1,
-        "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "hus_cattle_act",
       "target_repo_path": "public/game/husbandry/bovids/hus_cattle_act.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        70,
-        59
+        68,
+        55
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "9cea3d895a7139e2382236646fd91a123257864f5b27bdfb54cfdce2d05c73ce",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "881d9d299d145a80ebf77d163d658b3117394292a4e90d4a0a903f7c244923d8",
       "qa": {
         "score": 4,
-        "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single dairy cow in exact side view with its head lowered to the ground grazing, black and white patches, pink nose, small horns, no hump on the back, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, bull, hump, buffalo, horse, ring, ",
-        "seed": 7,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; Match grazing shoulder height to the standing cow in bovid_poses.py.",
-        "raw_sha256": "47f343e016144f893e2631a525ee1286451cab0da98becb9600a84d5eac01c0e",
-        "gpu_index": 1,
-        "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "hus_zebu_idle",
       "target_repo_path": "public/game/husbandry/bovids/hus_zebu_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        65,
+        64,
         57
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "bcc9bf2fbb59d4b9325f74be618305cdfa706f953bd1328e011cb1fe1fb5bcd8",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "d71ad485be43aa0ecc7a81dd788038aa0180ebb9852ccb3526f4cba69d4cccf1",
       "qa": {
         "score": 4,
-        "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders standing still in exact side view, calm friendly face, long drooping ears, loose skin under the neck, reddish-brown coat with a paler face, whole body visible, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, buffalo, bison, horse, ring, spotted, grey coat, thin, skeleton, fragment, head only, front view, tree, ",
-        "seed": 25,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; shoulder hump hand-painted on (the generated cow had none), re-outlined; Scale the original zebu to herd proportions in bovid_poses.py.",
-        "raw_sha256": "d358a2e9f0faa49bde78f7a47f596f2b86dc3df43fd29d04af84cb65384bcb07",
-        "gpu_index": 1,
-        "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "hus_zebu_act",
       "target_repo_path": "public/game/husbandry/bovids/hus_zebu_act.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        65,
+        61,
         57
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "18628bbd617ac3c0bd47f09440c00096b40c8270280f7ccedfe975d49b5147c0",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "add040a0a104fac83401212d95aed7a0091d6f802b1b06dc177e9ca1f9ad2a2a",
       "qa": {
         "score": 4,
-        "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders walking in exact side view with one front leg lifted mid-step, long drooping ears, reddish-brown coat with a paler face, whole body visible, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, buffalo, bison, horse, ring, spotted, grey coat, thin, skeleton, fragment, head only, front view, tree, ",
-        "seed": 25,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); shoulder hump hand-painted on (the generated cow had none), re-outlined; Walking pose rearticulated from final idle coat and hump by bovid_poses.py. Earlier walking candidate superseded.",
-        "raw_sha256": "3a94c14287a9cdc05799d5607aa08a84af99315e288b14b9f5c1e09142b51190",
-        "gpu_index": 1,
-        "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "hus_buffalo_idle",
       "target_repo_path": "public/game/husbandry/bovids/hus_buffalo_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
         70,
-        59
+        60
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "5cd6a7053fe24f78fca1e11557cdf56567d5a02695d9a7d58767c85f83ed9db2",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "5954ca79e8b3e4b10833e4a02ef1008b5490cbeb2bd376c1be4e3e2b3ac2aa9b",
       "qa": {
         "score": 4,
-        "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single water buffalo standing still in exact side view, calm friendly face, dark grey-black bulky body, sparse hair, long swept-back crescent horns, a clearly visible simple red rope halter around the muzzle and head with a loose rope hanging down, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, bison, cow with spots, hump, nose ring, ring, chain, ",
-        "seed": 15,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; red horn/eye pixels recoloured dark horn grey; plain red rope halter band and a loose lead rope painted on the muzzle (the generated halter was not legible)",
-        "raw_sha256": "f98ecb068c57cabbc90cf8a3dbb689b020320a7d01f0d86b625b62ae67ad6a60",
-        "gpu_index": 1,
-        "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     },
     {
       "slot": "hus_buffalo_act",
       "target_repo_path": "public/game/husbandry/bovids/hus_buffalo_act.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
       "size": [
-        70,
-        59
+        68,
+        60
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "916e10d7c6dfe328bf64f62bfb8e011157834795c0cf1ce7e510faeea0585f4a",
+      "source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+      "sha256": "ad0bdb3e1a150b817bcd8e1f061f21c80f1a815fe9311352478bc37fb2d717ea",
       "qa": {
         "score": 4,
-        "notes": "Husbandry bovids 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
+        "notes": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.6
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 1.0
-          }
-        ],
-        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single water buffalo walking in exact side view with one front leg lifted mid-step, dark grey-black bulky body, long swept-back crescent horns, a clearly visible simple red rope halter around the muzzle and head with a loose rope hanging down, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
-        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, bison, cow with spots, hump, nose ring, ring, chain, ",
-        "seed": 15,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; red horn/eye pixels recoloured dark horn grey; plain red rope halter band and a loose lead rope painted on the muzzle (the generated halter was not legible); Walking pose rearticulated from final idle horns and halter by bovid_poses.py. Earlier walking candidate superseded.",
-        "raw_sha256": "18fe759a50367ecb966bd6b54d93440679f6a4723a26602c5df22f4320201982",
-        "gpu_index": 1,
-        "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "tool": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+        "workflow": "scripts/art/poses_bovids/export.py",
+        "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite.",
+        "date": "2026-12-25"
       }
     }
   ]
