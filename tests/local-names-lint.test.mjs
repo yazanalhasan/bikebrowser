@@ -38,8 +38,22 @@ for (const [name, expected] of [
 
 test('removing a referenced place record from the real data fails', () => {
   const without = (id) => lintLocalNames({ ...real, records: real.records.filter((r) => r.id !== id) }).join('\n');
-  assert.match(without('arizona-region'), /region arizona has no place record/);
+  assert.match(without('arizona-region'), /arizona name: place "Arizona" has no record/);
+  assert.match(without('malay-region'), /region malay has no place record/);
   assert.match(without('palestine-battir'), /place "بتير" has no record/);
+});
+
+test('a place named in region text needs a record', () => {
+  const run = cli('tests/fixtures/local-names/unrecorded-region-place.json');
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /regions\.js: andes name: place "Unrecorded Place" has no record/);
+  assert.match(run.stderr, /andes description: place "Khewra" has no record/);
+  // The reviewed mutation, and removing a record, on the real data.
+  const [first, ...others] = real.regionText;
+  const renamed = { ...real, regionText: [{ ...first, name: 'Unrecorded Place' }, ...others] };
+  assert.match(lintLocalNames(renamed).join('\n'), /place "Unrecorded Place" has no record/);
+  const without = { ...real, records: real.records.filter((r) => r.id !== 'pakistan-khewra') };
+  assert.match(lintLocalNames(without).join('\n'), /pakistan description: place "Khewra" has no record/);
 });
 
 test('every record file is read, and each record needs every field', () => {

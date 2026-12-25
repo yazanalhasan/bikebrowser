@@ -80,6 +80,19 @@ const ENTRIES = [
   unverified('pakistan-region', 'place', 'pakistan', 'en', 'Pakistan'),
   unverified('malay-region', 'place', 'malay', 'en', 'Malay Archipelago'),
 
+  // Other places named in region and world-map text. Only the spelling the game
+  // already uses is recorded; 'und' until a source gives the local name.
+  unverified('arizona-sonoran-desert', 'place', 'arizona', 'und', 'Sonoran Desert'),
+  unverified('arizona-superstition-mountains', 'place', 'arizona', 'und', 'Superstition Mountains'),
+  unverified('arizona-salt-river', 'place', 'arizona', 'und', 'Salt River'),
+  unverified('andes-mexico', 'place', 'andes', 'und', 'Mexico'),
+  unverified('andes-andes', 'place', 'andes', 'und', 'Andes'),
+  unverified('swahili-coast', 'place', 'swahili', 'und', 'Swahili Coast'),
+  unverified('swahili-indian-ocean', 'place', 'swahili', 'und', 'Indian Ocean'),
+  unverified('pakistan-swat-valley', 'place', 'pakistan', 'und', 'Swat Valley'),
+  unverified('pakistan-balochistan', 'place', 'pakistan', 'und', 'Balochistan'),
+  unverified('pakistan-khewra', 'place', 'pakistan', 'und', 'Khewra'),
+
   // ── Andes ────────────────────────────────────────────────────────────────
   sourced('andes-qhapaq-nan', 'place', 'andes', 'qu', 'Qhapaq Ñan', ['andes:S10']),
   sourced('andes-qeswachaka', 'place', 'andes', 'qu', 'Q\'eswachaka', ['andes:S1']),

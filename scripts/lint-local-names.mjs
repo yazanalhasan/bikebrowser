@@ -5,8 +5,9 @@
  *   node scripts/lint-local-names.mjs                 lint this project
  *   node scripts/lint-local-names.mjs fixture.json    lint a fixture instead
  *
- * (a) every named place that region data, scenes, layouts or docs/regions refer
- *     to has a local-name record; (b) records carry every field, and a sourced
+ * (a) every named place in region names and descriptions (regions.js and
+ *     worldMapData.js), and every record or region that scenes, layouts or
+ *     docs/regions refer to, has a local-name record; (b) records carry every field, and a sourced
  *     record cites listed sources; (c) no barred place name in our own text
  *     (scripts/lib/flagged-terms.mjs); (d) the local name is not one of the
  *     record's own "also known as" names.
@@ -42,6 +43,18 @@ const REGION_ALIASES = {
   swahili_coast: ['swahili'],
   levant: ['palestine', 'arabian'],
 };
+
+/**
+ * Capitalised words in region text that are not place names: sentence openers,
+ * culture adjectives and ordinary words in titles. Any other capitalised word
+ * must be part of a place record's name, so a new place cannot slip in unnamed.
+ */
+const NOT_PLACE_WORDS = new Set((
+  'A Abandoned Act An Anatolian Ancient Andean Arabian Asian Basin Beyond Brass Bridge Chinese ' +
+  'Copper Desert Dry Emeralds Foraging Gold Grounds Iron Iron-working Malay Mesoamerican Mine Persian Rare Region ' +
+  'Rich Road Rugged Same Silver Sonoran South Swahili Tanzanite The Tin Turkish Wash Where Your'
+).split(' '));
+const REGION_TEXT_FIELDS = ['name', 'culture', 'description'];
 
 const filled = (v) => typeof v === 'string' && v.trim() !== '';
 const fold = (v) => String(v).normalize('NFC').trim().toLowerCase();
@@ -93,8 +106,26 @@ function docPlaces(text) {
   return out;
 }
 
+/** Capitalised phrases in `text` that no place record names. */
+function unrecordedPlaces(text, placeNames) {
+  let rest = String(text).normalize('NFC');
+  for (const name of [...placeNames].sort((a, b) => b.length - a.length)) {
+    const literal = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    rest = rest.replace(new RegExp(`(?<![\\p{L}])${literal}(?![\\p{L}])`, 'giu'), ' | ');
+  }
+  const out = [];
+  let run = [];
+  // A word, or any other visible character, which ends a phrase.
+  for (const [token] of `${rest} |`.matchAll(/\p{L}[\p{L}\p{M}'\u2019-]*|[^\s\p{L}]/gu)) {
+    const word = token.replace(/['\u2019]s$/, '');
+    if (/^\p{Lu}/u.test(word) && !NOT_PLACE_WORDS.has(word)) run.push(word);
+    else if (run.length) { out.push(run.join(' ')); run = []; }
+  }
+  return out;
+}
+
 /** (a): everything that names a place or region must land on a record. */
-function referenceProblems({ regions, records, files }) {
+function referenceProblems({ regions, regionText, records, files }) {
   const out = [];
   const ids = new Set(records.map((r) => r?.id));
   const places = records.filter((r) => r?.kind === 'place');
@@ -103,6 +134,13 @@ function referenceProblems({ regions, records, files }) {
 
   for (const id of regions) {
     if (!hasPlace(id)) out.push(`regions.js: region ${id} has no place record`);
+  }
+  for (const entry of regionText) {
+    for (const field of REGION_TEXT_FIELDS) {
+      for (const name of unrecordedPlaces(entry[field] ?? '', placeNames)) {
+        out.push(`${entry.file}: ${entry.id} ${field}: place "${name}" has no record`);
+      }
+    }
   }
   for (const [file, text] of Object.entries(files)) {
     if (file.startsWith('docs/regions/')) {
@@ -128,18 +166,19 @@ function referenceProblems({ regions, records, files }) {
 /**
  * @param {object} project
  * @param {string[]} project.regions  region ids from regions.js
+ * @param {object[]} project.regionText  `{ file, id, name, culture, description }` per region or map entry
  * @param {object[]} project.records  local-name records
  * @param {string[]} project.sources  ids of the listed sources
  * @param {object} project.files      path -> text, for references and barred names
  * @returns {string[]} problems; empty when clean
  */
-export function lintLocalNames({ regions = [], records = [], sources = [], files = {} }) {
+export function lintLocalNames({ regions = [], regionText = [], records = [], sources = [], files = {} }) {
   if (records.length === 0) return ['no local-name records found'];
   const sourceIds = new Set(sources);
   const regionIds = new Set([...regions, ...EXTRA_REGIONS]);
   return [
     ...records.flatMap((r) => recordProblems(r, sourceIds, regionIds)),
-    ...referenceProblems({ regions, records, files }),
+    ...referenceProblems({ regions, regionText, records, files }),
     ...Object.entries(files).flatMap(([file, text]) => flaggedProblems(text, file)),
   ];
 }
@@ -165,10 +204,18 @@ export async function loadProject(root = ROOT) {
       else if (name.endsWith('_NAMES')) records.push(...Object.values(value));
     }
   }
-  const regions = (await load(`${DATA}/regions.js`)).default.map((r) => r.id);
+  const regionData = (await load(`${DATA}/regions.js`)).default;
+  const regions = regionData.map((r) => r.id);
+  const map = await load(`${DATA}/worldMapData.js`);
+  const regionText = [
+    ['regions.js', regionData],
+    ['worldMapData.js', [...Object.values(map.REGIONS), ...Object.values(map.WORLD_LOCATIONS)]],
+  ].flatMap(([file, entries]) => entries.map((e) => (
+    { file, id: e.id, name: e.name, culture: e.culture, description: e.description }
+  )));
   const files = {};
   for (const dir of TEXT_DIRS) walk(root, dir, files);
-  return { regions, records, sources, files };
+  return { regions, regionText, records, sources, files };
 }
 
 async function main(fixtures) {
