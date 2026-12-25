@@ -20,8 +20,10 @@ import { runThermalTest } from '../systems/materials/thermalRigEngine.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
+import { loadLayout } from '../utils/loadLayout.js';
 
 const SCENE_KEY = 'ThermalRigScene';
+const LAYOUT_KEY = 'layout-thermal-rig';
 
 // Apparatus geometry — rod lays HORIZONTAL across the rig (left → right).
 const RIG_X = 220;             // center x
@@ -71,6 +73,24 @@ export default class ThermalRigScene extends LabRigBase {
 
   constructor() {
     super(SCENE_KEY);
+  }
+
+  preload() {
+    super.preload();
+    this.load.json(LAYOUT_KEY, 'layouts/thermal-rig.layout.json');
+  }
+
+  /**
+   * On the desktop bench the rig's base bar runs under the shared START
+   * spot, so this rig puts its button lower (card #538). The two phone
+   * shapes keep the shared one, which is nowhere near the rig there.
+   */
+  _buildStartButton() {
+    if (!this._portraitRig) {
+      const { start_button: at } = loadLayout(this, LAYOUT_KEY);
+      this._g = { ...this._g, startBtn: { ...this._g.startBtn, ...at } };
+    }
+    super._buildStartButton();
   }
 
   // ── Identity ──────────────────────────────────────────────────────

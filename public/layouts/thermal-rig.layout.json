@@ -1,0 +1,8 @@
+{
+  "scene": "ThermalRigScene",
+  "designWidth": 800,
+  "designHeight": 600,
+  "objects": {
+    "start_button": { "x": 140, "y": 440 }
+  }
+}
