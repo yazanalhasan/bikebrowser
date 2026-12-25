@@ -750,6 +750,15 @@ export function recordTrial(gameState, now = Date.now()) {
 }
 
 /**
+ * True when the design on the bench is the one that was proven. After the run
+ * is logged the player may keep changing parts; a changed design is not proven.
+ */
+export function showsProvenBuild(gameState) {
+  const cur = getEbikeState(gameState);
+  return cur.proven && gameState?.builds?.[EBIKE_BUILD_ID]?.designKey === designKey(cur.design);
+}
+
+/**
  * Log the proving run: the player marks the segment where the controller
  * ran closest to its limit. Completion needs, all re-derived here and never
  * taken on trust from the caller:
@@ -762,6 +771,11 @@ export function recordTrial(gameState, now = Date.now()) {
 export function completeProvingRun(gameState, markedSegment, now = Date.now()) {
   const cur = getEbikeState(gameState);
   const key = designKey(cur.design);
+  // "My pack" counts only while the battery workshop holds it: a copy saved
+  // with the design is not a pack that was built.
+  if (cur.design.pack === BUILT_PACK_ID && !cleanBuilt(gameState?.batteryPack?.bike)) {
+    return { ok: false, reason: 'pack_not_built', state: gameState, newlyCompleted: [] };
+  }
   if (!benchPassedFor(cur)) {
     return { ok: false, reason: 'bench_first', state: gameState, newlyCompleted: [] };
   }

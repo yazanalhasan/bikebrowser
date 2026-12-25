@@ -8,7 +8,7 @@
  * Phaser handle is only used to READ where a control is on screen (so the
  * real mouse can click it) and to read the result back.
  *
- * Three viewports: 1440x900 desktop, 1024x768 tablet, 390x844 phone. Each
+ * Viewports: 1440x900 desktop, 1024x768 tablet, 390x844, 375x667 and 360x640 phones. Each
  * must finish with 0 console errors, 0 page errors, 0 failed requests.
  * Screenshots go to BB_SHOT_DIR (default test-results/ebike) for a human
  * to LOOK at.
@@ -54,6 +54,9 @@ async function boot(page) {
   await page.waitForFunction(() => window.__phaserGame.scene.getScene('ZuzuGarageScene')?.scene.isActive());
   await page.waitForTimeout(1200);
   await dismissDialogs(page);
+  // The dev server's physics button (absent from a production build) sits on the
+  // bench's primary button on the short phones and would take the tap.
+  await page.addStyleTag({ content: '[data-dev-only] { display: none !important; }' });
 }
 
 const garage = (page) => page.evaluate(() => {
@@ -230,6 +233,9 @@ for (const vp of [
   { tag: 'desktop', width: 1440, height: 900, touch: false },
   { tag: 'tablet', width: 1024, height: 768, touch: false },
   { tag: 'phone', width: 390, height: 844, touch: true },
+  // The Log buttons must also clear the ride result on the shorter phones.
+  { tag: 'phone-375', width: 375, height: 667, touch: true },
+  { tag: 'phone-360', width: 360, height: 640, touch: true },
 ]) {
   test.describe(`e-bike bench @ ${vp.tag} ${vp.width}x${vp.height}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });

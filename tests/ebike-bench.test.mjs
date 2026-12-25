@@ -11,7 +11,7 @@ import {
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
   completeProvingRun, savedTrialMatches, MOTORS, PACK_VOLTAGES, CHEMISTRIES, CAPACITIES,
-  CONTROLLERS, WIRINGS, capacityLabel, provingRunShortfall, PROVING_MIN_WH,
+  CONTROLLERS, WIRINGS, capacityLabel, provingRunShortfall, showsProvenBuild, PROVING_MIN_WH,
 } from '../src/renderer/game/systems/ebikeBench.js';
 import { defaultMilestoneState } from '../src/renderer/game/systems/milestoneEngine.js';
 
@@ -306,4 +306,35 @@ test('the quoted energy floor holds: bigger 44.4 V packs never pass on less', ()
 test('a standard pack gets no My-pack warning', () => {
   assert.equal(provingRunShortfall(GOOD), null);
   assert.equal(provingRunShortfall({ ...GOOD, capacity: 'ah6', pack: 'v36' }), null);
+});
+
+test('My pack with no workshop record cannot complete the Proving Run', () => {
+  const built = { series: 12, parallel: 3, chemistry: 'nmc' };
+  let s = { ...freshState(), batteryPack: { bike: built } };
+  for (const [k, v] of Object.entries({ motor: 'm500', pack: 'built', controller: 'c48', wiring: 'awg12' })) s = setDesignChoice(s, k, v);
+  const ride = passingRides(built).find((r) => r.designKey === designKey(getEbikeState(s).design));
+  assert.ok(ride, 'this build has a passing ride');
+  ride.plan.forEach((p, i) => { s = setAssistChoice(s, i, p); });
+  s = recordTrial(recordBench(s).state).state;
+  assert.equal(completeProvingRun(s, ride.limitingSegment).ok, true);
+
+  // The same save, hand-edited: the design claims a pack the workshop never held.
+  const forged = { ...s, batteryPack: undefined };
+  const r = completeProvingRun(forged, ride.limitingSegment);
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'pack_not_built');
+  assert.equal(r.state, forged);
+});
+
+test('after the run is logged, a changed design is not shown as the finished e-bike', () => {
+  let s = stateWith(GOOD, TOUR);
+  s = recordTrial(recordBench(s).state).state;
+  const ride = simulateTrial(GOOD, TOUR);
+  assert.equal(showsProvenBuild(s), false);
+  s = completeProvingRun(s, ride.limitingSegment).state;
+  assert.equal(showsProvenBuild(s), true);
+  const changed = setDesignChoice(s, 'controller', 'c36');
+  assert.equal(getEbikeState(changed).proven, true, 'the logged proof stays');
+  assert.equal(showsProvenBuild(changed), false);
+  assert.equal(showsProvenBuild(setDesignChoice(changed, 'controller', 'c48')), true);
 });
