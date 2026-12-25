@@ -32,6 +32,13 @@ export const QUEST_RULES = Object.freeze({
     names: Object.freeze(['always_faster', 'tradeoff', 'only_slower']),
     name: 'tradeoff',
   }),
+  oxidizer: Object.freeze({
+    predictions: Object.freeze(['own_oxidizer', 'nothing_burns', 'air_from_space']),
+    answer: 'own_oxidizer',
+    mustSee: Object.freeze(['no_burn', 'just_right', 'too_much']),
+    names: Object.freeze(['air_in_space', 'own_supply', 'more_is_better']),
+    name: 'own_supply',
+  }),
 });
 
 const isRecord = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);

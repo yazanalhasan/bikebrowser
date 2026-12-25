@@ -54,3 +54,62 @@ export const SHIP_PROPELLANT_TEXT = Object.freeze({
   guessOther: 'Your guess was different. Now you know!',
   done: 'Fuel helps you fly, and drags you down.',
 });
+
+/** What every bench after quest 1 says on its controls. */
+const BENCH = Object.freeze({
+  close: 'X',
+  less: '-',
+  more: '+',
+  notTested: 'Try to see',
+  tried: 'seen',
+  notTried: 'not yet',
+  guessHeading: 'Your guess. A wrong guess is fine.',
+  nameHeading: 'Pick the one your tests showed.',
+  nameStep: 'What did your tests show?',
+  doneStep: 'You named it.',
+  guessFirst: 'Make your guess first.',
+  wrongName: 'Think about your tests. Try another one.',
+});
+
+// Lines: docs/spaceship/DIALOGUE.md, Q2.
+export const SHIP_OXIDIZER_TEXT = Object.freeze({
+  ...BENCH,
+  title: 'Bring your own',
+  open: "We're in space. I'm hitting go. Why is nothing happening?",
+  task: 'A plane takes oxygen from the air. There is no air here.',
+  repeat: 'Come on, engine. You need something to burn with.',
+  question: 'With no air outside, can a rocket still burn fuel?',
+  testStep: 'Set the oxidizer and hit go. Try none, a good mix, and a lot.',
+  testButton: 'Go',
+  little: 'none',
+  lot: 'too much',
+  status: (n) => `Oxidizer loaded: ${n}`,
+  push: 'Push',
+  predictions: Object.freeze({
+    own_oxidizer: 'Yes, if it brings its own oxidizer.',
+    nothing_burns: 'No, nothing burns in space.',
+    air_from_space: 'Yes, it pulls in air from space.',
+  }),
+  feedback: Object.freeze({
+    own_oxidizer: "Got it. It brought what it needed, and it's burning.",
+    nothing_burns: 'Watch. I put oxidizer in the tank, and it burns. No outside air needed.',
+    air_from_space: "There's no air out there to pull. It has to come from our own tank.",
+  }),
+  outcome: Object.freeze({
+    no_burn: 'Zero push. Fuel alone just sits there.',
+    too_little: 'A weak push. It wants more.',
+    too_much: "More was worse? Okay. There's a best mix.",
+    just_right: 'Strong push. Lock it in!',
+  }),
+  checklist: Object.freeze({
+    no_burn: 'No oxidizer',
+    just_right: 'Best mix',
+    too_much: 'Too much',
+  }),
+  names: Object.freeze({
+    air_in_space: 'A rocket can use the air in space.',
+    own_supply: 'A plane borrows air. A rocket brings its own. And the mix has to be right.',
+    more_is_better: 'More oxidizer always pushes harder.',
+  }),
+  done: 'Mix saved. The ship can push in space.',
+});
