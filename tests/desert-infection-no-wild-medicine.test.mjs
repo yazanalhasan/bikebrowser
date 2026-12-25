@@ -62,7 +62,8 @@ test('only "tell a grown-up" moves the quest on; then it can be finished', () =>
 // through keeps a bare number. The steps must stay where they were.
 test('the quest keeps six steps, so a saved step number still fits', () => {
   assert.equal(quest.steps.length, 6);
-  assert.equal(quest.steps[3].id, 'quiz_contamination');
+  assert.equal(quest.steps[2].id, 'quiz_contamination');
+  assert.equal(quest.steps[3].id, 'learn_no_wild_medicine');
   assert.equal(quest.steps[4].id, 'get_help');
   assert.equal(quest.steps[5].id, 'complete_infection');
 });

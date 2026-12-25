@@ -848,12 +848,6 @@ const QUESTS = {
           'Here\'s what happened. Tiny germs called bacteria grow on food. Food that is on the ground, damp, and warm? They grow fast. And the "five-second rule" is a myth: germs get on right away!',
       },
       {
-        id: 'learn_no_wild_medicine',
-        type: 'dialogue',
-        text:
-          'Here\'s the most important part. We are not doctors, and a wild plant is not medicine for someone who is sick. It could make things much worse. Sick people need a grown-up and a doctor.',
-      },
-      {
         id: 'quiz_contamination',
         type: 'quiz',
         text: 'What factor does NOT increase food contamination?',
@@ -862,6 +856,12 @@ const QUESTS = {
           { label: 'Exposing food to heat', correct: false },
           { label: 'Storing food in a dry, cool place', correct: true },
         ],
+      },
+      {
+        id: 'learn_no_wild_medicine',
+        type: 'dialogue',
+        text:
+          'Here\'s the most important part. We are not doctors, and a wild plant is not medicine for someone who is sick. It could make things much worse. Sick people need a grown-up and a doctor.',
       },
       {
         id: 'get_help',
