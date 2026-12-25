@@ -25,7 +25,7 @@
 import LocalSceneBase from './LocalSceneBase.js';
 import { startQuest, getCurrentStep, advanceQuest } from '../systems/questSystem.js';
 import {
-  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText, shouldOfferQuestSwitch,
+  NARRATOR, questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText, shouldOfferQuestSwitch,
 } from '../systems/questDialog.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { NPC_PLACEMENTS } from '../data/neighborhoodLayout.js';
@@ -1170,30 +1170,23 @@ ${line.caption}`;
         audioMgr?.playSfx('patch_apply', { vary: true });
       }
 
+      // The result stays until the child presses Continue, which shows the
+      // next step (`followUp`).
       const nextStep = getCurrentStep(state);
+      const speaker = nextStep?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez';
       this.registry.set('dialogEvent', {
-        speaker: nextStep?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez',
+        speaker: NARRATOR, // what happened, not something Mrs. Ramirez says
         text: step.id === 'use_lever'
           ? 'The tire lever slips under the bead and pops the tire loose from the rim.'
           : 'The patch seals the puncture. The tube can hold air again.',
         choices: null,
         step: null,
-      });
-
-      this._pendingStepTimer?.remove?.(false);
-      this._pendingStepTimer = this.time.delayedCall(650, () => {
-        this._pendingStepTimer = null;
-        if (!this.scene?.isActive?.()) return;
-        if (!nextStep) {
-          this.registry.set('dialogEvent', null);
-          return;
-        }
-        this.registry.set('dialogEvent', {
-          speaker: nextStep.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez',
+        followUp: nextStep ? {
+          speaker,
           text: nextStep.text,
           choices: nextStep.type === 'quiz' ? shownChoices(nextStep) : null,
           step: nextStep,
-        });
+        } : null,
       });
       return;
     }
@@ -1329,10 +1322,8 @@ ${line.caption}`;
     // use_tool: say what the tool did. It stays until the child presses
     // Continue, which shows the next step (`followUp`).
     audioMgr?.playSfx(turn.sfx, { vary: true });
-    this._pendingStepTimer?.remove?.(false);
-    this._pendingStepTimer = null;
     this.registry.set('dialogEvent', {
-      ...line(speakerOf(next), turn.line),
+      ...line(NARRATOR, turn.line), // what happened, not Mr. Chen talking
       followUp: next ? line(speakerOf(next), next.text, next) : null,
     });
   }
