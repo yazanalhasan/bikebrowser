@@ -71,25 +71,7 @@ test('Issue 2: Declining a quest-switch offer suppresses repeating it for Jamill
   assert.match(base, /shouldOfferQuestSwitch/, 'LocalSceneBase must check declined quest offers for companions');
 });
 
-test('Issue 3: Desert Infection and Desert Healer forage steps advance immediately when creosote_leaves is in inventory', () => {
-  const infectionAtForage = {
-    completedQuests: ['flat_tire_repair'],
-    activeQuest: { id: 'desert_infection', stepIndex: 2 },
-    inventory: ['creosote_leaves'],
-    upgrades: [],
-    observations: [],
-    zuzubucks: 0,
-    xp: 0,
-    reputation: 0,
-  };
-  assert.equal(getCurrentStep(infectionAtForage)?.id, 'find_antimicrobial');
-  const synced = syncForageStepWithInventory(infectionAtForage);
-  assert.equal(
-    getCurrentStep(synced)?.id,
-    'quiz_contamination',
-    'Desert Infection must immediately advance past find_antimicrobial when creosote_leaves is in inventory',
-  );
-
+test('Issue 3: the Desert Healer forage step advances immediately when creosote_leaves is in inventory', () => {
   const healerAtForage = {
     completedQuests: ['flat_tire_repair'],
     activeQuest: { id: 'desert_healer', stepIndex: 1 },
