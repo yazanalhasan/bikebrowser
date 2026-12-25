@@ -225,12 +225,20 @@ export const REGION_SPINE = deepFreeze({
       biome: 'rainforest_highland',
       features: ['terraced_rice_fields', 'rainforest', 'tea_mountains', 'river_gorges', 'dai_villages'],
       hazards: ['monsoon_rain', 'mudslides', 'dense_jungle', 'high_humidity'],
-      // Jade left out on purpose (board #239).
       materials: ['puer_tea', 'bamboo', 'tin', 'rubber'],
+      craftOnly: ['puer_tea', 'bamboo', 'tin', 'rubber'],
+      // Jade is traded here, not mined (board #239).
+      tradeOnly: ['jade'],
     },
     languages: {
       primary: 'mandarin',
-      phrases: { greeting_mandarin: 'zh_hello', thanks_mandarin: 'zh_thanks' },
+      phrases: {
+        greeting_mandarin: 'zh_hello',
+        thanks_mandarin: 'zh_thanks',
+        help_mandarin: 'zh_help',
+        bike_mandarin: 'zh_bike',
+        plane_mandarin: 'zh_plane',
+      },
     },
     vehicle: {
       type: 'plane',
@@ -238,6 +246,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['monsoon_radar', 'bamboo_frame_repair', 'cargo_bay', 'short_runway_gear'],
       unlocks: [SPACE_PROGRAM],
     },
+    landmarks: [
+      { id: 'manyuan_village', name: 'Manyuan Village', role: 'stilt_village_backdrop' },
+      { id: 'terraced_rice_fields', name: 'Terraced Rice Fields', role: 'flight_backdrop' },
+      { id: 'tea_mountains', name: 'Tea Mountains', role: 'material_collection' },
+    ],
+    // Role signs only, no names. A named figure needs a why-note and an opened source (#368 item 6).
+    guides: [
+      { role: 'weaving_and_pottery_guide', real: false },
+      { role: 'tea_guide', real: false },
+      { role: 'returning_farmer_guide', real: false },
+    ],
   },
 });
 

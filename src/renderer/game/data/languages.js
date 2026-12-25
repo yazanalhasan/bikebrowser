@@ -288,8 +288,8 @@ export const VOCABULARY = [
   { id: 'zh_tea', regionId: 'yunnan', languageCode: 'zh', script: '茶', transliteration: 'chá', englishGloss: 'tea', category: 'plant', difficultyTier: 1, pronunciation: 'chah', frequencyWeight: 0.8 },
   { id: 'zh_mountain', regionId: 'yunnan', languageCode: 'zh', script: '山', transliteration: 'shān', englishGloss: 'mountain', category: 'environment', difficultyTier: 1, pronunciation: 'shahn', frequencyWeight: 0.8 },
   { id: 'zh_rain', regionId: 'yunnan', languageCode: 'zh', script: '雨', transliteration: 'yǔ', englishGloss: 'rain', category: 'environment', difficultyTier: 1, pronunciation: 'yoo', frequencyWeight: 0.75 },
-  { id: 'zh_hello', regionId: 'yunnan', languageCode: 'zh', script: '你好', transliteration: 'nǐ hǎo', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'nee how', frequencyWeight: 1.0 },
-  { id: 'zh_thanks', regionId: 'yunnan', languageCode: 'zh', script: '谢谢', transliteration: 'xiè xie', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'syeh syeh', frequencyWeight: 0.95 },
+  { id: 'zh_hello', regionId: 'yunnan', languageCode: 'zh', script: '你好', transliteration: 'nǐ hǎo', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'nee how', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'zh_thanks', regionId: 'yunnan', languageCode: 'zh', script: '谢谢', transliteration: 'xiè xie', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'syeh syeh', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'zh_build', regionId: 'yunnan', languageCode: 'zh', script: '建', transliteration: 'jiàn', englishGloss: 'build', category: 'action', difficultyTier: 2, pronunciation: 'jyen', frequencyWeight: 0.6 },
   { id: 'zh_fix', regionId: 'yunnan', languageCode: 'zh', script: '修', transliteration: 'xiū', englishGloss: 'fix / repair', category: 'action', difficultyTier: 2, pronunciation: 'syoh', frequencyWeight: 0.65 },
   // Starter pack additions
@@ -308,6 +308,10 @@ export const VOCABULARY = [
   { id: 'zh_big', regionId: 'yunnan', languageCode: 'zh', script: '大', transliteration: 'dà', englishGloss: 'big', category: 'descriptor', difficultyTier: 1, pronunciation: 'dah', frequencyWeight: 0.6 },
   { id: 'zh_small', regionId: 'yunnan', languageCode: 'zh', script: '小', transliteration: 'xiǎo', englishGloss: 'small', category: 'descriptor', difficultyTier: 1, pronunciation: 'syow', frequencyWeight: 0.6 },
   { id: 'zh_forest', regionId: 'yunnan', languageCode: 'zh', script: '森林', transliteration: 'sēnlín', englishGloss: 'forest', category: 'environment', difficultyTier: 2, pronunciation: 'sen-lin', frequencyWeight: 0.55 },
+  // Region spine phrases (board #251, corrections per #239)
+  { id: 'zh_help', regionId: 'yunnan', languageCode: 'zh', script: '请帮助我', transliteration: 'qǐng bāngzhù wǒ', englishGloss: 'please help me', category: 'action', difficultyTier: 1, pronunciation: 'ching bahng-joo waw', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'zh_bike', regionId: 'yunnan', languageCode: 'zh', script: '自行车', transliteration: 'zìxíngchē', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'dzuh-shing-chuh', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'zh_plane', regionId: 'yunnan', languageCode: 'zh', script: '飞机', transliteration: 'fēijī', englishGloss: 'airplane', category: 'structure', difficultyTier: 1, pronunciation: 'fay-jee', frequencyWeight: 0.8, needsNativeReview: true },
 ];
 
 // ── Lookup Helpers ───────────────────────────────────────────────────────────
