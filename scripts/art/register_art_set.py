@@ -178,6 +178,10 @@ def main():
             for line in fh:
                 e = json.loads(line)
                 log[(e['key'], e['seed'])] = e
+    existing = {}
+    existing_path = os.path.join(REPO, cfg['provenance'])
+    if os.path.exists(existing_path):
+        existing = {row['key']: row for row in json.load(open(existing_path, encoding='utf-8'))}
     if args.finish:
         for it in cfg['items']:
             if it['origin'] != 'generated':
@@ -200,13 +204,29 @@ def main():
             gkey, seed = it['stem'].rsplit('_', 1)
             if gkey.endswith('_raw'):
                 gkey = gkey[:-4]
-            g = log[(gkey, int(seed))]
+            g = log.get((gkey, int(seed)))
+            if g is None:
+                old = existing.get(it['key'])
+                if old is None:
+                    raise KeyError('no generation log or existing provenance for %s' % it['key'])
+                for k, v in old.items():
+                    if k not in ('key', 'file', 'kind', 'anchor', 'max_px', 'scenes', 'size',
+                                 'sha256', 'date', 'status', 'origin', 'description', 'post'):
+                        row[k] = v
+                if not row['post']:
+                    row['post'] = old.get('post', '')
+                rows.append(row)
+                continue
             raw = os.path.join(args.stage, g['file'])
-            row.update({'source': 'ComfyUI (local, prompts only)', 'seed': g['seed'], 'prompt': g['prompt'], 'negative_prompt': g['negative_prompt'],
+            source = ('ComfyUI (local, Blender Canny/ControlNet pose reference)'
+                      if g.get('controlnet') else 'ComfyUI (local, prompts only)')
+            row.update({'source': source, 'seed': g['seed'], 'prompt': g['prompt'], 'negative_prompt': g['negative_prompt'],
                         'model': g['model'], 'vae': g['vae'], 'loras': g['loras'], 'sampler': g['sampler'], 'scheduler': g['scheduler'],
                         'steps': g['steps'], 'cfg': g['cfg'], 'resolution': g['resolution'], 'workflow': cfg['workflow'],
                         'raw_sha256': sha(raw), 'raw_file': g['file'], 'gpu_index': g['gpu_index'], 'generation_seconds': g['seconds'],
                         'seeds_surveyed': cfg.get('seeds_surveyed', '')})
+            if g.get('controlnet'):
+                row['controlnet'] = g['controlnet']
         else:
             row.update({'source': cfg['authored_source'], 'seed': None, 'prompt': None, 'model': None, 'gpu_index': None})
         rows.append(row)
@@ -232,6 +252,8 @@ def main():
         if r['origin'] == 'generated':
             e['provenance'] = {k: r[k] for k in ('source', 'model', 'vae', 'loras', 'workflow', 'prompt', 'negative_prompt', 'seed', 'steps', 'cfg',
                                                  'sampler', 'scheduler', 'resolution', 'post', 'raw_sha256', 'gpu_index')}
+            if r.get('controlnet'):
+                e['provenance']['controlnet'] = r['controlnet']
             e['provenance'].update({'date': DATE, 'tool': 'COMFYUI'})
         else:
             e['provenance'] = {'tool': 'Pillow (%s)' % cfg['authored_source'], 'seed': 'deterministic', 'date': DATE, 'post': r['post']}
@@ -247,7 +269,8 @@ def main():
     for r in rows:
         if r['origin'] == 'generated':
             lines += ['### %s (seed %d, raw sha256 `%s`, GPU %d)' % (r['key'], r['seed'], r['raw_sha256'], r['gpu_index']), '',
-                      'Prompt: %s' % r['prompt'], '', 'Negative: %s' % r['negative_prompt'], '', 'Post: %s' % r['post'], '']
+                      'Prompt: %s' % r['prompt'].rstrip(), '', 'Negative: %s' % r['negative_prompt'].rstrip(), '',
+                      'Post: %s' % r['post'].rstrip(), '']
     lines += ['## Reproduce', '', '```'] + cfg['reproduce'] + ['python scripts/art/register_art_set.py --config %s --stage <dir> --finish' % cfg['picks'],
                                                              'node scripts/generate-act1-art-registry.mjs', '```', '']
     with open(os.path.join(REPO, cfg['doc']), 'w', encoding='utf-8', newline='\n') as fh:

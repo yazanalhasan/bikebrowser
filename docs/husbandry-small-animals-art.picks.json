@@ -10,19 +10,21 @@
   "doc": "docs/husbandry-small-animals-art.md",
   "gates": "docs/husbandry-small-animals-art.gates.json",
   "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
-  "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-  "authored_source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+  "workflow": "scripts/art/comfy_small_animals_control.py via Blender pose reference, ControlNet union paint, Krita cleanup and Aseprite finish",
+  "authored_source": "Blender 5.1.2 (Cycles CPU), Krita 5.3.5 and Aseprite 1.3.17.2",
   "replaces": "procedural animal stand-in (Act 2 husbandry)",
   "manifest_kind": {
     "sprite": "world_prop"
   },
   "post_base": "",
-  "qa_note": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review.",
-  "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+  "qa_note": "Blender pose held with ControlNet union; compact seated neck and distinct walking action. Compared beside Act 1 dog and bighorn sheep at desktop, tablet and phone sizes. Pending independent review.",
+  "seeds_surveyed": "12 idle and 8 action generations across the original and ControlNet paint passes; picked by eye for right-facing silhouette, short natural neck and distinct action.",
   "reproduce": [
-    "python scripts/art/poses_small_animals/export.py"
+    "python scripts/art/poses_small_animals/export.py",
+    "python scripts/art/comfy_small_animals_control.py --stage <stage> --key cat_idle --reference <stage>/hus_cat_idle.png --seed 72523",
+    "python scripts/art/comfy_small_animals_control.py --stage <stage> --key cat_act --reference <stage>/hus_cat_act.png --seed 72533"
   ],
-  "intro": "The paired frames for hus_cat use Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2. Each animal keeps one mesh recipe, camera scale and facing across both poses. Unchanged frames retain the sources in the per-file JSON. All assets have reference status pending curation.",
+  "intro": "The paired hus_cat frames use shortened-neck Blender pose references, ComfyUI with the Act 1 LoRAs and ControlNet union, Krita cleanup and Aseprite hard-alpha finishing. The guinea pig pair remains the finish target. All assets have reference status pending curation.",
   "items": [
     {
       "key": "hus_cat_idle",
@@ -30,9 +32,11 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 40,
-      "origin": "authored",
+      "origin": "generated",
+      "stem": "cat_idle_72523",
+      "ops": [],
       "description": "Cat staying: orange tabby sitting upright, white chest, faces right.",
-      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+      "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite."
     },
     {
       "key": "hus_cat_act",
@@ -40,9 +44,11 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 40,
-      "origin": "authored",
+      "origin": "generated",
+      "stem": "cat_act_72533",
+      "ops": [],
       "description": "Cat visiting: orange tabby walking with tail up, faces right.",
-      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+      "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite."
     },
     {
       "key": "hus_guineapig_idle",
@@ -54,7 +60,7 @@
       "stem": "guineapig_idle_9",
       "ops": [],
       "description": "Guinea pig in its pen: round brown, orange and white patched, no tail.",
-      "post": ""
+      "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)"
     },
     {
       "key": "hus_guineapig_act",
@@ -70,7 +76,7 @@
         }
       ],
       "description": "Guinea pig nibbling a green leaf.",
-      "post": ""
+      "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)"
     }
   ]
 }

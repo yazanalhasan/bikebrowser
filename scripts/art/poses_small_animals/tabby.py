@@ -3,7 +3,9 @@ def build(key,act):
     fur,cream,shade,stripe='#e98939','#fff1d7','#b55b27','#843716'
     ink='#321e1a'
     # One tabby, with the pelvis tucked for sitting or lifted in stride.
-    x,z=(12,17) if act else (6,28)
+    # Keep the seated head tucked into the shoulders.  The old z=28 placement
+    # left a visible column of neck between the chest and jaw at game scale.
+    x,z=(12,17) if act else (6,24)
     h,k=(-6,11) if act else (-5,8)
     path([(-7,1,k),(-12,2,k+1 if act else 3),(-16,1,k+5 if act else 3),(-17,1,k+10 if act else 6)],1.6,fur)
     rod((-17,1,k+10 if act else 6),(-16,1,k+11 if act else 7),1.45,stripe)

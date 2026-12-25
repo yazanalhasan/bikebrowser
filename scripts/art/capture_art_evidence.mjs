@@ -13,7 +13,10 @@ const [mode, picksPath, outArg] = process.argv.slice(2);
 const cfg = JSON.parse(fs.readFileSync(path.resolve(ROOT, picksPath), 'utf8'));
 const out = path.resolve(outArg);
 fs.mkdirSync(out, { recursive: true });
-const R = 'file:///' + path.join(ROOT, 'public').replace(/\\/g, '/');
+// Keep committed evidence pages portable across worktrees.  The page is loaded
+// from `out`, so paths relative to that directory resolve without baking in a
+// contributor's absolute checkout path.
+const R = path.relative(out, path.join(ROOT, 'public')).replace(/\\/g, '/');
 const S = (f) => `${R}/${cfg.dir.replace('public/', '')}/${f}`;
 const A1 = (p) => `${R}/assets/game/act1/${p}.png`;
 const ALT = (p) => `${R}/game/altiplano/${p}.png`;
@@ -53,7 +56,7 @@ for (const [name, w, h, touch] of vps) {
     const act = items.filter((i) => i.key.endsWith('_act')).map((i) => S(i.file));
     const a1 = [A1('animals/javelina'), A1('animals/dog_brown'), A1('animals/bighorn_sheep')];
     body = `<h3>Idle frames at game scale (x${s})</h3>${row(idle, s)}<h3>Action frames (x${s})</h3>${row(act, s)}` +
-      `<h3>3x beside Act 1 animals (javelina, dog, bighorn sheep)</h3>${row([...a1, ...items.slice(0, 2).map((i) => S(i.file))], z3)}` +
+      `<h3>${z3}x beside Act 1 animals (javelina, dog, bighorn sheep)</h3>${row([...a1, ...items.map((i) => S(i.file))], z3)}` +
       `<h3>3x all idle frames</h3>${row(idle, z3)}`;
   }
   const html = `<html><head><meta name=viewport content="width=device-width,initial-scale=1"></head><body style="margin:0;background:${bg};font:12px sans-serif;color:#2a1a14"><style>img{image-rendering:pixelated;margin:6px;align-self:flex-end}.row{display:flex;flex-wrap:wrap;align-items:flex-end;padding:4px}h3{margin:6px 8px 0;background:#fff8;display:inline-block}</style>${body}</body></html>`;
