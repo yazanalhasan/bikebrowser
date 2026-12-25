@@ -14,6 +14,7 @@ import {
   enforceReadableText, expandSmallTapTargets,
 } from '../systems/phoneReadable.js';
 import { orderFor } from '../systems/quiz/quizOrder.js';
+import { attachOverlayKeyboard } from '../utils/overlayKeyboard.js';
 
 export default class CognitiveQuestScene extends Phaser.Scene {
   constructor() {
@@ -86,6 +87,32 @@ export default class CognitiveQuestScene extends Phaser.Scene {
     this._drawFrame();
     this._drawOptions();
     this._drawFeedback();
+    this._keys = attachOverlayKeyboard(this, {
+      items: () => this._keyboardItems(),
+      close: () => this._cancel(),
+    });
+    // Came here from the keyboard-driven repair: show where the focus is.
+    if (this._keys.active) this._keys.focus(this._keyboardItems()[0]?.id);
+  }
+
+  /** What Tab can reach, in the order shown: answers, Continue, close. */
+  _keyboardItems() {
+    const answers = [...this.optionCards].map(([id, { card, bg, option }]) => ({
+      id,
+      area: { x: card.x, y: card.y, w: bg.width, h: bg.height },
+      press: () => this._selectOption(option, bg),
+    }));
+    const { close, continue: next } = this.layout;
+    return [
+      ...answers,
+      ...(this._canContinue ? [{ id: 'continue', area: next, press: () => this._complete() }] : []),
+      {
+        id: 'close',
+        area: { x: close.x, y: close.y, w: close.r * 2, h: close.r * 2 },
+        round: true,
+        press: () => this._cancel(),
+      },
+    ];
   }
 
   /** Re-centre and re-scale when the window changes size. */
@@ -206,7 +233,7 @@ export default class CognitiveQuestScene extends Phaser.Scene {
       card.on('pointerover', () => bg.setStrokeStyle(3, 0x2563eb));
       card.on('pointerout', () => bg.setStrokeStyle(3, 0xcbd5e1));
       card.on('pointerdown', () => this._selectOption(option, bg));
-      this.optionCards.set(option.id, { card, bg });
+      this.optionCards.set(option.id, { card, bg, option });
     });
   }
 
@@ -303,6 +330,7 @@ export default class CognitiveQuestScene extends Phaser.Scene {
       bg.setFillStyle(0xdcfce7).setStrokeStyle(4, 0x16a34a);
       this.feedbackText.setColor('#166534').setText(this.quest.feedback?.correct || 'Correct.');
       this.continueButton.setVisible(true);
+      if (this._keys.active) this._keys.focus('continue');
       this.registry.get('audioManager')?.playSfx?.('ui_success');
       // The card already turns green and says so. A full-screen flash
       // on top of it is the thing a child flinches at.
