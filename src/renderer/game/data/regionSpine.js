@@ -52,11 +52,20 @@ export const REGION_SPINE = deepFreeze({
       features: ['volcanoes', 'terraced_hills', 'colonial_towns', 'high_passes'],
       hazards: ['steep_climbs', 'altitude', 'loose_gravel'],
       materials: ['copper', 'silver', 'obsidian', 'wool', 'pottery_clay'],
+      // Used in crafting only: they are not mine nodes in data/regions.js.
+      craftOnly: ['wool', 'pottery_clay'],
     },
     languages: {
       primary: 'quechua',
       secondary: 'spanish',
-      phrases: { greeting_quechua: 'qu_hello', thanks_quechua: 'qu_thanks' },
+      phrases: {
+        greeting_quechua: 'qu_hello',
+        thanks_quechua: 'qu_thanks',
+        help_quechua: 'qu_help',
+        bike_quechua: 'qu_bike',
+        greeting_spanish: 'es_hello',
+        thanks_spanish: 'es_thanks',
+      },
     },
     vehicle: {
       type: 'ebike',
@@ -64,6 +73,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['suspension', 'cargo_rack', 'altitude_battery', 'spoke_reinforcement'],
       unlocks: ['turkish'],
     },
+    landmarks: [
+      { id: 'machu_picchu', name: 'Machu Picchu', role: 'final_challenge' },
+      { id: 'qhapaq_nan', name: 'Qhapaq Ñan', role: 'road_framework' },
+      { id: 'lake_titicaca', name: 'Lake Titicaca', role: 'start_legend' },
+    ],
+    // Roles only. Names wait on board #226; all three are fictional.
+    guides: [
+      { role: 'legend_guide', real: false },
+      { role: 'altitude_guide', real: false },
+      { role: 'counting_guide', real: false },
+    ],
   },
   turkish: {
     template: false,

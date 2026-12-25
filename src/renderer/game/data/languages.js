@@ -139,8 +139,8 @@ export const VOCABULARY = [
   { id: 'qu_tree', regionId: 'andes', languageCode: 'qu', script: "sach'a", transliteration: "sach'a", englishGloss: 'tree', category: 'plant', difficultyTier: 2, pronunciation: 'sah-cha', frequencyWeight: 0.7 },
   { id: 'qu_llama', regionId: 'andes', languageCode: 'qu', script: 'llama', transliteration: 'llama', englishGloss: 'llama', category: 'animal', difficultyTier: 1, pronunciation: 'yah-ma', frequencyWeight: 0.75 },
   { id: 'qu_condor', regionId: 'andes', languageCode: 'qu', script: 'kuntur', transliteration: 'kuntur', englishGloss: 'condor', category: 'animal', difficultyTier: 2, pronunciation: 'koon-toor', frequencyWeight: 0.6 },
-  { id: 'qu_hello', regionId: 'andes', languageCode: 'qu', script: 'allillanchu', transliteration: 'allillanchu', englishGloss: 'hello / how are you', category: 'greeting', difficultyTier: 1, pronunciation: 'ah-yee-yan-choo', frequencyWeight: 1.0 },
-  { id: 'qu_thanks', regionId: 'andes', languageCode: 'qu', script: 'sulpayki', transliteration: 'sulpayki', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'sul-pie-kee', frequencyWeight: 0.9 },
+  { id: 'qu_hello', regionId: 'andes', languageCode: 'qu', script: 'allillanchu', transliteration: 'allillanchu', englishGloss: 'hello / how are you', category: 'greeting', difficultyTier: 1, pronunciation: 'ah-yee-yan-choo', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'qu_thanks', regionId: 'andes', languageCode: 'qu', script: 'sulpayki', transliteration: 'sulpayki', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'sul-pie-kee', frequencyWeight: 0.9, needsNativeReview: true },
   // Starter pack additions
   { id: 'qu_forest', regionId: 'andes', languageCode: 'qu', script: 'sacha', transliteration: 'sacha', englishGloss: 'forest', category: 'environment', difficultyTier: 2, pronunciation: 'sah-cha', frequencyWeight: 0.65 },
   { id: 'qu_farm', regionId: 'andes', languageCode: 'qu', script: 'chakra', transliteration: 'chakra', englishGloss: 'farm / field', category: 'environment', difficultyTier: 2, pronunciation: 'chah-kra', frequencyWeight: 0.6 },
@@ -155,6 +155,11 @@ export const VOCABULARY = [
   { id: 'qu_see', regionId: 'andes', languageCode: 'qu', script: 'rikuy', transliteration: 'rikuy', englishGloss: 'see / look', category: 'action', difficultyTier: 1, pronunciation: 'ree-koo-ee', frequencyWeight: 0.65 },
   { id: 'qu_big', regionId: 'andes', languageCode: 'qu', script: 'hatun', transliteration: 'hatun', englishGloss: 'big', category: 'descriptor', difficultyTier: 1, pronunciation: 'ha-toon', frequencyWeight: 0.6 },
   { id: 'qu_small', regionId: 'andes', languageCode: 'qu', script: 'huchuy', transliteration: 'huchuy', englishGloss: 'small', category: 'descriptor', difficultyTier: 1, pronunciation: 'hoo-choo-ee', frequencyWeight: 0.6 },
+  // Region spine phrases (board #246, corrections per #239)
+  { id: 'qu_help', regionId: 'andes', languageCode: 'qu', script: 'yanapaway', transliteration: 'yanapaway', englishGloss: 'help me', category: 'action', difficultyTier: 1, pronunciation: 'yah-nah-pah-why', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'qu_bike', regionId: 'andes', languageCode: 'qu', script: 'bisikleta', transliteration: 'bisikleta', englishGloss: 'bicycle (a Spanish loan word)', category: 'structure', difficultyTier: 1, pronunciation: 'bee-see-kleh-tah', frequencyWeight: 0.8, needsNativeReview: true, loanFrom: 'es' },
+  { id: 'es_hello', regionId: 'andes', languageCode: 'es', script: 'hola', transliteration: 'hola', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'OH-lah', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'es_thanks', regionId: 'andes', languageCode: 'es', script: 'gracias', transliteration: 'gracias', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'GRAH-syahs', frequencyWeight: 0.8, needsNativeReview: true },
 
   // ════════════════════════════════════════════════════════════════════════════
   // SWAHILI COAST — Swahili
