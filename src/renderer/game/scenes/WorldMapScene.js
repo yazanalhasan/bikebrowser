@@ -12,7 +12,7 @@
 
 import Phaser from 'phaser';
 import { saveGame } from '../systems/saveSystem.js';
-import { WORLD_LOCATIONS, REGIONS, isLocationUnlocked, getLocationsByRegion } from '../data/worldMapData.js';
+import { WORLD_LOCATIONS, REGIONS, isLocationUnlocked, getLocationsByRegion, describeLock } from '../data/worldMapData.js';
 import { getSideQuestStatus } from '../systems/sideQuestSystem.js';
 import { setBusy } from '../systems/gameplayArbiter.js';
 import { BIOME } from '../data/regions.js';
@@ -1503,13 +1503,9 @@ export default class WorldMapScene extends Phaser.Scene {
   }
 
   _showLockHint(loc, state) {
-    const req = loc.unlockReq || {};
-    const hints = [];
-    if (req.reputation) hints.push(`Need ${req.reputation} reputation (you have ${state?.reputation || 0})`);
-    if (req.questsAny) hints.push(`Complete a quest: ${req.questsAny.join(' or ')}`);
     this.registry.set('dialogEvent', {
       speaker: NARRATOR,
-      text: `${loc.name} is locked. ${hints.join('. ') || 'Keep exploring!'}`,
+      text: describeLock(loc, state),
       choices: null, step: null,
     });
   }
