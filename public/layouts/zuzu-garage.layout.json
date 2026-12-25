@@ -166,6 +166,17 @@
       "y": 396,
       "_note": "156px below Materials Lab (y=240) so labels and Zuzu standing between the two doors never overlap."
     },
+    "bio_lab_door": {
+      "x": 746,
+      "y": 500,
+      "w": 38,
+      "h": 56
+    },
+    "interact_bio_lab": {
+      "x": 743,
+      "y": 500,
+      "_note": "Right wall, below the water bottle, above the south wall."
+    },
     "bike_mat": {
       "x": 330,
       "y": 150,

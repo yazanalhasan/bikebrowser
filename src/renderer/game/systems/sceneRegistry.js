@@ -75,12 +75,14 @@ const SCENES = {
       fromMotorboatStand: { x: 140, y: 440 },
       fromAirplaneStand: { x: 140, y: 330 },
       fromSpaceshipStand: { x: 250, y: 330 },
+      fromBioLab: { x: 680, y: 500 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
       toOverworld: { target: 'OverworldScene', spawn: 'fromGarage' },
       toMaterialLab: { target: 'MaterialLabScene', spawn: 'fromGarage' },
       toThermalRig: { target: 'ThermalRigScene', spawn: 'fromGarage' },
+      toBioLab: { target: 'BioLabScene', spawn: 'fromGarage' },
     },
     unlockReq: null,
     region: 'home',
@@ -268,6 +270,26 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromSpaceshipStand' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  BioLabScene: {
+    key: 'BioLabScene',
+    layer: 'local',
+    name: "Jamilla's Lab",
+    icon: null,
+    iconArt: ART.materials_lab_marker,
+    description: "Jamilla's biology lab — eight benches.",
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 300 },
+      fromGarage: { x: 400, y: 300 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromBioLab' },
     },
     unlockReq: null,
     region: 'home',
