@@ -21,7 +21,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 
@@ -159,18 +159,23 @@ test('the registry is generated, not hand-edited', () => {
   // The review pointed maya_talk at the idle png by hand and nothing
   // caught it. Regenerating must be a no-op: if the committed file
   // differs from what the generator produces, someone edited it.
-  // Line endings are not an edit: a checkout made before .gitattributes
-  // pinned this file to LF still holds CRLF, and the generator writes LF.
-  const lf = (text) => text.replace(/\r\n/g, '\n');
-  const before = lf(REGISTRY);
   // fileURLToPath, not pathname-with-the-slash-chopped-off. The old
   // line turned file:///C:/dev/... into "C:/dev/..." on Windows and
   // "home/..." on Linux — a relative path that does not exist, so the
   // test failed on the reviewer's box and nowhere else.
-  execFileSync('node', ['scripts/generate-act1-art-registry.mjs'],
-    { cwd: fileURLToPath(root), stdio: 'pipe' });
-  const after = lf(readText('src/game/assets/act1ArtRegistry.js'));
-  assert.equal(after, before,
+  // The generator writes LF and a Windows checkout holds CRLF, so compare
+  // the text, not the line endings, and put the checked-out bytes back.
+  const file = new URL('src/game/assets/act1ArtRegistry.js', root);
+  let after;
+  try {
+    execFileSync('node', ['scripts/generate-act1-art-registry.mjs'],
+      { cwd: fileURLToPath(root), stdio: 'pipe' });
+    after = readFileSync(file, 'utf8');
+  } finally {
+    writeFileSync(file, REGISTRY);
+  }
+  const lf = (text) => text.replace(/\r\n/g, '\n');
+  assert.equal(lf(after), lf(REGISTRY),
     'act1ArtRegistry.js differs from what the generator writes — it was '
     + 'hand-edited, or the manifest changed without regenerating');
 });
