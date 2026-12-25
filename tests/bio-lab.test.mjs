@@ -137,6 +137,25 @@ test('stage 3: more salt outside, less water in the cell', () => {
   assert.equal(reading(m, bench), 100);
 });
 
+test('each station names its own picture slot and every shape places it', () => {
+  assert.deepEqual(LAB_MODULES.map((m) => m.art), [
+    'lab_life_needs', 'lab_alpine', 'lab_folding', 'lab_cell',
+    'lab_membrane', 'lab_reef', 'lab_thin_air', 'lab_capstone_link',
+  ]);
+  for (const shape of [layout, layout.portrait, layout.landscapeCompact]) {
+    assert.ok(shape.objects.bench_art);
+    for (let i = 0; i < 8; i += 1) {
+      const art = shape.objects[`station_art_${i}`];
+      const card = shape.objects[`station_${i}`];
+      assert.ok(Math.abs(art.x - card.x) + art.w / 2 <= card.w / 2, `station_art_${i} inside its card`);
+      assert.ok(Math.abs(art.y - card.y) + art.h / 2 <= card.h / 2, `station_art_${i} inside its card`);
+    }
+  }
+  const scene = read('src/renderer/game/scenes/BioLabScene.js');
+  assert.match(scene, /hasArt\(this, key\)/);
+  assert.match(scene, /if \(lifeNeedsPictures\(scene, o, health, values\)\) return;/);
+});
+
 test('every layout shape places everything the scene asks for', () => {
   const names = Object.keys(layout.objects);
   for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) assert.ok(names.includes(`station_${i}`));

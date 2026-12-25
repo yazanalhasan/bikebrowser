@@ -14,6 +14,8 @@
  *   3. Optional: draw its apparatus in BioLabScene (APPARATUS).
  *   Slider rows come from `bench_slider_0..2` in public/layouts/bio-lab.layout.json.
  *
+ * `art` is the station's picture slot in the art registry.
+ *
  * Child is 9: short sentences.
  * Screen text for stages 0-6: docs/bio-lab/TEXT.md (branch docs/bio-lab-text).
  *
@@ -26,6 +28,7 @@ export const LAB_MODULES = [
   {
     id: 'life_needs',
     stage: 0,
+    art: 'lab_life_needs',
     region: 'Neighborhood',
     title: 'Life Needs Bench',
     unlock: { type: 'always' },
@@ -61,6 +64,7 @@ export const LAB_MODULES = [
   {
     id: 'alpine_microbes',
     stage: 1,
+    art: 'lab_alpine',
     region: 'Andes',
     title: 'Alpine Microbe Chamber',
     unlock: { type: 'quest', questId: 'andes_biology' },
@@ -91,6 +95,7 @@ export const LAB_MODULES = [
   {
     id: 'protein_folding',
     stage: 2,
+    art: 'lab_folding',
     region: 'Anatolia',
     title: 'Protein Folding Bench',
     unlock: { type: 'quest', questId: 'anatolia_biology' },
@@ -116,6 +121,7 @@ export const LAB_MODULES = [
   {
     id: 'water_retention',
     stage: 3,
+    art: 'lab_cell',
     region: 'Zagros',
     title: 'Cell Water Chamber',
     unlock: { type: 'quest', questId: 'zagros_biology' },
@@ -141,6 +147,7 @@ export const LAB_MODULES = [
   {
     id: 'membrane_transport',
     stage: 4,
+    art: 'lab_membrane',
     region: 'Arabia',
     title: 'Membrane Bench',
     unlock: { type: 'quest', questId: 'arabia_biology' },
@@ -167,6 +174,7 @@ export const LAB_MODULES = [
   {
     id: 'coral_reef',
     stage: 5,
+    art: 'lab_reef',
     region: 'Swahili Coast',
     title: 'Coral Reef Tank',
     unlock: { type: 'quest', questId: 'swahili_biology' },
@@ -191,6 +199,7 @@ export const LAB_MODULES = [
   {
     id: 'low_pressure_plant',
     stage: 6,
+    art: 'lab_thin_air',
     region: 'Yunnan',
     title: 'Thin Air Plant Chamber',
     unlock: { type: 'quest', questId: 'yunnan_biology' },
@@ -217,6 +226,7 @@ export const LAB_MODULES = [
   {
     id: 'design_extremophile',
     stage: 7,
+    art: 'lab_capstone_link',
     region: 'Space',
     title: 'Design-a-Microbe Bench',
     unlock: { type: 'quest', questId: 'spaceship_engineering', allEarlierStages: true },
