@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":410};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,12 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.hus_alpaca_act": Object.freeze({ key: "husbandry.hus_alpaca_act", path: "game/husbandry/camelids-camels/hus_alpaca_act.png", anchor: "ground", width: 64, height: 44, slot: "hus_alpaca_act" }),
+  "husbandry.hus_alpaca_idle": Object.freeze({ key: "husbandry.hus_alpaca_idle", path: "game/husbandry/camelids-camels/hus_alpaca_idle.png", anchor: "ground", width: 46, height: 64, slot: "hus_alpaca_idle" }),
+  "husbandry.hus_camel_act": Object.freeze({ key: "husbandry.hus_camel_act", path: "game/husbandry/camelids-camels/hus_camel_act.png", anchor: "ground", width: 62, height: 57, slot: "hus_camel_act" }),
+  "husbandry.hus_camel_idle": Object.freeze({ key: "husbandry.hus_camel_idle", path: "game/husbandry/camelids-camels/hus_camel_idle.png", anchor: "ground", width: 62, height: 60, slot: "hus_camel_idle" }),
+  "husbandry.hus_llama_act": Object.freeze({ key: "husbandry.hus_llama_act", path: "game/husbandry/camelids-camels/hus_llama_act.png", anchor: "ground", width: 62, height: 35, slot: "hus_llama_act" }),
+  "husbandry.hus_llama_idle": Object.freeze({ key: "husbandry.hus_llama_idle", path: "game/husbandry/camelids-camels/hus_llama_idle.png", anchor: "ground", width: 50, height: 62, slot: "hus_llama_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -631,6 +637,12 @@ export const ART = Object.freeze({
   "hud_icon_toast_critical": "act1.icons.toast_critical",
   "hud_icon_toast_info": "act1.icons.toast_info",
   "hud_icon_toast_warning": "act1.icons.toast_warning",
+  "hus_alpaca_act": "husbandry.hus_alpaca_act",
+  "hus_alpaca_idle": "husbandry.hus_alpaca_idle",
+  "hus_camel_act": "husbandry.hus_camel_act",
+  "hus_camel_idle": "husbandry.hus_camel_idle",
+  "hus_llama_act": "husbandry.hus_llama_act",
+  "hus_llama_idle": "husbandry.hus_llama_idle",
   "icon_battery_full": "ebike.icon_battery_full",
   "icon_battery_low": "ebike.icon_battery_low",
   "icon_battery_mid": "ebike.icon_battery_mid",

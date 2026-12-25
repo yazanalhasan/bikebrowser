@@ -1,0 +1,276 @@
+[
+  {
+    "key": "hus_llama_idle",
+    "file": "public/game/husbandry/camelids-camels/hus_llama_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 64,
+    "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
+    "size": [
+      50,
+      62
+    ],
+    "sha256": "c4daf95a3c8ea312208ce3ee75741ab2694f77b5cd673491ac3a6733f2472338",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Llama standing: woolly cream and brown coat, banana ears, long neck, faces right.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; Remove ground stripe and face right in camelid_poses.py.",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 9,
+    "prompt": "one single llama standing still in exact side view, calm friendly face, long neck, banana-shaped curved ears, woolly cream and brown patched coat, thin legs, split upper lip, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, deer, giraffe, saddle, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "6db76d1a72deb91183204cfb45db35f045d7a997165e356e2790b6f910d618ed",
+    "raw_file": "llama_idle_9_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.0,
+    "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_llama_act",
+    "file": "public/game/husbandry/camelids-camels/hus_llama_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 64,
+    "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
+    "size": [
+      62,
+      35
+    ],
+    "sha256": "a76ade89649baf20941da09a836b83b92294599e70b26ba68adec6c7fc240204",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Llama grazing: neck bent down, muzzle at the ground, same coat as the idle frame.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py Face right in camelid_poses.py.",
+    "source": "ComfyUI (local, img2img from our own idle render)",
+    "seed": 66,
+    "prompt": "one single llama in exact side view bending its neck steeply down eating, muzzle touching the ground, head far below the level of its back, woolly cream and brown patched coat, banana-shaped ears, thin legs, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, deer, giraffe, saddle, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "f6213965342d81eea27d20dbc9501d45867ece3080ea4a4be61d4a75465ef9e4",
+    "raw_file": "llama_act_66_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1,
+    "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+    "init_image": "llama_graze_init.png (sha256 ff4a239232fb13adac8d7b7dce92e82123458e1e32ba85273ec9387d96229189)",
+    "denoise": 0.55
+  },
+  {
+    "key": "hus_alpaca_idle",
+    "file": "public/game/husbandry/camelids-camels/hus_alpaca_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 64,
+    "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
+    "size": [
+      46,
+      64
+    ],
+    "sha256": "465beed040b023b915e1f053326fa15b30f3967a1b115a2dbed45b86e2955587",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Alpaca standing: fluffy cream fleece, topknot, short spear ears, faces right.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.5 val x1.14",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 8,
+    "prompt": "one single alpaca standing still in exact side view, calm friendly face, very fluffy thick fleece all over the body and a fluffy topknot on the head, short straight spear-shaped ears, short neck, white and fawn fleece, small body, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, llama, deer, giraffe, saddle, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "9c990de3404be692f6bfcba9ecd38ca6dc065abcbd82b235a8b8a1627da250ab",
+    "raw_file": "alpaca_idle_8_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.1,
+    "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_alpaca_act",
+    "file": "public/game/husbandry/camelids-camels/hus_alpaca_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 64,
+    "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
+    "size": [
+      64,
+      44
+    ],
+    "sha256": "5549bffd97ea261af3ef7c1d971f77e099af591358ba2081c360e5917fb445c9",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Alpaca grazing: neck bent down, muzzle at the ground, same fleece as the idle frame.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.5 val x1.14; img2img (denoise 0.5) from the picked idle render re-posed by husbandry_graze_init.py",
+    "source": "ComfyUI (local, img2img from our own idle render)",
+    "seed": 65,
+    "prompt": "one single alpaca in exact side view bending its neck steeply down eating, muzzle touching the ground, head far below the level of its back, very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, llama, deer, giraffe, saddle, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "af0e6bf88eb11b2680357887be0cd2ec132d1b67e930f53a7dffb1b877aedf4b",
+    "raw_file": "alpaca_act_65_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.2,
+    "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+    "init_image": "alpaca_graze_init.png (sha256 2c9e966a0412dec79e6f215e3a5dec19fc0916a6498aa2b7c7f2465df68d3256)",
+    "denoise": 0.5
+  },
+  {
+    "key": "hus_camel_idle",
+    "file": "public/game/husbandry/camelids-camels/hus_camel_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 64,
+    "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
+    "size": [
+      62,
+      60
+    ],
+    "sha256": "dab513ea939052c1894e8ba32ffb42d46d176ce7bd6a41c4e5de82dd82683bdb",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Dromedary camel standing: one hump, sandy coat, gear-free, faces right.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; recolour sat x0.7 val x1.04",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 9,
+    "prompt": "one single dromedary camel standing still in exact side view, calm friendly face, exactly ONE hump on the back, tan sandy coat, long curved neck, long legs, wide padded feet, small ears, no saddle no gear, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "56584fa372730fa4ece0ab7034157eac98acfcb58a73084f85779807c3a57783",
+    "raw_file": "camel_idle_9_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.2,
+    "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_camel_act",
+    "file": "public/game/husbandry/camelids-camels/hus_camel_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 64,
+    "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
+    "size": [
+      62,
+      57
+    ],
+    "sha256": "b3c3c9e4e2a49729f92419d6931f03e8f3f386e2a08d5a658c1e4a5cf5e1ef89",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Dromedary camel walking: one hump, sandy coat, mid-step, gear-free.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); mirrored to face right; recolour sat x0.7 val x1.04; Remove ground stripe in camelid_poses.py.",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 9,
+    "prompt": "one single dromedary camel walking in exact side view with one front leg lifted mid-step, exactly ONE hump on the back, tan sandy coat, long curved neck, long legs, no saddle no gear, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "3172728a4f329e2c2ddfa6f34d09a9f2394ecaf19a2aa663ca1c1948937ba0ce",
+    "raw_file": "camel_act_9_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 6.1,
+    "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  }
+]
