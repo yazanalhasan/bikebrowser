@@ -41,6 +41,21 @@ full stack) running, the test will reuse it.
 
 After the run, `npx playwright show-report` opens the HTML report.
 
+## Drawing on the GPU (`BB_E2E_GPU=1`)
+
+Headless Chromium draws the game on the CPU (SwiftShader). Set
+`BB_E2E_GPU=1` to draw on the NVIDIA GPU instead, with either config:
+
+```
+BB_E2E_GPU=1 npx playwright test
+```
+
+Windows uses ANGLE d3d11, Linux (the Spark) ANGLE Vulkan. It needs the
+full `chromium` build (`npx playwright install chromium`). Unset, or any
+other value, keeps the CPU renderer. A wrong or missing driver falls back
+to SwiftShader without an error, so check the renderer string
+(`UNMASKED_RENDERER_WEBGL`) when setting up a new machine.
+
 ## What `runtime-audit.smoke.spec.js` asserts
 
 The smoke test boots `/play` in chromium, waits for `window.__phaserGame`
