@@ -80,3 +80,11 @@ test('every shop purchase is written by the shop name, new saves and old', () =>
     assert.ok(shown.includes(`Purchased: ${name} for 10 Zuzubucks`), id);
   }
 });
+
+// The build before this fix saved the id's words, and testers played it.
+test('shop purchases already saved as id words are shown by the shop name', () => {
+  for (const { id, name } of SHOP_ITEMS) {
+    const shown = getJournalEntries({ journal: [`Purchased: ${id.replace(/_/g, ' ')} for 10 Zuzubucks`] });
+    assert.ok(shown.includes(`Purchased: ${name} for 10 Zuzubucks`), id);
+  }
+});

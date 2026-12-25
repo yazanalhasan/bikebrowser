@@ -100,10 +100,10 @@ export function getJournalEntries(state) {
     );
 
   for (const stored of raw) {
-    // Older saves wrote item ids into these two lines.
+    // Older saves wrote item ids, or the ids' words, into these two lines.
     const entry = typeof stored === 'string'
-      ? stored.replace(/^(Received|Purchased): ([a-z0-9]+(?:_[a-z0-9]+)*)(?= for |$)/,
-        (_line, verb, id) => `${verb}: ${itemName(id)}`)
+      ? stored.replace(/^(Received|Purchased): ([a-z0-9]+(?:[_ ][a-z0-9]+)*)(?= for |$)/,
+        (_line, verb, id) => `${verb}: ${itemName(id.replace(/ /g, '_'))}`)
       : stored;
     if (typeof entry === 'string') {
       if (entry.startsWith('Quest complete: ')) {
