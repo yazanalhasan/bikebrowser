@@ -1,0 +1,266 @@
+[
+  {
+    "key": "horse_light_idle",
+    "animal": "horse_light",
+    "frame": "idle",
+    "file": "public/game/husbandry/equids/horse_light_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      88,
+      77
+    ],
+    "sha256": "d36b6400b9efb8b75cfa360a1606637d4c3316a3e206a62896954fa807ed3637",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 6111,
+    "prompt": "pixel art game sprite, 16-bit SNES style, side view of one slim bay horse standing still and square with all four hooves flat on the ground, facing left, long slender legs, glossy bay brown coat, black mane and tail, bare back, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "519bfd70c451ec1a1c603a362445d58164b718dd1f4f8015b17852a799a4c8b1",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 338
+  },
+  {
+    "key": "horse_light_action",
+    "animal": "horse_light",
+    "frame": "action",
+    "file": "public/game/husbandry/equids/horse_light_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      88,
+      72
+    ],
+    "sha256": "4c481c3c67289bfbbc1b15867add3f2c533b996d0f0a7c9248c11c6413e0081a",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 9074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one light-built horse cantering fast to the left, both front legs lifted high and bent, mane and tail flying, slim body, bay brown coat, black mane and tail, no saddle, no bridle, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.72,
+    "init_image": "horse_light_idle_6111_raw.png",
+    "raw_sha256": "133658cd672d93ec99fe5a8b16ee6d9ecee9b520cd67fb91e4f4e12675f960d3",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 338
+  },
+  {
+    "key": "horse_draft_idle",
+    "animal": "horse_draft",
+    "frame": "idle",
+    "file": "public/game/husbandry/equids/horse_draft_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      89,
+      100
+    ],
+    "sha256": "b18020c57f19d325077263a1eba812e92fae2083cbeed6c9365212b5089bc4d6",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 1037,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one heavy draft horse, very broad powerful body, thick strong legs with feathered white feet, chestnut coat with a pale flaxen mane and tail, no harness, no collar, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "0352c804d396f54169bea0961febdb35d616e45956cd355dd3a12b3e29136089",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 338
+  },
+  {
+    "key": "horse_draft_action",
+    "animal": "horse_draft",
+    "frame": "action",
+    "file": "public/game/husbandry/equids/horse_draft_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      100,
+      100
+    ],
+    "sha256": "6d5fc8c04dbf39dc3129e4a47038bc80f405d6a247dcf4155339588f5401bbab",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 5074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one heavy draft horse, broad powerful body, thick legs with feathered white feet, chestnut coat, flaxen mane and tail, walking with one front leg lifted, no harness, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.72,
+    "init_image": "horse_draft_idle_1037_raw.png",
+    "raw_sha256": "8fa252e41c3fd99a582719a5be5a2e8538d68d3099b64d3b05d16361bb2f2654",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 338
+  },
+  {
+    "key": "horse_arabian_idle",
+    "animal": "horse_arabian",
+    "frame": "idle",
+    "file": "public/game/husbandry/equids/horse_arabian_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      90,
+      92
+    ],
+    "sha256": "b4bccbaae6b0cce196efa3512b042098ef60d7d2f408faf5a9f2d16313e3fdcf",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 3037,
+    "prompt": "pixel art game sprite, 16-bit SNES style, side view of one Arabian horse standing, facing left, (pure white snow coat:1.3), flowing white mane, (tail raised high like a plume:1.4), dished concave face profile, small muzzle, large dark eyes, arched neck, slender legs, dark hooves, no saddle, no bridle, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "b514d1d1c62690d264d5ad4713e0ef344fbd945bc13994457918641293a8b122",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 338
+  },
+  {
+    "key": "horse_arabian_action",
+    "animal": "horse_arabian",
+    "frame": "action",
+    "file": "public/game/husbandry/equids/horse_arabian_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      90,
+      92
+    ],
+    "sha256": "1d9ca11519b5a02dca4a60c6516cbbb3b418ee7704885879972679519491a8f8",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 5111,
+    "prompt": "pixel art game sprite, 16-bit SNES style, side view of one Arabian horse trotting to the left with one front leg lifted high, (pure white snow coat:1.3), flowing white mane, tail raised high like a plume, dished face, arched neck, dark hooves, no saddle, no bridle, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.72,
+    "init_image": "horse_arabian_idle_3037_raw.png",
+    "raw_sha256": "e1cb282e0df12c35340bb82d4c5bc67c46e185bff06425d99869e689af4b3879",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 338
+  }
+]
