@@ -63,6 +63,14 @@ test('romanized names are in Latin letters', () => {
   for (const r of records) assert.match(r.romanized, /^[\p{Script=Latin}\p{M} '’-]+$/u, r.id);
 });
 
+test('each region file publishes the same meaning, language and sources as the record', () => {
+  for (const r of records) {
+    const sources = r.sourceIds.map((id) => id.split(':')[1]).join(', ');
+    const row = `| ${r.localName} | ${r.language} | ${r.kind} | ${r.meaning ?? ''} | ${sources} | ${r.nativeCheck} |`;
+    assert.ok(DOCS[r.regionId].split('\n').includes(row), `${r.id}: ${row}`);
+  }
+});
+
 test('each region publishes an unverified list, and no name on it has a record', () => {
   for (const id of REGION_IDS) assert.match(DOCS[id], /## Unverified list\n[\s\S]*\|---\|---\|\n\| /, id);
   const names = records.flatMap((r) => [r.localName, r.romanized, ...r.alsoKnownAs.map((a) => a.name)]).map((n) => n.toLowerCase());
