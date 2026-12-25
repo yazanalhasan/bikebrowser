@@ -54,7 +54,7 @@
       54,
       64
     ],
-    "sha256": "ea430761497cb65bef00831ab1e0609986bc720c6f623ff2ac9fa26f29a7d977",
+    "sha256": "66e34ffb71341905455d1064b066abe01b2d601d1f3b85dbaf57a80f9b954437",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -82,7 +82,7 @@
     "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit).",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: leftover block under the belly removed (CPU pixel edit). Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit).",
     "card": 337
   },
   {
@@ -250,7 +250,7 @@
       76,
       67
     ],
-    "sha256": "4c4b64f1507ec891923fec602f40179d545d609804fd80efc3908d55d44fb286",
+    "sha256": "ab30b7d0b0b815585bb27df443f82321b8d4226022a658c20688b4b2c4d1f0c8",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -278,7 +278,7 @@
     "raw_sha256": "fbf7633ac071aee6f8aadcd8f89cf6129577c85d157cd96cbb6c574a56bcd830",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #455: flat forelegs textured from the idle frame's foreleg (CPU pixel edit).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
