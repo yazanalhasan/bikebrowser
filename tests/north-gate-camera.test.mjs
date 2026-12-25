@@ -2,7 +2,7 @@
 // screens so the gate is not under the HUD.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { northGateCenterY } from '../src/renderer/game/utils/localCameraFit.js';
+import { northGateCenterY, keepInViewX } from '../src/renderer/game/utils/localCameraFit.js';
 
 const PHONE = {
   holdY: 160, viewHeight: 844, worldHeight: 700, hudBottom: 254, topY: -82, gap: 16,
@@ -25,4 +25,13 @@ test('a view taller than the room holds the gate view', () => {
   const tall = { ...PHONE, viewHeight: 1400 };
   assert.equal(northGateCenterY({ ...tall, playerY: 690 }),
     northGateCenterY({ ...tall, playerY: 60 }));
+});
+
+test('the sign slides just far enough to stay whole in the view', () => {
+  const at = (centerX) => keepInViewX({
+    x: 530, width: 184, centerX, viewWidth: 390, margin: 4,
+  });
+  assert.equal(at(530), 530);
+  assert.equal(at(690), 591); // view starts at 495
+  assert.equal(at(195), 294); // view ends at 390
 });

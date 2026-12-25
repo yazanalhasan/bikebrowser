@@ -90,6 +90,21 @@ const onScene = (page, key) => page.waitForFunction((k) => window.__phaserGame
 for (const size of SIZES) {
   const at = `${size.width}x${size.height}`;
 
+  // The camera follows Zuzu sideways, far enough to scroll the gate out of
+  // view; the sign has to stay whole. (Sign only: at the far positions Zuzu's
+  // padded art frame can touch the icon rail.)
+  for (const x of [100, 690, 900]) {
+    test(`${at}: the whole sign stays on screen at the gate (x=${x})`, async ({ page }, info) => {
+      await boot(page, size, 60, x);
+      const b = await boxes(page);
+      await page.screenshot({ path: info.outputPath(`far-${at}-${x}.png`) });
+      expect(b.sign.left, 'sign left').toBeGreaterThanOrEqual(0);
+      expect(b.sign.right, 'sign right').toBeLessThanOrEqual(size.width);
+      expect(b.sign.top, 'sign under the toast').toBeGreaterThanOrEqual(TOAST_BOTTOM);
+      expect(b.hud.filter((r) => overlaps(b.sign, r)), 'HUD over sign').toEqual([]);
+    });
+  }
+
   for (const x of [380, 530, 600]) {
     test(`${at}: Zuzu and the whole sign are clear of the HUD at the gate (x=${x})`, async ({ page }, info) => {
       await boot(page, size, 60, x);
@@ -135,3 +150,27 @@ test('1280x720: walking north into the left part of the sign exits', async ({ pa
   await onScene(page, 'StreetBlockScene');
   await page.keyboard.up('ArrowUp');
 });
+
+// The HUD dodge once carried the sign down the screen with the view, until it
+// stood under the quest card in open desert, pointing "up" at nothing.
+for (const size of [...SIZES, { width: 844, height: 390 }]) {
+  const at = `${size.width}x${size.height}`;
+  test(`${at}: the sign stays by the gate when Zuzu walks south`, async ({ page }, info) => {
+    await boot(page, size);
+    const where = () => page.evaluate(() => {
+      const scene = window.__phaserGame.scene.getScene('DesertEdgeScene');
+      return { y: scene._streetSign.y, zuzu: scene.player.sprite.y };
+    });
+    const home = await where();
+    const seen = [];
+    await page.keyboard.down('ArrowDown');
+    for (let i = 0; i < 12; i += 1) {
+      await page.waitForTimeout(250);
+      seen.push(await where());
+    }
+    await page.keyboard.up('ArrowDown');
+    await page.screenshot({ path: info.outputPath(`south-${at}.png`) });
+    expect(seen.at(-1).zuzu, 'Zuzu walked south').toBeGreaterThan(home.zuzu + 200);
+    expect([...new Set(seen.map((s) => s.y))], 'sign world y').toEqual([home.y]);
+  });
+}

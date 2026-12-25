@@ -968,11 +968,14 @@ export default class BatteryPackScene extends Phaser.Scene {
     g.fillStyle(C.lcd, 1);
     g.fillRect(x + L.frame, y + L.frame, w - 2 * L.frame, h - 2 * L.frame);
     this._add(g);
-    this._text(x + L.labelX, y + L.labelY, label, { fontSize: this._portrait ? '12px' : '10px', color: C.dimText });
+    const head = this._text(x + L.labelX, y + L.labelY, label, { fontSize: this._portrait ? '12px' : '10px', color: C.dimText });
     const color = { ok: C.lcdText, off: C.lcdOff, bad: C.badText, warn: C.warnText }[tone];
     const size = valueSize || (this._portrait ? 19 : 17);
     const vy = y + h - (sub ? L.valueBottomWithSub : L.valueBottom);
-    this._text(x + w - L.valueRight, vy, value, { fontSize: `${size}px`, fontStyle: 'bold', color, fontFamily: 'monospace', wordWrap: { width: w - L.valuePad }, align: 'right' }).setOrigin(1, 1);
+    const shown = this._text(x + w - L.valueRight, vy, value, { fontSize: `${size}px`, fontStyle: 'bold', color, fontFamily: 'monospace', wordWrap: { width: w - L.valuePad }, align: 'right' }).setOrigin(1, 1);
+    // Fonts differ by device, and the value is anchored at the bottom: shrink it so it never climbs into the heading.
+    const room = shown.getBounds().bottom - (y + L.labelY + head.height);
+    for (let px = size - 1; shown.height > room && px >= 8; px -= 1) shown.setFontSize(px);
     if (sub) this._fit(x + L.subX, y + h - L.subBottom, w - L.subPad, L.subH, sub, { fontSize: this._portrait ? '12px' : '10px', color: tone === 'off' ? C.lcdOff : '#a9c993' });
   }
 

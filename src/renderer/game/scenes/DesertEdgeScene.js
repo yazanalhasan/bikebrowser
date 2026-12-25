@@ -34,7 +34,7 @@ import {
   preloadEcologyAssets,
   ECOLOGY_ASSET_KEYS,
 } from '../systems/ecology/ecologyAssetManifest.js';
-import { northGateCenterY } from '../utils/localCameraFit.js';
+import { northGateCenterY, keepInViewX } from '../utils/localCameraFit.js';
 import { WORLD_SIGN_ART_DEPTH } from '../systems/labelLayout.js';
 import { mountLayoutFlora, mountLayoutFauna } from '../systems/foragingScenery.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
@@ -131,11 +131,12 @@ export default class DesertEdgeScene extends LocalSceneBase {
         targetSpawn: 'fromDesertEdge',
         label: null,
       });
-      // A child taps the sign that names the way home.
-      const exit = this._exits[this._exits.length - 1];
-      this._streetSign.setInteractive({ useHandCursor: true })
-        .on('pointerdown', () => exit.onInteract());
     }
+    // A child taps the sign that names the way home. One handler: both zones
+    // above lead to the same place.
+    const exit = this._exits[this._exits.length - 1];
+    this._streetSign.setInteractive({ useHandCursor: true })
+      .on('pointerdown', () => exit.onInteract());
 
     // === WORLD BOUNDS ===
     for (const key of ['wall_south', 'wall_west', 'wall_east', 'wall_north_west', 'wall_north_east']) {
@@ -156,6 +157,8 @@ export default class DesertEdgeScene extends LocalSceneBase {
     const sign = this.add.container(x, y)
       .setDepth(WORLD_SIGN_ART_DEPTH).setSize(184, 40);
     sign.setData('hudDodgeGroup', true);
+    // It marks the gate: slide along it, never follow the view up or down.
+    sign.setData('hudDodgeAxis', 'x');
 
     const gfx = this.add.graphics();
     gfx.fillStyle(0x8a5a2b, 1);
@@ -193,10 +196,18 @@ export default class DesertEdgeScene extends LocalSceneBase {
     const fit = this._cameraFit;
     if (!cam || !fit || !this.layout) return;
     const o = fit.portrait ? this.layout.street_sign_portrait : this.layout.street_sign;
-    // Only on a change of orientation: the HUD dodge owns x frame to frame.
-    if (this._streetSign && this._signLayout !== o) {
-      this._signLayout = o;
-      this._streetSign.setPosition(o.x, o.y);
+    // The view follows Zuzu sideways, so slide the sign along to stay whole.
+    // Its height never changes: it still marks the north edge. Set before the
+    // HUD dodge runs, which takes this as the sign's home.
+    if (this._streetSign) {
+      const x = keepInViewX({
+        x: o.x,
+        width: this._streetSign.width,
+        centerX: cam.midPoint.x,
+        viewWidth: fit.viewWidth,
+        margin: this.layout.north_gate_view.side,
+      });
+      this._streetSign.setPosition(x, o.y);
       this._streetSign.setData('hudHomeX', null).setData('hudHomeY', null);
     }
     // Upright, the title pill already names the scene, and this copy of it

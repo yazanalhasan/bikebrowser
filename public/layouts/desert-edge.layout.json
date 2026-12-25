@@ -44,7 +44,8 @@
     "north_gate_view": {
       "y": 160,
       "gap": 16,
-      "_note": "Upright screens: while Zuzu is north of y the camera holds with the sign `gap` px below the HUD cards. y is south of both spawns."
+      "side": 4,
+      "_note": "Upright screens: while Zuzu is north of y the camera holds with the sign `gap` px below the HUD cards. y is south of both spawns. The sign slides sideways to stay `side` px inside the view."
     },
     "scene_label": {
       "x": 640,

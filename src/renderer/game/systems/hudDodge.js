@@ -14,7 +14,9 @@
  *
  * Horizontal only: a name tag that jumps up and down as its character
  * walks reads as a glitch, while sliding sideways reads as the label
- * getting out of the way.
+ * getting out of the way. A label with no room sideways may still move up
+ * or down, unless its owner says it marks a place in the world:
+ * `hudDodgeAxis` of 'x' keeps it at its own height.
  *
  * No scene imports; takes the scene it is given.
  */
@@ -119,6 +121,8 @@ function nudge(text, cam, ox, rects) {
     place(text, 'x', 'hudLastX', home + (x - left) / cam.zoom);
     return;
   }
+
+  if (text.getData('hudDodgeAxis') === 'x') return;
 
   // No room sideways. That happens against the two full-width strips —
   // the scene heading across the top, and the d-pad and action button
