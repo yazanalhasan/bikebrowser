@@ -9,6 +9,7 @@ import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../u
 import {
   enforceReadableText, expandSmallTapTargets,
 } from '../systems/phoneReadable.js';
+import { attachOverlayKeyboard } from '../utils/overlayKeyboard.js';
 
 export default class ExplainerScene extends Phaser.Scene {
   constructor() {
@@ -88,6 +89,10 @@ export default class ExplainerScene extends Phaser.Scene {
     this._createElementZones();
     this._createPatch();
     this._createStepUi();
+    this._keys = attachOverlayKeyboard(this, {
+      items: () => this._keyboardItems(),
+      close: () => this._cancel(),
+    });
     this._renderStep();
   }
 
@@ -377,6 +382,56 @@ export default class ExplainerScene extends Phaser.Scene {
       pip.setFillStyle(i < this._stepIndex ? 0x22c55e : i === this._stepIndex ? 0x2563eb : 0xcbd5e1);
       pip.setStrokeStyle(2, i === this._stepIndex ? 0x1d4ed8 : 0xffffff);
     });
+    // The patch is the only thing to do on its step, so the ring goes there.
+    if (step.action && this._keys.active) {
+      this._keys.focus('patch');
+      this.feedbackText.setColor('#475569').setText('Press Enter to pick up the patch.');
+    }
+  }
+
+  /** What Tab can reach: the parts of the wheel, the patch, and close. */
+  _keyboardItems() {
+    const parts = this.explainer.elements.map((element) => ({
+      id: element.id,
+      area: this.layout[element.layoutKey],
+      round: true,
+      press: () => this._handleElementClick(element),
+      focus: () => this._showElement(element),
+      blur: () => this._hideElement(element),
+    }));
+    const { close, patch, hole } = this.layout;
+    const home = { x: patch.x, y: patch.y };
+    const patchItem = {
+      id: 'patch',
+      area: () => ({ x: this.patch.x, y: this.patch.y, w: patch.w, h: patch.h }),
+      carry: {
+        pickUp: () => {
+          if (!this._currentStep()?.action || this._advancing) return;
+          this.feedbackText.setColor('#475569').setText('Arrows move the patch. Enter drops it.');
+        },
+        move: (dx, dy) => {
+          if (!this._currentStep()?.action || this._advancing) return;
+          // Well under the drop tolerance, so the hole cannot be stepped over;
+          // held to the card, so a held key cannot lose the patch off screen.
+          const card = this.layout.panel;
+          const stride = hole.r * 3;
+          this.patch.x = Phaser.Math.Clamp(this.patch.x + dx * stride, card.x - (card.w - patch.w) / 2, card.x + (card.w - patch.w) / 2);
+          this.patch.y = Phaser.Math.Clamp(this.patch.y + dy * stride, card.y - (card.h - patch.h) / 2, card.y + (card.h - patch.h) / 2);
+        },
+        drop: () => this._handlePatchDrop(),
+        putBack: () => this.patch.setPosition(home.x, home.y),
+      },
+    };
+    return [
+      ...parts,
+      ...(this._currentStep()?.action ? [patchItem] : []),
+      {
+        id: 'close',
+        area: { x: close.x, y: close.y, w: close.r * 2, h: close.r * 2 },
+        round: true,
+        press: () => this._cancel(),
+      },
+    ];
   }
 
   _currentStep() {

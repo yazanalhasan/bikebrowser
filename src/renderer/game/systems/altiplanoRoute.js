@@ -125,13 +125,14 @@ export function legSpeedKmh(design, legIndex, assistId) {
  * @param {object} design  e-bike design ids (state.ebike.design)
  * @param {string[]} plan  assist id per leg
  * @param {boolean} hasSleeve  the pack is wearing the felted sleeve
+ * @param {number} [extraKg]  load on the rack (the Andes repair replays the route with it)
  */
-export function rideAltiplano(design, plan, hasSleeve = false) {
+export function rideAltiplano(design, plan, hasSleeve = false, extraKg = 0) {
   const normalized = normalizeDesign(design || DEFAULT_DESIGN);
   const r = resolveDesign(normalized);
   const spec = specSheet(normalized);
   const assistPlan = normalizeAltiplanoPlan(plan);
-  const massKg = RIDER_KG + spec.bikeKg;
+  const massKg = RIDER_KG + spec.bikeKg + extraKg;
   const usableNominalWh = spec.wh * ROUTE_LIMITS.usableFraction;
 
   const legs = [];

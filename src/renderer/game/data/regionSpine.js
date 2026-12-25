@@ -1,0 +1,244 @@
+/**
+ * Region spine: the order of the six world regions, the ids other documents
+ * use for them, and the per-region geography / language / vehicle data.
+ *
+ * The region rows themselves stay in data/regions.js (which re-exports these
+ * helpers). The code's ids are canonical; the spec ids and the languages.js
+ * ids are aliases (owner ruling, board #368 item 4).
+ *
+ * Phrases are ids of rows in data/languages.js, never copies of the text.
+ * Source: WORLD-EXPANSION-SPEC-20261225 cards 1 to 7.
+ *
+ * Pure data, no Phaser, no imports.
+ */
+
+/** Spine order. Arizona (home) comes before it and is not part of it. */
+export const REGION_ORDER = Object.freeze(['andes', 'turkish', 'persian', 'arabian', 'swahili', 'chinese']);
+
+/** What follows the last region. The capstone leads to the space program (#283). */
+export const CAPSTONE = 'capstone';
+export const SPACE_PROGRAM = 'space_program';
+
+export const REGION_ALIASES = Object.freeze({
+  // spec ids
+  mexico_andes: 'andes',
+  anatolian_plateau: 'turkish',
+  zagros_iranian: 'persian',
+  east_africa_swahili: 'swahili',
+  yunnan_xishuangbanna: 'chinese',
+  // data/languages.js ids
+  levant: 'arabian',
+  anatolia: 'turkish',
+  zagros: 'persian',
+  swahili_coast: 'swahili',
+  yunnan: 'chinese',
+});
+
+/** Canonical id for any known alias; other ids come back unchanged. */
+export function resolveRegionId(id) {
+  return Object.hasOwn(REGION_ALIASES, id) ? REGION_ALIASES[id] : id;
+}
+
+function deepFreeze(value) {
+  if (value && typeof value === 'object') Object.values(value).forEach(deepFreeze);
+  return Object.freeze(value);
+}
+
+export const REGION_SPINE = deepFreeze({
+  andes: {
+    template: true,
+    geography: {
+      biome: 'mountain',
+      features: ['volcanoes', 'terraced_hills', 'colonial_towns', 'high_passes'],
+      hazards: ['steep_climbs', 'altitude', 'loose_gravel'],
+      materials: ['copper', 'silver', 'obsidian', 'wool', 'pottery_clay'],
+      // Used in crafting only: they are not mine nodes in data/regions.js.
+      craftOnly: ['wool', 'pottery_clay'],
+    },
+    languages: {
+      primary: 'quechua',
+      secondary: 'spanish',
+      phrases: {
+        greeting_quechua: 'qu_hello',
+        thanks_quechua: 'qu_thanks',
+        help_quechua: 'qu_help',
+        bike_quechua: 'qu_bike',
+        greeting_spanish: 'es_hello',
+        thanks_spanish: 'es_thanks',
+      },
+    },
+    vehicle: {
+      type: 'ebike',
+      base: 'mountain_ebike',
+      upgrades: ['suspension', 'cargo_rack', 'altitude_battery', 'spoke_reinforcement'],
+      unlocks: ['turkish'],
+    },
+    // Every fact below was read on the page in `source` (2026-12-25). Local
+    // names come first or beside the common one (owner ruling #394).
+    landmarks: [
+      {
+        id: 'machu_picchu', name: 'Machu Picchu', role: 'final_challenge', localName: 'Machu Pikchu',
+        about: 'Its Quechua name is Machu Pikchu, often translated "old mountain" or "old peak". It is an Inca citadel built around 1450, on a mountain ridge 2,430 metres up.',
+        source: 'https://en.wikipedia.org/wiki/Machu_Picchu',
+      },
+      {
+        id: 'qhapaq_nan', name: 'Qhapaq Ñan', role: 'road_framework', localName: 'Qhapaq Ñan',
+        about: 'Qhapaq Ñan means "royal road". The great Inca road runs through six countries: Colombia, Ecuador, Peru, Bolivia, Chile and Argentina. It has been a World Heritage Site since 2014.',
+        source: 'https://en.wikipedia.org/wiki/Qhapaq_%C3%91an',
+      },
+      {
+        id: 'lake_titicaca', name: 'Lake Titicaca', role: 'start_legend', localName: 'Titiqaqa',
+        about: 'In Quechua and Aymara it is Titiqaqa. It is a large lake in the Andes on the border of Bolivia and Peru, 3,812 metres above the sea.',
+        source: 'https://en.wikipedia.org/wiki/Lake_Titicaca',
+      },
+    ],
+    // Roles only. Names wait on board #226; all three are fictional.
+    guides: [
+      { role: 'legend_guide', real: false },
+      { role: 'altitude_guide', real: false },
+      { role: 'counting_guide', real: false },
+    ],
+  },
+  turkish: {
+    template: false,
+    geography: {
+      biome: 'steppe',
+      features: ['canyons', 'salt_flats', 'ancient_ruins', 'bridge_roads', 'fairy_chimneys'],
+      hazards: ['headwind', 'long_distances', 'dust_storms'],
+      materials: ['iron', 'limestone', 'tuff', 'carpet_fiber'],
+    },
+    languages: {
+      primary: 'turkish',
+      phrases: { greeting_turkish: 'tr_hello', thanks_turkish: 'tr_thanks' },
+    },
+    vehicle: {
+      type: 'motorcycle',
+      base: 'trail_motorcycle',
+      upgrades: ['fuel_tank', 'knobby_tires', 'windshield', 'tool_roll'],
+      unlocks: ['persian'],
+    },
+  },
+  persian: {
+    template: false,
+    geography: {
+      biome: 'mountain_desert',
+      features: ['salt_lakes', 'oasis_towns', 'stone_villages', 'mountain_passes', 'salt_domes'],
+      hazards: ['extreme_heat', 'rough_terrain', 'water_scarcity'],
+      materials: ['turquoise', 'copper', 'pistachio_wood', 'saffron', 'clay', 'salt'],
+    },
+    languages: {
+      primary: 'kurdish',
+      secondary: 'persian',
+      phrases: { greeting_kurdish: 'ku_hello', thanks_kurdish: 'ku_thanks' },
+    },
+    vehicle: {
+      type: 'car',
+      base: 'desert_car',
+      upgrades: ['cooling_system', 'sand_tires', 'water_tank', 'roof_rack'],
+      unlocks: ['arabian'],
+    },
+  },
+  arabian: {
+    template: false,
+    geography: {
+      biome: 'desert_coast',
+      features: ['dunes', 'pearl_coast', 'oasis', 'trading_ports', 'old_forts'],
+      hazards: ['sandstorms', 'tides', 'heat', 'deep_water_channels'],
+      materials: ['pearls', 'salt', 'frankincense', 'copper', 'dates'],
+    },
+    languages: {
+      // data/languages.js teaches Modern Standard Arabic (owner, 2026-11-26).
+      primary: 'arabic',
+      phrases: { greeting_arabic: 'ar_hello', thanks_arabic: 'ar_thanks' },
+    },
+    vehicle: {
+      type: 'boat',
+      base: 'coastal_dhow',
+      upgrades: ['sail_rigging', 'hull_reinforcement', 'navigation_light', 'cargo_hold'],
+      unlocks: ['swahili'],
+    },
+  },
+  swahili: {
+    template: false,
+    geography: {
+      biome: 'savanna_coast',
+      features: ['grasslands', 'acacia_trees', 'coral_reefs', 'dhow_ports', 'baobabs', 'mangroves'],
+      hazards: ['wildlife', 'monsoon_winds', 'reefs', 'long_distances'],
+      materials: ['coral', 'mangrove_wood', 'cotton', 'spices'],
+    },
+    languages: {
+      primary: 'swahili',
+      // No greeting yet: board #239 replaces "jambo" with hujambo / sijambo,
+      // and those rows arrive with this region's data card.
+      phrases: { thanks_swahili: 'sw_thanks' },
+    },
+    vehicle: {
+      type: 'boat',
+      base: 'reef_boat',
+      upgrades: ['lateen_sail', 'hull_caulking', 'reef_keel', 'spice_cargo'],
+      unlocks: ['chinese'],
+    },
+  },
+  chinese: {
+    template: false,
+    geography: {
+      biome: 'rainforest_highland',
+      features: ['terraced_rice_fields', 'rainforest', 'tea_mountains', 'river_gorges', 'dai_villages'],
+      hazards: ['monsoon_rain', 'mudslides', 'dense_jungle', 'high_humidity'],
+      // Jade left out on purpose (board #239).
+      materials: ['puer_tea', 'bamboo', 'tin', 'rubber'],
+    },
+    languages: {
+      primary: 'mandarin',
+      phrases: { greeting_mandarin: 'zh_hello', thanks_mandarin: 'zh_thanks' },
+    },
+    vehicle: {
+      type: 'plane',
+      base: 'highland_plane',
+      upgrades: ['monsoon_radar', 'bamboo_frame_repair', 'cargo_bay', 'short_runway_gear'],
+      unlocks: [SPACE_PROGRAM],
+    },
+  },
+});
+
+const isText = (v) => typeof v === 'string' && v.length > 0;
+const isTextList = (v) => Array.isArray(v) && v.length > 0 && v.every(isText);
+
+/** Field paths missing or malformed in a region's spine data; [] when complete. */
+export function validateRegion(region) {
+  const g = region?.geography;
+  const l = region?.languages;
+  const v = region?.vehicle;
+  const checks = {
+    'geography.biome': isText(g?.biome),
+    'geography.features': isTextList(g?.features),
+    'geography.hazards': isTextList(g?.hazards),
+    'geography.materials': isTextList(g?.materials),
+    'languages.primary': isText(l?.primary),
+    'languages.phrases': isTextList(Object.values(l?.phrases || {})),
+    'vehicle.type': isText(v?.type),
+    'vehicle.base': isText(v?.base),
+    'vehicle.upgrades': isTextList(v?.upgrades),
+    'vehicle.unlocks': isTextList(v?.unlocks),
+  };
+  return Object.keys(checks).filter((path) => !checks[path]);
+}
+
+/** Lookups over the region rows of data/regions.js, by id or alias. */
+export function createRegionLookup(regionMap) {
+  /** The region row plus its spine data, or null for an unknown id. */
+  function getRegion(id) {
+    const key = resolveRegionId(id);
+    if (!Object.hasOwn(regionMap, key)) return null;
+    return { ...regionMap[key], ...REGION_SPINE[key] };
+  }
+
+  /** Id of the region after `id`, CAPSTONE after the last, null off the spine. */
+  function getNextRegion(id) {
+    const at = REGION_ORDER.indexOf(resolveRegionId(id));
+    if (at < 0) return null;
+    return REGION_ORDER[at + 1] ?? CAPSTONE;
+  }
+
+  return { getRegion, getNextRegion };
+}

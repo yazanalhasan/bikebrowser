@@ -177,4 +177,97 @@ test.describe('flat tire repair flow', () => {
     );
     expect(relevantErrors).toEqual([]);
   });
+
+  // Card #277: a keyboard-only child stopped at the puncture. Tab walked the HUD behind the card and no key
+  // could pick a part of the wheel. Nothing below touches a scene method to answer: real key presses only.
+  test('leak, tube, patch and clue can be finished by keyboard alone', async ({ page }) => {
+    const runtimeErrors = [];
+    page.on('pageerror', (err) => runtimeErrors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') runtimeErrors.push(msg.text());
+    });
+
+    const state = baseState();
+    state.activeQuest = { id: 'flat_tire_repair', stepIndex: 1 };
+    await page.addInitScript((saveState) => {
+      localStorage.setItem('bikebrowser_game_save', JSON.stringify(saveState));
+    }, state);
+    await waitForGameBoot(page);
+    await page.evaluate(() => window.__phaserGame.scene.start('StreetBlockScene'));
+    await page.waitForFunction(() => window.__phaserGame?.scene?.getScene('StreetBlockScene')?.scene?.isActive());
+    await page.evaluate(() => window.__phaserGame.scene.getScene('StreetBlockScene')._handleRamirezBikeInteract());
+
+    const overlayReady = (key) => page.waitForFunction((k) => {
+      const scene = window.__phaserGame.scene.getScene(k);
+      return scene.scene.isActive() && scene._keys;
+    }, key);
+    const scene = (fn) => page.evaluate(fn);
+    const domFocus = () => page.evaluate(() => document.activeElement?.tagName);
+    const stepIs = (n) => expect.poll(() => scene(() => {
+      const s = window.__phaserGame.scene.getScene('ExplainerScene');
+      return s._advancing ? -1 : s._stepIndex;
+    })).toBe(n);
+
+    await overlayReady('ExplainerScene');
+
+    // Tab goes round the exercise and never leaves it for the HUD.
+    for (let i = 0; i < 6; i += 1) {
+      await page.keyboard.press('Tab');
+      expect(await domFocus()).toBe('BODY');
+    }
+
+    // Tab to a part by the label it shows, then press it.
+    const tabToLabel = async (id) => {
+      for (let i = 0; i < 6; i += 1) {
+        await page.keyboard.press('Tab');
+        const shown = await page.evaluate(
+          (wanted) => window.__phaserGame.scene.getScene('ExplainerScene')._elementLabels.has(wanted), id,
+        );
+        if (shown) return;
+      }
+      throw new Error(`Tab never reached ${id}`);
+    };
+
+    await tabToLabel('hole');
+    await page.keyboard.press('Enter');
+    await stepIs(1);
+    await tabToLabel('tube');
+    await page.keyboard.press(' ');
+    await stepIs(2);
+
+    // The patch takes the focus on its own step: pick it up, walk it to the hole, drop it.
+    await page.keyboard.press('Enter');
+    const moves = await scene(() => {
+      const s = window.__phaserGame.scene.getScene('ExplainerScene');
+      const stride = s.layout.hole.r * 3;
+      return {
+        x: Math.round((s.layout.hole.x - s.patch.x) / stride),
+        y: Math.round((s.layout.hole.y - s.patch.y) / stride),
+      };
+    });
+    for (let i = 0; i < Math.abs(moves.x); i += 1) await page.keyboard.press(moves.x > 0 ? 'ArrowRight' : 'ArrowLeft');
+    for (let i = 0; i < Math.abs(moves.y); i += 1) await page.keyboard.press(moves.y > 0 ? 'ArrowDown' : 'ArrowUp');
+    await page.keyboard.press('Enter');
+
+    // The clue: Tab along the answers until the right one turns the card to Continue.
+    await overlayReady('CognitiveQuestScene');
+    const solved = () => scene(() => window.__phaserGame.scene.getScene('CognitiveQuestScene')._canContinue);
+    for (let i = 0; i < 4 && !(await solved()); i += 1) {
+      await page.keyboard.press('Enter');
+      if (!(await solved())) await page.keyboard.press('Tab');
+      expect(await domFocus()).toBe('BODY');
+    }
+    expect(await solved()).toBe(true);
+    await page.keyboard.press('Enter'); // Continue holds the focus
+    await page.waitForFunction(() => !window.__phaserGame.scene.getScene('CognitiveQuestScene').scene.isActive());
+
+    const after = await scene(() => ({
+      step: window.__phaserGame.registry.get('gameState').activeQuest?.stepIndex,
+      solved: window.__phaserGame.registry.get('gameState').solvedCognitiveQuests,
+    }));
+    expect(after.step).toBe(3); // past the explainer: on to the tire lever
+    expect(after.solved).toContain('flat_tire_reasoning');
+
+    expect(runtimeErrors.filter((m) => !m.includes('UX audit service error'))).toEqual([]);
+  });
 });

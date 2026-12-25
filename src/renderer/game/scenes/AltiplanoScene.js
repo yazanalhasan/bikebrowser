@@ -24,6 +24,7 @@ import { addSceneTitle } from '../ui/sceneTitle.js';
 import { openStation, applyAction, actionForChoice } from '../systems/altiplanoFlow.js';
 import { isSituationDone, pondsOpen, getAltiplanoState } from '../systems/altiplanoQuest.js';
 import { ITEM_IDS } from '../data/altiplano.js';
+import { zoneLabel, guideLabel, arrivalDialog } from '../systems/andesFlow.js';
 
 const SCENE_KEY = 'AltiplanoScene';
 
@@ -39,7 +40,7 @@ export default class AltiplanoScene extends BaseSubScene {
 
   getSceneKey() { return SCENE_KEY; }
   getLocationId() { return 'andes_altiplano'; }
-  getWorldSize() { return { width: 1100, height: 800 }; }
+  getWorldSize() { return { width: 1100, height: 1080 }; }
 
   preload() {
     super.preload?.();
@@ -128,7 +129,14 @@ export default class AltiplanoScene extends BaseSubScene {
     this._station('silver', S.silver);
     this._station('quinoa', S.quinoa);
 
+    // ── Landmark zones along the old road ───────────────────────────────
+    this._drawRoad(L.road);
+    for (const [id, cfg] of Object.entries(L.zones)) this._station(id, { ...cfg, label: zoneLabel(id) });
+
+    for (const [id, cfg] of Object.entries(L.guides)) this._station(id, { ...cfg, label: guideLabel(id) });
+
     this._refreshWorld();
+    this._tellFirstStory();
     addSceneTitle(this, 'Altiplano Cooperative', { color: '#f5e6c8', stroke: '#3d2b1f' });
   }
 
@@ -143,6 +151,25 @@ export default class AltiplanoScene extends BaseSubScene {
     const shade = this.add.ellipse(x, y - 2, w, h, 0x2a1a14, 0.2);
     shade.setDepth(DEPTHS.shadows);
     return shade;
+  }
+
+  /** The first visit opens with the region's legend; it is remembered in the save. */
+  _tellFirstStory() {
+    const first = this._state() && arrivalDialog(this._state());
+    if (!first) return;
+    this.registry.set('gameState', first.state);
+    saveGame(first.state);
+    this.registry.set('dialogEvent', first.dialog);
+  }
+
+  /** Flat paving stones along the road rect, drawn under every prop and character. */
+  _drawRoad(o) {
+    const g = this.add.graphics().setDepth(DEPTHS.groundDecor);
+    const step = o.h + 8;
+    for (let x = o.x - o.w / 2; x < o.x + o.w / 2; x += step) {
+      g.fillStyle(0x3d2b1f, 0.55).fillRoundedRect(x, o.y - o.h / 2, o.h + 4, o.h, 5);
+      g.fillStyle(0xb9a58a, 1).fillRoundedRect(x + 2, o.y - o.h / 2 + 1, o.h, o.h - 4, 4);
+    }
   }
 
   /**
