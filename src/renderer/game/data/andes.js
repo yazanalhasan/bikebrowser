@@ -59,3 +59,21 @@ export const QUECHUA_NUMBERS = Object.freeze([
 
 /** The order the trays come in: every number once, easy ones early. */
 export const COUNTING_ROUNDS = Object.freeze([2, 1, 3, 5, 4, 7, 6, 10, 8, 9]);
+
+/**
+ * The rack repair (#261). The region pack uses grass rope; the region data's
+ * materials are copper and wool, so this uses wool cord. Strengths and the
+ * crate are GAME VALUES, not measurements.
+ */
+export const REPAIR = Object.freeze({
+  crateKg: 8,
+  ropeKg: 0.2,
+  margin: 2,
+  strandN: 18,
+  twistGain: 1.4,
+  strands: Object.freeze([1, 2, 4, 8]),
+  lays: Object.freeze([
+    Object.freeze({ id: 'side', label: 'side by side' }),
+    Object.freeze({ id: 'twisted', label: 'twisted together' }),
+  ]),
+});

@@ -15,8 +15,11 @@ import { getPhrase } from './languageSystem.js';
 import {
   getAndesState, withAndes, answerAltitude, altitudeAnswered, isAndesQuestDone,
   countingTarget, countingSigns, answerCounting,
+  testRope, tieRack, ropeStrength, ropeNeed, ropeVariablesTested,
 } from './andesQuests.js';
-import { ALTITUDE_QUESTIONS, RANGE_CARD, QUECHUA_NUMBERS, COUNTING_ROUNDS } from '../data/andes.js';
+import { ALTITUDE_QUESTIONS, RANGE_CARD, QUECHUA_NUMBERS, COUNTING_ROUNDS, REPAIR } from '../data/andes.js';
+import { rideAltiplano } from './altiplanoRoute.js';
+import { verifiedRoute } from './altiplanoQuest.js';
 import { STORY_BEATS } from '../data/andesNpcs.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
@@ -37,6 +40,41 @@ export function isZoneOpen(state, id) {
   return getRegionRecord(state, 'andes').quests.length >= REGION_QUESTS_TO_ADVANCE;
 }
 
+const layLabel = (id) => REPAIR.lays.find((l) => l.id === id)?.label || id;
+
+/** The recorded ride replayed with the crate and cord on the rack. */
+function loadedRideLine(state) {
+  const ride = verifiedRoute(state);
+  if (!ride) return 'A heavier load costs range. Ride the route at the route board to see how much this bike has to spare.';
+  const loaded = rideAltiplano(ride.design, ride.plan, ride.hasSleeve, REPAIR.crateKg + REPAIR.ropeKg);
+  const pct = (x) => `${Math.round(Math.max(0, x) * 100)}%`;
+  return `Your recorded ride ended with ${pct(ride.reserve)} of the pack left. With ${REPAIR.crateKg} kg on the rack it would end with ${pct(loaded.reserve)}.`;
+}
+
+function repairDialog(state, rope = { strands: 2, lay: 'side' }, note = '') {
+  const speaker = 'Cracked cargo rack';
+  if (isAndesQuestDone(state, 'andes_repair')) {
+    return andesDialog(speaker, `${note}The rack is tied and the crate sits still. ${loadedRideLine(state)}${beatText('andes_repair')}`, null, CLOSE);
+  }
+  const { tests } = getAndesState(state).repair;
+  const tested = ropeVariablesTested(state);
+  const list = tests.map((t) => `  ${t.strands} strand${t.strands > 1 ? 's' : ''}, ${layLabel(t.lay)}: holds ${ropeStrength(t.strands, t.lay)} N`).join('\n') || '  none yet';
+  const intro = `The rack bolt snapped on the rough road and the crate slides. There is no spare bolt, but there is wool.\nThe crate and a safety margin need a cord that holds ${ropeNeed()} N (game numbers).`;
+  const todo = tested.strands && tested.lay ? 'You changed each thing on its own. Pick a cord that is strong enough and tie the rack.'
+    : 'Change ONE thing at a time: first the number of strands, then twisted or not.';
+  const setTo = (patch) => ({ t: 'andes_rope', ...rope, ...patch });
+  const nextStrands = REPAIR.strands[(REPAIR.strands.indexOf(rope.strands) + 1) % REPAIR.strands.length];
+  const otherLay = REPAIR.lays.find((l) => l.id !== rope.lay).id;
+  const choices = [
+    { label: `Pull test: ${rope.strands} strand${rope.strands > 1 ? 's' : ''}, ${layLabel(rope.lay)}`, action: { t: 'andes_pull', ...rope } },
+    { label: `Change strands to ${nextStrands}`, action: setTo({ strands: nextStrands }) },
+    { label: `Lay them ${layLabel(otherLay)}`, action: setTo({ lay: otherLay }) },
+    ...(tested.strands && tested.lay ? [{ label: 'Tie the rack with this cord', action: { t: 'andes_tie', ...rope } }] : []),
+    { label: 'Later', action: CLOSE },
+  ];
+  return andesDialog(speaker, `${note}${intro}\n\nTests so far:\n${list}\n\n${todo}`, choices);
+}
+
 function zoneDialog(state, mark) {
   if (!isZoneOpen(state, mark.id)) {
     const done = getRegionRecord(state, 'andes').quests.length;
@@ -44,8 +82,12 @@ function zoneDialog(state, mark) {
   }
   // The visit is written by the action behind the button, so opening stays a read.
   const seen = getRegionRecord(state, 'andes').landmarks.includes(mark.id);
+  const choices = [
+    ...(seen ? [] : [{ label: 'Write it in my journal', action: { t: 'andes_visit', landmark: mark.id } }]),
+    ...(mark.role === 'road_framework' ? [{ label: 'Look at the cracked rack', action: { t: 'andes_rope', strands: 2, lay: 'side' } }] : []),
+  ];
   return andesDialog(mark.name, `${mark.about}${seen ? '\n\nIt is already in your journal.' : ''}`,
-    seen ? null : [{ label: 'Write it in my journal', action: { t: 'andes_visit', landmark: mark.id } }], CLOSE);
+    choices.length ? [...choices, { label: 'Close', action: CLOSE }] : null, CLOSE);
 }
 
 /** Dots in fives, so a child can count them at a glance. */
@@ -141,6 +183,19 @@ export function applyAndesAction(state, action) {
       ]),
       effects: [],
     };
+  }
+  if (action.t === 'andes_rope') return { state, dialog: repairDialog(state, { strands: action.strands, lay: action.lay }), effects: [] };
+  if (action.t === 'andes_pull') {
+    const rope = { strands: action.strands, lay: action.lay };
+    const next = testRope(state, rope.strands, rope.lay);
+    const note = `The cord gave way at ${ropeStrength(rope.strands, rope.lay)} N.\n\n`;
+    return { state: next, dialog: repairDialog(next, rope, note), effects: [{ type: 'sfx', key: 'ui_tap' }] };
+  }
+  if (action.t === 'andes_tie') {
+    const rope = { strands: action.strands, lay: action.lay };
+    const res = tieRack(state, rope.strands, rope.lay);
+    const note = res.holds ? '' : res.ok ? 'The cord frayed on the bumps. Nothing broke: try a stronger one.\n\n' : 'Pull test that cord first.\n\n';
+    return { state: res.state, dialog: repairDialog(res.state, rope, note), effects: [{ type: 'sfx', key: res.holds ? 'ui_success' : 'ui_error' }] };
   }
   if (action.t === 'andes_count') return { state, dialog: countingDialog(state), effects: [] };
   if (action.t === 'andes_number') {

@@ -7,7 +7,7 @@
  * once with regionSystem, which owns unlocking and completion.
  */
 
-import { ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS } from '../data/andes.js';
+import { ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS, REPAIR } from '../data/andes.js';
 import { completeRegion, completeRegionQuest } from './regionSystem.js';
 import { verifiedRoute } from './altiplanoQuest.js';
 
@@ -17,6 +17,10 @@ export function getAndesState(state) {
     legendSeen: s?.legendSeen === true,
     altitude: { answered: s?.altitude?.answered || 0 },
     counting: { round: s?.counting?.round || 0 },
+    repair: {
+      tests: Array.isArray(s?.repair?.tests) ? s.repair.tests : [],
+      done: s?.repair?.done === true,
+    },
   };
 }
 
@@ -57,7 +61,46 @@ export function answerCounting(state, value) {
   return { right: true, state: withAndes(state, { counting: { round: round + 1 } }) };
 }
 
+/** Pull (N) a cord of this make holds before it gives way. */
+export function ropeStrength(strands, lay) {
+  return Math.round(strands * REPAIR.strandN * (lay === 'twisted' ? REPAIR.twistGain : 1));
+}
+
+/** Pull (N) the loaded rack asks of the cord, margin included. */
+export function ropeNeed() {
+  return Math.round(REPAIR.crateKg * 9.81 * REPAIR.margin);
+}
+
+const validRope = (strands, lay) => REPAIR.strands.includes(strands) && REPAIR.lays.some((l) => l.id === lay);
+const sameRope = (t, strands, lay) => t.strands === strands && t.lay === lay;
+
+export function testRope(state, strands, lay) {
+  const cur = getAndesState(state).repair;
+  if (!validRope(strands, lay) || cur.tests.some((t) => sameRope(t, strands, lay))) return state;
+  return withAndes(state, { repair: { ...cur, tests: [...cur.tests, { strands, lay }] } });
+}
+
+/** Has each variable been changed on its own at least once? */
+export function ropeVariablesTested(state) {
+  const { tests } = getAndesState(state).repair;
+  const pair = (same, differs) => tests.some((a) => tests.some((b) => a[same] === b[same] && a[differs] !== b[differs]));
+  return { strands: pair('lay', 'strands'), lay: pair('strands', 'lay') };
+}
+
+/** Tie the rack with a cord already pull-tested. A weak one frays and can be redone. */
+export function tieRack(state, strands, lay) {
+  const cur = getAndesState(state).repair;
+  const tested = ropeVariablesTested(state);
+  if (!tested.strands || !tested.lay || !cur.tests.some((t) => sameRope(t, strands, lay))) return { ok: false, holds: false, state };
+  if (ropeStrength(strands, lay) < ropeNeed()) return { ok: true, holds: false, state };
+  return { ok: true, holds: true, state: withAndes(state, { repair: { ...cur, done: true } }) };
+}
+
 const DONE = {
+  andes_repair: (state) => {
+    const tested = ropeVariablesTested(state);
+    return getAndesState(state).repair.done && tested.strands && tested.lay;
+  },
   andes_counting: (state) => countingTarget(state) === null,
   // A quiz never stands in for the run: the proven ride is half the job.
   andes_altitude: (state) => altitudeAnswered(state) && verifiedRoute(state) !== null,
