@@ -38,10 +38,12 @@ import MaterialLogEntry from './components/MaterialLogEntry.jsx';
 import HudIcon from './components/HudIcon.jsx';
 import { itemSlot, shopSlot } from './ui/hudIcons.js';
 import {
-  autoSpeak, speak, speakAsNpc, replay as replaySpeech, cancelSpeech, resetLastSpoken,
+  autoSpeak, speak, speakAsNpc, cancelSpeech, resetLastSpoken,
+  resolveSpeakerToNpcId,
   isSpeechAvailable, isSpeechEnabled, setSpeechEnabled,
   setAutoSpeak, isAutoSpeakEnabled,
 } from './services/npcSpeech.js';
+import { buildQuestionSpeechText, isQuestionDialog, nextDialogSpeech } from './services/dialogSpeech.js';
 import { clearDialogueCache } from './services/npcAiClient.js';
 import { setBusy, recordQuestionDismissed } from './systems/gameplayArbiter.js';
 import { runRuntimeAudit } from './systems/runtimeAudit.js';
@@ -250,54 +252,6 @@ function getDialogPrimaryAction(dialog, state) {
 // ---------------------------------------------------------------------------
 function isTouchDevice() {
   return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-}
-
-// ---------------------------------------------------------------------------
-// Speaker display name → npcId resolver
-// ---------------------------------------------------------------------------
-// Converts a dialog `speaker` display name (e.g. "Mrs. Ramirez",
-// "Old Miner Pete") into the snake_case key shape used by
-// CHARACTER_GENDER in services/npcSpeech.js (e.g. "mrs_ramirez",
-// "old_miner_pete"). Honorifics are stripped first because the
-// gender-map keys are constructed without them (e.g. "desert_guide",
-// not "ranger_nita"). Misses fall through to the upstream 'default'
-// voice — this resolver only needs to give gender lookup a fighting
-// chance when `dialog.npcId` is absent.
-function resolveSpeakerToNpcId(speaker) {
-  if (!speaker || typeof speaker !== 'string') return undefined;
-  const HONORIFIC_RE = /^(ranger)\.?\s+/i;
-  let s = speaker.trim();
-  while (HONORIFIC_RE.test(s)) {
-    s = s.replace(HONORIFIC_RE, '');
-  }
-  return s
-    .toLowerCase()
-    .replace(/\s+/g, '_')
-    .replace(/[^a-z0-9_]/g, '');
-}
-
-function getChoiceLabel(choice) {
-  if (typeof choice === 'string') return choice;
-  return choice?.label || choice?.text || '';
-}
-
-function buildQuestionSpeechText(stem, choices) {
-  const cleanStem = (stem || '').trim();
-  const optionText = (Array.isArray(choices) ? choices : [])
-    .map(getChoiceLabel)
-    .filter(Boolean)
-    .map((label, i) => `Option ${i + 1}: ${label}`)
-    .join('. ');
-
-  if (!optionText) return cleanStem;
-  if (!cleanStem) return `${optionText}.`;
-  const separator = cleanStem && /[.!?]$/.test(cleanStem) ? ' ' : '. ';
-  return `${cleanStem}${separator}${optionText}.`;
-}
-
-function isQuestionDialog(dialog) {
-  return dialog?.step?.type === 'quiz'
-    || (Array.isArray(dialog?.choices) && dialog.choices.length > 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -1174,6 +1128,12 @@ export default function GameContainer() {
       return;
     }
 
+    // A line with the next one waiting behind it.
+    if (dialog?.followUp) {
+      game.registry.set('dialogEvent', dialog.followUp);
+      return;
+    }
+
     if (!dialog?.step) {
       setDialog(null);
       game.registry?.set?.('dialogEvent', null);
@@ -1283,39 +1243,42 @@ export default function GameContainer() {
   }, []);
 
   // Auto-speak NPC dialogue when dialog changes
-  const prevDialogTextRef = useRef(null);
+  const prevDialogSpeechRef = useRef(null);
   useEffect(() => {
     // However the box closed (Continue, a choice, the scene clearing it),
     // its line stops with it. Only when a box was open: a physics question
     // is read aloud with no dialog on screen.
     if (!dialog) {
-      if (prevDialogTextRef.current !== null) cancelSpeech();
-      prevDialogTextRef.current = null;
+      if (prevDialogSpeechRef.current !== null) cancelSpeech();
+      prevDialogSpeechRef.current = null;
       return;
     }
-    const stem = dialog.aiDialogue?.spokenLine || dialog.text;
-    const question = isQuestionDialog(dialog);
-    const textToSpeak = question
-      ? buildQuestionSpeechText(stem, dialog.choices)
-      : stem;
+    const said = nextDialogSpeech(dialog, prevDialogSpeechRef.current);
+    if (!said) return;
+    prevDialogSpeechRef.current = said;
+    if (!said.text) return;
 
-    if (textToSpeak && textToSpeak !== prevDialogTextRef.current) {
-      prevDialogTextRef.current = textToSpeak;
-      cancelSpeech(); // the last line, even when auto-speak is off
-      const voiceOptions = {
-        npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
-      };
+    cancelSpeech(); // the last line, even when auto-speak is off
+    const voiceOptions = {
+      npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
+    };
 
-      if (question && isSpeechEnabled()) {
-        speakAsNpc(textToSpeak, dialog.voicePreference, voiceOptions);
-        return;
-      }
-
-      autoSpeak(textToSpeak, dialog.voicePreference, {
-        ...voiceOptions,
-      });
+    if (isQuestionDialog(dialog) && isSpeechEnabled()) {
+      speakAsNpc(said.text, dialog.voicePreference, voiceOptions);
+      return;
     }
+
+    autoSpeak(said.text, dialog.voicePreference, voiceOptions);
   }, [dialog]);
+
+  // The 🔊 button reads the box as it is now, whether or not it was
+  // auto-spoken.
+  const readDialogAloud = () => {
+    speakAsNpc(nextDialogSpeech(dialog).text, dialog.voicePreference, {
+      npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
+      force: true,
+    });
+  };
 
   // Speech toggle state for UI
   const [speechOn, setSpeechOn] = useState(() => isSpeechEnabled());
@@ -2245,7 +2208,7 @@ export default function GameContainer() {
               {isSpeechAvailable() && (
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => replaySpeech()}
+                    onClick={readDialogAloud}
                     className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg
                                hover:bg-blue-100 active:scale-95"
                     title="Read aloud"
@@ -2460,11 +2423,15 @@ export default function GameContainer() {
                         setPhysicsQuestion(null);
                         recordQuestionDismissed();
                         cancelSpeech(); // stop reading the question
+                        const verdict = result.correct
+                          ? `Correct! ${result.explanation}`
+                          : `Not quite. ${result.explanation}`;
+                        if (isSpeechEnabled()) speak(verdict, { rate: 0.85, pitch: 1.0 });
                         game.registry.set('mcpAlert', {
                           id: 'physics_answer',
                           message: result.correct
-                            ? `Correct! ${result.explanation} (+${result.xpGained} XP)`
-                            : `Not quite. ${result.explanation}`,
+                            ? `${verdict} (+${result.xpGained} XP)`
+                            : verdict,
                           severity: result.correct ? 'info' : 'warning',
                         });
                         if (result.correct) audio?.playSfx('ui_success');

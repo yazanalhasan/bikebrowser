@@ -1283,13 +1283,15 @@ ${line.caption}`;
    */
   _chenBikeChainTurn(turn, state0, step, audioMgr) {
     let state = state0;
-    const say = (speaker, text, shown = null) => this.registry.set('dialogEvent', {
+    const line = (speaker, text, shown = null) => ({
       speaker,
       text,
       choices: shown?.type === 'quiz' ? shownChoices(shown) : null,
       step: shown,
     });
-    const showStep = (next) => say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', next.text, next);
+    const say = (...args) => this.registry.set('dialogEvent', line(...args));
+    const speakerOf = (next) => (next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen');
+    const showStep = (next) => say(speakerOf(next), next.text, next);
 
     if (turn.kind === 'ask_first') {
       say('Zuzu', turn.line);
@@ -1324,18 +1326,14 @@ ${line.caption}`;
       return;
     }
 
-    // use_tool: say what the tool did, then carry on with the job.
+    // use_tool: say what the tool did. It stays until the child presses
+    // Continue, which shows the next step (`followUp`).
     audioMgr?.playSfx(turn.sfx, { vary: true });
-    say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', turn.line);
     this._pendingStepTimer?.remove?.(false);
-    this._pendingStepTimer = this.time.delayedCall(650, () => {
-      this._pendingStepTimer = null;
-      if (!this.scene?.isActive?.()) return;
-      if (!next) {
-        this.registry.set('dialogEvent', null);
-        return;
-      }
-      showStep(next);
+    this._pendingStepTimer = null;
+    this.registry.set('dialogEvent', {
+      ...line(speakerOf(next), turn.line),
+      followUp: next ? line(speakerOf(next), next.text, next) : null,
     });
   }
 
