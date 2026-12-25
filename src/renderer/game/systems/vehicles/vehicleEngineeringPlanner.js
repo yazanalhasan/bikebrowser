@@ -21,6 +21,15 @@
  * - Cross-act scaling (section 8.2): zero act-specific or vehicle-specific
  *   carve-outs; every era in progression.js ERAS follows the identical sequential
  *   predecessor gate and certification pipeline.
+ *
+ * Before wiring this to a screen: in today's game only era_1_bikes can certify.
+ * The e-bike tier needs ms_motor_integration (requires the locked
+ * engineer_bacteria) and ms_ebike_complete (requires the locked
+ * bio_battery_integration), so every later tier stays closed too. Tests reach
+ * them with hand-made milestone lists.
+ *
+ * Also not enforced here: a tier's safetyFactor (descriptive, like
+ * terrainConstraints) and whether the player owns an assigned material.
  */
 
 import { MILESTONE_MAP } from '../../data/milestones.js';
