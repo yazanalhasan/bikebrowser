@@ -105,6 +105,14 @@ test('stage 1: half the oxygen, fewer microbes; one change at a time', () => {
   assert.equal(reading(m, bench), 0);
 });
 
+test('stage 2: more heat unfolds the chain; cooling lets it fold again', () => {
+  const m = LAB_MODULES[2];
+  let bench = walk(m, 100);
+  assert.equal(reading(m, bench), 0);
+  bench = setSlider(m, bench, 'temperature', 30);
+  assert.equal(reading(m, bench), 100);
+});
+
 test('every layout shape places everything the scene asks for', () => {
   const names = Object.keys(layout.objects);
   for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) assert.ok(names.includes(`station_${i}`));

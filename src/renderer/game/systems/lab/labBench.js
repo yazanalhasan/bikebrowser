@@ -31,6 +31,8 @@ export const RIG_MODELS = {
   'alpine-microbes': (v) => Math.round(Math.min(
     needScore(v.temperature), v.oxygen, fallsAfter(v.uv, 55, 20),
   )),
+  // Folded through ordinary warmth, then it comes loose.
+  'protein-folding': (v) => Math.round(fallsAfter(v.temperature, 50, 0)),
 };
 
 export function isLabModuleUnlocked(module, state, modules) {

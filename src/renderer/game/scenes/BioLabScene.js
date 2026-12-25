@@ -380,6 +380,39 @@ function drawCurve(g, module, values, id, box) {
  * fill with their sliders.
  */
 const APPARATUS = {
+  // A chain that is bunched up when folded and strung out when not, a heat
+  // source, and a tray of helpers that come to the chain once it is named.
+  'protein-folding': (scene, o, folded, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const loose = 1 - folded / 100;
+    const beads = Array.from({ length: 12 }, (_, i) => {
+      // A tangled ball: the angle and reach never repeat.
+      const curl = i * 2.4;
+      const reach = 0.06 + 0.09 * ((i * 5) % 12) / 11;
+      const tight = { x: Math.cos(curl) * o.w * reach, y: Math.sin(curl) * o.h * reach };
+      const open = { x: o.w * (i / 11 - 0.5) * 0.9, y: (i % 2 ? 1 : -1) * o.h * 0.05 };
+      return {
+        x: o.x + tight.x + (open.x - tight.x) * loose,
+        y: o.y - o.h * 0.16 + tight.y + (open.y - tight.y) * loose,
+      };
+    });
+    g.lineStyle(4, 0x1f2a24).strokePoints(beads);
+    const size = Math.min(o.w, o.h) * 0.04;
+    beads.forEach((b, i) => g.fillStyle(i % 3 ? 0x3b82c4 : 0xd97706).fillCircle(b.x, b.y, size));
+    // Heat source.
+    const base = o.y + o.h * 0.24;
+    const flame = o.h * (0.04 + 0.16 * (values.temperature / 100));
+    g.fillStyle(0xe4572e).fillTriangle(o.x - o.w * 0.08, base, o.x + o.w * 0.08, base, o.x, base - flame);
+    g.fillStyle(0x1f2a24).fillRect(o.x - o.w * 0.16, base, o.w * 0.32, o.h * 0.05);
+    // Helper tray; once named, two helpers hold on to the chain.
+    const trayY = o.y + o.h * 0.42;
+    g.lineStyle(3, 0x3f6b52).strokeRect(o.x - o.w * 0.4, trayY - o.h * 0.07, o.w * 0.8, o.h * 0.14);
+    const helper = (x, y) => g.fillStyle(0x7c5cbf).fillRoundedRect(x - size * 2, y - size, size * 4, size * 2, size);
+    for (const dx of [-0.25, 0, 0.25]) helper(o.x + dx * o.w, trayY);
+    if (scene._bench.step === 'name') {
+      for (const i of [2, 9]) helper(beads[i].x, beads[i].y - size * 2);
+    }
+  },
   // Chamber window with microbes (fewer lit as survival falls), a UV lamp,
   // and the survival line for the slider in use.
   'alpine-microbes': (scene, o, survival, values) => {

@@ -100,6 +100,7 @@ for (const [name, viewport, touch] of VIEWPORTS) {
 // bench. `end` is where the one test slider stops (0-100).
 const QUEST_BENCHES = [
   { stage: 1, quest: 'andes_biology', answer: 2, slider: 1, end: 0.5 },
+  { stage: 2, quest: 'anatolia_biology', answer: 0, slider: 0, end: 1 },
 ];
 
 for (const b of QUEST_BENCHES) {
