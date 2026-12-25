@@ -182,15 +182,17 @@ Noto face for the whole line, never letter by letter. Adding the files is an eng
 
 ### 4.4 Rendering test strings
 
-Two kinds. **Record** strings come from `localNames.js` or the rulings. **Glyph** strings are character
+Three kinds. **Record** strings come from `localNames.js`. **Regional** strings are the #393 regional
+names: the ruling gives them in English only, and `localNames.js` has no record for them, so their Arabic
+spelling needs an opened source (#404) before it ships. **Glyph** strings are character
 inventories to test the font; they are not words or names and must never appear in the game.
 
 | Script / language | Kind | Test string | Pass when |
 |---|---|---|---|
-| Arabic, Palestine / Levant (`ar-apc`) | record (regional names) | `فلسطين` · `بلاد الشام` | joined, right to left |
+| Arabic, Palestine / Levant (`ar-apc`) | regional (#393), spelling not yet sourced | `فلسطين` · `بلاد الشام` | joined, right to left |
 | Arabic (`ar-arb`) | record | `سمر` · `جمل` · `زيت` | joined, right to left |
 | Arabic with vowel marks | glyph | `بَ بُ بِ بْ بّ لا` | marks stay on their letters; lam-alef ligates |
-| Arabic + Latin, mixed direction | record | `فلسطين (Palestine) 1` | brackets and digit do not jump |
+| Arabic + Latin, mixed direction | regional | `فلسطين (Palestine) 1` | brackets and digit do not jump |
 | Persian (`fa`) | record | `درخت` · `بز` · `نمک` | joined, right to left |
 | Persian letters and U+200C | glyph | `پ چ ژ گ ک ی` · `ه‌ا` | all drawn; the pair after `ه` stays unjoined |
 | Kurdish, Sorani | glyph | `ڕ ڵ ۆ ێ ە ڤ` | all drawn |
@@ -263,7 +265,8 @@ Review: `chatgpt-art-director` on the sheets, then again wired in at 1280x720, 1
 Open (data or decisions this spec cannot supply):
 
 - **No Palestine / Bilad al-Sham records or `regionId` exist** in `localNames.js` / `regions.js`.
-  Sources are card #404; which `regionId` they use is for the lead.
+  Sources are card #404, including the Arabic spelling of the two regional names; which `regionId` they use
+  is for the lead.
 - **Some Arabic, Persian and Kurdish place and tool records are stored in Latin letters only** (for example
   `arabian-taif`, `arabian-falaj`, `persian-neyshabur`, `persian-hawraman`). "Local script first" is not
   met for them until a source for the script spelling is opened (cards #404–#406).
