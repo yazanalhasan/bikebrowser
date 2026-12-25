@@ -369,6 +369,8 @@ export const SFX_BIKE = [
   { key: 'upgrade_install', path: '/game/audio/sfx/bike/upgrade_install', category: 'sfx_bike', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'reward' },
   // Bridge Quest (Card #56): the loaded bike crossing the test deck.
   { key: 'bridge_bike_roll', path: '/game/audio/sfx/bike/bridge_bike_roll', formats: ['.ogg', '.mp3'], category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride', description: 'Tyre roll and wooden plank clatter as the bike crosses the bridge deck' },
+  // Act 2 workshop (card #45): scripts/audio/build_act2_sfx.py.
+  { key: 'ebike_motor_whirr', path: '/game/audio/sfx/bike/ebike_motor_whirr', category: 'sfx_bike', loop: false, volume: 0.35, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   { key: 'bike_bell', path: '/game/audio/sfx/bike/bike_bell', category: 'sfx_bike', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'ride' },
 ];
 
@@ -401,6 +403,7 @@ export const SFX_WORLD = [
   { key: 'checkpoint_ping', path: '/game/audio/sfx/world/checkpoint_ping', category: 'sfx_world', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'splash', path: '/game/audio/sfx/world/splash', category: 'sfx_world', loop: false, volume: 0.4, bus: 'sfx', style: 'modern', mood: 'world' },
   { key: 'lab_bubbling', path: '/game/audio/sfx/world/lab_bubbling', category: 'sfx_world', loop: false, volume: 0.3, bus: 'sfx', style: 'modern', mood: 'world' },
+  { key: 'battery_lead_clip', path: '/game/audio/sfx/world/battery_lead_clip', category: 'sfx_world', loop: false, volume: 0.45, bus: 'sfx', style: 'modern', mood: 'mechanic' },
   // Bridge Quest (Card #56): building and testing the dry-wash bridge.
   { key: 'bridge_plank_thud', path: '/game/audio/sfx/world/bridge_plank_thud', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.55, bus: 'sfx', style: 'modern', mood: 'world', description: 'A hollow mesquite plank laid across the bridge beams, with a gentle settle click' },
   { key: 'bridge_wood_creak', path: '/game/audio/sfx/world/bridge_wood_creak', formats: ['.ogg', '.mp3'], category: 'sfx_world', loop: false, volume: 0.5, bus: 'sfx', style: 'modern', mood: 'quest', description: 'Warm timber flex and creak as the loaded bike rolls onto the deck' },
@@ -472,6 +475,8 @@ export const SCENE_AMBIENT = {
   StreetBlockScene: 'neighborhood_ambience',
   DesertEdgeScene: 'neighborhood_ambience',
   DogParkScene: 'neighborhood_ambience',
+  // Without its own bed the garage or street ambience (birds) carried on up here.
+  AltiplanoScene: 'desert_wind',
 };
 
 // ---------------------------------------------------------------------------

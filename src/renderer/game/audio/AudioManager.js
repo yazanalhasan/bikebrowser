@@ -610,10 +610,11 @@ export default class AudioManager {
   }
 
   _onVisibility() {
-    if (document.hidden) {
-      this.suspend();
-    } else {
-      this.resume();
-    }
+    // Only the context is touched here. A suspend() the game asked for (the
+    // pause menu) must survive the tab coming back, or the music plays on
+    // under a paused game.
+    if (!this.ctx) return;
+    if (document.hidden) this.ctx.suspend();
+    else if (!this._suspended && this.ctx.state === 'suspended') this.ctx.resume();
   }
 }

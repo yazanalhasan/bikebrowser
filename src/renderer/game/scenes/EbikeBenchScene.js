@@ -27,6 +27,7 @@ import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
 import { startBatteryWorkshop } from './BatteryPackScene.js';
 import { saveGame } from '../systems/saveSystem.js';
+import { cue, preloadCues } from '../systems/act2Cues.js';
 import { ebikeArtKey, EBIKE_ART_BY_KEY } from '../data/ebikeArt.js';
 import {
   DESIGN_SLOTS, ASSIST_LEVELS, ROUTE, LIMITS,
@@ -83,6 +84,8 @@ export function startEbikeBench(scene) {
   scene.registry.set('dialogEvent', null);
   scene.scene.pause(returnSceneKey);
   scene.scene.launch(EBIKE_BENCH_SCENE_KEY, { returnSceneKey });
+  preloadCues(scene);
+  cue(scene, 'open');
   return true;
 }
 
@@ -188,12 +191,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
   }
 
   _close() {
+    cue(this, 'close');
     this.scene.stop(EBIKE_BENCH_SCENE_KEY);
     if (this._returnSceneKey) this.scene.resume(this._returnSceneKey);
   }
 
   _setStage(id) {
     if (this._stage === id) return;
+    cue(this, 'tap');
     this._stage = id;
     this._focusIndex = 0;
     this._message = '';
@@ -478,6 +483,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       this._bench = null;
       this._trial = null;
       this._message = '';
+      cue(this, 'partFit');
     }
     this._commit(next);
   }
@@ -596,6 +602,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const r = recordBench(this._gs());
     this._bench = r.bench;
     this._commit(r.state);
+    cue(this, 'motorSpin');
+    cue(this, r.bench.passed ? 'pass' : 'fail');
     if (r.bench.passed) this._say('Bench test passed on this build. Ride it on the road: stage 3.', 'good');
     else this._say('The bench test stopped the build. Read the faults, change a part, test again.', 'bad');
   }
@@ -652,17 +660,21 @@ export default class EbikeBenchScene extends Phaser.Scene {
   _runRide() {
     const r = recordTrial(this._gs());
     if (!r.ok) {
+      cue(this, 'fail');
       this._say('Run a passing bench test on this exact build first (stage 2).', 'warn');
       return;
     }
     this._trial = r.trial;
     this._commit(r.state);
+    cue(this, 'motorSpin');
+    cue(this, r.trial.passed ? 'pass' : 'fail');
     if (r.trial.passed) this._say('The ride passed. Log the segment where the controller ran closest to its limit.', 'good');
     else this._say(`Did not pass: ${r.trial.faults.map((f) => f.text).join(' ')}`, 'bad');
   }
 
   _setAssist(i, id) {
     const next = setAssistChoice(this._gs(), i, id);
+    cue(this, 'tap');
     this._trial = null;
     this._message = '';
     this._commit(next);
@@ -670,6 +682,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _log(i) {
     const r = completeProvingRun(this._gs(), i);
+    cue(this, r.ok ? 'proven' : 'fail');
     if (r.ok) {
       this._commit(r.state);
       if (r.newlyCompleted.length) {

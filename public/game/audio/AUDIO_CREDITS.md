@@ -9,7 +9,7 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 - **Suno** tracks: the owner, Dr. Yazan Al-Hasan, confirmed on 29 Nov 2026 that all eight were made on a **paid** Suno plan. Title, artist, date and song id are from each file's own tags.
 - No file here came from Freesound, a hosted generator, or a GPU model.
 
-## Files (100)
+## Files (106)
 
 | File (under `public/game/audio/`) | Source | Licence | URL |
 |---|---|---|---|
@@ -43,6 +43,8 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 | `sfx/bike/bridge_bike_roll.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
 | `sfx/bike/chain_click.mp3` | Kenney, "RPG Audio" pack, file `metalLatch.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
 | `sfx/bike/chain_click.ogg` | Kenney, "RPG Audio" pack, file `metalLatch.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/rpg-audio |
+| `sfx/bike/ebike_motor_whirr.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_act2_sfx.py`: synthesised sample by sample; nothing sampled, no model, no voice) | CC0 1.0 (made for this game) | `scripts/audio/build_act2_sfx.py` |
+| `sfx/bike/ebike_motor_whirr.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_act2_sfx.py`: synthesised sample by sample; nothing sampled, no model, no voice) | CC0 1.0 (made for this game) | `scripts/audio/build_act2_sfx.py` |
 | `sfx/bike/freewheel_tick.mp3` | Kenney, "Interface Sounds" pack, file `tick_001.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
 | `sfx/bike/freewheel_tick.ogg` | Kenney, "Interface Sounds" pack, file `tick_001.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
 | `sfx/bike/gravel_roll.mp3` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
@@ -85,6 +87,8 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 | `sfx/ui/success.ogg` | Kenney, "Interface Sounds" pack, file `confirmation_002.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/interface-sounds |
 | `sfx/ui/tap.mp3` | Kenney, "UI Audio" pack, file `click1.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/ui-audio |
 | `sfx/ui/tap.ogg` | Kenney, "UI Audio" pack, file `click1.ogg`; trimmed, faded and levelled with FFmpeg | CC0 1.0 | https://kenney.nl/assets/ui-audio |
+| `sfx/world/battery_lead_clip.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_act2_sfx.py`: synthesised sample by sample; nothing sampled, no model, no voice) | CC0 1.0 (made for this game) | `scripts/audio/build_act2_sfx.py` |
+| `sfx/world/battery_lead_clip.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_act2_sfx.py`: synthesised sample by sample; nothing sampled, no model, no voice) | CC0 1.0 (made for this game) | `scripts/audio/build_act2_sfx.py` |
 | `sfx/world/bridge_comic_collapse.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
 | `sfx/world/bridge_comic_collapse.ogg` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
 | `sfx/world/bridge_hold_chime.mp3` | original, made with Python, NumPy and SciPy (`scripts/audio/build_bridge_quest_sfx.py`: modal wood synthesis, stick-slip creak, layered foley; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_bridge_quest_sfx.py` |
@@ -194,3 +198,12 @@ Masters were rendered at 48 kHz, faded in (2-20 ms) and out (40-120 ms) so they 
 ## Altiplano region loop (24 Dec 2026, BikeBrowser Act 2, Mexico & Andes slice 1)
 
 One original music loop, `music/altiplano_loop` (.ogg and .mp3, the same render), made on the CPU by `scripts/audio/build_altiplano_loop.py`. It is a procedural composition in A minor pentatonic (a descending Am-G-F-E bass, 2/4 at 100 bpm, 32 bars, 38.4 s, A A' B A) with a breathy sine-and-noise flute melody, a Karplus-Strong plucked-string strum, a soft low drum and a shaker. It is inspired by the sound world of highland Andean music; it is NOT a transcription of any tune, it is not sampled, and it is not presented as a recording of any tradition. No voice. The mix is rendered circularly so the loop point does not click. Licence: CC0 1.0 (made for this game). Measured on the shipped files with FFmpeg `ebur128=peak=true` (`scripts/audio/altiplano_loop_report.json`): about -16 LUFS, true peak -5.8 dBTP (.ogg) and -6.1 dBTP (.mp3), well under the -1 dBTP limit.
+
+## Act 2 workshop effects (card #45)
+
+Made on the CPU by `scripts/audio/build_act2_sfx.py`; levels measured on the shipped files. Licence: CC0 1.0.
+
+| File | Length | LUFS (.ogg / .mp3) | True peak (dBTP) | What it is |
+|---|---|---|---|---|
+| `sfx/bike/ebike_motor_whirr` | 1.30 s | -13.9 / -14.4 | -4.4 | hub motor spinning up and easing off (bench test and rides) |
+| `sfx/world/battery_lead_clip` | 0.18 s | -16.9 / -17.5 | -1.6 | a lead clipping onto a cell terminal in the battery workshop |
