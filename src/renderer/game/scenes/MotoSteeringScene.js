@@ -24,6 +24,7 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
+import { METER_TONES } from '../systems/motoMeterTones.js';
 import {
   MOTORCYCLE_SYSTEMS, SETTING_MIN, SETTING_MAX, steeringResult, systemProgress,
   completedSystems, recordPrediction, recordTest, recordName,
@@ -54,7 +55,9 @@ const C = Object.freeze({
   goodText: '#9be07a',
   warnText: '#f7c561',
   focus: 0xfff1b8,
+  bad: 0xc8553d,
 });
+const TONE = Object.freeze({ good: C.good, mid: C.amber, bad: C.bad });
 
 export default class MotoSteeringScene extends Phaser.Scene {
   constructor() {
@@ -308,14 +311,15 @@ export default class MotoSteeringScene extends Phaser.Scene {
     this._box(L.meters.x, L.meters.y, L.meters.w, L.meters.h, C.inset, C.insetEdge);
     // Readings belong to the setting that was ridden; a moved fork has not been.
     const shown = this._ridden === this._setting ? steeringResult(this._ridden) : null;
-    [['meter_stability', 'stability', C.good], ['meter_agility', 'agility', C.amber]].forEach(([key, field, color]) => {
+    const tones = shown ? METER_TONES[SYSTEM][shown.outcome] : [];
+    [['meter_stability', 'stability'], ['meter_agility', 'agility']].forEach(([key, field], i) => {
       const m = L[key];
       this._text(m.x, m.y, T[field], { fontSize: '14px', fontStyle: 'bold' });
       const barY = m.y + m.h - m.barH;
       this._box(m.x, barY, m.w, m.barH, C.panel, C.insetEdge);
       if (shown) {
         const g = this.add.graphics();
-        g.fillStyle(color, 1);
+        g.fillStyle(TONE[tones[i]], 1);
         g.fillRect(m.x + 2, barY + 2, (m.w - 4) * (shown[field] / 100), m.barH - 4);
         this._add(g);
       } else {

@@ -20,6 +20,7 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
+import { METER_TONES } from '../systems/motoMeterTones.js';
 import {
   MOTORCYCLE_SYSTEMS, SETTING_MIN, SETTING_MAX, getMotorcycleSystem, systemProgress,
   completedSystems, recordPrediction, recordTest, recordName,
@@ -52,6 +53,8 @@ export const C = Object.freeze({
   light: 0xf1e3c4,
   bad: 0xc8553d,
 });
+
+const TONE = Object.freeze({ good: C.good, mid: C.amber, bad: C.bad });
 
 export default class MotoBenchScene extends Phaser.Scene {
   constructor({ key, systemId, text, layoutKey, layoutPath }) {
@@ -363,13 +366,14 @@ export default class MotoBenchScene extends Phaser.Scene {
     const L = this.layout;
     this._box(L.meters.x, L.meters.y, L.meters.w, L.meters.h, C.inset, C.insetEdge);
     const values = result ? this.meterValues(result) : null;
-    [[L.meter_a, C.good], [L.meter_b, C.amber]].forEach(([m, color], i) => {
+    const tones = result ? METER_TONES[this._systemId][result.outcome] : [];
+    [L.meter_a, L.meter_b].forEach((m, i) => {
       this._text(m.x, m.y, this._t.meters[i], { fontSize: '14px', fontStyle: 'bold' });
       const barY = m.y + m.h - m.barH;
       this._box(m.x, barY, m.w, m.barH, C.panel, C.insetEdge);
       if (values) {
         const g = this._graphics();
-        g.fillStyle(color, 1);
+        g.fillStyle(TONE[tones[i]], 1);
         g.fillRect(m.x + 2, barY + 2, (m.w - 4) * (values[i] / 100), m.barH - 4);
       } else {
         this._text(m.x + m.w, m.y, B.notTested, { fontSize: '12px', color: C.dimText }).setOrigin(1, 0);
@@ -509,7 +513,9 @@ export default class MotoBenchScene extends Phaser.Scene {
 
   debugState() {
     const p = this._progress();
-    return { step: this._step(p), seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message,
+    const shown = this._ridden === this._setting
+      ? getMotorcycleSystem(this._systemId).run(this._ridden) : null;
+    return { tones: METER_TONES[this._systemId]?.[shown?.outcome] ?? null, step: this._step(p), seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message,
       line: this._lines()[this._at] ?? '', unread: this._unread(),
       ring: this._keys ? this._focusId : null };
   }
