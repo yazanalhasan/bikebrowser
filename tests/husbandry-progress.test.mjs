@@ -127,3 +127,15 @@ test('no species record contains real people or drawn-NPC fields', () => {
     assert.ok(!('npc' in r) && !('person' in r) && !('portrait' in r), r.id);
   }
 });
+
+test('display copy carries no production notes (kidSafeNote is the art/builder note)', () => {
+  const internal = /proposal|builder|may change|fact[ -]?card|\bwaits?\b|left out|cleared?\b|\bclaims?\b|wording|framing|the game shows|told as|curve|\baxis\b|shared-/i;
+  const fields = TEXT_FIELDS.filter((f) => f !== 'kidSafeNote');
+  for (const r of HUSBANDRY_SPECIES) {
+    const copy = [...fields.map((f) => [f, r[f]]),
+      ['slider.lowLabel', r.slider.lowLabel], ['slider.highLabel', r.slider.highLabel]];
+    for (const [f, v] of copy) {
+      if (v !== null) assert.doesNotMatch(v, internal, `${r.id}.${f}: "${v}"`);
+    }
+  }
+});

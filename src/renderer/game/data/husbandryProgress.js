@@ -17,8 +17,9 @@
  *                      swahili, chinese) or 'science_bench'. Lab AND culture
  *                      cards are not tied to one region, so they use
  *                      'science_bench'; flagships always have a real region.
- *   culturalAnchor     one line of setting. Real-world origin claims are NOT
- *                      written here; they wait for the fact cards.
+ *   culturalAnchor     one line of setting, kid text. Real-world origin claims
+ *                      are NOT written here; they wait for the fact cards.
+ *                      No production notes in kid text: put them in comments.
  *   lesson, observable, concept, zuzuParallel   kid text (9-year-old reader)
  *   slider             {id, lowLabel, highLabel, min, max, unit:'game units'}
  *   meetingPoint       flagships: {zuzuSystem, curveId} naming ONE shared
@@ -27,7 +28,11 @@
  *   verified           false until every real-world claim a record's text
  *                      leans on is cleared by its fact card (ruling #286)
  *   designLife         reserved, null
- *   kidSafeNote        what the art and text must not show
+ *   kidSafeNote        what the art and text must not show (builder note, not
+ *                      player text)
+ *
+ * Proposal sliders (the builder may change them): anatolia_cattle,
+ * zagros_sheep, arabian_horse, swahili_dogs.
  *
  * Kid-safe (ruling #111 and card rules): humane framing, nothing hurt or
  * hunted, herd sizes as abstract bars, no real dosing, no politics, no real
@@ -51,7 +56,7 @@ const RECORDS = [
     "species": "Fruit fly",
     "layer": "science_bench",
     "regionId": "science_bench",
-    "culturalAnchor": "A lab-bench classic; origin story left out until its fact card clears it.",
+    "culturalAnchor": "A tiny helper on the science bench.",
     "lesson": "Warmth changes how fast a small animal grows up.",
     "slider": {
       "id": "fly_temperature",
@@ -77,7 +82,7 @@ const RECORDS = [
     "species": "Zebrafish",
     "layer": "science_bench",
     "regionId": "science_bench",
-    "culturalAnchor": "A lab-bench classic; origin story left out until its fact card clears it.",
+    "culturalAnchor": "A little striped fish in a tank on the science bench.",
     "lesson": "Growing up has a window of time, not a single moment.",
     "slider": {
       "id": "fish_water_temperature",
@@ -103,7 +108,7 @@ const RECORDS = [
     "species": "Lab mouse",
     "layer": "science_bench",
     "regionId": "science_bench",
-    "culturalAnchor": "Strain history waits for its fact card; the game shows only an invented strain.",
+    "culturalAnchor": "A made-up mouse family on the science bench.",
     "lesson": "A uniform strain makes fair tests but loses variety.",
     "slider": {
       "id": "mouse_inbreeding_generations",
@@ -129,7 +134,7 @@ const RECORDS = [
     "species": "Lab rat",
     "layer": "science_bench",
     "regionId": "science_bench",
-    "culturalAnchor": "Strain history waits for its fact card; the game shows only an invented strain.",
+    "culturalAnchor": "A made-up rat family on the science bench.",
     "lesson": "A small starting group loses variety.",
     "slider": {
       "id": "rat_wild_founders",
@@ -155,7 +160,7 @@ const RECORDS = [
     "species": "Dog",
     "layer": "culture",
     "regionId": "science_bench",
-    "culturalAnchor": "Different cultures shaped different dogs; named breeds appear only as invented 'imagine a breed that...' examples.",
+    "culturalAnchor": "Imagine dogs raised for different jobs in different places.",
     "lesson": "Different jobs and places pull dogs toward different traits.",
     "slider": {
       "id": "dog_selection_pressure",
@@ -181,7 +186,7 @@ const RECORDS = [
     "species": "Silver fox",
     "layer": "culture",
     "regionId": "science_bench",
-    "culturalAnchor": "A famous long study of tameness; its starting stock is left out until the fact card clears it.",
+    "culturalAnchor": "A long study of friendlier foxes.",
     "lesson": "Choosing for one trait changes the whole group, and a control group shows what would have happened anyway.",
     "slider": {
       "id": "fox_selection_intensity",
@@ -192,7 +197,7 @@ const RECORDS = [
       "unit": "game units"
     },
     "observable": "A tameness bar for the chosen group sits beside a bar for the control group.",
-    "concept": "Control and starting population.",
+    "concept": "Compare with a control group that started out the same.",
     "zuzuParallel": null,
     "meetingPoint": null,
     "factKeys": [
@@ -207,7 +212,7 @@ const RECORDS = [
     "species": "Horse",
     "layer": "culture",
     "regionId": "science_bench",
-    "culturalAnchor": "Horses sit on a continuum from wild to working; dates and places wait for the fact card.",
+    "culturalAnchor": "Horses can live wild or work alongside people.",
     "lesson": "One body cannot be best at every task.",
     "slider": {
       "id": "horse_build",
@@ -233,7 +238,7 @@ const RECORDS = [
     "species": "Cattle",
     "layer": "culture",
     "regionId": "science_bench",
-    "culturalAnchor": "Cattle can be kept for pulling or for milk; origin claims wait for the fact card.",
+    "culturalAnchor": "Cattle can be kept for pulling or for milk.",
     "lesson": "Choosing for one job costs a little of another.",
     "slider": {
       "id": "cattle_job_focus",
@@ -259,7 +264,7 @@ const RECORDS = [
     "species": "Cat",
     "layer": "culture",
     "regionId": "science_bench",
-    "culturalAnchor": "Cats and grain stores: an invented story of two sides helping each other by accident.",
+    "culturalAnchor": "A made-up story: cats and grain stores help each other by accident.",
     "lesson": "More mice near the grain bring cats to stay, and the grain stays safe.",
     "slider": {
       "id": "cat_mouse_density",
@@ -285,7 +290,7 @@ const RECORDS = [
     "species": "Llama and alpaca",
     "layer": "flagship",
     "regionId": "andes",
-    "culturalAnchor": "High Andes herders and their animals; dating and 'vertical trade' wording wait for the Andes fact card.",
+    "culturalAnchor": "Herders and their animals, high in the Andes mountains.",
     "lesson": "Thin air limits what a body or a battery can carry.",
     "slider": {
       "id": "altitude",
@@ -314,7 +319,7 @@ const RECORDS = [
     "species": "Guinea pig",
     "layer": "flagship",
     "regionId": "andes",
-    "culturalAnchor": "Household animals of the Andes; household framing waits for the Andes fact card.",
+    "culturalAnchor": "A small pen of guinea pigs in the Andes mountains.",
     "lesson": "A space can only hold so many animals well.",
     "slider": {
       "id": "crowding",
@@ -326,7 +331,7 @@ const RECORDS = [
     },
     "observable": "A health bar falls as the pen fills.",
     "concept": "Carrying capacity.",
-    "zuzuParallel": "The same altitude and battery curve on the same thin-air axis.",
+    "zuzuParallel": "Zuzu's battery also feels the climb into thin air.",
     "meetingPoint": {
       "zuzuSystem": "ebikeSystem.computeRange",
       "curveId": "andes_altitude_load"
@@ -343,7 +348,7 @@ const RECORDS = [
     "species": "Sheep and goats",
     "layer": "flagship",
     "regionId": "turkish",
-    "culturalAnchor": "Highland pastures of Anatolia; early-herding claims wait for the fact cards.",
+    "culturalAnchor": "Highland pastures of Anatolia.",
     "lesson": "More feed helps, until a ceiling.",
     "slider": {
       "id": "feed_input",
@@ -373,7 +378,7 @@ const RECORDS = [
     "species": "Cattle (Anatolia)",
     "layer": "flagship",
     "regionId": "turkish",
-    "culturalAnchor": "Working cattle on the plateau; proposal slider, the builder may change it.",
+    "culturalAnchor": "Working cattle on the plateau.",
     "lesson": "Work needs rest.",
     "slider": {
       "id": "workload",
@@ -403,7 +408,7 @@ const RECORDS = [
     "species": "Camel (Zagros)",
     "layer": "flagship",
     "regionId": "persian",
-    "culturalAnchor": "Salt-flat caravans; endurance claims wait for the camel fact card.",
+    "culturalAnchor": "Caravans crossing the salt flats.",
     "lesson": "Stored reserves set how far you can go.",
     "slider": {
       "id": "water_storage",
@@ -433,7 +438,7 @@ const RECORDS = [
     "species": "Sheep (Zagros)",
     "layer": "flagship",
     "regionId": "persian",
-    "culturalAnchor": "Mountain grazing; proposal slider, the builder may change it.",
+    "culturalAnchor": "Grazing in the mountains.",
     "lesson": "Range is limited by the nearest reserve of water.",
     "slider": {
       "id": "distance_from_water",
@@ -445,7 +450,7 @@ const RECORDS = [
     },
     "observable": "A grazing-range bar shrinks as the water gets farther away.",
     "concept": "Range is limited by the nearest reserve.",
-    "zuzuParallel": "Coolant level vs engine temperature (the shared-reserve idea).",
+    "zuzuParallel": "Zuzu's engine needs enough coolant, like a flock needs water nearby.",
     "meetingPoint": {
       "zuzuSystem": "coolantEngineTemp",
       "curveId": "zagros_water_endurance"
@@ -462,7 +467,7 @@ const RECORDS = [
     "species": "Camel (Arabia)",
     "layer": "flagship",
     "regionId": "arabian",
-    "culturalAnchor": "Desert crossings; the long-names folk claim waits for the camel fact card.",
+    "culturalAnchor": "Crossing the desert.",
     "lesson": "More load means a shorter safe walk.",
     "slider": {
       "id": "load",
@@ -491,8 +496,8 @@ const RECORDS = [
     "species": "Arabian horse",
     "layer": "flagship",
     "regionId": "arabian",
-    "culturalAnchor": "Desert horses; the origin folk claim waits for the horse fact card.",
-    "lesson": "Speed and stamina trade off. Proposal slider, the builder may change it.",
+    "culturalAnchor": "Horses of the desert.",
+    "lesson": "Speed and stamina trade off.",
     "slider": {
       "id": "speed_vs_endurance",
       "lowLabel": "built for stamina",
@@ -520,7 +525,7 @@ const RECORDS = [
     "species": "Cattle, sheep and goats (Swahili coast)",
     "layer": "flagship",
     "regionId": "swahili",
-    "culturalAnchor": "Coastal herders and the trade winds; a trade-timing story told as invented.",
+    "culturalAnchor": "A made-up story: coast herders watch the trade winds.",
     "lesson": "The wind and the rains set the schedule.",
     "slider": {
       "id": "monsoon_timing",
@@ -549,7 +554,7 @@ const RECORDS = [
     "species": "Working dogs (Swahili coast)",
     "layer": "flagship",
     "regionId": "swahili",
-    "culturalAnchor": "Guard dogs of the herd; red-dog claims wait for the dog fact card. Proposal slider.",
+    "culturalAnchor": "Dogs that guard the herd.",
     "lesson": "One guard can only watch so much.",
     "slider": {
       "id": "guarding_range",
@@ -579,7 +584,7 @@ const RECORDS = [
     "species": "Asian elephant",
     "layer": "flagship",
     "regionId": "chinese",
-    "culturalAnchor": "Heritage and conservation in southern Yunnan; the Dai story and Man Shu wait for the fact card.",
+    "culturalAnchor": "Caring for elephants in southern Yunnan.",
     "lesson": "Food in sets the work out.",
     "slider": {
       "id": "food_supply",
@@ -608,7 +613,7 @@ const RECORDS = [
     "species": "Water buffalo",
     "layer": "flagship",
     "regionId": "chinese",
-    "culturalAnchor": "Paddy-field helpers; the buffalo story waits for the fact card.",
+    "culturalAnchor": "Helpers in the rice paddy fields.",
     "lesson": "A small input can steer a big system.",
     "slider": {
       "id": "small_input",
