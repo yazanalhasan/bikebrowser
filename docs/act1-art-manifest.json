@@ -11231,6 +11231,230 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "fruit_fly_idle",
+      "target_repo_path": "public/game/husbandry/lab-organisms/fruit_fly_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        28,
+        20
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "60d6fe6ec12078e871040c7ac2376ed4d55660faf0ee0209474a98b839c365c7",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 1111,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one big cute fruit fly, tan and golden-brown body with dark stripes, large round red eyes, clear see-through wings folded back over the body, six thin legs, a bench-sized friendly insect, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "fruit_fly_action",
+      "target_repo_path": "public/game/husbandry/lab-organisms/fruit_fly_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        28,
+        21
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "2f186768a9a5b7fbdfa2ce537f214b1b2e42bdb8099b90f4db25384a785264b6",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 5037,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one big cute fruit fly, tan and golden-brown body, large round red eyes, clear see-through wings spread open, six thin legs, flying, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "zebrafish_idle",
+      "target_repo_path": "public/game/husbandry/lab-organisms/zebrafish_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        43,
+        23
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "c3bbc3838bc7f69d2cd3ac90424ff2bc04f20589beab180774bf9774dcb6d4fc",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 1037,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, flank repainted with lengthwise stripes by rule (paint_stripes)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one small zebrafish swimming to the left, long slim torpedo-shaped pale silver body with (five long horizontal dark blue stripes from head to tail:1.5), forked striped tail fin, tiny fins, friendly, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "zebrafish_action",
+      "target_repo_path": "public/game/husbandry/lab-organisms/zebrafish_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        44,
+        23
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "1f455bbb48af64048b809d1775aaf78c4be1d92a9707cbf1de43c38628f627fe",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 5000,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, flank repainted with lengthwise stripes by rule (paint_stripes)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one zebrafish swimming to the left with its tail swishing, slim silver-gold body with (long horizontal navy blue lines running from head to tail:1.6), forked tail fin, friendly, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "lab_mouse_idle",
+      "target_repo_path": "public/game/husbandry/lab-organisms/lab_mouse_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        30,
+        16
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "3f1ec1475a5afbd995fbe6ff956a3701fe16095168d1e6f1c2d5e9b6d4732262",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 1074,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, side view of one cute pet mouse facing left, standing on all four paws, body horizontal, soft white fur, round pink ears, pink nose, black eye, a very long thin pink tail stretched out behind, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "lab_mouse_action",
+      "target_repo_path": "public/game/husbandry/lab-organisms/lab_mouse_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        23,
+        30
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "f3d49586c9a4e303d323333b66e3f0fa6017ea747e4599d6090b0d405596a94c",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 8037,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one cute pet mouse, soft white fur, pink ears and nose, black eyes, long thin tail, standing up on its hind legs sniffing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "lab_rat_idle",
+      "target_repo_path": "public/game/husbandry/lab-organisms/lab_rat_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        38,
+        23
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "d40c7cd0ec3923cf8418529afbc62f1aad4390243c4874fdd8fa5442bba2f026",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 1074,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one cute pet rat, cream white body with a brown hood over its head and shoulders, pink ears, black eyes, a long scaly pink tail, sitting on all fours, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
+    },
+    {
+      "slot": "lab_rat_action",
+      "target_repo_path": "public/game/husbandry/lab-organisms/lab_rat_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry lab-organisms)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        31,
+        38
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "88b3eb5bbf6d867291354f7dd802b221fbeb8cc6b57f6362a83ecd7364f7b6e5",
+      "qa": {
+        "score": 4,
+        "notes": "Husbandry lab-organisms 2026-12-25: viewed on contact sheets and in the running game at 3 viewports beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "ComfyUI",
+        "seed": 8222,
+        "date": "2026-12-25",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "model": "sd_xl_base_1.0.safetensors",
+        "prompt": "pixel art game sprite, 16-bit SNES style, one cute pet rat, cream white body with a brown hood, pink ears, black eyes, long pink tail, standing up on its hind legs sniffing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      }
     }
   ]
 }

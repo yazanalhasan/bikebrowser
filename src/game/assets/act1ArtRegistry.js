@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":412};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,14 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.fruit_fly_action": Object.freeze({ key: "husbandry.fruit_fly_action", path: "game/husbandry/lab-organisms/fruit_fly_action.png", anchor: "ground", width: 28, height: 21, slot: "fruit_fly_action" }),
+  "husbandry.fruit_fly_idle": Object.freeze({ key: "husbandry.fruit_fly_idle", path: "game/husbandry/lab-organisms/fruit_fly_idle.png", anchor: "ground", width: 28, height: 20, slot: "fruit_fly_idle" }),
+  "husbandry.lab_mouse_action": Object.freeze({ key: "husbandry.lab_mouse_action", path: "game/husbandry/lab-organisms/lab_mouse_action.png", anchor: "ground", width: 23, height: 30, slot: "lab_mouse_action" }),
+  "husbandry.lab_mouse_idle": Object.freeze({ key: "husbandry.lab_mouse_idle", path: "game/husbandry/lab-organisms/lab_mouse_idle.png", anchor: "ground", width: 30, height: 16, slot: "lab_mouse_idle" }),
+  "husbandry.lab_rat_action": Object.freeze({ key: "husbandry.lab_rat_action", path: "game/husbandry/lab-organisms/lab_rat_action.png", anchor: "ground", width: 31, height: 38, slot: "lab_rat_action" }),
+  "husbandry.lab_rat_idle": Object.freeze({ key: "husbandry.lab_rat_idle", path: "game/husbandry/lab-organisms/lab_rat_idle.png", anchor: "ground", width: 38, height: 23, slot: "lab_rat_idle" }),
+  "husbandry.zebrafish_action": Object.freeze({ key: "husbandry.zebrafish_action", path: "game/husbandry/lab-organisms/zebrafish_action.png", anchor: "ground", width: 44, height: 23, slot: "zebrafish_action" }),
+  "husbandry.zebrafish_idle": Object.freeze({ key: "husbandry.zebrafish_idle", path: "game/husbandry/lab-organisms/zebrafish_idle.png", anchor: "ground", width: 43, height: 23, slot: "zebrafish_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -526,6 +534,8 @@ export const ART = Object.freeze({
   "fishing_spot": "act1.props.fishing_rod",
   "fountain": "act1.props.drinking_fountain",
   "frog": "act1.animals.frog",
+  "fruit_fly_action": "husbandry.fruit_fly_action",
+  "fruit_fly_idle": "husbandry.fruit_fly_idle",
   "garage_lights": "act1.props.string_lights",
   "goat": "act1.animals.bighorn_sheep",
   "hawk": "act1.animals.hawk",
@@ -640,6 +650,10 @@ export const ART = Object.freeze({
   "jackrabbit": "act1.animals.jackrabbit",
   "javelina": "act1.animals.javelina",
   "lab_coupons": "act1.props.test_coupons",
+  "lab_mouse_action": "husbandry.lab_mouse_action",
+  "lab_mouse_idle": "husbandry.lab_mouse_idle",
+  "lab_rat_action": "husbandry.lab_rat_action",
+  "lab_rat_idle": "husbandry.lab_rat_idle",
   "lab_scale": "act1.props.balance_scale",
   "lakeedge_grass": "act1.grounds.lakeedge_grass",
   "lakeedge_water_backdrop": "act1.grounds.lakeedge_water_backdrop",
@@ -731,6 +745,8 @@ export const ART = Object.freeze({
   "workbench": "act1.props.workbench",
   "worldmap_sky_day": "act1.grounds.worldmap_sky_day",
   "wrench": "act1.props.multi_tool",
+  "zebrafish_action": "husbandry.zebrafish_action",
+  "zebrafish_idle": "husbandry.zebrafish_idle",
   "zuzu_bike": "act1.props.zuzu_bike",
   "zuzugarage_floor": "act1.grounds.zuzugarage_floor",
   "zuzugarage_wall_backdrop": "act1.grounds.zuzugarage_wall_backdrop",
