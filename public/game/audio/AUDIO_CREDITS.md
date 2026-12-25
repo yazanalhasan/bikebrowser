@@ -207,3 +207,35 @@ Made on the CPU by `scripts/audio/build_act2_sfx.py`; levels measured on the shi
 |---|---|---|---|---|
 | `sfx/bike/ebike_motor_whirr` | 1.30 s | -13.9 / -14.4 | -4.4 | hub motor spinning up and easing off (bench test and rides) |
 | `sfx/world/battery_lead_clip` | 0.18 s | -16.9 / -17.5 | -1.6 | a lead clipping onto a cell terminal in the battery workshop |
+
+## Effects re-levelled (card #168)
+
+These replace the levels given above for the same files. `scripts/audio/level_sfx.py` turned them down or up (gain, at most 5 dB of limiting) so every effect measures -25.5 to -18 LUFS. Sources and licences are unchanged.
+
+| File | LUFS before | LUFS (.ogg / .mp3) | True peak (dBTP) |
+|---|---|---|---|
+| `sfx/bike/bike_bell` | -14.2 | -18.7 / -18.9 | -6.6 |
+| `sfx/bike/bike_stop` | -16.1 | -18.8 / -19.1 | -4.7 |
+| `sfx/bike/brake_tap` | -24.1 | -23.6 / -23.7 | -1.5 |
+| `sfx/bike/bridge_bike_roll` | -17.8 | -18.7 / -19.0 | -2.6 |
+| `sfx/bike/ebike_motor_whirr` | -13.9 | -18.6 / -19.0 | -9.1 |
+| `sfx/bike/freewheel_tick` | -18.1 | -18.4 / -20.6 | -3.5 |
+| `sfx/bike/gravel_roll` | -14.0 | -18.6 / -19.1 | -7.0 |
+| `sfx/bike/ratchet_click` | -26.0 | -24.7 / -25.1 | -1.9 |
+| `sfx/bike/tire_pump` | -14.9 | -18.6 / -19.1 | -5.8 |
+| `sfx/bike/upgrade_install` | -14.5 | -19.0 / -19.1 | -11.0 |
+| `sfx/bike/wheel_roll` | -14.2 | -18.7 / -19.0 | -6.1 |
+| `sfx/bike/wrench_turn` | -16.6 | -18.8 / -19.1 | -3.9 |
+| `sfx/ui/dialog_blip` | -13.9 | -19.5 / -19.0 | -8.2 |
+| `sfx/ui/error` | -13.9 | -18.6 / -19.0 | -8.9 |
+| `sfx/ui/panel_close` | -14.4 | -18.7 / -18.9 | -7.6 |
+| `sfx/ui/panel_open` | -14.8 | -18.7 / -18.8 | -7.9 |
+| `sfx/ui/quest_accept` | -13.9 | -18.4 / -19.1 | -7.8 |
+| `sfx/ui/quest_complete` | -13.9 | -18.5 / -19.0 | -7.4 |
+| `sfx/ui/success` | -14.3 | -18.6 / -19.1 | -6.8 |
+| `sfx/world/battery_lead_clip` | -17.1 | -18.9 / -19.0 | -2.8 |
+| `sfx/world/bridge_hold_chime` | -15.9 | -18.6 / -19.0 | -4.0 |
+| `sfx/world/checkpoint_ping` | -15.5 | -19.2 / -19.1 | -5.2 |
+| `sfx/world/collectible_pickup` | -25.2 | -24.0 / -24.1 | -1.8 |
+| `sfx/world/lab_bubbling` | -14.9 | -18.7 / -19.0 | -5.4 |
+| `sfx/world/object_inspect` | -16.9 | -18.4 / -19.0 | -4.3 |

@@ -26,7 +26,7 @@ The `AudioManager` tries `.ogg` first, then `.mp3`. Ship both for every effect, 
 
 - **Every file must be in `AUDIO_CREDITS.md`** with its source, licence and URL. `tests/audio-files-present.test.mjs` fails if a manifest key has no file, a file is empty, or a file is not credited.
 - **Sources:** CC0 only (Kenney packs, Freesound clips marked CC0), or an original made with free tools. No paid or hosted generators.
-- **Loudness:** effects -14 LUFS, ambient and stingers -16 LUFS, true peak no higher than -1 dBTP. One-shots under 2 seconds.
+- **Loudness:** every effect file -25.5 to -18 LUFS (`scripts/audio/loudness_targets.json`; after any build run `python scripts/audio/level_sfx.py`, check with `measure_loudness.py --check`). How loud a cue plays is its manifest `volume`. Ambient and stingers -16 LUFS, true peak no higher than -1 dBTP. One-shots under 2 seconds.
 - **Style:** warm, playful, gentle; never harsh or startling; no vocals. An error sound is a soft "try again", never a buzzer.
 - The effects, ambient loops and two stingers are built by `python scripts/audio/build_act1_sfx.py --kenney <folder>`; then `node scripts/audio/write_audio_credits.mjs` rewrites the credits.
 - Music is not part of that script. Changing music needs the owner's approval.
@@ -168,7 +168,7 @@ Then optionally wire it into `SCENE_MUSIC_ALT` or use `getMusicByStyle('hybrid')
 ## Guidelines
 
 - Keep files short: music loops ~30-60s, SFX < 2s, stingers < 4s
-- Normalize loudness to -14 LUFS (music) / -12 LUFS (SFX)
+- Normalize music to about -15 LUFS; effects to the window above
 - All content must be kid-safe and royalty-free / original
 - Instrumental only — no vocals
 - No copied melodies, soundalikes, or imitations of named artists
