@@ -90,6 +90,21 @@ const onScene = (page, key) => page.waitForFunction((k) => window.__phaserGame
 for (const size of SIZES) {
   const at = `${size.width}x${size.height}`;
 
+  // The camera follows Zuzu sideways, far enough to scroll the gate out of
+  // view; the sign has to stay whole. (Sign only: at the far positions Zuzu's
+  // padded art frame can touch the icon rail.)
+  for (const x of [100, 690, 900]) {
+    test(`${at}: the whole sign stays on screen at the gate (x=${x})`, async ({ page }, info) => {
+      await boot(page, size, 60, x);
+      const b = await boxes(page);
+      await page.screenshot({ path: info.outputPath(`far-${at}-${x}.png`) });
+      expect(b.sign.left, 'sign left').toBeGreaterThanOrEqual(0);
+      expect(b.sign.right, 'sign right').toBeLessThanOrEqual(size.width);
+      expect(b.sign.top, 'sign under the toast').toBeGreaterThanOrEqual(TOAST_BOTTOM);
+      expect(b.hud.filter((r) => overlaps(b.sign, r)), 'HUD over sign').toEqual([]);
+    });
+  }
+
   for (const x of [380, 530, 600]) {
     test(`${at}: Zuzu and the whole sign are clear of the HUD at the gate (x=${x})`, async ({ page }, info) => {
       await boot(page, size, 60, x);

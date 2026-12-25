@@ -161,6 +161,17 @@ export function northGateCenterY({
 }
 
 /**
+ * The nearest x to `x` at which something `width` wide, centred there, is
+ * wholly inside the view with `margin` to spare. World pixels.
+ */
+export function keepInViewX({
+  x, width, centerX, viewWidth, margin = 0,
+}) {
+  const reach = Math.max(0, (viewWidth - width) / 2 - margin);
+  return Math.min(Math.max(x, centerX - reach), centerX + reach);
+}
+
+/**
  * Where the camera should be CENTRED for a given fit.
  *
  * Centre, not scroll, on purpose. Phaser's `camera.scrollX` is the left edge
