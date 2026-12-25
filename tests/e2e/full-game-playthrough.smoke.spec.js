@@ -94,6 +94,140 @@ function seedState() {
   };
 }
 
+async function playAllQuests(page, { sabotageQuiz = false } = {}) {
+  await page.addInitScript((state) => {
+    localStorage.setItem('bikebrowser_game_save', JSON.stringify(state));
+  }, seedState());
+
+  await waitForGameBoot(page);
+
+  return page.evaluate(async (sabotageQuiz) => {
+    const [{ default: QUESTS }, questSystem, { shownChoices }] = await Promise.all([
+      import('/src/renderer/game/data/quests.js'),
+      import('/src/renderer/game/systems/questSystem.js'),
+      import('/src/renderer/game/systems/quiz/quizOrder.js'),
+    ]);
+
+    const questIds = Object.keys(QUESTS);
+
+    // Mutation check: strip the correct flag from the first quiz in the game.
+    let sabotaged = null;
+    if (sabotageQuiz) {
+      for (const questId of questIds) {
+        const quiz = QUESTS[questId].steps.find((step) => step.type === 'quiz');
+        if (!quiz) continue;
+        quiz.choices.forEach((choice) => { choice.correct = false; });
+        sabotaged = `${questId}/${quiz.id}`;
+        break;
+      }
+    }
+
+    const failures = [];
+    let state = window.__phaserGame.registry.get('gameState');
+
+    const addUnique = (list, value) => (
+      value && !list.includes(value) ? [...list, value] : list
+    );
+
+    const satisfyStep = (currentState, step) => {
+      let next = {
+        ...currentState,
+        inventory: [...(currentState.inventory || [])],
+        observations: [...(currentState.observations || [])],
+        knownRecipes: [...(currentState.knownRecipes || [])],
+        derivedAnswers: { ...(currentState.derivedAnswers || {}) },
+        materialLog: [...(currentState.materialLog || [])],
+        materialTestsCompleted: [...(currentState.materialTestsCompleted || [])],
+      };
+
+      if (step.requiredItem) {
+        next.inventory = addUnique(next.inventory, step.requiredItem);
+      }
+      if (step.requiredRecipe) {
+        next.inventory = addUnique(next.inventory, step.requiredRecipe);
+        next.knownRecipes = addUnique(next.knownRecipes, step.requiredRecipe);
+      }
+      if (step.requiredObservation) {
+        next.observations = addUnique(next.observations, step.requiredObservation);
+      }
+
+      // Template-backed material quests expect these player-derived facts.
+      next.observations = addUnique(next.observations, 'volume_known');
+      next.observations = addUnique(next.observations, 'masses_measured');
+      next.observations = addUnique(next.observations, 'densities_calculated');
+      next.materialLog = [
+        { id: 'mesquite_wood', name: 'Mesquite wood', massGrams: 8.3, recordedAt: new Date().toISOString() },
+        { id: 'copper', name: 'Copper', massGrams: 89, recordedAt: new Date().toISOString() },
+        { id: 'steel', name: 'Steel', massGrams: 78, recordedAt: new Date().toISOString() },
+      ];
+      next.materialTestsCompleted = addUnique(next.materialTestsCompleted, 'load_test_completed');
+      next.derivedAnswers = {
+        ...next.derivedAnswers,
+        lightestMaterial: 'mesquite',
+        strongestMaterial: 'steel',
+      };
+
+      return next;
+    };
+
+    for (const questId of questIds) {
+      if (state.activeQuest) {
+        failures.push(`${questId}: previous quest left activeQuest=${state.activeQuest.id}`);
+        break;
+      }
+
+      const started = questSystem.startQuest(state, questId);
+      if (!started) {
+        failures.push(`${questId}: startQuest returned null`);
+        continue;
+      }
+      state = started;
+
+      const quest = QUESTS[questId];
+      for (let guard = 0; guard < quest.steps.length + 3; guard += 1) {
+        const step = questSystem.getCurrentStep(state);
+        if (!step) break;
+
+        state = satisfyStep(state, step);
+
+        let choiceIndex;
+        if (step.type === 'quiz') {
+          // questSystem scores the order the child is SHOWN (a shuffle
+          // seeded per save), not the order in the quest file.
+          choiceIndex = shownChoices(step).findIndex((choice) => choice.correct);
+          if (choiceIndex < 0) {
+            failures.push(`${questId}/${step.id}: quiz has no correct choice`);
+            break;
+          }
+        }
+
+        const advanced = questSystem.advanceQuest(state, choiceIndex);
+        state = advanced.state;
+        if (!advanced.ok) {
+          failures.push(`${questId}/${step.id}: ${advanced.message || 'advance failed'}`);
+          break;
+        }
+
+        if (!state.activeQuest) break;
+      }
+
+      if (state.activeQuest?.id === questId) {
+        failures.push(`${questId}: quest did not finish after ${quest.steps.length + 3} advances`);
+        state = { ...state, activeQuest: null };
+      }
+    }
+
+    window.__phaserGame.registry.set('gameState', state);
+    return {
+      questCount: questIds.length,
+      completedCount: state.completedQuests.length,
+      completedQuests: state.completedQuests,
+      failures,
+      sabotaged,
+    };
+  }, sabotageQuiz);
+}
+
 test.describe('full game playthrough', () => {
   test('every shipped quest can be completed in the browser runtime', async ({ page }) => {
     const runtimeErrors = [];
@@ -102,120 +236,7 @@ test.describe('full game playthrough', () => {
       if (msg.type() === 'error') runtimeErrors.push(msg.text());
     });
 
-    await page.addInitScript((state) => {
-      localStorage.setItem('bikebrowser_game_save', JSON.stringify(state));
-    }, seedState());
-
-    await waitForGameBoot(page);
-
-    const result = await page.evaluate(async () => {
-      const [{ default: QUESTS }, questSystem] = await Promise.all([
-        import('/src/renderer/game/data/quests.js'),
-        import('/src/renderer/game/systems/questSystem.js'),
-      ]);
-
-      const questIds = Object.keys(QUESTS);
-      const failures = [];
-      let state = window.__phaserGame.registry.get('gameState');
-
-      const addUnique = (list, value) => (
-        value && !list.includes(value) ? [...list, value] : list
-      );
-
-      const satisfyStep = (currentState, step) => {
-        let next = {
-          ...currentState,
-          inventory: [...(currentState.inventory || [])],
-          observations: [...(currentState.observations || [])],
-          knownRecipes: [...(currentState.knownRecipes || [])],
-          derivedAnswers: { ...(currentState.derivedAnswers || {}) },
-          materialLog: [...(currentState.materialLog || [])],
-          materialTestsCompleted: [...(currentState.materialTestsCompleted || [])],
-        };
-
-        if (step.requiredItem) {
-          next.inventory = addUnique(next.inventory, step.requiredItem);
-        }
-        if (step.requiredRecipe) {
-          next.inventory = addUnique(next.inventory, step.requiredRecipe);
-          next.knownRecipes = addUnique(next.knownRecipes, step.requiredRecipe);
-        }
-        if (step.requiredObservation) {
-          next.observations = addUnique(next.observations, step.requiredObservation);
-        }
-
-        // Template-backed material quests expect these player-derived facts.
-        next.observations = addUnique(next.observations, 'volume_known');
-        next.observations = addUnique(next.observations, 'masses_measured');
-        next.observations = addUnique(next.observations, 'densities_calculated');
-        next.materialLog = [
-          { id: 'mesquite_wood', name: 'Mesquite wood', massGrams: 8.3, recordedAt: new Date().toISOString() },
-          { id: 'copper', name: 'Copper', massGrams: 89, recordedAt: new Date().toISOString() },
-          { id: 'steel', name: 'Steel', massGrams: 78, recordedAt: new Date().toISOString() },
-        ];
-        next.materialTestsCompleted = addUnique(next.materialTestsCompleted, 'load_test_completed');
-        next.derivedAnswers = {
-          ...next.derivedAnswers,
-          lightestMaterial: 'mesquite',
-          strongestMaterial: 'steel',
-        };
-
-        return next;
-      };
-
-      for (const questId of questIds) {
-        if (state.activeQuest) {
-          failures.push(`${questId}: previous quest left activeQuest=${state.activeQuest.id}`);
-          break;
-        }
-
-        const started = questSystem.startQuest(state, questId);
-        if (!started) {
-          failures.push(`${questId}: startQuest returned null`);
-          continue;
-        }
-        state = started;
-
-        const quest = QUESTS[questId];
-        for (let guard = 0; guard < quest.steps.length + 3; guard += 1) {
-          const step = questSystem.getCurrentStep(state);
-          if (!step) break;
-
-          state = satisfyStep(state, step);
-
-          let choiceIndex;
-          if (step.type === 'quiz') {
-            choiceIndex = step.choices?.findIndex((choice) => choice.correct);
-            if (choiceIndex < 0) {
-              failures.push(`${questId}/${step.id}: quiz has no correct choice`);
-              break;
-            }
-          }
-
-          const advanced = questSystem.advanceQuest(state, choiceIndex);
-          state = advanced.state;
-          if (!advanced.ok) {
-            failures.push(`${questId}/${step.id}: ${advanced.message || 'advance failed'}`);
-            break;
-          }
-
-          if (!state.activeQuest) break;
-        }
-
-        if (state.activeQuest?.id === questId) {
-          failures.push(`${questId}: quest did not finish after ${quest.steps.length + 3} advances`);
-          state = { ...state, activeQuest: null };
-        }
-      }
-
-      window.__phaserGame.registry.set('gameState', state);
-      return {
-        questCount: questIds.length,
-        completedCount: state.completedQuests.length,
-        completedQuests: state.completedQuests,
-        failures,
-      };
-    });
+    const result = await playAllQuests(page);
 
     expect(
       result.failures,
@@ -227,5 +248,13 @@ test.describe('full game playthrough', () => {
       !message.includes('UX audit service error'),
     );
     expect(relevantErrors).toEqual([]);
+  });
+
+  test('a quiz with no correct answer fails the playthrough', async ({ page }) => {
+    const result = await playAllQuests(page, { sabotageQuiz: true });
+
+    expect(result.sabotaged).not.toBeNull();
+    expect(result.failures).toContain(`${result.sabotaged}: quiz has no correct choice`);
+    expect(result.completedCount).toBeLessThan(result.questCount);
   });
 });
