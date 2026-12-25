@@ -12,12 +12,14 @@ import ShipPropellantScene from '../scenes/ShipPropellantScene.js';
 import ShipOxidizerScene from '../scenes/ShipOxidizerScene.js';
 import ShipStagingScene from '../scenes/ShipStagingScene.js';
 import ShipHeatShieldScene from '../scenes/ShipHeatShieldScene.js';
+import ShipLaunchWindowScene from '../scenes/ShipLaunchWindowScene.js';
 
 const BENCHES = {
   propellant: ShipPropellantScene,
   oxidizer: ShipOxidizerScene,
   staging: ShipStagingScene,
   heatShield: ShipHeatShieldScene,
+  launchWindow: ShipLaunchWindowScene,
 };
 const quest = new URLSearchParams(window.location.search).get('quest');
 

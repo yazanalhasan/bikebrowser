@@ -202,3 +202,50 @@ export const SHIP_HEAT_SHIELD_TEXT = Object.freeze({
   doneExtra: "Not all shields do this. The Space Shuttle's tiles were made to be used again.",
   done: 'Shield saved.',
 });
+
+// Lines: docs/spaceship/DIALOGUE.md, Q6. No month or year numbers on screen
+// (spec lead note 6), so Q6.fact stays off.
+export const SHIP_LAUNCH_WINDOW_TEXT = Object.freeze({
+  ...BENCH,
+  title: 'Wait for Mars',
+  open: "Ship's ready. I'm ready. Go!",
+  task: 'Mars is moving. So is Earth. Pick your launch day.',
+  repeat: 'Still waiting on a planet. Unbelievable.',
+  question: 'If we miss the good time, what then?',
+  testStep: 'Pick a day and launch. Try early, late and between.',
+  testButton: 'Launch',
+  little: 'early',
+  lot: 'late',
+  status: () => 'Pick your launch day',
+  reach: 'Can we reach Mars?',
+  yes: 'Yes',
+  no: 'No',
+  earth: 'Earth',
+  mars: 'Mars',
+  predictions: Object.freeze({
+    wait_long: 'We wait a long time for the next one.',
+    go_tomorrow: 'We can just go tomorrow.',
+    catch_up: 'We fly a bit faster and catch up.',
+  }),
+  feedback: Object.freeze({
+    wait_long: "Yeah. A really long wait. So let's not miss it.",
+    go_tomorrow: 'Tomorrow is still the wrong spot. Watch where Mars ends up.',
+    catch_up: "With what fuel? This ship can't. We wait for the next window.",
+  }),
+  outcome: Object.freeze({
+    too_early: "Too soon. We get there and Mars isn't there.",
+    too_late: 'Too late. Mars has moved on.',
+    just_right: 'The paths meet! Go, go, go!',
+  }),
+  checklist: Object.freeze({
+    too_early: 'Early launch',
+    just_right: 'Paths meet',
+    too_late: 'Late launch',
+  }),
+  names: Object.freeze({
+    any_day: 'We can fly to Mars any day we like.',
+    aim_ahead: 'You aim where Mars will be. Miss the day, and you wait.',
+    aim_at_now: 'Aim at where Mars is right now.',
+  }),
+  done: 'Launch day saved.',
+});

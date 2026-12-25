@@ -53,6 +53,13 @@ export const QUEST_RULES = Object.freeze({
     names: Object.freeze(['thicker_better', 'wears_away', 'stays_new']),
     name: 'wears_away',
   }),
+  launchWindow: Object.freeze({
+    predictions: Object.freeze(['wait_long', 'go_tomorrow', 'catch_up']),
+    answer: 'wait_long',
+    mustSee: Object.freeze(['too_early', 'just_right', 'too_late']),
+    names: Object.freeze(['any_day', 'aim_ahead', 'aim_at_now']),
+    name: 'aim_ahead',
+  }),
 });
 
 const isRecord = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
