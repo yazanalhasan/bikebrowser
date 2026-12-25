@@ -284,15 +284,6 @@ export function speak(text, options = {}) {
   return true;
 }
 
-/** Replay the last spoken line. */
-export function replay() {
-  if (_lastSpokenText) {
-    speak(_lastSpokenText, { force: true });
-    return true;
-  }
-  return false;
-}
-
 /** Cancel current speech. */
 export function cancelSpeech() {
   if (synth?.speaking || synth?.pending) {

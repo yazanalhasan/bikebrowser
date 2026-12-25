@@ -38,7 +38,7 @@ import MaterialLogEntry from './components/MaterialLogEntry.jsx';
 import HudIcon from './components/HudIcon.jsx';
 import { itemSlot, shopSlot } from './ui/hudIcons.js';
 import {
-  autoSpeak, speak, speakAsNpc, replay as replaySpeech, cancelSpeech, resetLastSpoken,
+  autoSpeak, speak, speakAsNpc, cancelSpeech, resetLastSpoken,
   resolveSpeakerToNpcId,
   isSpeechAvailable, isSpeechEnabled, setSpeechEnabled,
   setAutoSpeak, isAutoSpeakEnabled,
@@ -1265,6 +1265,15 @@ export default function GameContainer() {
     autoSpeak(said.text, dialog.voicePreference, voiceOptions);
   }, [dialog]);
 
+  // The 🔊 button reads the box as it is now, whether or not it was
+  // auto-spoken.
+  const readDialogAloud = () => {
+    speakAsNpc(nextDialogSpeech(dialog).text, dialog.voicePreference, {
+      npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
+      force: true,
+    });
+  };
+
   // Speech toggle state for UI
   const [speechOn, setSpeechOn] = useState(() => isSpeechEnabled());
   const [showGameSettings, setShowGameSettings] = useState(false);
@@ -2193,7 +2202,7 @@ export default function GameContainer() {
               {isSpeechAvailable() && (
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => replaySpeech()}
+                    onClick={readDialogAloud}
                     className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg
                                hover:bg-blue-100 active:scale-95"
                     title="Read aloud"

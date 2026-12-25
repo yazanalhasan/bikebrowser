@@ -96,3 +96,36 @@ test('the physics question says whether the answer was right', async ({ page }) 
   await tapElement(page, answer);
   await expect.poll(async () => (await said(page)).filter((t) => /^Correct!/.test(t)).length).toBe(1);
 });
+
+test('the read-aloud button reads the line on screen', async ({ page }) => {
+  await stubSpeech(page);
+  await bootToScene(page, 'StreetBlockScene');
+  // Auto-read off, the way a parent turns it off. By keyboard: a dialog
+  // strip can lie over the pause button.
+  await page.getByTitle('Pause').press('Enter');
+  await page.getByRole('button', { name: /NPC & Dialogue/ }).press('Enter');
+  const toggle = page.getByText('Auto-read dialogue').locator('..').getByRole('button');
+  // A save without the setting needs one press to write it before it flips.
+  await toggle.press('Enter');
+  if ((await toggle.innerText()).trim() !== 'OFF') await toggle.press('Enter');
+  await expect(toggle).toHaveText('OFF');
+  await page.getByRole('button', { name: '✕' }).press('Enter');
+  await clearSaid(page);
+  const show = (text) => page.evaluate((line) => window.__phaserGame.registry.set(
+    'dialogEvent', { speaker: 'Mr. Chen', text: line, choices: null, step: null },
+  ), text);
+  const read = async () => {
+    await clearSaid(page);
+    await tapElement(page, dialog(page).getByTitle('Read aloud'));
+    return said(page);
+  };
+
+  await show('The first thing I said.');
+  await expect(dialog(page)).toContainText('first thing');
+  expect(await said(page), 'auto-read is off').toEqual([]);
+  expect(await read()).toEqual(['The first thing I said.']);
+
+  await show('The second thing I said.');
+  await expect(dialog(page)).toContainText('second thing');
+  expect(await read()).toEqual(['The second thing I said.']);
+});
