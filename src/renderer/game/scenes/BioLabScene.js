@@ -11,14 +11,15 @@
  *
  * Touch and mouse: tap a station, tap a guess, drag a slider.
  * Keyboard: arrows pick and slide, Enter chooses, 1-3 guess, Esc goes back.
- * Placeholder drawings only; nothing is spoken aloud.
+ * Station art (card #626) shows when its textures are loaded; every picture
+ * has a drawn or text-only fallback. Nothing is spoken aloud.
  */
 
 import LocalSceneBase from './LocalSceneBase.js';
 import { transitionTo } from '../systems/sceneTransition.js';
 import { loadResponsiveLayout } from '../utils/loadLayout.js';
-import { ART } from '../../../game/assets/act1ArtRegistry.js';
-import { addBackdrop } from '../../../game/assets/act1Art.js';
+import { ART, ACT1_ART } from '../../../game/assets/act1ArtRegistry.js';
+import { addArt, addBackdrop, hasArt } from '../../../game/assets/act1Art.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { LAB_MODULES } from '../data/labModules.js';
 import {
@@ -141,13 +142,37 @@ export default class BioLabScene extends LocalSceneBase {
     for (const part of this._parts) part.destroy();
     this._parts = [];
     const room = this.layout.room;
-    // The painted lab wall, with a see-through sheet so the text stays clear.
-    const wall = addBackdrop(this, ART.materiallab_wall_backdrop,
-      room.x - room.w / 2, room.y - room.h / 2, room.w, room.h, { depth: 0 });
-    if (wall) this._keep(wall);
-    this._panel(room.x, room.y, room.w - 12, room.h - 12, 0xcfe0d4, null, 0.82);
+    // The gallery, or else the painted lab wall; a see-through sheet over
+    // either keeps the text clear.
+    const gallery = this._renderGallery(room);
+    if (!gallery) {
+      const wall = addBackdrop(this, ART.materiallab_wall_backdrop,
+        room.x - room.w / 2, room.y - room.h / 2, room.w, room.h, { depth: 0 });
+      if (wall) this._keep(wall);
+    }
+    this._panel(room.x, room.y, room.w - 12, room.h - 12, 0xcfe0d4, null, gallery && !this._module ? 0.55 : 0.82);
     if (this._module) this._renderBench();
     else this._renderMenu();
+  }
+
+  /** The gallery picture, filling the room without stretching. */
+  _renderGallery(room) {
+    const key = ART.lab_gallery;
+    if (!hasArt(this, key)) return false;
+    const { width, height } = ACT1_ART[key];
+    const scale = Math.max(room.w / width, room.h / height);
+    const img = this._keep(addArt(this, key, room.x, room.y, { scale, anchor: 'icon', depth: 0 }));
+    img.setCrop((width - room.w / scale) / 2, (height - room.h / scale) / 2,
+      room.w / scale, room.h / scale);
+    return true;
+  }
+
+  /** A picture fitted inside a layout box, or null when it is not loaded. */
+  _picture(slot, box, depth = 3) {
+    const key = ART[slot];
+    if (!hasArt(this, key)) return null;
+    const scale = Math.min(box.w / ACT1_ART[key].width, box.h / ACT1_ART[key].height);
+    return this._keep(addArt(this, key, box.x, box.y, { scale, anchor: 'icon', depth }));
   }
 
   _renderHeader(title, subtitle) {
@@ -171,9 +196,19 @@ export default class BioLabScene extends LocalSceneBase {
       const note = open
         ? (module.rig ? 'Open' : 'Open. This bench is still being built.')
         : `Locked. ${module.hint}`;
-      const wrap = { wordWrap: { width: o.w - 16 } };
-      this._text(o.x, o.y - o.h * 0.24, `${module.region}: ${module.title}`, 15, { fontStyle: 'bold', ...wrap });
-      this._text(o.x, o.y + o.h * 0.18, note, 12, wrap);
+      // With a picture, the words move over to its right.
+      const art = this.layout[`station_art_${module.stage}`];
+      const picture = this._picture(module.art, art);
+      const left = picture ? art.x + art.w / 2 : o.x - o.w / 2;
+      const width = o.x + o.w / 2 - left;
+      if (picture && !open) {
+        picture.setAlpha(0.45);
+        this._picture('lab_locked',
+          { x: art.x + art.w * 0.3, y: art.y + art.h * 0.2, w: art.w * 0.4, h: art.h * 0.5 }, 4);
+      }
+      const wrap = { wordWrap: { width: width - (picture ? 10 : 16) } };
+      this._text(left + width / 2, o.y - o.h * 0.24, `${module.region}: ${module.title}`, 15, { fontStyle: 'bold', ...wrap });
+      this._text(left + width / 2, o.y + o.h * 0.18, note, 12, wrap);
     });
   }
 
@@ -209,6 +244,9 @@ export default class BioLabScene extends LocalSceneBase {
     this._box(back, { onTap: () => this._closeBench() });
     this._text(back.x, back.y, 'All benches', 15);
 
+    // Stage 0 builds its bench from separate pictures; the others show theirs
+    // beside the live apparatus.
+    if (module.rig !== 'life-needs') this._picture(module.art, this.layout.bench_art);
     APPARATUS[module.rig]?.(this, this.layout.bench_plant, value, bench.values);
     this._renderIndicator(value);
     module.sliders.forEach((slider, i) => this._renderSlider(slider, this.layout[`bench_slider_${i}`], i));
@@ -246,6 +284,8 @@ export default class BioLabScene extends LocalSceneBase {
     const knobX = track.left + (track.width * bench.values[slider.id]) / 100;
     this._keep(this.add.circle(knobX, track.y, 14, live ? FOCUS : 0x8a9a90)
       .setStrokeStyle(2, 0xffffff).setDepth(4));
+    const dial = this._picture('lab_dial', { x: knobX, y: track.y, w: 26, h: 26 }, 4);
+    if (dial && !live) dial.setTint(0x9aa8a0);
     const [low, high] = slider.ends || ['less', 'more'];
     this._text(o.x - o.w / 2 + 34, o.y - 16, low, 12);
     this._text(o.x + o.w / 2 - 34, o.y - 16, high, 12);
@@ -376,6 +416,44 @@ function drawCurve(g, module, values, id, box) {
   g.fillStyle(FOCUS).fillCircle(now.x, now.y, 6);
 }
 
+const LIFE_NEEDS_ART = ['lab_desk', 'lab_plant', 'lab_watering_can', 'lab_lamp', 'lab_bottle'];
+
+/**
+ * Stage 0 from its separate pictures: the plant yellows, browns and shrinks
+ * as health falls, the lamp glows with the light, and a gauge under the can
+ * and the bottle shows how much. False when any picture is not loaded.
+ */
+function lifeNeedsPictures(scene, o, health, values) {
+  if (!LIFE_NEEDS_ART.every((slot) => hasArt(scene, ART[slot]))) return false;
+  // Offsets are in art pixels: the set is 153 wide and 141 tall.
+  const unit = Math.min(o.w / 153, o.h / 141);
+  const floor = o.y + (141 * unit) / 2;
+  const top = floor - 37 * unit;
+  const put = (slot, dx, y, depth) => scene._keep(
+    addArt(scene, ART[slot], o.x + dx * unit, y, { scale: unit, anchor: 'ground', depth }),
+  );
+  const g = scene._keep(scene.add.graphics().setDepth(2));
+  g.fillStyle(0xffd84d, (values.light / 100) * 0.8)
+    .fillCircle(o.x + 44 * unit, top - 46 * unit, 20 * unit);
+  put('lab_desk', 0, floor, 2);
+  put('lab_watering_can', -48, top, 3);
+  put('lab_lamp', 56, top, 3);
+  const h = health / 100;
+  const plant = put('lab_plant', 0, top, 3);
+  plant.setScale(unit, unit * (0.75 + 0.25 * h));
+  if (h < 0.7) plant.setTint(h >= 0.35 ? 0xe8d070 : 0xa07850);
+  put('lab_bottle', 34, top, 4);
+  const gauges = scene._keep(scene.add.graphics().setDepth(3));
+  for (const [dx, color, amount] of [[-32, 0x3b82c4, values.water], [32, 0x7a9a3a, values.nutrient]]) {
+    const x = o.x + (dx - 18) * unit;
+    const y = floor - 24 * unit;
+    gauges.fillStyle(0xffffff).fillRect(x, y, 36 * unit, 7 * unit);
+    gauges.fillStyle(color).fillRect(x, y, (36 * unit * amount) / 100, 7 * unit);
+    gauges.lineStyle(1, 0x1f2a24).strokeRect(x, y, 36 * unit, 7 * unit);
+  }
+  return true;
+}
+
 /**
  * Placeholder apparatus per rig, drawn inside its layout entry.
  * The plant droops and browns as health falls; the can, lamp and bottle
@@ -467,6 +545,7 @@ const APPARATUS = {
       { x: o.x - o.w / 2, y: o.y + o.h * 0.16, w: o.w, h: o.h * 0.34 });
   },
   'life-needs': (scene, o, health, values) => {
+    if (lifeNeedsPictures(scene, o, health, values)) return;
     const g = scene._keep(scene.add.graphics().setDepth(2));
     const h = health / 100;
     const potTop = o.y + o.h * 0.2;

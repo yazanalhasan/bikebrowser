@@ -28,7 +28,7 @@ test('lead notes: no percentages, thin air, channels level off, salt not heat', 
   assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa/i);
   assert.match(LAB_MODULES[6].concept, /thin air/i);
   assert.doesNotMatch(LAB_MODULES[6].concept, /pressure/i);
-  assert.match(LAB_MODULES[4].notebook, /levels off/);
+  assert.match(LAB_MODULES[4].secondLook, /speed stops going up/);
   assert.match(LAB_MODULES[3].notebook, /Salt is the problem here, not heat/);
   assert.match(LAB_MODULES[3].notebook, /hump holds fat, not water/);
 });
@@ -71,6 +71,22 @@ test('after naming, only one thing changes at a time', () => {
   bench = setSlider(life, bench, 'water', 100);
   bench = setSlider(life, bench, 'light', 0);
   assert.deepEqual(bench.values, { water: 55, light: 0, nutrient: 55 });
+});
+
+test('stage 0 and the locked stages say what TEXT.md says', () => {
+  const [zero, , , , arabia, reef, air] = LAB_MODULES;
+  assert.equal(zero.predict.question, 'You give the plant way too much water. What happens?');
+  assert.equal(zero.concept, 'Too little hurts. Too much hurts too. Life needs balance.');
+  assert.match(zero.notebook, /^A plant needs water, light, air and plant food\./);
+  assert.match(zero.garage, /^Bike tires need balance too\./);
+  assert.match(arabia.concept, /^A difference in crowding drives diffusion\./);
+  assert.match(arabia.garage, /^Wind is air moving too\./);
+  assert.match(reef.notebook, /^Algae live inside coral/);
+  assert.match(air.garage, /^A plane feels thin air too\./);
+  for (const m of [zero, arabia, reef, air]) {
+    assert.equal(m.predict.answer, 0, m.id);
+    assert.equal(m.predict.feedback.length, m.predict.choices.length, m.id);
+  }
 });
 
 // Stages 1-3 share one walk: guess, move the one slider to its end, name.
@@ -119,6 +135,25 @@ test('stage 3: more salt outside, less water in the cell', () => {
   assert.equal(reading(m, bench), 10);
   bench = setSlider(m, bench, 'salt', 20);
   assert.equal(reading(m, bench), 100);
+});
+
+test('each station names its own picture slot and every shape places it', () => {
+  assert.deepEqual(LAB_MODULES.map((m) => m.art), [
+    'lab_life_needs', 'lab_alpine', 'lab_folding', 'lab_cell',
+    'lab_membrane', 'lab_reef', 'lab_thin_air', 'lab_capstone_link',
+  ]);
+  for (const shape of [layout, layout.portrait, layout.landscapeCompact]) {
+    assert.ok(shape.objects.bench_art);
+    for (let i = 0; i < 8; i += 1) {
+      const art = shape.objects[`station_art_${i}`];
+      const card = shape.objects[`station_${i}`];
+      assert.ok(Math.abs(art.x - card.x) + art.w / 2 <= card.w / 2, `station_art_${i} inside its card`);
+      assert.ok(Math.abs(art.y - card.y) + art.h / 2 <= card.h / 2, `station_art_${i} inside its card`);
+    }
+  }
+  const scene = read('src/renderer/game/scenes/BioLabScene.js');
+  assert.match(scene, /hasArt\(this, key\)/);
+  assert.match(scene, /if \(lifeNeedsPictures\(scene, o, health, values\)\) return;/);
 });
 
 test('every layout shape places everything the scene asks for', () => {

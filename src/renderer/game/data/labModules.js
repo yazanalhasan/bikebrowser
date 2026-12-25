@@ -14,8 +14,10 @@
  *   3. Optional: draw its apparatus in BioLabScene (APPARATUS).
  *   Slider rows come from `bench_slider_0..2` in public/layouts/bio-lab.layout.json.
  *
+ * `art` is the station's picture slot in the art registry.
+ *
  * Child is 9: short sentences.
- * Screen text for stages 1-3: docs/bio-lab/TEXT.md (branch docs/bio-lab-text).
+ * Screen text for stages 0-6: docs/bio-lab/TEXT.md (branch docs/bio-lab-text).
  *
  * The region quest ids below (andes_biology and so on) are not quests in
  * data/quests.js yet. Whoever builds a region's biology quest uses that id,
@@ -26,6 +28,7 @@ export const LAB_MODULES = [
   {
     id: 'life_needs',
     stage: 0,
+    art: 'lab_life_needs',
     region: 'Neighborhood',
     title: 'Life Needs Bench',
     unlock: { type: 'always' },
@@ -38,9 +41,14 @@ export const LAB_MODULES = [
     ],
     indicator: { id: 'health', label: 'Plant health' },
     predict: {
-      question: 'What happens if you give too much water?',
-      choices: ['It grows more and more', 'It gets sick', 'Nothing changes'],
-      answer: 1,
+      question: 'You give the plant way too much water. What happens?',
+      choices: ['It gets sick', 'It grows bigger and bigger', 'Nothing changes'],
+      answer: 0,
+      feedback: [
+        'Yes! The roots need air too. Too much water pushes the air out.',
+        'Not quite. Some water helps. Too much leaves no air for the roots. Try the slider.',
+        'Not quite. The plant can feel it. Slide the water up and watch.',
+      ],
     },
     test: {
       slider: 'water',
@@ -49,13 +57,14 @@ export const LAB_MODULES = [
       ask: 'Slide Water slowly all the way up. Watch the plant.',
       again: 'Go back to the middle. Watch the plant there. Then go to the top.',
     },
-    concept: 'Too much and too little both hurt. Life needs balance.',
-    notebook: 'Every living thing needs a window, not a maximum. Too little is death. Too much is death too.',
-    garage: 'A bike chain needs oil. Too little and it grinds. Too much and it grabs dirt.',
+    concept: 'Too little hurts. Too much hurts too. Life needs balance.',
+    notebook: 'A plant needs water, light, air and plant food. It needs enough of each. More is not always better.',
+    garage: 'Bike tires need balance too. Too little air, and riding is hard work. Too much air, and the ride gets very bumpy.',
   },
   {
     id: 'alpine_microbes',
     stage: 1,
+    art: 'lab_alpine',
     region: 'Andes',
     title: 'Alpine Microbe Chamber',
     unlock: { type: 'quest', questId: 'andes_biology' },
@@ -86,6 +95,7 @@ export const LAB_MODULES = [
   {
     id: 'protein_folding',
     stage: 2,
+    art: 'lab_folding',
     region: 'Anatolia',
     title: 'Protein Folding Bench',
     unlock: { type: 'quest', questId: 'anatolia_biology' },
@@ -111,6 +121,7 @@ export const LAB_MODULES = [
   {
     id: 'water_retention',
     stage: 3,
+    art: 'lab_cell',
     region: 'Zagros',
     title: 'Cell Water Chamber',
     unlock: { type: 'quest', questId: 'zagros_biology' },
@@ -136,6 +147,7 @@ export const LAB_MODULES = [
   {
     id: 'membrane_transport',
     stage: 4,
+    art: 'lab_membrane',
     region: 'Arabia',
     title: 'Membrane Bench',
     unlock: { type: 'quest', questId: 'arabia_biology' },
@@ -143,13 +155,26 @@ export const LAB_MODULES = [
     rig: null,
     sliders: [{ id: 'difference', label: 'Difference' }],
     indicator: { id: 'diffusion', label: 'Speed across' },
-    concept: 'A bigger difference pushes faster. Channels help, until they are all busy.',
-    notebook: 'Simple diffusion speeds up in step with the difference. Through channel proteins it levels off once the channels are busy.',
-    garage: 'Air rushes out of a tire faster when the pressure inside is much higher than outside.',
+    predict: {
+      question: 'One side is crowded with tiny pieces. We make the difference twice as big. How fast do they cross now?',
+      choices: ['About twice as fast', 'The same speed', 'Slower'],
+      answer: 0,
+      feedback: [
+        'Yes! A bigger difference means faster crossing.',
+        'Not quite. More pieces on one side means more of them bump across. Try it.',
+        'Not quite. A bigger difference pushes things along faster. Watch the meter.',
+      ],
+    },
+    // Shown once the helper doors open.
+    secondLook: 'Helper doors let some pieces cross much faster. But when all the doors are busy, the speed stops going up.',
+    concept: 'A difference in crowding drives diffusion. Diffusion means spreading out.',
+    notebook: 'Things spread from crowded places to less crowded places. Cells have doors to help. To push the other way, a cell must spend energy.',
+    garage: 'Wind is air moving too. Air pushes from high pressure toward low pressure. Sailors use that wind.',
   },
   {
     id: 'coral_reef',
     stage: 5,
+    art: 'lab_reef',
     region: 'Swahili Coast',
     title: 'Coral Reef Tank',
     unlock: { type: 'quest', questId: 'swahili_biology' },
@@ -157,13 +182,24 @@ export const LAB_MODULES = [
     rig: null,
     sliders: [{ id: 'temperature', label: 'Water heat' }, { id: 'light', label: 'Light' }, { id: 'pollution', label: 'Pollution' }],
     indicator: { id: 'bleaching', label: 'Bleaching' },
-    concept: 'Coral needs tiny algae living inside it. Stress breaks the team.',
-    notebook: 'The reef boat threads between reefs. The coral and its algae hold on to each other. That bond can break.',
-    garage: 'A bike needs chain and gear to work together. Break the team and it stops.',
+    predict: {
+      question: 'The sea gets warmer than usual and stays warm for weeks. What happens to the coral?',
+      choices: ['It turns white', 'It turns bright green', 'It stays the same'],
+      answer: 0,
+      feedback: [
+        'Yes! The stressed coral pushes out its tiny algae. They gave it color and food.',
+        'Not quite. The coral loses its algae, so it loses color. Slide and watch.',
+        'Not quite. Coral is picky about warmth. Watch it closely.',
+      ],
+    },
+    concept: 'Coral and tiny algae are partners. Stress can break the team.',
+    notebook: 'Algae live inside coral and share food. A white coral is not dead yet. If things cool down soon, it can get its partners back.',
+    garage: 'A sailboat is a team too. The sail catches wind, and the mast holds the sail up. If one breaks, the boat is in trouble.',
   },
   {
     id: 'low_pressure_plant',
     stage: 6,
+    art: 'lab_thin_air',
     region: 'Yunnan',
     title: 'Thin Air Plant Chamber',
     unlock: { type: 'quest', questId: 'yunnan_biology' },
@@ -173,13 +209,24 @@ export const LAB_MODULES = [
     // study came from low oxygen. No percentages on screen.
     sliders: [{ id: 'air', label: 'Thin air' }],
     indicator: { id: 'growth', label: 'Growth and red color' },
-    concept: 'Thin air slows growth. With little oxygen, the plant makes more red protector color.',
-    notebook: 'The plane needs a longer runway up high. The plant grows slower in thin air but makes more defense.',
-    garage: 'Thin air gives wings less to push on, so a plane needs a longer runway.',
+    predict: {
+      question: 'We pump out air until it is thin. Will the lettuce leaves grow bigger or smaller?',
+      choices: ['Smaller', 'Bigger', 'Just the same'],
+      answer: 0,
+      feedback: [
+        'Yes! In thin air, this lettuce grew smaller leaves. It also got redder.',
+        'Good guess, but this lettuce grew smaller leaves. Slide and watch.',
+        'Not quite. The thin air changed this lettuce. Watch the leaves.',
+      ],
+    },
+    concept: 'In thin air, this lettuce grew smaller. It also made more red stuff that helps protect it.',
+    notebook: 'Scientists grew red lettuce in thin air. The leaves were smaller and redder. Other plants and other air mixes may act differently.',
+    garage: 'A plane feels thin air too. It speeds up more slowly, so it may need more runway to take off.',
   },
   {
     id: 'design_extremophile',
     stage: 7,
+    art: 'lab_capstone_link',
     region: 'Space',
     title: 'Design-a-Microbe Bench',
     unlock: { type: 'quest', questId: 'spaceship_engineering', allEarlierStages: true },
