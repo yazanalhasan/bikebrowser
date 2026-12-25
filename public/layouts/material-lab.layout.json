@@ -62,7 +62,7 @@
     "_note": "The phone column (plan 0.5). The landscape block is an 800x600 bench, and contain-fitting that onto 390px is zoom 0.4875 — every label lands at 5 CSS px. Here the fit is 0.975. Rows: title 0-56, readout 56-97, samples 100-170, START and slow replay 173-219, chart 262-438, callout or takeaway 443-491, the machine (scaled to fit) to 690, the instrument bench 660-800, the way out below.",
     "objects": {
       "rig_selector": {
-        "y": 120,
+        "y": 118,
         "h": 50,
         "_note": "Card #203: the SAMPLES header rides 14 above the cards and has to clear the force readout, which is two rows (to about y=97) once the numbers are live."
       },
@@ -90,11 +90,11 @@
       },
       "density_scale": {
         "x": 82,
-        "displayY": 668,
-        "platformY": 692,
+        "displayY": 671,
+        "platformY": 697,
         "artX": 330,
         "artY": 640,
-        "_note": "Left, with the three 42-56 wide buttons at x-50, x, x+50 all on screen (card #203) and their row below the machine's feet. The LCD is 90 wide, the machine is narrowed to about x 137-263, and the station lifts to clear the HUD's bottom-left corner — at x=104 the lifted display crossed into the machine's column and covered the crosshead 11% mid-pull at 360x740 and 375x667."
+        "_note": "Left, with the three 42-56 wide buttons at x-50, x, x+50 all on screen (card #203) and their row below the machine's feet. displayY and platformY are also picked so SCALE and the button words keep every pixel row at 0.975 zoom. The LCD is 90 wide, the machine is narrowed to about x 137-263, and the station lifts to clear the HUD's bottom-left corner — at x=104 the lifted display crossed into the machine's column and covered the crosshead 11% mid-pull at 360x740 and 375x667."
       },
       "density_calipers": {
         "x": 262,

@@ -195,6 +195,25 @@ body {
   }
 }
 
+/* The Materials Lab on an upright phone has controls in the band above
+ * (START TEST, Slow replay), so its toasts go along the bottom, beside
+ * the Leave button (card #203). */
+@media (max-width: 640px) and (orientation: portrait) {
+  .game-toast-stack[data-scene="MaterialLabScene"] {
+    top: auto;
+    bottom: 0.5rem;
+    left: 6.75rem;
+    right: 0.5rem;
+  }
+
+  /* 12px, so the longest warning stays below the instrument bench. */
+  .game-toast-stack[data-scene="MaterialLabScene"] .game-toast {
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+}
+
 /* A short landscape screen (a phone on its side, a 1024x486 window):
  * anchor at the top centre under the scene heading. */
 @media (max-height: 500px) {

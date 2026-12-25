@@ -2507,7 +2507,7 @@ export default function GameContainer() {
       {/* Hidden while a dialog is open: a hint floating over the conversation
           it is hinting about is just noise. */}
       {phase === 'playing' && !dialog && aiToasts.length > 0 && (
-        <div className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
+        <div data-scene={activeSceneKey} className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
           {aiToasts.map((toast) => {
             const icon = toast.severity === 'critical' ? <HudIcon slot="toast:critical" />
               : toast.severity === 'warning' ? <HudIcon slot="toast:warning" />

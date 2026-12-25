@@ -54,11 +54,12 @@ async function measure(page) {
     // Scenery and the faint grid are meant to be drawn over.
     const solid = all.filter((o) => o.depth > 0 && o.type !== 'Graphics');
     const others = (skip) => solid.filter((o) => !skip.includes(o)).map(named);
-    const dom = [...document.querySelectorAll('button, [data-hud-card]')]
+    const dom = [...document.querySelectorAll('button, [data-hud-card], [data-toast]')]
       .map((el) => {
         const r = el.getBoundingClientRect();
         return {
           name: el.dataset.testid || el.textContent.trim(),
+          toast: el.hasAttribute('data-toast'),
           left: r.x, top: r.y, right: r.x + r.width, bottom: r.y + r.height,
         };
       })
@@ -70,6 +71,14 @@ async function measure(page) {
       bannerOthers: [...others([banner, sc._teachingCalloutText]), ...dom],
       samples: named(samples),
       samplesOthers: [...others([samples]), ...dom],
+      toasts: dom.filter((r) => r.toast),
+      // Not the 200x28 walk-in exit strip: it has no label, there is no
+      // way to walk here, the toast passes taps through, and the HUD's
+      // Leave button (in `dom`) is the way out.
+      controls: [
+        ...solid.filter((o) => !(o.width === 200 && o.height === 28)).map(named),
+        ...dom.filter((r) => !r.toast),
+      ],
       heading: heading && heading.alpha > 0.05 && heading.visible ? named(heading) : null,
       dom,
     };
@@ -80,7 +89,27 @@ const hits = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0
   && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
 const hitting = (a, list) => list.filter((b) => hits(a, b)).map((b) => `${a.name} / ${b.name}`);
 
+// The longest line the game raises outdoors, and the one in the review shot.
+const TOASTS = [
+  'Continue your adventure.',
+  'Extreme heat (80% water)! Step into tree shade, go indoors, or use Prickly Pear / Hydration Jelly in Pack.',
+];
+
+/** Raise a toast through the registry key the game itself writes. */
+async function raiseToast(page, message, id) {
+  await page.evaluate(([text, key]) => {
+    window.__phaserGame.registry.set('mcpAlert', { id: key, message: text, severity: 'info' });
+  }, [message, id]);
+  await expect(page.locator('[data-toast]')).toContainText(message);
+}
+
 function check(m, when) {
+  for (const t of m.toasts) {
+    expect(hitting(t, m.controls), `toast ${when}`).toEqual([]);
+    expect(t.left, `toast left edge ${when}`).toBeGreaterThanOrEqual(0);
+    expect(t.right, `toast right edge ${when}`).toBeLessThanOrEqual(390);
+    expect(t.bottom, `toast bottom edge ${when}`).toBeLessThanOrEqual(844);
+  }
   for (const b of m.buttons) {
     expect(b.left, `${b.name} left edge ${when}`).toBeGreaterThanOrEqual(0);
     expect(b.right, `${b.name} right edge ${when}`).toBeLessThanOrEqual(390);
@@ -102,6 +131,14 @@ test('Materials Lab fits a 390x844 phone: buttons, banner, SAMPLES, heading', as
   await page.screenshot({ path: testInfo.outputPath('390x844-idle.png') });
   expect(idle.banner, 'the status banner is up').not.toBeNull();
   check(idle, 'at rest');
+
+  for (const [i, message] of TOASTS.entries()) {
+    await raiseToast(page, message, `bounds_${i}`);
+    const toasted = await measure(page);
+    await page.screenshot({ path: testInfo.outputPath(`390x844-toast-${i}.png`) });
+    expect(toasted.toasts, 'the toast is measured').toHaveLength(1);
+    check(toasted, `with toast ${i}`);
+  }
 
   // The readout grows to two rows once the numbers are live.
   const start = await page.evaluate(([key, w2p]) => {
