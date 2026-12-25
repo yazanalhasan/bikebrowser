@@ -41,6 +41,8 @@ function keyFor(entry) {
   }
   // Act 2 e-bike art: public/game/ebike/<slot>.png, texture key ebike.<slot>
   if (rel.startsWith('public/game/ebike/')) return `ebike.${entry.slot}`;
+  // Act 2 battery workshop art: public/game/battery/<slot>.png, texture key battery.<slot>
+  if (rel.startsWith('public/game/battery/')) return `battery.${entry.slot}`;
   const parts = rel.split('/');            // public assets game act1 <dir> <file>
   const dir = parts[4];
   const name = path.basename(parts[5], '.png');
@@ -51,7 +53,7 @@ function keyFor(entry) {
 function anchorFor(entry, width, height) {
   const rel = entry.target_repo_path.split('#')[0];
   const dir = rel.split('/')[4];
-  if (rel.startsWith('public/game/ebike/')) return entry.anchor_hint === 'ground' ? 'ground' : 'icon';
+  if (rel.startsWith('public/game/ebike/') || rel.startsWith('public/game/battery/')) return entry.anchor_hint === 'ground' ? 'ground' : 'icon';
   if (entry.kind === 'scene_ground') {
     return Math.max(width, height) >= BACKDROP_MIN ? 'backdrop' : 'tile';
   }

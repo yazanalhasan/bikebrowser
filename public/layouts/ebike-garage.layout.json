@@ -27,6 +27,26 @@
       "x": 640,
       "y": 476
     },
+    "battery_station": {
+      "x": 736,
+      "y": 256,
+      "w": 131,
+      "h": 121
+    },
+    "battery_collision": {
+      "x": 736,
+      "y": 274,
+      "w": 112,
+      "h": 36
+    },
+    "battery_label": {
+      "x": 736,
+      "y": 184
+    },
+    "interact_battery": {
+      "x": 736,
+      "y": 330
+    },
     "bike_hero": {
       "x": 640,
       "y": 452

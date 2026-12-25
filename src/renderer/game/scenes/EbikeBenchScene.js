@@ -25,6 +25,7 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
+import { startBatteryWorkshop } from './BatteryPackScene.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { ebikeArtKey, EBIKE_ART_BY_KEY } from '../data/ebikeArt.js';
 import {
@@ -33,6 +34,7 @@ import {
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
   completeProvingRun, savedTrialMatches,
 } from '../systems/ebikeBench.js';
+import { getBatteryState, unlockedStageCount } from '../systems/batteryPack.js';
 
 export const EBIKE_BENCH_SCENE_KEY = 'EbikeBenchScene';
 export const EBIKE_BENCH_LAYOUT_KEY = 'ebikeBenchLayout';
@@ -120,6 +122,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       }).zoom || 1);
     }
 
+    this.events.on('resume', () => { this._dirty = true; }); // back from the battery workshop
     this.registry.set('overlayOpen', true);
     this.events.once('shutdown', () => this.registry.set('overlayOpen', false));
     this.scale.on('resize', this._refit, this);
@@ -450,7 +453,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       slot.options.forEach((opt, i) => {
         const x = a.x + a.labelW + i * (cw + gap);
         this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, opt.label, () => this._choose(slot.id, opt.id), {
-          selected: design[slot.id] === opt.id, sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
+          selected: design[slot.id] === opt.id && !(design.pack === 'built' && slot.id === 'capacity'), // a built pack sets its own capacity sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
         });
       });
     });
@@ -462,6 +465,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
   }
 
   _choose(slotId, optionId) {
+    if (slotId === 'pack' && optionId === 'built') {
+      const hasPack = Boolean(getBatteryState(this._gs()).bike);
+      if (!hasPack) {
+        // Nothing built yet: the "My pack" choice opens the battery workshop (at the bike-pack stage when it is open).
+        startBatteryWorkshop(this, { stage: Math.max(0, unlockedStageCount(this._gs()) - 1) });
+        return;
+      }
+    }
     const next = setDesignChoice(this._gs(), slotId, optionId);
     if (designKey(getEbikeState(next).design) !== designKey(this._eb.design)) {
       this._bench = null;

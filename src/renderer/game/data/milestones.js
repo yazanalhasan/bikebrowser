@@ -187,6 +187,20 @@ const MILESTONES = [
     dependencies: ['ms_first_battery'],
   },
   {
+    id: 'ms_battery_pack_built',
+    name: 'Pack Builder',
+    description: 'Wire cells in series for voltage and in parallel for capacity, and build a 4S2P battery pack.',
+    category: 'engineering',
+    phase: 2,
+    conditions: [
+      { type: 'build', target: 'battery_pack_built' },
+    ],
+    rewards: [
+      { type: 'skill', target: 'electrical', value: 1 },
+    ],
+    dependencies: [],
+  },
+  {
     id: 'ms_ebike_proving_run',
     name: 'Proving Run',
     description: 'Bench-test the e-bike you assembled, then ride the four-segment route with charge in reserve and the controller inside its temperature limit.',
