@@ -1,0 +1,3 @@
+# Generated and compared byte for byte by tests/act1-art-registry.test.mjs; a CRLF
+# checkout (core.autocrlf on Windows) failed the pre-push run with nothing wrong.
+src/game/assets/act1ArtRegistry.js text eol=lf

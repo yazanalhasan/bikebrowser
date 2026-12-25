@@ -9555,6 +9555,779 @@
         "score": 4,
         "notes": "Card #44 bespoke 32x32 painted pixel-art HUD/item icon; visually inspected on light & dark backgrounds, pending Dr. Yazan approval"
       }
+    },
+    {
+      "slot": "ebike_frame",
+      "target_repo_path": "public/game/ebike/ebike_frame.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        128,
+        112
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "17ec2adba50921f8ab11c907d8c9a94555573664c3423c5c7571418036c53863",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the Act 1 Zuzu bike sprite (128x112, same wheels, baseline and size as Act 1) with isolated purple noise removed and the rim halo cleaned; it is the base of ebike_complete_side"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_motor_hub",
+      "target_repo_path": "public/game/ebike/ebike_motor_hub.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        40,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "a2b28d5a5470952fde203bc819d3d63cf981ee7f6b037f46b347afb9d2b5adcf",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero hub motor, pixel-doubled: charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_battery_pack",
+      "target_repo_path": "public/game/ebike/ebike_battery_pack.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        56,
+        42
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "50605b50d9f42b87d822941d92f4019a82b3588793520aecc4e264d9d207894a",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero battery, pixel-doubled: rigid blue enclosure parallel to the down tube, dark rail, two straps, LED, connector end"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_controller",
+      "target_repo_path": "public/game/ebike/ebike_controller.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        36,
+        46
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "021f05c353ce579b5501e824214e701dcd0f08e8dff3c877716effe28f766d80",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero controller, pixel-doubled: compact pale box with two mounting tabs, vent grooves, LED and cable tail"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_charger",
+      "target_repo_path": "public/game/ebike/ebike_charger.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        54,
+        56
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "f003c2e7d222643e938fa09af74dac5d8611b916ce44a70a4cc8a96142224d66",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: cable coiled below the box; one lamp window (blank)"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_ebike.py",
+        "prompt": "one battery charger brick, boxy charcoal grey plastic case with a green glowing status light, a coiled black cable ending in a round barrel plug, and a two-pin wall plug on the other cable, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, game console, buttons, d-pad, screen, ",
+        "seed": 43,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "init_image": null,
+        "post": "scripts/art/comfy_ebike.py cut(): key flat grey ground + shadow, 8x centre sample, largest shape, value/saturation lift (1.18 / gamma 0.85), 32 colours, 1-px #2a1a14 outline, box-filter fit to max_px with hard alpha",
+        "raw_sha256": "42f7dd8791229a3a81d15f3574918b1686fbc6e154b1704a9ad1bd3aaf800cc8",
+        "date": "2026-12-24",
+        "gpu_index": 1,
+        "host": "i9-windows-local",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "ebike_display",
+      "target_repo_path": "public/game/ebike/ebike_display.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        26,
+        38
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "9f129a248a245d5515484cd312412d5bd6a73a2e99c9536550e45ab03543993c",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: the hero display, pixel-doubled: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_wiring_loom",
+      "target_repo_path": "public/game/ebike/ebike_wiring_loom.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        60,
+        40
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "a9183cb92d33e0dc7749b0f15521ef0e93e158738667348b5e8363946cbd56bd",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_workbench_overlay",
+      "target_repo_path": "public/game/ebike/ebike_workbench_overlay.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        176,
+        115
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_bench.py (Pillow, deterministic, no model)",
+      "sha256": "ace3a8a3cc2e595647c4f04cf7276381acfbdec3e3bea6361e554c7008007f89",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6b: EMPTY bench (no vehicle parts on the top or shelf): bare planked top, open shelf, drawers kept from round 5, bike-stand clamp under the frame position, one spanner, one multimeter; no pegboard rack"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_bench.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "ebike_complete_side",
+      "target_repo_path": "public/game/ebike/ebike_complete_side.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        128,
+        112
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
+      "sha256": "47ac8d5c9c0db99b73df0455f0d7db69c8678c3151ad7b5318e70d90f87c2837",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation; deviation: round 6: ebike_frame + the authored parts composited 1:1 (hub-motor drum, battery enclosure on the down tube, controller on the seat tube, handlebar display, three cables); nothing else differs from ebike_frame (asserted pixel-for-pixel by the test)"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike_v6.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean"
+      }
+    },
+    {
+      "slot": "icon_battery_full",
+      "target_repo_path": "public/game/ebike/icon_battery_full.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "c9b17fd128d2b1ef33fb6ef01eb523009b56401c789df1e835555e60195189c0",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_battery_mid",
+      "target_repo_path": "public/game/ebike/icon_battery_mid.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "f3b8f3b7f749cf177e020902b670595665918f99c1ed7dc3646d6564dc400b93",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_battery_low",
+      "target_repo_path": "public/game/ebike/icon_battery_low.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "f6c87f4ab4cef98fa3c4ce07c4c02b07321c90b9c2303a19feeeed5bd218fe42",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_charge",
+      "target_repo_path": "public/game/ebike/icon_charge.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "89f840a8dc19f4a5262c4393ae81b246512270fbe48e40be167b937537d6ae02",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_range",
+      "target_repo_path": "public/game/ebike/icon_range.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "30502dd004257b5a7e5b60db4a2c20d19726e4fe2e1f03b8854717748177c3c8",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "icon_motor_temp",
+      "target_repo_path": "public/game/ebike/icon_motor_temp.png",
+      "origin": "authored",
+      "kind": "hud_icon",
+      "replaces": "procedural stand-in (Act 2 Build 2 e-bike bench)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_ebike.py (Pillow, deterministic, no model)",
+      "sha256": "039c2b0644f3aec82ac69e41e016441e2c90b3b4a5707387cbb0b42cb436591f",
+      "qa": {
+        "score": 4,
+        "notes": "WS-B 2026-12-24: reviewed on a contact sheet beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_ebike.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px outline and top-left light/bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_cell_nmc",
+      "target_repo_path": "public/game/battery/bat_cell_nmc.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        49,
+        19
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "51fb219d2fa7ba2d7cf08494bd8258a965f99f48d6f268f4e88ac433c931a9af",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
+        "prompt": "one single cylindrical lithium battery cell lying flat horizontally, exact side view, glossy blue plastic wrap, flat silver steel cap on the left end, small raised gold button on the right end, a white stripe near the right end, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, battery pack, box, case, several batteries, group, row, charger, remote, flashlight, torch, ",
+        "seed": 16,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_battery.py cut() (comfy_ebike.cut): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline; then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo",
+        "raw_sha256": "1dd3b47680b7789a39479e387f3b494792a4a3344eb9ff29d36d521af75446a5",
+        "gpu_index": 1,
+        "date": "2026-12-24",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "bat_cell_lfp",
+      "target_repo_path": "public/game/battery/bat_cell_lfp.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        49,
+        19
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "27981b0d307a4e3449bc307b3557a868e9409c42ce6b97560b880c1edddac604",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_backdrop.py workflow() via scripts/art/comfy_battery.py",
+        "prompt": "one single cylindrical lithium battery cell lying flat horizontally, exact side view, glossy blue plastic wrap, flat silver steel cap on the left end, small raised gold button on the right end, a white stripe near the right end, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, battery pack, box, case, several batteries, group, row, charger, remote, flashlight, torch, ",
+        "seed": 16,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "as bat_cell_nmc, then finish_battery_art.py lfp_from(): blue wrap hue-shifted to green, gold ends kept (hand-authored recolour); then author_battery_quest.py mark_cell(): permanent + (right, by the nub) and - (left, flat end) painted on the body, cream with a 1-px #2a1a14 halo",
+        "raw_sha256": "1dd3b47680b7789a39479e387f3b494792a4a3344eb9ff29d36d521af75446a5",
+        "gpu_index": 1,
+        "date": "2026-12-24",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "bat_lamp_off",
+      "target_repo_path": "public/game/battery/bat_lamp_off.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        83,
+        82
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "90fe1c1022d84cf6a2857fcdc595660931ab2373b831e2bae008918b42642726",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_lamp_dim",
+      "target_repo_path": "public/game/battery/bat_lamp_dim.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        83,
+        82
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "7e691d150376f067fc624b14b2060754d298e3819940eb5c671ab9c334a28a08",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_lamp_half",
+      "target_repo_path": "public/game/battery/bat_lamp_half.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        83,
+        82
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "fd5169ef4e477237309c3de839727d283354950f0e313264c4d19d77ab6e6efc",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_lamp_bright",
+      "target_repo_path": "public/game/battery/bat_lamp_bright.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        83,
+        82
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "8bb95ef022195fa97f0575fae82cb75380a6728dee0301fb7e2a7abed4053fd1",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_lamp_glare",
+      "target_repo_path": "public/game/battery/bat_lamp_glare.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        83,
+        82
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "ad32799547bb312799a650b9e0aefa71e186f852bc6c4e75ba47941e69021463",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_lead_pos",
+      "target_repo_path": "public/game/battery/bat_lead_pos.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        40,
+        22
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "14f926efc9f079958640d9a1446afa9aac9465b641cd4a9af94b855e8c450f54",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_lead_neg",
+      "target_repo_path": "public/game/battery/bat_lead_neg.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        40,
+        22
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "17b8becaecec2721d7c7a4bd27dbae6f572f1dab002031f98b8aee54b597b1f7",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_clamp_pos",
+      "target_repo_path": "public/game/battery/bat_clamp_pos.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        22,
+        13
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "71fff444db6b7a2e480c5a231cd8c7a9c7e8cc0313b3a852bf58b11cda3ffd1f",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_clamp_neg",
+      "target_repo_path": "public/game/battery/bat_clamp_neg.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "BatteryPack",
+      "size": [
+        22,
+        13
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "8a5756c52909e41351dc267af52f47925d01ff75ba8a2335a34b1a026e19c186",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "bat_station",
+      "target_repo_path": "public/game/battery/bat_station.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 battery workshop)",
+      "scenes": "ZuzuGarage",
+      "size": [
+        131,
+        121
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "32456a0d6c27cdbbf502cb65f38fd0b0626e28f530e2bb4d071bb80658503020",
+      "qa": {
+        "score": 4,
+        "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_battery_quest.py)",
+        "seed": "deterministic",
+        "date": "2026-12-24",
+        "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
     }
   ]
 }
