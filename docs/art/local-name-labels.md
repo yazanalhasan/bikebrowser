@@ -79,7 +79,7 @@ which name no record; developer overlays; app pages outside the game; spoken aud
 "Words Mariam taught" list is a language lesson with its own display rule and is not changed by this spec.
 
 **Street signs** are not drawn with `WorldLabel`. A painted blank plate already exists
-(`street_sign_blank`, `data/act1ArtRegistry.js`), authored at street-name shape; the code notes that
+(`street_sign_blank`, `src/game/assets/act1ArtRegistry.js`), authored at street-name shape; the code notes that
 stretching art sideways looked wrong. Keep it, unstretched, for one-line signs. A two-line sign uses
 `ln_plate_sign_<regionId>`; the Arizona one follows the painted plate's style.
 
