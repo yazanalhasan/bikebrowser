@@ -201,14 +201,23 @@ export function mountCompanion(scene, config) {
      * Follow the player. Call from the scene's update().
      * @param {{x:number,y:number}} target the player sprite
      * @param {number} delta ms since the last frame
+     * @param {Array} [avoidHotspots] spots she steps away from
+     * @param {{x:number,y:number,quiet?:boolean}|null} [hold] wait here
+     *   instead of following (e.g. clear of a build site). She is placed
+     *   there at once, so she never walks across what she is clearing.
+     *   `quiet` also withholds the Talk chip and E.
      */
-    update(target, delta, avoidHotspots = []) {
+    update(target, delta, avoidHotspots = [], hold = null) {
       if (!target) return;
+      if (hold) {
+        sprite.x = hold.x;
+        sprite.y = hold.y;
+      }
       const dx = target.x - sprite.x;
       const dy = target.y - sprite.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
-      this._nearby = dist < 105;
+      this._nearby = !hold?.quiet && dist < 105;
       // She follows Zuzu everywhere, so her "Talk" chip was permanently in
       // the same patch of screen as whatever prop prompt was showing — and
       // it promised an action E would not perform, because a prop you walk
@@ -238,7 +247,9 @@ export function mountCompanion(scene, config) {
         prompt.setVisible(false);
       }
 
-      const nextPos = stepCompanionPosition(sprite, target, delta, avoidHotspots);
+      const nextPos = hold
+        ? { x: hold.x, y: hold.y, moving: false }
+        : stepCompanionPosition(sprite, target, delta, avoidHotspots);
       sprite.x = nextPos.x;
       sprite.y = nextPos.y;
       this._setState(nextPos.moving ? 'walk' : 'idle');

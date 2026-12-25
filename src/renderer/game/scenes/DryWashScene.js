@@ -406,6 +406,18 @@ export default class DryWashScene extends LocalSceneBase {
     });
   }
 
+  /**
+   * While the bridge is being built and load-tested, companions wait on the
+   * near ground, clear of the plank outlines, the rider and the load label
+   * (card #202). No Talk chip while the test ride runs.
+   */
+  getCompanionHold() {
+    if (!this._buildPhaseActive) return null;
+    if (this.registry.get('gameState')?.bridgeBuilt) return null;
+    const { x, y } = this.layout.companion_wait;
+    return { x, y, quiet: Boolean(this._bridgeRideActive) };
+  }
+
   onUpdate(delta) {
     if (this._livingBasinRendered) {
       this._updateLivingBasinQuest(delta);

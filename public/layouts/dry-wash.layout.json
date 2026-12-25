@@ -76,6 +76,11 @@
       "x": 200,
       "y": 300
     },
+    "companion_wait": {
+      "x": 260,
+      "y": 565,
+      "_note": "Feet position where a companion waits during the bridge build and load test: below the deck, including collapsed planks."
+    },
     "scene_title": {
       "x": 450,
       "y": 52,
