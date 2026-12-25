@@ -20,9 +20,10 @@
 import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
 import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
+import { emptyCarBuild } from './carModel.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
-const CURRENT_VERSION = 8;
+const CURRENT_VERSION = 9;
 
 /**
  * Map retired scene keys to the live scene that replaced them.
@@ -126,6 +127,8 @@ function defaultSave() {
       lastVisited: null,
       visitCount: {},
     },
+    carBuild: emptyCarBuild(), // car quests, body shape, frame (v9)
+    spaceship_power: null,     // the voltage lesson result, for the spaceship (v9)
     solvedObstacles: [],   // obstacle/puzzle IDs that have been solved
     milestones: {
       completed: [],       // milestone IDs
@@ -311,6 +314,19 @@ export function migrateV7toV8(data) {
 }
 
 /**
+ * v8 -> v9: the car build fields. Nothing older is touched, and a save that
+ * somehow already has them keeps them.
+ */
+export function migrateV8toV9(data) {
+  return {
+    ...data,
+    version: 9,
+    carBuild: data.carBuild ?? emptyCarBuild(),
+    spaceship_power: data.spaceship_power ?? null,
+  };
+}
+
+/**
  * A fresh id for a save.
  *
  * Only ever used as a seed, never as a secret, so a timestamp and a
@@ -342,6 +358,7 @@ export function loadGame() {
     if (migrated.version === 5) migrated = migrateV5toV6(migrated);
     if (migrated.version === 6) migrated = migrateV6toV7(migrated);
     if (migrated.version === 7) migrated = migrateV7toV8(migrated);
+    if (migrated.version === 8) migrated = migrateV8toV9(migrated);
 
     // A retired scene key is rewritten at every version, including the
     // current one — see SCENE_MIGRATION. Without this a v7 save written
