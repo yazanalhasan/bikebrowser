@@ -11289,13 +11289,13 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
       "size": [
-        54,
-        36
+        56,
+        40
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "a9cbbae0e46523fdbd88abc85e5e7c7d50adc7bcd5eb452c0dbcad2935c76e23",
+      "sha256": "f61d5c67539d2269843661ed26a0a32ce91c89efafe88de48d2ff4e28bed1ab5",
       "qa": {
         "score": 4,
         "notes": "Husbandry sheep-goats 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11323,7 +11323,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded.",
         "raw_sha256": "59de55bbeac6bc58ff1290d468843596dd57b9beac478598a084df421d130a4f",
         "gpu_index": 1,
         "date": "2026-12-25",
@@ -11344,7 +11344,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "f8a4f99af91f0fa17f47a82df7aefcd297f881f5deebd33a7052e1e72874fe20",
+      "sha256": "e1d3bd8ca5cf63d2ce64de64d36b572e70f2abfd0ea0057b4482afda1f4fc0b5",
       "qa": {
         "score": 4,
         "notes": "Husbandry sheep-goats 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11372,7 +11372,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Mirror the standing goat to face right using sheep_goat_poses.py.",
         "raw_sha256": "7d43a357a537f0e7e12a1e42df9f520dda90befe8578fe3153052e9bca641b91",
         "gpu_index": 1,
         "date": "2026-12-25",
@@ -11393,7 +11393,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "54dc2bbbdae35830441606dbb5771608d153d210d67a6fca2d41c9943bf7ce95",
+      "sha256": "7ee19e81ac20004e19703e4bc2d790b35be483597bd89468c8f780d5298556df",
       "qa": {
         "score": 4,
         "notes": "Husbandry sheep-goats 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
@@ -11421,7 +11421,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Mirror the moving goat to face right using sheep_goat_poses.py.",
         "raw_sha256": "d5b3fc00b5b2dc69e036004ed3b3ea96ba224cc9f5adfae4651dea62c7585a40",
         "gpu_index": 1,
         "date": "2026-12-25",

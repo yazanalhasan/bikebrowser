@@ -5,9 +5,9 @@ Husbandry art: sheep and goats (card #340). Every file is status **reference** (
 | key | origin | size | max | anchor | sha256 |
 |---|---|---|---|---|---|
 | `hus_sheep_idle` | generated | 54x44 | 56 | ground | `03e511e1928084abc05ee6398c77d4d64a7608478e786432bac866de124ad8d1` |
-| `hus_sheep_act` | generated | 54x36 | 56 | ground | `a9cbbae0e46523fdbd88abc85e5e7c7d50adc7bcd5eb452c0dbcad2935c76e23` |
-| `hus_goat_idle` | generated | 53x54 | 56 | ground | `f8a4f99af91f0fa17f47a82df7aefcd297f881f5deebd33a7052e1e72874fe20` |
-| `hus_goat_act` | generated | 54x47 | 56 | ground | `54dc2bbbdae35830441606dbb5771608d153d210d67a6fca2d41c9943bf7ce95` |
+| `hus_sheep_act` | generated | 56x40 | 56 | ground | `f61d5c67539d2269843661ed26a0a32ce91c89efafe88de48d2ff4e28bed1ab5` |
+| `hus_goat_idle` | generated | 53x54 | 56 | ground | `e1d3bd8ca5cf63d2ce64de64d36b572e70f2abfd0ea0057b4482afda1f4fc0b5` |
+| `hus_goat_act` | generated | 54x47 | 56 | ground | `7ee19e81ac20004e19703e4bc2d790b35be483597bd89468c8f780d5298556df` |
 
 ## Generated recipes
 
@@ -25,7 +25,7 @@ Prompt: one single domestic sheep, full body in exact side view facing right, in
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, goat, cow, dog, horns, ram, bighorn, ground shadow, grass patch, front view, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded.
 
 ### hus_goat_idle (seed 9, raw sha256 `7d43a357a537f0e7e12a1e42df9f520dda90befe8578fe3153052e9bca641b91`, GPU 1)
 
@@ -33,7 +33,7 @@ Prompt: one single domestic goat standing still in exact side view, calm friendl
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, sheep, wool, cow, deer, dog, large horns, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Mirror the standing goat to face right using sheep_goat_poses.py.
 
 ### hus_goat_act (seed 9, raw sha256 `d5b3fc00b5b2dc69e036004ed3b3ea96ba224cc9f5adfae4651dea62c7585a40`, GPU 1)
 
@@ -41,7 +41,7 @@ Prompt: one single domestic goat in exact side view with its head lowered to the
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, sheep, wool, cow, deer, dog, large horns, 
 
-Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)
+Post: comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Mirror the moving goat to face right using sheep_goat_poses.py.
 
 ## Reproduce
 

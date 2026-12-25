@@ -46,7 +46,7 @@
       "stem": "sheep_act_21",
       "ops": [],
       "description": "Sheep action frame: woolly, head lowered.",
-      "post": ""
+      "post": "Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded."
     },
     {
       "key": "hus_goat_idle",
@@ -58,7 +58,7 @@
       "stem": "goat_idle_9",
       "ops": [],
       "description": "Goat standing: brown coat, small horns, beard, faces right.",
-      "post": ""
+      "post": "Mirror the standing goat to face right using sheep_goat_poses.py."
     },
     {
       "key": "hus_goat_act",
@@ -70,7 +70,8 @@
       "stem": "goat_act_9",
       "ops": [],
       "description": "Goat action frame: brown goat walking, small horns.",
-      "post": ""
+      "post": "Mirror the moving goat to face right using sheep_goat_poses.py."
     }
-  ]
+  ],
+  "pose_edits": "sheep_goat_poses"
 }

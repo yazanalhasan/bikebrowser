@@ -356,7 +356,7 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
   "husbandry.hus_goat_act": Object.freeze({ key: "husbandry.hus_goat_act", path: "game/husbandry/sheep-goats/hus_goat_act.png", anchor: "ground", width: 54, height: 47, slot: "hus_goat_act" }),
   "husbandry.hus_goat_idle": Object.freeze({ key: "husbandry.hus_goat_idle", path: "game/husbandry/sheep-goats/hus_goat_idle.png", anchor: "ground", width: 53, height: 54, slot: "hus_goat_idle" }),
-  "husbandry.hus_sheep_act": Object.freeze({ key: "husbandry.hus_sheep_act", path: "game/husbandry/sheep-goats/hus_sheep_act.png", anchor: "ground", width: 54, height: 36, slot: "hus_sheep_act" }),
+  "husbandry.hus_sheep_act": Object.freeze({ key: "husbandry.hus_sheep_act", path: "game/husbandry/sheep-goats/hus_sheep_act.png", anchor: "ground", width: 56, height: 40, slot: "hus_sheep_act" }),
   "husbandry.hus_sheep_idle": Object.freeze({ key: "husbandry.hus_sheep_idle", path: "game/husbandry/sheep-goats/hus_sheep_idle.png", anchor: "ground", width: 54, height: 44, slot: "hus_sheep_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
