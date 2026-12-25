@@ -70,6 +70,9 @@ const STAGES = Object.freeze([
   { id: 'ride', label: 'Proving run', key: '3' },
 ]);
 
+// The controller-temperature axis of the telemetry chart, °C.
+const TEMP_AXIS = Object.freeze({ lo: 20, hi: 100 });
+
 function fmtTime(s) {
   const m = Math.floor(s / 60);
   const sec = Math.round(s % 60);
@@ -245,19 +248,20 @@ export default class EbikeBenchScene extends Phaser.Scene {
     this._box(x, y, w, h, fill, edge, { bevel: !disabled });
     const dark = (selected || primary) && !disabled;
     const color = disabled ? '#7d6a52' : dark ? C.darkText : C.cream;
-    const tx = align === 'left' ? x + 8 : x + w / 2;
+    const B = this.layout.button;
+    const tx = align === 'left' ? x + B.textX : x + w / 2;
     const ox = align === 'left' ? 0 : 0.5;
     if (sub) {
-      const name = this._text(tx, y + h / 2 - 8, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - 8 } }).setOrigin(ox, 0.5);
-      const under = this._text(tx, y + h / 2 + 8, sub, { fontSize: `${subSize}px`, color: dark ? '#4a2e0e' : disabled ? '#7d6a52' : C.dimText, align: align === 'left' ? 'left' : 'center', wordWrap: { width: w - 8 } }).setOrigin(ox, 0.5);
+      const name = this._text(tx, y + h / 2 - B.subDy, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - B.textPad } }).setOrigin(ox, 0.5);
+      const under = this._text(tx, y + h / 2 + B.subDy, sub, { fontSize: `${subSize}px`, color: dark ? '#4a2e0e' : disabled ? '#7d6a52' : C.dimText, align: align === 'left' ? 'left' : 'center', wordWrap: { width: w - B.textPad } }).setOrigin(ox, 0.5);
       // A sub-label that wraps (narrow phone buttons) would climb over the name: stack the two instead.
-      if (name.y + name.height / 2 > under.y - under.height / 2 + 2) {
+      if (name.y + name.height / 2 > under.y - under.height / 2 + B.stackGap) {
         const top = y + Math.round((h - name.height - under.height) / 2);
         name.setY(top + name.height / 2);
         under.setY(top + name.height + under.height / 2);
       }
     } else {
-      this._text(tx, y + h / 2, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - 8 }, align: align === 'left' ? 'left' : 'center' }).setOrigin(ox, 0.5);
+      this._text(tx, y + h / 2, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - B.textPad }, align: align === 'left' ? 'left' : 'center' }).setOrigin(ox, 0.5);
     }
     const zone = this.add.zone(x + w / 2, y + h / 2, w, h).setInteractive({ useHandCursor: !disabled });
     this._add(zone);
@@ -273,7 +277,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _panelBox(r, title = null) {
     this._box(r.x, r.y, r.w, r.h, C.inset, C.insetEdge, { bevel: false });
-    if (title) this._text(r.x + 8, r.y + 6, title, { fontSize: '12px', fontStyle: 'bold', color: C.dimText });
+    const I = this.layout.inset;
+    if (title) this._text(r.x + I.x, r.y + I.titleY, title, { fontSize: '12px', fontStyle: 'bold', color: C.dimText });
   }
 
   // ── render ─────────────────────────────────────────────────────────────────
@@ -292,7 +297,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
     this._box(L.panel.x, L.panel.y, L.panel.w, L.panel.h, C.panel, C.panelEdge);
     this._text(L.title.x, L.title.y, "E-bike bench", { fontSize: '22px', fontStyle: 'bold', color: '#ffd27a' });
-    if (L.subtitle?.show !== false) this._text(L.title.x, L.title.y + 26, showsProvenBuild(this._gs())
+    if (L.subtitle?.show !== false) this._text(L.subtitle.x, L.subtitle.y, showsProvenBuild(this._gs())
       ? 'Proving run logged — your e-bike is complete.'
       : eb.proven ? 'Your proven e-bike is logged. This design has not been proven.'
         : 'Assemble, test on the stand, then prove it on the road.', {
@@ -394,16 +399,16 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const cw = h.w / h.cols;
     cells.forEach((cell, i) => {
       const x = h.x + i * cw;
-      this._box(x + 2, h.y, cw - 4, h.h, C.inset, C.insetEdge, { bevel: false });
+      this._box(x + h.gap, h.y, cw - 2 * h.gap, h.h, C.inset, C.insetEdge, { bevel: false });
       if (h.stacked) {
-        this._hudIcon(cell.kind, x + cw / 2, h.y + 14, 18);
-        this._text(x + cw / 2, h.y + 28, cell.big.replace(' quoted', '').replace(' peak', '').replace(' bench', ''), { fontSize: '12px', fontStyle: 'bold' }).setOrigin(0.5, 0);
-        this._text(x + cw / 2, h.y + 46, cell.head, { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0);
+        this._hudIcon(cell.kind, x + cw / 2, h.y + h.iconY, h.iconSize);
+        this._text(x + cw / 2, h.y + h.bigY, cell.big.replace(' quoted', '').replace(' peak', '').replace(' bench', ''), { fontSize: '12px', fontStyle: 'bold' }).setOrigin(0.5, 0);
+        this._text(x + cw / 2, h.y + h.headY, cell.head, { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0);
       } else {
-        this._hudIcon(cell.kind, x + 22, h.y + h.h / 2, 26);
-        this._text(x + 42, h.y + 5, cell.big, { fontSize: '14px', fontStyle: 'bold' });
-        this._text(x + 42, h.y + 24, cell.head, { fontSize: '10px', color: C.dimText });
-        this._text(x + 42, h.y + 36, cell.small, { fontSize: '10px', color: C.dimText, wordWrap: { width: cw - 50 } });
+        this._hudIcon(cell.kind, x + h.iconX, h.y + h.iconY, h.iconSize);
+        this._text(x + h.bigX, h.y + h.bigY, cell.big, { fontSize: '14px', fontStyle: 'bold' });
+        this._text(x + h.headX, h.y + h.headY, cell.head, { fontSize: '10px', color: C.dimText });
+        this._text(x + h.smallX, h.y + h.smallY, cell.small, { fontSize: '10px', color: C.dimText, wordWrap: { width: cw - h.smallPad } });
       }
     });
   }
@@ -418,7 +423,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const t = this.layout.tabs;
     const w = t.w / STAGES.length;
     STAGES.forEach((s, i) => {
-      this._button(`tab_${s.id}`, t.x + i * w + 2, t.y, w - 4, t.h, `${s.key}  ${s.label}`, () => this._setStage(s.id), {
+      this._button(`tab_${s.id}`, t.x + i * w + t.gap, t.y, w - 2 * t.gap, t.h, `${s.key}  ${s.label}`, () => this._setStage(s.id), {
         selected: this._stage === s.id, fontSize: 14,
       });
     });
@@ -429,7 +434,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const shortfall = provingRunShortfall(this._eb.design);
     const tone = !this._message && shortfall ? 'warn' : this._messageTone;
     const toneColor = { info: C.cream, good: C.goodText, bad: C.badText, warn: C.warnText }[tone] || C.cream;
-    const msgW = f.stacked ? f.w : f.w - f.buttonW - 12;
+    const msgW = f.stacked ? f.w : f.w - f.buttonW - f.gap;
     this._text(f.x, f.y, this._message || shortfall || this._defaultHint(), {
       fontSize: '12px', color: this._message || shortfall ? toneColor : C.dimText, wordWrap: { width: msgW },
     });
@@ -459,13 +464,13 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const design = eb.design;
     DESIGN_SLOTS.forEach((slot, row) => {
       const y = a.y + row * a.rowH;
-      this._text(a.x + 4, y + a.rowH / 2 - 8, slot.label, { fontSize: '13px', fontStyle: 'bold', color: '#ffd27a', wordWrap: { width: a.labelW - 6 } });
+      this._text(a.x + a.labelX, y + a.rowH / 2 + a.labelY, slot.label, { fontSize: '13px', fontStyle: 'bold', color: '#ffd27a', wordWrap: { width: a.labelW - a.labelPad } });
       const n = slot.options.length;
-      const gap = 4;
+      const gap = a.chipGap;
       const cw = (a.w - a.labelW - gap * (n - 1)) / n;
       slot.options.forEach((opt, i) => {
         const x = a.x + a.labelW + i * (cw + gap);
-        this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, slot.id === 'capacity' ? capacityLabel(opt.id, design.chemistry) : opt.label, () => this._choose(slot.id, opt.id), {
+        this._button(`opt_${slot.id}_${opt.id}`, x, y + a.chipY, cw, a.rowH - a.chipPadY, slot.id === 'capacity' ? capacityLabel(opt.id, design.chemistry) : opt.label, () => this._choose(slot.id, opt.id), {
           // a built pack sets its own capacity
           selected: design[slot.id] === opt.id && !(design.pack === 'built' && slot.id === 'capacity'),
           sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
@@ -506,18 +511,20 @@ export default class EbikeBenchScene extends Phaser.Scene {
       `Amp limits  controller ${s.controllerLimitA} A · pack ${s.packMaxA} A · wiring ${s.wireAmpacityA} A`,
       `Quoted range  ${s.ratedRangeKm} km (level, 20 km/h, motor only)`,
     ];
-    let y = r.y + 24;
-    const compact = r.h < 150;
+    const S = this.layout.a_sheet;
+    const I = this.layout.inset;
+    let y = r.y + S.linesY;
+    const compact = r.h < S.compactBelow;
     const size = compact ? 11 : 12;
     lines.forEach((ln) => {
-      const t = this._text(r.x + 8, y, ln, { fontSize: `${size}px`, wordWrap: { width: r.w - 16 } });
-      y += t.height + (compact ? 1 : 3);
+      const t = this._text(r.x + I.x, y, ln, { fontSize: `${size}px`, wordWrap: { width: r.w - 2 * I.x } });
+      y += t.height + (compact ? S.compactLineGap : S.lineGap);
     });
     const notes = [...s.errors.map((e) => ({ ...e, tone: 'bad' })), ...s.warnings.map((w) => ({ ...w, tone: 'warn' }))];
     notes.forEach((n) => {
-      if (y > r.y + r.h - 14) return;
-      const t = this._text(r.x + 8, y, `! ${n.text}`, { fontSize: `${size}px`, color: n.tone === 'bad' ? C.badText : C.warnText, wordWrap: { width: r.w - 16 } });
-      y += t.height + 2;
+      if (y > r.y + r.h - S.noteBottom) return;
+      const t = this._text(r.x + I.x, y, `! ${n.text}`, { fontSize: `${size}px`, color: n.tone === 'bad' ? C.badText : C.warnText, wordWrap: { width: r.w - 2 * I.x } });
+      y += t.height + S.noteGap;
     });
   }
 
@@ -525,16 +532,23 @@ export default class EbikeBenchScene extends Phaser.Scene {
   _drawPreview(r) {
     const proven = showsProvenBuild(this._gs());
     const heroKey = ebikeArtKey(proven ? 'ebike_complete_side' : 'ebike_frame', this);
-    const s = this._spec;
     if (heroKey) {
-      const img = this.add.image(r.x + r.w / 2, r.y + r.h - 8, heroKey).setOrigin(0.5, 1);
-      const scale = Math.min((r.w - 16) / img.width, (r.h - 16) / img.height);
+      const P = this.layout.preview;
+      const img = this.add.image(r.x + r.w / 2, r.y + r.h - P.bottom, heroKey).setOrigin(0.5, 1);
+      const scale = Math.min((r.w - P.pad) / img.width, (r.h - P.pad) / img.height);
       img.setScale(Math.max(1, Math.floor(scale)) === 1 ? scale : Math.floor(scale));
       this._add(img);
       // Chosen parts shown as chips along the bottom when only the bare frame is registered.
       if (!proven) this._drawPartChips(r);
       return;
     }
+    this._drawFallbackBike(r);
+    this._text(r.x + r.w / 2, r.y + r.h - this.layout.preview.captionBottom, proven ? 'Proving run logged' : 'Your build', { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0.5);
+  }
+
+  /** Vector stand-in: every measure here is the shape of the drawing, scaled to the rect given. */
+  _drawFallbackBike(r) {
+    const s = this._spec;
     const g = this.add.graphics();
     const cx = r.x + r.w / 2;
     const base = r.y + r.h - 22;
@@ -590,17 +604,16 @@ export default class EbikeBenchScene extends Phaser.Scene {
     g.lineStyle(gaugeW, 0x14100c, 1);
     g.lineBetween(px - packLen / 2 + 3, seat.y + 12, rx + 21, wy - 6);
     this._add(g);
-    this._text(r.x + r.w / 2, r.y + r.h - 12, proven ? 'Proving run logged' : 'Your build', { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0.5);
   }
 
   _drawPartChips(r) {
     const keys = ['ebike_motor_hub', 'ebike_battery_pack', 'ebike_controller', 'ebike_wiring_loom'];
-    const x0 = r.x + 10;
+    const P = this.layout.part_chips;
     keys.forEach((k, i) => {
       const tex = ebikeArtKey(k, this);
       if (!tex) return;
-      const img = this.add.image(x0 + i * 30 + 12, r.y + 18, tex);
-      img.setScale(Math.min(24 / img.width, 24 / img.height));
+      const img = this.add.image(r.x + P.x + i * P.pitch, r.y + P.y, tex);
+      img.setScale(Math.min(P.size / img.width, P.size / img.height));
       this._add(img);
     });
   }
@@ -627,41 +640,42 @@ export default class EbikeBenchScene extends Phaser.Scene {
       'The test spins the wheel, then bursts the motor against the brake for 30 seconds, never above the controller\'s or the pack\'s current limit. The garage is 22 °C.',
       'It reports meters, not verdicts. It cannot load the wheel on a hill, and it cannot heat the bench to a summer morning.',
     ];
-    let y = info.y + 26;
+    const I = L.inset;
+    let y = info.y + info.bodyY;
     body.forEach((p) => {
-      const t = this._text(info.x + 8, y, p, { fontSize: '12px', wordWrap: { width: info.w - 16 } });
-      y += t.height + 8;
+      const t = this._text(info.x + I.x, y, p, { fontSize: '12px', wordWrap: { width: info.w - 2 * I.x } });
+      y += t.height + info.paragraphGap;
     });
 
-    if (info.h > 200) {
-      const pv = { x: info.x + 8, y: y + 4, w: info.w - 16, h: info.y + info.h - y - 12 };
-      if (pv.h > 80) this._drawPreview(pv);
+    if (info.h > info.previewMinPanelH) {
+      const pv = { x: info.x + I.x, y: y + info.previewGap, w: info.w - 2 * I.x, h: info.y + info.h - y - info.previewBottom };
+      if (pv.h > info.previewMinH) this._drawPreview(pv);
     }
 
     const rd = L.b_readings;
     this._panelBox(rd, this._bench ? 'Meter readings' : 'Meter readings (none yet)');
     if (!this._bench) {
-      this._text(rd.x + 8, rd.y + 28, 'Press "Run bench test" to read the meters.', { fontSize: '12px', color: C.dimText, wordWrap: { width: rd.w - 16 } });
+      this._text(rd.x + I.x, rd.y + rd.hintY, 'Press "Run bench test" to read the meters.', { fontSize: '12px', color: C.dimText, wordWrap: { width: rd.w - 2 * I.x } });
       return;
     }
-    let yy = rd.y + 26;
-    const rowH = Math.min(24, (rd.h - 120) / this._bench.readings.length);
+    let yy = rd.y + rd.rowsY;
+    const rowH = Math.min(rd.rowMaxH, (rd.h - rd.rowsReserve) / this._bench.readings.length);
     this._bench.readings.forEach((r) => {
-      this._text(rd.x + 8, yy, r.label, { fontSize: '12px', color: C.dimText });
-      this._text(rd.x + rd.w - 8, yy, `${r.value} ${r.unit}`, { fontSize: '13px', fontStyle: 'bold' }).setOrigin(1, 0);
+      this._text(rd.x + I.x, yy, r.label, { fontSize: '12px', color: C.dimText });
+      this._text(rd.x + rd.w - I.x, yy, `${r.value} ${r.unit}`, { fontSize: '13px', fontStyle: 'bold' }).setOrigin(1, 0);
       yy += rowH;
     });
-    yy += 6;
+    yy += rd.notesGap;
     this._bench.faults.forEach((f) => {
-      const t = this._text(rd.x + 8, yy, `! ${f.text}`, { fontSize: '12px', color: C.badText, wordWrap: { width: rd.w - 16 } });
-      yy += t.height + 3;
+      const t = this._text(rd.x + I.x, yy, `! ${f.text}`, { fontSize: '12px', color: C.badText, wordWrap: { width: rd.w - 2 * I.x } });
+      yy += t.height + rd.noteGap;
     });
     this._bench.warnings.forEach((f) => {
-      const t = this._text(rd.x + 8, yy, `! ${f.text}`, { fontSize: '12px', color: C.warnText, wordWrap: { width: rd.w - 16 } });
-      yy += t.height + 3;
+      const t = this._text(rd.x + I.x, yy, `! ${f.text}`, { fontSize: '12px', color: C.warnText, wordWrap: { width: rd.w - 2 * I.x } });
+      yy += t.height + rd.noteGap;
     });
     if (this._bench.passed) {
-      this._text(rd.x + 8, yy + 2, 'No faults on the stand.', { fontSize: '12px', fontStyle: 'bold', color: C.goodText });
+      this._text(rd.x + I.x, yy + rd.passY, 'No faults on the stand.', { fontSize: '12px', fontStyle: 'bold', color: C.goodText });
     }
   }
 
@@ -723,45 +737,38 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const t = this._trial;
     this._panelBox(p);
     ROUTE.forEach((seg, i) => {
-      const y = p.y + 4 + i * p.rowH;
+      const y = p.y + p.rowsY + i * p.rowH;
       const info = `${i + 1}  ${seg.name}`;
       const sub = `${seg.km} km · ${Math.round(seg.grade * 100)}% · ${seg.ambientC} °C`;
-      const chipH = p.stacked ? 40 : p.rowH - 6;
-      const chipY = p.stacked ? y + 22 : y + 2;
-      const nx = p.x + 8;
+      const chipH = p.chipH;
+      const chipY = y + p.chipY;
+      const nx = p.x + p.nameX;
       if (p.stacked) {
-        this._text(nx, y + 2, `${info}  (${sub})`, { fontSize: '12px', fontStyle: 'bold', wordWrap: { width: p.w - 16 } });
+        this._text(nx, y + p.nameY, `${info}  (${sub})`, { fontSize: '12px', fontStyle: 'bold', wordWrap: { width: p.w - p.namePad } });
       } else {
-        this._text(nx, y + 3, info, { fontSize: '12px', fontStyle: 'bold', wordWrap: { width: p.nameW - 12 } });
-        this._text(nx + 18, y + 19, sub, { fontSize: '10px', color: C.dimText });
+        this._text(nx, y + p.nameY, info, { fontSize: '12px', fontStyle: 'bold', wordWrap: { width: p.nameW - p.namePad } });
+        this._text(p.x + p.subX, y + p.subY, sub, { fontSize: '10px', color: C.dimText });
       }
-      const cx0 = p.stacked ? p.x + 8 : p.x + p.nameW;
+      const cx0 = p.x + p.chipX;
       ASSIST_LEVELS.forEach((a, k) => {
-        this._button(`assist_${i}_${a.id}`, cx0 + k * (p.chipW + 4), chipY, p.chipW, chipH, a.label, () => this._setAssist(i, a.id), {
+        this._button(`assist_${i}_${a.id}`, cx0 + k * (p.chipW + p.chipGap), chipY, p.chipW, chipH, a.label, () => this._setAssist(i, a.id), {
           selected: eb.plan[i] === a.id, fontSize: 13,
         });
       });
-      const rightX = cx0 + ASSIST_LEVELS.length * (p.chipW + 4) + 6;
+      const rightX = cx0 + ASSIST_LEVELS.length * (p.chipW + p.chipGap) + p.teleGap;
       const seg2 = t?.segments[i];
       if (seg2) {
         const tele = `${seg2.avgKmh} km/h · ${seg2.energyWh} Wh\n${Math.round(seg2.socEnd * 100)}% · ctrl ${seg2.peakControllerC}°C${seg2.events ? ' · cut' : ''}`;
-        const telW = p.stacked ? 0 : p.x + p.w - 78 - rightX;
-        if (!p.stacked) this._text(rightX, y + 2, tele, { fontSize: '11px', color: seg2.events ? C.badText : C.cream, wordWrap: { width: telW } });
-        else this._text(rightX - 8, chipY + 2, tele, { fontSize: '10px', color: seg2.events ? C.badText : C.cream, wordWrap: { width: p.x + p.w - rightX + 4 } });
-        if (t.passed && !eb.proven) {
-          const bw = p.stacked ? 0 : 68;
-          if (!p.stacked) this._button(`log_${i}`, p.x + p.w - bw - 6, chipY, bw, chipH, 'Log', () => this._log(i), { fontSize: 13, primary: true });
+        this._text(rightX + p.teleX, y + p.teleY, tele, { fontSize: p.stacked ? '10px' : '11px', color: seg2.events ? C.badText : C.cream, wordWrap: { width: p.x + p.w - p.teleReserve - rightX } });
+        // Stacked (phone) layout puts its Log buttons in the result panel instead.
+        if (!p.stacked && t.passed && !eb.proven) {
+          this._button(`log_${i}`, p.x + p.w - p.logW - p.logRight, chipY, p.logW, chipH, 'Log', () => this._log(i), { fontSize: 13, primary: true });
         }
       }
     });
-    // Stacked (phone) layout: Log buttons sit in a row below the plan.
-    if (p.stacked && t?.passed && !eb.proven) {
-      // handled in the results panel for room
-    }
-
     const ch = L.c_chart;
     this._panelBox(ch, t ? 'Charge (green) · controller °C (amber)' : 'Telemetry');
-    if (t) this._drawChart(ch, t); else this._text(ch.x + 8, ch.y + 28, 'Ride the route to record the traces.', { fontSize: '12px', color: C.dimText });
+    if (t) this._drawChart(ch, t); else this._text(ch.x + L.inset.x, ch.y + ch.hintY, 'Ride the route to record the traces.', { fontSize: '12px', color: C.dimText });
 
     const rs = L.c_results;
     this._panelBox(rs, 'Result');
@@ -771,8 +778,10 @@ export default class EbikeBenchScene extends Phaser.Scene {
   _drawResults(r, t) {
     const eb = this._eb;
     this._resultTexts = [];
+    const R = this.layout.c_results;
+    const I = this.layout.inset;
     if (!t) {
-      this._text(r.x + 8, r.y + 26, this._bench?.passed ? 'Plan assist, then ride.' : 'Pass the bench test first.', { fontSize: '12px', color: C.dimText, wordWrap: { width: r.w - 16 } });
+      this._text(r.x + I.x, r.y + R.emptyY, this._bench?.passed ? 'Plan assist, then ride.' : 'Pass the bench test first.', { fontSize: '12px', color: C.dimText, wordWrap: { width: r.w - 2 * I.x } });
       return;
     }
     const lines = [
@@ -782,35 +791,36 @@ export default class EbikeBenchScene extends Phaser.Scene {
       [`Motor ${t.peaks.motorC} · pack ${t.peaks.packC} · wiring ${t.peaks.wireC} °C`, C.dimText],
       [`Time  ${fmtTime(t.totalTimeS)}  (limit ${fmtTime(LIMITS.timeS)})`, t.totalTimeS <= LIMITS.timeS ? C.cream : C.badText],
     ];
-    let y = r.y + 24;
+    let y = r.y + R.linesY;
     lines.forEach(([ln, col]) => {
-      const tx = this._text(r.x + 8, y, ln, { fontSize: '12px', color: col, wordWrap: { width: r.w - 16 } });
+      const tx = this._text(r.x + I.x, y, ln, { fontSize: '12px', color: col, wordWrap: { width: r.w - 2 * I.x } });
       this._resultTexts.push(tx);
-      y += tx.height + 3;
+      y += tx.height + R.lineGap;
     });
     const stackedMode = this.layout.c_plan.stacked;
     t.events.slice(0, stackedMode ? 0 : 2).forEach((ev) => {
-      if (y > r.y + r.h - 30) return;
-      const tx = this._text(r.x + 8, y, `${fmtTime(ev.t)}  ${ev.text}`, { fontSize: '11px', color: C.badText, wordWrap: { width: r.w - 16 } });
+      if (y > r.y + r.h - R.eventBottom) return;
+      const tx = this._text(r.x + I.x, y, `${fmtTime(ev.t)}  ${ev.text}`, { fontSize: '11px', color: C.badText, wordWrap: { width: r.w - 2 * I.x } });
       this._resultTexts.push(tx);
-      y += tx.height + 2;
+      y += tx.height + R.eventGap;
     });
     if (this.layout.c_plan.stacked && t.passed && !eb.proven) {
-      const bw = (r.w - 16 - 3 * 4) / 4;
+      const bw = (r.w - 2 * I.x - (ROUTE.length - 1) * R.logGap) / ROUTE.length;
       ROUTE.forEach((_, i) => {
-        this._button(`log_${i}`, r.x + 8 + i * (bw + 4), r.y + r.h - 44, bw, 40, `Log ${i + 1}`, () => this._log(i), { fontSize: 13, primary: true });
+        this._button(`log_${i}`, r.x + I.x + i * (bw + R.logGap), r.y + r.h - R.logBottom, bw, R.logH, `Log ${i + 1}`, () => this._log(i), { fontSize: 13, primary: true });
       });
     } else if (t.passed && !eb.proven) {
-      this._text(r.x + 8, r.y + r.h - 22, 'Log the segment that ran the controller hottest.', { fontSize: '11px', color: C.warnText, wordWrap: { width: r.w - 16 } });
+      this._text(r.x + I.x, r.y + r.h - R.hintBottom, 'Log the segment that ran the controller hottest.', { fontSize: '11px', color: C.warnText, wordWrap: { width: r.w - 2 * I.x } });
     }
   }
 
   _drawChart(r, t) {
     const g = this.add.graphics();
-    const px = r.x + 28;
-    const py = r.y + 26;
-    const pw = r.w - 40;
-    const ph = r.h - 40;
+    const L = this.layout.c_chart;
+    const px = r.x + L.plotX;
+    const py = r.y + L.plotY;
+    const pw = r.w - L.plotPadW;
+    const ph = r.h - L.plotPadH;
     g.fillStyle(0x1b120b, 1);
     g.fillRect(px, py, pw, ph);
     g.lineStyle(1, 0x6b4a30, 1);
@@ -824,13 +834,13 @@ export default class EbikeBenchScene extends Phaser.Scene {
       acc += s.timeS;
       const x1 = xOf(acc);
       if (i % 2 === 1) { g.fillStyle(0xffffff, 0.04); g.fillRect(x0, py, x1 - x0, ph); }
-      this._text((x0 + x1) / 2, py + ph + 2, `${i + 1}`, { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0);
+      this._text((x0 + x1) / 2, py + ph + L.segLabelY, `${i + 1}`, { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0);
     });
     // limit and reserve lines
-    const tempY = (c) => py + ph - ((Math.min(Math.max(c, 20), 100) - 20) / 80) * ph;
+    const tempY = (c) => py + ph - ((Math.min(Math.max(c, TEMP_AXIS.lo), TEMP_AXIS.hi) - TEMP_AXIS.lo) / (TEMP_AXIS.hi - TEMP_AXIS.lo)) * ph;
     g.lineStyle(1, C.bad, 1);
     g.lineBetween(px, tempY(LIMITS.controllerC), px + pw, tempY(LIMITS.controllerC));
-    this._text(px + pw - 2, tempY(LIMITS.controllerC) - 12, `${LIMITS.controllerC} °C limit`, { fontSize: '10px', color: C.badText }).setOrigin(1, 0);
+    this._text(px + pw + L.limitLabelX, tempY(LIMITS.controllerC) + L.limitLabelY, `${LIMITS.controllerC} °C limit`, { fontSize: '10px', color: C.badText }).setOrigin(1, 0);
     const socY = (s) => py + ph - s * ph;
     g.lineStyle(1, C.good, 1);
     g.lineBetween(px, socY(LIMITS.reserve), px + pw, socY(LIMITS.reserve));
@@ -845,8 +855,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     pts.forEach((p, i) => { const x = xOf(p.t); const y = tempY(p.tc); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); });
     g.strokePath();
     // axis ticks
-    this._text(px - 3, py - 2, '100%', { fontSize: '10px', color: C.goodText }).setOrigin(1, 0);
-    this._text(px - 3, py + ph - 10, '0%', { fontSize: '10px', color: C.goodText }).setOrigin(1, 0);
+    this._text(px + L.axisX, py + L.axisTopY, '100%', { fontSize: '10px', color: C.goodText }).setOrigin(1, 0);
+    this._text(px + L.axisX, py + ph + L.axisBottomY, '0%', { fontSize: '10px', color: C.goodText }).setOrigin(1, 0);
     this._add(g);
   }
 

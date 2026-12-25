@@ -3,7 +3,7 @@
   "version": 1,
   "designWidth": 800,
   "designHeight": 600,
-  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves. board.leadInset reserves room for the pack leads at each end; units are spread evenly over the rest.",
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves. board.leadInset reserves room for the pack leads at each end; units are spread evenly over the rest. Offsets inside an object are relative to that object's (or its cell's / row's) top-left.",
   "objects": {
     "panel": {
       "x": 16,
@@ -30,13 +30,18 @@
       "y": 84,
       "w": 728,
       "h": 40,
-      "count": 5
+      "count": 5,
+      "gap": 2
     },
     "goal": {
       "x": 36,
       "y": 130,
       "w": 728,
-      "h": 36
+      "h": 36,
+      "textX": 10,
+      "textY": 4,
+      "padW": 20,
+      "padH": 6
     },
     "board": {
       "x": 36,
@@ -47,13 +52,39 @@
       "edge": 24,
       "cellScale": 1.5,
       "moduleScale": 1.25,
-      "leadScale": 1.25
+      "leadScale": 1.25,
+      "leadEdge": 6,
+      "clampLen": 22,
+      "unitGap": 16,
+      "minScale": 0.8,
+      "plankY": 36,
+      "plankPitch": 48,
+      "frame": 3,
+      "screwInset": 9,
+      "captionGap": 6,
+      "crowdedBelow": 52,
+      "hintX": 10,
+      "hintY": 8,
+      "routeTop": 10
     },
     "note": {
       "x": 36,
       "y": 418,
       "w": 500,
-      "h": 108
+      "h": 108,
+      "padX": 10,
+      "padY": 7,
+      "introW": 500,
+      "messageMaxH": 34,
+      "gap": 4,
+      "introMaxH": 40,
+      "promptH": 16,
+      "promptStep": 18,
+      "bottom": 4,
+      "messageShare": 0.5,
+      "whyGap": 6,
+      "whyHeadH": 13,
+      "whyBottom": 17
     },
     "predict": {
       "x": 552,
@@ -62,7 +93,13 @@
       "h": 354,
       "optionH": 38,
       "optionGap": 6,
-      "cols": 2
+      "cols": 2,
+      "padX": 10,
+      "padY": 6,
+      "headingH": 18,
+      "questionMaxH": 70,
+      "questionGap": 4,
+      "groupGap": 8
     },
     "meters": {
       "x": 552,
@@ -74,13 +111,31 @@
       "rows": {
         "big": 48,
         "small": 40
-      }
+      },
+      "pad": 6,
+      "gapY": 3,
+      "footnoteBottom": 4
     },
     "lamp": {
       "x": 552,
       "y": 390,
       "w": 212,
-      "h": 136
+      "h": 136,
+      "emptyX": 10,
+      "emptyY": 8,
+      "packY": 48,
+      "imageX": 60,
+      "imageY": 66,
+      "imageScale": 0.95,
+      "textX": 116,
+      "textY": 22,
+      "textW": 90,
+      "gaugeX": 116,
+      "gaugeY": 116,
+      "gaugeW": 84,
+      "gaugeLabelY": 102,
+      "labelX": 8,
+      "labelY": 4
     },
     "footer": {
       "x": 36,
@@ -98,7 +153,10 @@
       "hit": 42,
       "lane": 16,
       "laneStep": 5,
-      "ring": 10
+      "ring": 10,
+      "routeClear": 0.8,
+      "flipInset": 0.6,
+      "flipMinW": 12
     },
     "wire": {
       "core": 5,
@@ -111,13 +169,103 @@
       "w": 500,
       "h": 354,
       "diagramW": 260,
-      "diagramH": 110
+      "diagramH": 110,
+      "lockedX": 14,
+      "lockedY": 14,
+      "lockedPadW": 28,
+      "lockedH": 80,
+      "padY": 8,
+      "rowX": 6,
+      "rowGap": 6,
+      "drawX": 14,
+      "textGap": 14,
+      "textRight": 12,
+      "nameY": 8,
+      "valueY": 28,
+      "sumY": 56,
+      "sumH": 30,
+      "effectBottom": 32,
+      "effectH": 20
     },
     "compareLamp": {
       "x": 552,
       "y": 172,
       "w": 212,
-      "h": 354
+      "h": 354,
+      "tabX": 8,
+      "tabY": 8,
+      "tabGap": 8,
+      "tabH": 34,
+      "lampX": 106,
+      "lampY": 98,
+      "lampScale": 1,
+      "barsX": 14,
+      "barsY": 150,
+      "barW": 92,
+      "barH": 12,
+      "barLabelGap": 6,
+      "brightSeriesY": 14,
+      "brightParallelY": 30,
+      "lastsLabelY": 52,
+      "lastsSeriesY": 66,
+      "lastsParallelY": 82,
+      "noteX": 12,
+      "noteBottom": 98,
+      "noteH": 90
+    },
+    "button": {
+      "textPad": 8,
+      "labelDy": -8,
+      "subDy": 9
+    },
+    "inset": {
+      "x": 8,
+      "titleY": 6
+    },
+    "chip": {
+      "x": 8,
+      "y": 6,
+      "textX": 8,
+      "textY": 3,
+      "wrapPad": 36
+    },
+    "flag": {
+      "turnLift": 3,
+      "turnTextX": 30,
+      "turnTextY": -14,
+      "tagLift": 4,
+      "tagDrop": 4,
+      "tagW": 128,
+      "tagH": 16,
+      "tagTextY": 12
+    },
+    "lcd": {
+      "frame": 3,
+      "labelX": 8,
+      "labelY": 4,
+      "valueRight": 9,
+      "valueBottom": 6,
+      "valueBottomWithSub": 17,
+      "valuePad": 16,
+      "subX": 8,
+      "subBottom": 15,
+      "subPad": 14,
+      "subH": 12
+    },
+    "diagram": {
+      "leadEnd": 2,
+      "cellW": 49,
+      "jointGap": 1,
+      "seriesPad": 18,
+      "seriesCellGap": 16,
+      "seriesScale": 0.8,
+      "parallelScale": 0.62,
+      "parallelPadY": 4,
+      "parallelBus": 8,
+      "wire": {
+        "core": 4,
+        "edge": 7
+      }
     }
   },
   "portrait": {
@@ -148,13 +296,19 @@
         "x": 14,
         "y": 64,
         "w": 372,
-        "h": 46
+        "h": 46,
+        "count": 5,
+        "gap": 2
       },
       "goal": {
         "x": 14,
         "y": 116,
         "w": 372,
-        "h": 34
+        "h": 34,
+        "textX": 10,
+        "textY": 4,
+        "padW": 20,
+        "padH": 6
       },
       "board": {
         "x": 14,
@@ -165,13 +319,39 @@
         "edge": 30,
         "cellScale": 1.75,
         "moduleScale": 1.25,
-        "leadScale": 1.25
+        "leadScale": 1.25,
+        "leadEdge": 6,
+        "clampLen": 22,
+        "unitGap": 16,
+        "minScale": 0.8,
+        "plankY": 36,
+        "plankPitch": 48,
+        "frame": 3,
+        "screwInset": 9,
+        "captionGap": 6,
+        "crowdedBelow": 52,
+        "hintX": 10,
+        "hintY": 8,
+        "routeTop": 10
       },
       "note": {
         "x": 14,
         "y": 452,
         "w": 252,
-        "h": 118
+        "h": 118,
+        "padX": 10,
+        "padY": 7,
+        "introW": 372,
+        "messageMaxH": 34,
+        "gap": 4,
+        "introMaxH": 64,
+        "promptH": 16,
+        "promptStep": 18,
+        "bottom": 4,
+        "messageShare": 0.5,
+        "whyGap": 6,
+        "whyHeadH": 13,
+        "whyBottom": 17
       },
       "predict": {
         "x": 14,
@@ -180,7 +360,13 @@
         "h": 190,
         "optionH": 44,
         "optionGap": 6,
-        "cols": 4
+        "cols": 4,
+        "padX": 10,
+        "padY": 6,
+        "headingH": 0,
+        "questionMaxH": 34,
+        "questionGap": 4,
+        "groupGap": 2
       },
       "meters": {
         "x": 14,
@@ -192,13 +378,31 @@
         "rows": {
           "big": 58,
           "small": 38
-        }
+        },
+        "pad": 6,
+        "gapY": 3,
+        "footnoteBottom": 4
       },
       "lamp": {
         "x": 272,
         "y": 452,
         "w": 114,
-        "h": 118
+        "h": 118,
+        "emptyX": 10,
+        "emptyY": 8,
+        "packY": 56,
+        "imageX": 57,
+        "imageY": 38,
+        "imageScale": 0.55,
+        "textX": 57,
+        "textY": 70,
+        "textW": 102,
+        "gaugeX": 116,
+        "gaugeY": 116,
+        "gaugeW": 84,
+        "gaugeLabelY": 102,
+        "labelX": 8,
+        "labelY": 4
       },
       "footer": {
         "x": 14,
@@ -217,13 +421,49 @@
         "w": 372,
         "h": 330,
         "diagramW": 170,
-        "diagramH": 92
+        "diagramH": 92,
+        "lockedX": 14,
+        "lockedY": 14,
+        "lockedPadW": 28,
+        "lockedH": 80,
+        "padY": 8,
+        "rowX": 6,
+        "rowGap": 6,
+        "drawX": 14,
+        "textGap": 14,
+        "textRight": 12,
+        "nameY": 8,
+        "valueY": 28,
+        "sumY": 50,
+        "sumH": 30,
+        "effectBottom": 32,
+        "effectH": 20
       },
       "compareLamp": {
         "x": 14,
         "y": 492,
         "w": 372,
-        "h": 274
+        "h": 274,
+        "tabX": 8,
+        "tabY": 8,
+        "tabGap": 8,
+        "tabH": 34,
+        "lampX": 70,
+        "lampY": 110,
+        "lampScale": 0.85,
+        "barsX": 150,
+        "barsY": 60,
+        "barW": 110,
+        "barH": 12,
+        "barLabelGap": 6,
+        "brightSeriesY": 14,
+        "brightParallelY": 30,
+        "lastsLabelY": 52,
+        "lastsSeriesY": 66,
+        "lastsParallelY": 82,
+        "noteX": 12,
+        "noteBottom": 60,
+        "noteH": 52
       },
       "wire": {
         "core": 4,
@@ -235,7 +475,23 @@
         "hit": 44,
         "lane": 16,
         "laneStep": 5,
-        "ring": 12
+        "ring": 12,
+        "routeClear": 0.8,
+        "flipInset": 0.6,
+        "flipMinW": 12
+      },
+      "lcd": {
+        "frame": 3,
+        "labelX": 8,
+        "labelY": 4,
+        "valueRight": 9,
+        "valueBottom": 6,
+        "valueBottomWithSub": 17,
+        "valuePad": 16,
+        "subX": 8,
+        "subBottom": 19,
+        "subPad": 14,
+        "subH": 16
       }
     }
   }

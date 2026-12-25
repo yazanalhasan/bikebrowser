@@ -3,7 +3,7 @@
   "version": 1,
   "designWidth": 800,
   "designHeight": 600,
-  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves.",
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait block only lists what moves. Offsets inside an object are relative to that object's (or its cell's / row's) top-left.",
   "objects": {
     "panel": {
       "x": 16,
@@ -26,13 +26,25 @@
       "w": 728,
       "h": 52,
       "cols": 4,
-      "stacked": false
+      "stacked": false,
+      "gap": 2,
+      "iconX": 22,
+      "iconY": 26,
+      "iconSize": 26,
+      "bigX": 42,
+      "bigY": 5,
+      "headX": 42,
+      "headY": 24,
+      "smallX": 42,
+      "smallY": 36,
+      "smallPad": 50
     },
     "tabs": {
       "x": 36,
       "y": 126,
       "w": 728,
-      "h": 38
+      "h": 38,
+      "gap": 2
     },
     "body": {
       "x": 36,
@@ -47,7 +59,8 @@
       "h": 44,
       "buttonW": 200,
       "buttonH": 40,
-      "stacked": false
+      "stacked": false,
+      "gap": 12
     },
     "a_choices": {
       "x": 36,
@@ -55,7 +68,13 @@
       "w": 452,
       "h": 354,
       "rowH": 58,
-      "labelW": 104
+      "labelW": 104,
+      "labelX": 4,
+      "labelY": -8,
+      "labelPad": 6,
+      "chipGap": 4,
+      "chipY": 2,
+      "chipPadY": 6
     },
     "a_preview": {
       "x": 500,
@@ -67,19 +86,38 @@
       "x": 500,
       "y": 346,
       "w": 264,
-      "h": 180
+      "h": 180,
+      "linesY": 24,
+      "compactBelow": 150,
+      "lineGap": 3,
+      "compactLineGap": 1,
+      "noteBottom": 14,
+      "noteGap": 2
     },
     "b_info": {
       "x": 36,
       "y": 172,
       "w": 330,
-      "h": 354
+      "h": 354,
+      "bodyY": 26,
+      "paragraphGap": 8,
+      "previewMinPanelH": 200,
+      "previewGap": 4,
+      "previewBottom": 12,
+      "previewMinH": 80
     },
     "b_readings": {
       "x": 380,
       "y": 172,
       "w": 384,
-      "h": 354
+      "h": 354,
+      "hintY": 28,
+      "rowsY": 26,
+      "rowMaxH": 24,
+      "rowsReserve": 120,
+      "notesGap": 6,
+      "noteGap": 3,
+      "passY": 2
     },
     "c_plan": {
       "x": 36,
@@ -89,24 +127,81 @@
       "rowH": 38,
       "nameW": 216,
       "chipW": 62,
-      "stacked": false
+      "stacked": false,
+      "rowsY": 4,
+      "nameX": 8,
+      "nameY": 3,
+      "namePad": 12,
+      "subX": 26,
+      "subY": 19,
+      "chipX": 216,
+      "chipY": 2,
+      "chipH": 32,
+      "chipGap": 4,
+      "teleGap": 6,
+      "teleX": 0,
+      "teleY": 2,
+      "teleReserve": 78,
+      "logW": 68,
+      "logRight": 6
     },
     "c_chart": {
       "x": 36,
       "y": 332,
       "w": 436,
-      "h": 194
+      "h": 194,
+      "hintY": 28,
+      "plotX": 28,
+      "plotY": 26,
+      "plotPadW": 40,
+      "plotPadH": 40,
+      "segLabelY": 2,
+      "limitLabelX": -2,
+      "limitLabelY": -12,
+      "axisX": -3,
+      "axisTopY": -2,
+      "axisBottomY": -10
     },
     "c_results": {
       "x": 484,
       "y": 332,
       "w": 280,
-      "h": 194
+      "h": 194,
+      "emptyY": 26,
+      "linesY": 24,
+      "lineGap": 3,
+      "eventGap": 2,
+      "eventBottom": 30,
+      "logH": 40,
+      "logBottom": 44,
+      "logGap": 4,
+      "hintBottom": 22
     },
     "subtitle": {
-      "x": 40,
+      "x": 96,
       "y": 50,
       "show": true
+    },
+    "button": {
+      "textX": 8,
+      "textPad": 8,
+      "subDy": 8,
+      "stackGap": 2
+    },
+    "inset": {
+      "x": 8,
+      "titleY": 6
+    },
+    "preview": {
+      "bottom": 8,
+      "pad": 16,
+      "captionBottom": 12
+    },
+    "part_chips": {
+      "x": 22,
+      "y": 18,
+      "pitch": 30,
+      "size": 24
     }
   },
   "portrait": {
@@ -134,13 +229,25 @@
         "w": 372,
         "h": 70,
         "cols": 4,
-        "stacked": true
+        "stacked": true,
+        "gap": 2,
+        "iconX": 22,
+        "iconY": 14,
+        "iconSize": 18,
+        "bigX": 42,
+        "bigY": 28,
+        "headX": 42,
+        "headY": 46,
+        "smallX": 42,
+        "smallY": 36,
+        "smallPad": 50
       },
       "tabs": {
         "x": 14,
         "y": 140,
         "w": 372,
-        "h": 44
+        "h": 44,
+        "gap": 2
       },
       "body": {
         "x": 14,
@@ -155,7 +262,8 @@
         "h": 92,
         "buttonW": 372,
         "buttonH": 40,
-        "stacked": true
+        "stacked": true,
+        "gap": 12
       },
       "a_choices": {
         "x": 14,
@@ -163,7 +271,13 @@
         "w": 372,
         "h": 348,
         "rowH": 58,
-        "labelW": 84
+        "labelW": 84,
+        "labelX": 4,
+        "labelY": -8,
+        "labelPad": 6,
+        "chipGap": 4,
+        "chipY": 2,
+        "chipPadY": 6
       },
       "a_preview": {
         "x": 14,
@@ -175,19 +289,38 @@
         "x": 14,
         "y": 642,
         "w": 372,
-        "h": 110
+        "h": 110,
+        "linesY": 24,
+        "compactBelow": 150,
+        "lineGap": 3,
+        "compactLineGap": 1,
+        "noteBottom": 14,
+        "noteGap": 2
       },
       "b_info": {
         "x": 14,
         "y": 192,
         "w": 372,
-        "h": 190
+        "h": 190,
+        "bodyY": 26,
+        "paragraphGap": 8,
+        "previewMinPanelH": 200,
+        "previewGap": 4,
+        "previewBottom": 12,
+        "previewMinH": 80
       },
       "b_readings": {
         "x": 14,
         "y": 388,
         "w": 372,
-        "h": 364
+        "h": 364,
+        "hintY": 28,
+        "rowsY": 26,
+        "rowMaxH": 24,
+        "rowsReserve": 120,
+        "notesGap": 6,
+        "noteGap": 3,
+        "passY": 2
       },
       "c_plan": {
         "x": 14,
@@ -197,23 +330,59 @@
         "rowH": 70,
         "nameW": 372,
         "chipW": 54,
-        "stacked": true
+        "stacked": true,
+        "rowsY": 4,
+        "nameX": 8,
+        "nameY": 2,
+        "namePad": 16,
+        "subX": 26,
+        "subY": 19,
+        "chipX": 8,
+        "chipY": 22,
+        "chipH": 40,
+        "chipGap": 4,
+        "teleGap": 6,
+        "teleX": -8,
+        "teleY": 24,
+        "teleReserve": -4,
+        "logW": 68,
+        "logRight": 6
       },
       "c_chart": {
         "x": 14,
         "y": 482,
         "w": 372,
-        "h": 112
+        "h": 112,
+        "hintY": 28,
+        "plotX": 28,
+        "plotY": 26,
+        "plotPadW": 40,
+        "plotPadH": 40,
+        "segLabelY": 2,
+        "limitLabelX": -2,
+        "limitLabelY": -12,
+        "axisX": -3,
+        "axisTopY": -2,
+        "axisBottomY": -10
       },
       "c_results": {
         "x": 14,
         "y": 596,
         "w": 372,
-        "h": 160
+        "h": 160,
+        "emptyY": 26,
+        "linesY": 24,
+        "lineGap": 3,
+        "eventGap": 2,
+        "eventBottom": 30,
+        "logH": 40,
+        "logBottom": 44,
+        "logGap": 4,
+        "hintBottom": 22
       },
       "subtitle": {
-        "x": 20,
-        "y": 46,
+        "x": 106,
+        "y": 44,
         "show": false
       }
     }
