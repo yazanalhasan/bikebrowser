@@ -146,6 +146,7 @@ export const MOTO_CLUTCH_TEXT = Object.freeze({
   nameStep: 'You tried the lever. Now say what you found.',
   doneStep: 'You found how the clutch works.',
   testButton: 'Try it',
+  parts: { engine: 'Engine', stopped: 'Engine stopped', plates: 'Plates', spring: 'Spring', wheel: 'Wheel', lever: 'Lever' },
   sliderLow: 'Pulled in',
   sliderHigh: 'Let out',
   meters: ['Power to wheel', 'Stall danger'],

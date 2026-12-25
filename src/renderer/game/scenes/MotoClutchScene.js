@@ -27,8 +27,10 @@ export default class MotoClutchScene extends MotoBenchScene {
    */
   drawPicture(r, setting, result) {
     const g = this._graphics();
-    const midY = r.y + r.h / 2;
-    const size = Math.min(r.h * 0.34, r.w * 0.12);
+    // A strip along the bottom is kept for the part names.
+    const room = r.h - 16;
+    const midY = r.y + room / 2;
+    const size = Math.min(room * 0.34, r.w * 0.12);
     const gap = (1 - setting / SETTING_MAX) * (r.w * 0.022);
     const stalled = result?.outcome === 'stall';
 
@@ -39,9 +41,16 @@ export default class MotoClutchScene extends MotoBenchScene {
     g.lineStyle(8, C.metal, 1);
     g.lineBetween(engineX + size * 1.3, midY, r.x + r.w * 0.46, midY);
 
+    const names = MOTO_CLUTCH_TEXT.parts;
+    const label = (at, str) => this._text(at, r.y + r.h - 4, str, {
+      fontSize: '12px', color: stalled && str === names.stopped ? C.warnText : C.cream,
+    }).setOrigin(0.5, 1);
+    label(engineX + size * 0.65, stalled ? names.stopped : names.engine);
+
     // Alternating plates, then the pressure spring.
     const plateW = r.w * 0.018;
     let x = r.x + r.w * 0.34;
+    const platesFrom = x;
     for (let i = 0; i < 6; i += 1) {
       const inner = i % 2 === 0;
       const half = inner ? size : size * 0.82;
@@ -50,6 +59,8 @@ export default class MotoClutchScene extends MotoBenchScene {
       x += plateW + gap;
     }
     const springEnd = r.x + r.w * 0.62;
+    label((platesFrom + x - gap) / 2, names.plates);
+    label((x + springEnd) / 2, names.spring);
     g.lineStyle(3, C.frame, 1);
     const coils = 6;
     for (let i = 0; i < coils; i += 1) {
@@ -66,6 +77,7 @@ export default class MotoClutchScene extends MotoBenchScene {
     g.strokeCircle(wheelX, midY, size);
     g.fillStyle(C.metal, 1);
     g.fillCircle(wheelX, midY, 6);
+    label(wheelX, names.wheel);
     if (result?.power > 0) {
       g.lineStyle(3, C.good, 1);
       [-0.5, 0, 0.5].forEach((k) => {
@@ -76,6 +88,7 @@ export default class MotoClutchScene extends MotoBenchScene {
 
     // The lever: pulled toward the grip at one end, let out at the other.
     const pivot = { x: r.x + r.w * 0.56, y: r.y + r.h * 0.07 };
+    this._text(pivot.x - 8, pivot.y, names.lever, { fontSize: '12px' }).setOrigin(1, 0.5);
     g.lineStyle(6, C.rubber, 1);
     g.lineBetween(pivot.x, pivot.y, pivot.x + r.w * 0.16, pivot.y);
     g.lineStyle(5, C.light, 1);

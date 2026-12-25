@@ -66,3 +66,25 @@ for (const view of VIEWS) {
     }
   });
 }
+
+for (const view of VIEWS) {
+  test.describe(`${view.name} clutch drawing`, () => {
+    test.use({ viewport: view.viewport, hasTouch: view.hasTouch });
+
+    test('the parts are named, and a stopped engine says so', async ({ page }) => {
+      const b = await openBench(page, 'clutch', 'MotoClutchScene', view);
+      const words = () => b.read('debugWords');
+      expect(await words()).toEqual(expect.arrayContaining(['Engine', 'Plates', 'Spring', 'Wheel', 'Lever']));
+      await b.story();
+      await b.press('guess_let_go_fast');
+      await b.story();
+      await b.press('track_end');
+      await b.press('test');
+      expect(await words()).toContain('Engine stopped');
+      await b.shot('labels-stalled');
+      await b.press('track_start');
+      await b.shot('labels-pulled-in');
+      expect(await words()).not.toContain('Engine stopped');
+    });
+  });
+}

@@ -487,6 +487,11 @@ export default class MotoBenchScene extends Phaser.Scene {
     return points;
   }
 
+  /** Every piece of writing on the screen. */
+  debugWords() {
+    return this._layer.list.filter((o) => o.type === 'Text' && o.text).map((o) => o.text);
+  }
+
   /** Sentences that collide with each other or leave the panel. */
   debugTextProblems() {
     const p = this.layout.panel;
