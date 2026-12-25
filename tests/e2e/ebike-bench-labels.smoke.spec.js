@@ -84,6 +84,14 @@ for (const vp of [
         if (sub && name.y + name.h > sub.y + 2) bad.push(`${b.id}: "${name.text}" covers "${sub.text}"`);
       }
       expect(bad).toEqual([]);
+
+      // Zoomed below 1x, nearest sampling drops pixel rows out of the digits (FilterMode.LINEAR is 0).
+      const thinned = await page.evaluate(() => {
+        const s = window.__phaserGame.scene.getScene('EbikeBenchScene');
+        if (s.cameras.main.zoom >= 1) return [];
+        return s._layer.list.filter((o) => o.type === 'Text' && o.texture.source[0].scaleMode !== 0).map((o) => o.text);
+      });
+      expect(thinned).toEqual([]);
     });
   });
 }

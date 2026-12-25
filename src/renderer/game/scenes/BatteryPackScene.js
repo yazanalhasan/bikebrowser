@@ -240,7 +240,10 @@ export default class BatteryPackScene extends Phaser.Scene {
   _add(obj) { this._layer.add(obj); return obj; }
 
   _text(x, y, str, style = {}) {
-    return this._add(this.add.text(x, y, str, { fontFamily: FONT, fontSize: '13px', color: C.cream, ...style }));
+    const t = this.add.text(x, y, str, { fontFamily: FONT, fontSize: '13px', color: C.cream, ...style });
+    // Below 1x zoom (phones) nearest sampling drops whole pixel rows: a 7 lost its top bar.
+    if (this.cameras.main.zoom < 1) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    return this._add(t);
   }
 
   _box(x, y, w, h, fill, edge, { alpha = 1, bevel = true } = {}) {

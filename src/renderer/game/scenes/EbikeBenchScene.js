@@ -208,6 +208,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const t = this.add.text(x, y, str, {
       fontFamily: FONT, fontSize: '13px', color: C.cream, ...style,
     });
+    // Below 1x zoom (phones) nearest sampling drops whole pixel rows: a 7 lost its top bar.
+    if (this.cameras.main.zoom < 1) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
     return this._add(t);
   }
 
