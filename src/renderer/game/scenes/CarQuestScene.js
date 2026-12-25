@@ -288,6 +288,9 @@ export default class CarQuestScene extends Phaser.Scene {
       const item = v.checklist?.[i];
       tool.bg.setVisible(Boolean(item)).setStrokeStyle(2, item?.on ? C.good : C.chipEdge).setFillStyle(item?.on ? C.chip : C.track);
       this._say(tool.text, item ? `${item.label}\n${item.on ? item.yes : item.no}` : '');
+      // in the middle of its box, not against the top edge
+      const box = tool.text.getData('box');
+      tool.text.setY(box.y + (box.h - tool.text.height) / 2);
     });
 
     this._drawBars(v);
@@ -357,6 +360,13 @@ export default class CarQuestScene extends Phaser.Scene {
 
   debugView() {
     return view(this._session);
+  }
+
+  /** The gap above and below each tool's words, inside its box. */
+  debugToolPadding() {
+    return this._tools.filter((t) => t.bg.visible).map((t) => ({
+      above: t.text.y - t.bg.y, below: t.bg.y + t.bg.height - t.text.y - t.text.height,
+    }));
   }
 
   /** Names of words that do not fit their box, even at the smallest size. */

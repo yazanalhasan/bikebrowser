@@ -169,6 +169,19 @@ for (const size of SIZES) {
   });
 }
 
+for (const size of SIZES) {
+  test(`${size.name}: tool names sit inside their boxes`, async ({ page }) => {
+    await page.setViewportSize(size.use.viewport);
+    await open(page, 'dream');
+    const gaps = await ask(page, 'dream', 'debugToolPadding');
+    expect(gaps).toHaveLength(5);
+    for (const { above, below } of gaps) {
+      expect(above).toBeGreaterThanOrEqual(2);
+      expect(below).toBeGreaterThanOrEqual(2);
+    }
+  });
+}
+
 test('the - and + buttons move a slider one step', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await open(page, 'aero');
