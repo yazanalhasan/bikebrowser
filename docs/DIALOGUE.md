@@ -189,15 +189,15 @@ Main-quest and side-quest step lines are in the appendix.
 
 ## 4. Repeats, overlaps and speech faults
 
-Card numbers are filled in on the board. "Seen" = observed in the running game. "Read" = from the code, not run.
+Cards: D1 #529, D2 #530, D3 #531, D4 #532, D5 #533. "Seen" = observed in the running game. "Read" = from the code, not run.
 
 | # | Problem | Evidence | Proof |
 |---|---|---|---|
-| D1 | Speech continues after **Continue** closes a dialog, after a scene change and after Exit. Only **Close**, New Game, the voice-off button and the physics popup cancel it. | `GameContainer.jsx:1262-1266`, `:1269-1276`; `scenes/LocalSceneBase.js:481`; `GameContainer.jsx:907-915`, `:2198` | Continue: seen. Scene change and Exit: read |
-| D2 | Named characters get the default voice (Mariam, Jamilla, Pete, Nita, Maya); no profile rate or pitch is ever used. The "male" name hint also matches "female". | `services/npcSpeech.js:80-87`, `:105-112`; `GameContainer.jsx:264-276`, `:1294-1303` | read |
-| D3 | Wrong-answer feedback, hints and "Correct!" are never read aloud. A retry has the same text, so nothing is read. | `GameContainer.jsx:1285-1291`; `scenes/LocalSceneBase.js:208-211`, `:279` | read |
-| D4 | The 🔊 button reads the last *spoken* line, not the line on screen (auto-speak off, or a repeated line). | `services/npcSpeech.js:272-278`; `GameContainer.jsx:2236` | read |
-| D5 | The chain-repair result line is replaced after 650 ms, cutting off text and voice. | `scenes/StreetBlockScene.js:1329-1339` | read |
+| D1 (#529) | Speech continues after **Continue** closes a dialog, after a scene change and after Exit. Only **Close**, New Game, the voice-off button and the physics popup cancel it. | `GameContainer.jsx:1262-1266`, `:1269-1276`; `scenes/LocalSceneBase.js:481`; `GameContainer.jsx:907-915`, `:2198` | Continue: seen. Scene change and Exit: read |
+| D2 (#530) | Named characters get the default voice (Mariam, Jamilla, Pete, Nita, Maya); no profile rate or pitch is ever used. The "male" name hint also matches "female". | `services/npcSpeech.js:80-87`, `:105-112`; `GameContainer.jsx:264-276`, `:1294-1303` | read |
+| D3 (#531) | Wrong-answer feedback, hints and "Correct!" are never read aloud. A retry has the same text, so nothing is read. | `GameContainer.jsx:1285-1291`; `scenes/LocalSceneBase.js:208-211`, `:279` | read |
+| D4 (#532) | The 🔊 button reads the last *spoken* line, not the line on screen (auto-speak off, or a repeated line). | `services/npcSpeech.js:272-278`; `GameContainer.jsx:2236` | read |
+| D5 (#533) | The chain-repair result line is replaced after 650 ms, cutting off text and voice. | `scenes/StreetBlockScene.js:1329-1339` | read |
 
 Smaller repeats, no card (writing changes for a later slice):
 - Side-quest welcomes ("Welcome to the Sonoran Foraging Grounds! I'm Ranger Nita...", "Hi there! I'm Dr. Maya...") replay on every press until the quest is accepted.
