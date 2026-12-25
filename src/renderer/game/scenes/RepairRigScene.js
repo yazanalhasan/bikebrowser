@@ -218,7 +218,16 @@ export default class RepairRigScene extends Phaser.Scene {
     this._panelShape(at.x - at.w / 2, at.y - at.h / 2, at.w, at.h, fill, COL.tile);
     const bg = this._hitArea(at.x, at.y, at.w, at.h).setInteractive({ useHandCursor: true });
     const text = this._text(at.x, at.y, label, 14, TEXT.light, { fontStyle: 'bold' }).setOrigin(0.5);
-    bg.on('pointerup', onPress);
+    // Only a press that starts on the button counts: the finger that held
+    // the last step is still down when the finish panel appears under it.
+    let pressed = false;
+    bg.on('pointerdown', () => { pressed = true; });
+    bg.on('pointerout', () => { pressed = false; });
+    bg.on('pointerup', () => {
+      if (!pressed) return;
+      pressed = false;
+      onPress();
+    });
     this._focusables.push({ target: bg, press: onPress });
     return [bg, text];
   }

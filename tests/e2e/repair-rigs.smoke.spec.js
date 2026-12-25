@@ -202,6 +202,33 @@ test.describe('Bike Practice Corner', () => {
     }
   });
 
+  // A last step that is "press and hold" puts the finish panel under the finger.
+  test('letting go over a finish button does not press it', async ({ page }) => {
+    await page.setViewportSize(VIEWPORTS.desktop);
+    await boot(page);
+    const rig = rigs[2];
+    await openScene(page, { rigId: rig.id });
+    for (const [i, step] of rig.steps.entries()) {
+      await mouseStep(page, step);
+      await doneCount(page, i + 1);
+    }
+    // "More stations" is the right-hand button of the panel.
+    const spot = await page.evaluate((key) => {
+      const p = window.__phaserGame.scene.getScene(key).layout.panel;
+      return { x: p.x + p.w * 0.75, y: p.y + p.h - 32 };
+    }, SCENE);
+    const button = await toPage(page, spot.x, spot.y);
+    await page.mouse.move(5, 300);
+    await page.mouse.down();
+    await page.mouse.move(button.x, button.y, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    expect((await read(page)).concept).toBe(rig.concept);
+    // A press on the button itself still works.
+    await page.mouse.click(button.x, button.y);
+    await expect.poll(async () => (await read(page)).concept).toBe('');
+  });
+
   test('turning the phone keeps the work done', async ({ page }) => {
     await page.setViewportSize(VIEWPORTS.phone);
     await boot(page);
