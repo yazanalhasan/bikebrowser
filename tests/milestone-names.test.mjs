@@ -1,0 +1,48 @@
+/**
+ * Milestone requirements name things the way the game names them.
+ * The panel used to show ids with the underscores removed:
+ * Finish "boat puzzle", Find multi tool (playtest 2026-12-24).
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { describeCondition } from '../src/renderer/game/systems/milestoneText.js';
+import MILESTONES, { MILESTONE_MAP } from '../src/renderer/game/data/milestones.js';
+import QUESTS from '../src/renderer/game/data/quests.js';
+import ITEMS from '../src/renderer/game/data/items.js';
+
+test('a quest requirement uses the quest title', () => {
+  const text = describeCondition({ type: 'quest', target: 'boat_puzzle' });
+  assert.equal(text, `Finish "${QUESTS.boat_puzzle.title}"`);
+});
+
+test('a milestone requirement uses the milestone name', () => {
+  const text = describeCondition({ type: 'milestone', target: 'ms_car_complete' });
+  assert.equal(text, `Reach "${MILESTONE_MAP.ms_car_complete.name}" first`);
+});
+
+test('an item requirement uses the item name, with its tally', () => {
+  assert.equal(describeCondition({ type: 'item', target: 'multi_tool' }),
+    `Find ${ITEMS.multi_tool.name}`);
+  assert.equal(describeCondition({ type: 'collect', target: 'patch_kit', current: 1, required: 2 }),
+    `Find ${ITEMS.patch_kit.name} (1/2)`);
+});
+
+test('every quest, milestone and item requirement in the game resolves to a real name', () => {
+  const tables = { quest: QUESTS, milestone: MILESTONE_MAP, item: ITEMS, collect: ITEMS };
+  let checked = 0;
+  for (const ms of MILESTONES) {
+    for (const c of ms.conditions || []) {
+      const table = tables[c.type];
+      if (!table?.[c.target]) continue;
+      const name = table[c.target].title || table[c.target].name;
+      assert.ok(describeCondition(c).includes(name), `${ms.id}: ${c.type}:${c.target}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 20, `only ${checked} conditions were checked`);
+});
+
+test('an unknown id still reads as words', () => {
+  assert.equal(describeCondition({ type: 'quest', target: 'no_such_quest' }), 'Finish "no such quest"');
+});
