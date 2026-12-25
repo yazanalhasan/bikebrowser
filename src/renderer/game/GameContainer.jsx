@@ -1128,6 +1128,12 @@ export default function GameContainer() {
       return;
     }
 
+    // A line with the next one waiting behind it.
+    if (dialog?.followUp) {
+      game.registry.set('dialogEvent', dialog.followUp);
+      return;
+    }
+
     if (!dialog?.step) {
       setDialog(null);
       game.registry?.set?.('dialogEvent', null);

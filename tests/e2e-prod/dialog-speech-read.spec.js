@@ -126,3 +126,14 @@ test('the read-aloud button reads the line on screen', async ({ page }) => {
   await expect(dialog(page)).toContainText('second thing');
   expect(await read()).toEqual(['The second thing I said.']);
 });
+
+test('the chain repair result stays until Continue', async ({ page }) => {
+  await tapChenBike(page, 3);
+  await expect(dialog(page)).toContainText('eases the derailleur');
+  await page.waitForTimeout(2000);
+  await expect(dialog(page)).toContainText('eases the derailleur');
+  expect(await said(page)).toEqual(['The wrench eases the derailleur straight again.']);
+
+  await choose(page, /^Continue/);
+  await expect(dialog(page)).toContainText('What does the chain do');
+});
