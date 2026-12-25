@@ -311,6 +311,36 @@ export default class MaterialLabScene extends LabRigBase {
     this._buildSlowToggle();
   }
 
+  /** On an upright phone the lab's own rows come from its layout file. */
+  rigGeometry() {
+    const g = super.rigGeometry();
+    const rows = this.layout;
+    if (!this._portraitRig || this._compactRig || !rows?.rig_selector) return g;
+    this._g = {
+      ...g,
+      selector: { ...g.selector, ...rows.rig_selector },
+      startBtn: { ...g.startBtn, ...rows.rig_start },
+      chart: { ...g.chart, ...rows.rig_chart },
+    };
+    return this._g;
+  }
+
+  /**
+   * How much the painted machine has to shrink to stand under whatever
+   * hangs over it. The sprite is 280 tall; on an upright phone the room
+   * between the status banner and the machine's feet is less than that,
+   * and at full size its top ran under the banner and the chart.
+   */
+  _fitRigScale(frame) {
+    if (!this._portraitRig || this._compactRig) return 1;
+    const room = this._rigBaseY() + RIG_BASE_H - this._rigCeiling();
+    return Math.min(1, room / frame.displayHeight);
+  }
+
+  _lowerGripTop() {
+    return this._rigBaseY() + RIG_BASE_H - (RIG_BASE_H + GRIP_H) * (this._rigScale ?? 1);
+  }
+
   // ── Apparatus ───────────────────────────────────────────────────────
   drawApparatus(ctx) {
     const L = ctx.layer;
@@ -326,11 +356,16 @@ export default class MaterialLabScene extends LabRigBase {
     // with the same 1px dark warm outline as the rest, rather than a
     // generated image that cannot be trusted to leave the middle open.
     const frameArt = hasArt(this, ART.utm_frame);
+    this._rigScale = 1;
     if (frameArt) {
       const frame = addArt(this, ART.utm_frame, rigX, this._rigBaseY() + RIG_BASE_H, {
         anchor: 'ground', depth: 1,
       });
-      if (frame) L.add(frame);
+      if (frame) {
+        this._rigScale = this._fitRigScale(frame);
+        frame.setScale(frame.scaleX * this._rigScale, frame.scaleY * this._rigScale);
+        L.add(frame);
+      }
     } else {
       // Dev fallback, so a missing texture still shows a machine.
       L.add(this.add.rectangle(rigX, this._rigBaseY() + RIG_BASE_H / 2, RIG_BASE_W, RIG_BASE_H, COL_BASE)
@@ -351,6 +386,7 @@ export default class MaterialLabScene extends LabRigBase {
     const headArt = hasArt(this, ART.utm_crosshead)
       ? addArt(this, ART.utm_crosshead, rigX, this._crossheadY, { anchor: 'icon', depth: 3 })
       : null;
+    headArt?.setScale(headArt.scaleX * this._rigScale, headArt.scaleY * this._rigScale);
     this._crosshead = headArt || this.add.rectangle(
       rigX, this._crossheadY, CROSSHEAD_W, CROSSHEAD_H, 0x8a8e96,
     ).setStrokeStyle(2, 0x33363c).setDepth(3);
@@ -365,7 +401,7 @@ export default class MaterialLabScene extends LabRigBase {
     ).setStrokeStyle(1, 0x111114).setDepth(3).setVisible(!headArt);
     L.add(this._upperGrip);
     this._lowerGrip = this.add.rectangle(
-      rigX, this._rigBaseY() - GRIP_H / 2, GRIP_W, GRIP_H, COL_GRIP,
+      rigX, this._lowerGripTop() + GRIP_H / 2, GRIP_W, GRIP_H, COL_GRIP,
     ).setStrokeStyle(1, 0x111114).setDepth(3).setVisible(!frameArt);
     L.add(this._lowerGrip);
   }
@@ -384,7 +420,7 @@ export default class MaterialLabScene extends LabRigBase {
     if (this._upperGrip) this._upperGrip.y = this._crossheadY + CROSSHEAD_H / 2 + GRIP_H / 2;
 
     const upperGripBottom = this._crossheadY + CROSSHEAD_H / 2 + GRIP_H;
-    const lowerGripTop = this._rigBaseY() - GRIP_H;
+    const lowerGripTop = this._lowerGripTop();
     const cy = (upperGripBottom + lowerGripTop) / 2;
     const h = lowerGripTop - upperGripBottom;
     this._specimenHomeW = SPECIMEN_HOME_W;
@@ -452,7 +488,7 @@ export default class MaterialLabScene extends LabRigBase {
     if (!this._specimenRect || !this._crosshead) return;
     const rigX = this.layout.utm.x;
     const upperGripBottom = this._crosshead.y + CROSSHEAD_H / 2 + GRIP_H;
-    const lowerGripTop = this._rigBaseY() - GRIP_H;
+    const lowerGripTop = this._lowerGripTop();
     const newH = lowerGripTop - upperGripBottom;
     const newY = (upperGripBottom + lowerGripTop) / 2;
     const newW = Math.max(2, this._specimenHomeW * scaleX);
