@@ -73,10 +73,24 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['suspension', 'cargo_rack', 'altitude_battery', 'spoke_reinforcement'],
       unlocks: ['turkish'],
     },
+    // Every fact below was read on the page in `source` (2026-12-25). Local
+    // names come first or beside the common one (owner ruling #394).
     landmarks: [
-      { id: 'machu_picchu', name: 'Machu Picchu', role: 'final_challenge' },
-      { id: 'qhapaq_nan', name: 'Qhapaq Ñan', role: 'road_framework' },
-      { id: 'lake_titicaca', name: 'Lake Titicaca', role: 'start_legend' },
+      {
+        id: 'machu_picchu', name: 'Machu Picchu', role: 'final_challenge', localName: 'Machu Pikchu',
+        about: 'Its Quechua name is Machu Pikchu, often translated "old mountain" or "old peak". It is an Inca citadel built around 1450, on a mountain ridge 2,430 metres up.',
+        source: 'https://en.wikipedia.org/wiki/Machu_Picchu',
+      },
+      {
+        id: 'qhapaq_nan', name: 'Qhapaq Ñan', role: 'road_framework', localName: 'Qhapaq Ñan',
+        about: 'Qhapaq Ñan means "royal road". The great Inca road runs through six countries: Colombia, Ecuador, Peru, Bolivia, Chile and Argentina. It has been a World Heritage Site since 2014.',
+        source: 'https://en.wikipedia.org/wiki/Qhapaq_%C3%91an',
+      },
+      {
+        id: 'lake_titicaca', name: 'Lake Titicaca', role: 'start_legend', localName: 'Titiqaqa',
+        about: 'In Quechua and Aymara it is Titiqaqa. It is a large lake in the Andes on the border of Bolivia and Peru, 3,812 metres above the sea.',
+        source: 'https://en.wikipedia.org/wiki/Lake_Titicaca',
+      },
     ],
     // Roles only. Names wait on board #226; all three are fictional.
     guides: [

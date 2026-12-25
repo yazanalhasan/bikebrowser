@@ -27,6 +27,7 @@ import {
 } from './altiplanoQuest.js';
 import { legSpeedKmh, failureText, bandForReserve } from './altiplanoRoute.js';
 import { specSheet, resolveDesign } from './ebikeBench.js';
+import { openAndesStation, applyAndesAction } from './andesFlow.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
 
@@ -55,7 +56,7 @@ export function openStation(state, id) {
     case 'brine': return brineDialog(state);
     case 'silver': return resourceDialog(state, ITEM_IDS.silver, 'Silver Ore', 'Grey rock threaded with bright metal: silver ore, from the hills above the plain. Silver carries electricity better than copper does, but it costs far more, so wires are copper.');
     case 'quinoa': return resourceDialog(state, ITEM_IDS.quinoa, 'Quinoa', 'Quinoa heads are heavy with seed in red, gold and cream. Quinoa is a relative of beets and spinach, not a true grain. It grows here because terraces hold soil and warmth on the slope.');
-    default: return dlg('Zuzu', 'Nothing to do here yet.', null, CLOSE);
+    default: return openAndesStation(state, id) || dlg('Zuzu', 'Nothing to do here yet.', null, CLOSE);
   }
 }
 
@@ -426,7 +427,7 @@ export function applyAction(state, action, now = Date.now()) {
       return { state: res.state, dialog: dlg('Zuzu', 'Taken. A small handful, so there is plenty for the next person.', null, CLOSE), effects: [{ type: 'sfx', key: 'item_pickup' }] };
     }
     default:
-      return { state, dialog: null, effects: [] };
+      return applyAndesAction(state, a) || { state, dialog: null, effects: [] };
   }
 }
 
