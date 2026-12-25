@@ -165,7 +165,7 @@ export function analyzePack(board) {
   const issues = [];
   const empty = (status) => ({
     status, voltage: 0, ah: 0, wh: 0, maxA: 0, ohm: 0, config: null,
-    cellsUsed: 0, loose: [], reversed: [], issues,
+    cellsUsed: 0, loose: [], reversed: [], issues, fightingA: 0, output: null,
   });
 
   if (links.length === 0) return empty('empty');
@@ -318,8 +318,13 @@ export function analyzePack(board) {
 
   const usable = Math.max(0, volts);
   const shapeOk = final.shape && final.shape.s * final.shape.p === final.cells;
+  // Branches that start at different voltages push current into each other: that is a fault, not a pack.
+  const fightingA = issues.reduce((m, i) => (i.code === 'parallel_mismatch' || i.code === 'parallel_reversed' ? Math.max(m, i.equalizeA || 0.1) : m), 0);
+  const output = fightingA > 0 ? null : { voltage: r1(volts), ah: r2(final.ah), wh: Math.round(usable * final.ah), maxA: r1(final.maxA) };
   return {
     status: 'ok',
+    fightingA,
+    output,
     voltage: r1(volts),
     ah: r2(final.ah),
     wh: Math.round(usable * final.ah),
@@ -339,6 +344,11 @@ export function isHealthy(a) {
   return a.status === 'ok' && a.voltage > 0 && !a.issues.some((i) => i.code !== 'loose');
 }
 
+/** Cells in parallel that start at different voltages: a de-energized fault state (no output, no lamp, no log). */
+export function isFighting(a) {
+  return Boolean(a) && a.status === 'ok' && a.fightingA > 0;
+}
+
 // ── Load test (the lamp) ─────────────────────────────────────────────────────
 
 /**
@@ -348,6 +358,10 @@ export function isHealthy(a) {
  */
 export function loadTest(analysis, lamp) {
   const rOhm = (lamp.ratedV * lamp.ratedV) / lamp.ratedW;
+  if (isFighting(analysis)) {
+    // blocked: the lamp stays dark however many volts the numbers might add up to
+    return { lit: false, brightness: 0, level: 'off', amps: 0, runtimeH: 0, lampV: 0, overload: false, blocked: true, rOhm: r2(rOhm) };
+  }
   if (!analysis || analysis.status !== 'ok' || analysis.voltage <= 0) {
     return { lit: false, brightness: 0, level: 'off', amps: 0, runtimeH: 0, lampV: 0, overload: false, rOhm: r2(rOhm) };
   }

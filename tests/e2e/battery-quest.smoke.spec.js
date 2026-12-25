@@ -83,6 +83,26 @@ const controls = (page) => page.evaluate((k) => {
   return s?.scene.isActive() ? s.debugControls() : null;
 }, SCENE);
 const state = (page) => page.evaluate((k) => window.__phaserGame.scene.getScene(k).debugState(), SCENE);
+const textRects = (page) => page.evaluate((k) => {
+  const sc = window.__phaserGame.scene.getScene(k);
+  return { rects: sc.debugTextRects(), panel: sc.debugPanel() };
+}, SCENE);
+
+/** No two texts on the panel may overlap, and none may sit outside the panel: the phone-readability guard. */
+async function expectNoOverlap(page, where) {
+  const { rects, panel } = await textRects(page);
+  const bad = [];
+  rects.forEach((r, i) => {
+    if (r.x < panel.x - 1 || r.y < panel.y - 1 || r.x + r.w > panel.x + panel.w + 1 || r.y + r.h > panel.y + panel.h + 1) bad.push(`outside: ${r.text}`);
+    for (let j = i + 1; j < rects.length; j += 1) {
+      const q = rects[j];
+      const ox = Math.min(r.x + r.w, q.x + q.w) - Math.max(r.x, q.x);
+      const oy = Math.min(r.y + r.h, q.y + q.h) - Math.max(r.y, q.y);
+      if (ox > 3 && oy > 3) bad.push(`overlap: "${r.text}" x "${q.text}" (${ox}x${oy})`);
+    }
+  });
+  expect(bad, `${where}: text overlaps`).toEqual([]);
+}
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('bikebrowser_game_save')));
 
 async function control(page, id) {
@@ -155,6 +175,7 @@ async function playAll(page, tag, touch) {
 
   // ── 1 Series. The meters are hidden until the prediction is locked.
   await predictAndLock(page, ['pred_v_14_8'], touch);
+  await expectNoOverlap(page, `${tag} series empty`);
   await shot(page, `${tag}-02-series-empty`);
   // Naive wiring, left to right. Cell 3 was put in backwards, so this reads wrong.
   await wire(page, [['c1_p', 'c2_m'], ['c2_p', 'c3_p'], ['c3_m', 'c4_m'], [LEAD_N, 'c1_m'], [LEAD_P, 'c4_p']], touch);
@@ -174,6 +195,7 @@ async function playAll(page, tag, touch) {
   // every made connection stays drawn: 5 leads (3 between cells, 2 to the pack leads), clamped on, no open socket left
   // (the last lead takes a moment to run out and clamp on)
   await expect.poll(async () => (await state(page)).drawn).toMatchObject({ leads: 5, clamps: 8, open: 0 });
+  await expectNoOverlap(page, `${tag} 04-series-ok`);
   await shot(page, `${tag}-04-series-ok`);
   await press(page, 'primary', touch);
   await expect.poll(async () => (await saved(page)).batteryPack?.done).toContain('series');
@@ -185,12 +207,20 @@ async function playAll(page, tag, touch) {
   await wire(page, [['c1_p', 'd1_p'], ['c1_m', 'd1_m'], [LEAD_N, 'c1_m'], [LEAD_P, 'c1_p']], touch);
   st = await state(page);
   expect(st.analysis.issues).toContain('parallel_mismatch');
+  // a mismatched parallel pack is a switched-off fault: no output numbers, lamp dark, Log disabled
+  expect(st.analysis).toMatchObject({ fighting: true, output: null, lamp: 'off' });
+  expect((await control(page, 'primary')).disabled).toBe(true);
+  const fightTexts = (await textRects(page)).rects.map((r) => r.text);
+  expect(fightTexts.filter((x) => x === '--').length).toBeGreaterThanOrEqual(4);
+  expect(fightTexts.some((x) => /3\.4 V|4\.00 Ah|full brightness/.test(x))).toBe(false);
+  await expectNoOverlap(page, `${tag} parallel fault`);
   await shot(page, `${tag}-06-parallel-fight`);
   await press(page, 'clear', touch);
   await wire(page, side(['c1', 'c2', 'c3', 'c4']), touch);
   st = await state(page);
   expect(st.analysis.ah).toBe(10);
   expect(st.analysis.voltage).toBe(3.7);
+  await expectNoOverlap(page, `${tag} 07-parallel-ok`);
   await shot(page, `${tag}-07-parallel-ok`);
   await press(page, 'primary', touch);
   await expect.poll(async () => (await saved(page)).batteryPack?.done).toContain('parallel');
@@ -206,6 +236,7 @@ async function playAll(page, tag, touch) {
   st = await state(page);
   expect(st.analysis.config).toBe('4S2P');
   expect([st.analysis.voltage, st.analysis.ah]).toEqual([14.8, 5]);
+  await expectNoOverlap(page, `${tag} 08-both-ok`);
   await shot(page, `${tag}-08-both-ok`);
   await press(page, 'primary', touch);
   await expect.poll(async () => (await saved(page)).milestones.completed).toContain('ms_battery_pack_built');
@@ -217,6 +248,7 @@ async function playAll(page, tag, touch) {
   await wire(page, chain(['m1', 'm2', 'm3']), touch);
   st = await state(page);
   expect(st.analysis.voltage).toBe(44.4);
+  await expectNoOverlap(page, `${tag} 10-bike-ok`);
   await shot(page, `${tag}-10-bike-ok`);
   await press(page, 'primary', touch);
   await expect.poll(async () => (await saved(page)).batteryPack?.bike?.series).toBe(12);
@@ -229,6 +261,7 @@ async function playAll(page, tag, touch) {
   // The last stage's button opens the series-vs-parallel comparison; the same lamp shows both packs.
   await press(page, 'primary', touch);
   await expect.poll(async () => (await state(page)).view).toBe('compare');
+  await expectNoOverlap(page, `${tag} compare`);
   await shot(page, `${tag}-12-compare-series`);
   await press(page, 'cmp_parallel', touch);
   await expect.poll(async () => (await state(page)).compare).toBe('parallel');

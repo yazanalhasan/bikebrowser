@@ -37,7 +37,7 @@ CONTRACT = {
     'bat_lead_neg': ('prop', 'icon', 40, 'BatteryPack'),
     'bat_clamp_pos': ('prop', 'icon', 32, 'BatteryPack'),
     'bat_clamp_neg': ('prop', 'icon', 32, 'BatteryPack'),
-    'bat_station': ('prop', 'ground', 112, 'ZuzuGarage'),
+    'bat_station': ('prop', 'ground', 140, 'ZuzuGarage'),
 }
 
 

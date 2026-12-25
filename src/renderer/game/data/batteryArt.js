@@ -31,7 +31,7 @@ export const BATTERY_ART_SLOTS = Object.freeze([
   Object.freeze({ key: 'bat_lead_neg', file: 'bat_lead_neg.png', kind: 'prop', maxPx: 40, description: 'Charcoal-blue insulated clip lead (-) for the pack output.' }),
   Object.freeze({ key: 'bat_clamp_pos', file: 'bat_clamp_pos.png', kind: 'prop', maxPx: 32, description: 'Small red insulated clamp (+) drawn on every made connection.' }),
   Object.freeze({ key: 'bat_clamp_neg', file: 'bat_clamp_neg.png', kind: 'prop', maxPx: 32, description: 'Small charcoal-blue insulated clamp (-) drawn on every made connection.' }),
-  Object.freeze({ key: 'bat_station', file: 'bat_station.png', kind: 'prop', maxPx: 112, description: "Garage battery station: a bench with a cell rack, a +/- faceplate and a lit lamp." }),
+  Object.freeze({ key: 'bat_station', file: 'bat_station.png', kind: 'prop', maxPx: 140, description: "Garage battery station: a bench with a cell rack, a tall +/- faceplate, a glowing lamp and a hanging battery sign." }),
 ]);
 
 export const BATTERY_ART_BY_KEY = Object.freeze(

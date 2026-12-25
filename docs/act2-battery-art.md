@@ -15,7 +15,7 @@ Every file is status **reference** (owner curation pending). The two cells are *
 | `bat_lead_neg` | authored | 40x22 | 40 | `17b8becaecec2721d7c7a4bd27dbae6f572f1dab002031f98b8aee54b597b1f7` |
 | `bat_clamp_pos` | authored | 22x13 | 32 | `71fff444db6b7a2e480c5a231cd8c7a9c7e8cc0313b3a852bf58b11cda3ffd1f` |
 | `bat_clamp_neg` | authored | 22x13 | 32 | `8a5756c52909e41351dc267af52f47925d01ff75ba8a2335a34b1a026e19c186` |
-| `bat_station` | authored | 110x90 | 112 | `6ca250d02a4afe91ab88540dec62ec6db45a543e6b26a8e97fa3e602f5a9cef2` |
+| `bat_station` | authored | 131x121 | 140 | `32456a0d6c27cdbbf502cb65f38fd0b0626e28f530e2bb4d071bb80658503020` |
 
 ## Generated recipes
 

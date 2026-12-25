@@ -489,6 +489,7 @@ test('comparePacks: same four cells, same lamp - series is brighter, parallel la
   assert.equal(c.parallel.lamp.level, 'dim');
 });
 
+import { isFighting } from '../src/renderer/game/systems/batteryPack.js';
 import { explainParts } from '../src/renderer/game/systems/batteryPack.js';
 test('explainParts gives the meter sums, and nothing for a pack that is not clean', () => {
   const u = cells(4);
@@ -518,4 +519,35 @@ test('explainPack counts modules, not the cells inside them (3 modules in series
   const parts = explainParts(a, mods);
   assert.equal(parts.vShort, '14.8+14.8+14.8');
   assert.equal(parts.ahShort, 'stays 5 Ah');
+});
+
+// ── Mismatched parallel is a de-energized fault, not a rewarded pack ─────────
+
+test('parallel cells at different voltages: no output, lamp dark and blocked, target not met', () => {
+  const units = [makeCell('c1', 'nmc'), makeCell('d1', 'lfp')];
+  const links = [[P('c1'), P('d1')], [N('c1'), N('d1')], [LEAD_NEG, N('c1')], [LEAD_POS, P('c1')]];
+  const a = analyzePack({ units, links });
+  assert.ok(a.issues.some((i) => i.code === 'parallel_mismatch'));
+  assert.ok(a.fightingA > 0);
+  assert.equal(isFighting(a), true);
+  assert.equal(a.output, null);
+  const t = loadTest(a, { ratedV: 3.7, ratedW: 1, label: 'x' });
+  assert.deepEqual([t.lit, t.level, t.brightness, t.blocked], [false, 'off', 0, true]);
+  assert.equal(meetsTarget(a, { v: 3.45, ah: 4, vTol: 1, ahTol: 1 }), false);
+});
+
+test('matched parallel cells still energize normally (the fault is only for mismatches)', () => {
+  const units = cells(2);
+  const a = analyzePack({ units, links: side(['c1', 'c2']) });
+  assert.equal(a.fightingA, 0);
+  assert.equal(isFighting(a), false);
+  assert.deepEqual(a.output, { voltage: 3.7, ah: 5, wh: 19, maxA: 10 });
+  assert.equal(loadTest(a, { ratedV: 3.7, ratedW: 1, label: 'x' }).lit, true);
+});
+
+test('a reversed cell in parallel is also a fault with no output', () => {
+  const units = cells(2);
+  const a = analyzePack({ units, links: [[P('c1'), N('c2')], [N('c1'), P('c2')], [LEAD_NEG, N('c1')], [LEAD_POS, P('c1')]] });
+  assert.equal(isFighting(a), true);
+  assert.equal(a.output, null);
 });

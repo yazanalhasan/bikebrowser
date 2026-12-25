@@ -10336,13 +10336,13 @@
       "replaces": "procedural stand-in (Act 2 battery workshop)",
       "scenes": "ZuzuGarage",
       "size": [
-        110,
-        90
+        131,
+        121
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/author_battery_quest.py (Pillow, deterministic, no model, no GPU)",
-      "sha256": "6ca250d02a4afe91ab88540dec62ec6db45a543e6b26a8e97fa3e602f5a9cef2",
+      "sha256": "32456a0d6c27cdbbf502cb65f38fd0b0626e28f530e2bb4d071bb80658503020",
       "qa": {
         "score": 4,
         "notes": "Battery quest 2026-12-24: reviewed in the real scene at 3 viewports and 3x zoom beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"

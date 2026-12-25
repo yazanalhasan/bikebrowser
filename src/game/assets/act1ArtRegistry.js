@@ -278,7 +278,7 @@ export const ACT1_ART = Object.freeze({
   "battery.bat_lamp_off": Object.freeze({ key: "battery.bat_lamp_off", path: "game/battery/bat_lamp_off.png", anchor: "icon", width: 83, height: 82, slot: "bat_lamp_off" }),
   "battery.bat_lead_neg": Object.freeze({ key: "battery.bat_lead_neg", path: "game/battery/bat_lead_neg.png", anchor: "icon", width: 40, height: 22, slot: "bat_lead_neg" }),
   "battery.bat_lead_pos": Object.freeze({ key: "battery.bat_lead_pos", path: "game/battery/bat_lead_pos.png", anchor: "icon", width: 40, height: 22, slot: "bat_lead_pos" }),
-  "battery.bat_station": Object.freeze({ key: "battery.bat_station", path: "game/battery/bat_station.png", anchor: "ground", width: 110, height: 90, slot: "bat_station" }),
+  "battery.bat_station": Object.freeze({ key: "battery.bat_station", path: "game/battery/bat_station.png", anchor: "ground", width: 131, height: 121, slot: "bat_station" }),
   "ebike.ebike_battery_pack": Object.freeze({ key: "ebike.ebike_battery_pack", path: "game/ebike/ebike_battery_pack.png", anchor: "icon", width: 56, height: 42, slot: "ebike_battery_pack" }),
   "ebike.ebike_charger": Object.freeze({ key: "ebike.ebike_charger", path: "game/ebike/ebike_charger.png", anchor: "icon", width: 54, height: 56, slot: "ebike_charger" }),
   "ebike.ebike_complete_side": Object.freeze({ key: "ebike.ebike_complete_side", path: "game/ebike/ebike_complete_side.png", anchor: "ground", width: 128, height: 112, slot: "ebike_complete_side" }),

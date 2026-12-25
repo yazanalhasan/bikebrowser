@@ -126,8 +126,8 @@ export const ISSUE_COPY = Object.freeze({
   leads_touching: () => 'The two pack leads are joined to each other. Nothing is left to measure.',
   cell_shorted: () => 'One cell has its own plus and minus joined together, so nothing is left for the pack. Remove that wire.',
   closed_loop: () => 'Some cells are wired in a closed ring that does not reach the pack leads.',
-  parallel_mismatch: (i) => `These branches push at different voltages (${i.deltaV} V apart), so about ${i.equalizeA} A would flow between them even with nothing connected. Match them first: cells in parallel must start at the same voltage.`,
-  parallel_reversed: (i) => `One cell is facing backwards, so these branches push against each other (${i.deltaV} V apart). Turn the marked cell around.`,
+  parallel_mismatch: (i) => `These branches push at different voltages (${i.deltaV} V apart), so about ${i.equalizeA} A would flow between them even with nothing connected. Disconnect the odd cell or match voltages first: cells in parallel must start at the same voltage. Until then the pack is switched off.`,
+  parallel_reversed: (i) => `One cell is facing backwards, so these branches push against each other (${i.deltaV} V apart). Turn the marked cell around. Until then the pack is switched off.`,
   loose: (i) => `${i.ids.length} ${i.ids.length === 1 ? 'cell is' : 'cells are'} not connected to anything useful yet.`,
   tangled: () => 'These wires cross in a way this workshop cannot read as series or parallel. Try joining cells in simple strings first.',
 });
@@ -143,6 +143,7 @@ export const SAFETY_NOTE = 'This is a workshop model. A real pack needs a batter
 
 export const LAMP_LEVEL_COPY = Object.freeze({
   off: 'Lamp: dark',
+  blocked: 'Lamp: OFF',
   dim: 'Lamp: dim',
   half: 'Lamp: half bright',
   bright: 'Lamp: full brightness',

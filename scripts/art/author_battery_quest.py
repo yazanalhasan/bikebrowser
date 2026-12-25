@@ -343,55 +343,84 @@ def mark_cell(path):
 # ── garage station ───────────────────────────────────────────────────────────
 
 def station():
-    W, H = 112, 100
+    """Round 3: reads at exploration scale without its label. A hanging battery-and-bolt sign on two chains,
+    a tall +/- faceplate with big terminals, a cell rack, and a glowing lamp on the bench."""
+    W, H = 132, 122
     im = canvas(W, H)
+    CREAM = (250, 244, 226, 255)
+    AMB = (246, 176, 58, 255)
+    AMB_LO = (176, 108, 30, 255)
     # bench: top slab, drawer front, legs
-    hbands(im, 2, 109, 62, 73, [WOOD_HI, WOOD_HI, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO])
-    for x in (16, 34, 52, 70, 88, 100):
-        rect(im, x, 65, x, 70, WOOD_LO)
-    hbands(im, 7, 104, 74, 90, [WOOD, WOOD] + [WOOD_LO] * 15)
-    rect(im, 9, 76, 102, 88, (126, 80, 42, 255))
-    rect(im, 9, 76, 102, 76, WOOD)
-    rect(im, 48, 80, 62, 82, BRASS)
-    rect(im, 48, 80, 62, 80, BRASS_HI)
-    rect(im, 7, 91, 12, 98, WOOD_LO)
-    rect(im, 99, 91, 104, 98, WOOD_LO)
-    # cell rack (left), enlarged: two wooden posts, three shelves, a cell on each
-    for sx in (6, 50):
-        rect(im, sx, 34, sx + 2, 61, WOOD_LO)
-        rect(im, sx, 34, sx, 61, WOOD)
+    hbands(im, 2, 129, 86, 97, [WOOD_HI, WOOD_HI, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD, WOOD_LO, WOOD_LO, WOOD_LO, WOOD_LO])
+    for x in (16, 36, 56, 76, 96, 116):
+        rect(im, x, 89, x, 94, WOOD_LO)
+    hbands(im, 7, 124, 98, 114, [WOOD, WOOD] + [WOOD_LO] * 15)
+    rect(im, 9, 100, 122, 112, (126, 80, 42, 255))
+    rect(im, 9, 100, 122, 100, WOOD)
+    rect(im, 58, 104, 72, 106, BRASS)
+    rect(im, 58, 104, 72, 104, BRASS_HI)
+    rect(im, 7, 115, 12, 121, WOOD_LO)
+    rect(im, 119, 115, 124, 121, WOOD_LO)
+    # cell rack (left): two posts, three shelves, a cell on each
+    for sx in (4, 50):
+        rect(im, sx, 52, sx + 2, 85, WOOD_LO)
+        rect(im, sx, 52, sx, 85, WOOD)
     for i, k in enumerate(('nmc', 'nmc', 'lfp')):
-        y = 36 + i * 9
+        y = 55 + i * 10
         hi, light, base, shade, dark, _ = WRAPS[k]
-        rect(im, 9, y + 8, 49, y + 8, WOOD)
-        hbands(im, 11, 44, y, y + 7, [hi, light, base, base, shade, shade, dark, dark])
-        rect(im, 45, y + 2, 47, y + 5, BRASS)
-        rect(im, 9, y + 2, 10, y + 5, STEEL)
-    # +/- faceplate (centre): dark panel, one red + terminal, one blue - terminal, a green lamp-ready LED
-    rect(im, 55, 30, 78, 61, (58, 66, 82, 255))
-    rect(im, 55, 30, 78, 31, (104, 114, 132, 255))
-    rect(im, 55, 30, 56, 61, (88, 98, 116, 255))
-    rect(im, 77, 32, 78, 61, (36, 42, 56, 255))
-    for tx, col, plus in ((61, (206, 70, 54, 255), True), (72, (74, 86, 124, 255), False)):
-        for dy in range(-3, 4):
-            for dx in range(-3, 4):
-                if dx * dx + dy * dy <= 9:
-                    px(im, tx + dx, 52 + dy, col)
-        px(im, tx - 1, 51, (250, 244, 226, 255))
-        cream = (250, 244, 226, 255)
-        for i in range(-2, 3):
-            px(im, tx + i, 41, cream)
-        if plus:
-            for i in range(-2, 3):
-                px(im, tx, 41 + i, cream)
-    rect(im, 65, 35, 68, 36, (126, 214, 98, 255))
-    # lamp (right), enlarged, lit; sits on a small base plate
-    rect(im, 84, 60, 108, 61, STEEL_MID)
-    rect(im, 84, 60, 108, 60, STEEL_HI)
-    bulb(im, 96, 24, 'bright', R=13, base=False)
+        rect(im, 7, y + 9, 49, y + 9, WOOD)
+        hbands(im, 9, 44, y, y + 8, [hi, light, base, base, shade, shade, dark, dark, dark])
+        rect(im, 45, y + 2, 47, y + 6, BRASS)
+        rect(im, 7, y + 2, 8, y + 6, STEEL)
+        px(im, 38, y + 4, CREAM); px(im, 37, y + 4, CREAM); px(im, 39, y + 4, CREAM); px(im, 38, y + 3, CREAM); px(im, 38, y + 5, CREAM)  # + on each cell
+    # +/- faceplate (centre), tall and dark, with two big terminals and big marks
+    rect(im, 54, 36, 85, 85, (58, 66, 82, 255))
+    rect(im, 54, 36, 85, 37, (112, 122, 140, 255))
+    rect(im, 54, 36, 55, 85, (92, 102, 120, 255))
+    rect(im, 84, 38, 85, 85, (34, 40, 54, 255))
+    for tx, col, plus in ((63, (214, 70, 54, 255), True), (77, (84, 96, 118, 255), False)):
+        for dy in range(-5, 6):
+            for dx in range(-5, 6):
+                if dx * dx + dy * dy <= 25:
+                    px(im, tx + dx, 72 + dy, col if dx * dx + dy * dy > 6 else (28, 20, 16, 255))
+        for i in range(-3, 4):
+            px(im, tx + i, 50, CREAM); px(im, tx + i, 51, CREAM)
+            if plus:
+                px(im, tx, 50 + i, CREAM); px(im, tx + 1, 50 + i, CREAM)
+    rect(im, 66, 40, 73, 42, (126, 214, 98, 255))
+    rect(im, 59, 58, 80, 59, (34, 40, 54, 255))
+    # lamp (right), enlarged, lit and glowing: halo first, then the bulb on a post
+    halo = canvas(W, H)
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot(x - 107, y - 56)
+            if 15 < d <= 27 and (x + y) % 2 == 0 and y < 84:
+                px(halo, x, y, (255, 226, 96, int(210 * (1 - (d - 15) / 12.0))))
+    im.alpha_composite(halo)
+    rect(im, 92, 84, 122, 85, STEEL_MID)
+    rect(im, 92, 84, 122, 84, STEEL_HI)
+    bulb(im, 107, 56, 'bright', R=14, base=False)
     for i in range(3):
-        hbands(im, 88, 104, 44 + i * 4, 44 + i * 4 + 2, [BRASS_HI, BRASS, BRASS_LO])
-    rect(im, 92, 56, 100, 59, BLK)
+        hbands(im, 99, 115, 74 + i * 4, 74 + i * 4 + 2, [BRASS_HI, BRASS, BRASS_LO])
+    rect(im, 102, 86 - 2, 112, 86, BLK)
+    # hanging sign: two chains from the sign to the faceplate, a dark plate with an amber border, a battery with a bolt
+    for cx in (46, 92):
+        for y in range(18, 37, 2):
+            px(im, cx, y, STEEL_HI); px(im, cx, y + 1, STEEL_LO)
+    rect(im, 36, 2, 100, 20, AMB_LO)
+    rect(im, 37, 3, 99, 19, AMB)
+    rect(im, 39, 5, 97, 17, (40, 30, 30, 255))
+    rect(im, 48, 8, 83, 15, CREAM)          # battery body
+    rect(im, 49, 9, 82, 14, (40, 30, 30, 255))
+    rect(im, 84, 10, 86, 13, CREAM)         # nub
+    rect(im, 51, 10, 62, 13, (126, 214, 98, 255))  # charge bars
+    rect(im, 64, 10, 69, 13, (126, 214, 98, 255))
+    for y, x0 in ((8, 73), (9, 72), (10, 71), (11, 70)):  # a bolt
+        rect(im, x0, y, x0 + 4, y, (255, 232, 96, 255))
+    for i in range(-2, 3):                  # + and - marks beside the plate
+        px(im, 91 + i, 11, CREAM)
+        px(im, 44 + i, 11, CREAM)
+    px(im, 91, 9, CREAM); px(im, 91, 10, CREAM); px(im, 91, 12, CREAM); px(im, 91, 13, CREAM)
     return trim(outline(im), 0)
 
 

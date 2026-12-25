@@ -347,13 +347,13 @@
     "file": "public/game/battery/bat_station.png",
     "kind": "prop",
     "anchor": "ground",
-    "max_px": 112,
+    "max_px": 140,
     "scenes": "ZuzuGarage",
     "size": [
-      110,
-      90
+      131,
+      121
     ],
-    "sha256": "6ca250d02a4afe91ab88540dec62ec6db45a543e6b26a8e97fa3e602f5a9cef2",
+    "sha256": "32456a0d6c27cdbbf502cb65f38fd0b0626e28f530e2bb4d071bb80658503020",
     "date": "2026-12-24",
     "status": "reference",
     "origin": "authored",
