@@ -10,18 +10,18 @@
   "doc": "docs/husbandry-sheep-goats-art.md",
   "gates": "docs/husbandry-sheep-goats-art.gates.json",
   "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
-  "workflow": "scripts/art/poses_sheep_goats/export.py",
-  "authored_source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+  "workflow": "scripts/art/poses_sheep_goats/paint_pre_render.py",
+  "authored_source": "ComfyUI pre-render at 1c739c63~1; Pillow identity pixels; Aseprite hard-alpha",
   "replaces": "procedural animal stand-in (Act 2 husbandry)",
   "manifest_kind": {
     "sprite": "world_prop"
   },
-  "post_base": "",
-  "qa_note": "Matched model and camera across both poses. Standalone desktop, tablet and phone previews. Pending independent review.",
+  "post_base": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+  "qa_note": "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review.",
   "reproduce": [
-    "python scripts/art/poses_sheep_goats/export.py"
+    "python scripts/art/poses_sheep_goats/paint_pre_render.py"
   ],
-  "intro": "The paired frames for hus_goat, hus_sheep use Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2. Each animal keeps one mesh recipe, camera scale and facing across both poses. Unchanged frames retain the sources in the per-file JSON. All assets have reference status pending curation.",
+  "intro": "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; goats retain their textured, distinct poses and receive only readable two-horn and beard pixels.",
   "items": [
     {
       "key": "hus_sheep_idle",
@@ -29,9 +29,11 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 56,
-      "origin": "authored",
+      "origin": "generated",
+      "stem": "sheep_idle_21",
+      "ops": [],
       "description": "Sheep standing: thick cream wool, small ears, no horns, faces right.",
-      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+      "post": ""
     },
     {
       "key": "hus_sheep_act",
@@ -39,9 +41,11 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 56,
-      "origin": "authored",
+      "origin": "generated",
+      "stem": "sheep_act_21",
+      "ops": [],
       "description": "Sheep action frame: woolly, head lowered.",
-      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+      "post": "Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded."
     },
     {
       "key": "hus_goat_idle",
@@ -49,9 +53,11 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 56,
-      "origin": "authored",
+      "origin": "generated",
+      "stem": "goat_idle_9",
+      "ops": [],
       "description": "Goat standing: brown coat, small horns, beard, faces right.",
-      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+      "post": "Mirror the standing goat to face right using sheep_goat_poses.py; two separated horns and hanging beard; Aseprite hard-alpha finish."
     },
     {
       "key": "hus_goat_act",
@@ -59,9 +65,12 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 56,
-      "origin": "authored",
+      "origin": "generated",
+      "stem": "goat_act_9",
+      "ops": [],
       "description": "Goat action frame: brown goat walking, small horns.",
-      "post": "Orthographic 2x render, pixel coverage resolve, colour banding, solid #2a1a14 outline and alpha trim in Aseprite."
+      "post": "Mirror the moving goat to face right using sheep_goat_poses.py; two separated horns and hanging beard; Aseprite hard-alpha finish."
     }
-  ]
+  ],
+  "pose_edits": "sheep_goat_poses"
 }

@@ -13,7 +13,7 @@ const html = `<style>
 body{margin:0;background:url(${uri('public/game/altiplano/altiplano_ground.png')});font:700 13px sans-serif;color:#2a1a14}
 h3{font-size:13px;display:inline-block;background:#fff4d8;margin:6px 8px;padding:2px 4px}
 div{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:0 8px}img{image-rendering:pixelated}
-</style>${row('Standalone · idle + action / 1×', frames, 1)}${row('Act 1 dog and pose comparison / 3×', ['public/assets/game/act1/animals/dog_brown.png', ...frames], 3)}`;
+</style>${row('Standalone · idle + action / 1×', frames, 1)}${row('Act 1 animal and pose comparison / 3×', ['public/assets/game/act1/animals/dog_brown.png', 'public/assets/game/act1/animals/bighorn_sheep.png', ...frames], 3)}`;
 
 const browser = await chromium.launch();
 for (const [name, width, height] of [['desktop', 1280, 720], ['tablet', 1024, 768], ['phone', 390, 844]]) {

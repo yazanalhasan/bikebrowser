@@ -1,21 +1,24 @@
-# Sheep Goats artwork
+# Husbandry art: sheep and goats (card #726)
 
-The paired frames for hus_goat, hus_sheep use Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2. Each animal keeps one mesh recipe, camera scale and facing across both poses. Unchanged frames retain the sources in the per-file JSON. All assets have reference status pending curation.
+Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; goats retain their textured, distinct poses and receive only readable two-horn and beard pixels.
 
 | Frame | Size | SHA-256 |
 |---|---|---|
-| hus_sheep_idle | 55x44 | 51aea1ea1adeb2bc7533824202f6118c4bf9bebc529910f17b900866bf399ec1 |
-| hus_sheep_act | 54x40 | 6d740e4b4f22cfa7fe6711997825f95d40130e2535e7f07bb5f704e516ff7b89 |
-| hus_goat_idle | 54x50 | fef88869ace7124f30d3f5f4e926e1844975c40a88d276121e2e08f20d89a182 |
-| hus_goat_act | 54x49 | 4e867963d7a99b232be3bbcb34395fe933c8589585e94126db8de40bb3888cd5 |
+| `hus_sheep_idle` | 54x44 | `03e511e1928084abc05ee6398c77d4d64a7608478e786432bac866de124ad8d1` |
+| `hus_sheep_act` | 56x40 | `f61d5c67539d2269843661ed26a0a32ce91c89efafe88de48d2ff4e28bed1ab5` |
+| `hus_goat_idle` | 53x54 | `0f7d66f5877495f66de0f7a79f61290738b58c5ddc13c9eaf49f49d39d815e39` |
+| `hus_goat_act` | 54x47 | `b8428356cdecf04b1cdc34fc102262f75f7ec4ca427302a1f9878d94a2465ddb` |
 
-## Rebuild the paired poses
+## Tool record
 
-Run from the repository root with Blender and Aseprite installed. The exporter uses the executable paths in BLENDER and ASEPRITE when provided.
+- Blender 5.1.2 pose renders remain reference only.
+- The retained paint is the local ComfyUI SDXL + `bbact1style_v2` + `pixel-art-xl` pre-render at `1c739c63~1`; prompts and seeds are in the per-file JSON.
+- Krita 5.3.5 successfully opened and exported the goat source during this pass.
+- Pillow adds only the goat horn/beard identity pixels; Aseprite 1.3.17.2 performs the final hard-alpha export.
+
+## Rebuild
 
 ```
-python scripts/art/poses_sheep_goats/export.py
+python scripts/art/poses_sheep_goats/paint_pre_render.py
 node scripts/generate-act1-art-registry.mjs
 ```
-
-Use the per-frame provenance JSON for the untouched source assets. Refresh the art gates and screenshots after changing poses.
