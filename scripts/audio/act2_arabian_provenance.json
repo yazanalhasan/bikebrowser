@@ -1,0 +1,279 @@
+{
+ "card": 486,
+ "region": "arabian",
+ "build_script": "scripts/audio/build_act2_arabian_audio.py",
+ "seed": 4860,
+ "note": "Original sound. No recording or sample, no AI model, no voice, no borrowed or traditional tune.",
+ "files": [
+  {
+   "file": "public/game/audio/act2-arabian/dhow_cast_off.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ab26f9cb960f184031368e300ae112070e3ee997ee3e2cf0afefb09021d627ec"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/dhow_cast_off.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "744a33b60d596bf4176380318452c9f0829ef1b267644a171c6e832fe8eef015"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/dhow_float_level.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6f4ed1ec0fa32ff43dcd5cbe3996fadbc046372217a6a2e9a0bafeb4b8ff9d8b"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/dhow_float_level.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d2da319575c93d8145ad1196d1794ed1865b62c5ae055cefb515161b4db70f21"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/dhow_sailing.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ed510e5aee9824f022c089f29a26147426812aa02878878b0b6f1884dc3cd876"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/dhow_sailing.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ef7550c0c281f878d867ff4a1330e7c8a0d42ea03309354e25dd89d81d4bc716"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_cargo_hold.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "5e39749f41caa74b38f40d553ba9d5c93e5f8f3331cf8d90925ea4b03400ebb7"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_cargo_hold.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "088e6e4fe0e352c93c0568ca2cbf452f868a04af9ac6ff394eb93f91c7585ab9"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_hull_reinforcement.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e5748e40d7c9f160cd25a81b98ad5da0ae9b172bf615af6ce8b225931468ff66"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_hull_reinforcement.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "80d6279fcd6f0167202829e7f4bb4741b039f009974ec4bba3905195c6a7fd69"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_navigation_light.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "79d876dfa710314fc010cbcade38cbbbc37c19d3f4984677b9cbbd06f343ebc1"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_navigation_light.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6f987ec055cd6d26342fbc7086edebd1c1eeff7abf2b3626b0386f9c37652e75"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_sail_rigging.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "20d0cefa06f5093585125f7cc3399c131b6c81f74aa3f463192d073c5a78b00b"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/fit_sail_rigging.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ce3f3c78b89d0e692d91eca10bfae29354fcb18dc2687caa0fce8ac42a31cd17"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/guide_greet.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "3f7691278788ac3fe9c723a70569f14184df5fa191c2182f52b4117d3924eb64"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/guide_greet.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "8c0ce797519c43fde80cc40f8bdd5758ff3765e0061877f6a86b3a6dba900a54"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/guide_hint.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c76b522a34d968f27800b69810020fe20f9e1f3c0815844ed188aaaa0c188fae"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/guide_hint.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e51d6e0d6276050f397d82f56ffde2e794a1a27775a2919f4b166e8ec385edc9"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/quiet_harbour.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "97e931beb7fd2061df686571ea66c1c710ddf58625331aa4578b4184b1cef710"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/quiet_harbour.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "20a0bc4d054777be9c494e902a0508f2b05dc8df175e653a74d448aec84d67a1"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/region_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "77914d2435c717b7f268eefbe24951f39499010c1106f867b0e1176d1e154606"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/region_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f53eff467912fc1fba4ffbac0acfa502905baab2b94f90fc9a9c2f654a5c1ad4"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_match.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "13139ab31ddae4f16daa55f3eb2036f92ccc51155a56c9f67736def42c1f2e13"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_match.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "14de498f23cdb566600881f97c025d5c52b2a775546764032f3dd3b0a87b6dd3"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_pick.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "9185bb0eea9763659972ae64877c2fdb8ec0561db3f6580e3c71d690049e9d2e"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_pick.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c70a352ae4e33c95f081a3c829b2390d80f8a15cd13ef4e131601d510282bbd8"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_round_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "68effc7177273d84a9211e81106853be5aaa8c6bfbfa87cc8efae3419199348c"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_round_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "7ed43b614e7fbae2d519fb51be093dbe9d69f900e0992aab210240f241a59e17"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_try_again.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6051428a8508e82489b23535be85e42b791ce6b5a1a831eb25d52eebaae8fe99"
+  },
+  {
+   "file": "public/game/audio/act2-arabian/word_try_again.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "403e2bb92fe1db06eb17c961aed645fda0d7414e0e1614462ce1fb1a4289bbd5"
+  }
+ ]
+}
