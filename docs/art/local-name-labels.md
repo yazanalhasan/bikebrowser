@@ -45,15 +45,33 @@ dialogue, quest, journal and pop-ups.
 
 ## 2. Label surfaces
 
-| # | Surface | Renderer today | Lines | Art needed |
+The two-line rule applies wherever one of these surfaces names a thing that has a record. Text that names
+no record stays as it is (except under §1.1). Renderer paths are under `src/renderer/game/` unless they
+start with `src/`.
+
+| # | Surface | Where it is drawn today | Lines | Art needed |
 |---|---|---|---|---|
-| S1 | Station signs (street and exit signs, bench and station signs) | Phaser Text, `WorldLabel` | 2 | blank sign plate |
-| S2 | Region map (`WorldMapScene`: region and location names, locked nodes) | Phaser Text | 2 | blank name ribbon |
-| S3 | Scene landmarks (proximity captions on places, plants, animals, tools) | `WorldLabel` | 2 | blank caption plate (optional) |
-| S4 | Codex icons and entries (`NameCodex.jsx`, #400) | React DOM | 2 in list, all in detail | one icon per record, one entry frame |
-| S5 | Scene zone badge (`zoneLabel.js`, React HUD) | DOM | 2 | none |
+| S1 | Station signs: street signs, exit signs, bench and station captions | Phaser Text: `_drawStreetSign` (`scenes/StreetBlockScene.js`), exit labels (`scenes/LocalSceneBase.js`, `prefabs/TransitionZone.js`), garage and lab station captions, `prefabs/Workbench.js` | 2 | blank sign plate |
+| S2 | Maps: location nodes and locked nodes in `WorldMapScene`, markers in `OverworldScene` | Phaser Text | 2 | blank name ribbon |
+| S3 | Scene landmarks: captions on places, plants, animals, tools and obstacles | `WorldLabel` (`src/game/ui/WorldLabel.js`), prop captions in `LocalSceneBase.js` and `BaseSubScene.js`, `systems/targetPointer.js` | 2 | blank caption plate (optional) |
+| S4 | Codex icons and entries (`NameCodex.jsx`, #400; not built yet) | React DOM | 2 in list, all in detail | one icon per record, one entry frame |
+| S5 | Scene zone badge (`ui/zoneLabel.js`) | React HUD | 2 | none |
 | S6 | Detail card after tapping S1–S3 | DOM preferred | all | reuses S4 |
-| S7 | Dialogue, quest and journal text that names a thing | DOM / Phaser | inline: `localName (romanized)` | none |
+| S7 | Dialogue box, answer choices and quiz feedback | React DOM | inline | none |
+| S8 | HUD quest card, Quest Board, Act 1 checklist, Milestones | React DOM | inline | none |
+| S9 | Notebook: journal entries and material log | React DOM | inline | none |
+| S10 | Inventory, Shop, Crafting (chips, recipes, craft result) | React DOM | inline; 2 where the name has its own row | reuses S4 icons (optional) |
+| S11 | Pop-ups: toasts (`GameToast.jsx`), map messages, action hint | React DOM | inline | none |
+| S12 | Science cards: physics question, cognitive and explainer scenes, lab readouts | DOM / Phaser Text | inline | none |
+| S13 | AI assistant messages | React DOM | inline | none |
+
+"Inline" means `localName (romanized)` inside a sentence, with the second name omitted when it equals
+the first. Under §1.1 that is, for example, فلسطين (Palestine).
+
+**Not label surfaces:** people's names (character name tags, speakers, "People Met"), which have no record;
+interact prompts, HUD buttons, pause, settings, audio and report panels, the start menu and movement hints,
+which name no record; developer overlays; app pages outside the game; spoken audio (#402). The
+"Words Mariam taught" list is a language lesson with its own display rule and is not changed by this spec.
 
 Locked or undiscovered map nodes follow the existing fog and lock rules; a label must not reveal a place earlier.
 
@@ -83,6 +101,29 @@ Phaser Text must divide by zoom, as `titleFloorPx` in `ui/sceneTitle.js` does. *
 - Two labels must not overlap; show the nearest landmark label only (`nearRadius`).
 - Cream plate, dark text (`uiCream` / `uiTextDark`), contrast at least 4.5:1. Colour alone never marks
   "local" versus "other"; order and size do.
+
+### 3.1 DOM surfaces
+
+Names must not inherit today's 10–12 px panel text. Line 1 (or the inline name) is at least **14** Latin,
+**17** Arabic-script, **16** Chinese, **17** tall scripts; line 2 at least 12 (Arabic-script 14). Widths
+are the text width available at 390 px, worked out from the current CSS classes, not measured on screen.
+
+| Surface | Text width | Rule |
+|---|---|---|
+| S5 zone badge | about 188 | see below |
+| S7 dialogue box | about 338 | wrap; the box grows and scrolls if needed |
+| S8 quest card / Quest Board, Milestones | about 200 / 294 | the quest title is `truncate` today: a title with a local name wraps |
+| S9 notebook | 232 | wrap |
+| S10 inventory / shop / crafting | about 165 / 210 / 290 | wrap; the crafting chip's first-word cut (`name.split(' ')[0]`) must not be applied to a local name |
+| S11 toast / action hint | 278 / 200 | wrap |
+| S12 physics card | about 320 | wrap inside the existing scroll area |
+| S13 assistant | about 250 | wrap |
+
+**Zone badge with a record.** It becomes a rounded rectangle with two stacked lines, centred. Line 1:
+14 / 17 / 16 / 17; line 2: 12 (Arabic-script 14). Each line wraps at spaces to at most two rows. No
+`truncate` and no ellipsis. A single word too wide shrinks, never below 12. The HUD under the badge
+(quest card, toasts, map heading) moves down by the added height so nothing is covered. A badge with no
+record keeps today's one-line style; its existing truncation is outside this spec.
 
 Positions and plate anchors go in the scene's `public/layouts/<scene>.layout.json` (CLAUDE.md layout
 rule). Widths, sizes and padding above belong in one shared style module, not in scene files.
