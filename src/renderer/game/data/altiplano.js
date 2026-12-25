@@ -219,7 +219,7 @@ export const COMPLETION_REWARD = Object.freeze({ zuzubucks: 25, reputation: 10 }
 
 /** Teaching text for the region guide post. Facts checked against public sources, see docs/act2-altiplano-slice.md. */
 export const GUIDE_LINES = Object.freeze([
-  'The altiplano is a high plain between two mountain ranges of the Andes, about 3,700 m above sea level. The air holds about two thirds of the oxygen it does at sea level, so you tire sooner and your pack does too.',
+  'The altiplano is a high plain between two mountain ranges of the Andes, about 3,700 m above sea level. The air holds about two thirds of the oxygen it does at sea level, so your body tires sooner. A battery does not breathe. Cold makes it give less energy. The motor uses that energy: more distance, climbing and motor help use more.',
   'Salt flats here sit on brine: salty water rich in lithium. Cooperatives pump it into shallow ponds and let sun and wind evaporate it for many months. Water in a dry land is the real cost, so ponds are sampled and never drained.',
   'The stone-faced steps up the hillside are terraces. Soil and warmth are held behind the wall, so quinoa and potatoes can grow on a steep slope. Terraces here are far older than any machine on this plain.',
 ]);

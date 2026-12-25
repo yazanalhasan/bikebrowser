@@ -230,8 +230,8 @@ function packReadout(state) {
 function ebikeDialog(state) {
   const { line, spec } = packReadout(state);
   const fault = spec.errors.length ? ' It has a bench fault, so it cannot be ridden yet: go back to the bench.' : '';
-  const cold = 'Cold lowers what a pack can deliver. The records window has the cooperative\'s test cards.';
-  return dlg('Your e-bike', `${line}${fault}\n${cold}`, null, CLOSE);
+  const causes = 'Thin air tires you, not the battery. But when you pedal more weakly, the motor may have to run longer. Cold lowers what a pack can deliver. Distance, climbing, assist and your pedalling decide how much the ride needs. The records window has the cooperative\'s test cards.';
+  return dlg('Your e-bike', `${line}${fault}\n${causes}`, null, CLOSE);
 }
 
 function routeIntro(state) {

@@ -366,3 +366,17 @@ test('the dialog flow plays through from the courtesy board to the brine and the
   assert.equal(state.zuzubucks, 40 + COMPLETION_REWARD.zuzubucks);
   assert.equal(state.journal.length, 1);
 });
+
+// ── Card 293: three different causes, never merged ───────────────────────────
+test('the guide post and the bike keep rider oxygen, pack cold and route demand apart', () => {
+  const guide = openStation(base(), 'guide').text;
+  const bike = openStation(base(), 'ebike').text;
+  for (const [where, text] of [['guide', guide], ['bike', bike]]) {
+    const sentences = text.split(/(?<=[.!?])\s+|\n/);
+    assert.ok(/oxygen|thin air/i.test(text) && sentences.some((s) => /your body tires|tires you/i.test(s)), `${where}: thin air tires the rider`);
+    assert.ok(/battery does not breathe|not the battery/i.test(text), `${where}: the battery is not what tires`);
+    assert.ok(sentences.some((s) => /\bcold\b/i.test(s) && /pack|battery|it give/i.test(s)), `${where}: cold is the pack's problem`);
+    assert.ok(sentences.some((s) => /distance/i.test(s) && /climb/i.test(s)), `${where}: the route sets the demand`);
+    assert.doesNotMatch(text, /pack does too|(battery|pack) (tires|will tire)/i, `${where}: no tiring battery`);
+  }
+});
