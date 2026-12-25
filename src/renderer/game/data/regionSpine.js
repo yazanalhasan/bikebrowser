@@ -149,11 +149,17 @@ export const REGION_SPINE = deepFreeze({
       features: ['dunes', 'pearl_coast', 'oasis', 'trading_ports', 'old_forts'],
       hazards: ['sandstorms', 'tides', 'heat', 'deep_water_channels'],
       materials: ['pearls', 'salt', 'frankincense', 'copper', 'dates'],
+      craftOnly: ['pearls', 'dates'],
     },
     languages: {
       // data/languages.js teaches Modern Standard Arabic (owner, 2026-11-26).
       primary: 'arabic',
-      phrases: { greeting_arabic: 'ar_hello', thanks_arabic: 'ar_thanks' },
+      phrases: {
+        greeting_arabic: 'ar_hello',
+        thanks_arabic: 'ar_thanks',
+        help_arabic: 'ar_help',
+        bike_arabic: 'ar_bike',
+      },
     },
     vehicle: {
       type: 'boat',
@@ -161,6 +167,17 @@ export const REGION_SPINE = deepFreeze({
       upgrades: ['sail_rigging', 'hull_reinforcement', 'navigation_light', 'cargo_hold'],
       unlocks: ['swahili'],
     },
+    landmarks: [
+      { id: 'hegra_alula', name: 'Hegra, AlUla', role: 'main_scene' },
+      { id: 'elephant_rock', name: 'Elephant Rock (Jabal AlFil)', role: 'rock_landmark' },
+      { id: 'jabal_ikmah', name: 'Jabal Ikmah', role: 'inscription_reading' },
+      { id: 'hejaz_railway', name: 'Hejaz Railway', role: 'boat_to_land' },
+    ],
+    // Role signs for fictional composites, no names.
+    guides: [
+      { role: 'caravan_guide', real: false },
+      { role: 'pearl_diving_guide', real: false },
+    ],
   },
   swahili: {
     template: false,

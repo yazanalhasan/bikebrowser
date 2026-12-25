@@ -110,9 +110,12 @@ export const VOCABULARY = [
   { id: 'ar_camel', regionId: 'levant', languageCode: 'ar', script: 'جمل', transliteration: 'jamal', englishGloss: 'camel', category: 'animal', difficultyTier: 1, pronunciation: 'ja-mal', frequencyWeight: 0.75 },
 
   // Actions & Greetings
-  { id: 'ar_hello', regionId: 'levant', languageCode: 'ar', script: 'مرحبا', transliteration: 'marhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mar-ha-ba', frequencyWeight: 1.0 },
-  { id: 'ar_thanks', regionId: 'levant', languageCode: 'ar', script: 'شكرا', transliteration: 'shukran', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'shuk-ran', frequencyWeight: 0.95 },
+  { id: 'ar_hello', regionId: 'levant', languageCode: 'ar', script: 'مرحبا', transliteration: 'marhaba', englishGloss: 'hello', category: 'greeting', difficultyTier: 1, pronunciation: 'mar-ha-ba', frequencyWeight: 1.0, needsNativeReview: true },
+  { id: 'ar_thanks', regionId: 'levant', languageCode: 'ar', script: 'شكرا', transliteration: 'shukran', englishGloss: 'thank you', category: 'greeting', difficultyTier: 1, pronunciation: 'shuk-ran', frequencyWeight: 0.95, needsNativeReview: true },
   { id: 'ar_peace', regionId: 'levant', languageCode: 'ar', script: 'سلام', transliteration: 'salaam', englishGloss: 'peace', category: 'greeting', difficultyTier: 1, pronunciation: 'sa-lahm', frequencyWeight: 0.9 },
+  // Region spine phrases (board #249, corrections per #239)
+  { id: 'ar_help', regionId: 'levant', languageCode: 'ar', script: 'ساعدني', transliteration: "saa'idnii", englishGloss: 'help me', category: 'action', difficultyTier: 1, pronunciation: 'SAA-id-nee', frequencyWeight: 0.8, needsNativeReview: true },
+  { id: 'ar_bike', regionId: 'levant', languageCode: 'ar', script: 'دراجة', transliteration: 'darraaja', englishGloss: 'bicycle', category: 'structure', difficultyTier: 1, pronunciation: 'dar-RAA-ja', frequencyWeight: 0.8, needsNativeReview: true },
   { id: 'ar_build', regionId: 'levant', languageCode: 'ar', script: 'بناء', transliteration: "binaa'", englishGloss: 'build / construct', category: 'action', difficultyTier: 2, pronunciation: 'bi-nah', frequencyWeight: 0.6 },
   { id: 'ar_fix', regionId: 'levant', languageCode: 'ar', script: 'إصلاح', transliteration: 'islaah', englishGloss: 'repair / fix', category: 'action', difficultyTier: 2, pronunciation: 'is-lahh', frequencyWeight: 0.65 },
   // Starter pack additions
