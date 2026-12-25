@@ -508,8 +508,8 @@ const VEHICLE_ALIAS_TO_ERA = Object.freeze({
 
 export function resolveEraId(eraOrVehicleId) {
   if (typeof eraOrVehicleId !== 'string') return null;
-  if (ERA_MAP[eraOrVehicleId]) return eraOrVehicleId;
-  return VEHICLE_ALIAS_TO_ERA[eraOrVehicleId] || null;
+  if (Object.hasOwn(ERA_MAP, eraOrVehicleId)) return eraOrVehicleId;
+  return Object.hasOwn(VEHICLE_ALIAS_TO_ERA, eraOrVehicleId) ? VEHICLE_ALIAS_TO_ERA[eraOrVehicleId] : null;
 }
 
 export const VEHICLE_LADDER_SPECS = Object.freeze(

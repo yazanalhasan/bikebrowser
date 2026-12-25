@@ -644,4 +644,13 @@ if (specsMod && certMod && plannerMod) {
       assert.equal(planner.certifyTier(next.eraId, gameState).reason, 'tier_locked');
     }
   });
+
+  test('29. Object prototype keys are unknown tiers, not a crash', () => {
+    const planner = createVehicleEngineeringPlanner();
+    for (const key of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+      assert.equal(resolveEraId(key), null, key);
+      assert.equal(planner.getTierSummary(key), null, key);
+      assert.equal(planner.certifyTier(key).reason, 'unknown_tier', key);
+    }
+  });
 }
