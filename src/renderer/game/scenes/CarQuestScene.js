@@ -82,8 +82,9 @@ export default class CarQuestScene extends Phaser.Scene {
   }
 
   _refit() {
-    const cam = this.cameras.main;
-    if ((cam.height > cam.width) !== Boolean(this._design.portrait)) this.scene.restart();
+    // each shape of screen has its own block in the layout file
+    const now = loadResponsiveLayout(this, LAYOUT_KEY);
+    if (now.portrait !== this._design.portrait || Boolean(now.compact) !== Boolean(this._design.compact)) this.scene.restart();
     else applyOverlayCameraFit(this, this._design);
   }
 

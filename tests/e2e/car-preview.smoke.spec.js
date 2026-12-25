@@ -17,6 +17,7 @@ const PLAYER_SAVE = '{"version":8,"zuzubucks":40,"inventory":["wrench"]}';
 const SIZES = [
   { name: 'desktop', use: { viewport: { width: 1280, height: 720 }, hasTouch: false, isMobile: false } },
   { name: 'phone', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+  { name: 'sideways', use: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } },
 ];
 
 /** `c` choose, `s` slide to a value, `t` test, `p` a picture, `n` the next quest. */
@@ -108,13 +109,15 @@ for (const size of SIZES) {
           throw new Error('the lines never ended');
         };
 
-        for (const [verb, arg, value] of script.steps) {
+        for (const [step, [verb, arg, value]] of script.steps.entries()) {
           if (verb === 'p') {
             await fits();
             await page.screenshot({ path: path.join(SHOT_DIR, `${size.name}-${quest}-${arg}.png`) });
             continue;
           }
           await drain();
+          // the screen the child presses on: choices, sliders and buttons
+          await page.screenshot({ path: path.join(SHOT_DIR, `${size.name}-${quest}-press-${String(step).padStart(2, '0')}.png`) });
           if (verb === 'c') await press(arg);
           if (verb === 't') await press('testButton');
           if (verb === 's') await press(arg, (c) => (c.h / 2 + (c.w - c.h) * (value / 100)) / c.w);
@@ -152,6 +155,21 @@ test('cooling plays with the keyboard alone and stays done after a reload', asyn
   await ready(page, 'cooling');
   expect((await view()).done).toBe(true);
   expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
+});
+
+test('turning the phone swaps the layout and keeps the visit', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, 'braking');
+  const tall = async () => (await ask(page, 'braking', 'debugControls')).next.h;
+  for (const [width, height] of [[844, 390], [390, 844], [1280, 720], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(tall).toBeGreaterThanOrEqual(44);
+    await expect.poll(() => ask(page, 'braking', 'debugOverflow')).toEqual([]);
+    const next = (await ask(page, 'braking', 'debugControls')).next;
+    expect(next.x + next.w).toBeLessThanOrEqual(width);
+    expect(next.y + next.h).toBeLessThanOrEqual(height);
+  }
+  expect((await ask(page, 'braking', 'debugView')).lineId).toBe('car.q2.offer');
 });
 
 test('"Next quest" leads on to the next scene', async ({ page }) => {

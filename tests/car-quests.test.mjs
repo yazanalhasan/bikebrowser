@@ -192,6 +192,22 @@ test('the layout has every box, inside the design, with fingers room', () => {
   for (const [, key] of source.matchAll(/\bL\.(\w+)|this\.layout\.(\w+)/g)) if (key) assert.ok(layout.objects[key], key);
 });
 
+test('a phone held sideways gets its own layout, with 44 px targets on screen', () => {
+  const layout = JSON.parse(readFileSync('public/layouts/car-quest.layout.json', 'utf8'));
+  const block = layout.landscapeCompact;
+  assert.ok(block, 'no sideways-phone layout');
+  const objects = { ...layout.objects, ...block.objects };
+  for (const [key, r] of Object.entries(objects)) {
+    assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.w <= block.designWidth && r.y + r.h <= block.designHeight, `${key} is off the screen`);
+  }
+  for (const [width, height] of [[844, 390], [667, 375]]) {
+    const zoom = Math.min(width / block.designWidth, height / block.designHeight);
+    for (const key of ['choiceA', 'choiceB', 'choiceC', 'next', 'testButton', 'slider', 'slider2', 'camelSlider']) {
+      assert.ok(objects[key].h * zoom >= 44, `${key} is ${(objects[key].h * zoom).toFixed(1)} px at ${width}x${height}`);
+    }
+  }
+});
+
 test('the preview keeps its own save: no car scene or page touches the player save', () => {
   for (const file of ['scenes/CarQuestScene.js', 'systems/carQuests/flow.js']) {
     assert.doesNotMatch(readFileSync(`src/renderer/game/${file}`, 'utf8'), /saveSystem/, file);
