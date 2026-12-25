@@ -1,0 +1,883 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BikeBrowser specialist contracts v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "project",
+    "source",
+    "policies",
+    "profiles"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "project": {
+      "const": "bikebrowser"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "repository",
+        "branch",
+        "commit",
+        "path",
+        "registryVersion",
+        "selectorBlob",
+        "routingBlob",
+        "routingVersion",
+        "registryBlob",
+        "join"
+      ],
+      "properties": {
+        "repository": {
+          "const": "yazanalhasan/bikebrowser"
+        },
+        "branch": {
+          "const": "feat/studio-registry"
+        },
+        "commit": {
+          "const": "51cd7c337b2a2ac73a0f0a64d0bbb048e2aad35b"
+        },
+        "path": {
+          "const": "studio/registry.json"
+        },
+        "registryVersion": {
+          "const": 1
+        },
+        "selectorBlob": {
+          "const": "6be9479e53a7914beb13e0a321e9d65b993387f2"
+        },
+        "routingBlob": {
+          "const": "24daa87a26e6ced91aade1e48869d60a35cf542a"
+        },
+        "routingVersion": {
+          "const": 1
+        },
+        "registryBlob": {
+          "const": "9473ce8cf2a1b8006c46a420bd8fe7fea99f1217"
+        },
+        "join": {
+          "const": "specialists[].id → profiles[id]"
+        }
+      },
+      "additionalProperties": false
+    },
+    "policies": {
+      "type": "object",
+      "required": [
+        "authority",
+        "ownership",
+        "pathPolicy",
+        "denied",
+        "budget",
+        "inputs",
+        "matching",
+        "dispatch",
+        "limits",
+        "science",
+        "checks",
+        "evidence",
+        "gameplay",
+        "visual",
+        "next",
+        "quality"
+      ],
+      "properties": {
+        "authority": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "ownership": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pathPolicy": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "denied": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "inputs": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "matching": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "dispatch": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "science": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "checks": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "gameplay": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "visual": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "profiles": {
+      "type": "object",
+      "required": [
+        "game-design-director",
+        "game-feel-specialist",
+        "quest-designer",
+        "level-designer",
+        "progression-economy-designer",
+        "exploration-discovery-designer",
+        "puzzle-designer",
+        "reward-motivation-specialist",
+        "phaser-engine-architect",
+        "physics-simulation-engineer",
+        "vehicle-dynamics-engineer",
+        "interaction-system-engineer",
+        "npc-behavior-engineer",
+        "inventory-crafting-engineer",
+        "world-generation-engineer",
+        "save-system-engineer",
+        "mobile-input-engineer",
+        "performance-optimization-engineer",
+        "game-integration-engineer",
+        "environment-artist",
+        "character-artist",
+        "character-animator",
+        "vehicle-artist",
+        "mechanical-illustrator",
+        "technical-artist",
+        "lighting-specialist",
+        "vfx-particle-artist",
+        "terrain-artist",
+        "ui-artist",
+        "procedural-world-artist",
+        "asset-pipeline-engineer",
+        "visual-quality-reviewer",
+        "art-consistency-reviewer",
+        "composition-reviewer",
+        "animation-quality-reviewer",
+        "visual-reference-comparator",
+        "visual-truth-agent",
+        "narrative-director",
+        "character-development-writer",
+        "dialogue-writer",
+        "quest-narrative-designer",
+        "lore-continuity-keeper",
+        "cultural-researcher",
+        "language-localization-specialist",
+        "mechanical-engineering-expert",
+        "electrical-engineering-expert",
+        "materials-science-expert",
+        "structural-engineering-expert",
+        "physics-expert",
+        "chemistry-expert",
+        "biology-education-expert",
+        "geology-mineralogy-expert",
+        "aerospace-engineering-expert",
+        "marine-engineering-expert",
+        "mathematics-expert",
+        "scientific-accuracy-reviewer",
+        "educational-game-designer",
+        "child-development-specialist",
+        "dyslexia-accessibility-specialist",
+        "adaptive-learning-engineer",
+        "cognitive-puzzle-designer",
+        "curriculum-alignment-specialist",
+        "visual-learning-specialist",
+        "learning-assessment-designer",
+        "touch-interface-specialist",
+        "tts-voice-config",
+        "tts-dialog-integration",
+        "audio-compression-pass",
+        "audio-asset-cleanup",
+        "automated-game-playtester",
+        "exploratory-playtester",
+        "child-experience-reviewer",
+        "visual-regression-tester",
+        "physics-validation-tester",
+        "quest-continuity-tester",
+        "save-corruption-tester",
+        "mobile-compatibility-tester",
+        "performance-profiler",
+        "code-quality-reviewer",
+        "critical-game-reviewer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "game-design-director": {
+          "$ref": "#/$defs/profile"
+        },
+        "game-feel-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "quest-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "level-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "progression-economy-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "exploration-discovery-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "puzzle-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "reward-motivation-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "phaser-engine-architect": {
+          "$ref": "#/$defs/profile"
+        },
+        "physics-simulation-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "vehicle-dynamics-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "interaction-system-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "npc-behavior-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "inventory-crafting-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "world-generation-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "save-system-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "mobile-input-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "performance-optimization-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "game-integration-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "environment-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "character-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "character-animator": {
+          "$ref": "#/$defs/profile"
+        },
+        "vehicle-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "mechanical-illustrator": {
+          "$ref": "#/$defs/profile"
+        },
+        "technical-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "lighting-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "vfx-particle-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "terrain-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "ui-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "procedural-world-artist": {
+          "$ref": "#/$defs/profile"
+        },
+        "asset-pipeline-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "visual-quality-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "art-consistency-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "composition-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "animation-quality-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "visual-reference-comparator": {
+          "$ref": "#/$defs/profile"
+        },
+        "visual-truth-agent": {
+          "$ref": "#/$defs/profile"
+        },
+        "narrative-director": {
+          "$ref": "#/$defs/profile"
+        },
+        "character-development-writer": {
+          "$ref": "#/$defs/profile"
+        },
+        "dialogue-writer": {
+          "$ref": "#/$defs/profile"
+        },
+        "quest-narrative-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "lore-continuity-keeper": {
+          "$ref": "#/$defs/profile"
+        },
+        "cultural-researcher": {
+          "$ref": "#/$defs/profile"
+        },
+        "language-localization-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "mechanical-engineering-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "electrical-engineering-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "materials-science-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "structural-engineering-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "physics-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "chemistry-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "biology-education-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "geology-mineralogy-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "aerospace-engineering-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "marine-engineering-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "mathematics-expert": {
+          "$ref": "#/$defs/profile"
+        },
+        "scientific-accuracy-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "educational-game-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "child-development-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "dyslexia-accessibility-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "adaptive-learning-engineer": {
+          "$ref": "#/$defs/profile"
+        },
+        "cognitive-puzzle-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "curriculum-alignment-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "visual-learning-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "learning-assessment-designer": {
+          "$ref": "#/$defs/profile"
+        },
+        "touch-interface-specialist": {
+          "$ref": "#/$defs/profile"
+        },
+        "tts-voice-config": {
+          "$ref": "#/$defs/profile"
+        },
+        "tts-dialog-integration": {
+          "$ref": "#/$defs/profile"
+        },
+        "audio-compression-pass": {
+          "$ref": "#/$defs/profile"
+        },
+        "audio-asset-cleanup": {
+          "$ref": "#/$defs/profile"
+        },
+        "automated-game-playtester": {
+          "$ref": "#/$defs/profile"
+        },
+        "exploratory-playtester": {
+          "$ref": "#/$defs/profile"
+        },
+        "child-experience-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "visual-regression-tester": {
+          "$ref": "#/$defs/profile"
+        },
+        "physics-validation-tester": {
+          "$ref": "#/$defs/profile"
+        },
+        "quest-continuity-tester": {
+          "$ref": "#/$defs/profile"
+        },
+        "save-corruption-tester": {
+          "$ref": "#/$defs/profile"
+        },
+        "mobile-compatibility-tester": {
+          "$ref": "#/$defs/profile"
+        },
+        "performance-profiler": {
+          "$ref": "#/$defs/profile"
+        },
+        "code-quality-reviewer": {
+          "$ref": "#/$defs/profile"
+        },
+        "critical-game-reviewer": {
+          "$ref": "#/$defs/profile"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": [
+        "owner",
+        "allowedOwners",
+        "writeOwner",
+        "runTypes",
+        "phase",
+        "mode",
+        "writeCeiling",
+        "ownerException",
+        "readHints",
+        "tools",
+        "resources",
+        "requires",
+        "checks",
+        "successTo",
+        "failureTo",
+        "prohibitedRunTypes",
+        "useWhen",
+        "excludeWhen",
+        "cues",
+        "inputs",
+        "steps",
+        "acceptance",
+        "test",
+        "mutation",
+        "evidence",
+        "handoff",
+        "failure"
+      ],
+      "properties": {
+        "owner": {
+          "enum": [
+            "bikebrowser-lead",
+            "bikebrowser-engine-gameplay",
+            "bikebrowser-art-3d-studio",
+            "bikebrowser-qa-playtester",
+            "bikebrowser-audio-voice"
+          ]
+        },
+        "allowedOwners": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "bikebrowser-lead",
+              "bikebrowser-engine-gameplay",
+              "bikebrowser-art-3d-studio",
+              "bikebrowser-qa-playtester",
+              "bikebrowser-audio-voice"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "writeOwner": {
+          "enum": [
+            "bikebrowser-audio-voice",
+            "bikebrowser-engine-gameplay",
+            "bikebrowser-art-3d-studio",
+            null
+          ]
+        },
+        "runTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "build",
+              "triage",
+              "audit",
+              "playtest",
+              "art"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "phase": {
+          "enum": [
+            "design",
+            "implementation",
+            "asset-authoring",
+            "independent-review",
+            "audio-production",
+            "inventory-only"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "scoped-write",
+            "repo-readonly"
+          ]
+        },
+        "writeCeiling": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "ownerException": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "readHints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "object",
+          "required": [
+            "contextTargetTokens",
+            "gpu",
+            "browser",
+            "extra"
+          ],
+          "properties": {
+            "contextTargetTokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gpu": {
+              "enum": [
+                "none",
+                "optional-after-placement"
+              ]
+            },
+            "browser": {
+              "enum": [
+                "isolated-runtime",
+                "capture-or-prototype"
+              ]
+            },
+            "extra": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "requires": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "successTo": {
+          "enum": [
+            "bikebrowser-lead",
+            "bikebrowser-engine-gameplay",
+            "bikebrowser-art-3d-studio",
+            "bikebrowser-qa-playtester",
+            "bikebrowser-audio-voice",
+            "executive-brain-3"
+          ]
+        },
+        "failureTo": {
+          "enum": [
+            "bikebrowser-lead",
+            "bikebrowser-engine-gameplay",
+            "bikebrowser-art-3d-studio",
+            "bikebrowser-qa-playtester",
+            "bikebrowser-audio-voice"
+          ]
+        },
+        "prohibitedRunTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "build",
+              "triage",
+              "audit",
+              "playtest",
+              "art"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "useWhen": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "excludeWhen": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "cues": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "acceptance": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mutation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "handoff": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "failure": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "repo-readonly"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "writeCeiling": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "writeCeiling": {
+                "minItems": 1
+              },
+              "runTypes": {
+                "contains": {
+                  "const": "build"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "owner": {
+                "enum": [
+                  "bikebrowser-lead",
+                  "bikebrowser-qa-playtester"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mode": {
+                "const": "repo-readonly"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "owner": {
+                "const": "bikebrowser-qa-playtester"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "phase": {
+                "const": "independent-review"
+              },
+              "runTypes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "audit",
+                    "playtest"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,802 @@
+[
+  {
+    "id": "game-design-director",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Design the encounter loop for a tire that keeps losing air",
+    "nearMiss": "Resolve duplicated quest completion flags after reload",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "game-feel-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Tune brake feel on the loaded bike ramp",
+    "nearMiss": "Verify brake temperature against a dynamometer reference",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "quest-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Specify the quest retry path for the jumping chain",
+    "nearMiss": "Rewrite Mr. Chen's response to an interrupted repair",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "level-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Plan the route layout from the neighborhood to the dry wash",
+    "nearMiss": "Adjust the fog fade on an already discovered landmark",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "progression-economy-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Audit the resource budget for bridge construction",
+    "nearMiss": "Write the thank-you scene after the bridge opens",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "exploration-discovery-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Specify map visibility on first approach to the wash",
+    "nearMiss": "Move the garage door trigger into the walkable area",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "puzzle-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Design a brace puzzle for the wash bridge",
+    "nearMiss": "Write a shape sequence to test rotation in two settings",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "reward-motivation-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Design the mastery payoff for completing a material comparison",
+    "nearMiss": "Reprice the materials used by the bridge blueprint",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "phaser-engine-architect",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Fix duplicate scene listeners on the garage return route",
+    "nearMiss": "Restore the completed repair flag after a correct scene change",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "physics-simulation-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Correct frame rate dependent motion in the ramp test rig",
+    "nearMiss": "Tune e-bike hill assist for a heavier rider",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "vehicle-dynamics-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Implement gear ratio behavior for Zuzu’s loaded bicycle",
+    "nearMiss": "Repair the clock shared by every motion rig",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "interaction-system-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Restore retry after an invalid drop target on the bridge",
+    "nearMiss": "Prevent the tap that opens a panel from selecting the first answer",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "npc-behavior-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Correct Mr. Chen’s NPC quest reaction after chain repair",
+    "nearMiss": "Shorten Mr. Chen’s successful repair speech",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "inventory-crafting-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Fix item consumption when the flat-tire repair is cancelled",
+    "nearMiss": "Migrate old repair saves that lost their installed part",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "world-generation-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Resolve an unreachable quest resource before the wash crossing",
+    "nearMiss": "Vary decorative cactus clusters beside the road",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "save-system-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Implement save schema migration for the repair notebook",
+    "nearMiss": "Independently challenge a malformed repair save",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "mobile-input-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Fix the Physics Challenge quiz mis-tap on phones",
+    "nearMiss": "Reject a duplicate repair command after a valid button click",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "performance-optimization-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Optimize scene loading for the garage and street route",
+    "nearMiss": "Measure candidate startup latency without modifying the build",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "game-integration-engineer",
+    "owner": "bikebrowser-engine-gameplay",
+    "runType": "build",
+    "positive": "Wire approved assets into the e-bike assist gauge",
+    "nearMiss": "Repack the e-bike gauge sprite atlas",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "environment-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Paint the garage background with a clear path from the bench to the door",
+    "nearMiss": "Change the drag behavior of the garage toolbox",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "character-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Build the Zuzu model sheet for standing and holding a wrench",
+    "nearMiss": "Time the footfalls of the existing Zuzu walk cycle",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "character-animator",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Animate the pedal cycle for the uphill bicycle trial",
+    "nearMiss": "Investigate why the simulated bicycle travels twice the intended distance",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "vehicle-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Draw the installed battery sprite and empty mount for the e-bike",
+    "nearMiss": "Calculate the remaining energy of an e-bike at the end of a climb",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "mechanical-illustrator",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Illustrate a gear ratio diagram with a chain joining two sprockets",
+    "nearMiss": "Change the equation used to compute chain tension",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "technical-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Prepare an occlusion mask for Zuzu walking behind the garage workbench",
+    "nearMiss": "Repaint the garage walls and storage shelves",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "lighting-specialist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Adjust dusk lighting on the street outside Zuzu's garage",
+    "nearMiss": "Move the close button away from the item label on the phone",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "vfx-particle-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Show leak bubbles only while testing the punctured tube",
+    "nearMiss": "Repair duplicate scoring when the patch button fires twice",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "terrain-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Paint the sand transition at the end of the paved approach to the wash",
+    "nearMiss": "Correct the friction coefficient in the sand simulation",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "ui-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Draw planner icons for available, installed and locked e-bike modules",
+    "nearMiss": "Fix a tap release that selects the first unlocked module by accident",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "procedural-world-artist",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Design vegetation scatter around the dry-wash trail",
+    "nearMiss": "Repair a world generator that sometimes omits the bridge quest item",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "asset-pipeline-engineer",
+    "owner": "bikebrowser-art-3d-studio",
+    "runType": "build",
+    "positive": "Validate atlas packing for the new garage tool sprites",
+    "nearMiss": "Verify the live renderer uses the correct tool rather than its fallback",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "visual-quality-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Inspect sprite quality for the pump and patch kit in the live garage",
+    "nearMiss": "Repaint the pump and patch kit from the reference drawing",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "art-consistency-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Check cross-scene consistency for Zuzu leaving the garage",
+    "nearMiss": "Create a new three-quarter portrait of Zuzu for the notebook",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "composition-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Check HUD overlap above the bridge measurement bench",
+    "nearMiss": "Adjust the color of a legible instrument icon",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "animation-quality-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Investigate foot sliding during the uphill walking loop",
+    "nearMiss": "Author a new pose for pushing a bicycle",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "visual-reference-comparator",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Create a reference overlay for the approved garage viewpoint",
+    "nearMiss": "Track palette changes between two street scenes",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "visual-truth-agent",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Trace the rendered asset for the e-bike pack after integration",
+    "nearMiss": "Repack the e-bike frame atlas to reduce file size",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "narrative-director",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Plan the narrative transition from the bridge to pedal assist",
+    "nearMiss": "Adjust one mentor's vocabulary during a failed test",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "character-development-writer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Plan a relationship beat for Mr. Chen after Zuzu repairs the chain",
+    "nearMiss": "Shorten a caption to fit the speech panel",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "dialogue-writer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Write a spoken hint for the silent motor with a full gauge",
+    "nearMiss": "Correct the Arabic direction of an existing hint",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "quest-narrative-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Design the return conversation after leaving the wash half repaired",
+    "nearMiss": "Repair a missing bridge construction prerequisite",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "lore-continuity-keeper",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Run a continuity check on spacecraft references in early vehicle planning",
+    "nearMiss": "Verify a source for a regional ore deposit",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "cultural-researcher",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Perform a regional fact check for a highland workshop scene",
+    "nearMiss": "Fix an approved Spanish tool label that wraps incorrectly",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "language-localization-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Check Arabic shaping and energy units in the e-bike notebook",
+    "nearMiss": "Write a new English introduction for Mrs. Ramirez",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "mechanical-engineering-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Check the gear ratio prediction on the garage stand",
+    "nearMiss": "Tune rear-wheel traction on a sandy uphill turn",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "electrical-engineering-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Verify the pedal sensor and battery energy budget on Jamilla’s route",
+    "nearMiss": "Explain why ions move in the classroom cell",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "materials-science-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Compare the load-unload curve for two beams in the UTM",
+    "nearMiss": "Determine which bridge support carries the larger reaction",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "structural-engineering-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Check support reactions and bridge bracing at the dry wash",
+    "nearMiss": "Compare two wood coupons with equal dimensions during unloading",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "physics-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Predict kinetic energy and stopping distance at two speeds",
+    "nearMiss": "Find why frame drops change the braking simulation",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "chemistry-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Correct ion movement in the virtual cell animation",
+    "nearMiss": "Diagnose motor assist with a full pack and no pedal signal",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "biology-education-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Distinguish an inherited trait from a temporary change in shade",
+    "nearMiss": "Design a rotational symmetry puzzle with animal icons",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "geology-mineralogy-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Verify a mineral occurrence for the Sonoran field notebook",
+    "nearMiss": "Fix the seed that hides an approved sample behind the bridge",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "aerospace-engineering-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Compute eclipse power and reserve for the garden module",
+    "nearMiss": "Verify the throttle sensor on the neighborhood e-bike",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "marine-engineering-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Test the waterline prediction after moving the survey kit",
+    "nearMiss": "Smooth the camera at the upstream dock",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "mathematics-expert",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Check the multiplication array in Zuzu’s parts trays",
+    "nearMiss": "Set the reward for mastering the tray puzzle",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "scientific-accuracy-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Run an independent scientific audit of the e-bike reserve",
+    "nearMiss": "Author the motor assist diagram and choose initial pack capacity",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": true
+  },
+  {
+    "id": "educational-game-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Plan a hands-on lesson comparing two levels of pedal assist",
+    "nearMiss": "Set the pass criteria for a completed energy lesson",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "child-development-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Reduce working memory load during material weighing and testing",
+    "nearMiss": "Increase spacing between letters on the measurement panel",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "dyslexia-accessibility-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Improve caption readability during puncture inspection",
+    "nearMiss": "Enlarge the hit area of the patch handle",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "adaptive-learning-engineer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Define adaptive hints after repeated failed hill trials",
+    "nearMiss": "Determine which hill result demonstrates independent mastery",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "cognitive-puzzle-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Create a rotation sequence for directional workshop markers",
+    "nearMiss": "Model a diagonal support in the bridge construction rig",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "curriculum-alignment-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Check Arizona standards for the multiplication workshop",
+    "nearMiss": "Correct the wheel rotation calculation in the gear model",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "visual-learning-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Design a comparison storyboard for two hill-assist runs",
+    "nearMiss": "Draw final chainring geometry for a drivetrain cutaway",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "learning-assessment-designer",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Set mastery criteria for an uphill return trip",
+    "nearMiss": "Adjust automatic guidance after a failed trip",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "touch-interface-specialist",
+    "owner": "bikebrowser-lead",
+    "runType": "build",
+    "positive": "Specify a tap alternative for fitting a bridge brace",
+    "nearMiss": "Fix duplicate pointer listeners after scene teardown",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "tts-voice-config",
+    "owner": "bikebrowser-audio-voice",
+    "runType": "build",
+    "positive": "Test voice fallback for Mariam when the device voices load late",
+    "nearMiss": "Stop an old line continuing after the player closes the dialog",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "tts-dialog-integration",
+    "owner": "bikebrowser-audio-voice",
+    "runType": "build",
+    "positive": "Investigate overlapping narration when replaying the repair hint",
+    "nearMiss": "Adjust the default speech rate for all approved speakers",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "audio-compression-pass",
+    "owner": "bikebrowser-audio-voice",
+    "runType": "build",
+    "positive": "Prepare seamless ambience for the garage loop",
+    "nearMiss": "Locate the missing garage ambience URL in the release manifest",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "audio-asset-cleanup",
+    "owner": "bikebrowser-audio-voice",
+    "runType": "build",
+    "positive": "Trace an audio 404 when the garage door opens",
+    "nearMiss": "Smooth the transition between the final and first samples of a valid loop",
+    "forbiddenOwner": "bikebrowser-qa-playtester",
+    "forbiddenRun": "audit",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "automated-game-playtester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Run a repeatable gameplay regression for the flat-tire quest",
+    "nearMiss": "Explore unusual repair orders without a script",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "exploratory-playtester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Explore edge cases when leaving a half-completed repair",
+    "nearMiss": "Verify every declared bridge prerequisite against its state table",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "child-experience-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Conduct a first-time child walkthrough of the garage tools",
+    "nearMiss": "Revise font spacing for the garage dialogue",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "visual-regression-tester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Check visual regression on the workshop inventory at phone width",
+    "nearMiss": "Assess the focal point of a new workshop concept",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "physics-validation-tester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Benchmark simulation output for the e-bike energy meter",
+    "nearMiss": "Review whether the motor lesson explains watts correctly",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "quest-continuity-tester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Validate unlock order for the two neighborhood repairs",
+    "nearMiss": "Design the next neighborhood quest and its prerequisites",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "save-corruption-tester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Run an interrupted save test at the garage exit",
+    "nearMiss": "Implement a migration for the new notebook schema",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "mobile-compatibility-tester",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Run an Android touch test for Physics Challenge on resume",
+    "nearMiss": "Implement pointer ownership for the challenge overlay",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "performance-profiler",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Profile memory retention on repeated garage visits",
+    "nearMiss": "Reduce texture memory by unloading unused scenes",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "code-quality-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Review the code diff for the modal gesture guard",
+    "nearMiss": "Play the complete opening route with real keyboard and touch",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  },
+  {
+    "id": "critical-game-reviewer",
+    "owner": "bikebrowser-qa-playtester",
+    "runType": "audit",
+    "positive": "Conduct a pacing critique of the bridge materials quest",
+    "nearMiss": "Assess whether a first-time child can understand the tool labels",
+    "forbiddenOwner": "bikebrowser-engine-gameplay",
+    "forbiddenRun": "triage",
+    "registryOwnerOverride": false
+  }
+]

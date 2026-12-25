@@ -1,0 +1,137 @@
+{
+  "purpose": "Isolated test proposals only. Never merge or apply automatically. Evaluate on independent board examples first.",
+  "additions": {
+    "progression-economy-designer": [
+      "resource budget",
+      "parts budget"
+    ],
+    "exploration-discovery-designer": [
+      "map visibility",
+      "unvisited region"
+    ],
+    "interaction-system-engineer": [
+      "drop target",
+      "drop zone"
+    ],
+    "inventory-crafting-engineer": [
+      "item consumption",
+      "consumable count"
+    ],
+    "world-generation-engineer": [
+      "unreachable quest resource",
+      "resource spawn"
+    ],
+    "performance-optimization-engineer": [
+      "optimi[sz]e scene loading",
+      "load latency"
+    ],
+    "character-artist": [
+      "model sheet",
+      "character turnaround"
+    ],
+    "vehicle-artist": [
+      "battery sprite",
+      "vehicle sprite"
+    ],
+    "vfx-particle-artist": [
+      "leak bubbles",
+      "puncture bubbles"
+    ],
+    "asset-pipeline-engineer": [
+      "atlas packing",
+      "atlas export"
+    ],
+    "visual-quality-reviewer": [
+      "sprite quality",
+      "broken silhouette"
+    ],
+    "art-consistency-reviewer": [
+      "cross[- ]scene consistency",
+      "mismatched outlines"
+    ],
+    "animation-quality-reviewer": [
+      "foot sliding",
+      "loop seam"
+    ],
+    "visual-reference-comparator": [
+      "reference overlay",
+      "approved viewpoint"
+    ],
+    "dialogue-writer": [
+      "spoken hint",
+      "spoken response"
+    ],
+    "quest-narrative-designer": [
+      "return conversation",
+      "quest reaction"
+    ],
+    "cultural-researcher": [
+      "regional fact check",
+      "regional accuracy"
+    ],
+    "aerospace-engineering-expert": [
+      "eclipse power",
+      "survey flight"
+    ],
+    "marine-engineering-expert": [
+      "waterline",
+      "displacement volume"
+    ],
+    "child-development-specialist": [
+      "working memory",
+      "cognitive load"
+    ],
+    "learning-assessment-designer": [
+      "mastery criteria",
+      "mastery evidence"
+    ],
+    "touch-interface-specialist": [
+      "tap alternative",
+      "drag alternative"
+    ],
+    "audio-asset-cleanup": [
+      "audio 404",
+      "missing cue file"
+    ],
+    "automated-game-playtester": [
+      "gameplay regression",
+      "automated walkthrough"
+    ],
+    "exploratory-playtester": [
+      "explore edge cases",
+      "unscripted"
+    ],
+    "code-quality-reviewer": [
+      "code diff",
+      "maintainability"
+    ]
+  },
+  "additionalExamples": {
+    "progression-economy-designer": "Price the parts budget for the workshop",
+    "exploration-discovery-designer": "Keep an unvisited region hidden on the world map",
+    "interaction-system-engineer": "Fix the release position for the repair drop zone",
+    "inventory-crafting-engineer": "Protect the consumable count when assembly is stopped",
+    "world-generation-engineer": "Guarantee a resource spawn on the near bank",
+    "performance-optimization-engineer": "Reduce load latency before Zuzu reaches the wash",
+    "character-artist": "Draw a character turnaround for Jamilla",
+    "vehicle-artist": "Create a vehicle sprite with a fitted motor",
+    "vfx-particle-artist": "Add puncture bubbles to the leak check",
+    "asset-pipeline-engineer": "Check atlas export against approved garage keys",
+    "visual-quality-reviewer": "Flag the broken silhouette of the tire pump",
+    "art-consistency-reviewer": "Compare mismatched outlines between the street and garage",
+    "animation-quality-reviewer": "Locate the loop seam in the riding cycle",
+    "visual-reference-comparator": "Match the approved viewpoint of the workbench",
+    "dialogue-writer": "Shorten the spoken response after a wrong guess",
+    "quest-narrative-designer": "Give Mr. Chen a quest reaction after the second visit",
+    "cultural-researcher": "Check regional accuracy for the highland workshop",
+    "aerospace-engineering-expert": "Model the survey flight with a heavier camera",
+    "marine-engineering-expert": "Calculate displacement volume with the new load",
+    "child-development-specialist": "Reduce cognitive load during the two-part repair",
+    "learning-assessment-designer": "Review mastery evidence on a new incline",
+    "touch-interface-specialist": "Offer a drag alternative for joining two beams",
+    "audio-asset-cleanup": "Find a missing cue file for notebook close",
+    "automated-game-playtester": "Add an automated walkthrough of the flat repair",
+    "exploratory-playtester": "Try an unscripted return to the workshop",
+    "code-quality-reviewer": "Check maintainability of the new input handler"
+  }
+}
