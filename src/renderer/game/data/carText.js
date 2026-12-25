@@ -186,6 +186,7 @@ export const CAR_QUEST_TEXT = Object.freeze({
     parallel: [jamilla('car.q5.parallel', 'A bigger animal may carry more, but you must care for more. Ask what the trip needs.')],
     close: zuzu('car.q5.space', "One day I'll need this for something that flies really high."),
   },
+
 });
 
 export const COOLING_TEXT = Object.freeze({
@@ -312,4 +313,22 @@ export const VOLTAGE_TEXT = Object.freeze({
       400: zuzu('car.q5.g2.400', 'It works. But fast charging needs a big flow, so more heat.'),
     },
   },
+});
+
+// No written lines for the body shape yet: all of these are drafts.
+export const AERO_TEXT = Object.freeze({
+  title: 'The Shape Choice',
+  sliderTitle: 'Body shape',
+  sliderLow: 'boxy',
+  sliderHigh: 'streamlined',
+  gaugeTitle: 'Air drag',
+  useButton: 'Use this shape',
+  offer: draft('The wind pushes hard on a box. But we have bags to carry. Pick a shape.'),
+  hint: 'Move the slider. The blue boxes are your cargo.',
+  status: { too_draggy: 'Too much drag.', no_room: 'No room for the bags.', just_right: 'Drag and room both work.' },
+  tooDraggy: draft('Too boxy. The wind fights us all the way.'),
+  noRoom: draft('So sleek! But where do the bags go?'),
+  good: draft('Less drag, and the bags still fit.'),
+  name: draft('Every shape is a trade between speed and space.'),
+  wind: draft("The wind doesn't care about your cargo."),
 });

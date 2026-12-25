@@ -100,6 +100,22 @@ const PICTURES = {
       g.fillStyle(C.white, 1).fillRect(L.art.x + i * w + w * 0.35, p.y(0.28), w * 0.3, L.art.h * 0.07);
     }
   },
+  aero(g, L, art) {
+    // the front (right) and back slope more as the shape gets sleeker
+    const p = at(L.art);
+    const s = art.shape;
+    g.fillStyle(C.sand, 1).fillRect(L.art.x, p.y(0.86), L.art.w, L.art.h * 0.1);
+    g.fillStyle(C.car, 1).fillPoints([
+      { x: p.x(0.08), y: p.y(0.75) }, { x: p.x(0.08), y: p.y(0.28 + s * 0.22) }, { x: p.x(0.12 + s * 0.2), y: p.y(0.28) },
+      { x: p.x(0.9 - s * 0.35), y: p.y(0.28) }, { x: p.x(0.92), y: p.y(0.4 + s * 0.3) }, { x: p.x(0.92), y: p.y(0.75) },
+    ], true);
+    for (let i = 0; i < art.boxes; i += 1) {
+      g.fillStyle(C.water, 1).fillRect(p.x(0.14 + (i % 4) * 0.14), p.y(0.6 - Math.floor(i / 4) * 0.16), L.art.w * 0.11, L.art.h * 0.12);
+    }
+    const r = Math.min(L.art.h * 0.12, L.art.w * 0.09);
+    g.fillStyle(C.tyre, 1).fillCircle(p.x(0.26), p.y(0.75), r);
+    g.fillCircle(p.x(0.74), p.y(0.75), r);
+  },
 };
 
 export function drawArt(g, layout, art) {

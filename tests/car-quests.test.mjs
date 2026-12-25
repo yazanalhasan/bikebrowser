@@ -150,6 +150,24 @@ test('the fifth quest named says the car is built', () => {
   assert.deepEqual(game.heard.slice(-4), ['car.done.zuzu', 'car.done.jamilla', 'car.done.lesson', 'car.done.note']);
 });
 
+test('body shape: too boxy, too sleek, and one that carries the bags', () => {
+  const game = play(scene('aero'));
+  game.test();
+  assert.equal(game.drain().readout.value, '100');
+  game.test();
+  assert.match(game.view().text, /Too boxy/);
+  game.slide('shape', 100).test();
+  assert.match(game.view().text, /where do the bags go/);
+  assert.equal(car.getCarState(game.session.state).shape, null);
+  game.slide('shape', 55).test();
+  assert.equal(car.getCarState(game.session.state).shape, 55);
+  assert.ok(game.drain().done);
+});
+
+test('the preview goes through every scene in the written order', () => {
+  assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
+});
+
 test('a control that is not on screen does nothing', () => {
   const game = createSession(scene('cooling'), {});
   for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {

@@ -49,6 +49,10 @@ const SCRIPTS = {
       ['c', 'choiceA'], ['p', '4-goal'], ['c', 'choiceA'], ['p', '5-fit'], ['c', 'choiceB'], ['p', '6-done']],
     done: (save) => save.carBuild.quests.voltage.named && save.spaceship_power?.volts === 400,
   },
+  aero: {
+    steps: [['t'], ['p', '1-boxy'], ['s', 'slider', 100], ['t'], ['p', '2-no-room'], ['s', 'slider', 55], ['t'], ['p', '3-chosen']],
+    done: (save) => save.carBuild.shape === 55,
+  },
 };
 
 async function open(page, quest) {
@@ -148,4 +152,14 @@ test('cooling plays with the keyboard alone and stays done after a reload', asyn
   await ready(page, 'cooling');
   expect((await view()).done).toBe(true);
   expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
+});
+
+test('"Next quest" leads on to the next scene', async ({ page }) => {
+  await page.addInitScript((key) => localStorage.setItem(key, '{"carBuild":{"quests":{},"shape":null,"frame":"buildable"}}'), PREVIEW_KEY);
+  await page.goto('/preview-car?quest=dream');
+  await ready(page, 'dream');
+  const next = (await ask(page, 'dream', 'debugControls')).next;
+  await page.mouse.click(next.x + next.w / 2, next.y + next.h / 2);
+  await ready(page, 'stiffness');
+  expect((await ask(page, 'stiffness', 'debugView')).lineId).toBe('car.q4.offer');
 });
