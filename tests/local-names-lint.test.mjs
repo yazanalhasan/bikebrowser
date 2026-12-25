@@ -56,6 +56,27 @@ test('a place named in region text needs a record', () => {
   assert.match(lintLocalNames(without).join('\n'), /pakistan description: place "Khewra" has no record/);
 });
 
+test('allowed words cannot spell a place: every entry name needs its own record', () => {
+  const lintText = (entry) => lintLocalNames({
+    ...real, regionText: [{ file: 'regions.js', id: 'x', ...entry }],
+  });
+  for (const name of ['Road Beyond the Desert', 'Dry Wash Bridge', 'Arabian Region']) {
+    const without = { ...real, records: real.records.filter((r) => r.localName !== name) };
+    assert.ok(lintLocalNames(without).some((p) => p.includes(' name: place "')), name);
+  }
+  for (const name of ['Copper Desert', 'Arabian Basin', 'Gold Road', 'Tin', 'Andes & Iron Mine']) {
+    assert.equal(lintText({ name }).length, 1, name);
+  }
+  assert.equal(lintText({ culture: 'Turkish Wash' }).length, 1);
+  for (const [description, place] of [
+    ['We cross Dry Wash today.', 'Dry Wash'],
+    ['Gold Mine ahead.', 'Gold Mine'],
+    ['We reach Silver at noon.', 'Silver'],
+  ]) {
+    assert.ok(lintText({ description }).some((p) => p.includes(`place "${place}" has`)), description);
+  }
+});
+
 test('a source(...) call cites only its own arguments', () => {
   const run = cli('tests/fixtures/local-names/term-beside-citation.json');
   assert.equal(run.status, 1);

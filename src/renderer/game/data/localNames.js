@@ -93,6 +93,20 @@ const ENTRIES = [
   unverified('pakistan-balochistan', 'place', 'pakistan', 'und', 'Balochistan'),
   unverified('pakistan-khewra', 'place', 'pakistan', 'und', 'Khewra'),
 
+  // Region and world-map entry names, exactly as the game shows them.
+  unverified('arabian-region', 'place', 'arabian', 'en', 'Arabian Region'),
+  unverified('turkish-region', 'place', 'turkish', 'en', 'Turkish Region'),
+  unverified('persian-region', 'place', 'persian', 'en', 'Persian Region'),
+  unverified('chinese-region', 'place', 'chinese', 'en', 'Chinese Region'),
+  unverified('pakistan-pakistan-region', 'place', 'pakistan', 'en', 'Pakistan Region'),
+  unverified('arizona-desert', 'place', 'arizona', 'en', 'Arizona Desert'),
+  unverified('arizona-beyond-the-desert', 'place', 'arizona', 'en', 'Beyond the Desert'),
+  unverified('arizona-sonoran-foraging-grounds', 'place', 'arizona', 'en', 'Sonoran Foraging Grounds'),
+  unverified('arizona-abandoned-copper-mine', 'place', 'arizona', 'en', 'Abandoned Copper Mine'),
+  unverified('arizona-salt-river-basin', 'place', 'arizona', 'en', 'Salt River Basin'),
+  unverified('arizona-dry-wash-bridge', 'place', 'arizona', 'en', 'Dry Wash Bridge'),
+  unverified('arizona-road-beyond-the-desert', 'place', 'arizona', 'en', 'Road Beyond the Desert'),
+
   // ── Andes ────────────────────────────────────────────────────────────────
   sourced('andes-qhapaq-nan', 'place', 'andes', 'qu', 'Qhapaq Ñan', ['andes:S10']),
   sourced('andes-qeswachaka', 'place', 'andes', 'qu', 'Q\'eswachaka', ['andes:S1']),

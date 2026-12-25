@@ -5,8 +5,8 @@
  *   node scripts/lint-local-names.mjs                 lint this project
  *   node scripts/lint-local-names.mjs fixture.json    lint a fixture instead
  *
- * (a) every named place in region names and descriptions (regions.js and
- *     worldMapData.js), and every record or region that scenes, layouts or
+ * (a) every region and map name, and every place named in their cultures and
+ *     descriptions (regions.js and worldMapData.js), and every record or region that scenes, layouts or
  *     docs/regions refer to, has a local-name record; (b) records carry every field, and a sourced
  *     record cites listed sources; (c) no barred place name in our own text
  *     (scripts/lib/flagged-terms.mjs); (d) the local name is not one of the
@@ -45,14 +45,18 @@ const REGION_ALIASES = {
 };
 
 /**
- * Capitalised words in region text that are not place names: sentence openers,
- * culture adjectives and ordinary words in titles. Any other capitalised word
- * must be part of a place record's name, so a new place cannot slip in unnamed.
+ * Region text is checked against exact names only. A region or map `name` must
+ * be a place record's name ("A & B" needs both). Words that are each harmless
+ * can spell a place ("Dry Wash Bridge"), so there is no list of allowed words
+ * for names or for phrases.
  */
-const NOT_PLACE_WORDS = new Set((
-  'A Abandoned Act An Anatolian Ancient Andean Arabian Asian Basin Beyond Brass Bridge Chinese ' +
-  'Copper Desert Dry Emeralds Foraging Gold Grounds Iron Iron-working Malay Mesoamerican Mine Persian Rare Region ' +
-  'Rich Road Rugged Same Silver Sonoran South Swahili Tanzanite The Tin Turkish Wash Where Your'
+/** A `culture` may also be exactly one of these adjectives. */
+const CULTURE_WORDS = new Set([
+  'Mesoamerican', 'Andean', 'Arabian', 'Anatolian', 'Persian', 'Swahili', 'Chinese', 'South Asian', 'Malay',
+]);
+/** A description sentence may open with one of these, standing alone. */
+const SENTENCE_OPENERS = new Set((
+  'A Act An Ancient Brass Emeralds Gold Iron Iron-working Rare Rich Rugged Same Silver Tanzanite The Tin Where Your'
 ).split(' '));
 const REGION_TEXT_FIELDS = ['name', 'culture', 'description'];
 
@@ -106,8 +110,8 @@ function docPlaces(text) {
   return out;
 }
 
-/** Capitalised phrases in `text` that no place record names. */
-function unrecordedPlaces(text, placeNames) {
+/** Capitalised phrases in a description that no place record names. */
+function unrecordedPhrases(text, placeNames) {
   let rest = String(text).normalize('NFC');
   for (const name of [...placeNames].sort((a, b) => b.length - a.length)) {
     const literal = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -115,13 +119,30 @@ function unrecordedPlaces(text, placeNames) {
   }
   const out = [];
   let run = [];
+  let opensSentence = true;
+  let runOpens = false;
   // A word, or any other visible character, which ends a phrase.
   for (const [token] of `${rest} |`.matchAll(/\p{L}[\p{L}\p{M}'\u2019-]*|[^\s\p{L}]/gu)) {
     const word = token.replace(/['\u2019]s$/, '');
-    if (/^\p{Lu}/u.test(word) && !NOT_PLACE_WORDS.has(word)) run.push(word);
-    else if (run.length) { out.push(run.join(' ')); run = []; }
+    if (/^\p{Lu}/u.test(word)) {
+      if (!run.length) runOpens = opensSentence;
+      run.push(word);
+    } else if (run.length) {
+      const phrase = run.join(' ');
+      if (!(runOpens && SENTENCE_OPENERS.has(phrase))) out.push(phrase);
+      run = [];
+    }
+    opensSentence = /^[.!?\u2014]$/.test(token);
   }
   return out;
+}
+
+/** The names in one region-text field that have no place record. */
+function unrecordedPlaces(field, value, placeNames) {
+  if (field === 'description') return unrecordedPhrases(value, placeNames);
+  return value.split('&').map((part) => part.trim()).filter((part) => (
+    part && !placeNames.has(fold(part)) && !(field === 'culture' && CULTURE_WORDS.has(part))
+  ));
 }
 
 /** (a): everything that names a place or region must land on a record. */
@@ -137,7 +158,7 @@ function referenceProblems({ regions, regionText, records, files }) {
   }
   for (const entry of regionText) {
     for (const field of REGION_TEXT_FIELDS) {
-      for (const name of unrecordedPlaces(entry[field] ?? '', placeNames)) {
+      for (const name of unrecordedPlaces(field, entry[field] ?? '', placeNames)) {
         out.push(`${entry.file}: ${entry.id} ${field}: place "${name}" has no record`);
       }
     }
