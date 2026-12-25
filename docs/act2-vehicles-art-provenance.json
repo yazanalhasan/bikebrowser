@@ -1,4 +1,18 @@
 {
+ "generator_scripts": {
+  "status": "lost",
+  "checked": "2026-12-25 (board card #167)",
+  "scripts": {
+   "remove_bg.py": "54680b52d592975b",
+   "depurple.py": "e6f6cf314f57fba5",
+   "neutralize_interior.py": "f2f4e01778c5623c",
+   "planner_ui.py": "fcf3fe8b7664d495",
+   "planner_depurple.py": "5526b9918cefa194"
+  },
+  "recorded_location": "/tmp/bb-card68-modern/ (outside repo)",
+  "searched": "every git blob up to 100 KB in the bikebrowser repo (by sha256); by file name, the i9 dev, temp, Documents, Downloads and OpenClaw folders and the Spark /tmp, /workspace and /home. The cloud box that ran the scripts was not reachable.",
+  "consequence": "These PNGs cannot be regenerated from this repository. The committed files, verified against the sha256 and byte sizes below, are the only source. Seeds or prompts recorded as null are not recoverable."
+ },
  "project": "bikebrowser Act 2 Wave 1 (A2, re-scoped): Generic Vehicle Tier Planner frame & early vehicle icons",
  "card": 68,
  "rescope": "Dec 24 2026 arc.md v1.5 Vehicle Ladder ruling: bike -> e-bike -> motorcycle -> car -> boat -> plane -> spacecraft. Spacecraft-only icons are held for late Act 2 (existing Draft PR #44 spacecraft kit stays parked).",
