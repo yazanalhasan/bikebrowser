@@ -4,7 +4,7 @@
   "seconds": 32.0,
   "lufs": -16.0,
   "mp3_lufs": -16.3,
-  "max_momentary_lufs": -14.0,
-  "true_peak_dbtp": -6.2
+  "max_momentary_lufs": -12.6,
+  "true_peak_dbtp": -5.0
  }
 ]

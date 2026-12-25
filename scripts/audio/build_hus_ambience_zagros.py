@@ -24,16 +24,16 @@ def peak1(y):
 
 def camp(rng):
     bed = s.Bed(SECONDS)
-    bed.add(0.11 * bed.band(rng, 90, 520) * bed.swell(rng, 0.45))
-    bed.add(0.03 * bed.band(rng, 600, 2000) * bed.swell(rng, 0.7, (3, 5, 7)))   # wind over rock
-    h.pour(bed, rng, 6.0, 4.0, 0.11)
-    h.pour(bed, rng, 21.0, 3.2, 0.1)
-    h.drips(bed, rng, 24, 0.05)
-    for at, n, pitches, loud in [(2.0, 7, [820, 1240], 0.07), (12.5, 9, [960, 1450], 0.065), (26.0, 8, [820, 1100], 0.065)]:
+    bed.add(0.06 * bed.band(rng, 90, 520) * bed.swell(rng, 0.45))
+    bed.add(0.02 * bed.band(rng, 600, 2000) * bed.swell(rng, 0.7, (3, 5, 7)))   # wind over rock
+    h.pour(bed, rng, 6.0, 4.0, 0.2)
+    h.pour(bed, rng, 21.0, 3.2, 0.18)
+    h.drips(bed, rng, 24, 0.08)
+    for at, n, pitches, loud in [(2.0, 7, [820, 1240], 0.1), (12.5, 9, [960, 1450], 0.09), (26.0, 8, [820, 1100], 0.09)]:
         h.bells(bed, rng, at, n, pitches, loud, gap=(0.4, 0.9))
-    bed.place(peak1(h.snort(rng, 0.55)), 10.0, 0.18)
-    bed.place(peak1(h.snort(rng, 0.45)), 28.8, 0.14)
-    bed.place(peak1(h.grunt(rng, 78, 1.6)), 15.5, 0.2)
+    bed.place(peak1(h.snort(rng, 0.55)), 10.0, 0.3)
+    bed.place(peak1(h.snort(rng, 0.45)), 28.8, 0.22)
+    bed.place(peak1(h.grunt(rng, 78, 1.6)), 15.5, 0.4)
     h.birds(bed, rng, 4, 0.045, 1800, 2800)
     return bed.y
 
