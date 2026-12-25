@@ -66,6 +66,6 @@ test('lock text lists only what is still missing', () => {
 });
 
 test('a padlock with its own hint still says it', () => {
-  const loc = WORLD_LOCATIONS.altiplano;
+  const loc = WORLD_LOCATIONS.andes_altiplano;
   assert.equal(describeLock(loc, {}), `${loc.name} is locked. ${loc.lockHint}`);
 });
