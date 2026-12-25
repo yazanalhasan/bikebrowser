@@ -1,0 +1,279 @@
+{
+ "card": 494,
+ "region": "swahili",
+ "build_script": "scripts/audio/build_act2_swahili_audio.py",
+ "seed": 4940,
+ "note": "Original sound. No recording or sample, no AI model, no voice, no borrowed or traditional tune.",
+ "files": [
+  {
+   "file": "public/game/audio/act2-swahili/fit_hull_caulking.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "5a523ce3d62e4a3017b6b847b667c690b8707d86656ec33798ed2ca3071ddcaa"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_hull_caulking.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ba9112b462e259801cfd8452268523ba7423965fef92b8ba3ed505575884004f"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_lateen_sail.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "2a6e646ccfd429f433ce0ca5a96864d6c54cce06b72057900aa153be6f4657b3"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_lateen_sail.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "062d2314ee5c67e3d30b6c2bc06c1a0f9c6ab90de1ed11063dd9a04d6dcd885d"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_reef_keel.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "71757b82cdeeb3daf15b36dfb77e526c5ffc9e1f9c55ab5b1dd392e430f7273a"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_reef_keel.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ca40b831867b6ea5e5bdde7a0130f0e9ea2b9dca80dcb74afa5ca2d1134f49e6"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_spice_cargo.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e7947dd518ea8e5564db5a0aba43a492b6da925d28e28988a06f2d7b6c9fd5b2"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/fit_spice_cargo.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "64e1e5e3a8aa19839333084b12ef3880a82156570ea409071fe4eb0f7c4a99d0"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/guide_greet.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "2baa32060a1f14813d39fc56a64e42ab305a43c8dd02d176f661354d072a9e0a"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/guide_greet.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "0865a70bf22dc0eeb0a8e8c62e22b1ec5468703376261ee9a8e165da5f90305f"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/guide_hint.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "3faf3b661c6c7a45c247bc2cc220dbd9bf5b0dc6fb4d34fb0b9142797d9e64e4"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/guide_hint.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c0512054f8ca58591529279281112c69f6da4663453adf6fb27cd39beaef9e45"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/mangrove_creek.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "97ed940978145718f37ab3db272542b6faf40e4d072ef2471bb261667d6e97b2"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/mangrove_creek.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "dbbf692785a69a9394594c4338fdd9f2b8f3e3cd9999c34fbdb5e24a904991a4"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/reef_boat_launch.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e31ef511f0f9ff1d4b4c53b157f096217d0b39d895c1edf4740c5c3301c4ee9a"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/reef_boat_launch.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "99f2b5d4692c2259a58318b4d364d6e1f8e9bc3c257fad26ffe70aa6b554ebab"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/reef_boat_sailing.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "903b18465164f7de6875e43ad9ec6bd7ea87eee2410c74e61009d49bb9886d81"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/reef_boat_sailing.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "812db78e5ae91c9a9008b5d0ea7d2a1c477ba2799eeeb0c7a20529bbfe6f3ac2"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/reef_boat_wind_shift.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "537ceda614f9f8558fe1c6be194b4d68a4c1a47bd9cda1cf3e3941dc53c01a61"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/reef_boat_wind_shift.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "f13e5d0b8c59f17a5bd7e2ae6c7a4df9f75894378776d0a38d297d35a0637cbc"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/region_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e19c5328cb05bc4cfeec9fc028105d8da0ea63caad265211ef37af784fe60d7d"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/region_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "32041381046cdd89d3bb70baf2eb6be32f1871a5f7c4e6be151ab043e3691426"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_match.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "ee8a925c5f0cec6a2a46547eb1b6c43cbd3706cb38372287abcd6a587baea149"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_match.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c703417a8817ebc32ea87f9a672b3572afa018368ffb91ff41891f54e785a5e4"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_pick.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "07656dac91bfdea302408e9f39ecb64594466c86bafb3d99aa6767c87ff4198e"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_pick.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "4ade2f72c242ebac20682f84bf8cf06f2e07ebfcf1e139ed2aed36c2bf210eaf"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_round_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "b9f4f6b37972eb000df263f0c5e7de414c692621293b09752fc9a6cfc7fc9a3d"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_round_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "50a5a2c35f6d33fe66834220c39d4789f882cfb338ab50a85f36a0b343e356d7"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_try_again.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "a59733b07c7e97a2066ea3e795ae36672122885931a6cb99d5535ea7cdae8d49"
+  },
+  {
+   "file": "public/game/audio/act2-swahili/word_try_again.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "93d06f0fe70ca80d8488f636a1320b3380fd19008f04b35e6a4db9e109c0ff18"
+  }
+ ]
+}
