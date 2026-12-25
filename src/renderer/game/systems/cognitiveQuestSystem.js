@@ -99,6 +99,8 @@ export function completeCognitiveQuest(scene, data = {}) {
     saveGame(state);
   }
 
+  state = clearPendingCognitive(scene, state);
+
   const returnSceneKey = data.returnSceneKey;
   scene.scene.stop(COGNITIVE_SCENE_KEY);
   if (returnSceneKey) scene.scene.resume(returnSceneKey);
@@ -110,7 +112,18 @@ export function completeCognitiveQuest(scene, data = {}) {
   return state;
 }
 
+/** The question has been dealt with: stop offering it after a reload. */
+function clearPendingCognitive(scene, state) {
+  if (!state?.pendingCognitive) return state;
+  const next = { ...state, pendingCognitive: null };
+  scene.registry.set('gameState', next);
+  saveGame(next);
+  return next;
+}
+
 export function cancelCognitiveQuest(scene, data = {}) {
+  // Closing with the x is the child's own choice to skip, as before.
+  clearPendingCognitive(scene, scene.registry.get('gameState'));
   const returnSceneKey = data.returnSceneKey;
   scene.scene.stop(COGNITIVE_SCENE_KEY);
   if (returnSceneKey) scene.scene.resume(returnSceneKey);

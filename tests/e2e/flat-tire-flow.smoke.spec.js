@@ -113,6 +113,67 @@ test.describe('flat tire repair flow', () => {
     expect(relevantErrors).toEqual([]);
   });
 
+  // Card #280: the question was only held in memory, so a reload on it
+  // skipped to the tire lever and the 5 Zuzubucks could not be earned.
+  for (const via of ['_handleNpcInteract', '_handleRamirezBikeInteract']) {
+    test(`a reload on the unanswered Silent Leak asks it again (${via})`, async ({ page }) => {
+      test.setTimeout(120_000); // three real page loads
+      const save = baseState();
+      save.activeQuest = { id: 'flat_tire_repair', stepIndex: 2 };
+      // Seed once only: the reload must read what the game itself saved.
+      await page.addInitScript((s) => {
+        if (!localStorage.getItem('bikebrowser_game_save')) {
+          localStorage.setItem('bikebrowser_game_save', JSON.stringify(s));
+        }
+      }, save);
+
+      const toStreet = async () => {
+        await waitForGameBoot(page);
+        await page.evaluate(() => window.__phaserGame.scene.start('StreetBlockScene'));
+        await page.waitForFunction(() => window.__phaserGame.scene.isActive('StreetBlockScene'));
+      };
+      const interact = () => page.evaluate((method) => {
+        const scene = window.__phaserGame.scene.getScene('StreetBlockScene');
+        scene[method]('mrs_ramirez', 'flat_tire_repair');
+      }, via);
+      const questionOpen = () => page.waitForFunction(() => {
+        const scene = window.__phaserGame.scene.getScene('CognitiveQuestScene');
+        return scene.scene.isActive() && scene.optionCards?.size === 3;
+      });
+      const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('bikebrowser_game_save')));
+
+      await toStreet();
+      await interact();
+      await page.waitForFunction(() => window.__phaserGame.scene.isActive('ExplainerScene'));
+      await page.evaluate(async () => {
+        const { completeInteractiveExplainer } = await import('/src/renderer/game/systems/interactiveExplainerSystem.js');
+        completeInteractiveExplainer(window.__phaserGame.scene.getScene('ExplainerScene'), {
+          explainerId: 'flat_tire', returnSceneKey: 'StreetBlockScene',
+        });
+      });
+      await questionOpen();
+
+      await page.reload();
+      await toStreet();
+      await interact();
+      await questionOpen();
+
+      await page.evaluate(() => {
+        const scene = window.__phaserGame.scene.getScene('CognitiveQuestScene');
+        scene.optionCards.get('nail').card.emit('pointerdown');
+        scene.continueButton.emit('pointerdown');
+      });
+      await expect.poll(async () => (await saved()).zuzubucks).toBe(5);
+      expect((await saved()).pendingCognitive).toBeNull();
+
+      // Answered: the next visit carries on with the repair.
+      await page.reload();
+      await toStreet();
+      await interact();
+      expect(await page.evaluate(() => window.__phaserGame.scene.isActive('CognitiveQuestScene'))).toBe(false);
+    });
+  }
+
   test('street bike applies tire tools after explainer', async ({ page }) => {
     const runtimeErrors = [];
     page.on('pageerror', (err) => runtimeErrors.push(err.message));
