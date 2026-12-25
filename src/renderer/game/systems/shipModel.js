@@ -142,7 +142,9 @@ export function readHeatShield(amount) {
   const left = Math.max(0, thickness - HEAT_SHIELD.wornByReentry);
   const weight = thickness * HEAT_SHIELD.weightPerStep;
   const status = left < 1 ? 'burns_through' : left > HEAT_SHIELD.spareMax ? 'too_heavy' : 'just_right';
-  return reading({ thickness, left, weight }, status);
+  // Heat that reaches the inside: high once the shield is gone, low otherwise.
+  const heat = left < 1 ? 100 - 8 * thickness : 20;
+  return reading({ thickness, left, weight, heat }, status);
 }
 
 // ── 5. life support ────────────────────────────────────────────────────────

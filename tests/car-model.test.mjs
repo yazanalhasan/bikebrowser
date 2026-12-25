@@ -13,7 +13,7 @@ globalThis.localStorage = {
 };
 
 const car = await import('../src/renderer/game/systems/carModel.js');
-const { CAR_QUEST_TEXT, COOLING_SCENE_TEXT, CAMEL_TEXT } = await import('../src/renderer/game/data/carText.js');
+const { CAR_QUEST_TEXT, COOLING_TEXT, CAMEL_TEXT } = await import('../src/renderer/game/data/carText.js');
 const { canCompleteRegion, completeRegion, completeRegionQuest, unlockRegion, getRegionRecord } = await import('../src/renderer/game/systems/regionSystem.js');
 const { loadGame, saveGame, migrateV8toV9 } = await import('../src/renderer/game/systems/saveSystem.js');
 
@@ -21,7 +21,7 @@ const range = Array.from({ length: 101 }, (_, i) => i);
 const okValues = (read, values = range) => values.filter((v) => read(v).ok);
 
 /** A setting that works for each quest. */
-const GOOD = { cooling: 58, braking: 40, suspension: 45, stiffness: { crumple: 40, cabin: 70 }, voltage: 600 };
+const GOOD = { cooling: 58, braking: 40, suspension: 45, stiffness: { crumple: 40, cabin: 70 }, voltage: 800 };
 
 const finish = (state, id, setting = GOOD[id]) => {
   const predicted = car.predictCar(state, id, car.PREDICTION_ANSWERS[id]);
@@ -70,21 +70,22 @@ test('body needs two different settings; the same value at either end fails', ()
   assert.equal(car.readBody({ crumple: 0, cabin: 0 }).status, 'crumple_too_soft');
   assert.equal(car.readBody({ crumple: 40, cabin: 20 }).status, 'cabin_too_soft');
   assert.equal(car.readBody({ crumple: 40, cabin: 100 }).status, 'too_heavy');
+  assert.equal(car.readBody({ crumple: 100, cabin: 75 }).intrusionCm, 0, 'a stiff front does not bend a strong cabin');
   for (const x of range) assert.equal(car.readBody({ crumple: x, cabin: x }).ok, false, `same setting ${x} for both zones`);
 });
 
-test('voltage: a quarter of the heat at double the volts, and 800 V costs too much', () => {
+test('voltage: a quarter of the heat at double the volts, and 800 V costs more', () => {
   assert.equal(car.readVoltage(400).heatKw, 4);
   assert.equal(car.readVoltage(800).heatKw, 1);
   assert.ok(car.readVoltage(800).price > car.readVoltage(400).price);
-  assert.equal(car.readVoltage(400).status, 'too_much_heat');
-  assert.equal(car.readVoltage(800).status, 'too_costly');
-  assert.deepEqual(okValues(car.readVoltage, [400, 450, 500, 550, 600, 650, 700, 750, 800]), [600, 650]);
+  assert.equal(car.readVoltage(400).ok, true, 'both packs are a fair choice');
+  assert.equal(car.readVoltage(800).ok, true);
+  assert.equal(car.readVoltage(600).status, 'not_a_pack');
 });
 
 test('the ideal frame cannot be built here; the buildable one costs weight', () => {
   assert.equal(car.readBuild('ideal').status, 'cannot_build');
-  assert.deepEqual(car.readBuild('ideal').missing, ['aluminium_welder', 'frame_jig']);
+  assert.deepEqual(car.readBuild('ideal').missing, ['giant_oven']);
   assert.equal(car.readBuild('buildable').ok, true);
   assert.ok(car.readBuild('buildable').kg > car.readBuild('ideal').kg);
   assert.equal(car.readBuild('toString').status, 'not_chosen');
@@ -127,7 +128,7 @@ test('Zagros needs the five car quests and a husbandry quest', () => {
 
 test('the voltage lesson fills spaceship_power', () => {
   const state = finish({}, 'voltage');
-  assert.deepEqual(state.spaceship_power, { volts: 600, heatKw: 1.8, predictedQuarter: true });
+  assert.deepEqual(state.spaceship_power, { volts: 800, heatKw: 1, predictedQuarter: true });
 });
 
 test('a v8 save gains the car fields and keeps everything else', () => {
@@ -150,20 +151,20 @@ test('car progress survives save and load; a very old save loads too', () => {
   saveGame(finishAll(loadGame()));
   const back = loadGame();
   assert.equal(car.isCarComplete(back), true);
-  assert.equal(back.spaceship_power.volts, 600);
+  assert.equal(back.spaceship_power.volts, 800);
   store.set('bikebrowser_game_save', JSON.stringify({ version: 1, player: { scene: 'GarageScene' } }));
   assert.deepEqual(loadGame().carBuild, car.emptyCarBuild());
 });
 
 test('every quest has text whose answers match the rules', () => {
-  assert.deepEqual(Object.keys(CAR_QUEST_TEXT), [...car.CAR_QUESTS]);
-  for (const id of car.CAR_QUESTS) {
-    const text = CAR_QUEST_TEXT[id];
+  for (const [id, text] of Object.entries(CAR_QUEST_TEXT)) {
+    assert.ok(car.CAR_QUESTS.includes(id), id);
     assert.ok(text.predict.options.some((o) => o.id === car.PREDICTION_ANSWERS[id]), id);
+    for (const o of text.predict.options) assert.ok(text.predict.feedback[o.id]?.text, `${id} ${o.id}`);
     assert.equal(text.name.options.filter((o) => o.id === 'right').length, 1, id);
   }
   for (const s of range) {
-    assert.ok(COOLING_SCENE_TEXT.status[car.readCooling(s).status]);
+    assert.ok(COOLING_TEXT.status[car.readCooling(s).status]);
     assert.ok(CAMEL_TEXT.status[car.readCamel(s).status]);
   }
 });

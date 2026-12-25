@@ -1,0 +1,64 @@
+{
+  "scene": "RepairRigScene",
+  "version": 1,
+  "_note": "Shared by every build's demo scene. x/y are centres except for bench, tray, hint, card and panel, which are top-left boxes.",
+  "objects": {
+    "title": { "x": 400, "y": 66, "size": 22 },
+    "subtitle": { "x": 400, "y": 94, "size": 14, "wrap": 760 },
+    "grownup": { "x": 400, "y": 116, "size": 14, "wrap": 760 },
+    "station_0": { "x": 140, "y": 310, "w": 244, "h": 330 },
+    "station_1": { "x": 400, "y": 310, "w": 244, "h": 330 },
+    "station_2": { "x": 660, "y": 310, "w": 244, "h": 330 },
+    "station_text": { "size": 13, "art": 80 },
+    "bench": { "x": 20, "y": 132, "w": 300, "h": 298 },
+    "bench_art": { "x": 170, "y": 198, "r": 46 },
+    "bench_list": { "x": 34, "y": 268, "w": 272, "size": 12, "lines": 10 },
+    "tray": { "x": 332, "y": 132, "w": 448, "h": 298, "cols": 2, "colsLong": 3, "gap": 8, "size": 14 },
+    "hint": { "x": 20, "y": 436, "w": 760, "h": 44, "size": 15 },
+    "card": { "x": 186, "y": 486, "w": 594, "h": 106, "size": 13 },
+    "stations_btn": { "x": 96, "y": 504, "w": 152, "h": 44 },
+    "panel": { "x": 332, "y": 132, "w": 448, "h": 298, "size": 17 }
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 860,
+    "objects": {
+      "title": { "x": 200, "y": 66, "size": 20 },
+      "subtitle": { "x": 200, "y": 98, "size": 13, "wrap": 384 },
+      "grownup": { "x": 200, "y": 128, "size": 13, "wrap": 384 },
+      "station_0": { "x": 200, "y": 248, "w": 380, "h": 196 },
+      "station_1": { "x": 200, "y": 452, "w": 380, "h": 196 },
+      "station_2": { "x": 200, "y": 656, "w": 380, "h": 196 },
+      "station_text": { "size": 13, "art": 0 },
+      "bench": { "x": 10, "y": 142, "w": 380, "h": 76 },
+      "bench_art": { "x": 62, "y": 180, "r": 28 },
+      "bench_list": { "x": 112, "y": 148, "w": 270, "size": 11, "lines": 4 },
+      "tray": { "x": 10, "y": 224, "w": 380, "h": 410, "cols": 2, "colsLong": 2, "gap": 8, "size": 14 },
+      "hint": { "x": 10, "y": 640, "w": 380, "h": 50, "size": 14 },
+      "card": { "x": 10, "y": 694, "w": 380, "h": 80, "size": 13 },
+      "stations_btn": { "x": 310, "y": 824, "w": 160, "h": 48 },
+      "panel": { "x": 10, "y": 224, "w": 380, "h": 410, "size": 17 }
+    }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "objects": {
+      "title": { "x": 400, "y": 56, "size": 18 },
+      "subtitle": { "x": 400, "y": 76, "size": 12, "wrap": 780 },
+      "grownup": { "x": 400, "y": 93, "size": 12, "wrap": 780 },
+      "station_0": { "x": 140, "y": 206, "w": 244, "h": 196 },
+      "station_1": { "x": 400, "y": 206, "w": 244, "h": 196 },
+      "station_2": { "x": 660, "y": 206, "w": 244, "h": 196 },
+      "station_text": { "size": 12, "art": 0 },
+      "bench": { "x": 10, "y": 104, "w": 190, "h": 198 },
+      "bench_art": { "x": 105, "y": 140, "r": 28 },
+      "bench_list": { "x": 18, "y": 176, "w": 176, "size": 11, "lines": 4 },
+      "tray": { "x": 208, "y": 104, "w": 582, "h": 188, "cols": 3, "colsLong": 4, "gap": 6, "size": 13 },
+      "hint": { "x": 208, "y": 295, "w": 582, "h": 27, "size": 12 },
+      "card": { "x": 190, "y": 325, "w": 600, "h": 53, "size": 11 },
+      "stations_btn": { "x": 720, "y": 62, "w": 140, "h": 44 },
+      "panel": { "x": 208, "y": 104, "w": 582, "h": 198, "size": 14 }
+    }
+  }
+}

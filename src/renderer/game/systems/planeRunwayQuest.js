@@ -1,5 +1,6 @@
 /**
- * Airplane quest 1, the runway problem: predict, test, name (PLANE-4).
+ * Airplane quest 1, the runway problem: intro, speed warm-up, predict, test,
+ * name (PLANE-4). The order is docs/airplane/DIALOGUE.md.
  *
  * Progress lives in `plane.runway`. The name step opens only after the
  * child has SEEN the tradeoff: a take-off low down, a plane running off the
@@ -12,15 +13,32 @@
 import { RUNWAY, takeoff } from './planeFlight.js';
 import { getPlaneState, recordPlaneQuest } from './planeProgress.js';
 
-export const PREDICTIONS = Object.freeze(['longer', 'shorter']);
+export const PREDICTIONS = Object.freeze(['longer', 'shorter', 'same']);
 export const RIGHT_PREDICTION = 'longer';
 export const EVIDENCE_IDS = Object.freeze(['lowFlew', 'highRanOff', 'highGood']);
+/** What a finished quest is left showing: up high, flying, farms kept. */
+export const RUNWAY_SOLVED = Object.freeze({ place: 'high', length: 5 });
+
+/** The warm-up slider. `felt` is twice the start: four times the lift. */
+export const WARMUP = Object.freeze({ min: 1, max: 4, felt: 2 });
+
+/** The three answers in a fresh order, so none is "always the first one". */
+export function shuffledPredictions(random = Math.random) {
+  const list = [...PREDICTIONS];
+  for (let i = list.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
 
 export function getRunwayQuest(state) {
   const saved = getPlaneState(state).runway || {};
   return {
     prediction: PREDICTIONS.includes(saved.prediction) ? saved.prediction : null,
-    place: saved.place === 'high' ? 'high' : 'low',
+    introSeen: saved.introSeen === true,
+    warmedUp: saved.warmedUp === true,
+    place: saved.place === 'low' ? 'low' : 'high',
     length: Number.isInteger(saved.length)
       ? Math.min(RUNWAY.max, Math.max(RUNWAY.min, saved.length)) : RUNWAY.min,
     seen: Object.fromEntries(EVIDENCE_IDS.map((id) => [id, saved.seen?.[id] === true])),
@@ -34,12 +52,17 @@ function withRunway(state, patch) {
   return { ...state, plane: { ...plane, runway: quest } };
 }
 
-/** 'predict' | 'test' | 'name' is the child's call, see canName | 'done' */
+/** 'intro' | 'warmup' | 'predict' | 'test' | 'done'. Naming: see canName. */
 export function runwayPhase(state) {
   const q = getRunwayQuest(state);
   if (q.done) return 'done';
-  return q.prediction ? 'test' : 'predict';
+  if (q.prediction) return 'test';
+  if (!q.introSeen) return 'intro';
+  return q.warmedUp ? 'predict' : 'warmup';
 }
+
+export const seeRunwayIntro = (state) => withRunway(state, { introSeen: true });
+export const finishRunwayWarmup = (state) => withRunway(state, { warmedUp: true });
 
 /** A prediction is locked once made. */
 export function predictRunway(state, choice) {
@@ -76,7 +99,7 @@ export function canName(state) {
 /** Finish the quest from the name step. A no-op without the evidence. */
 export function finishRunway(state) {
   if (!canName(state)) return state;
-  return recordPlaneQuest(state, 'runway', {
+  return recordPlaneQuest(withRunway(state, RUNWAY_SOLVED), 'runway', {
     predictedRight: getRunwayQuest(state).prediction === RIGHT_PREDICTION,
   });
 }
