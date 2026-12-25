@@ -42,6 +42,15 @@ export default class CognitiveQuestScene extends Phaser.Scene {
       return;
     }
 
+    // Portrait stacks the three cards down the screen instead of
+    // squeezing a 680px row onto a 390px phone, where the answers read at
+    // 7.3 CSS px. See utils/loadLayout.js.
+    // Picked before the text floor below, which needs this design's size:
+    // read any later, the floor assumed the 800x600 fit and drew phone
+    // text almost twice as large, over the cards and Continue.
+    this._design = loadResponsiveLayout(this, this.quest.layoutKey);
+    this.layout = this._design.objects;
+
     // The phone floors. These two are overlays launched over a room,
     // not LocalSceneBase scenes, so the floors added there do not
     // reach them: the explainer's hotspots measured 20.8-36.4 CSS px
@@ -49,6 +58,10 @@ export default class CognitiveQuestScene extends Phaser.Scene {
     // the first frame, once everything this scene draws exists.
     const cam = this.cameras.main;
     this._smallScreen = Math.min(cam.width, cam.height) < 500;
+    // Forget the last visit's zoom, on every visit: the text factory
+    // patched then is still installed, and turning a phone upright can
+    // pass through a size too big to count as small.
+    this._readableZoom = undefined;
     if (this._smallScreen) {
       // The zoom this overlay will END AT. It contain-fits its design
       // space onto the screen in _drawFrame (applyOverlayCameraFit),
@@ -69,11 +82,6 @@ export default class CognitiveQuestScene extends Phaser.Scene {
       });
     }
 
-    // Portrait stacks the three cards down the screen instead of
-    // squeezing a 680px row onto a 390px phone, where the answers read at
-    // 7.3 CSS px. See utils/loadLayout.js.
-    this._design = loadResponsiveLayout(this, this.quest.layoutKey);
-    this.layout = this._design.objects;
     this.state = this.registry.get('gameState') || {};
     this.mensaMode = isMensaModeEnabled(this.state);
     this.optionCards = new Map();
