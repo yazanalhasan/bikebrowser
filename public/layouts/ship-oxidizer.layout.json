@@ -277,10 +277,10 @@
       },
       "choices": {
         "x": 22,
-        "y": 276,
+        "y": 274,
         "w": 756,
-        "headH": 16,
-        "btnH": 48,
+        "headH": 20,
+        "btnH": 46,
         "gap": 8,
         "stacked": false
       },

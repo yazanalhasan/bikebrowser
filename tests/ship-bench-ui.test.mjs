@@ -40,3 +40,13 @@ test('the fuel bench has its story too, in the script\'s words', () => {
   assert.equal(SHIP_PROPELLANT_TEXT.open, 'A real ship on a real pad. Can we launch it now?');
   assert.equal(SHIP_PROPELLANT_TEXT.task, 'Not yet. Pick how much fuel to load.');
 });
+
+test('sideways phone: the ring stays clear of the heading, buttons stay 44px', () => {
+  for (const slug of ['propellant', 'oxidizer', 'staging', 'heatshield', 'launchwindow']) {
+    const { objects: L } = JSON.parse(read(`public/layouts/ship-${slug}.layout.json`)).landscapeCompact;
+    // The ring reaches 4px above the button; the heading is about 16px tall.
+    assert.ok(L.choices.headH - 4 >= 16, slug);
+    assert.ok(L.choices.btnH >= 44, slug);
+    assert.ok(L.choices.y + L.choices.headH + L.choices.btnH <= L.message.y, slug);
+  }
+});

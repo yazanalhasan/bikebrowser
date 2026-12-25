@@ -298,10 +298,10 @@
       },
       "choices": {
         "x": 22,
-        "y": 284,
+        "y": 274,
         "w": 756,
-        "headH": 18,
-        "btnH": 40,
+        "headH": 20,
+        "btnH": 46,
         "gap": 8,
         "stacked": false
       },
