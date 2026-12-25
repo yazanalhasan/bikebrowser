@@ -15,6 +15,9 @@ try {
       const [id]=await page.selectOption('select',{index:i});
       const btn=page.locator('button').nth(i%3);
       if(width<1100) await btn.tap(); else await btn.click();
+      // decode() can resolve before the preview's onload has sized each part.
+      await page.waitForFunction(()=>[...document.querySelectorAll('#models img, aside img')]
+        .filter(im=>im.style.width).length===4);
       await page.evaluate(async()=>Promise.all([...document.images].map(im=>im.decode())));
       assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth &&
         [...document.querySelectorAll('button,select')].every(e=>e.offsetHeight>=44) &&
