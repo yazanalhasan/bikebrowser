@@ -1,0 +1,90 @@
+[
+  {
+    "key": "elephant_asian_idle",
+    "animal": "elephant_asian",
+    "frame": "idle",
+    "file": "public/game/husbandry/elephant/elephant_asian_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      128,
+      82
+    ],
+    "sha256": "f885e608b82644141c8ccfc6f2a5fb5959d6dc4aa0251b1170ca4a24ecd92f09",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 4185,
+    "prompt": "pixel art game sprite, 16-bit SNES style, side view of one calm Asian elephant walking gently to the left, (profile:1.4), long body, head on the left, one small rounded ear, domed head, trunk hanging down relaxed, no tusks, thin tail on the right, four sturdy legs, gray-brown skin, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, tusks, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "d2e5f2244eea47135811572e10297ab35fcd08ffe05f7830b10ae1c43705694d",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 343
+  },
+  {
+    "key": "elephant_asian_action",
+    "animal": "elephant_asian",
+    "frame": "action",
+    "file": "public/game/husbandry/elephant/elephant_asian_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      128,
+      73
+    ],
+    "sha256": "e2d7f16667091e58cfcaf6e146a2c0ef90d55386a076686a392ad4116ef2cf3c",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 8333,
+    "prompt": "pixel art game sprite, 16-bit SNES style, side view of one calm happy Asian elephant facing left, (profile:1.4), trunk raised up high in a gentle curl in greeting, one small rounded ear, domed head, no tusks, thin tail, sturdy legs, gray-brown skin, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, tusks, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "b76bba95c88e9bdc846e7925dae3ae442f3ca62761afc9c914bfd57663f65f91",
+    "host": "i9 GPU0",
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "rim_pixels_recoloured": 0,
+    "card": 343
+  }
+]
