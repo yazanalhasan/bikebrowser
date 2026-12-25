@@ -1,0 +1,122 @@
+// Jamilla's biology lab: stage 0 by mouse, keyboard and touch, and the way
+// in from the garage. No quest state is set up.
+import { test, expect } from '../quietTest.js';
+import { waitForGameBoot } from './helpers/gameBoot.js';
+
+const SHOTS = process.env.BB_SHOTS || 'test-results/bio-lab';
+
+const scene = (page, fn, arg) => page.evaluate(([src, a]) => {
+  const s = window.__phaserGame.scene.getScene('BioLabScene');
+  // eslint-disable-next-line no-new-func
+  return new Function('s', 'a', `return (${src})(s, a)`)(s, a);
+}, [fn.toString(), arg]);
+
+const active = (page, key) => page.waitForFunction(
+  (k) => window.__phaserGame.scene.isActive(k), key,
+);
+
+async function openLab(page) {
+  await waitForGameBoot(page);
+  // The garage writes its welcome a moment after boot; let it, then close it.
+  await page.waitForFunction(() => window.__phaserGame.registry.get('dialogEvent'));
+  await page.evaluate(() => {
+    const game = window.__phaserGame;
+    game.registry.set('dialogEvent', null);
+    game.scene.getScenes(true)[0].scene.start('BioLabScene');
+  });
+  await active(page, 'BioLabScene');
+  await page.waitForTimeout(700);
+}
+
+/** Page coordinates of a point inside a layout entry. fx: 0 left, 1 right. */
+const at = (page, name, fx = 0.5, fy = 0.5) => scene(page, (s, a) => {
+  const o = s.layout[a.name];
+  const cam = s.cameras.main;
+  const view = cam.worldView;
+  const rect = s.game.canvas.getBoundingClientRect();
+  return {
+    x: rect.x + (o.x + (a.fx - 0.5) * o.w - view.x) * cam.zoom,
+    y: rect.y + (o.y + (a.fy - 0.5) * o.h - view.y) * cam.zoom,
+  };
+}, { name, fx, fy });
+
+const bench = (page) => scene(page, (s) => s._bench && { ...s._bench, open: s._module.id });
+
+for (const [name, viewport, touch] of [
+  ['desktop', { width: 1280, height: 720 }, false],
+  ['tablet', { width: 1024, height: 768 }, false],
+  ['phone', { width: 390, height: 844 }, true],
+  ['phone-sideways', { width: 844, height: 390 }, true],
+]) {
+  test.describe(name, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`stage 0 predict, test, name (${name})`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await openLab(page);
+      const press = async (p) => {
+        if (touch) await page.touchscreen.tap(p.x, p.y);
+        else await page.mouse.click(p.x, p.y);
+        await page.waitForTimeout(150);
+      };
+      await page.screenshot({ path: `${SHOTS}/${name}-1-menu.png` });
+
+      await press(await at(page, 'station_1'));
+      expect(await bench(page)).toBeFalsy(); // locked stays on the menu
+
+      await press(await at(page, 'station_0'));
+      expect((await bench(page)).step).toBe('predict');
+      await page.screenshot({ path: `${SHOTS}/${name}-2-predict.png` });
+
+      await press(await at(page, 'bench_choice_1'));
+      expect((await bench(page)).step).toBe('test');
+
+      // Slider track runs from 24px inside each end of the row.
+      const row = await scene(page, (s) => s.layout.bench_slider_0);
+      const fx = (v) => (24 + ((row.w - 48) * v) / 100) / row.w;
+      const fy = (row.h / 2 + 12) / row.h;
+      await press(await at(page, 'bench_slider_0', fx(55), fy));
+      expect((await bench(page)).sawBest).toBe(true);
+      await page.screenshot({ path: `${SHOTS}/${name}-3-healthy.png` });
+
+      await press(await at(page, 'bench_slider_0', 0.99, fy));
+      expect((await bench(page)).step).toBe('name');
+      await page.screenshot({ path: `${SHOTS}/${name}-4-named.png` });
+
+      await press(await at(page, 'benches_button'));
+      expect(await bench(page)).toBeFalsy();
+      expect(errors).toEqual([]);
+    });
+  });
+}
+
+test('keyboard only, then back to the garage and in again', async ({ page }) => {
+  await openLab(page);
+  const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(80); };
+  await key('Enter');
+  await key('2');
+  for (let i = 0; i < 7; i += 1) await key('ArrowRight'); // 20 -> 55
+  for (let i = 0; i < 9; i += 1) await key('ArrowRight'); // 55 -> 100
+  expect((await bench(page)).step).toBe('name');
+  await key('Escape');
+  await key('Escape');
+  await active(page, 'ZuzuGarageScene');
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${SHOTS}/garage-door.png` });
+  await page.keyboard.press('e', { delay: 120 });
+  await active(page, 'BioLabScene');
+});
+
+test('turning a phone keeps the bench and the guess', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openLab(page);
+  await page.keyboard.press('Enter', { delay: 120 });
+  await page.keyboard.press('2', { delay: 120 });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.waitForFunction(
+    () => window.__phaserGame.scene.getScene('BioLabScene').layout.room.h === 380,
+  );
+  await page.waitForTimeout(500);
+  expect((await bench(page)).step).toBe('test');
+});

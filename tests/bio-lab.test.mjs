@@ -1,0 +1,100 @@
+/**
+ * Jamilla's biology lab (card LAB-0): module data, lock rules, the stage 0
+ * predict-test-name loop and its layout. Needs no quest or save state.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import { LAB_MODULES } from '../src/renderer/game/data/labModules.js';
+import {
+  isLabModuleUnlocked, startBench, reading, makeGuess, setSlider, RIG_MODELS,
+} from '../src/renderer/game/systems/lab/labBench.js';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const layout = JSON.parse(read('public/layouts/bio-lab.layout.json'));
+const [life] = LAB_MODULES;
+
+test('eight stages, each with a concept and both cards', () => {
+  assert.deepEqual(LAB_MODULES.map((m) => m.stage), [0, 1, 2, 3, 4, 5, 6, 7]);
+  for (const m of LAB_MODULES) {
+    for (const key of ['title', 'concept', 'notebook', 'garage']) assert.ok(m[key], `${m.id}.${key}`);
+    if (m.stage > 0) assert.match(m.hint, /unlock this module/, m.id);
+    if (m.rig) assert.ok(RIG_MODELS[m.rig], `${m.id} rig model`);
+  }
+});
+
+test('lead notes: no percentages, thin air, channels level off, salt not heat', () => {
+  assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa|hump/i);
+  assert.match(LAB_MODULES[6].concept, /thin air/i);
+  assert.doesNotMatch(LAB_MODULES[6].concept, /pressure/i);
+  assert.match(LAB_MODULES[4].notebook, /levels off/);
+  assert.match(LAB_MODULES[3].notebook, /Salt/);
+  assert.doesNotMatch(LAB_MODULES[3].notebook, /heat/i);
+});
+
+test('only stage 0 is open with no state; quests open the rest; 7 needs them all', () => {
+  const open = (state) => LAB_MODULES.filter((m) => isLabModuleUnlocked(m, state, LAB_MODULES)).map((m) => m.stage);
+  assert.deepEqual(open(undefined), [0]);
+  assert.deepEqual(open({ completedQuests: ['zagros_biology'] }), [0, 3]);
+  assert.deepEqual(open({ completedQuests: ['spaceship_engineering'] }), [0]);
+  const all = LAB_MODULES.map((m) => m.unlock.questId).filter(Boolean);
+  assert.deepEqual(open({ completedQuests: all }), [0, 1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('plant health rises, peaks, then falls as water goes up', () => {
+  const at = (water) => RIG_MODELS['life-needs']({ water, light: 55, nutrient: 55 });
+  assert.equal(at(0), 0);
+  assert.ok(at(20) > at(0) && at(55) === 100 && at(80) < 100 && at(100) === 0);
+});
+
+test('predict, test, name', () => {
+  let bench = startBench(life);
+  assert.equal(setSlider(life, bench, 'water', 80), bench, 'no sliding before a guess');
+  bench = makeGuess(life, bench, 1);
+  assert.equal(bench.step, 'test');
+  assert.equal(setSlider(life, bench, 'light', 80), bench, 'only water in the test');
+
+  const jumped = setSlider(life, bench, 'water', 100);
+  assert.equal(jumped.step, 'test');
+  assert.equal(jumped.missedBest, true);
+
+  bench = setSlider(life, jumped, 'water', 55);
+  assert.equal(reading(life, bench), 100);
+  bench = setSlider(life, bench, 'water', 100);
+  assert.equal(bench.step, 'name');
+});
+
+test('after naming, only one thing changes at a time', () => {
+  let bench = makeGuess(life, startBench(life), 0);
+  bench = setSlider(life, bench, 'water', 55);
+  bench = setSlider(life, bench, 'water', 100);
+  bench = setSlider(life, bench, 'light', 0);
+  assert.deepEqual(bench.values, { water: 55, light: 0, nutrient: 55 });
+});
+
+test('every layout shape places everything the scene asks for', () => {
+  const names = Object.keys(layout.objects);
+  for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) assert.ok(names.includes(`station_${i}`));
+  for (const shape of ['portrait', 'landscapeCompact']) {
+    assert.deepEqual(Object.keys(layout[shape].objects).sort(), [...names].sort(), shape);
+  }
+});
+
+test('station cards never overlap, in any shape', () => {
+  for (const shape of [layout, layout.portrait, layout.landscapeCompact]) {
+    const boxes = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => shape.objects[`station_${i}`]);
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => assert.ok(
+      Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2,
+      `${JSON.stringify(a)} overlaps ${JSON.stringify(b)}`,
+    )));
+  }
+});
+
+test('the lab is wired to the garage and speaks nothing', () => {
+  const garage = read('src/renderer/game/scenes/ZuzuGarageScene.js');
+  assert.match(garage, /transitionTo\(this, 'BioLabScene', 'fromGarage'\)/);
+  assert.match(garage, /import \{ transitionTo \}/);
+  const scene = read('src/renderer/game/scenes/BioLabScene.js');
+  assert.doesNotMatch(scene, /speechSynthesis|npcSpeech|dialogEvent'|saveGame/);
+});

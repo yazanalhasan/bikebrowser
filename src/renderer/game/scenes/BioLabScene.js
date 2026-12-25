@@ -1,0 +1,388 @@
+/**
+ * BioLabScene — Jamilla's lab (card LAB-0).
+ *
+ * One scene, eight stations picked from a menu. Station data lives in
+ * data/labModules.js, the rules in systems/lab/labBench.js, positions in
+ * public/layouts/bio-lab.layout.json.
+ *
+ * Follows the LabRigBase conventions (the whole room on screen, no player,
+ * the HUD's leave control). It does not extend LabRigBase, which is built
+ * around a sample selector, a START button and a chart.
+ *
+ * Touch and mouse: tap a station, tap a guess, drag a slider.
+ * Keyboard: arrows pick and slide, Enter chooses, 1-3 guess, Esc goes back.
+ * Placeholder drawings only; nothing is spoken aloud.
+ */
+
+import LocalSceneBase from './LocalSceneBase.js';
+import { transitionTo } from '../systems/sceneTransition.js';
+import { loadResponsiveLayout } from '../utils/loadLayout.js';
+import { ART } from '../../../game/assets/act1ArtRegistry.js';
+import { addBackdrop } from '../../../game/assets/act1Art.js';
+import { registerSceneHmr } from '../dev/phaserHmr.js';
+import { LAB_MODULES } from '../data/labModules.js';
+import {
+  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider,
+} from '../systems/lab/labBench.js';
+
+const SCENE_KEY = 'BioLabScene';
+const LAYOUT_KEY = 'bioLabLayout';
+const KEY_STEP = 5;
+
+const INK = '#1f2a24';
+const PAPER = 0xf6f1df;
+const EDGE = 0x3f6b52;
+const FOCUS = 0xd97706;
+
+export default class BioLabScene extends LocalSceneBase {
+  static layoutEditorConfig = {
+    layoutAssetKey: LAYOUT_KEY,
+    layoutPath: 'layouts/bio-lab.layout.json',
+  };
+
+  constructor() {
+    super(SCENE_KEY);
+  }
+
+  preload() {
+    super.preload?.();
+    this.load.json(LAYOUT_KEY, 'layouts/bio-lab.layout.json');
+  }
+
+  getWorldSize() {
+    const fit = this._fit || loadResponsiveLayout(this, LAYOUT_KEY);
+    return { width: fit.designWidth, height: fit.designHeight };
+  }
+
+  getCameraFitMode() { return 'contain'; }
+
+  hidesPlayer() { return true; }
+
+  create() {
+    this._fit = loadResponsiveLayout(this, LAYOUT_KEY);
+    this.layout = this._fit.objects;
+    super.create();
+    // A phone turned sideways needs the other layout: rebuild.
+    const shape = (f) => `${f.designWidth}x${f.designHeight}`;
+    const onResize = () => {
+      if (shape(loadResponsiveLayout(this, LAYOUT_KEY)) === shape(this._fit)) return;
+      this._keepView = true;
+      this._fit = null;
+      this.scene.restart();
+    };
+    this.scale.on('resize', onResize);
+    this.events.once('shutdown', () => this.scale.off('resize', onResize));
+  }
+
+  createWorld() {
+    this.registry.set('sceneOwnsHud', true);
+    this.events.once('shutdown', () => this.registry.set('sceneOwnsHud', false));
+
+    // Each visit starts at the menu; only a rotation keeps the bench.
+    if (!this._keepView) {
+      this._module = null;
+      this._bench = null;
+      this._focus = 0;
+    }
+    this._keepView = false;
+    this._drag = null;
+    this._parts = [];
+
+    this.leaveScene = () => {
+      if (this._transitioning) return false;
+      transitionTo(this, 'ZuzuGarageScene', 'fromBioLab');
+      return true;
+    };
+    this.leaveSceneLabel = 'Back to Garage';
+
+    this.input.keyboard.on('keydown', (event) => this._onKey(event));
+    this.input.on('pointermove', (p) => {
+      if (this._drag && p.isDown) this._slideTo(this._drag, p.worldX);
+    });
+    this.input.on('pointerup', () => { this._drag = null; });
+    this.input.on('gameout', () => { this._drag = null; });
+
+    this._render();
+  }
+
+  // ── Drawing ────────────────────────────────────────────────────────
+
+  _keep(obj) {
+    this._parts.push(obj);
+    return obj;
+  }
+
+  _text(x, y, content, size, extra = {}) {
+    return this._keep(this.add.text(x, y, content, {
+      fontFamily: 'sans-serif', fontSize: `${size}px`, color: INK, align: 'center', ...extra,
+    }).setOrigin(0.5).setDepth(3));
+  }
+
+  /** A rounded UI panel centred on (x, y). */
+  _panel(x, y, w, h, fill, edge = null, alpha = 1) {
+    const g = this._keep(this.add.graphics().setDepth(alpha < 1 ? 1 : 2));
+    g.fillStyle(fill, alpha).fillRoundedRect(x - w / 2, y - h / 2, w, h, 8);
+    if (edge !== null) g.lineStyle(3, edge).strokeRoundedRect(x - w / 2, y - h / 2, w, h, 8);
+    return g;
+  }
+
+  /** A card at a layout entry. `onTap` makes it a button. */
+  _box(o, { fill = PAPER, edge = EDGE, onTap = null } = {}) {
+    this._panel(o.x, o.y, o.w, o.h, fill, edge);
+    if (!onTap) return;
+    const hit = this._keep(this.add.zone(o.x, o.y, o.w, o.h).setDepth(5)
+      .setInteractive({ useHandCursor: true }));
+    hit.on('pointerdown', () => {
+      if (!this._isUiBlockingWorldInput()) onTap();
+    });
+  }
+
+  _render() {
+    for (const part of this._parts) part.destroy();
+    this._parts = [];
+    const room = this.layout.room;
+    // The painted lab wall, with a see-through sheet so the text stays clear.
+    const wall = addBackdrop(this, ART.materiallab_wall_backdrop,
+      room.x - room.w / 2, room.y - room.h / 2, room.w, room.h, { depth: 0 });
+    if (wall) this._keep(wall);
+    this._panel(room.x, room.y, room.w - 12, room.h - 12, 0xcfe0d4, null, 0.82);
+    if (this._module) this._renderBench();
+    else this._renderMenu();
+  }
+
+  _renderHeader(title, subtitle) {
+    const t = this.layout.title;
+    const s = this.layout.subtitle;
+    this._text(t.x, t.y, title, 24, { fontStyle: 'bold', wordWrap: { width: t.w } });
+    this._text(s.x, s.y, subtitle, 16, { wordWrap: { width: s.w } });
+  }
+
+  _renderMenu() {
+    const state = this.registry.get('gameState');
+    this._renderHeader("Jamilla's Lab", 'Pick a bench.');
+    LAB_MODULES.forEach((module, i) => {
+      const o = this.layout[`station_${module.stage}`];
+      const open = isLabModuleUnlocked(module, state, LAB_MODULES);
+      this._box(o, {
+        fill: open ? PAPER : 0xb9c2bb,
+        edge: i === this._focus ? FOCUS : EDGE,
+        onTap: () => this._openStation(i),
+      });
+      const note = open
+        ? (module.rig ? 'Open' : 'Open. This bench is still being built.')
+        : `Locked. ${module.hint}`;
+      const wrap = { wordWrap: { width: o.w - 16 } };
+      this._text(o.x, o.y - o.h * 0.24, `${module.region}: ${module.title}`, 15, { fontStyle: 'bold', ...wrap });
+      this._text(o.x, o.y + o.h * 0.18, note, 12, wrap);
+    });
+  }
+
+  _openStation(i) {
+    const module = LAB_MODULES[i];
+    this._focus = i;
+    const open = isLabModuleUnlocked(module, this.registry.get('gameState'), LAB_MODULES);
+    // Locked and unbuilt benches keep the menu up; their card says why.
+    if (open && module.rig) {
+      this._module = module;
+      this._bench = startBench(module);
+      this._focus = 0;
+      this.registry.get('audioManager')?.playSfx?.('ui_tap');
+    }
+    this._render();
+  }
+
+  _closeBench() {
+    this._focus = LAB_MODULES.indexOf(this._module);
+    this._module = null;
+    this._bench = null;
+    this._drag = null;
+    this._render();
+  }
+
+  _renderBench() {
+    const module = this._module;
+    const bench = this._bench;
+    const value = reading(module, bench);
+    this._renderHeader(module.title, bench.step === 'name' ? module.concept : `${module.region} bench`);
+
+    const back = this.layout.benches_button;
+    this._box(back, { onTap: () => this._closeBench() });
+    this._text(back.x, back.y, 'All benches', 15);
+
+    APPARATUS[module.rig]?.(this, this.layout.bench_plant, value, bench.values);
+    this._renderIndicator(value);
+    module.sliders.forEach((slider, i) => this._renderSlider(slider, this.layout[`bench_slider_${i}`], i));
+
+    if (bench.step === 'name') this._renderCards();
+    else this._renderPrompt();
+  }
+
+  _renderIndicator(value) {
+    const o = this.layout.bench_health;
+    this._box(o, { fill: 0xffffff });
+    const color = value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b;
+    const w = (o.w - 6) * (value / 100);
+    if (w > 0) this._panel(o.x - o.w / 2 + 3 + w / 2, o.y, w, o.h - 6, color).setDepth(3);
+    const word = value >= 70 ? 'healthy' : value >= 35 ? 'struggling' : 'very sick';
+    this._text(o.x, o.y + o.h / 2 + 12, `${this._module.indicator.label}: ${word}`, 15);
+  }
+
+  _track(o) {
+    return { left: o.x - o.w / 2 + 24, width: o.w - 48, y: o.y + 12 };
+  }
+
+  _renderSlider(slider, o, index) {
+    const module = this._module;
+    const bench = this._bench;
+    const live = canMoveSlider(module, bench, slider.id);
+    const focused = live && (bench.step === 'test' || index === this._focus);
+    const track = this._track(o);
+    this._box(o, { fill: live ? PAPER : 0xdfe4dc, edge: focused ? FOCUS : EDGE });
+    this._text(o.x, o.y - 16, slider.label, 16, { fontStyle: 'bold' });
+    this._keep(this.add.rectangle(o.x, track.y, track.width, 8, 0x8a9a90).setDepth(3));
+    const knobX = track.left + (track.width * bench.values[slider.id]) / 100;
+    this._keep(this.add.circle(knobX, track.y, 14, live ? FOCUS : 0x8a9a90)
+      .setStrokeStyle(2, 0xffffff).setDepth(4));
+    this._text(o.x - o.w / 2 + 34, o.y - 16, 'less', 12);
+    this._text(o.x + o.w / 2 - 34, o.y - 16, 'more', 12);
+    // The whole row answers a finger, not just the thin track.
+    const hit = this._keep(this.add.zone(o.x, o.y, o.w, o.h).setDepth(5)
+      .setInteractive({ useHandCursor: live }));
+    hit.on('pointerdown', (p) => {
+      if (this._isUiBlockingWorldInput() || !canMoveSlider(module, this._bench, slider.id)) return;
+      this._drag = slider.id;
+      this._focus = index;
+      this._slideTo(slider.id, p.worldX);
+    });
+  }
+
+  _slideTo(id, worldX) {
+    const index = this._module.sliders.findIndex((s) => s.id === id);
+    const track = this._track(this.layout[`bench_slider_${index}`]);
+    this._setValue(id, ((worldX - track.left) / track.width) * 100);
+  }
+
+  _setValue(id, value) {
+    const next = setSlider(this._module, this._bench, id, value);
+    if (next === this._bench) return;
+    if (next.step === 'name' && this._bench.step !== 'name') {
+      this._drag = null;
+      this.registry.get('audioManager')?.playSfx?.('ui_success');
+    }
+    this._bench = next;
+    this._render();
+  }
+
+  _renderPrompt() {
+    const module = this._module;
+    const bench = this._bench;
+    const p = this.layout.bench_prompt;
+    const wrap = { wordWrap: { width: p.w }, fontStyle: 'bold' };
+    if (bench.step === 'test') {
+      this._text(p.x, p.y, bench.missedBest ? module.test.again : module.test.ask, 18, wrap);
+      return;
+    }
+    this._text(p.x, p.y, `Guess first. ${module.predict.question}`, 18, wrap);
+    module.predict.choices.forEach((choice, i) => {
+      const o = this.layout[`bench_choice_${i}`];
+      this._box(o, { edge: i === this._focus ? FOCUS : EDGE, onTap: () => this._guess(i) });
+      this._text(o.x, o.y, `${i + 1}. ${choice}`, 16, { wordWrap: { width: o.w - 14 } });
+    });
+  }
+
+  _guess(i) {
+    this._bench = makeGuess(this._module, this._bench, i);
+    this._focus = this._module.sliders.findIndex((s) => s.id === this._module.test.slider);
+    this._render();
+  }
+
+  _renderCards() {
+    const module = this._module;
+    const p = this.layout.bench_prompt;
+    const right = this._bench.guess === module.predict.answer;
+    this._text(p.x, p.y, right ? 'Your guess was right!' : 'Surprise! The test showed something new.', 16,
+      { wordWrap: { width: p.w } });
+    for (const [o, heading, body] of [
+      [this.layout.card_notebook, "Jamilla's notebook", module.notebook],
+      [this.layout.card_garage, "Zuzu's garage card", module.garage],
+    ]) {
+      this._box(o);
+      this._text(o.x, o.y, `${heading}\n${body}`, 14, { wordWrap: { width: o.w - 18 } });
+    }
+  }
+
+  // ── Keyboard ───────────────────────────────────────────────────────
+
+  _onKey(event) {
+    if (this._transitioning || this._isUiBlockingWorldInput()) return;
+    const key = event.key;
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[key];
+    const enter = key === 'Enter' || key === ' ';
+    if (!this._module) {
+      if (key === 'Escape') this.leaveScene();
+      else if (step) {
+        this._focus = (this._focus + step + LAB_MODULES.length) % LAB_MODULES.length;
+        this._render();
+      } else if (enter) this._openStation(this._focus);
+      return;
+    }
+    if (key === 'Escape') {
+      this._closeBench();
+    } else if (this._bench.step === 'predict') {
+      const n = this._module.predict.choices.length;
+      if (step) {
+        this._focus = (this._focus + step + n) % n;
+        this._render();
+      } else if (enter) this._guess(this._focus);
+      else if (Number(key) >= 1 && Number(key) <= n) this._guess(Number(key) - 1);
+    } else if (step) {
+      const sliders = this._module.sliders;
+      if (key === 'ArrowUp' || key === 'ArrowDown') {
+        if (this._bench.step !== 'name') return;
+        this._focus = (this._focus + step + sliders.length) % sliders.length;
+        this._render();
+        return;
+      }
+      const id = sliders[this._focus].id;
+      this._setValue(id, this._bench.values[id] + step * KEY_STEP);
+    }
+  }
+}
+
+/**
+ * Placeholder apparatus per rig, drawn inside its layout entry.
+ * The plant droops and browns as health falls; the can, lamp and bottle
+ * fill with their sliders.
+ */
+const APPARATUS = {
+  'life-needs': (scene, o, health, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const h = health / 100;
+    const potTop = o.y + o.h * 0.2;
+    g.fillStyle(0xb5623c).fillRect(o.x - o.w * 0.18, potTop, o.w * 0.36, o.h * 0.24);
+    g.fillStyle(0x5a4030).fillRect(o.x - o.w * 0.16, potTop, o.w * 0.32, o.h * 0.05);
+    const leaf = h >= 0.7 ? 0x3f9142 : h >= 0.35 ? 0xa4a63a : 0x8a6a3a;
+    const tall = o.h * (0.28 + 0.22 * h);
+    g.lineStyle(5, leaf).lineBetween(o.x, potTop, o.x, potTop - tall);
+    g.fillStyle(leaf);
+    for (const [at, side] of [[0.45, -1], [0.7, 1], [1, -1], [1, 1]]) {
+      const y = potTop - tall * at + (1 - h) * o.h * 0.14;
+      g.fillEllipse(o.x + side * o.w * 0.14, y, o.w * 0.24, o.h * (0.05 + 0.06 * h));
+    }
+    // Water can, lamp, plant food bottle.
+    const small = o.w * 0.14;
+    const bottom = potTop + o.h * 0.24;
+    for (const [dx, color, amount] of [[-0.36, 0x3b82c4, values.water], [0.36, 0x7a9a3a, values.nutrient]]) {
+      const x = o.x + dx * o.w - small / 2;
+      const tallBox = o.h * 0.3;
+      g.fillStyle(0xffffff).fillRect(x, bottom - tallBox, small, tallBox);
+      g.fillStyle(color).fillRect(x, bottom - (tallBox * amount) / 100, small, (tallBox * amount) / 100);
+      g.lineStyle(2, 0x1f2a24).strokeRect(x, bottom - tallBox, small, tallBox);
+    }
+    const lampY = o.y - o.h * 0.42;
+    g.fillStyle(0xffd84d, values.light / 100).fillCircle(o.x + o.w * 0.34, lampY, o.w * 0.11);
+    g.lineStyle(3, 0x1f2a24).strokeCircle(o.x + o.w * 0.34, lampY, o.w * 0.11);
+  },
+};
+
+registerSceneHmr(SCENE_KEY, import.meta.hot, BioLabScene);

@@ -36,6 +36,7 @@ import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { createTargetPointer } from '../systems/targetPointer.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { transitionTo } from '../systems/sceneTransition.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { addLamp } from '../systems/atmosphere.js';
 import { mountShowcase } from '../systems/driveTrainRig.js';
@@ -744,6 +745,20 @@ export default class ZuzuGarageScene extends LocalSceneBase {
           choices: null, step: null,
         });
       },
+    });
+
+    // === JAMILLA'S LAB DOORWAY (right wall, low) ===
+    // Always open: the first bench needs no quest.
+    {
+      const o = this.layout.bio_lab_door;
+      this.add.rectangle(o.x, o.y, o.w, o.h, 0x2f5a44).setStrokeStyle(2, 0x8fbf9f).setDepth(1);
+    }
+    this.addInteractable({
+      x: this.layout.interact_bio_lab.x, y: this.layout.interact_bio_lab.y,
+      label: "Jamilla's Lab",
+      icon: null,
+      radius: 70,
+      onInteract: () => transitionTo(this, 'BioLabScene', 'fromGarage'),
     });
 
     // === HERO BIKE (center) ===

@@ -18,6 +18,7 @@ export const INDOOR_SCENES = new Set([
   'ZuzuGarageScene',
   'MaterialLabScene',
   'ThermalRigScene',
+  'BioLabScene',
   'CopperMineScene',
   'ExplainerScene',
   'CognitiveQuestScene',

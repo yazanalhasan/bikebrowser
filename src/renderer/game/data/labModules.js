@@ -1,0 +1,156 @@
+/**
+ * Jamilla's biology lab: one entry per station (card LAB-0).
+ * Spec: LAB-SCENES-SPEC-20261225.md, lead notes override the spec text.
+ *
+ * Pure data. No Phaser, no save writes.
+ *
+ * How to add a rig to a station that has `rig: null`:
+ *   1. Give it `sliders` ({id, label, start, good}), `indicator`, `predict`
+ *      and `test` ({slider, needAtLeast, endAtLeast | endAtMost, again}).
+ *   2. Set `rig` to a key and add that key to RIG_MODELS in
+ *      systems/lab/labBench.js (slider values in, 0-100 out).
+ *   3. Optional: draw its apparatus in BioLabScene (APPARATUS).
+ *   Slider rows come from `bench_slider_0..2` in public/layouts/bio-lab.layout.json.
+ *
+ * Child is 9: short sentences.
+ *
+ * The region quest ids below (andes_biology and so on) are not quests in
+ * data/quests.js yet. Whoever builds a region's biology quest uses that id,
+ * or changes it here.
+ */
+
+export const LAB_MODULES = [
+  {
+    id: 'life_needs',
+    stage: 0,
+    region: 'Neighborhood',
+    title: 'Life Needs Bench',
+    unlock: { type: 'always' },
+    hint: null,
+    rig: 'life-needs',
+    sliders: [
+      { id: 'water', label: 'Water', start: 20, good: 55 },
+      { id: 'light', label: 'Light', start: 55, good: 55 },
+      { id: 'nutrient', label: 'Plant food', start: 55, good: 55 },
+    ],
+    indicator: { id: 'health', label: 'Plant health' },
+    predict: {
+      question: 'What happens if you give too much water?',
+      choices: ['It grows more and more', 'It gets sick', 'Nothing changes'],
+      answer: 1,
+    },
+    test: {
+      slider: 'water',
+      needAtLeast: 90,
+      endAtLeast: 95,
+      ask: 'Slide Water slowly all the way up. Watch the plant.',
+      again: 'Go back to the middle. Watch the plant there. Then go to the top.',
+    },
+    concept: 'Too much and too little both hurt. Life needs balance.',
+    notebook: 'Every living thing needs a window, not a maximum. Too little is death. Too much is death too.',
+    garage: 'A bike chain needs oil. Too little and it grinds. Too much and it grabs dirt.',
+  },
+  {
+    id: 'alpine_microbes',
+    stage: 1,
+    region: 'Andes',
+    title: 'Alpine Microbe Chamber',
+    unlock: { type: 'quest', questId: 'andes_biology' },
+    hint: 'Complete the Andes biology quest to unlock this module.',
+    rig: null,
+    sliders: [{ id: 'temperature', label: 'Temperature' }, { id: 'oxygen', label: 'Oxygen' }, { id: 'uv', label: 'UV light' }],
+    indicator: { id: 'survival', label: 'Survival' },
+    concept: 'Life in hard places needs special ways to make energy.',
+    notebook: 'The llama carries its load up high. The microbe makes its energy up high. Same thin air, two answers.',
+    garage: 'Up high the air is thin. An engine gets less oxygen, so it makes less power.',
+  },
+  {
+    id: 'protein_folding',
+    stage: 2,
+    region: 'Anatolia',
+    title: 'Protein Folding Bench',
+    unlock: { type: 'quest', questId: 'anatolia_biology' },
+    hint: 'Complete the Anatolia biology quest to unlock this module.',
+    rig: null,
+    sliders: [{ id: 'temperature', label: 'Temperature' }],
+    indicator: { id: 'folding', label: 'Protein shape' },
+    concept: 'Heat-shock proteins help other proteins keep their shape.',
+    notebook: 'The motorcycle engine needs oil against heat. The cell needs heat-shock proteins against heat. Same problem, two sizes.',
+    garage: 'Engine oil and cooling fins carry heat away, so metal parts keep their shape.',
+  },
+  {
+    id: 'water_retention',
+    stage: 3,
+    region: 'Zagros',
+    title: 'Cell Water Chamber',
+    unlock: { type: 'quest', questId: 'zagros_biology' },
+    hint: 'Complete the Zagros biology quest to unlock this module.',
+    rig: null,
+    sliders: [{ id: 'salt', label: 'Salt outside' }],
+    indicator: { id: 'hydration', label: 'Water in the cell' },
+    concept: 'Special small molecules help a cell hold water when it is salty.',
+    notebook: 'Salt outside pulls water out of a cell. The cell makes special molecules to hold its water in.',
+    garage: 'A car cooling system is sealed, so the coolant stays in. A lost cap means lost coolant.',
+  },
+  {
+    id: 'membrane_transport',
+    stage: 4,
+    region: 'Arabia',
+    title: 'Membrane Bench',
+    unlock: { type: 'quest', questId: 'arabia_biology' },
+    hint: 'Complete the Arabia biology quest to unlock this module.',
+    rig: null,
+    sliders: [{ id: 'difference', label: 'Difference' }],
+    indicator: { id: 'diffusion', label: 'Speed across' },
+    concept: 'A bigger difference pushes faster. Channels help, until they are all busy.',
+    notebook: 'Simple diffusion speeds up in step with the difference. Through channel proteins it levels off once the channels are busy.',
+    garage: 'Air rushes out of a tire faster when the pressure inside is much higher than outside.',
+  },
+  {
+    id: 'coral_reef',
+    stage: 5,
+    region: 'Swahili Coast',
+    title: 'Coral Reef Tank',
+    unlock: { type: 'quest', questId: 'swahili_biology' },
+    hint: 'Complete the Swahili Coast biology quest to unlock this module.',
+    rig: null,
+    sliders: [{ id: 'temperature', label: 'Water heat' }, { id: 'light', label: 'Light' }, { id: 'pollution', label: 'Pollution' }],
+    indicator: { id: 'bleaching', label: 'Bleaching' },
+    concept: 'Coral needs tiny algae living inside it. Stress breaks the team.',
+    notebook: 'The reef boat threads between reefs. The coral and its algae hold on to each other. That bond can break.',
+    garage: 'A bike needs chain and gear to work together. Break the team and it stops.',
+  },
+  {
+    id: 'low_pressure_plant',
+    stage: 6,
+    region: 'Yunnan',
+    title: 'Thin Air Plant Chamber',
+    unlock: { type: 'quest', questId: 'yunnan_biology' },
+    hint: 'Complete the Yunnan biology quest to unlock this module.',
+    rig: null,
+    // Lead note 1: say "thin air". The extra red pigment in the lettuce
+    // study came from low oxygen. No percentages on screen.
+    sliders: [{ id: 'air', label: 'Thin air' }],
+    indicator: { id: 'growth', label: 'Growth and red color' },
+    concept: 'Thin air slows growth. With little oxygen, the plant makes more red protector color.',
+    notebook: 'The plane needs a longer runway up high. The plant grows slower in thin air but makes more defense.',
+    garage: 'Thin air gives wings less to push on, so a plane needs a longer runway.',
+  },
+  {
+    id: 'design_extremophile',
+    stage: 7,
+    region: 'Space',
+    title: 'Design-a-Microbe Bench',
+    unlock: { type: 'quest', questId: 'spaceship_engineering', allEarlierStages: true },
+    hint: 'Finish the spaceship quest and every lab stage to unlock this module.',
+    // Lead note 4: station 7 opens the space capstone bench (#378). Do not
+    // build a second one here.
+    rig: null,
+    opens: 'design-life-bench',
+    sliders: [],
+    indicator: { id: 'survival', label: 'Survival' },
+    concept: 'To live somewhere extreme, many systems must work at once.',
+    notebook: 'I have watched life beat heat, salt and thin air. Now I design it. Zuzu builds the ship. I design what lives in it.',
+    garage: 'A spaceship needs air, heat, power and a shield. One part is not enough.',
+  },
+];
