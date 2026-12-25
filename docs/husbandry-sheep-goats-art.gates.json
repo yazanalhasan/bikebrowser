@@ -1,11 +1,5 @@
 {
- "hus_sheep_idle.png": {
-  "edge_purple": 0,
-  "ring_purple": 0,
-  "keyish": 0,
-  "dark_violet": 0
- },
- "hus_sheep_act.png": {
+ "hus_goat_act.png": {
   "edge_purple": 0,
   "ring_purple": 0,
   "keyish": 0,
@@ -17,7 +11,13 @@
   "keyish": 0,
   "dark_violet": 0
  },
- "hus_goat_act.png": {
+ "hus_sheep_act.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "hus_sheep_idle.png": {
   "edge_purple": 0,
   "ring_purple": 0,
   "keyish": 0,
