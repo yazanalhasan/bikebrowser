@@ -13,6 +13,8 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 
 | File (under `public/game/audio/`) | Source | Licence | URL |
 |---|---|---|---|
+| `husbandry-zagros/camp.mp3` | original, made with Python and NumPy (`scripts/audio/build_hus_ambience_zagros.py`: wind, water, bell partials and soft camel-like tones synthesised from tones and filtered noise; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_hus_ambience_zagros.py` |
+| `husbandry-zagros/camp.ogg` | original, made with Python and NumPy (`scripts/audio/build_hus_ambience_zagros.py`: wind, water, bell partials and soft camel-like tones synthesised from tones and filtered noise; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_hus_ambience_zagros.py` |
 | `ambient/desert_wind.mp3` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
 | `ambient/desert_wind.ogg` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
 | `ambient/garage_ambience.mp3` | original, made with FFmpeg (its own tone and noise generators; nothing sampled) | CC0 1.0 (made for this game) | `scripts/audio/build_act1_sfx.py` |
