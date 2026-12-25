@@ -81,6 +81,22 @@
       "y": 52,
       "_note": "Down off the top edge: at y<=30 the title was clipped on a window taller than the room, and on Home Street it met the HUD. 52 matches Desert Edge."
     },
+    "load_readout": {
+      "narrow_below_w": 640,
+      "left_pad": 16,
+      "right_pad": 24,
+      "right_rail": 64,
+      "rail_gap": 12,
+      "min_w": 180,
+      "max_wrap_w": 360,
+      "wrap_inset": 16,
+      "hud_fallback_bottom": 172,
+      "anchor_gap": 8,
+      "wide_min_y": 108,
+      "wide_y_ratio": 0.26,
+      "wide_max_y": 200,
+      "_note": "Screen-space load-test banner. Below narrow_below_w it hangs anchor_gap under the measured HUD stack, toast or material buttons; hud_fallback_bottom stands in when the HUD cannot be measured. Wider screens centre it at wide_y_ratio of the height."
+    },
     "exit_zone_south": {
       "x": 450,
       "y": 586,

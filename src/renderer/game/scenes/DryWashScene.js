@@ -116,28 +116,29 @@ export function computeBridgeRideRigY({
  * toast, or the material buttons. A fixed height put line 1 under the quest
  * card and line 2 under the buttons (card #201).
  *
- * @param {{camWidth:number, camHeight:number, rightRailPx?:number,
+ * @param {{camWidth:number, camHeight:number, layout:object,
  *   hudStackBottom?:number|null, toastBottom?:number|null,
- *   pickerBottom?:number|null}} opts
+ *   pickerBottom?:number|null}} opts  layout is `load_readout` from
+ *   dry-wash.layout.json
  * @returns {{x:number, y:number, originY:number, wrapWidth:number}}
  */
 export function computeReadoutScreenPos({
-  camWidth, camHeight, rightRailPx = 64,
+  camWidth, camHeight, layout,
   hudStackBottom = null, toastBottom = null, pickerBottom = null,
-} = {}) {
-  const leftPad = 16;
-  const rightPad = camWidth < 640 ? rightRailPx + 12 : 24;
-  const safeWidth = Math.max(180, camWidth - leftPad - rightPad);
-  const wrapWidth = Math.min(360, safeWidth - 16);
-  const x = leftPad + safeWidth / 2;
-  if (camWidth < 640) {
-    // 172: the same fallback the material picker uses when the DOM cannot
-    // be measured.
-    const stackBottom = Number.isFinite(hudStackBottom) ? hudStackBottom : 172;
-    const y = Math.max(stackBottom, toastBottom || 0, pickerBottom || 0) + 8;
+}) {
+  const narrow = camWidth < layout.narrow_below_w;
+  const rightPad = narrow ? layout.right_rail + layout.rail_gap : layout.right_pad;
+  const safeWidth = Math.max(layout.min_w, camWidth - layout.left_pad - rightPad);
+  const wrapWidth = Math.min(layout.max_wrap_w, safeWidth - layout.wrap_inset);
+  const x = layout.left_pad + safeWidth / 2;
+  if (narrow) {
+    const stackBottom = Number.isFinite(hudStackBottom)
+      ? hudStackBottom : layout.hud_fallback_bottom;
+    const y = Math.max(stackBottom, toastBottom || 0, pickerBottom || 0) + layout.anchor_gap;
     return { x, y, originY: 0, wrapWidth };
   }
-  const y = Math.max(108, Math.min(camHeight * 0.26, 200));
+  const y = Math.max(layout.wide_min_y,
+    Math.min(camHeight * layout.wide_y_ratio, layout.wide_max_y));
   return { x, y, originY: 0.5, wrapWidth };
 }
 
@@ -1445,6 +1446,7 @@ export default class DryWashScene extends LocalSceneBase {
       return computeReadoutScreenPos({
         camWidth: cam.width,
         camHeight: cam.height,
+        layout: this.layout.load_readout,
         hudStackBottom,
         toastBottom: this._measureDomBottom('.game-toast-stack'),
         pickerBottom: picker ? picker.y + picker.pillH / 2 : null,

@@ -124,7 +124,7 @@ test('6. Heat alert suppressed during payoff ride, phone readout stays unclipped
   const dryWash = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const computeReadoutScreenPos = loadHelper(dryWash, 'computeReadoutScreenPos');
 
-  const phonePos = computeReadoutScreenPos({ camWidth: 390, camHeight: 844 });
+  const phonePos = computeReadoutScreenPos({ camWidth: 390, camHeight: 844, layout: readoutLayout() });
   assert.ok(phonePos.x - phonePos.wrapWidth / 2 >= 16, 'phone readout must not clip left edge');
   assert.ok(phonePos.x + phonePos.wrapWidth / 2 <= 390 - 64, 'phone readout must not overlap right HUD rail');
 
@@ -142,6 +142,11 @@ test('7. Load-test failure branch actually invokes _failLoadTest', () => {
     'a bridge that does not hold must call this._failLoadTest');
   assert.match(dryWash, /\n  _failLoadTest\(scene, bike, planks, result, resolve\) \{/, '_failLoadTest must be defined');
 });
+
+function readoutLayout() {
+  const file = path.join(ROOT, 'public/layouts/dry-wash.layout.json');
+  return JSON.parse(fs.readFileSync(file, 'utf8')).objects.load_readout;
+}
 
 function loadHelper(src, name, prelude = '') {
   const re = new RegExp('export function ' + name + '\\([\\s\\S]*?\\n\\}\\n');
@@ -240,7 +245,7 @@ test('12. Phone load-test readout starts below the HUD stack, toasts and materia
   const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
   const readout = loadHelper(src, 'computeReadoutScreenPos');
   const picker = loadHelper(src, 'computeMaterialPickerLayout');
-  const size = { camWidth: 390, camHeight: 844 };
+  const size = { camWidth: 390, camHeight: 844, layout: readoutLayout() };
   const height = 44; // two 12px lines plus padding
   const topOf = (pos) => pos.y - (pos.originY ?? 0.5) * height;
   // Measured on the audited phone: the Zuzubucks chip ends near y=238.
@@ -258,4 +263,14 @@ test('12. Phone load-test readout starts below the HUD stack, toasts and materia
 
   const toasted = readout({ ...size, hudStackBottom, toastBottom: 300 });
   assert.ok(topOf(toasted) >= 300, 'readout is under a toast');
+});
+
+test('13. Load-test readout anchors come from the DryWash layout JSON (card #201)', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/renderer/game/scenes/DryWashScene.js'), 'utf8').replace(/\r\n/g, '\n');
+  const readout = loadHelper(src, 'computeReadoutScreenPos');
+  const layout = { ...readoutLayout(), hud_fallback_bottom: 300, anchor_gap: 20 };
+  const size = { camWidth: 390, camHeight: 844, layout };
+
+  assert.equal(readout(size).y, 320, 'fallback and gap must be read from the layout');
+  assert.equal(readout({ ...size, hudStackBottom: 400 }).y, 420, 'gap must be read from the layout');
 });
