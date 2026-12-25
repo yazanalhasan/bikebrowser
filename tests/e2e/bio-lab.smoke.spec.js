@@ -226,6 +226,49 @@ for (const [name, viewport, touch] of VIEWPORTS) {
   });
 }
 
+/** Open a quest bench directly, at its guess step. */
+async function openBench(page, stage, quest) {
+  await page.evaluate(([n, id]) => {
+    const s = window.__phaserGame.scene.getScene('BioLabScene');
+    s.registry.set('gameState', { ...s.registry.get('gameState'), completedQuests: [id] });
+    s._openStation(n);
+  }, [stage, quest]);
+  await page.waitForTimeout(200);
+}
+
+const LABELS = [
+  [1, 'andes_biology', ['UV', 'Higher dot = more alive']],
+  [2, 'anatolia_biology', ['heat', 'helpers']],
+  [3, 'zagros_biology', ['white = salt', 'sweet stuff']],
+  [4, 'arabia_biology', ['doors', 'tiny pieces', 'start']],
+];
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`labels ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`drawn objects are named (${name})`, async ({ page }) => {
+      await openLab(page);
+      for (const [stage, quest, words] of LABELS) {
+        await openBench(page, stage, quest);
+        const texts = await scene(page, (s) => s._parts.filter((p) => p.type === 'Text').map((p) => {
+          const b = p.getBounds();
+          return { text: p.text, x: b.x, y: b.y, r: b.right, b: b.bottom };
+        }));
+        for (const word of words) {
+          const label = texts.find((t) => t.text === word);
+          expect(label, `stage ${stage}: ${word}`).toBeTruthy();
+          const hit = texts.filter((t) => t !== label
+            && t.x < label.r && label.x < t.r && t.y < label.b && label.y < t.b);
+          expect(hit.map((t) => t.text), `stage ${stage}: ${word} is clear of other words`).toEqual([]);
+        }
+        await page.screenshot({ path: `${SHOTS}/s${stage}-${name}-labels.png` });
+        await scene(page, (s) => s._closeBench());
+      }
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);

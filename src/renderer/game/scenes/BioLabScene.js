@@ -124,6 +124,12 @@ export default class BioLabScene extends LocalSceneBase {
     }).setOrigin(0.5).setDepth(3));
   }
 
+  /** A small name tag on a drawn object, so a child knows what it is. */
+  _label(x, y, content) {
+    return this._text(x, y, content, 13, { backgroundColor: '#ffffff', padding: { x: 3, y: 1 } })
+      .setDepth(4);
+  }
+
   /** A rounded UI panel centred on (x, y). */
   _panel(x, y, w, h, fill, edge = null, alpha = 1) {
     const g = this._keep(this.add.graphics().setDepth(alpha < 1 ? 1 : 2));
@@ -277,6 +283,7 @@ export default class BioLabScene extends LocalSceneBase {
     if (indicator.markStart) {
       const x = o.x - o.w / 2 + 3 + ((o.w - 6) * reading(this._module, startBench(this._module))) / 100;
       this._keep(this.add.rectangle(x, o.y, 4, o.h + 8, 0x1f2a24).setDepth(4));
+      this._label(x, o.y - o.h / 2 - 10, 'start');
     }
     const words = indicator.words || ['healthy', 'struggling', 'very sick'];
     const word = words[value >= 70 ? 0 : value >= 35 ? 1 : 2];
@@ -598,6 +605,8 @@ const APPARATUS = {
       g.fillStyle(0x7c5cbf).fillRoundedRect(o.x - wall, y - o.h * 0.09, wall * 2, o.h * 0.18, 4);
       g.fillStyle(open ? 0xdbeefa : 0x4a3580).fillRect(o.x - wall, y - o.h * 0.025, wall * 2, o.h * 0.05);
     }
+    scene._label(o.x, top + o.h * 0.5, 'doors');
+    scene._label(o.x - o.w * 0.27, top + o.h * 0.07, 'tiny pieces');
     const crossing = Math.round(speed / 10);
     for (let i = 0; i < crossing; i += 1) {
       // Open doors carry the pieces; closed, they slip through the wall.
@@ -634,6 +643,8 @@ const APPARATUS = {
     const trayY = o.y + o.h * 0.42;
     g.lineStyle(3, 0x3f6b52).strokeRect(o.x - o.w * 0.4, trayY - o.h * 0.07, o.w * 0.8, o.h * 0.14);
     for (let i = 0; i < 7; i += 1) dot(o.x + (i - 3) * o.w * 0.1, trayY);
+    scene._label(o.x, o.y + o.h * 0.295, 'sweet stuff');
+    scene._label(o.x - o.w * 0.34, top + 11, 'white = salt');
     if (scene._bench.step === 'name') {
       for (let i = 0; i < 6; i += 1) dot(o.x + Math.cos(i) * size * 0.3, cy + Math.sin(i) * size * 0.3);
     }
@@ -667,6 +678,8 @@ const APPARATUS = {
     g.lineStyle(3, 0x3f6b52).strokeRect(o.x - o.w * 0.4, trayY - o.h * 0.07, o.w * 0.8, o.h * 0.14);
     const helper = (x, y) => g.fillStyle(0x7c5cbf).fillRoundedRect(x - size * 2, y - size, size * 4, size * 2, size);
     for (const dx of [-0.25, 0, 0.25]) helper(o.x + dx * o.w, trayY);
+    scene._label(o.x + o.w * 0.24, base - o.h * 0.05, 'heat');
+    scene._label(o.x - o.w * 0.29, base + o.h * 0.04, 'helpers');
     if (scene._bench.step === 'name') {
       for (const i of [2, 9]) helper(beads[i].x, beads[i].y - size * 2);
     }
@@ -688,6 +701,8 @@ const APPARATUS = {
     }
     g.fillStyle(0x8b5cf6, values.uv / 100).fillCircle(o.x + o.w * 0.4, cy - r * 0.8, o.w * 0.07);
     g.lineStyle(2, 0x1f2a24).strokeCircle(o.x + o.w * 0.4, cy - r * 0.8, o.w * 0.07);
+    scene._label(o.x + o.w * 0.4, cy - r * 0.8 + o.w * 0.07 + 10, 'UV');
+    scene._label(o.x, o.y + o.h * 0.16 - 9, 'Higher dot = more alive');
     drawCurve(g, scene._module, values, scene._bench.active,
       { x: o.x - o.w / 2, y: o.y + o.h * 0.16, w: o.w, h: o.h * 0.34 });
   },
