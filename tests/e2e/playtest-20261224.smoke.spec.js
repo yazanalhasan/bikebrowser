@@ -143,6 +143,7 @@ test('video search with no query does not spin forever', async ({ page }) => {
   await expect(page.locator('.spinner')).toHaveCount(0);
   // Nothing was searched for, so nothing was "not found" either.
   await expect(page.getByText('No videos found')).toHaveCount(0);
+  await expect(page.getByText('Searching for:')).toBeHidden();
 });
 
 /** Stand Zuzu by a garage station (setup only), press E, and wait for its controls. */
