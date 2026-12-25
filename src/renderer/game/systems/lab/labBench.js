@@ -13,12 +13,28 @@ export function needScore(value) {
   return ((100 - v) / 35) * 100;
 }
 
+/** Full up to `knee`, then a straight fall to `floor` at 100. */
+export function fallsAfter(value, knee, floor) {
+  const v = Math.min(100, Math.max(0, value));
+  if (v <= knee) return 100;
+  return 100 - ((v - knee) / (100 - knee)) * (100 - floor);
+}
+
 /** Rig key -> (slider values) -> indicator reading, 0-100. */
 export const RIG_MODELS = {
   // The worst-off need sets the health: extra light cannot replace water.
   'life-needs': (v) => Math.round(Math.min(
     needScore(v.water), needScore(v.light), needScore(v.nutrient),
   )),
+  // A model microbe that needs oxygen. It likes a middle warmth, and
+  // strong UV hurts it.
+  'alpine-microbes': (v) => Math.round(Math.min(
+    needScore(v.temperature), v.oxygen, fallsAfter(v.uv, 55, 20),
+  )),
+  // A cell stays full in a little salt and shrinks as salt goes up outside.
+  'cell-water': (v) => Math.round(fallsAfter(v.salt, 25, 10)),
+  // Folded through ordinary warmth, then it comes loose.
+  'protein-folding': (v) => Math.round(fallsAfter(v.temperature, 50, 0)),
 };
 
 export function isLabModuleUnlocked(module, state, modules) {
@@ -34,12 +50,14 @@ export function isLabModuleUnlocked(module, state, modules) {
 
 /** A fresh visit to a bench. */
 export function startBench(module) {
+  const values = Object.fromEntries(module.sliders.map((s) => [s.id, s.start]));
   return {
     step: 'predict', // predict -> test -> name
     guess: null,
-    values: Object.fromEntries(module.sliders.map((s) => [s.id, s.start])),
+    values,
     active: module.test.slider,
-    sawBest: false,
+    // A rig that starts at its best has already shown it.
+    sawBest: RIG_MODELS[module.rig](values) >= module.test.needAtLeast,
     missedBest: false,
   };
 }

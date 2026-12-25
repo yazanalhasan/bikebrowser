@@ -25,12 +25,12 @@ test('eight stages, each with a concept and both cards', () => {
 });
 
 test('lead notes: no percentages, thin air, channels level off, salt not heat', () => {
-  assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa|hump/i);
+  assert.doesNotMatch(JSON.stringify(LAB_MODULES), /%|percent|kPa/i);
   assert.match(LAB_MODULES[6].concept, /thin air/i);
   assert.doesNotMatch(LAB_MODULES[6].concept, /pressure/i);
   assert.match(LAB_MODULES[4].notebook, /levels off/);
-  assert.match(LAB_MODULES[3].notebook, /Salt/);
-  assert.doesNotMatch(LAB_MODULES[3].notebook, /heat/i);
+  assert.match(LAB_MODULES[3].notebook, /Salt is the problem here, not heat/);
+  assert.match(LAB_MODULES[3].notebook, /hump holds fat, not water/);
 });
 
 test('only stage 0 is open with no state; quests open the rest; 7 needs them all', () => {
@@ -71,6 +71,54 @@ test('after naming, only one thing changes at a time', () => {
   bench = setSlider(life, bench, 'water', 100);
   bench = setSlider(life, bench, 'light', 0);
   assert.deepEqual(bench.values, { water: 55, light: 0, nutrient: 55 });
+});
+
+// Stages 1-3 share one walk: guess, move the one slider to its end, name.
+function walk(module, end) {
+  let bench = startBench(module);
+  assert.equal(setSlider(module, bench, module.test.slider, end), bench, 'no sliding before a guess');
+  bench = makeGuess(module, bench, module.predict.answer);
+  for (const s of module.sliders.filter((x) => x.id !== module.test.slider)) {
+    assert.equal(setSlider(module, bench, s.id, 0), bench, `${s.id} is locked in the test`);
+  }
+  const before = reading(module, bench);
+  bench = setSlider(module, bench, module.test.slider, end);
+  assert.equal(bench.step, 'name');
+  assert.ok(reading(module, bench) < before, 'the indicator falls');
+  assert.equal(module.predict.feedback.length, module.predict.choices.length);
+  assert.match(module.predict.feedback[module.predict.answer], /^Yes!/);
+  module.predict.feedback.forEach((line, i) => {
+    if (i !== module.predict.answer) assert.match(line, /^Not quite/);
+  });
+  return bench;
+}
+
+test('stage 1: half the oxygen, fewer microbes; one change at a time', () => {
+  const m = LAB_MODULES[1];
+  let bench = walk(m, 50);
+  assert.equal(reading(m, bench), 50);
+  bench = setSlider(m, bench, 'uv', 100);
+  assert.deepEqual(bench.values, { temperature: 55, oxygen: 100, uv: 100 });
+  assert.ok(reading(m, bench) < 100);
+  bench = setSlider(m, bench, 'temperature', 0);
+  assert.deepEqual(bench.values, { temperature: 0, oxygen: 100, uv: 55 });
+  assert.equal(reading(m, bench), 0);
+});
+
+test('stage 2: more heat unfolds the chain; cooling lets it fold again', () => {
+  const m = LAB_MODULES[2];
+  let bench = walk(m, 100);
+  assert.equal(reading(m, bench), 0);
+  bench = setSlider(m, bench, 'temperature', 30);
+  assert.equal(reading(m, bench), 100);
+});
+
+test('stage 3: more salt outside, less water in the cell', () => {
+  const m = LAB_MODULES[3];
+  let bench = walk(m, 100);
+  assert.equal(reading(m, bench), 10);
+  bench = setSlider(m, bench, 'salt', 20);
+  assert.equal(reading(m, bench), 100);
 });
 
 test('every layout shape places everything the scene asks for', () => {

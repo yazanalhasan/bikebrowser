@@ -5,14 +5,17 @@
  * Pure data. No Phaser, no save writes.
  *
  * How to add a rig to a station that has `rig: null`:
- *   1. Give it `sliders` ({id, label, start, good}), `indicator`, `predict`
- *      and `test` ({slider, needAtLeast, endAtLeast | endAtMost, again}).
+ *   1. Give it `sliders` ({id, label, start, good, ends?}), `indicator`
+ *      ({id, label, words?: [high, middle, low]}), `predict` ({question,
+ *      choices, answer, feedback?: one line per choice}) and `test`
+ *      ({slider, needAtLeast, endAtLeast | endAtMost, ask, again?}).
  *   2. Set `rig` to a key and add that key to RIG_MODELS in
  *      systems/lab/labBench.js (slider values in, 0-100 out).
  *   3. Optional: draw its apparatus in BioLabScene (APPARATUS).
  *   Slider rows come from `bench_slider_0..2` in public/layouts/bio-lab.layout.json.
  *
  * Child is 9: short sentences.
+ * Screen text for stages 1-3: docs/bio-lab/TEXT.md (branch docs/bio-lab-text).
  *
  * The region quest ids below (andes_biology and so on) are not quests in
  * data/quests.js yet. Whoever builds a region's biology quest uses that id,
@@ -57,12 +60,28 @@ export const LAB_MODULES = [
     title: 'Alpine Microbe Chamber',
     unlock: { type: 'quest', questId: 'andes_biology' },
     hint: 'Complete the Andes biology quest to unlock this module.',
-    rig: null,
-    sliders: [{ id: 'temperature', label: 'Temperature' }, { id: 'oxygen', label: 'Oxygen' }, { id: 'uv', label: 'UV light' }],
-    indicator: { id: 'survival', label: 'Survival' },
-    concept: 'Life in hard places needs special ways to make energy.',
-    notebook: 'The llama carries its load up high. The microbe makes its energy up high. Same thin air, two answers.',
-    garage: 'Up high the air is thin. An engine gets less oxygen, so it makes less power.',
+    rig: 'alpine-microbes',
+    // Oxygen starts at the normal amount; the others sit in the middle.
+    sliders: [
+      { id: 'temperature', label: 'Warmth', start: 55, good: 55, ends: ['colder', 'warmer'] },
+      { id: 'oxygen', label: 'Oxygen', start: 100, good: 100 },
+      { id: 'uv', label: 'UV light', start: 55, good: 55 },
+    ],
+    indicator: { id: 'survival', label: 'Microbes alive', words: ['most', 'some', 'few'] },
+    predict: {
+      question: 'Our model microbe needs oxygen. We give it half as much. What happens?',
+      choices: ['More microbes stay alive', 'Nothing changes', 'Fewer microbes stay alive'],
+      answer: 2,
+      feedback: [
+        'Not quite. This one needs oxygen. Some other microbes do not! Slide and watch.',
+        'Not quite. Watch the line when the oxygen goes down.',
+        'Yes! This microbe uses oxygen to get energy. With less, more of them struggle.',
+      ],
+    },
+    test: { slider: 'oxygen', needAtLeast: 90, endAtMost: 50, ask: 'Slide Oxygen down to the middle.' },
+    concept: 'Living in a hard place takes special tricks to get and save energy.',
+    notebook: 'Llama blood grabs oxygen very well. Some tiny microbes keep their outer skin bendy in the cold. High mountains, different tricks.',
+    garage: 'A gas engine needs air to burn fuel. High up, the air is thin, so the engine gets weaker. A turbo pushes more air in.',
   },
   {
     id: 'protein_folding',
@@ -71,12 +90,23 @@ export const LAB_MODULES = [
     title: 'Protein Folding Bench',
     unlock: { type: 'quest', questId: 'anatolia_biology' },
     hint: 'Complete the Anatolia biology quest to unlock this module.',
-    rig: null,
-    sliders: [{ id: 'temperature', label: 'Temperature' }],
-    indicator: { id: 'folding', label: 'Protein shape' },
-    concept: 'Heat-shock proteins help other proteins keep their shape.',
-    notebook: 'The motorcycle engine needs oil against heat. The cell needs heat-shock proteins against heat. Same problem, two sizes.',
-    garage: 'Engine oil and cooling fins carry heat away, so metal parts keep their shape.',
+    rig: 'protein-folding',
+    sliders: [{ id: 'temperature', label: 'Temperature', start: 30, good: 30, ends: ['cooler', 'hotter'] }],
+    indicator: { id: 'folding', label: 'Protein shape', words: ['folded', 'coming loose', 'unfolded'] },
+    predict: {
+      question: 'A protein is a tiny folded chain. We make it much hotter. What happens?',
+      choices: ['It comes unfolded', 'It folds up tighter', 'It stays the same'],
+      answer: 0,
+      feedback: [
+        'Yes! Too much heat shakes the folds loose.',
+        'Not quite. Heat shakes it harder, and the folds come loose. Slide and watch.',
+        'Not quite. A little warmth may be fine. A lot of heat is not. Watch the chain.',
+      ],
+    },
+    test: { slider: 'temperature', needAtLeast: 90, endAtLeast: 95, ask: 'Slide Temperature all the way up. Watch the chain.' },
+    concept: 'Heat-shock proteins are helpers. They help other proteins keep their shape.',
+    notebook: 'Cells make helper proteins when they get too hot. The helpers can fix some bent shapes. Very strong heat can still win.',
+    garage: "Motorcycle oil carries heat away from moving parts. A cell's helpers work another way. They fix what heat bends.",
   },
   {
     id: 'water_retention',
@@ -85,12 +115,23 @@ export const LAB_MODULES = [
     title: 'Cell Water Chamber',
     unlock: { type: 'quest', questId: 'zagros_biology' },
     hint: 'Complete the Zagros biology quest to unlock this module.',
-    rig: null,
-    sliders: [{ id: 'salt', label: 'Salt outside' }],
-    indicator: { id: 'hydration', label: 'Water in the cell' },
-    concept: 'Special small molecules help a cell hold water when it is salty.',
-    notebook: 'Salt outside pulls water out of a cell. The cell makes special molecules to hold its water in.',
-    garage: 'A car cooling system is sealed, so the coolant stays in. A lost cap means lost coolant.',
+    rig: 'cell-water',
+    sliders: [{ id: 'salt', label: 'Salt outside', start: 20, good: 20 }],
+    indicator: { id: 'hydration', label: 'Water in the cell', words: ['full', 'losing water', 'shrunken'] },
+    predict: {
+      question: 'We add lots of salt outside the cell. Will water go in or out?',
+      choices: ['Water goes in', 'Water goes out', 'Water stays put'],
+      answer: 1,
+      feedback: [
+        'Not quite. Water moves toward the salt, and the salt is outside. Slide and watch.',
+        'Yes! Water moves toward the saltier side. The cell shrinks.',
+        "Not quite. Water can cross the cell's outer skin. Watch the cell.",
+      ],
+    },
+    test: { slider: 'salt', needAtLeast: 90, endAtLeast: 95, ask: 'Slide Salt outside all the way up. Watch the cell.' },
+    concept: 'Some cells make safe, sweet-like stuff inside. It helps them hold on to water.',
+    notebook: "Salt is the problem here, not heat. A salty outside pulls water out. A camel's hump holds fat, not water.",
+    garage: 'Some machines make salty water safe to drink. A pump pushes water through a very fine filter. The salt stays behind.',
   },
   {
     id: 'membrane_transport',
