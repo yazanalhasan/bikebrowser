@@ -636,10 +636,14 @@ export default class LabRigBase extends LocalSceneBase {
     const narrow = this._portraitRig;
     const headX = narrow ? (HUD_TOP_LEFT_WIDTH + w) / 2 : w / 2;
     const headText = narrow ? title.split('—')[0].trim() : title;
-    this.add.text(headX, 20, headText, {
+    const heading = this.add.text(headX, 20, headText, {
       fontSize: '14px', fontFamily: 'sans-serif', color: COL_TEXT,
       fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(3);
+    // Upright, the HUD's zone pill already names the place in the middle
+    // of this bar and the heading showed round its edges (card #203).
+    // Same convention as ui/sceneTitle.js: kept, but not drawn.
+    if (narrow && !this._compactRig) heading.setAlpha(0);
 
     const subtitle = this.getRigSubtitle();
     if (subtitle) {
@@ -727,7 +731,7 @@ export default class LabRigBase extends LocalSceneBase {
       this._g.selector.x + (headerRow ? 2 : this._g.selector.w / 2),
       hudCols + 6,
     );
-    this.add.text(
+    const header = this.add.text(
       headerX,
       this._g.selector.y - 14,
       'SAMPLES',
@@ -736,6 +740,9 @@ export default class LabRigBase extends LocalSceneBase {
         fontStyle: 'bold',
       },
     ).setOrigin(headerRow ? 0 : 0.5, 0.5).setDepth(PANEL_TEXT_DEPTH);
+    // Upright, the header sits on the painted wall rather than on a
+    // panel, and dim grey alone does not read there.
+    if (this._portraitRig && !this._compactRig) header.setStroke('#14151a', 4);
 
     this._slots = [];
     // Down the side on a desktop, across the top on a phone: three

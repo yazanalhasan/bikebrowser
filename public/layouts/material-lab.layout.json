@@ -59,28 +59,42 @@
   "portrait": {
     "designWidth": 400,
     "designHeight": 860,
-    "_note": "The phone column (plan 0.5). The landscape block is an 800x600 bench, and contain-fitting that onto 390px is zoom 0.4875 — every label lands at 5 CSS px. Here the fit is 0.975. Rows: title 0-56, readout 56-90, samples 100-160, START 170-216, slow replay 222-268, chart 300-530, callout or takeaway 533-571, the machine to 660, the instrument bench 660-800, the way out below.",
+    "_note": "The phone column (plan 0.5). The landscape block is an 800x600 bench, and contain-fitting that onto 390px is zoom 0.4875 — every label lands at 5 CSS px. Here the fit is 0.975. Rows: title 0-56, readout 56-97, samples 100-170, START and slow replay 173-219, chart 262-438, callout or takeaway 443-491, the machine (scaled to fit) to 690, the instrument bench 660-800, the way out below.",
     "objects": {
+      "rig_selector": {
+        "y": 120,
+        "h": 50,
+        "_note": "Card #203: the SAMPLES header rides 14 above the cards and has to clear the force readout, which is two rows (to about y=97) once the numbers are live."
+      },
+      "rig_start": {
+        "x": 104,
+        "y": 196,
+        "_note": "START and the slow toggle share one row, which buys the machine its height below."
+      },
+      "rig_chart": {
+        "y": 262,
+        "h": 176
+      },
       "teaching_callout": {
         "x": 200,
-        "y": 552,
+        "y": 462,
         "w": 372,
         "_note": "Under the chart, where the takeaway card also goes — only one of the two is ever shown."
       },
       "comparison_panel": {
         "x": 200,
-        "y": 552,
+        "y": 462,
         "w": 372,
         "h": 58,
         "_note": "Shares the callout slot: the takeaway is the last word, so it hides the callout when it appears."
       },
       "density_scale": {
-        "x": 70,
-        "displayY": 640,
-        "platformY": 664,
+        "x": 82,
+        "displayY": 668,
+        "platformY": 692,
         "artX": 330,
         "artY": 640,
-        "_note": "Hard left. The LCD is 90 wide, the machine's columns span x 120-280, and the station lifts to clear the HUD's bottom-left corner — at x=104 the lifted display crossed into the machine's column and covered the crosshead 11% mid-pull at 360x740 and 375x667."
+        "_note": "Left, with the three 42-56 wide buttons at x-50, x, x+50 all on screen (card #203) and their row below the machine's feet. The LCD is 90 wide, the machine is narrowed to about x 137-263, and the station lifts to clear the HUD's bottom-left corner — at x=104 the lifted display crossed into the machine's column and covered the crosshead 11% mid-pull at 360x740 and 375x667."
       },
       "density_calipers": {
         "x": 262,
@@ -100,11 +114,11 @@
         "_note": "The open slate covers the chart, never the controls."
       },
       "slow_toggle": {
-        "x": 200,
-        "y": 252,
-        "w": 190,
+        "x": 300,
+        "y": 196,
+        "w": 170,
         "h": 46,
-        "_note": "Between START's 'Run the test' line (ends 226) and the chart's title (starts 280). Every row in this column is measured against its neighbours; see the rig geometry."
+        "_note": "Beside START (card #203). Every row in this column is measured against its neighbours; see rig_start."
       },
       "utm": {
         "x": 200,
