@@ -113,3 +113,47 @@ export const SHIP_OXIDIZER_TEXT = Object.freeze({
   }),
   done: 'Mix saved. The ship can push in space.',
 });
+
+// Lines: docs/spaceship/DIALOGUE.md, Q3.
+export const SHIP_STAGING_TEXT = Object.freeze({
+  ...BENCH,
+  title: 'Drop the empty tank',
+  open: "One big tank, and we still fall short. Ugh. What's slowing us?",
+  task: 'Choose how many stages the ship has.',
+  repeat: 'That empty tank is just dead weight.',
+  question: 'If the ship drops an empty tank, what happens?',
+  testStep: 'Pick the stages and launch. Try one, two and three.',
+  testButton: 'Launch',
+  little: 'one stage',
+  lot: 'three stages',
+  status: (n) => `Stages: ${n}`,
+  speed: 'Speed reached',
+  breaks: 'Things that can break',
+  lineHint: 'Get your speed past the white line.',
+  predictions: Object.freeze({
+    lighter: 'It gets lighter and speeds up easier.',
+    heavier: 'It gets heavier.',
+    no_change: 'Nothing changes, it was empty.',
+  }),
+  feedback: Object.freeze({
+    lighter: 'Yep. Bye, empty tank! The rest of us zoomed.',
+    heavier: "Other way. That tank is gone, so there's less to push.",
+    no_change: 'Empty still weighs something. Drop it and see us jump.',
+  }),
+  outcome: Object.freeze({
+    short: 'One stage. Dragging that empty tank all the way. Not enough.',
+    just_right: "Two stages made it. One drop, and we're up.",
+    extra_parts: "Three made it too. But that's one more thing that can jam.",
+  }),
+  checklist: Object.freeze({
+    short: 'One stage',
+    just_right: 'Two stages',
+    extra_parts: 'Three stages',
+  }),
+  names: Object.freeze({
+    always_more: 'More stages are always better.',
+    drop_empty: "Drop what's empty. It isn't waste. But every drop can go wrong.",
+    empty_weighs_nothing: 'An empty tank weighs nothing.',
+  }),
+  done: 'Stages saved.',
+});

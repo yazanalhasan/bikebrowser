@@ -39,6 +39,13 @@ export const QUEST_RULES = Object.freeze({
     names: Object.freeze(['air_in_space', 'own_supply', 'more_is_better']),
     name: 'own_supply',
   }),
+  staging: Object.freeze({
+    predictions: Object.freeze(['lighter', 'heavier', 'no_change']),
+    answer: 'lighter',
+    mustSee: Object.freeze(['short', 'just_right', 'extra_parts']),
+    names: Object.freeze(['always_more', 'drop_empty', 'empty_weighs_nothing']),
+    name: 'drop_empty',
+  }),
 });
 
 const isRecord = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
