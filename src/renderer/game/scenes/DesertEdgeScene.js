@@ -131,11 +131,12 @@ export default class DesertEdgeScene extends LocalSceneBase {
         targetSpawn: 'fromDesertEdge',
         label: null,
       });
-      // A child taps the sign that names the way home.
-      const exit = this._exits[this._exits.length - 1];
-      this._streetSign.setInteractive({ useHandCursor: true })
-        .on('pointerdown', () => exit.onInteract());
     }
+    // A child taps the sign that names the way home. One handler: both zones
+    // above lead to the same place.
+    const exit = this._exits[this._exits.length - 1];
+    this._streetSign.setInteractive({ useHandCursor: true })
+      .on('pointerdown', () => exit.onInteract());
 
     // === WORLD BOUNDS ===
     for (const key of ['wall_south', 'wall_west', 'wall_east', 'wall_north_west', 'wall_north_east']) {
