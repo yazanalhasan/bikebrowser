@@ -24,6 +24,7 @@ const GamePage = lazy(() => import('./pages/GamePage'));
 const SpellingTrainerApp = lazy(() => import('./spellingTrainer/SpellingTrainerApp'));
 const LetterDetectivePage = lazy(() => import('./learning/letter-detective/LetterDetectivePage'));
 const MultiplicationTrainerApp = lazy(() => import('./multiplication/MultiplicationTrainerApp'));
+const HusbandryBenchPage = lazy(() => import('./pages/HusbandryBenchPage'));
 
 const VERSION_STORAGE_KEY = 'bikebrowser_cached_version';
 
@@ -84,6 +85,7 @@ function AppContent() {
           <Route path="/learn/letter-detective" element={<LetterDetectivePage />} />
           <Route path="/game/letter-detective" element={<Navigate to="/learn/letter-detective" replace />} />
           <Route path="/multiplication-trainer" element={<MultiplicationTrainerApp />} />
+          <Route path="/lab/bench/:speciesId" element={<HusbandryBenchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
