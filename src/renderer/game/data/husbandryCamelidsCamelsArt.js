@@ -11,9 +11,9 @@ export const HUSBANDRY_CAMELIDS_CAMELS_ART_DIR = 'game/husbandry/camelids-camels
 
 export const HUSBANDRY_CAMELIDS_CAMELS_ART_SLOTS = Object.freeze([
   Object.freeze({ key: 'hus_llama_idle', file: 'hus_llama_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Llama standing: woolly cream and brown coat, banana ears, long neck, faces right." }),
-  Object.freeze({ key: 'hus_llama_act', file: 'hus_llama_act.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Llama action frame: head forward, walking pose." }),
+  Object.freeze({ key: 'hus_llama_act', file: 'hus_llama_act.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Llama grazing: neck bent down, muzzle at the ground, same coat as the idle frame." }),
   Object.freeze({ key: 'hus_alpaca_idle', file: 'hus_alpaca_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Alpaca standing: fluffy cream fleece, topknot, short spear ears, faces right." }),
-  Object.freeze({ key: 'hus_alpaca_act', file: 'hus_alpaca_act.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Alpaca action frame: fluffy fleece, head turned." }),
+  Object.freeze({ key: 'hus_alpaca_act', file: 'hus_alpaca_act.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Alpaca grazing: neck bent down, muzzle at the ground, same fleece as the idle frame." }),
   Object.freeze({ key: 'hus_camel_idle', file: 'hus_camel_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Dromedary camel standing: one hump, sandy coat, gear-free, faces right." }),
   Object.freeze({ key: 'hus_camel_act', file: 'hus_camel_act.png', kind: 'sprite', anchor: 'ground', maxPx: 64, description: "Dromedary camel walking: one hump, sandy coat, mid-step, gear-free." }),
 ]);

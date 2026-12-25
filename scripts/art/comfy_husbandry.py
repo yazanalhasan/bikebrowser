@@ -4,13 +4,18 @@
     python scripts/art/comfy_husbandry.py --stage <dir> --key sheep_idle --seed 1 2 3 ...
     python scripts/art/comfy_husbandry.py --stage <dir> --key sheep_idle --sheet
 
-sd_xl_base_1.0 + bbact1style_v2 + pixel-art-xl + sdxl_vae, prompts only, GPU1 only (CUDA_VISIBLE_DEVICES=1 on the
+sd_xl_base_1.0 + bbact1style_v2 + pixel-art-xl + sdxl_vae, prompts only (except --init, the grazing frames), GPU1 only (CUDA_VISIBLE_DEVICES=1 on the
 server). After every image the System log is read and the run stops on any new nvlddmkm or WHEA-17 event.
 No person is drawn: herders are role signs elsewhere.
 """
 import argparse
 import datetime
+import hashlib
+import json
 import os
+import time
+import urllib.request
+import uuid
 
 import comfy_ebike as ce
 import comfy_battery as cbat
@@ -32,9 +37,9 @@ def A(prompt, neg, max_px, **kw):
 ce.SPECS.update({
     # ---- camelids and camels (#341)
     'llama_idle': A('one single llama ' + IDLE + 'long neck, banana-shaped curved ears, woolly cream and brown patched coat, thin legs, split upper lip', 'horse, sheep, deer, giraffe, saddle, ', 64),
-    'llama_act': A('one single llama ' + ACT['walk'] + 'woolly cream and brown patched coat, banana-shaped ears, thin legs', 'horse, sheep, deer, giraffe, saddle, ', 64),
+    'llama_act': A('one single llama ' + ACT['graze'] + 'woolly cream and brown patched coat, banana-shaped ears, thin legs', 'horse, sheep, deer, giraffe, saddle, ', 64),
     'alpaca_idle': A('one single alpaca ' + IDLE + 'very fluffy thick fleece all over the body and a fluffy topknot on the head, short straight spear-shaped ears, short neck, white and fawn fleece, small body', 'horse, sheep, llama, deer, giraffe, saddle, ', 64),
-    'alpaca_act': A('one single alpaca ' + ACT['walk'] + 'very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece', 'horse, sheep, llama, deer, giraffe, saddle, ', 64),
+    'alpaca_act': A('one single alpaca ' + ACT['graze'] + 'very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece', 'horse, sheep, llama, deer, giraffe, saddle, ', 64),
     'camel_idle': A('one single dromedary camel ' + IDLE + 'exactly ONE hump on the back, tan sandy coat, long curved neck, long legs, wide padded feet, small ears, no saddle no gear', 'two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, ', 64),
     'camel_act': A('one single dromedary camel ' + ACT['walk'] + 'exactly ONE hump on the back, tan sandy coat, long curved neck, long legs, no saddle no gear', 'two humps, bactrian, horse, llama, saddle, blanket, bridle, rope, ', 64),
     # ---- small animals (#342)
@@ -57,6 +62,47 @@ ce.SPECS.update({
 })
 
 
+def generate_from_init(key, seed, stage, cards, init, denoise):
+    """img2img from a composed pose of our own idle render (husbandry_graze_init.py); logged like ce.generate()."""
+    spec = ce.SPECS[key]
+    cb = ce.cb
+    cb.STYLE_LORA = ce.STYLE
+    prompt, negative = spec['prompt'] + ce.TAIL, ce.NEG + spec.get('neg', '')
+    data = open(init, 'rb').read()
+    name = 'hus_%s_%s.png' % (key, hashlib.sha256(data).hexdigest()[:10])
+    b = uuid.uuid4().hex
+    body = (('--%s\r\nContent-Disposition: form-data; name="image"; filename="%s"\r\nContent-Type: image/png\r\n\r\n' % (b, name)).encode()
+            + data + ('\r\n--%s--\r\n' % b).encode())
+    req = urllib.request.Request(cb.COMFY + '/upload/image', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + b})
+    name = json.loads(urllib.request.urlopen(req, timeout=60).read())['name']
+    g = cb.workflow(prompt, 1024, 1024, seed, negative=negative, style_weight=0.6, pixel_weight=1.0)
+    g['11'] = {'class_type': 'LoadImage', 'inputs': {'image': name}}
+    g['12'] = {'class_type': 'VAEEncode', 'inputs': {'pixels': ['11', 0], 'vae': ['2', 0]}}
+    g['8']['inputs']['latent_image'] = ['12', 0]
+    g['8']['inputs']['denoise'] = denoise
+    started = time.time()
+    pid = cb.post('/prompt', {'prompt': g})['prompt_id']
+    while True:
+        hist = cb.get('/history/%s' % pid)
+        if pid in hist:
+            break
+        if time.time() - started > 600:
+            raise SystemExit('no result after 10 minutes')
+        time.sleep(2)
+    images = [i for node in hist[pid]['outputs'].values() for i in node.get('images', [])]
+    raw = '%s_%d_raw.png' % (key, seed)
+    with open(os.path.join(stage, raw), 'wb') as fh:
+        fh.write(cb.fetch_image(images[0]))
+    entry = {'key': key, 'file': raw, 'seed': seed, 'prompt': prompt, 'negative_prompt': negative, 'model': cb.CKPT, 'vae': cb.VAE,
+             'loras': [{'name': ce.STYLE, 'weight': 0.6}, {'name': cb.PIXEL_LORA, 'weight': 1.0}],
+             'sampler': 'dpmpp_2m', 'scheduler': 'karras', 'steps': 30, 'cfg': 7.0, 'resolution': '1024x1024', 'denoise': denoise,
+             'init_image': '%s (sha256 %s)' % (os.path.basename(init), hashlib.sha256(data).hexdigest()),
+             'seconds': round(time.time() - started, 1), 'gpu_index': 1, 'gpus_at_start': cards, 'date': time.strftime('%Y-%m-%d'),
+             'reference_use': 'our own idle render, re-posed by husbandry_graze_init.py; no outside image'}
+    with open(os.path.join(stage, 'gen_log.jsonl'), 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps(entry) + chr(10))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stage', required=True)
@@ -64,6 +110,8 @@ def main():
     ap.add_argument('--seed', type=int, nargs='*', default=[])
     ap.add_argument('--sheet', action='store_true')
     ap.add_argument('--since', default=None)
+    ap.add_argument('--init', default=None, help='img2img init (husbandry_graze_init.py)')
+    ap.add_argument('--denoise', type=float, default=0.55)
     args = ap.parse_args()
     os.makedirs(args.stage, exist_ok=True)
     since = args.since or datetime.datetime.now().isoformat(timespec='seconds')
@@ -73,7 +121,10 @@ def main():
             bad = ca.gpu_events(since)
             if bad:
                 raise SystemExit('GPU EVENT, stopping:\n' + bad)
-            ce.generate(args.key, seed, args.stage, cards)
+            if args.init:
+                generate_from_init(args.key, seed, args.stage, cards, args.init, args.denoise)
+            else:
+                ce.generate(args.key, seed, args.stage, cards)
             try:
                 ce.cut(args.key, seed, args.stage)
             except (SystemExit, OSError) as e:

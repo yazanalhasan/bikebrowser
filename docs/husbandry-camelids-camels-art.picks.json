@@ -18,11 +18,13 @@
   },
   "post_base": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
   "qa_note": "Husbandry camelids-camels 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation",
-  "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+  "seeds_surveyed": "7-18 seeds per frame (llama and alpaca grazing frames: 12 seeds, 61-72, per init), picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
   "reproduce": [
-    "python scripts/art/comfy_husbandry.py --stage <dir> --key <animal>_idle|<animal>_act --seed <seeds>   # server on GPU1 with --use-pytorch-cross-attention"
+    "python scripts/art/comfy_husbandry.py --stage <dir> --key <animal>_idle|<animal>_act --seed <seeds>   # server on GPU1 with --use-pytorch-cross-attention",
+    "python scripts/art/husbandry_graze_init.py <stage>   # after the idle picks",
+    "python scripts/art/comfy_husbandry.py --stage <dir> --key llama_act --seed <seeds> --init <dir>/llama_graze_init.png --denoise 0.55   # alpaca_act: alpaca_graze_init.png, 0.5"
   ],
-  "intro": "Husbandry art: camelids and camels (card #341). Every file is status **reference** (owner curation pending), **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, **GPU1 only**, GPU0 never used; no image of any kind reached the model; no paid call), picked by eye from contact sheets, cut to the Act 1 sprite style and given the documented species-accuracy post-process listed under each recipe. Idle plus one action frame per animal; no people drawn, no text; herders are role signs elsewhere. A GPU event watch (nvlddmkm / WHEA-17 in the System log) ran after every image: none. The idle and action frames of one animal come from separate generations, so coat details can differ slightly (placeholder-grade, owner curation pending).",
+  "intro": "Husbandry art: camelids and camels (card #341). Every file is status **reference** (owner curation pending), **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, **GPU1 only**, GPU0 never used; no paid call; prompts only, except the llama and alpaca grazing frames, which are img2img from our own idle render re-posed to a head-lowered pose; no outside image reached the model), picked by eye from contact sheets, cut to the Act 1 sprite style and given the documented species-accuracy post-process listed under each recipe. Idle plus one action frame per animal; no people drawn, no text; herders are role signs elsewhere. A GPU event watch (nvlddmkm / WHEA-17 in the System log) ran after every image: none. The camel idle and action frames come from separate generations, so coat details can differ slightly (placeholder-grade, owner curation pending).",
   "items": [
     {
       "key": "hus_llama_idle",
@@ -49,16 +51,16 @@
       "anchor": "ground",
       "max_px": 64,
       "origin": "generated",
-      "stem": "llama_act_5",
+      "stem": "llama_act_66",
       "ops": [
         {
           "op": "recolour",
           "sat": 0.62,
-          "val": 1.0
+          "val": 1.06
         }
       ],
-      "description": "Llama action frame: head forward, walking pose.",
-      "post": ""
+      "description": "Llama grazing: neck bent down, muzzle at the ground, same coat as the idle frame.",
+      "post": "img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py"
     },
     {
       "key": "hus_alpaca_idle",
@@ -85,7 +87,7 @@
       "anchor": "ground",
       "max_px": 64,
       "origin": "generated",
-      "stem": "alpaca_act_8",
+      "stem": "alpaca_act_65",
       "ops": [
         {
           "op": "recolour",
@@ -93,8 +95,8 @@
           "val": 1.14
         }
       ],
-      "description": "Alpaca action frame: fluffy fleece, head turned.",
-      "post": ""
+      "description": "Alpaca grazing: neck bent down, muzzle at the ground, same fleece as the idle frame.",
+      "post": "img2img (denoise 0.5) from the picked idle render re-posed by husbandry_graze_init.py"
     },
     {
       "key": "hus_camel_idle",

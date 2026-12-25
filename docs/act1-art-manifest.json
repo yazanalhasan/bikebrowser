@@ -11289,19 +11289,19 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
       "size": [
-        52,
-        62
+        62,
+        35
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "f94bc26d6c4a9bb2b689d1498f26dca947addadc82b631f4c8e9f47a068f7945",
+      "source": "ComfyUI (local, img2img from our own idle render)",
+      "sha256": "03f9b390ef3e7423a0372f32e77939e87eee54229d30bd9b8a0183a59d40ef70",
       "qa": {
         "score": 4,
         "notes": "Husbandry camelids-camels 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
+        "source": "ComfyUI (local, img2img from our own idle render)",
         "model": "sd_xl_base_1.0.safetensors",
         "vae": "sdxl_vae.safetensors",
         "loras": [
@@ -11315,17 +11315,19 @@
           }
         ],
         "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single llama in exact side view with its head lowered to the ground grazing, woolly cream and brown patched coat, banana-shaped ears, thin legs, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "prompt": "one single llama in exact side view bending its neck steeply down eating, muzzle touching the ground, head far below the level of its back, woolly cream and brown patched coat, banana-shaped ears, thin legs, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
         "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, deer, giraffe, saddle, ",
-        "seed": 5,
+        "seed": 66,
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.0",
-        "raw_sha256": "800ec0ab408c858b2c6c49014b21683ac12ae5fd9ea0aa1e6d43b6e7cc72db13",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.62 val x1.06; img2img (denoise 0.55) from the picked idle render re-posed by husbandry_graze_init.py",
+        "raw_sha256": "f6213965342d81eea27d20dbc9501d45867ece3080ea4a4be61d4a75465ef9e4",
         "gpu_index": 1,
+        "init_image": "llama_graze_init.png (sha256 ff4a239232fb13adac8d7b7dce92e82123458e1e32ba85273ec9387d96229189)",
+        "denoise": 0.55,
         "date": "2026-12-25",
         "tool": "COMFYUI"
       }
@@ -11387,19 +11389,19 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): camelids and camels",
       "size": [
-        50,
-        64
+        64,
+        44
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, prompts only)",
-      "sha256": "fbfea936d98f23f1c7264f1d6c538ef923bf368cf2b85f0e8b1b933728953809",
+      "source": "ComfyUI (local, img2img from our own idle render)",
+      "sha256": "5549bffd97ea261af3ef7c1d971f77e099af591358ba2081c360e5917fb445c9",
       "qa": {
         "score": 4,
         "notes": "Husbandry camelids-camels 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation"
       },
       "provenance": {
-        "source": "ComfyUI (local, prompts only)",
+        "source": "ComfyUI (local, img2img from our own idle render)",
         "model": "sd_xl_base_1.0.safetensors",
         "vae": "sdxl_vae.safetensors",
         "loras": [
@@ -11413,17 +11415,19 @@
           }
         ],
         "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
-        "prompt": "one single alpaca in exact side view with its head lowered to the ground grazing, very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "prompt": "one single alpaca in exact side view bending its neck steeply down eating, muzzle touching the ground, head far below the level of its back, very fluffy thick fleece, fluffy topknot, short straight ears, white and fawn fleece, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
         "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, horse, sheep, llama, deer, giraffe, saddle, ",
-        "seed": 8,
+        "seed": 65,
         "steps": 30,
         "cfg": 7.0,
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.5 val x1.14",
-        "raw_sha256": "3c8fb2b85f19120d010a850e677e54fdc883a9e3019d96b36fecf38ec7539e79",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); recolour sat x0.5 val x1.14; img2img (denoise 0.5) from the picked idle render re-posed by husbandry_graze_init.py",
+        "raw_sha256": "af0e6bf88eb11b2680357887be0cd2ec132d1b67e930f53a7dffb1b877aedf4b",
         "gpu_index": 1,
+        "init_image": "alpaca_graze_init.png (sha256 2c9e966a0412dec79e6f215e3a5dec19fc0916a6498aa2b7c7f2465df68d3256)",
+        "denoise": 0.5,
         "date": "2026-12-25",
         "tool": "COMFYUI"
       }

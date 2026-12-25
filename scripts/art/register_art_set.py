@@ -207,6 +207,8 @@ def main():
                         'steps': g['steps'], 'cfg': g['cfg'], 'resolution': g['resolution'], 'workflow': cfg['workflow'],
                         'raw_sha256': sha(raw), 'raw_file': g['file'], 'gpu_index': g['gpu_index'], 'generation_seconds': g['seconds'],
                         'seeds_surveyed': cfg.get('seeds_surveyed', '')})
+            if g.get('init_image'):
+                row.update({'source': 'ComfyUI (local, img2img from our own idle render)', 'init_image': g['init_image'], 'denoise': g['denoise']})
         else:
             row.update({'source': cfg['authored_source'], 'seed': None, 'prompt': None, 'model': None, 'gpu_index': None})
         rows.append(row)
@@ -232,6 +234,7 @@ def main():
         if r['origin'] == 'generated':
             e['provenance'] = {k: r[k] for k in ('source', 'model', 'vae', 'loras', 'workflow', 'prompt', 'negative_prompt', 'seed', 'steps', 'cfg',
                                                  'sampler', 'scheduler', 'resolution', 'post', 'raw_sha256', 'gpu_index')}
+            e['provenance'].update({k: r[k] for k in ('init_image', 'denoise') if k in r})
             e['provenance'].update({'date': DATE, 'tool': 'COMFYUI'})
         else:
             e['provenance'] = {'tool': 'Pillow (%s)' % cfg['authored_source'], 'seed': 'deterministic', 'date': DATE, 'post': r['post']}
