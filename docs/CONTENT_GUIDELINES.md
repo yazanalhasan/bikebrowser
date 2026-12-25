@@ -7,8 +7,12 @@ Audience of all game text: a 9-year-old. These rules apply to every region pack 
 
 | Ruling | What it means here |
 |---|---|
-| #111 (owner 2026-12-24) | Barred: Zionist/Israeli state propaganda and anti-Palestinian / anti-Muslim advocacy. No culture brief is needed; the quality bar is respectful, accurate, no stereotypes. New art stays `reference` until the owner curates; provenance on every generated file; no new NPCs. |
+| #111 (owner 2026-12-24) | Barred: Zionist/Israeli state propaganda and anti-Palestinian / anti-Muslim advocacy. No culture brief is needed; the quality bar is respectful, accurate, no stereotypes. New art stays `reference` until the owner curates; provenance on every generated file; no new NPCs. <!-- content-lint:ok --> |
 | #226 (decision, open) | Named regional partner characters, or role signs only? **Not decided here.** Until the owner answers, regional voices ship as role signs and windows (the Altiplano slice rule). The roster in section 4 is therefore a *candidate list*: nothing in it is placed in the game until #226 is answered. |
+| #391 (owner 2026-12-25) | Place names and history for Palestine and the Levant. Game text does not use the state name "Israel" or "Israeli" as a place name or as the source of history. Name the site or town, or use a regional name: **Palestine** (preferred for places in Palestine itself), **the Levant** / **the southern Levant**, or **Bilad al-Sham** (Arabic for the Levant region; approved by the owner). Tell the history as Palestinians and Arab historians, archaeologists and institutions tell it; do not repeat Israeli state or settler narratives as fact. A source that uses a modern state name may still be cited as a reference (title, URL, quoted line). <!-- content-lint:ok --> |
+| #393 (owner 2026-12-25) | Palestinian (Arabic) place names everywhere in Palestine / Bilad al-Sham settings; Hebrew or colonial names stay only inside quoted source titles, citations and URLs. Each Arabic name needs an opened source (excavation reports, Palestinian heritage or archaeology institutions). If none was opened, write "Palestine" or "Bilad al-Sham" and mark the specific name `unverified`; never guess. Example: the site Hebrew sources call Tel Haror is Tell Abu Hureira in southern Palestine (northern Naqab); it is not the Syrian Tell Abu Hureyra on the Euphrates. <!-- content-lint:ok --> |
+| #394 (owner 2026-12-25) | Indigenous and local names for cities, places and things are taught in the game in every region: the local name first or alongside any imposed name, with meaning and pronunciation where known; also local names for plants, animals, foods and tools. Names need opened sources; language terms need a native-speaker check (CHECK-NATIVE). The glossary itself is built by separate cards, not by this file. |
+| #392 (owner 2026-12-25) | The game must not reinforce colonial or racist ideologies. See the reviewer checklist in section 8. |
 | #276 | Outside suggestions (the world spec, DeepSeek) are minimums, never limits. This file adds rules; it does not remove any planned or built work. |
 | #284 / #286 | Real science and realistic methods are fine. Invented worlds, creatures, organisms and gene modules are encouraged. A statement shown to the player as a real fact needs a source that was actually opened, or is marked unverified and kept out of game text. |
 
@@ -17,7 +21,7 @@ Audience of all game text: a 9-year-old. These rules apply to every region pack 
 1. A landmark (Machu Picchu terraces, Qhapaq Nan, Lake Titicaca, Hegra, a mosque, a tomb, a monastery) is shown as a **backdrop that serves the lesson**. We never claim to reproduce it, never let the child enter or disturb a sacred space, and never build a game mechanic on top of a place of worship.
 2. Every landmark carries a one-line `why` (what the child learns there) and a `fact` field that is either a sourced sentence or `null`. A landmark with neither a lesson nor a sourced fact is dropped (arc.md 8.3: no landmarks without an educational domain).
 3. Sacred places and jade (#227) wait for the owner's answer; until then they are not mechanics.
-4. No war, battles, colonial violence, politics or complex history in text for children. Heritage is shown through work and craft (rope bridges, terraces, weaving), as the Andes pack does.
+4. No war, battles, politics or complex history in text for children unless a lesson needs it. Heritage is shown mainly through work and craft (rope bridges, terraces, weaving), as the Andes pack does. Where a place's history requires colonial or settler violence, name it plainly and age-appropriately, never glorify it and never frame it as progress (#392 rule 3).
 
 ## 3. Real figures: the rules
 
@@ -93,3 +97,23 @@ The validator treats `beiranvand`, `bai_yongkang` and `bwana_heri` as reserved i
 ## 7. How this file is checked
 
 `node --test tests/content-guidelines.test.mjs` checks: this file exists and cites #111 and #226; the roster block parses and is non-empty; each entry has a boolean `real`; each `real: true` entry has non-empty `role` and `why`; ids are unique; the held ids are absent; and every `npcs` array found in the exported region data (`regions.js`, `altiplano.js`) obeys the same rules. Today those data files have no NPCs, so a positive sentinel (the roster must contain at least one real and one fictional entry) and fixture cases that must fail prove the checker is awake.
+
+## 8. Reviewer checklist: colonial and racist framing (#392, #391)
+
+A reviewer (QA playtester or lead) ticks every line on each content PR: docs, cards, region packs, NPC lines, quests, art and audio. The lint in section 9 catches the words; the checklist catches the framing.
+
+<!-- content-lint:off -->
+1. **Whose story?** Each place's history is told from the view of the people who live there, using their own historians, institutions and communities as sources. Cite what was actually opened.
+2. **No colonial vocabulary or hero framing.** No "discovered" for places or peoples that already had names and knowledge ("Europeans discovered ..."), no "civilizing", "primitive", "exotic", "savage", "backward", "tribe" used as a put-down, no colonizer-as-hero, no settler-state names or borders presented as natural.
+3. **Place names (#391).** No "Israel" or "Israeli" as a place name or as the source of history in game text. Use the site name, **Palestine**, **the Levant** / **the southern Levant**, or **Bilad al-Sham**. Quoted source titles, citations and URLs may keep the original wording; game text does not.
+4. **No stereotypes, no hierarchy.** No ethnic or racial stereotypes (the clever merchant, the lazy native, the mystic desert sage). No ranking of peoples or knowledge systems; Indigenous and local science is knowledge, credited as such.
+5. **Violence.** Colonial and settler violence, where the history needs it, is named plainly and age-appropriately, never glorified, never framed as progress or as the price of "development".
+6. **Imagination vs fact.** Legends and invented content read as legend or fiction; only sourced claims are stated as fact (#286).
+7. **Art and audio.** No caricature, no costume-as-identity shortcuts, no exoticised music cues; named speakers and consent for voice (#111).
+8. **Lint is green.** `node --test tests/content-guidelines.test.mjs` passes. Any `content-lint:ok` marker is limited to quoting a ruling or a source, and the reviewer has read it.
+9. **Local names first (#393, #394).** Places in Palestine / Bilad al-Sham carry their Palestinian (Arabic) names, each backed by an opened source or marked `unverified` with "Palestine" / "Bilad al-Sham" used instead. In every region, the local or Indigenous name of a city, place, plant, animal, food or tool is shown first or alongside any imposed name, with meaning and pronunciation where known; names have opened sources and language terms are CHECK-NATIVE until a native speaker confirms.
+<!-- content-lint:on -->
+
+## 9. The framing lint
+
+`tests/content-guidelines.test.mjs` also scans every Markdown file under `docs/` and every `src/renderer/game/data/*.js` file for: "Israel"/"Israeli", "Holy Land", "Judea and Samaria", "Promised Land"; colonial "discovered" forms (Europeans or explorers "discovered", "discovered America"); "primitive" applied to people or cultures; "exotic"; "civilizing"/"uncivilized"; "savage", "barbarian", "heathen"; "backward"/"undeveloped" applied to people; "the natives", and common Hebrew place names such as Tel + name (Tel Haror, Tel Aviv), Beersheba, Negev, Eilat, Ashkelon, Ashdod, Judea and Samaria. Approved regional names (Palestine, the Levant, Bilad al-Sham) are never flagged. Allowlist, all deliberate: text inside straight double quotes on a line that carries a source URL (fact-table quotes and source titles), the URL itself, blockquote lines starting with `>`, a block between `<!-- content-lint:off -->` and `<!-- content-lint:on -->`, and a line ending in `<!-- content-lint:ok -->`. "Allowed game text" lists are linted like any other text.
