@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desert car · Zagros art preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10242b;color:#fff0cf;font:600 16px system-ui}
+main{max-width:1160px;margin:auto;padding:20px 28px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:28px;margin:0}small{font-size:13px;color:#a6c5bf}img{image-rendering:pixelated;display:block}
+#scene{position:relative;border:3px solid #d19c58;border-radius:15px;overflow:hidden;margin:14px 0;background:#f7b56a}
+#road{width:100%;height:clamp(310px,54vh,510px);object-fit:cover;object-position:50% 77%}
+#car{width:min(36%,370px);position:absolute;bottom:4%;left:50%;transform:translateX(-50%);filter:drop-shadow(0 5px 0 #36233746)}
+#car.climb{transform:translateX(-50%) rotate(-15deg);bottom:19%}
+#meter{position:absolute;top:10px;left:12px;text-align:center;background:#142832ee;border-radius:12px;padding:5px 12px 9px}
+#meter img{width:125px;margin:auto}
+button,select{font:inherit;min-height:48px;color:inherit;background:#203c44;border:2px solid #47636a;border-radius:10px;cursor:pointer;padding:6px 14px}
+button:hover,select:hover{border-color:#ffd18e}button[aria-pressed=true]{background:#245551;border-color:#81eac3}
+button:focus-visible,select:focus-visible{outline:3px solid #ffce71;outline-offset:2px}
+#parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:9px 0 16px}
+button{display:flex;align-items:center;gap:10px;text-align:left}button img{width:44px}
+button:after{content:'+';margin-left:auto;color:#f1d4a8;font-size:21px}
+button[aria-pressed=true]:after{content:'✓';color:#81eac3}
+@media(max-width:700px){
+main{padding:15px}h1{font-size:23px}header{flex-wrap:wrap}small{font-size:12px}
+#road{height:320px;object-position:50% 70%}#car{width:61%;bottom:10%}#car.climb{bottom:24%}
+#meter{font-size:12px;padding:4px 8px;left:7px;top:7px}#meter img{width:85px}
+#parts{grid-template-columns:1fr 1fr;gap:6px}button,select{padding:6px;font-size:14px}button{gap:5px}button img{width:34px}
+.bar{flex-wrap:wrap}.bar label{display:grid;gap:5px;font-size:14px}footer{line-height:1.55}
+}
+</style>
+<main>
+<header><h1>Desert car</h1><small>ZAGROS &nbsp; / &nbsp; STANDALONE ART PREVIEW</small></header>
+<div id="scene"><img id="road" alt=""><img id="car" alt="Orange desert car"><div id="meter"><img id="gauge" alt=""><span id="reading"></span></div></div>
+<div class="bar"><span>Try the upgrades</span><small id="count" aria-live="polite"></small></div>
+<div id="parts"></div>
+<div class="bar">
+<label>Road <select id="terrain"><option value="salt_desert">Salt desert</option><option value="steep_road">Steep road</option><option value="gravel_road">Gravel road</option><option value="mountain_pass">Mountain pass</option></select></label>
+<label>Gauge preview <select id="temp"><option value="cold">Too cold</option><option value="optimal" selected>Just right</option><option value="hot">Too hot</option></select></label>
+</div>
+<footer><small>Pick any parts to see how they fit. The gauge shows sample readings only.</small></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const url=k=>'../../public/game/zagros/'+k+'.png'
+const keys=['cooling_system','sand_tires','water_tank','roof_rack']
+let mask=0
+function draw(){
+ const name={0:'desert_car',1:'desert_car_cooling_system',2:'desert_car_sand_tires',4:'desert_car_water_tank',8:'desert_car_roof_rack',15:'desert_car_full'}[mask]||'desert_car_'+String(mask).padStart(2,'0')
+ $('car').src=url(name)
+ $('car').classList.toggle('climb',$('terrain').value==='steep_road')
+ $('road').src=url($('terrain').value)
+ $('gauge').src=url('temperature_gauge_'+$('temp').value)
+ $('reading').textContent=$('temp').selectedOptions[0].textContent
+ const buttons=[...document.querySelectorAll('button')]
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(mask&(1<<i)))))
+ $('count').textContent=buttons.filter(b=>b.getAttribute('aria-pressed')==='true').length+' of 4 fitted'
+}
+keys.forEach((key,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img alt="" src="'+url('desert_'+key)+'">'+['Cooling fan','Sand tires','Water tank','Roof rack'][i]
+ b.onclick=()=>{mask^=1<<i;draw()}
+ $('parts').appendChild(b)
+})
+$('terrain').onchange=$('temp').onchange=draw
+draw()
+</script>
+</html>

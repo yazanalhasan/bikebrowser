@@ -11231,6 +11231,758 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "desert_car",
+      "target_repo_path": "public/game/zagros/desert_car.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "d3ed4d16a0a8a36bb8e04e4c1bc4248614c9925927b3aec879e9f79c82eb9a7b",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 0,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_cooling_system",
+      "target_repo_path": "public/game/zagros/desert_car_cooling_system.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "798ae035c704c7fdc134367beddb9611d2f47a00707709c3746ac71877c2f2ca",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 1,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_sand_tires",
+      "target_repo_path": "public/game/zagros/desert_car_sand_tires.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "2ba6f824080dffd8992def1d54e0b592316f7eeda28c1cadbbb8c41b1fe1e6ca",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 2,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_03",
+      "target_repo_path": "public/game/zagros/desert_car_03.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "6a16d4fc24f28114654870c1e6e1fb5b03e7d50fac88e5f38d3499b48547524d",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 3,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_water_tank",
+      "target_repo_path": "public/game/zagros/desert_car_water_tank.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "5ee2ed7f4088c11b2c0a92f6e797b92e108eda78cc671f491c3ca292da0f77a0",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 4,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_05",
+      "target_repo_path": "public/game/zagros/desert_car_05.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "00b786963a463a46d8ed4a4a6faaad5eca1f8481775e3d8d56a74ed8f93d7ff9",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 5,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_06",
+      "target_repo_path": "public/game/zagros/desert_car_06.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "a493fbab1de0b48f95ceed2e35f44b5a5b59e70536cbe4f4af659476a3b33af3",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 6,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_07",
+      "target_repo_path": "public/game/zagros/desert_car_07.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "90595562810af20ef709f8bca6449f5e3fd34a838da7b48e4bc6da1f2be2b23e",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 7,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_roof_rack",
+      "target_repo_path": "public/game/zagros/desert_car_roof_rack.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "16f168ea1fe9ea11dbbf91756f37fe09d7d10f2883ea27e8c790390d8403a761",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 8,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_09",
+      "target_repo_path": "public/game/zagros/desert_car_09.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "3ff3d569e9676a815f37c89174af352b3751465f2bf5032faf380e9b4e94489a",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 9,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_10",
+      "target_repo_path": "public/game/zagros/desert_car_10.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "f386d5974d26b6d753ac8229d89f1f20335be136fdd3420d9b8f5906ba6337ac",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 10,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_11",
+      "target_repo_path": "public/game/zagros/desert_car_11.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "c9c50d972547e0c0f5df58cceb20d14f880f1b0acacdfe65061fcd030516ea30",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 11,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_12",
+      "target_repo_path": "public/game/zagros/desert_car_12.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "54e40bbd04460f729a55267692e7e2c66051eed1306cb346e11a43636f6664bd",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 12,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_13",
+      "target_repo_path": "public/game/zagros/desert_car_13.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "27873dc28c3f12f627488fe8efe6e5ba32052875963c5b4b3477029350ca844b",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 13,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_14",
+      "target_repo_path": "public/game/zagros/desert_car_14.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "a87fc7044a52736d6bea2fd21fe5bef09b639bc1f4a3d88775257876f38f505d",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 14,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "desert_car_full",
+      "target_repo_path": "public/game/zagros/desert_car_full.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "kind": "world_prop",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "ground",
+      "size": [
+        160,
+        112
+      ],
+      "sha256": "4b5702d1a660372d3d16d78ff846f3dda380298d59bdf9a7b1510a93bdb63342",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/export.py",
+        "mask": 15,
+        "model": "scripts/art/zagros/car.py",
+        "finish": "scripts/art/zagros/finish.lua"
+      }
+    },
+    {
+      "slot": "salt_desert",
+      "target_repo_path": "public/game/zagros/salt_desert.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "scene_ground",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2ed09680d7fd89453d1c14b865917628e8fc15f1468797929bc7fae19c368a25",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/roads.py",
+        "seed": 4770
+      }
+    },
+    {
+      "slot": "steep_road",
+      "target_repo_path": "public/game/zagros/steep_road.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "scene_ground",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d4c8d6b30d80114e75fe81f75fbe04db209b7f9d2a414f287aba9707d7494aab",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/roads.py",
+        "seed": 4771
+      }
+    },
+    {
+      "slot": "gravel_road",
+      "target_repo_path": "public/game/zagros/gravel_road.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "scene_ground",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8f8b2edd19575e1e876a8fb69512080511bc07a4efacf7d85fb312ce027b7b44",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/roads.py",
+        "seed": 4772
+      }
+    },
+    {
+      "slot": "mountain_pass",
+      "target_repo_path": "public/game/zagros/mountain_pass.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "scene_ground",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2307952cee1682ee251033a013cef96df32c2b0a2fd572163c5e0555774046a4",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/roads.py",
+        "seed": 4773
+      }
+    },
+    {
+      "slot": "desert_cooling_system",
+      "target_repo_path": "public/game/zagros/desert_cooling_system.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "7dd2bad1258243a987615ae238a079c5f688625acbd25fd68c114c0450b2d063",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "desert_sand_tires",
+      "target_repo_path": "public/game/zagros/desert_sand_tires.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "b9c0fc5617cbd39d588c01bb0efb5fee09d26e5d1b9d36868333f2faaa2e46d3",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "desert_water_tank",
+      "target_repo_path": "public/game/zagros/desert_water_tank.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "fc1325298d7abcec9abd9b2cd279b1720e80d1bf75b38cdc762184048baf8e8f",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "desert_roof_rack",
+      "target_repo_path": "public/game/zagros/desert_roof_rack.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "5687ff323d30ffaf8627a648b9c4b3c136c0f320ca0e0b3796c60dfbc8c7e26e",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "temperature_gauge",
+      "target_repo_path": "public/game/zagros/temperature_gauge.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        128,
+        80
+      ],
+      "sha256": "91fbcb10652c25143f26dc43ed7364dd606562995f815fb12d265d2967e465dc",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "temperature_gauge_cold",
+      "target_repo_path": "public/game/zagros/temperature_gauge_cold.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        128,
+        80
+      ],
+      "sha256": "bc7de9d5228f48d9e4a8ecdf1323e96ca09a2a79c9814689722e1aee644560bb",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "temperature_gauge_optimal",
+      "target_repo_path": "public/game/zagros/temperature_gauge_optimal.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        128,
+        80
+      ],
+      "sha256": "9830d8e8d6fb7db6f9636d57f306b5030b14c662eb5b77ed917519c594d09894",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
+    },
+    {
+      "slot": "temperature_gauge_hot",
+      "target_repo_path": "public/game/zagros/temperature_gauge_hot.png",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Original pixel geometry with Pillow",
+      "kind": "ui_icon",
+      "scenes": "Zagros car build and road trials",
+      "qa": {
+        "score": 4,
+        "notes": "Author review of standalone art at three viewports. Independent review and scene integration pending."
+      },
+      "anchor_hint": "icon",
+      "size": [
+        128,
+        80
+      ],
+      "sha256": "21fcaaf57824cf03420cc63d71d96cca3e03ec4fb6a5d2d6b5f63e73513c29be",
+      "provenance": {
+        "tool": "Original pixel geometry with Pillow",
+        "date": "2026-12-25",
+        "author": "chatgpt-art-director",
+        "script": "scripts/art/zagros/instruments.py"
+      }
     }
   ]
 }
