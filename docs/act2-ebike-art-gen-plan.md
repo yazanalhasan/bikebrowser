@@ -11,3 +11,14 @@ GPU1 only; never GPU0. Keep every output in a stage folder outside the repo unti
 5. Accept a candidate only if it beats the authored part AND still matches the part installed on
    `ebike_complete_side` (same shape and colours). Otherwise keep the authored sprite.
 6. Stop ComfyUI by PID, release `bikebrowser-gpu`.
+
+## Result of the 2026-12-25 run (GPU1)
+
+About 76 img2img candidates in three batches (denoise 0.45 / 0.6 on a grey then green ground,
+0.65 from a bicubic init). ChatGPT art review verdict: keep the authored sprite for all five parts
+(the model turned the battery into a cell, added noise, or drifted from the installed part).
+Nothing generated was shipped.
+
+Shipped instead (no model): the standalone props are now doubled with Scale2x and keep a 1 px
+outline like Act 1, instead of nearest-doubling with a 2 px outline
+(`scripts/art/author_ebike_v6.py`). Size and design are unchanged; the hero sprite is untouched.
