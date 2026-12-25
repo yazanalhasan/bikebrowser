@@ -47,6 +47,13 @@ export const ANDES_QUESTS = Object.freeze([
   Object.freeze({ id: 'andes_repair', journal: 'Andes: I tested wool cord and tied the cracked cargo rack with it.' }),
 ]);
 
+/** Jamilla's job: the husbandry arm a region needs to be complete (#303, #304). */
+export const ANDES_HUSBANDRY_QUEST = Object.freeze({
+  id: 'husbandry_andes_llama',
+  speciesId: 'llama',
+  journal: 'Andes: I helped Jamilla work out why a llama carries less on a high path.',
+});
+
 /**
  * Cuzco (Southern) Quechua numbers, as listed at
  * https://www.omniglot.com/language/numbers/quechua.htm (read 2026-12-25).
@@ -101,4 +108,10 @@ export const NEXT_REGION_MARKER = Object.freeze({
   hint: 'Needs a finished motorcycle.',
 });
 
-export const ANDES_DONE_LINE = 'Andes: all three jobs are done. The road to Anatolia is on the map. It needs a finished motorcycle.';
+export const ANDES_DONE_LINE = 'Andes: the region is finished. The road to Anatolia is on the map. It needs a finished motorcycle.';
+
+/** The full path: every engineering job and Jamilla's job. A badge only, nothing is gated on it (#390). */
+export const ANDES_MASTERED_LINE = 'Andes: every job is done, Zuzu\'s and Jamilla\'s. Andes mastered!';
+
+/** Said on the map while Jamilla's job is still open. */
+export const NEXT_REGION_HERD_HINT = "Needs Jamilla's herd job and a finished motorcycle.";

@@ -74,6 +74,10 @@ export function isRegionUnlocked(state, id) {
   if (key === HOME_REGION) return true;
   if (!REGION_ORDER.includes(key)) return false;
   if (progressOf(state).unlocked.includes(key)) return true;
+  // Three jobs show the next region; opening it also needs the one before to
+  // have a job from each arm (#390, #304).
+  const at = REGION_ORDER.indexOf(key);
+  if (at > 0 && !canCompleteRegion(state, REGION_ORDER[at - 1])) return false;
   return isRegionExposed(state, key) && vehicleGateMet(state, key);
 }
 
@@ -87,7 +91,9 @@ export function getRegionStatus(state, id) {
   if (!isRegionExposed(state, key)) return { id: key, status: 'locked', hint: null };
   const hint = key === REGION_ORDER[0]
     ? WORLD_LOCATIONS[ANDES_LOCATION].lockHint
-    : `Build your ${REGION_SPINE[key].vehicle.type} to travel there.`;
+    : canCompleteRegion(state, REGION_ORDER[REGION_ORDER.indexOf(key) - 1])
+      ? `Build your ${REGION_SPINE[key].vehicle.type} to travel there.`
+      : `Finish a job for Zuzu and one for Jamilla, then build your ${REGION_SPINE[key].vehicle.type}.`;
   return { id: key, status: 'locked_visible', hint };
 }
 

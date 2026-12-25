@@ -9,15 +9,18 @@
  */
 
 import { getRegion } from '../data/regions.js';
-import { getRegionRecord, visitLandmark, REGION_QUESTS_TO_ADVANCE } from './regionSystem.js';
+import { getRegionRecord, visitLandmark, canCompleteRegion, REGION_QUESTS_TO_ADVANCE } from './regionSystem.js';
 import { GUIDE_BY_ROLE } from '../data/andesNpcs.js';
 import { getPhrase } from './languageSystem.js';
 import {
   getAndesState, withAndes, answerAltitude, altitudeAnswered, isAndesQuestDone,
   countingTarget, countingSigns, answerCounting,
-  testRope, tieRack, ropeStrength, ropeNeed, ropeVariablesTested,
+  testRope, tieRack, ropeStrength, ropeNeed, ropeVariablesTested, recordHusbandry, syncAndesQuests,
 } from './andesQuests.js';
-import { ALTITUDE_QUESTIONS, RANGE_CARD, QUECHUA_NUMBERS, COUNTING_ROUNDS, REPAIR } from '../data/andes.js';
+import {
+  ALTITUDE_QUESTIONS, RANGE_CARD, QUECHUA_NUMBERS, COUNTING_ROUNDS, REPAIR, ANDES_HUSBANDRY_QUEST,
+} from '../data/andes.js';
+import { getHusbandrySpecies } from '../data/husbandryProgress.js';
 import { rideAltiplano } from './altiplanoRoute.js';
 import { verifiedRoute } from './altiplanoQuest.js';
 import { STORY_BEATS } from '../data/andesNpcs.js';
@@ -37,7 +40,7 @@ export function zoneLabel(id) {
 /** The final-challenge zone opens once the region's quests are done. */
 export function isZoneOpen(state, id) {
   if (landmark(id)?.role !== 'final_challenge') return true;
-  return getRegionRecord(state, 'andes').quests.length >= REGION_QUESTS_TO_ADVANCE;
+  return canCompleteRegion(state, 'andes');
 }
 
 const layLabel = (id) => REPAIR.lays.find((l) => l.id === id)?.label || id;
@@ -78,7 +81,10 @@ function repairDialog(state, rope = { strands: 2, lay: 'side' }, note = '') {
 function zoneDialog(state, mark) {
   if (!isZoneOpen(state, mark.id)) {
     const done = getRegionRecord(state, 'andes').quests.length;
-    return andesDialog(mark.name, `The path up is for later. Finish the three jobs of the guides first: ${done} of ${REGION_QUESTS_TO_ADVANCE} done.`, null, CLOSE);
+    const need = done >= REGION_QUESTS_TO_ADVANCE
+      ? "Jamilla's herd job is still waiting."
+      : `Finish three jobs first, and one must be Jamilla's herd job: ${done} of ${REGION_QUESTS_TO_ADVANCE} done.`;
+    return andesDialog(mark.name, `The path up is for later. ${need}`, null, CLOSE);
   }
   // The visit is written by the action behind the button, so opening stays a read.
   const seen = getRegionRecord(state, 'andes').landmarks.includes(mark.id);
@@ -155,6 +161,19 @@ function guideDialog(state, guide) {
   return andesDialog(guide.name, text, choices);
 }
 
+/** The post where Jamilla waits with the herd bench (husbandry job, #303). */
+function herdDialog(state) {
+  const speaker = 'Jamilla';
+  if (isAndesQuestDone(state, ANDES_HUSBANDRY_QUEST.id)) {
+    const { concept } = getHusbandrySpecies(ANDES_HUSBANDRY_QUEST.speciesId);
+    return andesDialog(speaker, `${concept}${beatText(ANDES_HUSBANDRY_QUEST.id)}`, null, CLOSE);
+  }
+  return andesDialog(speaker, 'The herders are taking the llamas and alpacas up to high grass, and a llama will carry the packs. Help me find out what the climb does to its load. Guess first, then test it at the herd bench.', [
+    { label: 'Open the herd bench', action: { t: 'andes_bench' } },
+    { label: 'Later', action: CLOSE },
+  ]);
+}
+
 /** The legend, shown once on the first visit to the region. Null afterwards. */
 export function arrivalDialog(state) {
   if (getAndesState(state).legendSeen) return null;
@@ -166,13 +185,21 @@ export function arrivalDialog(state) {
 }
 
 export function openAndesStation(state, id) {
+  if (id === 'herd') return herdDialog(state);
   if (GUIDE_BY_ROLE[id]) return guideDialog(state, GUIDE_BY_ROLE[id]);
   const mark = landmark(id);
   if (mark) return zoneDialog(state, mark);
   return null;
 }
 
-export function applyAndesAction(state, action) {
+export function applyAndesAction(state, action, now) {
+  if (action.t === 'andes_bench') {
+    return { state, dialog: null, effects: [{ type: 'husbandryBench', speciesId: ANDES_HUSBANDRY_QUEST.speciesId }] };
+  }
+  if (action.t === 'andes_herd_done') {
+    const next = syncAndesQuests(recordHusbandry(state, action, now));
+    return { state: next, dialog: herdDialog(next), effects: [{ type: 'sfx', key: 'ui_success' }] };
+  }
   if (action.t === 'andes_say') {
     const guide = GUIDE_BY_ROLE[action.role];
     if (!guide) return null;

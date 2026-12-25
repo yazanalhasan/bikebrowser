@@ -325,6 +325,14 @@
         "maxPx": 34,
         "label": "Silver ore"
       },
+      "herd": {
+        "x": 310,
+        "y": 810,
+        "art": "altiplano_guide_post",
+        "maxPx": 72,
+        "label": "Jamilla's herd post",
+        "radius": 56
+      },
       "quinoa": {
         "x": 180,
         "y": 360,

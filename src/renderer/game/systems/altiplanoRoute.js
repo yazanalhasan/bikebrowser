@@ -28,6 +28,7 @@ import { specSheet, resolveDesign, normalizeDesign, DEFAULT_DESIGN } from './ebi
 import {
   ROUTE, ASSISTS, DEFAULT_PLAN, ROUTE_LIMITS, SLEEVE, RECORDS, PREDICTION_BANDS,
 } from '../data/altiplano.js';
+import { curveFraction } from '../data/husbandryProgress.js';
 
 const G = 9.81;
 const CRR = 0.012;
@@ -35,7 +36,6 @@ const CDA = 0.55;
 const DRIVE_EFF = 0.95;
 const RIDER_KG = 70;
 const RIDER_W_SEA = 90;          // sustained pedalling power of a kid at sea level
-const RIDER_LOSS_PER_KM = 0.07;  // fraction lost per 1000 m above 1500 m
 const SPEED_CAP = 25 / 3.6;      // assist cut-off, m/s
 const IDLE_W = 8;                // controller and display
 
@@ -47,8 +47,8 @@ export function airDensity(altitudeM) {
 
 /** Sustained rider output (W) at an altitude. */
 export function riderPower(altitudeM) {
-  const above = Math.max(0, altitudeM - 1500) / 1000;
-  return RIDER_W_SEA * Math.max(0.4, 1 - RIDER_LOSS_PER_KM * above);
+  // The same curve the llama bench reads (data/husbandryProgress.js, #303).
+  return RIDER_W_SEA * curveFraction('andes_altitude_load', altitudeM);
 }
 
 /** Linear interpolation on a sorted [x, y] list, clamped at both ends. */
