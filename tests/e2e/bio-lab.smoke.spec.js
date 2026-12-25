@@ -171,6 +171,29 @@ test('keyboard only, then back to the garage and in again', async ({ page }) => 
   await active(page, 'BioLabScene');
 });
 
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`banner ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`a banner waits until the child leaves the lab (${name})`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await openLab(page);
+      await presser(page, touch)(await at(page, 'station_0'));
+      await page.evaluate(() => window.__phaserGame.registry.set('mcpAlert', {
+        id: 'e2e_banner', message: 'Continue your adventure.', severity: 'info',
+      }));
+      await page.waitForTimeout(800);
+      // Counted once: a retrying check would pass when the banner expired.
+      expect(await page.locator('.game-toast').count()).toBe(0);
+      // Longer than a banner lives: it is held, not thrown away.
+      await page.waitForTimeout(6500);
+      await page.evaluate(() => window.__phaserGame.scene.getScene('BioLabScene').leaveScene());
+      await active(page, 'ZuzuGarageScene');
+      await expect(page.locator('.game-toast')).toContainText('Continue your adventure.');
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);

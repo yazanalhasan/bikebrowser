@@ -77,7 +77,12 @@ export default class BioLabScene extends LocalSceneBase {
 
   createWorld() {
     this.registry.set('sceneOwnsHud', true);
-    this.events.once('shutdown', () => this.registry.set('sceneOwnsHud', false));
+    // No banner may cover a question, a slider or the experiment.
+    this.registry.set('holdToasts', true);
+    this.events.once('shutdown', () => {
+      this.registry.set('sceneOwnsHud', false);
+      this.registry.set('holdToasts', false);
+    });
 
     // Each visit starts at the menu; only a rotation keeps the bench.
     if (!this._keepView) {
