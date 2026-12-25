@@ -9,10 +9,12 @@
 
 import {
   ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS, REPAIR,
-  NEXT_REGION_MARKER, ANDES_DONE_LINE,
+  NEXT_REGION_MARKER, ANDES_DONE_LINE, ANDES_HUSBANDRY_QUEST, ANDES_MASTERED_LINE, NEXT_REGION_HERD_HINT,
 } from '../data/andes.js';
-import { completeRegion, completeRegionQuest, getRegionStatus, isRegionExposed } from './regionSystem.js';
+import { completeRegion, completeRegionQuest, getRegionRecord, getRegionStatus } from './regionSystem.js';
 import { verifiedRoute } from './altiplanoQuest.js';
+import { getHusbandrySpecies } from '../data/husbandryProgress.js';
+import { conceptIdFor } from './husbandry/selectionSim.js';
 
 export function getAndesState(state) {
   const s = state?.andes;
@@ -99,7 +101,29 @@ export function tieRack(state, strands, lay) {
   return { ok: true, holds: true, state: withAndes(state, { repair: { ...cur, done: true } }) };
 }
 
+/** The husbandry save slice (#301). Missing on old saves, so it reads as empty. */
+export function getHusbandryState(state) {
+  const h = state?.husbandry;
+  return { done: h?.done || {}, predicted: h?.predicted || {}, designLife: h?.designLife || {} };
+}
+
+/** Keep the bench result. Only the right concept counts, and the first finish is the one remembered. */
+export function recordHusbandry(state, { speciesId, conceptId, predictedCorrect } = {}, now = Date.now()) {
+  const record = getHusbandrySpecies(speciesId);
+  const h = getHusbandryState(state);
+  if (!record || conceptId !== conceptIdFor(record) || h.done[speciesId]) return state;
+  return {
+    ...state,
+    husbandry: {
+      ...h,
+      done: { ...h.done, [speciesId]: { conceptId, at: now } },
+      predicted: { ...h.predicted, [speciesId]: predictedCorrect === true },
+    },
+  };
+}
+
 const DONE = {
+  [ANDES_HUSBANDRY_QUEST.id]: (state) => Boolean(getHusbandryState(state).done[ANDES_HUSBANDRY_QUEST.speciesId]),
   andes_repair: (state) => {
     const tested = ropeVariablesTested(state);
     return getAndesState(state).repair.done && tested.strands && tested.lay;
@@ -116,25 +140,32 @@ export function isAndesQuestDone(state, id) {
 /** Record newly finished quests (and the region, if its rule is met). Safe to call any time. */
 export function syncAndesQuests(state) {
   let next = state;
-  for (const quest of ANDES_QUESTS) {
+  const jobs = [
+    ...ANDES_QUESTS.map((q) => ({ ...q, arm: 'engineering' })),
+    { ...ANDES_HUSBANDRY_QUEST, arm: 'husbandry' },
+  ];
+  for (const quest of jobs) {
     if (!isAndesQuestDone(next, quest.id)) continue;
-    const recorded = completeRegionQuest(next, 'andes', quest.id, 'engineering');
+    const recorded = completeRegionQuest(next, 'andes', quest.id, quest.arm);
     if (recorded === next) continue;
     next = { ...recorded, journal: [...(recorded.journal || []), quest.journal] };
   }
-  if (next !== state && isRegionExposed(next, NEXT_REGION_MARKER.region) && !next.journal.includes(ANDES_DONE_LINE)) {
-    next = { ...next, journal: [...next.journal, ANDES_DONE_LINE] };
-  }
-  // Marks the region complete only when its own rule is met: that needs a
-  // husbandry job too (#390, #304), so engineering alone never completes it.
-  return completeRegion(next, 'andes');
+  // Complete only with three jobs and at least one of each arm (#390, #304).
+  next = completeRegion(next, 'andes');
+  const note = (line) => {
+    if (!(next.journal || []).includes(line)) next = { ...next, journal: [...(next.journal || []), line] };
+  };
+  if (getRegionRecord(next, 'andes').completed) note(ANDES_DONE_LINE);
+  if (jobs.every((q) => getRegionRecord(next, 'andes').quests.some((r) => r.id === q.id))) note(ANDES_MASTERED_LINE);
+  return next;
 }
 
 /**
- * The next region as the map shows it, or null before the three jobs are
- * done. There is no scene for it yet, so it is always shown locked.
+ * The next region as the map shows it, or null before three jobs are done.
+ * There is no scene for it yet, so it is always shown locked.
  */
 export function nextRegionMarker(state) {
   if (getRegionStatus(state, NEXT_REGION_MARKER.region).status === 'locked') return null;
-  return NEXT_REGION_MARKER;
+  if (getRegionRecord(state, 'andes').completed) return NEXT_REGION_MARKER;
+  return { ...NEXT_REGION_MARKER, hint: NEXT_REGION_HERD_HINT };
 }

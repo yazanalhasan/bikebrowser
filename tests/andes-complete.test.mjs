@@ -31,13 +31,14 @@ test('two jobs open nothing new', () => {
   assert.match(openStation(s, 'machu_picchu').text, /1 of 3/);
 });
 
-test('three jobs: Anatolia is visible and locked, Machu Picchu opens, it survives a save', () => {
+test('three engineering jobs: Anatolia is visible and locked, Machu Picchu waits for Jamilla', () => {
   const s = JSON.parse(JSON.stringify(allThree()));
   assert.equal(getRegionRecord(s, 'andes').quests.length, 3);
   assert.equal(nextRegionMarker(s).name, 'Anatolia');
   assert.equal(isRegionUnlocked(s, 'turkish'), false);
-  assert.ok(openStation(s, 'machu_picchu').choices);
-  assert.equal(s.journal.filter((l) => l === ANDES_DONE_LINE).length, 1);
+  assert.equal(openStation(s, 'machu_picchu').choices, null);
+  assert.equal(s.journal.includes(ANDES_DONE_LINE), false);
+  assert.match(nextRegionMarker(s).hint, /Jamilla/);
   assert.equal(syncAndesQuests(s), s);
 });
 

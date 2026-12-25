@@ -62,6 +62,7 @@ import { LANGUAGE_CARDS } from './systems/languageLayer.js';
 import { approvedTextureKeys } from '../../game/assets/preloadGameAssets.js';
 import { ECOLOGY_ASSET_PATHS } from './systems/ecology/ecologyAssetManifest.js';
 import { transitionTo } from './systems/sceneTransition.js';
+import TradeoffBench from './components/TradeoffBench.jsx';
 
 const GAMEPLAY_REPORTS_KEY = 'bikebrowser_gameplay_reports';
 const GAMEPLAY_REPORTS_ENABLED = gameplayReportsEnabled(import.meta.env);
@@ -357,6 +358,7 @@ export default function GameContainer() {
   // it: the quiz used to land on top of the takeaway and hide both
   // its "Got it" and the Leave control.
   const [sceneModalOpen, setSceneModalOpen] = useState(false);
+  const [husbandryBench, setHusbandryBench] = useState(null);
   // True while Zuzu is standing at something he can use. The quest column
   // fades out of the way: in the garage it covered the workbench's own
   // caption and prompt, and the doors to both labs. Same rule the game
@@ -823,9 +825,11 @@ export default function GameContainer() {
     // And seed the keys the HUD watches, so the two never disagree
     // about which event is coming.
     for (const key of ['physicsQuestion', 'physicsHUD', 'mcpAlert',
-      'dialogEvent', 'sceneModalOpen']) {
+      'dialogEvent', 'sceneModalOpen', 'husbandryBench']) {
       if (!game.registry.has(key)) game.registry.set(key, null);
     }
+
+    bridgeRegistry('husbandryBench', (_parent, value) => setHusbandryBench(value || null));
 
     bridgeRegistry('mcpAlert', (_parent, value) => {
       if (!value) {
@@ -2392,6 +2396,23 @@ export default function GameContainer() {
           style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
           title="Physics HUD"
         >📊</button>
+      )}
+
+      {/* Jamilla's husbandry bench (#303): the scene is paused underneath. */}
+      {husbandryBench && (
+        <div
+          className="absolute inset-0 z-50 bg-slate-900/70 overflow-y-auto p-2 pointer-events-auto"
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+        >
+          <TradeoffBench
+            speciesId={husbandryBench.speciesId}
+            onComplete={(payload) => gameRef.current?.scene?.getScene(husbandryBench.sceneKey)?.finishHusbandry(payload)}
+            onClose={() => gameRef.current?.scene?.getScene(husbandryBench.sceneKey)?.closeHusbandryBench()}
+          />
+        </div>
       )}
 
       {/* ---- Physics Question Popup ----

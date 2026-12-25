@@ -59,4 +59,8 @@ export const STORY_BEATS = Object.freeze({
     zuzu: 'One strand was weak. Many strands twisted together hold the whole crate.',
     jamilla: 'People here spin wool into cord. The animals give the fibre, and we say thank you.',
   }),
+  husbandry_andes_llama: Object.freeze({
+    zuzu: 'My legs lose push up high, just like on your chart. That is why the motor works harder there.',
+    jamilla: 'So we pack lighter for the high path, and let the llamas take their time.',
+  }),
 });

@@ -434,7 +434,7 @@ function reduceAction(state, action, now) {
       return { state: res.state, dialog: dlg('Zuzu', 'Taken. A small handful, so there is plenty for the next person.', null, CLOSE), effects: [{ type: 'sfx', key: 'item_pickup' }] };
     }
     default:
-      return applyAndesAction(state, a) || { state, dialog: null, effects: [] };
+      return applyAndesAction(state, a, now) || { state, dialog: null, effects: [] };
   }
 }
 

@@ -32,7 +32,7 @@ test('greeting, thanks and help point at region phrases', () => {
   }
 });
 
-test('Zuzu and Jamilla each have a beat for each of the three quests', () => {
-  assert.deepEqual(Object.keys(STORY_BEATS), ['andes_altitude', 'andes_counting', 'andes_repair']);
+test('Zuzu and Jamilla each have a beat for each of the four quests', () => {
+  assert.deepEqual(Object.keys(STORY_BEATS), ['andes_altitude', 'andes_counting', 'andes_repair', 'husbandry_andes_llama']);
   for (const beat of Object.values(STORY_BEATS)) assert.ok(beat.zuzu && beat.jamilla);
 });

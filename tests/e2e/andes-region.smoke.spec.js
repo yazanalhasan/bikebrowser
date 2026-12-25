@@ -1,7 +1,7 @@
 /**
  * Mexico & Andes (#257 to #263, #509) in a real browser, real input only: the
- * first-visit legend, the three landmark zones, the three guides' quests, the
- * upgrade tab on the garage bench, and Anatolia shown locked on the map.
+ * first-visit legend, the three landmark zones, the three guides' quests,
+ * Jamilla's herd job (#303, #304), the upgrade tab on the garage bench, and Anatolia shown locked on the map.
  * Three viewports, each with 0 console, page and HTTP errors.
  * Run with VITE_E2E_HANDLE=true. Screenshots go to BB_SHOT_DIR.
  */
@@ -112,12 +112,59 @@ async function zonesAndQuests(page, tag, how) {
   await expectDialog(page, /All three answered/);
   await closeDialog(page, how);
 
-  // Machu Picchu opens.
+  // Zuzu's three jobs alone do not open Machu Picchu.
   await walkPath(page, [[200, 760], [440, 760], [440, 865], [540, 865]]);
+  await interact(page, 540, 865);
+  await expectDialog(page, /herd job is still waiting/);
+  await closeDialog(page, how);
+
+  await herdJob(page, tag, how);
+
+  // Machu Picchu opens.
+  await walkPath(page, [[440, 790], [440, 865], [540, 865]]);
   await interact(page, 540, 865);
   await expectDialog(page, /Machu Pikchu/);
   await shot(page, `${tag}-10-machu-picchu`);
   await choose(page, /Write it in my journal/, how);
+  await closeDialog(page, how);
+}
+
+/** Press a bench control with the real mouse or a real tap. */
+async function press(page, id, how) {
+  const el = page.getByTestId(id);
+  if (how === 'touch') await el.tap(); else await el.click();
+  await page.waitForTimeout(250);
+}
+
+async function herdJob(page, tag, how) {
+  await walkPath(page, [[440, 790], [310, 790]]);
+  await interact(page, 310, 790);
+  await expectDialog(page, /herd bench/);
+  await shot(page, `${tag}-14-herd-post`);
+  await choose(page, /Open the herd bench/, how);
+  const bench = page.getByTestId('tradeoff-bench');
+  await expect(bench).toBeVisible();
+  await shot(page, `${tag}-15-bench-guess`);
+  await press(page, 'guess-drops', how);
+  // The arrow keys reach the slider (the paused scene has let go of them).
+  const slider = page.getByTestId('bench-slider');
+  await slider.focus();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveValue('8');
+  await shot(page, `${tag}-16-bench-slider`);
+  await press(page, 'run-test', how);
+  const bar = async (id) => Number(await page.getByTestId(id).getAttribute('data-value'));
+  expect(await bar('bar-a')).toBeLessThan(100);
+  expect(await bar('bar-b')).toBe(await bar('bar-a'));
+  await shot(page, `${tag}-17-bench-bars`);
+  await press(page, 'to-name', how);
+  const right = page.locator('[data-testid^="name-"][data-concept="right"]');
+  if (how === 'touch') await right.tap(); else await right.click();
+  await shot(page, `${tag}-18-bench-named`);
+  await press(page, 'finish', how);
+  await expect(bench).toBeHidden();
+  await expectDialog(page, /less push up high/);
+  await shot(page, `${tag}-19-herd-done`);
   await closeDialog(page, how);
 }
 
@@ -129,7 +176,7 @@ for (const vp of [
   test.describe(`Andes region @ ${vp.tag} ${vp.width}x${vp.height}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });
 
-    test('legend, zones, three jobs, upgrades, Anatolia locked', async ({ page }) => {
+    test('legend, zones, three jobs and the herd job, upgrades, Anatolia locked', async ({ page }) => {
       test.setTimeout(420_000);
       const problems = watchErrors(page);
       const how = vp.touch ? 'touch' : 'mouse';
@@ -141,9 +188,10 @@ for (const vp of [
       await zonesAndQuests(page, vp.tag, how);
 
       const s = await saved(page);
-      expect(s.regionProgress.regions.andes.quests.map((q) => q.id).sort()).toEqual(['andes_altitude', 'andes_counting', 'andes_repair']);
+      expect(s.regionProgress.regions.andes.quests.map((q) => q.id).sort()).toEqual(['andes_altitude', 'andes_counting', 'andes_repair', 'husbandry_andes_llama']);
+      expect(s.husbandry.done.llama).toBeTruthy();
       expect(s.regionProgress.regions.andes.landmarks.sort()).toEqual(['lake_titicaca', 'machu_picchu']);
-      expect(s.regionProgress.regions.andes.completed).toBeFalsy();
+      expect(s.regionProgress.regions.andes.completed).toBe(true);
 
       // The map: Anatolia is there and locked.
       await page.evaluate(() => { window.__phaserGame.scene.stop('AltiplanoScene'); window.__phaserGame.scene.start('WorldMapScene'); });
@@ -160,7 +208,8 @@ for (const vp of [
       // The save survives a reload.
       await page.reload();
       await waitForGameBoot(page);
-      expect((await saved(page)).regionProgress.regions.andes.quests).toHaveLength(3);
+      expect((await saved(page)).regionProgress.regions.andes.completed).toBe(true);
+      expect((await saved(page)).husbandry.done.llama).toBeTruthy();
       expect((await saved(page)).vehicles.mountain_ebike.upgrades).toEqual(PARTS);
     });
   });

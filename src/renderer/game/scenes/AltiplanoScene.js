@@ -135,6 +135,11 @@ export default class AltiplanoScene extends BaseSubScene {
 
     for (const [id, cfg] of Object.entries(L.guides)) this._station(id, { ...cfg, label: guideLabel(id) });
 
+    this._station('herd', S.herd);
+
+    this.registry.set('husbandryBench', null);
+    this.events.once('shutdown', () => this.closeHusbandryBench());
+
     this._refreshWorld();
     this._tellFirstStory();
     addSceneTitle(this, 'Altiplano Cooperative', { color: '#f5e6c8', stroke: '#3d2b1f' });
@@ -227,6 +232,11 @@ export default class AltiplanoScene extends BaseSubScene {
       // A stale index must not close the box on a child who tapped a moving button.
       return undefined;
     }
+    this._apply(action);
+    return undefined;
+  }
+
+  _apply(action) {
     const before = this._state();
     const result = applyAction(before, action, Date.now());
     if (result.state !== before) {
@@ -236,10 +246,35 @@ export default class AltiplanoScene extends BaseSubScene {
     const audioMgr = this.registry.get('audioManager');
     for (const fx of result.effects || []) {
       if (fx.type === 'sfx') audioMgr?.playSfx?.(fx.key);
+      if (fx.type === 'husbandryBench') this._openHusbandryBench(fx.speciesId);
     }
     this.registry.set('dialogEvent', result.dialog || null);
     this._refreshWorld();
-    return undefined;
+  }
+
+  // ── Jamilla's herd bench (a React panel over the scene) ───────────────
+
+  /** The world holds still and lets go of the arrow keys, so the slider gets them. */
+  _openHusbandryBench(speciesId) {
+    this.input.keyboard.resetKeys();
+    this.input.keyboard.disableGlobalCapture();
+    this.registry.set('sceneModalOpen', true);
+    this.registry.set('husbandryBench', { speciesId, sceneKey: SCENE_KEY });
+    this.scene.pause();
+  }
+
+  closeHusbandryBench() {
+    if (!this.registry.get('husbandryBench')) return;
+    this.registry.set('husbandryBench', null);
+    this.registry.set('sceneModalOpen', false);
+    this.input.keyboard.enableGlobalCapture();
+    if (this.scene.isPaused()) this.scene.resume();
+  }
+
+  /** Called by the panel's Finish button with {speciesId, conceptId, predictedCorrect}. */
+  finishHusbandry(payload) {
+    this.closeHusbandryBench();
+    this._apply({ t: 'andes_herd_done', ...payload });
   }
 
   /** Redraw what depends on state: the two ropes and the brine jar. */
