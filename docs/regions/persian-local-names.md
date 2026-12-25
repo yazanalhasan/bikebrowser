@@ -7,7 +7,7 @@ Card #406, under rulings #392, #393 and #394. Records: `src/renderer/game/data/l
 - **Opened** means the page text was downloaded and read on the date shown. A search result alone does not count. Long pages were searched and read around each word, not cover to cover.
 - A name is recorded only when an opened source writes it. A meaning is recorded only when an opened source gives it; the game wording is a plain-English shortening.
 - Every name is **nativeCheck: pending**. No native speaker has checked any of them. No audio should be made from these yet.
-- Two languages: Persian (`fa`) from the Dehkhoda dictionary, and Kurdish (`ku`, Kurmanji entries) from Wîkîferheng. Which Kurdish variety the game teaches is still open (#219); Hawraman's own speech is Hawrami, and no Hawrami word was collected.
+- Two languages: Persian (`fa`) from the Dehkhoda dictionary, and Kurdish (`ku`, Kurmanji entries) from Wîkîferheng. The game teaches Kurmanji (#219); Hawraman's own speech is Hawrami, a different local speech, and no Hawrami word was collected.
 - The Kurdish words rest on a volunteer dictionary only. The Kurdish Institute of Paris page that was opened is an essay about the language and states none of them.
 
 ## Sources

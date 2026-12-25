@@ -7,7 +7,7 @@ Card #406, under rulings #392, #393 and #394. Records: `src/renderer/game/data/l
 - **Opened** means the page text was downloaded and read on the date shown. A search result alone does not count. Long pages were searched and read around each word, not cover to cover.
 - A name is recorded only when an opened source writes it. A meaning is recorded only when an opened source gives it; the game wording is a plain-English shortening.
 - Every name is **nativeCheck: pending**. No native speaker has checked any of them. No audio should be made from these yet.
-- Written Arabic only. Which spoken variety the game teaches is still open (#218); Gulf, Omani and Hijazi speech differ.
+- Written Arabic only. The game teaches Modern Standard Arabic (#218); Gulf, Omani and Hijazi speech differ, and any variant needs native review.
 - No Saudi or Omani heritage authority page that could be read states these words, apart from what is listed. Most rest on Arabic Wikipedia, so a reader should check them.
 
 ## Sources
