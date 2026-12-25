@@ -11,7 +11,7 @@ import {
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
   completeProvingRun, savedTrialMatches, MOTORS, PACK_VOLTAGES, CHEMISTRIES, CAPACITIES,
-  CONTROLLERS, WIRINGS,
+  CONTROLLERS, WIRINGS, capacityLabel,
 } from '../src/renderer/game/systems/ebikeBench.js';
 import { defaultMilestoneState } from '../src/renderer/game/systems/milestoneEngine.js';
 
@@ -233,4 +233,36 @@ test('Act 1 neighbourhood milestone is not delayed by the e-bike', async () => {
   assert.ok(hero.conditions.every((c) => !/ebike/.test(String(c.target))));
   const mine = MILESTONES.find((m) => m.id === EBIKE_MILESTONE_ID);
   assert.deepEqual(mine.dependencies, []);
+});
+
+test('capacity buttons name the capacity the pack really has, for both chemistries', () => {
+  for (const chem of CHEMISTRIES) {
+    for (const cap of CAPACITIES) {
+      const spec = specSheet({ ...GOOD, chemistry: chem.id, capacity: cap.id });
+      assert.equal(capacityLabel(cap.id, chem.id), `${spec.ah} Ah`, `${chem.id} ${cap.id}`);
+    }
+  }
+  assert.equal(capacityLabel('ah6', 'nmc'), '7.5 Ah');
+  assert.equal(capacityLabel('ah6', 'lfp'), '6 Ah');
+});
+
+test('a built 12S2P pack keeps its 10 A limit on the bench and on the road', () => {
+  let s = { ...freshState(), batteryPack: { bike: { series: 12, parallel: 2, chemistry: 'nmc' } } };
+  for (const [k, v] of Object.entries({ motor: 'm500', pack: 'built', controller: 'c48', wiring: 'awg12' })) s = setDesignChoice(s, k, v);
+  const { design } = getEbikeState(s);
+  assert.equal(specSheet(design).packMaxA, 10);
+  const bench = runBenchTest(design);
+  assert.equal(bench.readings.find((r) => r.id === 'burst_a').value, 10);
+  assert.ok(bench.warnings.some((w) => w.code === 'pack_current_limit'));
+  const ride = simulateTrial(design, ['boost', 'boost', 'boost', 'boost']);
+  assert.ok(ride.peaks.amps <= 10, `peak ${ride.peaks.amps} A`);
+});
+
+test('no design ever draws more than its pack allows', () => {
+  for (const c of CHEMISTRIES) for (const a of CAPACITIES) for (const ct of CONTROLLERS) {
+    const d = { ...GOOD, motor: 'm750', chemistry: c.id, capacity: a.id, controller: ct.id };
+    const max = specSheet(d).packMaxA;
+    assert.ok(simulateTrial(d, ['boost', 'boost', 'boost', 'boost']).peaks.amps <= max);
+    assert.ok(runBenchTest(d).readings.find((r) => r.id === 'burst_a').value <= max);
+  }
 });

@@ -100,12 +100,12 @@ export const BUILT_PACK_ID = 'built';
 export const CHEMISTRIES = Object.freeze([
   Object.freeze({
     id: 'nmc', label: 'NMC', short: 'more energy',
-    cellV: 3.7, fullCellV: 4.2, cellAh: 2.5, cellKg: 0.045, cellRohm: 0.06,
+    cellV: 3.7, fullCellV: 4.2, cellAh: 2.5, cellKg: 0.045, cellRohm: 0.06, cellMaxA: 5,
     tempLimitC: 60, vSag: 0.12, description: 'Lithium nickel-manganese-cobalt cells: the most energy for the weight, but they dislike heat.',
   }),
   Object.freeze({
     id: 'lfp', label: 'LFP', short: 'heat tolerant',
-    cellV: 3.2, fullCellV: 3.65, cellAh: 1.5, cellKg: 0.042, cellRohm: 0.045,
+    cellV: 3.2, fullCellV: 3.65, cellAh: 1.5, cellKg: 0.042, cellRohm: 0.045, cellMaxA: 3,
     tempLimitC: 70, vSag: 0.04, description: 'Lithium iron-phosphate cells: less energy for the weight, but steady voltage and a higher heat limit.',
   }),
 ]);
@@ -115,6 +115,18 @@ export const CAPACITIES = Object.freeze([
   Object.freeze({ id: 'ah9', label: '9 Ah', ah: 9 }),
   Object.freeze({ id: 'ah12', label: '12 Ah', ah: 12 }),
 ]);
+
+/** Cells in parallel needed to reach a capacity choice: cells come whole, so round up. */
+function parallelFor(capacityAh, chem) {
+  return Math.max(1, Math.ceil(capacityAh / chem.cellAh));
+}
+
+/** The capacity button says what the pack will really hold with the chosen cells. */
+export function capacityLabel(capacityId, chemistryId) {
+  const capacity = byId(CAPACITIES, capacityId) || CAPACITIES[0];
+  const chem = byId(CHEMISTRIES, chemistryId) || CHEMISTRIES[0];
+  return `${round1(parallelFor(capacity.ah, chem) * chem.cellAh)} Ah`;
+}
 
 export const CONTROLLERS = Object.freeze([
   Object.freeze({ id: 'c36', label: 'Compact', short: '36 V · 15 A', ratedV: 36, maxInputV: 42, maxCurrentA: 15, ronOhm: 0.035, rthKW: 6.0, weightKg: 0.4 }),
@@ -241,7 +253,7 @@ function baseBikeKg() {
 export function specSheet(design) {
   const r = resolveDesign(design);
   const series = r.pack.series[r.chemistry.id];
-  const parallel = r.built ? r.built.parallel : Math.max(1, Math.ceil(r.capacity.ah / r.chemistry.cellAh));
+  const parallel = r.built ? r.built.parallel : parallelFor(r.capacity.ah, r.chemistry);
   const nominalV = series * r.chemistry.cellV;
   const fullV = series * r.chemistry.fullCellV;
   const ah = parallel * r.chemistry.cellAh;
@@ -301,6 +313,8 @@ export function specSheet(design) {
     motorPowerW: r.motor.powerW,
     controllerLimitA: r.controller.maxCurrentA,
     wireAmpacityA: r.wiring.ampacityA,
+    // The pack's BMS limit: each parallel cell adds its own rating (same rule as the workshop).
+    packMaxA: parallel * r.chemistry.cellMaxA,
     chargeHours: round1((ah / 4) * 1.15), // the bench charger delivers 4 A
     ratedRangeKm,
     errors, warnings,
@@ -328,7 +342,8 @@ export function runBenchTest(design) {
 
   const openV = spec.nominalV * (r.chemistry.id === 'nmc' ? 1.05 : 1.02);
   // A burst against the stalled wheel at the controller's current limit.
-  const burstA = Math.min(r.controller.maxCurrentA, r.motor.maxCurrentA * 1.3);
+  const demandA = Math.min(r.controller.maxCurrentA, r.motor.maxCurrentA * 1.3);
+  const burstA = Math.min(demandA, spec.packMaxA); // the BMS holds the pack to its rating
   const sagV = burstA * spec.packRohm;
   const wireRun = r.wiring.ohmPerM * WIRE_RUN_M;
   const wireDropV = burstA * wireRun;
@@ -356,7 +371,9 @@ export function runBenchTest(design) {
     designKey: designKey(design),
     readings,
     faults,
-    warnings: spec.warnings,
+    warnings: demandA > spec.packMaxA
+      ? [...spec.warnings, { code: 'pack_current_limit', text: `The pack's BMS held the burst to ${spec.packMaxA} A.` }]
+      : spec.warnings,
     passed: faults.length === 0,
   };
 }
@@ -460,7 +477,7 @@ export function simulateTrial(design, plan) {
       // Electrical side: motor, controller, wiring, pack.
       const motorEl = motorMech > 0 ? motorMech / r.motor.efficiency + r.motor.ironLossW : 0;
       let pIn = motorEl / 0.95;
-      const ilimit = r.controller.maxCurrentA;
+      const ilimit = Math.min(r.controller.maxCurrentA, spec.packMaxA);
       let current = 0;
       let sagV = 0;
       if (pIn > 0) {
@@ -481,6 +498,7 @@ export function simulateTrial(design, plan) {
           if (disc < 0) { current = voc / (2 * spec.packRohm); break; }
           current = (voc - Math.sqrt(disc)) / (2 * spec.packRohm);
         }
+        current = Math.min(current, spec.packMaxA); // wiring losses cannot push past the BMS
         sagV = current * spec.packRohm;
       }
 

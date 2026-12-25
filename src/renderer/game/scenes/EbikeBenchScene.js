@@ -32,7 +32,7 @@ import {
   DESIGN_SLOTS, ASSIST_LEVELS, ROUTE, LIMITS,
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
-  completeProvingRun, savedTrialMatches,
+  completeProvingRun, savedTrialMatches, capacityLabel,
 } from '../systems/ebikeBench.js';
 import { getBatteryState, unlockedStageCount } from '../systems/batteryPack.js';
 
@@ -452,7 +452,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       const cw = (a.w - a.labelW - gap * (n - 1)) / n;
       slot.options.forEach((opt, i) => {
         const x = a.x + a.labelW + i * (cw + gap);
-        this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, opt.label, () => this._choose(slot.id, opt.id), {
+        this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, slot.id === 'capacity' ? capacityLabel(opt.id, design.chemistry) : opt.label, () => this._choose(slot.id, opt.id), {
           selected: design[slot.id] === opt.id && !(design.pack === 'built' && slot.id === 'capacity'), // a built pack sets its own capacity sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
         });
       });
@@ -488,7 +488,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       `Pack  ${s.series}S${s.parallel}P · ${s.nominalV} V (${s.fullV} V full)`,
       `Energy  ${s.wh} Wh · ${s.ah} Ah · ${s.packKg} kg`,
       `Parts on frame  ${s.addedKg} / ${LIMITS.addedMassKg} kg`,
-      `Controller limit  ${s.controllerLimitA} A · wiring rated ${s.wireAmpacityA} A`,
+      `Amp limits  controller ${s.controllerLimitA} A · pack ${s.packMaxA} A · wiring ${s.wireAmpacityA} A`,
       `Quoted range  ${s.ratedRangeKm} km (level, 20 km/h, motor only)`,
     ];
     let y = r.y + 24;
@@ -606,7 +606,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
     this._panelBox(info, 'On the stand');
     const body = [
       'The bike is clamped on the stand with the rear wheel free.',
-      'The test spins the wheel, then bursts the motor against the brake for 30 seconds at the controller\'s current limit. The garage is 22 °C.',
+      'The test spins the wheel, then bursts the motor against the brake for 30 seconds, never above the controller\'s or the pack\'s current limit. The garage is 22 °C.',
       'It reports meters, not verdicts. It cannot load the wheel on a hill, and it cannot heat the bench to a summer morning.',
     ];
     let y = info.y + 26;
