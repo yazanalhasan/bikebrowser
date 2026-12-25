@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":407};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -301,6 +301,9 @@ export const ACT1_ART = Object.freeze({
   "altiplano.altiplano_stone_wall_b": Object.freeze({ key: "altiplano.altiplano_stone_wall_b", path: "game/altiplano/altiplano_stone_wall_b.png", anchor: "ground", width: 110, height: 36, slot: "altiplano_stone_wall_b" }),
   "altiplano.altiplano_stone_wall_c": Object.freeze({ key: "altiplano.altiplano_stone_wall_c", path: "game/altiplano/altiplano_stone_wall_c.png", anchor: "ground", width: 110, height: 43, slot: "altiplano_stone_wall_c" }),
   "altiplano.altiplano_terrace": Object.freeze({ key: "altiplano.altiplano_terrace", path: "game/altiplano/altiplano_terrace.png", anchor: "ground", width: 168, height: 85, slot: "altiplano_terrace" }),
+  "andesZones.andes_zone_machu_picchu": Object.freeze({ key: "andesZones.andes_zone_machu_picchu", path: "game/andes-zones/andes_zone_machu_picchu.png", anchor: "backdrop", width: 336, height: 192, slot: "andes_zone_machu_picchu" }),
+  "andesZones.andes_zone_qhapaq_nan": Object.freeze({ key: "andesZones.andes_zone_qhapaq_nan", path: "game/andes-zones/andes_zone_qhapaq_nan.png", anchor: "backdrop", width: 336, height: 192, slot: "andes_zone_qhapaq_nan" }),
+  "andesZones.andes_zone_titicaca": Object.freeze({ key: "andesZones.andes_zone_titicaca", path: "game/andes-zones/andes_zone_titicaca.png", anchor: "backdrop", width: 336, height: 192, slot: "andes_zone_titicaca" }),
   "battery.bat_cell_lfp": Object.freeze({ key: "battery.bat_cell_lfp", path: "game/battery/bat_cell_lfp.png", anchor: "icon", width: 49, height: 19, slot: "bat_cell_lfp" }),
   "battery.bat_cell_nmc": Object.freeze({ key: "battery.bat_cell_nmc", path: "game/battery/bat_cell_nmc.png", anchor: "icon", width: 49, height: 19, slot: "bat_cell_nmc" }),
   "battery.bat_clamp_neg": Object.freeze({ key: "battery.bat_clamp_neg", path: "game/battery/bat_clamp_neg.png", anchor: "icon", width: 22, height: 13, slot: "bat_clamp_neg" }),
@@ -430,6 +433,9 @@ export const ART = Object.freeze({
   "altiplano_stone_wall_b": "altiplano.altiplano_stone_wall_b",
   "altiplano_stone_wall_c": "altiplano.altiplano_stone_wall_c",
   "altiplano_terrace": "altiplano.altiplano_terrace",
+  "andes_zone_machu_picchu": "andesZones.andes_zone_machu_picchu",
+  "andes_zone_qhapaq_nan": "andesZones.andes_zone_qhapaq_nan",
+  "andes_zone_titicaca": "andesZones.andes_zone_titicaca",
   "animal_skull": "act1.props.animal_skull",
   "bat_cell_lfp": "battery.bat_cell_lfp",
   "bat_cell_nmc": "battery.bat_cell_nmc",
