@@ -261,4 +261,48 @@ test.describe('flat tire repair flow', () => {
 
     expect(runtimeErrors.filter((m) => !m.includes('UX audit service error'))).toEqual([]);
   });
+
+  // Art review #636 on card #277: on a phone the keyboard hint ran into the instruction card and off the panel.
+  test('on a phone the keyboard hints stay below the instruction and inside the panel', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const state = baseState();
+    state.activeQuest = { id: 'flat_tire_repair', stepIndex: 1 };
+    await page.addInitScript((saveState) => {
+      localStorage.setItem('bikebrowser_game_save', JSON.stringify(saveState));
+    }, state);
+    await waitForGameBoot(page);
+    await page.evaluate(() => window.__phaserGame.scene.start('StreetBlockScene'));
+    await page.waitForFunction(() => window.__phaserGame?.scene?.getScene('StreetBlockScene')?.scene?.isActive());
+    await page.evaluate(() => window.__phaserGame.scene.getScene('StreetBlockScene')._handleRamirezBikeInteract());
+    await page.waitForFunction(() => window.__phaserGame.scene.getScene('ExplainerScene')._keys);
+    // Straight to the patch step, with the keyboard in use so the hint is shown.
+    await page.keyboard.press('Tab');
+    await page.evaluate(() => {
+      const s = window.__phaserGame.scene.getScene('ExplainerScene');
+      s._stepIndex = 2;
+      s._renderStep();
+    });
+
+    const measure = () => page.evaluate(() => {
+      const s = window.__phaserGame.scene.getScene('ExplainerScene');
+      const box = (o) => { const b = o.getBounds(); return { top: b.top, bottom: b.bottom }; };
+      const { panel, patch } = s.layout;
+      return {
+        hint: s.feedbackText.text,
+        feedback: box(s.feedbackText),
+        instruction: box(s.instructionText),
+        patchBottom: patch.y + patch.h / 2,
+        panelBottom: panel.y + panel.h / 2,
+      };
+    });
+    for (const key of [null, 'Enter']) {
+      if (key) await page.keyboard.press(key);
+      const m = await measure();
+      expect(m.hint).toMatch(key ? /Arrows move/ : /Press Enter/);
+      expect(m.instruction.top).toBeGreaterThan(m.patchBottom);
+      expect(m.feedback.top).toBeGreaterThanOrEqual(m.instruction.bottom);
+      expect(m.feedback.bottom).toBeLessThanOrEqual(m.panelBottom);
+    }
+    await page.screenshot({ path: 'test-results/card277-phone-hint.png' });
+  });
 });
