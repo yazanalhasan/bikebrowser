@@ -34,6 +34,8 @@ import {
   preloadEcologyAssets,
   ECOLOGY_ASSET_KEYS,
 } from '../systems/ecology/ecologyAssetManifest.js';
+import { northGateCenterY } from '../utils/localCameraFit.js';
+import { WORLD_SIGN_ART_DEPTH } from '../systems/labelLayout.js';
 import { mountLayoutFlora, mountLayoutFauna } from '../systems/foragingScenery.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
@@ -113,16 +115,15 @@ export default class DesertEdgeScene extends LocalSceneBase {
     // === SIGNS ===
     {
       const o = this.layout.scene_label;
-      createWorldLabel(this, o.x, o.y, 'Desert Edge', { depth: 20, fontSize: 13 });
+      this._sceneLabel = createWorldLabel(this, o.x, o.y, 'Desert Edge', { depth: 20, fontSize: 13 });
     }
     {
       const o = this.layout.street_sign;
-      this._drawWaySign(o.x, o.y, 'Home Street', 'up');
+      this._streetSign = this._drawWaySign(o.x, o.y, 'Home Street', 'up');
     }
 
     // === EXIT: north back to Home Street ===
-    {
-      const o = this.layout.exit_zone_north;
+    for (const o of [this.layout.exit_zone_sign, this.layout.exit_zone_north]) {
       this.addExit({
         x: o.x, y: o.y,
         width: o.w, height: o.h,
@@ -130,6 +131,10 @@ export default class DesertEdgeScene extends LocalSceneBase {
         targetSpawn: 'fromDesertEdge',
         label: null,
       });
+      // A child taps the sign that names the way home.
+      const exit = this._exits[this._exits.length - 1];
+      this._streetSign.setInteractive({ useHandCursor: true })
+        .on('pointerdown', () => exit.onInteract());
     }
 
     // === WORLD BOUNDS ===
@@ -146,31 +151,74 @@ export default class DesertEdgeScene extends LocalSceneBase {
    * @param {'up'|'down'} direction which way the arrow points
    */
   _drawWaySign(x, y, text, direction = 'up') {
-    const gfx = this.add.graphics().setDepth(20);
-    gfx.fillStyle(0x8a5a2b, 1);
-    gfx.fillRoundedRect(x - 92, y - 20, 184, 40, 8);
-    gfx.lineStyle(3, 0xf0d9a8, 0.95);
-    gfx.strokeRoundedRect(x - 92, y - 20, 184, 40, 8);
+    // One container, so board, arrow and words move together when the HUD
+    // dodge slides the sign clear of the icon rail.
+    const sign = this.add.container(x, y)
+      .setDepth(WORLD_SIGN_ART_DEPTH).setSize(184, 40);
+    sign.setData('hudDodgeGroup', true);
 
-    this.add.text(x + 14, y, text, {
+    const gfx = this.add.graphics();
+    gfx.fillStyle(0x8a5a2b, 1);
+    gfx.fillRoundedRect(-92, -20, 184, 40, 8);
+    gfx.lineStyle(3, 0xf0d9a8, 0.95);
+    gfx.strokeRoundedRect(-92, -20, 184, 40, 8);
+
+    const words = this.add.text(14, 0, text, {
       fontFamily: 'sans-serif',
       fontSize: '16px',
       fontStyle: 'bold',
       color: '#ffffff',
-    }).setOrigin(0.5).setDepth(21);
+    }).setOrigin(0.5);
 
     // Arrow
-    const tip = direction === 'up' ? y - 13 : y + 13;
-    const base = direction === 'up' ? y + 11 : y - 11;
-    this.add.triangle(x - 56, 0, 0, base - y, 22, base - y, 11, tip - y, 0xfacc15, 1)
-      .setPosition(x - 56, y)
-      .setDepth(21);
-    return gfx;
+    const tip = direction === 'up' ? -13 : 13;
+    const base = direction === 'up' ? 11 : -11;
+    const arrow = this.add.triangle(-56, 0, 0, base, 22, base, 11, tip, 0xfacc15, 1);
+    sign.add([gfx, words, arrow]);
+    return sign;
   }
 
   _fitLocalCamera() {
     super._fitLocalCamera();
     this._syncRightPlayableBound();
+  }
+
+  /**
+   * Upright screens: let the view reach above the north gate, or Zuzu and
+   * the way home sit under the title, quest card and toast.
+   */
+  _frameFollowCamera() {
+    super._frameFollowCamera();
+    const cam = this.cameras?.main;
+    const fit = this._cameraFit;
+    if (!cam || !fit || !this.layout) return;
+    const o = fit.portrait ? this.layout.street_sign_portrait : this.layout.street_sign;
+    // Only on a change of orientation: the HUD dodge owns x frame to frame.
+    if (this._streetSign && this._signLayout !== o) {
+      this._signLayout = o;
+      this._streetSign.setPosition(o.x, o.y);
+      this._streetSign.setData('hudHomeX', null).setData('hudHomeY', null);
+    }
+    // Upright, the title pill already names the scene, and this copy of it
+    // would draw over Zuzu at the east side of the gate.
+    if (this._sceneLabel) this._sceneLabel.visible = !fit.portrait;
+    if (!fit.portrait) return;
+
+    // The HUD cards in the top-left column, as they are on the page now.
+    const bottoms = hudReservedRects(cam.width, cam.height, this.game?.canvas)
+      .filter((r) => r.x < cam.width / 2 && r.y < cam.height / 2)
+      .map((r) => r.y + r.h);
+    const view = this.layout.north_gate_view;
+    const centerY = northGateCenterY({
+      playerY: this.player?.sprite?.y ?? this.getWorldSize().height / 2,
+      holdY: view.y,
+      viewHeight: fit.viewHeight,
+      worldHeight: this.getWorldSize().height,
+      hudBottom: Math.max(0, ...bottoms) / fit.zoom,
+      topY: o.y - this._streetSign.height / 2,
+      gap: view.gap,
+    });
+    cam.centerOn(cam.midPoint.x, centerY);
   }
 
   update(time, delta) {
