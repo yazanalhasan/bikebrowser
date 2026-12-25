@@ -15,6 +15,7 @@ const DEMOS = [
   { build: 'motorcycle', scene: 'MotorcycleDemoScene', stand: 'interact_motorcycle_stand' },
   { build: 'dhow', scene: 'DhowDemoScene', stand: 'interact_dhow_stand' },
   { build: 'motorboat', scene: 'MotorboatDemoScene', stand: 'interact_motorboat_stand' },
+  { build: 'airplane', scene: 'AirplaneDemoScene', stand: 'interact_airplane_stand' },
 ];
 /** The scene under test; each describe block sets it. */
 let SCENE = DEMOS[0].scene;

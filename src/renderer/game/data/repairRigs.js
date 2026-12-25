@@ -527,9 +527,10 @@ export const REPAIR_BUILDS = {
       {
         id: 'tire_brake',
         title: 'Change a tire and check the brake',
-        placeholder: 'wheel',
+        placeholder: 'landing_gear',
         tools: ['chocks', 'jack', 'valve tool', 'wrench', 'support block', 'torque wrench', 'safety wire'],
         note: REAL_NOTE,
+        cardNumber: 5,
         goal: 'Swap a worn tire on the plane safely.',
         steps: [
           step('chock', 'drag', 'Ask a grown-up. Put blocks, called chocks, around the other wheels.', 'chocks', 'The plane could roll. Chock the other wheels first.'),
@@ -578,7 +579,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'oil_change',
         title: 'Change the engine oil and filter',
-        placeholder: 'reservoir',
+        placeholder: 'engine',
         tools: ['screwdriver', 'drain pan', 'wrench', 'safety wire', 'oil'],
         note: REAL_NOTE,
         goal: 'Give the engine fresh oil.',

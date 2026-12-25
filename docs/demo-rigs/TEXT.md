@@ -469,6 +469,8 @@ Card source: [donkeys.ie, questions and answers](https://donkeys.ie/html/questio
 
 **Goal:** Swap a worn tire on the plane safely.
 
+**Card number:** 5 (game number)
+
 | # | Step | Hint if this step is skipped |
 |---|---|---|
 | 1 | Ask a grown-up. Put blocks, called chocks, around the other wheels. | The plane could roll. Chock the other wheels first. |

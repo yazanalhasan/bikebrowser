@@ -22,6 +22,7 @@ const ZONE_OVERRIDES = {
   MotorcycleDemoScene: 'Steppe Workshop',
   DhowDemoScene: 'Coastal Boatyard',
   MotorboatDemoScene: 'Reef-side Dock',
+  AirplaneDemoScene: 'Highland Hangar',
   DryWashScene: 'Dry Wash',
   LakeEdgeScene: 'Lake Edge',
   DesertTrailScene: 'Desert Trail',

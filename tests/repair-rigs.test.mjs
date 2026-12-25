@@ -13,7 +13,7 @@ import {
 import QUESTS from '../src/renderer/game/data/quests.js';
 
 /** The builds whose demo scene is in the game. */
-const DEMO_BUILDS = ['bicycle', 'ebike', 'car', 'motorcycle', 'dhow', 'motorboat'];
+const DEMO_BUILDS = ['bicycle', 'ebike', 'car', 'motorcycle', 'dhow', 'motorboat', 'airplane'];
 
 const ALL = REPAIR_BUILD_IDS.flatMap((b) => REPAIR_BUILDS[b].rigs.map((rig) => ({ build: b, rig })));
 const rigOf = (build, id) => REPAIR_BUILDS[build].rigs.find((r) => r.id === id);

@@ -351,6 +351,9 @@
     "motorboat_stand_glyph": { "x": 160, "y": 470, "_note": "Opens the Reef-side Dock (motor boat rigs)." },
     "motorboat_stand_label": { "x": 160, "y": 505 },
     "interact_motorboat_stand": { "x": 160, "y": 480 },
+    "airplane_stand_glyph": { "x": 160, "y": 340, "_note": "Opens the Highland Hangar (airplane rigs)." },
+    "airplane_stand_label": { "x": 160, "y": 375 },
+    "interact_airplane_stand": { "x": 160, "y": 350 },
     "scene_title": {
       "x": 400,
       "y": 70,

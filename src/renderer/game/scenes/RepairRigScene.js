@@ -343,6 +343,14 @@ export default class RepairRigScene extends Phaser.Scene {
         // the hose, the filter in the middle of it, and the squeeze bulb
         line(-1.1, 0, -0.75, 0); ring(-0.55, 0, 0.2); line(-0.35, 0, 0, 0); box(0, -0.4, 0.5, 0.8); line(0.5, 0, 1.1, 0);
         break;
+      case 'landing_gear':
+        // the leg coming down from the wing, the axle and the tire
+        line(-0.6, -0.9, 0.6, -0.9); line(0, -0.9, 0, 0.3); line(-0.4, -0.9, 0, -0.2); ring(0, 0.35, 0.6); ring(0, 0.35, 0.15);
+        break;
+      case 'engine':
+        // the engine, its oil filter, and a drop going into the pan
+        box(-0.8, -0.8, 1.4, 0.9); box(0.6, -0.55, 0.35, 0.45); line(-0.1, 0.1, -0.1, 0.35); ring(-0.1, 0.45, 0.1); box(-0.7, 0.65, 1.2, 0.25);
+        break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
     }
