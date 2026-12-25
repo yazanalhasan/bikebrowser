@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":418};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -313,6 +313,20 @@ export const ACT1_ART = Object.freeze({
   "battery.bat_lead_neg": Object.freeze({ key: "battery.bat_lead_neg", path: "game/battery/bat_lead_neg.png", anchor: "icon", width: 40, height: 22, slot: "bat_lead_neg" }),
   "battery.bat_lead_pos": Object.freeze({ key: "battery.bat_lead_pos", path: "game/battery/bat_lead_pos.png", anchor: "icon", width: 40, height: 22, slot: "bat_lead_pos" }),
   "battery.bat_station": Object.freeze({ key: "battery.bat_station", path: "game/battery/bat_station.png", anchor: "ground", width: 131, height: 121, slot: "bat_station" }),
+  "bioworkbench.bio_bench": Object.freeze({ key: "bioworkbench.bio_bench", path: "game/bioworkbench/bio_bench.png", anchor: "ground", width: 194, height: 71, slot: "bio_bench" }),
+  "bioworkbench.bio_cell_jar": Object.freeze({ key: "bioworkbench.bio_cell_jar", path: "game/bioworkbench/bio_cell_jar.png", anchor: "icon", width: 90, height: 74, slot: "bio_cell_jar" }),
+  "bioworkbench.bio_dish": Object.freeze({ key: "bioworkbench.bio_dish", path: "game/bioworkbench/bio_dish.png", anchor: "icon", width: 55, height: 31, slot: "bio_dish" }),
+  "bioworkbench.bio_dish_engineered": Object.freeze({ key: "bioworkbench.bio_dish_engineered", path: "game/bioworkbench/bio_dish_engineered.png", anchor: "icon", width: 55, height: 31, slot: "bio_dish_engineered" }),
+  "bioworkbench.bio_dna_strand": Object.freeze({ key: "bioworkbench.bio_dna_strand", path: "game/bioworkbench/bio_dna_strand.png", anchor: "icon", width: 32, height: 64, slot: "bio_dna_strand" }),
+  "bioworkbench.bio_extract_column": Object.freeze({ key: "bioworkbench.bio_extract_column", path: "game/bioworkbench/bio_extract_column.png", anchor: "icon", width: 34, height: 58, slot: "bio_extract_column" }),
+  "bioworkbench.bio_extract_rack": Object.freeze({ key: "bioworkbench.bio_extract_rack", path: "game/bioworkbench/bio_extract_rack.png", anchor: "icon", width: 86, height: 67, slot: "bio_extract_rack" }),
+  "bioworkbench.bio_flask": Object.freeze({ key: "bioworkbench.bio_flask", path: "game/bioworkbench/bio_flask.png", anchor: "icon", width: 52, height: 61, slot: "bio_flask" }),
+  "bioworkbench.bio_incubator": Object.freeze({ key: "bioworkbench.bio_incubator", path: "game/bioworkbench/bio_incubator.png", anchor: "ground", width: 94, height: 79, slot: "bio_incubator" }),
+  "bioworkbench.bio_meter": Object.freeze({ key: "bioworkbench.bio_meter", path: "game/bioworkbench/bio_meter.png", anchor: "icon", width: 51, height: 55, slot: "bio_meter" }),
+  "bioworkbench.bio_plasmid": Object.freeze({ key: "bioworkbench.bio_plasmid", path: "game/bioworkbench/bio_plasmid.png", anchor: "icon", width: 40, height: 40, slot: "bio_plasmid" }),
+  "bioworkbench.bio_protein": Object.freeze({ key: "bioworkbench.bio_protein", path: "game/bioworkbench/bio_protein.png", anchor: "icon", width: 57, height: 41, slot: "bio_protein" }),
+  "bioworkbench.bio_reader_machine": Object.freeze({ key: "bioworkbench.bio_reader_machine", path: "game/bioworkbench/bio_reader_machine.png", anchor: "icon", width: 116, height: 70, slot: "bio_reader_machine" }),
+  "bioworkbench.bio_rna_strand": Object.freeze({ key: "bioworkbench.bio_rna_strand", path: "game/bioworkbench/bio_rna_strand.png", anchor: "icon", width: 58, height: 24, slot: "bio_rna_strand" }),
   "ebike.ebike_battery_pack": Object.freeze({ key: "ebike.ebike_battery_pack", path: "game/ebike/ebike_battery_pack.png", anchor: "icon", width: 56, height: 42, slot: "ebike_battery_pack" }),
   "ebike.ebike_charger": Object.freeze({ key: "ebike.ebike_charger", path: "game/ebike/ebike_charger.png", anchor: "icon", width: 54, height: 56, slot: "ebike_charger" }),
   "ebike.ebike_complete_side": Object.freeze({ key: "ebike.ebike_complete_side", path: "game/ebike/ebike_complete_side.png", anchor: "ground", width: 128, height: 112, slot: "ebike_complete_side" }),
@@ -444,6 +458,20 @@ export const ART = Object.freeze({
   "bat_lead_pos": "battery.bat_lead_pos",
   "bat_station": "battery.bat_station",
   "bike_pannier": "act1.props.bike_pannier",
+  "bio_bench": "bioworkbench.bio_bench",
+  "bio_cell_jar": "bioworkbench.bio_cell_jar",
+  "bio_dish": "bioworkbench.bio_dish",
+  "bio_dish_engineered": "bioworkbench.bio_dish_engineered",
+  "bio_dna_strand": "bioworkbench.bio_dna_strand",
+  "bio_extract_column": "bioworkbench.bio_extract_column",
+  "bio_extract_rack": "bioworkbench.bio_extract_rack",
+  "bio_flask": "bioworkbench.bio_flask",
+  "bio_incubator": "bioworkbench.bio_incubator",
+  "bio_meter": "bioworkbench.bio_meter",
+  "bio_plasmid": "bioworkbench.bio_plasmid",
+  "bio_protein": "bioworkbench.bio_protein",
+  "bio_reader_machine": "bioworkbench.bio_reader_machine",
+  "bio_rna_strand": "bioworkbench.bio_rna_strand",
   "bleachers": "act1.props.bleachers",
   "bolts": "act1.props.parts_bin",
   "bridge_broken_remnants": "act1.props.bridge_broken_remnants",

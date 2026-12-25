@@ -11231,6 +11231,370 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "bio_bench",
+      "target_repo_path": "public/game/bioworkbench/bio_bench.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        194,
+        71
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "ff3bb129ab881b00b827efceba620fdd6be5c8f6520a28786ebda9d78675c12c",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_extract_rack",
+      "target_repo_path": "public/game/bioworkbench/bio_extract_rack.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        86,
+        67
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "71c4419601a159c7ffdedc3afe5015780f286cccbfd6b94fcce24e61688dd9bd",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_extract_column",
+      "target_repo_path": "public/game/bioworkbench/bio_extract_column.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        34,
+        58
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "eb4cf0105445f226676ade4cfe0c21b0af2a54a5d1a173e9e3ea3caf893e7f89",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_dna_strand",
+      "target_repo_path": "public/game/bioworkbench/bio_dna_strand.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        32,
+        64
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "0a101a37d4d61c4a60e950d68e4746f5525747f9a3db9d196c6103ab991a65cc",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_rna_strand",
+      "target_repo_path": "public/game/bioworkbench/bio_rna_strand.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        58,
+        24
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "1d0a5481909d0fea2ffe6dfedb79f9050f1e31955539c56986435a79abbd5e7e",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_protein",
+      "target_repo_path": "public/game/bioworkbench/bio_protein.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        57,
+        41
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "da0a98fea1b525d5cfab27d014d58e61bc724f963a3f78728491a020b45c146f",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_reader_machine",
+      "target_repo_path": "public/game/bioworkbench/bio_reader_machine.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        116,
+        70
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "bc788b8152d4fffc9488025747412552d8fb42a56ffc70d844a8a36c204d1896",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_dish",
+      "target_repo_path": "public/game/bioworkbench/bio_dish.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        55,
+        31
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "8c58176d7fdf7366ff843a26efa8f527f237d46a6d37fe0874c2f17ee78b82e2",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_dish_engineered",
+      "target_repo_path": "public/game/bioworkbench/bio_dish_engineered.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        55,
+        31
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "6839082388c59fe4633317d7eb661ec443d6bab266dbeda63098913883da43c7",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_plasmid",
+      "target_repo_path": "public/game/bioworkbench/bio_plasmid.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        40,
+        40
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "b1bf5aaa57e96a3f9872038ff3f3dd24ab9da0f2577de075edd72f302673ae5d",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_flask",
+      "target_repo_path": "public/game/bioworkbench/bio_flask.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        52,
+        61
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "a0bc0da8922d765814a7612ff37411c8190d4b549669249bc01f8aec5ca11f14",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_incubator",
+      "target_repo_path": "public/game/bioworkbench/bio_incubator.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        94,
+        79
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "772b27836e3b45284e8c8fc10974ac03b2bce44021ea8c88a3ef84007fe73494",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_cell_jar",
+      "target_repo_path": "public/game/bioworkbench/bio_cell_jar.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        90,
+        74
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "e79ad7d94ed826d36c1bd5bb5be7faa1d647c677bfc876199f75e2fc3041dcdd",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
+    },
+    {
+      "slot": "bio_meter",
+      "target_repo_path": "public/game/bioworkbench/bio_meter.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 Biology Workbench, Stage 2)",
+      "scenes": "BiologyWorkbench",
+      "size": [
+        51,
+        55
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_bio_instruments.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "c29a375cc9d1b0615cea118bc82d0110dd5733580da62ed58408238bfd943f70",
+      "qa": {
+        "score": 4,
+        "notes": "Card 193 2026-12-25: viewed on a contact sheet, in a scratch composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_bio_instruments.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted with per-part shading ramps (light top-left), alpha hard-thresholded, 1-px #2a1a14 outline, trimmed to bbox"
+      }
     }
   ]
 }
