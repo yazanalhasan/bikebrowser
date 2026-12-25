@@ -34,6 +34,12 @@ async function press(page, id) {
   await page.mouse.click(at.x, at.y);
 }
 
+const has = (page, id, { enabled = false } = {}) => page.evaluate(async ([wanted, onlyEnabled]) => {
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const scene = window.__planeGame.scene.getScene('PlaneRunwayScene');
+  return scene._controls.some((c) => c.id === wanted && !(onlyEnabled && c.disabled));
+}, [id, enabled]);
+
 for (const [name, [width, height]] of Object.entries(SIZES)) {
   test(`runway quest plays through on ${name}`, async ({ page }) => {
     const problems = [];
@@ -48,7 +54,26 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
     const shot = (label) => page.screenshot({ path: path.join(SHOT_DIR, `${name}-${label}.png`) });
 
     await page.waitForFunction(() => window.__planeGame?.scene.getScene('PlaneRunwayScene')?._controls?.length);
+    const walk = async (label) => {
+      for (let i = 1; await has(page, 'next'); i += 1) {
+        await shot(`${label}-${i}`);
+        await press(page, 'next');
+      }
+      await shot(`${label}-last`);
+      await press(page, 'last');
+    };
+    await walk('0-intro');
+    await shot('0-warmup-start');
+    expect(await has(page, 'next', { enabled: true })).toBe(false); // not until the speed goes up
+    await press(page, 'more');
+    await shot('0-warmup-faster');
+    await press(page, 'more');
+    await press(page, 'more');
+    await walk('0-warmup');
+    await page.waitForFunction(() => window.__planeGame.registry.get('gameState').plane.runway?.warmedUp);
     await shot('1-predict');
+    const answers = await page.evaluate(() => window.__planeGame.scene.getScene('PlaneRunwayScene')._controls.map((c) => c.id));
+    expect(answers.sort()).toEqual(['predict_longer', 'predict_same', 'predict_shorter']);
     await press(page, 'predict_longer');
 
     const flyAt = async (place, length) => {
@@ -74,8 +99,7 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
     await flyAt('high', 5);
     await shot('4-good');
     await press(page, 'name');
-    await shot('5-name');
-    await press(page, 'gotit');
+    await walk('5-name');
 
     await expect.poll(async () => (await state(page)).plane.quests.runway?.done).toBe(true);
     await shot('6-done');
@@ -88,11 +112,13 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
 }
 
 test('the keyboard alone can predict and take off', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('bikebrowser_plane_preview',
+    JSON.stringify({ plane: { runway: { introSeen: true, warmedUp: true } } })));
   await page.goto('/preview-plane');
   await page.waitForFunction(() => window.__planeGame?.scene.getScene('PlaneRunwayScene')?._controls?.length);
   await page.keyboard.press('Enter'); // shows the ring, chooses nothing
-  await page.keyboard.press('Enter');
-  await expect.poll(async () => (await state(page)).plane?.runway?.prediction).toBe('longer');
+  await page.keyboard.press('Enter'); // takes whichever answer was shuffled first
+  await expect.poll(async () => (await state(page)).plane?.runway?.prediction).toBeTruthy();
 
   // Walk the focus to "Take off!"; it must still be there after the run.
   const focused = () => page.evaluate(() => {
@@ -105,6 +131,6 @@ test('the keyboard alone can predict and take off', async ({ page }) => {
     return false;
   }).toBe(true);
   await page.keyboard.press('Enter');
-  await expect.poll(async () => (await state(page)).plane.runway.seen.lowFlew).toBe(false);
+  await expect.poll(async () => (await state(page)).plane.runway.seen?.highRanOff).toBe(true);
   await expect.poll(focused).toBe('takeoff');
 });

@@ -4,31 +4,46 @@
  * The child is 9: short sentences, no formulas, and no real-world figures
  * until they are checked (airplane spec, lead note 6).
  */
+const GYALTHANG = ['Narrator', 'Gyalthang is the Tibetan name for this place. It is high up. The air is thin.'];
+
+/** Lines come from docs/airplane/DIALOGUE.md, quest 1. */
 export const PLANE_RUNWAY_TEXT = Object.freeze({
   title: 'The Runway Problem',
   close: 'X',
-  story: {
-    predict: 'Zuzu flies a small plane between a warm valley and a high airfield in northwest Yunnan.',
-    test: 'Pick a place. Set the runway. Then take off!',
-    done: 'You solved the runway problem!',
+  intro: [
+    GYALTHANG,
+    ['Zuzu', "The plane's ready. I'm ready. Let's go!"],
+    ['Narrator', 'The runway is short. Farm terraces sit on both sides.'],
+    ['Zuzu', "Short is fine. I'll just go really fast."],
+    ['Narrator', 'A longer runway is possible. But it takes farm land and a lot of work.'],
+  ],
+  again: ['Zuzu', 'Runway time. Move the slider.'],
+  story: { test: 'Pick a place. Set the runway. Then take off!', done: 'You solved the runway problem!' },
+  warmup: {
+    slider: 'Speed',
+    lift: 'Lift',
+    lines: [
+      ['Narrator', 'Slide the speed up. Watch the lift arrow grow.'],
+      ['Zuzu', 'Whoa. Twice as fast gives four times the lift.'],
+      ['Zuzu', 'So the plane needs speed. Speed needs room.'],
+    ],
   },
-  predict: {
-    question: 'High in the mountains the air is thin. Does the plane need a longer or a shorter runway?',
-    longer: 'Longer',
-    shorter: 'Shorter',
-  },
+  question: 'Up here the air is thin. Do we need a longer runway or a shorter one?',
+  choices: { longer: 'Longer', shorter: 'Shorter', same: 'The same as down low' },
   places: { low: 'Warm low valley', high: 'High airfield' },
   runway: { label: 'Runway', shorter: '-', longer: '+' },
   cost: (terraces, days, budget) => `Takes ${terraces} farm terraces and ${days} days of work. The village can spare ${budget} terraces.`,
   field: { low: 'Thick air', high: 'Thin air' },
   takeOff: 'Take off!',
   rolling: 'Rolling...',
-  again: 'Play again',
-  result: {
-    idle: 'Watch the plane speed up.',
-    ran_off: 'The plane ran off the end. It was still too slow.',
-    too_costly: 'It flies! But the runway ate too many farm terraces.',
-    good: 'Lift off! And the farmers keep enough terraces.',
+  idle: 'Watch the plane speed up.',
+  lines: {
+    ran_off: [['Zuzu', 'Argh! Still on the ground. I ran out of runway.']],
+    good: [['Zuzu', 'Up! Finally!']],
+    too_costly: [
+      ['Narrator', 'It flies. But the runway ate farm terraces that people need.'],
+      ['Zuzu', 'Okay. Not the longest one. The right one.'],
+    ],
   },
   checklist: {
     title: 'Find out:',
@@ -36,15 +51,20 @@ export const PLANE_RUNWAY_TEXT = Object.freeze({
     highRanOff: 'Run off the end up high',
     highGood: 'Fly up high and save farms',
   },
-  nameButton: 'What did I learn?',
-  name: {
-    title: 'Thin air needs a longer runway',
-    body: 'Thin air means less lift. So you need more speed. More speed means more runway.',
-    trade: 'A longer runway costs farmland. So make it long enough, not as long as you can.',
-    predictedRight: 'You predicted "longer". You were right!',
-    predictedWrong: 'You predicted "shorter". Your test showed "longer". That is how engineers learn.',
-    gotIt: 'Got it!',
+  name: [
+    ['Narrator', 'Thin air means less lift. So you need more speed. More speed means more runway.'],
+    ['Zuzu', 'High up, the air is lazy. I have to work harder.'],
+  ],
+  feedback: {
+    longer: ['Zuzu', 'You called it. Thin air needs a longer runway.'],
+    shorter: ['Narrator', 'Not this time. Thin air gives less lift, so the plane needs more room.'],
+    same: ['Narrator', 'Close look: the air up here is not the same. It is thinner, so the plane needs more room.'],
   },
+  notebook: 'High place, thin air, longer runway. Longer runway costs land.',
+  jamilla: [
+    "I'm down south, Zuzu. You're up north. We can still work side by side.",
+    'Elephants are big engines too. Big things need a lot of fuel. Come see.',
+  ],
 });
 
 /** Shared by quests 2-6. Lines come from docs/airplane/DIALOGUE.md. */
@@ -65,8 +85,6 @@ export const PLANE_COMMON_TEXT = Object.freeze({
     ['Zuzu', 'No air? Then what holds us up? ...Okay. Now I need to know.'],
   ],
 });
-
-const GYALTHANG = ['Narrator', 'Gyalthang is the Tibetan name for this place. It is high up. The air is thin.'];
 
 export const PLANE_STALL_TEXT = Object.freeze({
   title: 'The Stall',

@@ -36,7 +36,7 @@ for (const [size, [width, height]] of Object.entries(SIZES)) {
 
     for (const id of ['runway', 'stall', 'balance', 'drag', 'engine', 'controls']) {
       test(`${id}: no answer looks chosen until a key is pressed`, async ({ page }) => {
-        await open(page, id, { plane: { [id]: { introSeen: true } } });
+        await open(page, id, { plane: { [id]: { introSeen: true, warmedUp: true } } });
         await ready(page, id);
         expect(await read(page, id, '_ring')).toBeNull();
         await press(page, id, 'ArrowDown');
