@@ -187,10 +187,10 @@
     "max_px": 76,
     "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
     "size": [
-      73,
+      70,
       59
     ],
-    "sha256": "1544a5e37e59a03cd7dfa6b00a39289e0e6cf90969ea58d0b2d06f9b04b108f2",
+    "sha256": "5cd6a7053fe24f78fca1e11557cdf56567d5a02695d9a7d58767c85f83ed9db2",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -232,10 +232,10 @@
     "max_px": 76,
     "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
     "size": [
-      73,
+      70,
       41
     ],
-    "sha256": "5062b2d31370e6e7934f84f472e8f145b0f0516782da7c8360d2142abf1eb353",
+    "sha256": "857c48b10dd17004165be3f69d040c04187de70f874e7deb6aebec3a2eadf436",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",

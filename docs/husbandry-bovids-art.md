@@ -8,8 +8,8 @@ Husbandry art: cattle, zebu and water buffalo (card #339). Every file is status 
 | `hus_cattle_act` | generated | 70x47 | 72 | ground | `4ff0e7970d34e095f1eedb8ff62427f0683fd77f2f28e43d41db770eddf36197` |
 | `hus_zebu_idle` | generated | 49x43 | 72 | ground | `d9dc411f3a44dc044a1e6fd2e658e3edb83dca5075aec35b71fb14b234faaff2` |
 | `hus_zebu_act` | generated | 41x36 | 72 | ground | `7aee5aeb35507b1044223da86839c22fbbb25fdaecaf4ab7170383e8a5575b28` |
-| `hus_buffalo_idle` | generated | 73x59 | 76 | ground | `1544a5e37e59a03cd7dfa6b00a39289e0e6cf90969ea58d0b2d06f9b04b108f2` |
-| `hus_buffalo_act` | generated | 73x41 | 76 | ground | `5062b2d31370e6e7934f84f472e8f145b0f0516782da7c8360d2142abf1eb353` |
+| `hus_buffalo_idle` | generated | 70x59 | 76 | ground | `5cd6a7053fe24f78fca1e11557cdf56567d5a02695d9a7d58767c85f83ed9db2` |
+| `hus_buffalo_act` | generated | 70x41 | 76 | ground | `857c48b10dd17004165be3f69d040c04187de70f874e7deb6aebec3a2eadf436` |
 
 ## Generated recipes
 
