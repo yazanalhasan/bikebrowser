@@ -20,15 +20,28 @@ in reading order.
 - On a detail card, a second name is introduced as "also called", never "real name" or "official name".
 - `meaning` is shown as "What it means: …". If `meaning` is `null`, the line is left out. Never write one to fill the space.
 - Art never supplies a name, meaning or pronunciation. All words come from the record at runtime.
-- **Palestine / Bilad al-Sham (#393):** line 1 is the Arabic name in Arabic script. Line 2 is its
-  romanization. Hebrew and colonial names are not stored in `alsoKnownAs` and never appear on a label;
-  they may occur only inside quoted source titles, citations and URLs. If the specific Arabic name is not
-  yet verified, the label shows the regional name, فلسطين (Palestine) or بلاد الشام (Bilad al-Sham).
-- **Unverified records (proposed, lead to confirm):** signs, map and landmarks show only
-  `verified:'source'` names. `verified:'unverified'` records appear only in the codex, with the badge
-  "not checked yet". Until a name is verified, the sign keeps the text it has today.
+- **Unverified records, outside the Palestine rule below (proposed, lead to confirm):** signs, map and
+  landmarks show only `verified:'source'` names. `verified:'unverified'` records appear only in the codex,
+  with the badge "not checked yet". Until a name is verified, the sign keeps the text it has today.
 - `nativeCheck:'pending'` (today: every record) shows the badge "waiting for a speaker to check" in the
   codex. It does not add text to signs or the map.
+
+### 1.1 Palestine / Bilad al-Sham (#393): overrides every other rule in this spec
+
+It applies to place names on **every surface**: signs, map, landmarks, codex list and detail, zone badge,
+dialogue, quest, journal and pop-ups.
+
+| The specific Arabic name is | Line 1 | Line 2 |
+|---|---|---|
+| verified (`verified:'source'`) | the Arabic name in Arabic script | its romanization |
+| not verified, or not yet in the data; place in Palestine | فلسطين | Palestine |
+| not verified, or not yet in the data; elsewhere in the region | بلاد الشام | Bilad al-Sham |
+
+- An unverified specific name is shown **nowhere**, the codex included. The codex entry shows the regional
+  name and "this place's own name is not checked yet".
+- "Keep the text it has today" never applies here. Today's text is replaced by the regional name.
+- Hebrew and colonial names are not stored in `alsoKnownAs` and never appear as a place name. They may
+  occur only inside quoted source titles, citations and URLs.
 
 ## 2. Label surfaces
 
@@ -192,9 +205,9 @@ Review: `chatgpt-art-director` on the sheets, then again wired in at 1280x720, 1
 
 | #393 requirement | Where met |
 |---|---|
-| Arabic name is the local name and comes first | §1, §3 |
-| No Hebrew or colonial name as a place name in our text or art | §1, §5 |
-| Unverified specific name: use the regional name, never guess | §1, §4.4 (only regional Arabic names used as fixtures) |
+| Arabic name is the local name and comes first | §1.1, §3 |
+| No Hebrew or colonial name as a place name in our text or art | §1.1, §5 |
+| Unverified specific name: use the regional name, never guess | §1.1 (every surface, codex included), §4.4 (only regional Arabic names used as fixtures) |
 
 Open (data or decisions this spec cannot supply):
 
