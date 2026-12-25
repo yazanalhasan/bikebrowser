@@ -1,4 +1,5 @@
 import { evaluateAct1 } from '../systems/act1Progress.js';
+import QUESTS from './quests.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 
 /**
@@ -82,7 +83,9 @@ export const WORLD_LOCATIONS = {
     difficulty: 2,
     entryScene: 'CopperMineScene',
     mapPos: { x: 0.7, y: 0.3 },
-    unlockReq: { reputation: 15, questsAny: ['flat_tire_repair'] },
+    // Either repair quest: "The Bridge That Broke" only needs chain_repair
+    // and sends the child here for copper.
+    unlockReq: { reputation: 15, questsAny: ['flat_tire_repair', 'chain_repair'] },
     rewards: ['copper_ore', 'wire_samples', 'conductivity_knowledge'],
     travelTime: 'Medium ride',
     travelIcon: '🚲',
@@ -236,6 +239,30 @@ export function isLocationUnlocked(locationId, state) {
   if (req.act1Complete && !evaluateAct1(state).complete) return false;
   if (req.ebikeProven && state?.ebike?.proven !== true) return false;
   return true;
+}
+
+/**
+ * What a child reads on tapping a padlock: only the requirements still
+ * missing, with quests named by title rather than save-data id.
+ */
+export function describeLock(loc, state) {
+  const req = loc.unlockReq || {};
+  const completed = state?.completedQuests || [];
+  const activeId = state?.activeQuest?.id;
+  const titles = (ids) => ids.map(id => `"${QUESTS[id].title}"`).join(' or ');
+  const hints = [];
+  if (req.reputation && (state?.reputation || 0) < req.reputation) {
+    hints.push(`Need ${req.reputation} reputation (you have ${state?.reputation || 0}).`);
+  }
+  if (req.questsAny && !req.questsAny.some(q => completed.includes(q))) {
+    hints.push(`Finish ${titles(req.questsAny)}.`);
+  }
+  if (req.questsAnyOrActive
+      && !req.questsAnyOrActive.some(q => completed.includes(q) || q === activeId)) {
+    hints.push(`Start ${titles(req.questsAnyOrActive)}.`);
+  }
+  if (loc.lockHint) hints.push(loc.lockHint);
+  return `${loc.name} is locked. ${hints.join(' ') || 'Keep exploring!'}`;
 }
 
 /** Get all locations with unlock status for map display. */

@@ -376,7 +376,7 @@ const SCENES = {
     },
     unlockReq: {
       reputation: 15,
-      questsAny: ['flat_tire_repair'],
+      questsAny: ['flat_tire_repair', 'chain_repair'],
       hint: 'Build some repair reputation before exploring the mine.',
     },
     region: 'desert',
