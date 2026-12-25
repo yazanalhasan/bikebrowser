@@ -41,13 +41,12 @@ CONTRACT = {
 }
 GENERATED = {  # key -> picked seed (round 6: only the two props that were not redrawn)
     'ebike_charger': 43,
-    'ebike_workbench_overlay': 2004,
 }
 V6 = ('ebike_frame', 'ebike_complete_side', 'ebike_battery_pack', 'ebike_controller', 'ebike_display',
-      'ebike_motor_hub', 'ebike_wiring_loom')
+      'ebike_motor_hub', 'ebike_wiring_loom', 'ebike_workbench_overlay')
 DEVIATIONS = {
     'ebike_charger': 'cable coiled below the box; one lamp window (blank)',
-    'ebike_workbench_overlay': 'bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack',
+    'ebike_workbench_overlay': 'round 6b: EMPTY bench (no vehicle parts on the top or shelf): bare planked top, open shelf, drawers kept from round 5, bike-stand clamp under the frame position, one spanner, one multimeter; no pegboard rack',
     'ebike_frame': 'round 6: the Act 1 Zuzu bike sprite (128x112, same wheels, baseline and size as Act 1) with isolated purple noise removed and the rim halo cleaned; it is the base of ebike_complete_side',
     'ebike_complete_side': 'round 6: ebike_frame + the authored parts composited 1:1 (hub-motor drum, battery enclosure on the down tube, controller on the seat tube, handlebar display, three cables); nothing else differs from ebike_frame (asserted pixel-for-pixel by the test)',
     'ebike_battery_pack': 'round 6: the hero battery, pixel-doubled: rigid blue enclosure parallel to the down tube, dark rail, two straps, LED, connector end',
@@ -104,7 +103,7 @@ def main():
             })
         else:
             row.update({
-                'origin': 'authored', 'source': ('scripts/art/author_ebike_v6.py' if key in V6 else 'scripts/art/author_ebike.py') + ' (Pillow, deterministic, no model)',
+                'origin': 'authored', 'source': ('scripts/art/author_ebike_bench.py' if key == 'ebike_workbench_overlay' else ('scripts/art/author_ebike_v6.py' if key in V6 else 'scripts/art/author_ebike.py')) + ' (Pillow, deterministic, no model)',
                 'seed': None, 'prompt': None, 'model': None, 'loras': None, 'workflow': None,
                 'gpu_index': None,
                 'post': ('authored once, same pixels at 1x in the hero and 2x nearest as the prop; then scripts/art/ebike_gates.py --clean' if key in V6 else 'shapes painted with per-part 1-px outline and top-left light/bottom-right shade'),
@@ -186,7 +185,7 @@ def main():
               'Three gpt-image-2 edits (`gpt_edit_sprite.py`, host api.openai.com, 3 API calls) of the authored hero were tried (`docs/act2-ebike-art-gpt-trial/hero_{a,b,c}_cmp.png`, input left / candidate right). '
               'They harmonised shading but redrew the bike (perspective drift, thinner spokes, hub orange ring and the controller/battery shapes changed), which would break the requirement that ebike_frame and ebike_complete_side are the IDENTICAL base bike and that standalone parts equal the installed parts, so the authored composite was kept.', '',
               '## Generated (unchanged since round 5)', '',
-              '`ebike_charger` (txt2img seed 43) and `ebike_workbench_overlay` (img2img seed 2004) keep their round-5 generation; see the prompts below.', '',
+              '`ebike_charger` (txt2img seed 43) keeps its round-5 generation; see the prompts below. `ebike_workbench_overlay` is now authored (`scripts/art/author_ebike_bench.py`, edited from the round-5 bench kept in `docs/act2-ebike-art-bench-round5-source.png`).', '',
               '## Reproduce', '', '```',
               'python scripts/art/comfy_ebike.py --stage <dir> --key <key> --pick <seed> --write',
               'python scripts/art/comfy_ebike_i2i.py --stage <dir> --key <key> --pick <seed> --denoise <d> --write',

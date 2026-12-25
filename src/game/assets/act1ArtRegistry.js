@@ -287,7 +287,7 @@ export const ACT1_ART = Object.freeze({
   "ebike.ebike_frame": Object.freeze({ key: "ebike.ebike_frame", path: "game/ebike/ebike_frame.png", anchor: "ground", width: 128, height: 112, slot: "ebike_frame" }),
   "ebike.ebike_motor_hub": Object.freeze({ key: "ebike.ebike_motor_hub", path: "game/ebike/ebike_motor_hub.png", anchor: "icon", width: 40, height: 48, slot: "ebike_motor_hub" }),
   "ebike.ebike_wiring_loom": Object.freeze({ key: "ebike.ebike_wiring_loom", path: "game/ebike/ebike_wiring_loom.png", anchor: "icon", width: 60, height: 40, slot: "ebike_wiring_loom" }),
-  "ebike.ebike_workbench_overlay": Object.freeze({ key: "ebike.ebike_workbench_overlay", path: "game/ebike/ebike_workbench_overlay.png", anchor: "ground", width: 176, height: 124, slot: "ebike_workbench_overlay" }),
+  "ebike.ebike_workbench_overlay": Object.freeze({ key: "ebike.ebike_workbench_overlay", path: "game/ebike/ebike_workbench_overlay.png", anchor: "ground", width: 176, height: 115, slot: "ebike_workbench_overlay" }),
   "ebike.icon_battery_full": Object.freeze({ key: "ebike.icon_battery_full", path: "game/ebike/icon_battery_full.png", anchor: "icon", width: 32, height: 32, slot: "icon_battery_full" }),
   "ebike.icon_battery_low": Object.freeze({ key: "ebike.icon_battery_low", path: "game/ebike/icon_battery_low.png", anchor: "icon", width: 32, height: 32, slot: "icon_battery_low" }),
   "ebike.icon_battery_mid": Object.freeze({ key: "ebike.icon_battery_mid", path: "game/ebike/icon_battery_mid.png", anchor: "icon", width: 32, height: 32, slot: "icon_battery_mid" }),

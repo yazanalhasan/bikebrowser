@@ -13,7 +13,7 @@ Round 6 art is authored (no GPU). The two remaining generated props were made on
 | `ebike_charger` | generated | 54x56 | 56 | 43 | `f003c2e7d222643e938fa09af74dac5d8611b916ce44a70a4cc8a96142224d66` | cable coiled below the box; one lamp window (blank) |
 | `ebike_display` | authored | 26x38 | 40 | - | `9f129a248a245d5515484cd312412d5bd6a73a2e99c9536550e45ab03543993c` | round 6: the hero display, pixel-doubled: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable |
 | `ebike_wiring_loom` | authored | 60x40 | 64 | - | `a9183cb92d33e0dc7749b0f15521ef0e93e158738667348b5e8363946cbd56bd` | round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled |
-| `ebike_workbench_overlay` | generated | 176x124 | 192 | 2004 | `cad587f9370c941eaef22c56bfde007d3cc9d1feb12ee19cfc94c5a05a2721f8` | bench with e-bike parts, tools and a cable coil; no bike-stand clamp or pegboard rack |
+| `ebike_workbench_overlay` | authored | 176x115 | 192 | - | `ace3a8a3cc2e595647c4f04cf7276381acfbdec3e3bea6361e554c7008007f89` | round 6b: EMPTY bench (no vehicle parts on the top or shelf): bare planked top, open shelf, drawers kept from round 5, bike-stand clamp under the frame position, one spanner, one multimeter; no pegboard rack |
 | `ebike_complete_side` | authored | 128x112 | 192 | - | `47ac8d5c9c0db99b73df0455f0d7db69c8678c3151ad7b5318e70d90f87c2837` | round 6: ebike_frame + the authored parts composited 1:1 (hub-motor drum, battery enclosure on the down tube, controller on the seat tube, handlebar display, three cables); nothing else differs from ebike_frame (asserted pixel-for-pixel by the test) |
 | `icon_battery_full` | authored | 32x32 | 32 | - | `c9b17fd128d2b1ef33fb6ef01eb523009b56401c789df1e835555e60195189c0` |  |
 | `icon_battery_mid` | authored | 32x32 | 32 | - | `f3b8f3b7f749cf177e020902b670595665918f99c1ed7dc3646d6564dc400b93` |  |
@@ -34,16 +34,6 @@ Prompt: one battery charger brick, boxy charcoal grey plastic case with a green 
 
 Negative: cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, game console, buttons, d-pad, screen, 
 
-### ebike_workbench_overlay (seed 2004, raw sha256 `272e4148cf709ef7def88500bbd8c1a655d17a4b15011a41561aef5d874a8cc1`, GPU 1)
-
-Mode: img2img, denoise: 0.6
-
-Init image: Act 1 sprite props/workbench.png enlarged 11x nearest on flat grey with e-bike part collage (bench); init sha256 b83011d5524d694e7dfedb5aa94040c1a373ccd864054a4b68a683caa68dc772
-
-Prompt: a sturdy wooden e-bike assembly workbench seen from the front, wood grain, on top a blue-grey lithium battery pack, a small silver motor controller box, a yellow multimeter with two probe leads, a coil of red and black cable, a charger with a green light, spanners and pliers and a parts tray of screws, drawers below, pixel art game sprite, 16-bit SNES era, rich shading with many tones, soft light from the top left, dark warm brown outline, detailed texture
-
-Negative: text, letters, numbers, logo, brand name, watermark, person, hand, rider, photo, realistic, blurry, background scenery, floor, cropped, 
-
 ## Act 1 measured gates (scripts/art/ebike_gates.py)
 
 The predicates of `purple_edge_audit.edge_purple`, `lab_purple.ring_purple`, `dekey_fringe.is_keyish` and `peel_key_shadow.dark_violet`, on the OUTER silhouette (the see-through gaps between spokes are filled; Act 1 exempts the bikes there). Counts of defect pixels before and after `ebike_gates.py --clean` (round 6 rows: the raw authored output vs the shipped file; the other rows: round 5). Zero is a pass.
@@ -58,7 +48,7 @@ The predicates of `purple_edge_audit.edge_purple`, `lab_purple.ring_purple`, `de
 | ebike_frame.png | 662 | 0 | 587 | 0 | 0 | 0 | 374 | 0 |
 | ebike_motor_hub.png | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ebike_wiring_loom.png | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| ebike_workbench_overlay.png | 20 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+| ebike_workbench_overlay.png | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | icon_battery_full.png | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | icon_battery_low.png | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | icon_battery_mid.png | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -78,7 +68,7 @@ Three gpt-image-2 edits (`gpt_edit_sprite.py`, host api.openai.com, 3 API calls)
 
 ## Generated (unchanged since round 5)
 
-`ebike_charger` (txt2img seed 43) and `ebike_workbench_overlay` (img2img seed 2004) keep their round-5 generation; see the prompts below.
+`ebike_charger` (txt2img seed 43) keeps its round-5 generation; see the prompts below. `ebike_workbench_overlay` is now authored (`scripts/art/author_ebike_bench.py`, edited from the round-5 bench kept in `docs/act2-ebike-art-bench-round5-source.png`).
 
 ## Reproduce
 
