@@ -177,6 +177,30 @@ test('a slider: "-" at the left end, "+" at the right, the track between', () =>
   assert.deepEqual(sliderPress(r, 476), { value: 100 });
 });
 
+test('"failure point" and "starting point" are explained under the line that says them', async () => {
+  const text = await import('../src/renderer/game/data/carText.js');
+  const lines = [];
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (typeof node.id === 'string' && typeof node.speaker === 'string') lines.push(node);
+    else Object.values(node).forEach(walk);
+  };
+  Object.values(text).forEach(walk);
+  let seen = 0;
+  for (const line of lines) {
+    for (const term of ['failure point', 'starting point']) {
+      if (!line.text.includes(term)) continue;
+      seen += 1;
+      assert.match(line.explain || '', new RegExp(`^${term} means: `, 'i'), line.id);
+    }
+  }
+  assert.equal(seen, 12);
+  const game = play(scene('cooling'));
+  assert.match(game.view().text, /What's the failure point\?$/, 'the written line is unchanged');
+  assert.equal(game.view().explain, 'Failure point means: what goes wrong first.');
+  assert.equal(game.drain().explain, '', 'no explanation once the line is gone');
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

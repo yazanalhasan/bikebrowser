@@ -10,7 +10,10 @@
  * `name.options` id 'right' is the true sentence.
  */
 
-const by = (speaker) => (id, text) => Object.freeze({ speaker, id, text });
+const by = (speaker) => (id, text, explain = '') => Object.freeze({ speaker, id, text, explain });
+// not in the script: the playtest review found a 9-year-old cannot follow these
+const FAILURE = 'Failure point means: what goes wrong first.';
+const START = 'Starting point means: how things are before we change them.';
 const zuzu = by('Zuzu');
 const jamilla = by('Jamilla');
 const narrator = by('Narrator');
@@ -31,7 +34,7 @@ export const CAR_UI = Object.freeze({
 
 export const CAR_DONE_LINES = Object.freeze([
   zuzu('car.done.zuzu', 'It runs! Cool, stops, rides, protects and charges.'),
-  jamilla('car.done.jamilla', "And what's the starting point next time?"),
+  jamilla('car.done.jamilla', "And what's the starting point next time?", START),
   zuzu('car.done.lesson', "What we need the car to do. There's no best car, only the best fit."),
   narrator('car.done.note', 'Car build complete: five tests, five trade-offs.'),
 ]);
@@ -39,10 +42,10 @@ export const CAR_DONE_LINES = Object.freeze([
 export const CAR_QUEST_TEXT = Object.freeze({
   cooling: {
     title: 'Too Hot, Too Cold',
-    offer: zuzu('car.q1.offer', "Look at that needle! The engine is too hot. What's the failure point?"),
+    offer: zuzu('car.q1.offer', "Look at that needle! The engine is too hot. What's the failure point?", FAILURE),
     again: zuzu('car.q1.again', "Still hot. Let's test it."),
     safety: narrator('car.q1.safety', 'Hot engine water can burn you. Never open a hot radiator cap.'),
-    jamilla: jamilla('car.q1.jamilla', "What's the starting point? Look at the needle before we change anything."),
+    jamilla: jamilla('car.q1.jamilla', "What's the starting point? Look at the needle before we change anything.", START),
     predict: {
       question: 'Is more cooling always better?',
       options: [
@@ -71,10 +74,10 @@ export const CAR_QUEST_TEXT = Object.freeze({
   },
   braking: {
     title: 'The Downhill Stop',
-    offer: zuzu('car.q2.offer', "I braked and the back wheels skidded first. What's the failure point?"),
+    offer: zuzu('car.q2.offer', "I braked and the back wheels skidded first. What's the failure point?", FAILURE),
     again: zuzu('car.q2.again', "Skid marks. Let's test the brakes."),
     safety: narrator('car.q2.safety', 'This is a closed test road. No people, no animals on it.'),
-    jamilla: jamilla('car.q2.jamilla', "What's the starting point? Where is the weight before you brake?"),
+    jamilla: jamilla('car.q2.jamilla', "What's the starting point? Where is the weight before you brake?", START),
     predict: {
       question: 'When a car brakes, which end gets more weight?',
       options: [
@@ -100,9 +103,9 @@ export const CAR_QUEST_TEXT = Object.freeze({
   },
   suspension: {
     title: 'The Bumpy Road',
-    offer: zuzu('car.q3.offer', "This road is shaking my teeth loose! What's the failure point?"),
+    offer: zuzu('car.q3.offer', "This road is shaking my teeth loose! What's the failure point?", FAILURE),
     again: zuzu('car.q3.again', "Still shaking. Let's test it."),
-    jamilla: jamilla('car.q3.jamilla', "What's the starting point? Drive it once and watch the cup."),
+    jamilla: jamilla('car.q3.jamilla', "What's the starting point? Drive it once and watch the cup.", START),
     predict: {
       question: 'Can one spring setting be the softest ride and the best turning?',
       options: [
@@ -129,10 +132,10 @@ export const CAR_QUEST_TEXT = Object.freeze({
 
   stiffness: {
     title: 'The Narrow Pass',
-    offer: zuzu('car.q4.offer', "Tight pass, big rocks. If we crash, what's the failure point?"),
+    offer: zuzu('car.q4.offer', "Tight pass, big rocks. If we crash, what's the failure point?", FAILURE),
     again: zuzu('car.q4.again', "The dummy is ready. Let's test it."),
     safety: narrator('car.q4.safety', 'Only the dummy rides in crash tests. Real people wear seat belts on every trip.'),
-    jamilla: jamilla('car.q4.jamilla', "What's the starting point? Where do the people sit?"),
+    jamilla: jamilla('car.q4.jamilla', "What's the starting point? Where do the people sit?", START),
     predict: {
       question: 'How should we build the car?',
       options: [
@@ -161,7 +164,7 @@ export const CAR_QUEST_TEXT = Object.freeze({
     offer: zuzu('car.q5.offer', "This old engine wastes so much. Let's make the car electric!"),
     again: zuzu('car.q5.again', "Two battery packs on the bench. Let's test them."),
     safety: narrator('car.q5.safety', 'Car batteries can give a deadly shock. Only a trained adult touches them. You test on the screen.'),
-    jamilla: jamilla('car.q5.jamilla', "What's the starting point? Where do you drive, and how often?"),
+    jamilla: jamilla('car.q5.jamilla', "What's the starting point? Where do you drive, and how often?", START),
     power: zuzu('car.q5.power', 'Volts are the push. Amps are the flow. Push times flow is power.'),
     predict: {
       question: 'Same charging power, double the voltage. What happens to the heat in the wire?',
@@ -244,9 +247,9 @@ export const DREAM_TEXT = Object.freeze({
   title: 'The Dream Frame',
   intro: [
     zuzu('car.dream.offer', 'Look at my drawing! The lightest frame ever. Let\'s build it!'),
-    jamilla('car.dream.jamilla', "What's the starting point? What tools are on the wall?"),
+    jamilla('car.dream.jamilla', "What's the starting point? What tools are on the wall?", START),
     narrator('car.dream.tools', 'The dream frame needs a giant oven. The garage has a saw, a drill, bolts and a welder.'),
-    zuzu('car.dream.failure', "What's the failure point? ...Oh. We don't have the oven."),
+    zuzu('car.dream.failure', "What's the failure point? ...Oh. We don't have the oven.", FAILURE),
   ],
   question: 'We leave in three days. Which frame gets us there?',
   options: [

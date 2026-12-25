@@ -37,6 +37,7 @@ export function view(session) {
     speaker: line ? line.speaker : v.speaker || '',
     text: line ? line.text : v.text || '',
     lineId: line?.id || null,
+    explain: line?.explain || '',
     next: Boolean(line),
     choices: line ? [] : v.choices || [],
     test: line ? null : v.test || null,

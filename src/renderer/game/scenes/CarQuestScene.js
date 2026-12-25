@@ -192,6 +192,7 @@ export default class CarQuestScene extends Phaser.Scene {
     this._status = this._label('readStatus', { fontSize: '14px', fontStyle: 'bold' });
     this._speaker = this._label('speaker', { fontSize: '12px', fontStyle: 'bold', color: C.warn });
     this._line = this._label('line', { fontSize: '16px' });
+    this._explain = this._label('explain', { fontSize: '13px', color: C.dim });
     this._camelTexts = ['camelLine', 'camelTitle', 'camelStatus', 'camelFact']
       .map((name) => this._label(name, { fontSize: name === 'camelFact' ? '12px' : '13px', color: name === 'camelStatus' ? C.cream : C.dim }));
     this._tools = [0, 1, 2, 3, 4].map((i) => ({
@@ -257,6 +258,7 @@ export default class CarQuestScene extends Phaser.Scene {
 
     this._say(this._speaker, v.speaker);
     this._say(this._line, v.text);
+    this._say(this._explain, v.explain);
 
     const nextId = this._nextId();
     if (v.next) this._show(this._next, CAR_UI.next, () => this._send({ type: 'next' }));
