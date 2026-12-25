@@ -188,3 +188,9 @@ test('a finished quest is left on a setting that works, whatever was tried last'
   }
   assert.equal(controls.failed(controls.run({ airspeed: 'slow', deflection: 4 })), true);
 });
+
+test('the Gyalthang line says what Gyalthang is the name of', () => {
+  for (const words of [text.PLANE_STALL_TEXT, text.PLANE_ENGINE_TEXT, text.PLANE_CONTROLS_TEXT]) {
+    assert.match(words.intro[0][1], /Gyalthang is the Tibetan name for this place\./);
+  }
+});

@@ -66,7 +66,7 @@ export const PLANE_COMMON_TEXT = Object.freeze({
   ],
 });
 
-const GYALTHANG = ['Narrator', 'Gyalthang is the Tibetan name. It is high up. The air is thin.'];
+const GYALTHANG = ['Narrator', 'Gyalthang is the Tibetan name for this place. It is high up. The air is thin.'];
 
 export const PLANE_STALL_TEXT = Object.freeze({
   title: 'The Stall',
