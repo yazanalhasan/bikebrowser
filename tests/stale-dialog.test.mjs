@@ -17,6 +17,12 @@ test('offers, quest steps and an empty box are not touched', () => {
   assert.equal(isStaleInformationalDialog(undefined), false);
 });
 
+test('once-only news survives a scene start: the end-of-Act-1 line is marked and kept', () => {
+  assert.equal(isStaleInformationalDialog({ text: 'I did it!', choices: null, step: null, keepAcrossScenes: true }), false);
+  const src = fs.readFileSync(new URL('../src/renderer/game/GameContainer.jsx', import.meta.url), 'utf8');
+  assert.match(src, /Bike GPS map\.',\s+choices: null,\s+step: null,[^}]*keepAcrossScenes: true/);
+});
+
 test('every local scene runs the check when it starts (LocalSceneBase.create)', () => {
   const src = fs.readFileSync(new URL('../src/renderer/game/scenes/LocalSceneBase.js', import.meta.url), 'utf8');
   assert.match(src, /isStaleInformationalDialog\(this\.registry\.get\('dialogEvent'\)\)\) this\.registry\.set\('dialogEvent', null\)/);

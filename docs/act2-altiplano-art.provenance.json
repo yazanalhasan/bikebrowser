@@ -451,7 +451,7 @@
    22,
    34
   ],
-  "sha256": "45483d60314fff4fb269d9a2ca5d65e67fb2b142487ad951ff30bec793d342d6",
+  "sha256": "067902fa2d5062126b4e7cafe13875a733f0c6ea750532700c4cd85bd077aaa4",
   "date": "2026-12-24",
   "status": "reference",
   "what": "plain screw-lid glass jar of cloudy brine",
@@ -471,7 +471,7 @@
     "weight": 1.1
    }
   ],
-  "workflow": "SDXL render -> keyed on its outline; empty glass made transparent; sediment recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline",
+  "workflow": "SDXL render -> keyed on its outline; glass tinted pale with a glint; sediment recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline",
   "raw_sha256": "aa278918bdc7f60cf0fddcf282b18e16bee6b0f55742a215b19dd3ce34a94b70",
   "gpu_index": 1,
   "reference_images": "none: text prompt only; no image of any kind was given to the model"
@@ -780,16 +780,16 @@
   "anchor": "icon",
   "max_px": 400,
   "size": [
-   400,
-   240
+   384,
+   224
   ],
-  "sha256": "5b9908666a212f17fa007114eaa4c1ade45afc0dde86645d290c018ce4e49671",
+  "sha256": "a690039d5478c76805162285c6de6b6547439cf1716b8e2c63f0263f9cabb204",
   "date": "2026-12-24",
   "status": "reference",
   "what": "ragged-edged salt-crust ground patch (400x240) cut from a seamless salt tile; laid under the ponds",
   "origin": "generated",
   "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
-  "seed": 92101,
+  "seed": 92103,
   "prompt": "pixel art, seamless deeply cracked dry lake bed texture, top-down view from directly above, large irregular polygonal plates of pale cream dried clay, thin soft tan crack lines, low contrast, flat even lighting, game ground tile texture, fills the whole image",
   "model": "sd_xl_base_1.0.safetensors",
   "host": "local ComfyUI (GPU1)",
@@ -803,8 +803,8 @@
     "weight": 1.1
    }
   ],
-  "workflow": "SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled tile, pulled toward warm bone, mean colour matched to the reviewed patch",
-  "raw_sha256": "4c2c1ae156a9332d5a187877877a2dfb085fd0f9c0ebd2ccab93af84dbb613a7",
+  "workflow": "SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled tile, pulled toward warm bone, crack contrast raised, warmed, outlined rim",
+  "raw_sha256": "a90350efb079374051b13e66fcfd452e3d8164854386b540f254eda5bf1a55d2",
   "gpu_index": 1,
   "reference_images": "none: text prompt only; no image of any kind was given to the model"
  },

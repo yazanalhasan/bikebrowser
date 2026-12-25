@@ -58,11 +58,18 @@ def salt(stage, final, seed):
     tile = os.path.join(final, 'tile_salt.png')
     ac.cut_tile(os.path.join(stage, 'salt_%d_raw.png' % seed), tile, 256)
     out = os.path.join(final, 'altiplano_salt_patch.png')
-    ac.salt_patch(tile, out)
+    ac.salt_patch(tile, out, size=(384, 224))
     # the local render is tan; bring the crust to the value of the reviewed patch so it still reads as salt
     a = np.array(Image.open(out).convert('RGBA')).astype(float)
     on = a[..., 3] > 0
-    a[on, :3] = np.clip(a[on, :3] + (REFERENCE_SALT - a[on, :3].mean(axis=0)), 0, 255)
+    mean = a[on, :3].mean(axis=0)
+    delta = (a[on, :3] - mean) * 1.9
+    delta = np.where(delta < 0, delta * np.array([0.8, 1.0, 1.2]), delta)  # brown cracks, not grey ones
+    a[on, :3] = np.clip(REFERENCE_SALT + np.array([8.0, 1.0, -10.0]) + delta, 0, 255)
+    # Act 1 edge: a 2 px warm-brown rim with the outline colour on the outermost pixel
+    depth = ndi.distance_transform_edt(np.pad(on, 1))[1:-1, 1:-1]
+    a[on & (depth <= 3), :3] = (120, 92, 70)
+    a[on & (depth <= 1.5), :3] = ac.OUTLINE
     Image.fromarray(a.astype(np.uint8), 'RGBA').save(out)
 
 
@@ -83,14 +90,26 @@ def jar(stage, final, seed):
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     h = y1 - y0
     row = (np.arange(rgb.shape[0])[:, None] - y0) / float(h)
-    empty = sil & (np.abs(rgb - bg).max(axis=2) < 22)
-    empty &= ndi.binary_erosion(sil, structure=ac.EIGHT, iterations=24) & (row > 0.36)
-    empty = ndi.binary_opening(empty, structure=ac.EIGHT, iterations=6)
+    # Holes here made the lid float and the jar read as a padlock at game size (ChatGPT review 4), so the glass
+    # is solid and pale: tinted, one bright glint, and a clear surface line on the brine.
+    inner = ndi.binary_erosion(sil, structure=ac.EIGHT, iterations=22)
+    glass = inner & (np.abs(rgb - bg).max(axis=2) < 30) & (row > 0.34)
+    rgb[glass] = [182.0, 208.0, 212.0]
+    lid = sil & (row < 0.32)
+    rgb[lid] = np.clip(rgb[lid] * 1.25 + 28, 0, 255)
     brine = sil & (r > b + 18) & (row > 0.55) & ~ndi.binary_dilation(~sil, iterations=18)
     brine = ndi.binary_fill_holes(ndi.binary_closing(brine, iterations=4))
     shade = lum[brine] - lum[brine].mean()
-    rgb[brine] = np.clip(np.array([168.0, 184.0, 160.0]) + shade[:, None] * 0.9, 0, 255)
-    alpha = (sil & ~empty).astype(np.uint8)
+    rgb[brine] = np.clip(np.array([140.0, 164.0, 122.0]) + shade[:, None] * 0.9, 0, 255)
+    top = np.nonzero(brine.any(axis=1))[0].min()
+    surface = brine & (np.arange(rgb.shape[0])[:, None] < top + 30)
+    rgb[surface] = [222.0, 232.0, 196.0]
+    w = x1 - x0
+    glint = inner & ~brine & (row > 0.40) & (row < 0.84)
+    glint[:, :x0 + int(w * 0.18)] = False
+    glint[:, x0 + int(w * 0.30):] = False
+    rgb[glint] = [244.0, 250.0, 248.0]
+    alpha = sil.astype(np.uint8)
     im = ac.finish_sprite(rgb[y0:y1, x0:x1].astype(np.uint8), alpha[y0:y1, x0:x1], 34)
     im.save(os.path.join(final, 'altiplano_brine_jar.png'))
 
@@ -133,9 +152,9 @@ def main():
                              'palette lock'),
         'altiplano_salt_patch': ('salt_%d' % a.salt, None,
                                  'SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled '
-                                 'tile, pulled toward warm bone, mean colour matched to the reviewed patch'),
+                                 'tile, pulled toward warm bone, crack contrast raised, warmed, outlined rim'),
         'altiplano_brine_jar': ('jar_%d' % a.jar, None,
-                                'SDXL render -> keyed on its outline; empty glass made transparent; sediment '
+                                'SDXL render -> keyed on its outline; glass tinted pale with a glint; sediment '
                                 'recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline'),
     }
     prov_path = os.path.join(REPO, 'docs', 'act2-altiplano-art.provenance.json')

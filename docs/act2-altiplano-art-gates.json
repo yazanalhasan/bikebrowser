@@ -240,7 +240,7 @@
  "altiplano_brine_jar": {
   "before": {
    "edge_purple": 0,
-   "ring_purple": 2,
+   "ring_purple": 0,
    "keyish": 0,
    "dark_violet": 0
   },

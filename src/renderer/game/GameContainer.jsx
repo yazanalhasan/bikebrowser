@@ -705,6 +705,8 @@ export default function GameContainer() {
             + 'Desert" on the Bike GPS map.',
           choices: null,
           step: null,
+          // Said once per act; a scene starting underneath must not wipe it (systems/staleDialog.js).
+          keepAcrossScenes: true,
         });
       }
 

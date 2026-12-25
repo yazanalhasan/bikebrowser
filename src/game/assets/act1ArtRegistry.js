@@ -293,7 +293,7 @@ export const ACT1_ART = Object.freeze({
   "altiplano.altiplano_rope_h": Object.freeze({ key: "altiplano.altiplano_rope_h", path: "game/altiplano/altiplano_rope_h.png", anchor: "ground", width: 166, height: 60, slot: "altiplano_rope_h" }),
   "altiplano.altiplano_rope_v": Object.freeze({ key: "altiplano.altiplano_rope_v", path: "game/altiplano/altiplano_rope_v.png", anchor: "ground", width: 26, height: 98, slot: "altiplano_rope_v" }),
   "altiplano.altiplano_route_board": Object.freeze({ key: "altiplano.altiplano_route_board", path: "game/altiplano/altiplano_route_board.png", anchor: "ground", width: 62, height: 82, slot: "altiplano_route_board" }),
-  "altiplano.altiplano_salt_patch": Object.freeze({ key: "altiplano.altiplano_salt_patch", path: "game/altiplano/altiplano_salt_patch.png", anchor: "icon", width: 400, height: 240, slot: "altiplano_salt_patch" }),
+  "altiplano.altiplano_salt_patch": Object.freeze({ key: "altiplano.altiplano_salt_patch", path: "game/altiplano/altiplano_salt_patch.png", anchor: "icon", width: 384, height: 224, slot: "altiplano_salt_patch" }),
   "altiplano.altiplano_scale": Object.freeze({ key: "altiplano.altiplano_scale", path: "game/altiplano/altiplano_scale.png", anchor: "ground", width: 62, height: 58, slot: "altiplano_scale" }),
   "altiplano.altiplano_silver_ore": Object.freeze({ key: "altiplano.altiplano_silver_ore", path: "game/altiplano/altiplano_silver_ore.png", anchor: "icon", width: 32, height: 30, slot: "altiplano_silver_ore" }),
   "altiplano.altiplano_solar_post": Object.freeze({ key: "altiplano.altiplano_solar_post", path: "game/altiplano/altiplano_solar_post.png", anchor: "ground", width: 43, height: 78, slot: "altiplano_solar_post" }),

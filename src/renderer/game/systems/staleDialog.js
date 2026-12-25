@@ -9,9 +9,11 @@
  *
  * Informational lines never carry over a scene start. Dialogs with choices or a quest step are
  * left alone: those are the offers and steps other systems queue deliberately before a transition.
+ * So is a line marked `keepAcrossScenes`: news said once (the end of Act 1) that must not be lost if a
+ * scene happens to start before the child has read it.
  */
 export function isStaleInformationalDialog(dialog) {
   if (!dialog || typeof dialog !== 'object') return false;
   const hasChoices = Array.isArray(dialog.choices) && dialog.choices.length > 0;
-  return !hasChoices && !dialog.step;
+  return !hasChoices && !dialog.step && !dialog.keepAcrossScenes;
 }

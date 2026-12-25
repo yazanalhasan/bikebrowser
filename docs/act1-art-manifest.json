@@ -10469,7 +10469,7 @@
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
-      "sha256": "45483d60314fff4fb269d9a2ca5d65e67fb2b142487ad951ff30bec793d342d6",
+      "sha256": "067902fa2d5062126b4e7cafe13875a733f0c6ea750532700c4cd85bd077aaa4",
       "qa": {
         "score": 4,
         "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
@@ -10478,7 +10478,7 @@
         "tool": "sd_xl_base_1.0.safetensors + bbact1style_v2.safetensors + pixel-art-xl.safetensors (local ComfyUI)",
         "seed": 93024,
         "date": "2026-12-24",
-        "post": "SDXL render -> keyed on its outline; empty glass made transparent; sediment recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline",
+        "post": "SDXL render -> keyed on its outline; glass tinted pale with a glint; sediment recoloured to pale brine -> box downsample -> palette lock -> 1px #2a1a14 outline",
         "raw_sha256": "aa278918bdc7f60cf0fddcf282b18e16bee6b0f55742a215b19dd3ce34a94b70"
       }
     },
@@ -10787,23 +10787,23 @@
       "replaces": "new (Act 2 region slice 1)",
       "scenes": "AltiplanoScene",
       "size": [
-        400,
-        240
+        384,
+        224
       ],
       "anchor_hint": "icon",
       "status": "reference",
       "source": "scripts/art/comfy_altiplano.py then scripts/art/register_altiplano_local.py",
-      "sha256": "5b9908666a212f17fa007114eaa4c1ade45afc0dde86645d290c018ce4e49671",
+      "sha256": "a690039d5478c76805162285c6de6b6547439cf1716b8e2c63f0263f9cabb204",
       "qa": {
         "score": 4,
         "notes": "P1 2026-12-24: viewed on a contact sheet and in the scene beside Act 1 art; no text; status reference pending owner curation"
       },
       "provenance": {
         "tool": "sd_xl_base_1.0.safetensors + bbact1style_v2.safetensors + pixel-art-xl.safetensors (local ComfyUI)",
-        "seed": 92101,
+        "seed": 92103,
         "date": "2026-12-24",
-        "post": "SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled tile, pulled toward warm bone, mean colour matched to the reviewed patch",
-        "raw_sha256": "4c2c1ae156a9332d5a187877877a2dfb085fd0f9c0ebd2ccab93af84dbb613a7"
+        "post": "SDXL render -> box downsample -> offset-blend seam -> ragged mask over the tiled tile, pulled toward warm bone, crack contrast raised, warmed, outlined rim",
+        "raw_sha256": "a90350efb079374051b13e66fcfd452e3d8164854386b540f254eda5bf1a55d2"
       }
     },
     {
