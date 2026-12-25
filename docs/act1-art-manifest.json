@@ -11231,6 +11231,153 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "andes_zone_machu_picchu",
+      "target_repo_path": "public/game/andes-zones/andes_zone_machu_picchu.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+      "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+      "size": [
+        336,
+        192
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "286b836b19defe1a47157809bf0d1cf6e027fd8e67ddd79bc2768294b2bc36cd",
+      "qa": {
+        "score": 4,
+        "notes": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+        "prompt": "the ruins of Machu Picchu in the Peruvian Andes: many long curved green grass-covered stone terraces stepping down a steep ridge, small grey dry-stone buildings with steep thatched roofs on the ridge, a sharp tall forested peak rising behind like Huayna Picchu, white clouds drifting through the valley, deep green mountains, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+        "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, waterfall, desert, snow field, city, wall of bricks, ",
+        "seed": 5,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1344x768",
+        "post": "nearest 4x down to 336x192, 48-colour median cut",
+        "raw_sha256": "15f4d3544e3d605a8d776380263b0baf54bec52e69849dbd221978378f0d748b",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_zone_qhapaq_nan",
+      "target_repo_path": "public/game/andes-zones/andes_zone_qhapaq_nan.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+      "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+      "size": [
+        336,
+        192
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "0165734702ffaf15c32b06831ee6f729419b565a81c7bee71a0ca106fb9068d3",
+      "qa": {
+        "score": 4,
+        "notes": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+        "prompt": "the Inca road Qhapaq Nan in the high Andes: a narrow path of flat fitted grey stones and stone steps winding up a grassy mountain pass, low dry-stone walls along the edges, yellow ichu grass, snow-capped peaks and a pale blue sky in the distance, nobody on the road, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+        "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, asphalt, railway, bridge, modern road, car, ",
+        "seed": 6,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1344x768",
+        "post": "nearest 4x down to 336x192, 48-colour median cut",
+        "raw_sha256": "c48230a00ac68bb21497275695eceb1553233c208b29f48f353a2038ab255607",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_zone_titicaca",
+      "target_repo_path": "public/game/andes-zones/andes_zone_titicaca.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+      "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+      "size": [
+        336,
+        192
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "c8ec87739827a8fbed652447e14ba3af103aad8de57dd5c48a724902bfdb5b26",
+      "qa": {
+        "score": 4,
+        "notes": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+        "prompt": "Lake Titicaca high in the Andes: a wide calm deep blue lake, two traditional golden totora reed boats with curved raised bow and stern floating on the water, a small floating island of yellow reeds, snow-capped peaks and low brown hills far away across the water, clear pale sky, nobody aboard, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+        "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, sea, ocean, beach, palm, sailboat, motor boat, cruise, pier, houses, ",
+        "seed": 3,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1344x768",
+        "post": "nearest 4x down to 336x192, 48-colour median cut",
+        "raw_sha256": "a3199972c9b472482b8e95f65dd0ea18bd074c0be40ccc3eeb986da33306d535",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
     }
   ]
 }

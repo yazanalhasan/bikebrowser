@@ -1,0 +1,33 @@
+{
+  "title": "Andes landmark zone backdrops",
+  "card": 270,
+  "const": "ANDES_ZONES",
+  "fn": "andesZonesArtKey",
+  "prefix": "andesZones",
+  "dir": "public/game/andes-zones",
+  "contract": "src/renderer/game/data/andesZonesArt.js",
+  "provenance": "docs/andes-zones-art.provenance.json",
+  "doc": "docs/andes-zones-art.md",
+  "gates": "docs/andes-zones-art.gates.json",
+  "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+  "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+  "authored_source": "none",
+  "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+  "manifest_kind": {"zone": "scene_ground"},
+  "qa_note": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation",
+  "seeds_surveyed": "6 seeds per zone, picked by eye from a contact sheet",
+  "reproduce": [
+    "python scripts/art/comfy_andes_zones.py --stage <dir> --key machu --seed 1 2 3 4 5 6   # server on GPU1 with --use-pytorch-cross-attention",
+    "python scripts/art/comfy_andes_zones.py --stage <dir> --key qhapaq --seed 1 2 3 4 5 6",
+    "python scripts/art/comfy_andes_zones.py --stage <dir> --key titicaca --seed 1 2 3 4 5 6"
+  ],
+  "intro": "Three zone backdrops for the Altiplano scene (ruling #368: extend the existing scene). Every file is status **reference** (owner curation pending), **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, **GPU1 only**, GPU0 never used; no image of any kind reached the model; no paid call), 1344x768 render reduced 4x nearest-neighbour to 336x192 and locked to 48 colours. No people, no text, no flag. The reed boats are drawn as curved-ended golden reed boats; the exact boat type is unverified placeholder art. Machine-readable copy: the .provenance.json beside this file.",
+  "items": [
+    {"key": "andes_zone_machu_picchu", "file": "andes_zone_machu_picchu.png", "kind": "zone", "anchor": "backdrop", "max_px": 336, "origin": "generated", "stem": "machu_5",
+     "description": "Machu Picchu: grass terraces and stone ruins on the ridge under the sharp peak behind, cloud and green valleys.", "post": "nearest 4x down to 336x192, 48-colour median cut"},
+    {"key": "andes_zone_qhapaq_nan", "file": "andes_zone_qhapaq_nan.png", "kind": "zone", "anchor": "backdrop", "max_px": 336, "origin": "generated", "stem": "qhapaq_6",
+     "description": "Qhapaq Nan: a stepped stone road climbing a grassy pass toward snow peaks.", "post": "nearest 4x down to 336x192, 48-colour median cut"},
+    {"key": "andes_zone_titicaca", "file": "andes_zone_titicaca.png", "kind": "zone", "anchor": "backdrop", "max_px": 336, "origin": "generated", "stem": "titicaca_3",
+     "description": "Lake Titicaca: a wide high blue lake with a golden reed boat and reed beds under snow-capped peaks.", "post": "nearest 4x down to 336x192, 48-colour median cut"}
+  ]
+}

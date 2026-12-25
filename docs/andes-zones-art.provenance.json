@@ -1,0 +1,137 @@
+[
+  {
+    "key": "andes_zone_machu_picchu",
+    "file": "public/game/andes-zones/andes_zone_machu_picchu.png",
+    "kind": "zone",
+    "anchor": "backdrop",
+    "max_px": 336,
+    "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+    "size": [
+      336,
+      192
+    ],
+    "sha256": "286b836b19defe1a47157809bf0d1cf6e027fd8e67ddd79bc2768294b2bc36cd",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Machu Picchu: grass terraces and stone ruins on the ridge under the sharp peak behind, cloud and green valleys.",
+    "post": "nearest 4x down to 336x192, 48-colour median cut",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 5,
+    "prompt": "the ruins of Machu Picchu in the Peruvian Andes: many long curved green grass-covered stone terraces stepping down a steep ridge, small grey dry-stone buildings with steep thatched roofs on the ridge, a sharp tall forested peak rising behind like Huayna Picchu, white clouds drifting through the valley, deep green mountains, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+    "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, waterfall, desert, snow field, city, wall of bricks, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1344x768",
+    "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+    "raw_sha256": "15f4d3544e3d605a8d776380263b0baf54bec52e69849dbd221978378f0d748b",
+    "raw_file": "machu_5_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 10.3,
+    "seeds_surveyed": "6 seeds per zone, picked by eye from a contact sheet"
+  },
+  {
+    "key": "andes_zone_qhapaq_nan",
+    "file": "public/game/andes-zones/andes_zone_qhapaq_nan.png",
+    "kind": "zone",
+    "anchor": "backdrop",
+    "max_px": 336,
+    "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+    "size": [
+      336,
+      192
+    ],
+    "sha256": "0165734702ffaf15c32b06831ee6f729419b565a81c7bee71a0ca106fb9068d3",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Qhapaq Nan: a stepped stone road climbing a grassy pass toward snow peaks.",
+    "post": "nearest 4x down to 336x192, 48-colour median cut",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 6,
+    "prompt": "the Inca road Qhapaq Nan in the high Andes: a narrow path of flat fitted grey stones and stone steps winding up a grassy mountain pass, low dry-stone walls along the edges, yellow ichu grass, snow-capped peaks and a pale blue sky in the distance, nobody on the road, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+    "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, asphalt, railway, bridge, modern road, car, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1344x768",
+    "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+    "raw_sha256": "c48230a00ac68bb21497275695eceb1553233c208b29f48f353a2038ab255607",
+    "raw_file": "qhapaq_6_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 10.1,
+    "seeds_surveyed": "6 seeds per zone, picked by eye from a contact sheet"
+  },
+  {
+    "key": "andes_zone_titicaca",
+    "file": "public/game/andes-zones/andes_zone_titicaca.png",
+    "kind": "zone",
+    "anchor": "backdrop",
+    "max_px": 336,
+    "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+    "size": [
+      336,
+      192
+    ],
+    "sha256": "c8ec87739827a8fbed652447e14ba3af103aad8de57dd5c48a724902bfdb5b26",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Lake Titicaca: a wide high blue lake with a golden reed boat and reed beds under snow-capped peaks.",
+    "post": "nearest 4x down to 336x192, 48-colour median cut",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 3,
+    "prompt": "Lake Titicaca high in the Andes: a wide calm deep blue lake, two traditional golden totora reed boats with curved raised bow and stern floating on the water, a small floating island of yellow reeds, snow-capped peaks and low brown hills far away across the water, clear pale sky, nobody aboard, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+    "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, sea, ocean, beach, palm, sailboat, motor boat, cruise, pier, houses, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1344x768",
+    "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+    "raw_sha256": "a3199972c9b472482b8e95f65dd0ea18bd074c0be40ccc3eeb986da33306d535",
+    "raw_file": "titicaca_3_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 8.1,
+    "seeds_surveyed": "6 seeds per zone, picked by eye from a contact sheet"
+  }
+]
