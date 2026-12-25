@@ -11231,6 +11231,552 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "lesson_cell_jar",
+      "target_repo_path": "public/game/lessons/lesson_cell_jar.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        84,
+        94
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "e28711275426e599eb2f412c118217b8f109aed7213fca41336e1cdec62b05e6",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_ion_pos",
+      "target_repo_path": "public/game/lessons/lesson_ion_pos.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        15,
+        15
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "6c3c9b5ca601ed40f56b38618506936320d39cc6d6ace19480c93e6782cda116",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_ion_neg",
+      "target_repo_path": "public/game/lessons/lesson_ion_neg.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        15,
+        15
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "6ed9d43ec79e1ea27638e9facc44651cce6d4c808c31fc436cb28e5234e99854",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_wire_gap",
+      "target_repo_path": "public/game/lessons/lesson_wire_gap.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        98,
+        13
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "de9ed88f358f14fbc41042aaabbba5f16fbbce72c2ac458da40bea62b8783fa8",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_wire_closed",
+      "target_repo_path": "public/game/lessons/lesson_wire_closed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        98,
+        13
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "9491b36f0635d3bc1a4fa60e3268e74ed35eeefe1187986b38be5b253e58a026",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_meter",
+      "target_repo_path": "public/game/lessons/lesson_meter.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        63,
+        63
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "5c8af16929e583e3655d6d22228189e160e5ee43987a2973c72ef8320fe32a4a",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_meter_needle",
+      "target_repo_path": "public/game/lessons/lesson_meter_needle.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        31,
+        9
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "eff7e48e974d9da2cabae3c28402fa6c62b64453c0ddccceed04867bc6ecbc8e",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_bar_copper",
+      "target_repo_path": "public/game/lessons/lesson_bar_copper.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        72,
+        24
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "01be77b590076b95c6adc8960308530e6931e543af9309b9bceed387c54447da",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_bar_plastic",
+      "target_repo_path": "public/game/lessons/lesson_bar_plastic.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "model cell lesson",
+      "size": [
+        72,
+        24
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "d4964d2981861a27381acecc74036610ed0ebc7636b17ab24d43b840bff4893b",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_pedal_sensor",
+      "target_repo_path": "public/game/lessons/lesson_pedal_sensor.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        87,
+        61
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "4bb870f3d346deedde7c17d9fc0dfb59cc8aa87483b60c88bc6fed34735f4d88",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_pedal_sensor_unplugged",
+      "target_repo_path": "public/game/lessons/lesson_pedal_sensor_unplugged.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        87,
+        63
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "e3bb637e0fc78ec01d9e4f7a10ce32a0e83174021e26c31f383f5879ba4ce6b8",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_controller",
+      "target_repo_path": "public/game/lessons/lesson_controller.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        79,
+        53
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "c7ba7ed786945645e2f5e04bd3114b7a3dd02e2d2772368a5d6c73990efb9f86",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_controller_fault",
+      "target_repo_path": "public/game/lessons/lesson_controller_fault.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        79,
+        53
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "80eceab47c0094f9352e7b9925062416d68ced078c627c5edee64f03dd953a34",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_gauge_full",
+      "target_repo_path": "public/game/lessons/lesson_gauge_full.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        72,
+        38
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "774d6aed4f54a7e6b39d9fb77a7066f40ac035c707eac4eb6b7a76c9b08c1695",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_cue_silent",
+      "target_repo_path": "public/game/lessons/lesson_cue_silent.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        51,
+        51
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "8d33c317eb55e23477980655ed6eb4686982b6cc9277728871b4fe3040e61e5b",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_motor_hub",
+      "target_repo_path": "public/game/lessons/lesson_motor_hub.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "sensor fault lesson",
+      "size": [
+        59,
+        59
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "4f3e936a635e951d18f2a52e157571f085e64c2be4251d9eaab10d1245b91f1d",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_strip_flat",
+      "target_repo_path": "public/game/lessons/lesson_strip_flat.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "heat joint lesson",
+      "size": [
+        114,
+        20
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "6bd0f02b00770eea9ae6eb2f7950f3cc90c4e954bb367a11581a255cb2f2038d",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_strip_bowed",
+      "target_repo_path": "public/game/lessons/lesson_strip_bowed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "heat joint lesson",
+      "size": [
+        114,
+        46
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "e3b7edf91f25f4d5239e9822b486c2dcff13aa592337115772391a5e8f0ecd71",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_mount_rigid",
+      "target_repo_path": "public/game/lessons/lesson_mount_rigid.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "heat joint lesson",
+      "size": [
+        114,
+        25
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "55c2ccb3b82e476eacb12d916ceb805fa65ed6f312d24bf11489c1209cc90fbb",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_mount_slotted",
+      "target_repo_path": "public/game/lessons/lesson_mount_slotted.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "heat joint lesson",
+      "size": [
+        114,
+        25
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "2974a2bcc5748280f956e714fd01e24b870e69ead272e33a47459a23337f29bc",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
+    },
+    {
+      "slot": "lesson_burner",
+      "target_repo_path": "public/game/lessons/lesson_burner.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (Act 2 lesson parts)",
+      "scenes": "heat joint lesson",
+      "size": [
+        42,
+        83
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/author_lesson_parts.py (Pillow, deterministic, no model, no GPU)",
+      "sha256": "2400667aa6c768b36e8412db51430b6d015d2bea879b66529e6998b822d530bd",
+      "qa": {
+        "score": 4,
+        "notes": "Lesson parts 2026-12-25: reviewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, transparent trimmed PNG, status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_lesson_parts.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "shapes painted per part with a 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
+      }
     }
   ]
 }
