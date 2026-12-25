@@ -22,6 +22,7 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
+import { answerRaft, raftDialog } from '../systems/raftTrial.js';
 import { addWaterGlints } from '../systems/atmosphere.js';
 
 /** Where the lake glints, as fractions of the water rectangle (open water only). */
@@ -52,6 +53,58 @@ export default class LakeEdgeScene extends LocalSceneBase {
 
   getWorldSize() {
     return { width: 900, height: 700 };
+  }
+
+  /** The raft trial's picks come back here; every other dialog is the base's. */
+  advanceFromDialog(choiceIndex) {
+    const dialog = this.registry.get('dialogEvent');
+    if (dialog?.step?.type !== 'raft_trial') {
+      super.advanceFromDialog(choiceIndex);
+      return;
+    }
+    const outcome = answerRaft(dialog, choiceIndex);
+    if (!outcome) return;
+    if (!outcome.passed) {
+      this.registry.get('audioManager')?.playSfx?.(
+        outcome.dialog.quizFeedbackTone === 'wrong' ? 'ui_error' : 'ui_success');
+      this.registry.set('dialogEvent', outcome.dialog);
+      return;
+    }
+    this._finishRaftTest();
+  }
+
+  /** Record the passed raft test (once) and carry the quest on. */
+  _finishRaftTest() {
+    let state = this.registry.get('gameState');
+    if (!state.observations?.includes('buoyancy_test_passed')) {
+      let updated = {
+        ...state,
+        observations: [...(state.observations || []), 'buoyancy_test_passed'],
+        journal: [
+          ...(state.journal || []),
+          'Tested the raft at Lake Edge: mesquite hull floated, and cargo placed low in the middle stayed level.',
+        ],
+      };
+      const advanced = advanceQuest(updated);
+      if (advanced.ok) {
+        updated = advanced.state;
+      }
+      state = updated;
+      this.registry.set('gameState', state);
+      saveGame(state);
+    }
+
+    const nextStep = getCurrentStep(state);
+    this.registry.get('audioManager')?.playSfx?.('ui_success');
+    this.registry.set('dialogEvent', {
+      speaker: nextStep ? 'Mr. Chen' : 'Zuzu',
+      text:
+        "The raft test worked!\n\n" +
+        "Mesquite wood stayed below water's density, so the hull floated. With the cargo low in the middle, the raft stayed level instead of tipping." +
+        (nextStep?.text ? `\n\n${nextStep.text}` : ''),
+      choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
+      step: nextStep || null,
+    });
   }
 
   createWorld() {
@@ -186,36 +239,12 @@ export default class LakeEdgeScene extends LocalSceneBase {
             return;
           }
 
+          // Nothing is credited until both choices are made and the raft floats level.
           if (!state.observations?.includes('buoyancy_test_passed')) {
-            let updated = {
-              ...state,
-              observations: [...(state.observations || []), 'buoyancy_test_passed'],
-              journal: [
-                ...(state.journal || []),
-                'Tested the raft at Lake Edge: mesquite hull floated and even cargo loading stayed stable.',
-              ],
-            };
-            const advanced = advanceQuest(updated);
-            if (advanced.ok) {
-              updated = advanced.state;
-            }
-            state = updated;
-            this.registry.set('gameState', state);
-            saveGame(state);
+            this.registry.set('dialogEvent', raftDialog('hull'));
+            return;
           }
-
-          const nextStep = getCurrentStep(state);
-          const audioMgr = this.registry.get('audioManager');
-          audioMgr?.playSfx?.('ui_success');
-          this.registry.set('dialogEvent', {
-            speaker: nextStep ? 'Mr. Chen' : 'Zuzu',
-            text:
-              "The raft test worked!\n\n" +
-              "Mesquite wood stayed below water's density, so the hull floated. When the cargo was centered, the raft stayed level instead of tipping." +
-              (nextStep?.text ? `\n\n${nextStep.text}` : ''),
-            choices: nextStep?.type === 'quiz' ? shownChoices(nextStep) : null,
-            step: nextStep || null,
-          });
+          this._finishRaftTest();
           return;
         }
 
