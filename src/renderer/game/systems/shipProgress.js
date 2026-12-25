@@ -32,6 +32,34 @@ export const QUEST_RULES = Object.freeze({
     names: Object.freeze(['always_faster', 'tradeoff', 'only_slower']),
     name: 'tradeoff',
   }),
+  oxidizer: Object.freeze({
+    predictions: Object.freeze(['own_oxidizer', 'nothing_burns', 'air_from_space']),
+    answer: 'own_oxidizer',
+    mustSee: Object.freeze(['no_burn', 'just_right', 'too_much']),
+    names: Object.freeze(['air_in_space', 'own_supply', 'more_is_better']),
+    name: 'own_supply',
+  }),
+  staging: Object.freeze({
+    predictions: Object.freeze(['lighter', 'heavier', 'no_change']),
+    answer: 'lighter',
+    mustSee: Object.freeze(['short', 'just_right', 'extra_parts']),
+    names: Object.freeze(['always_more', 'drop_empty', 'empty_weighs_nothing']),
+    name: 'drop_empty',
+  }),
+  heatShield: Object.freeze({
+    predictions: Object.freeze(['heavier', 'lighter', 'only_home']),
+    answer: 'heavier',
+    mustSee: Object.freeze(['burns_through', 'just_right', 'too_heavy']),
+    names: Object.freeze(['thicker_better', 'wears_away', 'stays_new']),
+    name: 'wears_away',
+  }),
+  launchWindow: Object.freeze({
+    predictions: Object.freeze(['wait_long', 'go_tomorrow', 'catch_up']),
+    answer: 'wait_long',
+    mustSee: Object.freeze(['too_early', 'just_right', 'too_late']),
+    names: Object.freeze(['any_day', 'aim_ahead', 'aim_at_now']),
+    name: 'aim_ahead',
+  }),
 });
 
 const isRecord = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);

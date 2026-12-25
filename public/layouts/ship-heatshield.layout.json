@@ -1,0 +1,315 @@
+{
+  "scene": "ShipHeatShieldScene",
+  "version": 1,
+  "designWidth": 800,
+  "designHeight": 600,
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait and landscapeCompact blocks list what moves.",
+  "objects": {
+    "panel": {
+      "x": 16,
+      "y": 12,
+      "w": 768,
+      "h": 576
+    },
+    "title": {
+      "x": 36,
+      "y": 26
+    },
+    "status": {
+      "x": 330,
+      "y": 34,
+      "w": 370
+    },
+    "close": {
+      "x": 748,
+      "y": 42,
+      "r": 20
+    },
+    "story": {
+      "x": 36,
+      "y": 74,
+      "w": 728,
+      "h": 44
+    },
+    "step": {
+      "x": 36,
+      "y": 74,
+      "w": 728
+    },
+    "ship": {
+      "x": 36,
+      "y": 108,
+      "w": 440,
+      "h": 240
+    },
+    "meters": {
+      "x": 490,
+      "y": 108,
+      "w": 274,
+      "h": 240
+    },
+    "meter_1": {
+      "x": 504,
+      "y": 120,
+      "w": 246,
+      "h": 48,
+      "barH": 18
+    },
+    "meter_2": {
+      "x": 504,
+      "y": 180,
+      "w": 246,
+      "h": 48,
+      "barH": 18
+    },
+    "line_hint": {
+      "x": 504,
+      "y": 236,
+      "w": 246
+    },
+    "tried": {
+      "x": 504,
+      "y": 266,
+      "w": 246,
+      "h": 70
+    },
+    "slider": {
+      "x": 36,
+      "y": 356,
+      "w": 440,
+      "h": 62,
+      "buttonW": 48,
+      "buttonH": 44,
+      "trackPad": 16,
+      "knobR": 14
+    },
+    "test": {
+      "x": 490,
+      "y": 356,
+      "w": 274,
+      "h": 44
+    },
+    "choices": {
+      "x": 36,
+      "y": 428,
+      "w": 728,
+      "headH": 20,
+      "btnH": 58,
+      "gap": 8,
+      "stacked": false
+    },
+    "message": {
+      "x": 36,
+      "y": 520,
+      "w": 728
+    }
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 860,
+    "objects": {
+      "panel": {
+        "x": 6,
+        "y": 6,
+        "w": 388,
+        "h": 848
+      },
+      "title": {
+        "x": 20,
+        "y": 22
+      },
+      "status": {
+        "x": 20,
+        "y": 52,
+        "w": 300
+      },
+      "close": {
+        "x": 362,
+        "y": 36,
+        "r": 22
+      },
+      "story": {
+        "x": 20,
+        "y": 76,
+        "w": 360,
+        "h": 72
+      },
+      "step": {
+        "x": 20,
+        "y": 76,
+        "w": 360
+      },
+      "ship": {
+        "x": 14,
+        "y": 120,
+        "w": 372,
+        "h": 152
+      },
+      "meters": {
+        "x": 14,
+        "y": 278,
+        "w": 372,
+        "h": 178
+      },
+      "meter_1": {
+        "x": 28,
+        "y": 286,
+        "w": 344,
+        "h": 44,
+        "barH": 16
+      },
+      "meter_2": {
+        "x": 28,
+        "y": 336,
+        "w": 344,
+        "h": 44,
+        "barH": 16
+      },
+      "line_hint": {
+        "x": 28,
+        "y": 386,
+        "w": 344
+      },
+      "tried": {
+        "x": 28,
+        "y": 404,
+        "w": 344,
+        "h": 50
+      },
+      "slider": {
+        "x": 14,
+        "y": 462,
+        "w": 372,
+        "h": 66,
+        "buttonW": 48,
+        "buttonH": 48,
+        "trackPad": 16,
+        "knobR": 15
+      },
+      "test": {
+        "x": 14,
+        "y": 534,
+        "w": 372,
+        "h": 48
+      },
+      "choices": {
+        "x": 14,
+        "y": 588,
+        "w": 372,
+        "headH": 20,
+        "btnH": 50,
+        "gap": 6,
+        "stacked": true
+      },
+      "message": {
+        "x": 20,
+        "y": 776,
+        "w": 360
+      }
+    }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "objects": {
+      "panel": {
+        "x": 6,
+        "y": 4,
+        "w": 788,
+        "h": 374
+      },
+      "title": {
+        "x": 22,
+        "y": 14
+      },
+      "status": {
+        "x": 330,
+        "y": 20,
+        "w": 370
+      },
+      "close": {
+        "x": 764,
+        "y": 30,
+        "r": 22
+      },
+      "story": {
+        "x": 22,
+        "y": 46,
+        "w": 700,
+        "h": 34
+      },
+      "step": {
+        "x": 22,
+        "y": 46,
+        "w": 700
+      },
+      "ship": {
+        "x": 22,
+        "y": 72,
+        "w": 440,
+        "h": 142
+      },
+      "meters": {
+        "x": 474,
+        "y": 72,
+        "w": 304,
+        "h": 142
+      },
+      "meter_1": {
+        "x": 486,
+        "y": 76,
+        "w": 280,
+        "h": 34,
+        "barH": 12
+      },
+      "meter_2": {
+        "x": 486,
+        "y": 110,
+        "w": 280,
+        "h": 34,
+        "barH": 12
+      },
+      "line_hint": {
+        "x": 486,
+        "y": 146,
+        "w": 280
+      },
+      "tried": {
+        "x": 486,
+        "y": 162,
+        "w": 280,
+        "h": 50
+      },
+      "slider": {
+        "x": 22,
+        "y": 218,
+        "w": 440,
+        "h": 56,
+        "buttonW": 48,
+        "buttonH": 42,
+        "trackPad": 16,
+        "knobR": 13
+      },
+      "test": {
+        "x": 474,
+        "y": 218,
+        "w": 304,
+        "h": 44
+      },
+      "choices": {
+        "x": 22,
+        "y": 274,
+        "w": 756,
+        "headH": 20,
+        "btnH": 46,
+        "gap": 8,
+        "stacked": false
+      },
+      "message": {
+        "x": 22,
+        "y": 342,
+        "w": 756
+      }
+    }
+  }
+}
