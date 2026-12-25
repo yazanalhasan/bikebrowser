@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Round 6: every e-bike part is authored ONCE (Pillow/numpy, no SDXL) and the same pixels are used twice:
     * 1x, composited onto the Act 1 Zuzu bike sprite -> ebike_complete_side
-    * 2x (Scale2x, 1 px outline) as the standalone prop  -> ebike_battery_pack / controller / display / motor_hub
+    * 2x with a 1 px outline as the standalone prop  -> ebike_battery_pack / controller / display / motor_hub
 ebike_frame is the bare base bike. complete_side = frame + added parts ONLY, so wheels, tubes, saddle, fork, crank,
 bars, baseline and bounding box are identical by construction (a test asserts this pixel-for-pixel).
 
@@ -342,10 +342,12 @@ def build(out):
     paste(hero, parts['display'], 85, 6)
     hero.save(os.path.join(out, 'ebike_complete_side.png'))
     base.save(os.path.join(out, 'ebike_frame.png'))
-    # ---- standalone props: the same design at 2x, stair steps smoothed and the outline kept 1 px wide
-    def up(im):
-        return thin_outline(scale2x(im.crop(im.getbbox())))
-    up(parts['battery']).save(os.path.join(out, 'ebike_battery_pack.png'))
+    # ---- standalone props: the same pixels doubled, outline kept 1 px wide (battery: diagonals also smoothed)
+    def up(im, smooth=False):
+        im = im.crop(im.getbbox())
+        big = scale2x(im) if smooth else im.resize((im.width * 2, im.height * 2), Image.NEAREST)
+        return thin_outline(big)
+    up(parts['battery'], smooth=True).save(os.path.join(out, 'ebike_battery_pack.png'))
     up(parts['controller']).save(os.path.join(out, 'ebike_controller.png'))
     up(parts['display']).save(os.path.join(out, 'ebike_display.png'))
     up(parts['hub']).save(os.path.join(out, 'ebike_motor_hub.png'))

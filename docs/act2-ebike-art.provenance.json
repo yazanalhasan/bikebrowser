@@ -21,7 +21,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_motor_hub",
@@ -33,10 +33,10 @@
       40,
       48
     ],
-    "sha256": "ba1590061ca78f71b334c351d3f1a07bfa393befa32924357e1960255038a97e",
+    "sha256": "3568792e50ebf399361e50ea7afa1b643768eccf1e8495b482dc7e1765f2296b",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": "round 6: the hero hub motor doubled with Scale2x (1 px outline): charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit",
+    "deviation_from_contract": "round 6: the hero hub motor, pixel-doubled with a 1 px outline: charcoal drum, steel flange, thin orange ring, axle cap and stub, short cable exit",
     "origin": "authored",
     "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
     "seed": null,
@@ -45,7 +45,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_battery_pack",
@@ -69,7 +69,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_controller",
@@ -81,10 +81,10 @@
       36,
       46
     ],
-    "sha256": "5fc98556e641ef59ca5e7e33c3f8b0f24054fdc3d31098ef490e48c9a8e852bd",
+    "sha256": "cde31d1c9e022344c7903badc36a8414054e39787718e5ce01cf50ec1be2fddd",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": "round 6: the hero controller doubled with Scale2x (1 px outline): compact pale box with two mounting tabs, vent grooves, LED and cable tail",
+    "deviation_from_contract": "round 6: the hero controller, pixel-doubled with a 1 px outline: compact pale box with two mounting tabs, vent grooves, LED and cable tail",
     "origin": "authored",
     "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
     "seed": null,
@@ -93,7 +93,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_charger",
@@ -152,10 +152,10 @@
       26,
       38
     ],
-    "sha256": "8fe8a54512a1d8454e99f6f605f1d0f7799baded4648f44fa1676332a963e3bd",
+    "sha256": "f703aae2724fea4f34070fecc4f40a425e5b9e1a1543c47e209c8dd0981f5caf",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": "round 6: the hero display doubled with Scale2x (1 px outline): narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable",
+    "deviation_from_contract": "round 6: the hero display, pixel-doubled with a 1 px outline: narrow housing, lit screen with a gauge (no digits), clamp on the bar and one cable",
     "origin": "authored",
     "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
     "seed": null,
@@ -164,7 +164,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_wiring_loom",
@@ -176,10 +176,10 @@
       60,
       40
     ],
-    "sha256": "b6b1b676cb9648ed9bf90df4e2d344396b976e7f841e8f373d87fd6846ddc202",
+    "sha256": "37a2194cb4df88da488dff1532d37239be6b9aeb3e895b9a68826de486013e14",
     "date": "2026-12-24",
     "status": "reference",
-    "deviation_from_contract": "round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; doubled with Scale2x (1 px outline)",
+    "deviation_from_contract": "round 6: dark insulated harness with three connectors (grey, red power, blue signal) and a source connector; pixel-doubled with a 1 px outline",
     "origin": "authored",
     "source": "scripts/art/author_ebike_v6.py (Pillow, deterministic, no model)",
     "seed": null,
@@ -188,7 +188,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_workbench_overlay",
@@ -212,7 +212,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean"
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean"
   },
   {
     "key": "ebike_complete_side",
@@ -236,7 +236,7 @@
     "loras": null,
     "workflow": null,
     "gpu_index": null,
-    "post": "authored once, same pixels at 1x in the hero and Scale2x with a 1 px outline as the prop; then scripts/art/ebike_gates.py --clean",
+    "post": "authored once, same pixels at 1x in the hero and 2x with a 1 px outline as the prop (battery Scale2x, others nearest); then scripts/art/ebike_gates.py --clean",
     "composites": {
       "ebike_frame": "17ec2adba50921f8ab11c907d8c9a94555573664c3423c5c7571418036c53863"
     }

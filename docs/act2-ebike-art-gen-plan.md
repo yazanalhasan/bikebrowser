@@ -19,6 +19,7 @@ About 76 img2img candidates in three batches (denoise 0.45 / 0.6 on a grey then 
 (the model turned the battery into a cell, added noise, or drifted from the installed part).
 Nothing generated was shipped.
 
-Shipped instead (no model): the standalone props are now doubled with Scale2x and keep a 1 px
-outline like Act 1, instead of nearest-doubling with a 2 px outline
+Shipped instead (no model): the standalone props now keep a 1 px outline like Act 1 (they had
+2 px after doubling); only the battery is also smoothed with Scale2x, because the art review
+rejected Scale2x on the other four and approved this version
 (`scripts/art/author_ebike_v6.py`). Size and design are unchanged; the hero sprite is untouched.
