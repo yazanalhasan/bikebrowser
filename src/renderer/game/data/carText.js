@@ -30,7 +30,7 @@ export const CAR_UI = Object.freeze({
   guessRight: 'Your guess was right.',
   guessWrong: 'Your guess was different. Now you know.',
   wrongName: draft('Look again at what you saw.'),
-  note: 'Game numbers, made simple.',
+  note: 'The numbers are pretend.',
 });
 
 export const CAR_DONE_LINES = Object.freeze([
@@ -238,8 +238,8 @@ export const SUSPENSION_TEXT = Object.freeze({
   sliderTitle: 'Suspension',
   sliderLow: 'soft',
   sliderHigh: 'stiff',
-  bumps: { title: 'Ride: the cup', hint: 'The rippled road. Set the springs. Then press Test.' },
-  bend: { title: 'Grip: the tires', hint: 'Now the bend. Set the springs. Then press Test.' },
+  bumps: { title: 'Ride: watch the water cup', hint: 'The rippled road. Set the springs. Then press Test.' },
+  bend: { title: 'Grip: watch the tire', hint: 'Now the bend. Set the springs. Then press Test.' },
   soft: zuzu('car.q3.soft', 'Soft and comfy. The cup is calm.'),
   softTurn: zuzu('car.q3.softturn', 'Whoa, it leans way over in the turn.'),
   stiff: zuzu('car.q3.stiff', "Too stiff! The tires hop off the bumps. A tire in the air can't grip."),

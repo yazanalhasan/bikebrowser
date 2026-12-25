@@ -69,12 +69,12 @@ test('braking: three answers, both ends lock, the middle stops short', () => {
 test('suspension: the bumps then the bend, one picture at a time', () => {
   const game = play(scene('suspension'));
   game.choose('no');
-  assert.equal(game.drain().readout.title, 'Ride: the cup');
+  assert.equal(game.drain().readout.title, 'Ride: watch the water cup');
   assert.equal(game.view().art.tire, null);
   game.test();
   assert.equal(game.view().lineId, 'car.q3.soft');
   assert.equal(game.view().art.tire, null, 'the cup stays up while he talks about the cup');
-  assert.equal(game.drain().readout.title, 'Grip: the tires');
+  assert.equal(game.drain().readout.title, 'Grip: watch the tire');
   assert.equal(game.view().art.cup, null);
   game.test();
   assert.equal(game.view().lineId, 'car.q3.softturn');
@@ -278,6 +278,11 @@ test('the made-up numbers say what they are out of', async () => {
   assert.equal(AERO_TEXT.gaugeTitle, 'Air drag, out of 100');
   assert.equal(VOLTAGE_TEXT.heatTitle, 'Wire heat, out of 100');
   assert.equal(VOLTAGE_TEXT.priceTitle, 'Price (400 pack is 100)');
+});
+
+test('the header note is plain words', async () => {
+  const { CAR_UI } = await import('../src/renderer/game/data/carText.js');
+  assert.equal(CAR_UI.note, 'The numbers are pretend.');
 });
 
 test('the preview goes through every scene in the written order', () => {
