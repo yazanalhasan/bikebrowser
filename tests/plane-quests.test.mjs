@@ -8,10 +8,11 @@ import { PLANE_SCENE_KEYS } from '../src/renderer/game/systems/planeQuest.js';
 import * as text from '../src/renderer/game/data/planeText.js';
 import stall from '../src/renderer/game/systems/planeStallQuest.js';
 import balance from '../src/renderer/game/systems/planeBalanceQuest.js';
+import drag from '../src/renderer/game/systems/planeDragQuest.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT]];
+const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT], [drag, text.PLANE_DRAG_TEXT]];
 
 /** Intro read and a prediction made. */
 const ready = (quest, choice = quest.rightChoice) => quest.predict(quest.seeIntro({}), choice);
@@ -114,4 +115,15 @@ test('balance: only a middle load flies straight, and all three places are neede
   assert.equal(back.result.outcome, 'pitch_up');
   s = balance.finish(back.state);
   assert.equal(s.plane.quests.balance.predictedRight, true);
+});
+
+test('drag: only a shape that carries all six in time does the job', () => {
+  let s = ready(drag);
+  s = run(drag, s, { shape: 0 }).state;
+  s = run(drag, s, { shape: 4 }).state;
+  assert.equal(drag.canName(s), false);
+  const fits = run(drag, s, { shape: 1 });
+  assert.equal(fits.result.line, 'fits');
+  s = drag.finish(fits.state);
+  assert.equal(s.plane.quests.drag.predictedRight, true);
 });

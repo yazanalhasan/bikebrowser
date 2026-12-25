@@ -148,3 +148,39 @@ export const PLANE_BALANCE_TEXT = Object.freeze({
   notebook: 'Balance point stays in the safe zone. Check on the ground.',
   jamilla: 'Remember the camel back in Arabia? Too much load, or a load packed wrong, and it struggles. Your plane has limits too.',
 });
+
+export const PLANE_DRAG_TEXT = Object.freeze({
+  title: 'Boxy or Sleek',
+  intro: [
+    SIBSONGPANNA,
+    ['Zuzu', "This plane is a flying shoebox. It's so slow!"],
+    ['Narrator', 'Rain is coming. Six crates of tea must go.'],
+  ],
+  again: ['Zuzu', 'Shape slider. Fast or roomy?'],
+  story: { test: 'Pick a shape. Then load and fly!', done: 'The tea made it, and dry!' },
+  question: 'If I make the plane sleeker, what happens?',
+  choices: { same_room: 'Faster, same room', less_room: 'Faster, less room', slower: 'Slower, more room' },
+  field: 'Rain is coming',
+  meters: { speed: 'Speed', room: 'Room', fuel: 'Fuel used' },
+  slider: { label: 'Shape', marks: ['Very boxy', 'In between', 'Sleeker', 'Sleek', 'Very sleek'] },
+  action: 'Load and fly!',
+  busy: 'Flying...',
+  idle: 'Watch the crates.',
+  lines: {
+    boxy: [['Zuzu', "Everything fits. And we're crawling."]],
+    sleek: [['Zuzu', "Zoom! Wait. Where's the rest of the tea?"]],
+    fits: [['Zuzu', "All six, and dry. I'll take it."]],
+  },
+  checklist: { boxy: 'Try very boxy', sleek: 'Try a sleek shape', fits: 'Get all six there dry' },
+  name: [
+    ['Narrator', 'Every shape trades speed for space. Pick the shape for the job.'],
+    ['Zuzu', "The wind doesn't care about my cargo."],
+  ],
+  feedback: {
+    less_room: ['Zuzu', "Yes. Sleek slips through air, but there's less space inside."],
+    same_room: ['Narrator', 'Faster, yes. But the skinny shape lost some room.'],
+    slower: ['Narrator', 'Other way round. Sleek is the fast one.'],
+  },
+  notebook: 'Sleek: fast, small inside. Boxy: roomy, slow, thirsty.',
+  jamilla: 'Big elephant, big meals. Small nose ring, big buffalo. Each has a good part and a hard part.',
+});

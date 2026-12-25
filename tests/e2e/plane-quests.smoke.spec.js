@@ -13,6 +13,7 @@ const SIZES = { desktop: [1280, 720], portrait: [390, 844], landscape: [844, 390
 const KEYS = {
   stall: 'PlaneStallScene',
   balance: 'PlaneBalanceScene',
+  drag: 'PlaneDragScene',
 };
 
 const sceneReady = (page, key) => page.waitForFunction((k) => {
@@ -88,8 +89,15 @@ const PLAYS = {
       await shot(`2-cargo-${position}`);
     }
   },
+  drag: async (page, key, shot) => {
+    for (const shape of [0, 4, 1]) {
+      await slide(page, key, 'shape', shape);
+      await fly(page, key);
+      await shot(`2-shape-${shape}`);
+    }
+  },
 };
-const PREDICT = { stall: 'stall', balance: 'tip_up' };
+const PREDICT = { stall: 'stall', balance: 'tip_up', drag: 'less_room' };
 
 for (const [id, key] of Object.entries(KEYS)) {
   for (const [size, [width, height]] of Object.entries(SIZES)) {

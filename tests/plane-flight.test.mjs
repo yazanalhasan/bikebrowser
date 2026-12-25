@@ -56,7 +56,8 @@ test('sleeker is faster but holds less, and neither end does the job', () => {
   assert.ok(sleek.speed > boxy.speed && sleek.boxes < boxy.boxes && sleek.fuel < boxy.fuel);
   assert.equal(boxy.outcome, 'too_slow');
   assert.equal(sleek.outcome, 'too_small');
-  assert.equal(streamlining({ shape: 2 }).outcome, 'good');
+  assert.equal(streamlining({ shape: 1 }).outcome, 'good');
+  assert.equal(streamlining({ shape: 1 }).boxes, 6, 'all six crates, exactly');
 });
 
 test('full throttle gives less power up high', () => {
