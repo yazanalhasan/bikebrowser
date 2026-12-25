@@ -630,8 +630,12 @@ export function getEbikeState(gameState) {
   const base = defaultEbikeState();
   const s = gameState?.ebike;
   if (!s || typeof s !== 'object') return base;
+  let design = normalizeDesign(s.design);
+  // "My pack" is the pack in the workshop today, not a copy from the day it was picked.
+  const bike = design.built && cleanBuilt(gameState.batteryPack?.bike);
+  if (bike) design = { ...design, built: bike };
   return {
-    design: normalizeDesign(s.design),
+    design,
     plan: normalizePlan(s.plan),
     bench: s.bench && typeof s.bench === 'object' ? s.bench : null,
     trial: s.trial && typeof s.trial === 'object' ? s.trial : null,

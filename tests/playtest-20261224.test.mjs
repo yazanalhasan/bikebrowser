@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   simulateTrial, completeProvingRun, setDesignChoice, setAssistChoice, recordBench, recordTrial,
+  getEbikeState,
 } from '../src/renderer/game/systems/ebikeBench.js';
 import { analyzePack, makeCell, noteIssue } from '../src/renderer/game/systems/batteryPack.js';
 import { ISSUE_COPY } from '../src/renderer/game/data/batteryPackStages.js';
@@ -33,4 +34,16 @@ test('a cell shorted onto itself is named as a short circuit even while the pack
   assert.match(ISSUE_COPY.cell_shorted(noteIssue(open)), /short circuit/i);
   // An unfinished board with nothing shorted keeps the plain "not complete" message.
   assert.equal(noteIssue(analyzePack({ units, links: [['c1:+', 'c2:-']] })), null);
+});
+
+test('a rebuilt bike pack reaches the bench without being picked again', () => {
+  const built = (parallel) => ({ series: 12, parallel, chemistry: 'nmc', voltage: 44.4, ah: parallel * 2.5, wh: 0, at: 1 });
+  let s = setDesignChoice({ batteryPack: { bike: built(2) } }, 'pack', 'built');
+  s = recordBench(s).state;
+  const rebuilt = { ...s, batteryPack: { bike: built(3) } };
+  assert.equal(getEbikeState(rebuilt).design.built.parallel, 3);
+  // The stand test belonged to the old pack.
+  assert.equal(recordTrial(rebuilt).reason, 'bench_first');
+  // No workshop record at all: the saved design is kept.
+  assert.equal(getEbikeState({ ...s, batteryPack: undefined }).design.built.parallel, 2);
 });
