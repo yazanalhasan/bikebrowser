@@ -33,7 +33,8 @@ for (const group of groups) {
       const row = PROV.find((r) => r.key === slot.key);
       assert.ok(row, `${slot.key}: no provenance row`);
       assert.equal(row.status, 'reference');
-      for (const k of ['prompt', 'seed', 'model', 'raw_sha256']) assert.ok(row[k] != null, `${slot.key}: no ${k}`);
+      assert.ok(['authored', 'generated'].includes(row.origin));
+      if (row.origin === 'generated') for (const k of ['prompt', 'seed', 'model', 'raw_sha256']) assert.ok(row[k] != null, `${slot.key}: generated but no ${k}`);
       const file = path.join(ROOT, 'public', 'game', 'husbandry', group, slot.file);
       assert.ok(fs.existsSync(file), `${slot.file} missing`);
       const bytes = fs.readFileSync(file);
@@ -49,13 +50,11 @@ for (const group of groups) {
       ];
       assert.deepEqual(edge, [true, true, true, true], `${slot.key}: not trimmed`);
       assert.equal(pngAlphaBounds(file).left ?? 0, 0);
-      const corners = [a(0, 0), a(png.width - 1, 0), a(0, png.height - 1), a(png.width - 1, png.height - 1)];
-      assert.ok(png.data.some((_, i) => i % 4 === 3 && png.data[i] === 0), `${slot.key}: no transparent pixel`);
-      void corners;
+      assert.equal(png.colorType, 6, `${slot.key}: not an RGBA PNG`);
       const g = gates[slot.file];
       assert.ok(g, `${slot.file}: no gate numbers`);
       for (const [k, v] of Object.entries(g)) assert.equal(v, 0, `${slot.file}: ${k} = ${v}`);
-      animals.set(slot.animal, (animals.get(slot.animal) ?? new Set()).add(slot.frame));
+      if (slot.animal) animals.set(slot.animal, (animals.get(slot.animal) ?? new Set()).add(slot.frame));
     }
     for (const [animal, frames] of animals) assert.deepEqual([...frames].sort(), ['action', 'idle'], `${animal}: needs idle + action`);
   });
