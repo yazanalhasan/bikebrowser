@@ -157,3 +157,48 @@ export const SHIP_STAGING_TEXT = Object.freeze({
   }),
   done: 'Stages saved.',
 });
+
+// Lines: docs/spaceship/DIALOGUE.md, Q4.
+export const SHIP_HEAT_SHIELD_TEXT = Object.freeze({
+  ...BENCH,
+  title: 'The hot way home',
+  open: 'Heading home! Wait. Why is the front glowing?',
+  task: 'The ship hits the air very fast. Choose a heat shield.',
+  repeat: "Pick a shield. I don't want toast.",
+  question: 'A thicker shield is safer. What else does it do?',
+  testStep: 'Pick a shield and come home. Try thin, thick and between.',
+  testButton: 'Come home',
+  little: 'thin',
+  lot: 'thick',
+  status: (n) => `Shield thickness: ${n}`,
+  heat: 'Heat inside',
+  weight: 'Launch weight',
+  lineHint: 'Keep both bars under the white line.',
+  predictions: Object.freeze({
+    heavier: 'Makes the ship heavier, so launch needs more fuel.',
+    lighter: 'Makes the ship lighter.',
+    only_home: 'Nothing, it only matters coming home.',
+  }),
+  feedback: Object.freeze({
+    heavier: 'Right. Safe coming home, but we paid for it going up.',
+    lighter: 'Nope. Thicker means more stuff. More stuff weighs more.',
+    only_home: 'We carry it the whole trip. Check the launch weight.',
+  }),
+  outcome: Object.freeze({
+    burns_through: 'Too thin! It wore right through. Run it again.',
+    too_heavy: 'Super safe. And super heavy. We can barely lift off.',
+    just_right: 'A bit of shield left over, and still light enough. Nice.',
+  }),
+  checklist: Object.freeze({
+    burns_through: 'Too thin',
+    just_right: 'Just enough',
+    too_heavy: 'Too heavy',
+  }),
+  names: Object.freeze({
+    thicker_better: 'A thicker shield is always better.',
+    wears_away: "This shield wears away so the ship doesn't.",
+    stays_new: 'This shield stays just like new.',
+  }),
+  doneExtra: "Not all shields do this. The Space Shuttle's tiles were made to be used again.",
+  done: 'Shield saved.',
+});

@@ -215,7 +215,7 @@ export default class ShipBenchScene extends Phaser.Scene {
     const { quest, text } = this.bench;
     const r = recordName(this._gs(), quest, id);
     if (!r.ok) { this._say(text.wrongName, C.warnText); return; }
-    this._say(text.done, C.goodText);
+    this._say([text.doneExtra, text.done].filter(Boolean).join(' '), C.goodText);
     this._commit(r.state);
   }
 

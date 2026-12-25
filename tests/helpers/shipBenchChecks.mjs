@@ -62,6 +62,10 @@ export function checkShipBench({ quest, sceneName, slug, text, dialogue }) {
     }
   });
 
+  test(`${quest}: the slider and close buttons keep their short labels`, () => {
+    assert.deepEqual([text.less, text.more, text.close], ['-', '+', 'X']);
+  });
+
   test(`${quest}: the script's lines are on screen word for word`, () => {
     const all = strings(text);
     for (const line of dialogue) assert.ok(all.includes(line), line);

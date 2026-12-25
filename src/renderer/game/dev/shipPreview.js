@@ -11,11 +11,13 @@ import Phaser from 'phaser';
 import ShipPropellantScene from '../scenes/ShipPropellantScene.js';
 import ShipOxidizerScene from '../scenes/ShipOxidizerScene.js';
 import ShipStagingScene from '../scenes/ShipStagingScene.js';
+import ShipHeatShieldScene from '../scenes/ShipHeatShieldScene.js';
 
 const BENCHES = {
   propellant: ShipPropellantScene,
   oxidizer: ShipOxidizerScene,
   staging: ShipStagingScene,
+  heatShield: ShipHeatShieldScene,
 };
 const quest = new URLSearchParams(window.location.search).get('quest');
 
