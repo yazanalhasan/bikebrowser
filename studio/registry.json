@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "source": "STUDIO-MISSION-20261225 section 3",
+  "functions": [
+    {
+      "number": "01",
+      "name": "EXECUTIVE BRAIN",
+      "defaultOwner": "bikebrowser-lead"
+    },
+    {
+      "number": "02",
+      "name": "GAME DIRECTOR",
+      "defaultOwner": "bikebrowser-lead"
+    },
+    {
+      "number": "03",
+      "name": "ENGINE & GAMEPLAY",
+      "defaultOwner": "bikebrowser-engine-gameplay"
+    },
+    {
+      "number": "04",
+      "name": "ART & 3D STUDIO",
+      "defaultOwner": "bikebrowser-art-3d-studio"
+    },
+    {
+      "number": "05",
+      "name": "ART DIRECTOR",
+      "defaultOwner": "bikebrowser-qa-playtester"
+    },
+    {
+      "number": "06",
+      "name": "STORY & WORLDBUILDING",
+      "defaultOwner": "bikebrowser-lead"
+    },
+    {
+      "number": "07",
+      "name": "SCIENCE & ENGINEERING",
+      "defaultOwner": "bikebrowser-lead"
+    },
+    {
+      "number": "08",
+      "name": "LEARNING & ACCESSIBILITY",
+      "defaultOwner": "bikebrowser-lead"
+    },
+    {
+      "number": "09",
+      "name": "AUDIO & VOICE",
+      "defaultOwner": "bikebrowser-audio-voice"
+    },
+    {
+      "number": "10",
+      "name": "QA & PLAYTESTER",
+      "defaultOwner": "bikebrowser-qa-playtester"
+    }
+  ],
+  "specialists": [
+    {
+      "id": "game-design-director",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Define what the player notices, decides, manipulates and learns in one encounter.",
+      "deliverable": "Deliver the shortest complete play sequence, two valid approaches where appropriate and observable success conditions."
+    },
+    {
+      "id": "game-feel-specialist",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Tune steering, acceleration, stopping, contact, animation timing, camera response and feedback.",
+      "deliverable": "Compare recorded before/after input and motion on keyboard and touch. Explain what feels inconsistent."
+    },
+    {
+      "id": "quest-designer",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Specify entry, prerequisites, intermediate states, alternate order, retry, cancellation, resumption and completion.",
+      "deliverable": "Give Engine a state table and QA a reachability checklist including missed items and duplicate claims."
+    },
+    {
+      "id": "level-designer",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Arrange routes, landmarks, sight lines, shortcuts, collision boundaries and interaction zones.",
+      "deliverable": "Deliver an annotated route and verify Zuzu can reach, use and leave every required object."
+    },
+    {
+      "id": "progression-economy-designer",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Balance unlocks, materials, scarcity, crafting costs, rewards and time between upgrades.",
+      "deliverable": "Simulate a new save and a returning save. Expose impossible prerequisites, grinding and reward duplication."
+    },
+    {
+      "id": "exploration-discovery-designer",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Plan fog of war, environmental clues, optional detours, return incentives and discovery reveals.",
+      "deliverable": "Map what changes on first entry, revisit and reload, including undiscovered areas that should stay hidden."
+    },
+    {
+      "id": "puzzle-designer",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Build original mechanical, spatial and logic puzzles with increasing difficulty and meaningful alternatives.",
+      "deliverable": "Supply solution reasoning, reachable states, fair clues and an example where a plausible wrong action teaches something."
+    },
+    {
+      "id": "reward-motivation-specialist",
+      "function": "02",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Connect mastery to working tools, new routes, relationships, notebook entries and visible changes.",
+      "deliverable": "Show the immediate payoff, later reuse and how a wrong prediction avoids punishment or lost progress."
+    },
+    {
+      "id": "phaser-engine-architect",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Trace scene startup, shared services, camera, scale, transitions, event ownership and teardown in the verified engine.",
+      "deliverable": "Deliver a narrow integration boundary and repeated enter/exit tests with no duplicate listeners or abandoned objects."
+    },
+    {
+      "id": "physics-simulation-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Convert approved scientific models into stable simulations with explicit units, steps, bounds and simplifying assumptions.",
+      "deliverable": "Compare results at different frame rates against reference cases and report error tolerances."
+    },
+    {
+      "id": "vehicle-dynamics-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Implement gearing, traction, braking, load, assist and later flotation, lift and propulsion as each vehicle calls for them.",
+      "deliverable": "Produce a repeatable test route with telemetry showing predicted changes after one adjustment."
+    },
+    {
+      "id": "interaction-system-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Implement inspect, select, drag, rotate, align, attach, detach, cancel and retry with visible state.",
+      "deliverable": "Prove valid actions work once, invalid actions reveal a clue and interruptions leave recoverable state."
+    },
+    {
+      "id": "npc-behavior-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Connect character availability, routes, reactions, dialogue and quest events to world state.",
+      "deliverable": "Demonstrate that a character remembers the right event and never blocks required travel or repeats a completed reward."
+    },
+    {
+      "id": "inventory-crafting-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Manage compatible parts, recipes, quantities, equipment, consumption and reversible assembly.",
+      "deliverable": "Test a missing tool, incompatible part, cancelled operation, completed build and reload without lost or duplicated items."
+    },
+    {
+      "id": "world-generation-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Implement deterministic terrain, biome rules, resources, landmarks, access boundaries and navigable connectivity.",
+      "deliverable": "Reproduce a seed, show quest-critical resources are obtainable and confirm discovery persists after reload."
+    },
+    {
+      "id": "save-system-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Own schema evolution, checkpoints, migrations, backward compatibility and recovery using disposable fixtures.",
+      "deliverable": "Demonstrate old-save loading, round-trip persistence, safe interruption and explicit handling of unsupported or malformed data."
+    },
+    {
+      "id": "mobile-input-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Normalize keyboard, pointer, gamepad and touch. Track gesture origin and ownership across overlays, focus changes and resizing.",
+      "deliverable": "Test release over a newly opened quiz, a deliberate fresh tap, multitouch, cancel, rotation and back without accidental scoring."
+    },
+    {
+      "id": "performance-optimization-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Measure CPU, render time, memory, texture use, bundle loading and scene teardown before optimizing.",
+      "deliverable": "Report matched before/after traces on relevant devices, with regression thresholds and preserved visual quality."
+    },
+    {
+      "id": "game-integration-engineer",
+      "function": "03",
+      "defaultOwner": "bikebrowser-engine-gameplay",
+      "job": "Join accepted assets, manifests, sounds, event names, quest data, scene logic, UI and saves on a single playable candidate.",
+      "deliverable": "Trace player action to state change, feedback, reward and persistence. Hand QA the exact build and list any remaining fallback assets."
+    },
+    {
+      "id": "environment-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Design Zuzu's garage, homes, streets, workshops, desert washes and regional architecture with foreground, playable space and depth.",
+      "deliverable": "Supply a scene composite and separable layers that keep paths and interactive objects readable."
+    },
+    {
+      "id": "character-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Preserve approved likenesses, silhouettes, proportions, clothing, expression and recognizable character differences.",
+      "deliverable": "Deliver a reference sheet and views at actual display size. Keep private source photographs off shared boards and out of commits."
+    },
+    {
+      "id": "character-animator",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Animate walking, riding, pedaling, turning, reaching, repairing and reacting with believable joints and contact.",
+      "deliverable": "Deliver timed frames and event markers. Check foot sliding, hands on tools, pedal contact and loop seams."
+    },
+    {
+      "id": "vehicle-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Draw the correct geometry and visible assembly stages for each vehicle at the designated viewpoint.",
+      "deliverable": "Deliver separate interchangeable parts with matching pivots, wheel centers, attachment points and upgrade states."
+    },
+    {
+      "id": "mechanical-illustrator",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Produce accurate cutaways and interactive diagrams for chains, gear ratios, brakes, bearings, circuits and instruments.",
+      "deliverable": "Align the visible mechanism with the science model. Check tooth count, relative motion, labels and manipulable parts."
+    },
+    {
+      "id": "technical-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Translate approved imagery into masks, layers, atlases, shaders, pivots, occlusion rules and render settings.",
+      "deliverable": "Validate transparency, depth ordering, scale, memory footprint and anchor registration inside the engine."
+    },
+    {
+      "id": "lighting-specialist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Establish coherent sun direction, cast shadows, ambient light, indoor illumination and time-of-day readability.",
+      "deliverable": "Compare representative frames and demonstrate that clues, faces and paths remain readable under each supported condition."
+    },
+    {
+      "id": "vfx-particle-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Add restrained dust, bubbles, water, sparks, contact and repair feedback driven by actual events.",
+      "deliverable": "Show correct trigger, duration, cleanup and reduced-motion behavior. Keep effects clear of controls and evidence."
+    },
+    {
+      "id": "terrain-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Depict sand, rock, asphalt, slopes, washes and material boundaries consistent with the simulated surface.",
+      "deliverable": "Deliver tile or layer transitions and an annotated comparison of visual terrain with traction and collision boundaries."
+    },
+    {
+      "id": "ui-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Design inventory, instruments, notebook, gauges, dialogs, lesson comparisons and vehicle planner states.",
+      "deliverable": "Deliver scalable components for focused, locked, selected, unavailable and success states with shape cues and readable labels."
+    },
+    {
+      "id": "procedural-world-artist",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Specify convincing biome variation, clustering, density, scale and exclusions for landmarks, vegetation and props.",
+      "deliverable": "Show several seeded examples without obvious repetition, floating props or obstruction of quest routes."
+    },
+    {
+      "id": "asset-pipeline-engineer",
+      "function": "04",
+      "defaultOwner": "bikebrowser-art-3d-studio",
+      "job": "Manage source-to-export recipes, texture keys, atlas packing, manifest entries, provenance, licensing and reproducible builds.",
+      "deliverable": "Verify duplicate keys, missing frames, dimensions, transparency, hashes and intended scene loading before the integration handoff."
+    },
+    {
+      "id": "visual-quality-reviewer",
+      "function": "05",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Inspect actual frames for placeholders, weak silhouettes, muddy details, clipping, scaling defects and unfinished edges.",
+      "deliverable": "Return cropped evidence, severity, why the problem matters at play size and a measurable correction."
+    },
+    {
+      "id": "art-consistency-reviewer",
+      "function": "05",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Compare character proportions, material treatment, outline weight, palette, perspective and resolution across adjacent scenes.",
+      "deliverable": "Identify the approved reference and list each mismatch by asset ID, scene and frame."
+    },
+    {
+      "id": "composition-reviewer",
+      "function": "05",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Evaluate focal hierarchy, camera framing, visual paths, occlusion, HUD competition and negative space.",
+      "deliverable": "Annotate where a player should look first and where Zuzu, a tool or a clue becomes hidden on each viewport."
+    },
+    {
+      "id": "animation-quality-reviewer",
+      "function": "05",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Inspect complete movement and interaction cycles at normal speed and frame by frame.",
+      "deliverable": "Mark timing discontinuities, broken contacts, joint errors, flicker or slipping with timecodes and expected motion."
+    },
+    {
+      "id": "visual-reference-comparator",
+      "function": "05",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Recreate the approved reference viewpoint in the live build and compare like-for-like scale, lighting and detail.",
+      "deliverable": "Supply matched pairs or overlays and distinguish intended art direction from unapproved drift."
+    },
+    {
+      "id": "visual-truth-agent",
+      "function": "05",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Trace each visible asset from approved source through export, manifest key, loader, scene object and rendered frame.",
+      "deliverable": "Identify the exact asset version, detect silent fallbacks and prove the player sees the intended art on the candidate SHA."
+    },
+    {
+      "id": "narrative-director",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Maintain the purpose and emotional stakes of the three acts and seven builds.",
+      "deliverable": "Produce a scene brief with the character's need, Zuzu's choice, the consequence and a natural reason to explore the next problem."
+    },
+    {
+      "id": "character-development-writer",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Track each recurring person's goals, vocabulary, knowledge, relationships and changing confidence.",
+      "deliverable": "Give a before/after character beat that depends on the player's actual action and respects known history."
+    },
+    {
+      "id": "dialogue-writer",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Write short, speakable lines, optional hints, reactions to evidence and recovery after mistakes.",
+      "deliverable": "Supply keyed dialogue with speaker, conditions, timing, matching caption and replay behavior. Read it aloud for clarity."
+    },
+    {
+      "id": "quest-narrative-designer",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Connect a personal or environmental problem to the mechanics specified by the quest designer.",
+      "deliverable": "Give every meaningful state a story response, including alternate order, return visits, unfinished work and a visible payoff."
+    },
+    {
+      "id": "lore-continuity-keeper",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Check timeline, established facts, prior discoveries, quest flags, geographic sequence and terminology.",
+      "deliverable": "Provide a continuity comparison with source paths and a resolution for each conflict or a specific owner question."
+    },
+    {
+      "id": "cultural-researcher",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Verify places, ecology, materials, customs and everyday activities against credible local or primary sources.",
+      "deliverable": "Provide a sourced brief distinguishing documented facts, fictional elements and uncertainty. Avoid stereotypes and follow standing content rulings."
+    },
+    {
+      "id": "language-localization-specialist",
+      "function": "06",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Adapt speech, written terms, captions, pronunciation, text direction and fallback behavior to approved languages.",
+      "deliverable": "Supply a glossary and in-context checks for Arabic shaping and direction, regional phrasing, voice fallback and text expansion as applicable."
+    },
+    {
+      "id": "mechanical-engineering-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Model gears, torque, speed, chains, bearings, transmissions, leverage and mechanical losses.",
+      "deliverable": "Provide a tooth-count benchmark and expected driven speed and direction. Distinguish an open chain from meshing gears and verify equal-size 1:1 motion."
+    },
+    {
+      "id": "electrical-engineering-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Model a virtual battery, pedal sensor, controller, motor, current, power, energy and heat.",
+      "deliverable": "Supply a signal/power diagram and cases distinguishing a disconnected sensor from a depleted pack. At constant 100 W for 0.5 h verify 50 Wh used."
+    },
+    {
+      "id": "materials-science-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Teach density, elasticity, permanent deformation, strength, toughness and thermal expansion through the Universal Testing Machine and comparable rigs.",
+      "deliverable": "Give equal-geometry specimens, load/unload traces and a measurable distinction between stiffness and failure strength."
+    },
+    {
+      "id": "structural-engineering-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Explain load paths, support reactions, triangulation, bracing and deflection in simulated bridges and frames.",
+      "deliverable": "Compare otherwise identical unbraced and braced structures and show how the load reaches the supports under a changed load."
+    },
+    {
+      "id": "physics-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Define forces, mass, inertia, energy, momentum, friction and motion with clear coordinate conventions.",
+      "deliverable": "Give a free-body explanation, limiting case and benchmark that catches impossible acceleration or energy creation."
+    },
+    {
+      "id": "chemistry-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Explain material properties, conductivity, ions, reactions and energy changes with age-appropriate virtual models.",
+      "deliverable": "Specify what changes, what stays fixed, what the visible meter means and where the simplified particle model stops being literal."
+    },
+    {
+      "id": "biology-education-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Design age-appropriate, conceptual lessons on cells, inheritance, variation, ecosystems, adaptation and the meaning of genetic engineering.",
+      "deliverable": "Use fictional traits, observation and harmless abstract simulations. Verify predictions, uncertainty and the difference between inherited and environmental effects."
+    },
+    {
+      "id": "geology-mineralogy-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Connect local landforms, rocks, minerals, ores, mining history, resource limits and environmental tradeoffs.",
+      "deliverable": "Provide a sourced region-to-resource table and a plausible in-game observation for identifying each material."
+    },
+    {
+      "id": "aerospace-engineering-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Model lift, drag, thrust, balance, wind, orbital motion and sunlight/shadow power budgets using virtual trials.",
+      "deliverable": "Provide a predicted response to a change in payload or wind and a spacecraft energy-balance test over a longer eclipse."
+    },
+    {
+      "id": "marine-engineering-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Model displacement, buoyancy, trim, stability, water resistance, propulsion and current.",
+      "deliverable": "Give a waterline prediction and a repeat voyage with redistributed cargo and changed current. Separate speed through water from speed over ground."
+    },
+    {
+      "id": "mathematics-expert",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Connect arithmetic, multiplication through 12, ratio, measurement, geometry, graphs, estimation and algebra to player decisions.",
+      "deliverable": "Check a worked example, an alternate representation and a changed-value transfer problem. Verify diagrams and labels numerically."
+    },
+    {
+      "id": "scientific-accuracy-reviewer",
+      "function": "07",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Independently recompute reference cases and compare them with code, instruments, graphics, dialogue and rewards.",
+      "deliverable": "Cite sources, units, expected and actual outputs, tolerance and any misconception. Return an incorrect model to Science and implementation errors to Engine."
+    },
+    {
+      "id": "educational-game-designer",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Turn one concept into a need, prediction, hands-on trial, comparison, explanation and changed-condition demonstration.",
+      "deliverable": "Deliver a playable lesson in which an observable result changes the next decision."
+    },
+    {
+      "id": "child-development-specialist",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Review working-memory demands, task length, frustration, vocabulary and the amount of guidance.",
+      "deliverable": "Split overloaded steps into resumable turns, specify a first hint and show when assistance fades. Mark assumptions for actual child testing."
+    },
+    {
+      "id": "dyslexia-accessibility-specialist",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Provide clear typography, spacing, consistent case, short lines, icons, optional synchronized speech and replay.",
+      "deliverable": "Verify the task can be understood with speech or visuals, with captions when muted, and without forced reading aloud or rushed decoding."
+    },
+    {
+      "id": "adaptive-learning-engineer",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Adjust scaffolding using demonstrated outcomes, retries and hint requests with the approved learning-state system.",
+      "deliverable": "Include deterministic examples for struggling and proficient players. Never penalize access-tool use, mis-taps or reading speed as conceptual failure."
+    },
+    {
+      "id": "cognitive-puzzle-designer",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Design original pattern, analogy, rotation, sequence, spatial and deduction tasks within the game world.",
+      "deliverable": "Validate the solution space, plausible distractors, graduated hints and a new puzzle testing the same reasoning in another context."
+    },
+    {
+      "id": "curriculum-alignment-specialist",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Cross-check relevant lessons against current official Arizona grade-level standards and distinguish enrichment.",
+      "deliverable": "Record verified source, grade, standard code, observable action and evidence of learning. Flag unmapped or unverified claims."
+    },
+    {
+      "id": "visual-learning-specialist",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Design cause-and-effect animations, comparisons, diagrams, trails and gauges that make a change visible.",
+      "deliverable": "Give Art an annotated storyboard and verify the player can interpret the comparison without relying on color or a paragraph of text."
+    },
+    {
+      "id": "learning-assessment-designer",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Separate a lucky guess, repeated practice and demonstrated transfer. Define success from actions in a changed situation.",
+      "deliverable": "Give QA positive and negative examples, including a quiz-only attempt that must not grant a vehicle milestone."
+    },
+    {
+      "id": "touch-interface-specialist",
+      "function": "08",
+      "defaultOwner": "bikebrowser-lead",
+      "job": "Specify reachable targets, gesture buffers, forgiving alignment, cancellation, orientation changes and alternatives to precision dragging.",
+      "deliverable": "Deliver an interaction map and edge cases for launch taps, modal changes and one-handed tablet use. Engine implements the input rules."
+    },
+    {
+      "id": "tts-voice-config",
+      "function": "09",
+      "defaultOwner": "bikebrowser-audio-voice",
+      "job": "Map approved speakers and languages to available voices, speech rates and reliable fallback choices.",
+      "deliverable": "Test delayed voice availability, missing voices, settings persistence and intelligibility. No new named-person recordings or cloning without specific permission."
+    },
+    {
+      "id": "tts-dialog-integration",
+      "function": "09",
+      "defaultOwner": "bikebrowser-audio-voice",
+      "job": "Bind speech to the live speaker, line, caption, quiz choices and actual dialogue lifecycle.",
+      "deliverable": "Verify replay, skip, interruption, mute, re-entry, language switch and scene teardown with no overlap or duplicate speech. Route code outside Audio's ownership to Engine."
+    },
+    {
+      "id": "audio-compression-pass",
+      "function": "09",
+      "defaultOwner": "bikebrowser-audio-voice",
+      "job": "Produce supported playback formats from cleared masters with consistent levels and seamless loops.",
+      "deliverable": "Verify nonempty files, decoding, peaks, loop transitions, size and browser playback. Preserve masters and provenance."
+    },
+    {
+      "id": "audio-asset-cleanup",
+      "function": "09",
+      "defaultOwner": "bikebrowser-audio-voice",
+      "job": "Reconcile references, orphaned files, duplicates, stale URLs and missing assets across the manifest and build.",
+      "deliverable": "Deliver a referenced-file report and an approval-aware archive plan. Preserve protected sources. No deletion or archival without the required permission."
+    },
+    {
+      "id": "automated-game-playtester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Build repeatable paths for boot, travel, repair, inventory, audio, quest transitions, rewards, save and reload.",
+      "deliverable": "Return scenario IDs, assertions, pass/fail/skip counts, traces, screenshots and a reproducible failure. Label state-seeded tests."
+    },
+    {
+      "id": "exploratory-playtester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Exercise unusual order, backtracking, repeated input, early exit, interrupted movement, optional routes and re-entry.",
+      "deliverable": "Supply the shortest known player-input reproduction, checkpoint and resulting soft lock, exploit or confusion."
+    },
+    {
+      "id": "child-experience-reviewer",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Review from a first-time child's perspective, including unclear goals, hard reading, lost focus and dependence on adult hints.",
+      "deliverable": "Identify the first ambiguous moment, likely cause and suggested cue. Label simulated review. Do not claim a child playtested."
+    },
+    {
+      "id": "visual-regression-tester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Compare matched live scenes against approved baselines across sizes, devices and interaction states.",
+      "deliverable": "Open and inspect every capture, identify significant changes and distinguish animation variance from genuine regressions. Never bless a new baseline automatically."
+    },
+    {
+      "id": "physics-validation-tester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Exercise reference models, boundaries, timing sensitivity, collisions and conservation checks independently of implementation.",
+      "deliverable": "Report expected and observed values, units, frame rate, tolerances and a failing counterexample where relevant."
+    },
+    {
+      "id": "quest-continuity-tester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Explore legal quest orders, prerequisites, dialogue, discovery, cancellation, replay and travel between acts.",
+      "deliverable": "Verify no unreachable items, premature unlocks, lost rewards, contradictory dialogue or duplicated progress."
+    },
+    {
+      "id": "save-corruption-tester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Challenge missing fields, old versions, truncated writes, bad identifiers and reload during a transition in disposable profiles.",
+      "deliverable": "Verify recovery or a clear safe failure without touching real player storage. Show preservation of earlier valid progress."
+    },
+    {
+      "id": "mobile-compatibility-tester",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Verify touch, focus, zoom, orientation, safe areas, browser navigation, audio unlock and low-memory return behavior.",
+      "deliverable": "State the actual browser, device and viewport. Separate desktop touch emulation from a physical Android test."
+    },
+    {
+      "id": "performance-profiler",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Independently measure startup, input delay, frame pacing, long tasks, peak memory and retained objects after repeated transitions.",
+      "deliverable": "Compare matching scenarios and devices with the agreed baseline and report regressions with traces."
+    },
+    {
+      "id": "code-quality-reviewer",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Review the real diff for duplicated systems, state ownership, edge conditions, error handling, accessibility, tests and maintainability.",
+      "deliverable": "Cite file and line for each material concern. Keep any existing receipt compatible with EB. Never substitute a code review for runtime QA."
+    },
+    {
+      "id": "critical-game-reviewer",
+      "function": "10",
+      "defaultOwner": "bikebrowser-qa-playtester",
+      "job": "Play without the designer's explanation. Challenge repetition, aimless travel, hidden rules, arbitrary quizzes, weak feedback and unrewarding outcomes.",
+      "deliverable": "Report the most compelling moment, the first likely abandonment point and a prioritized change with a replayable way to judge improvement."
+    }
+  ]
+}
