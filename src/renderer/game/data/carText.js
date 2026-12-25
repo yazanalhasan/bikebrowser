@@ -98,6 +98,34 @@ export const CAR_QUEST_TEXT = Object.freeze({
     parallel: [jamilla('car.q2.parallel', "Before we walk downhill, I check the camel's bags. I want both sides even.")],
     close: zuzu('car.q2.close', 'So first we find where the weight goes. Stops great. Next!'),
   },
+  suspension: {
+    title: 'The Bumpy Road',
+    offer: zuzu('car.q3.offer', "This road is shaking my teeth loose! What's the failure point?"),
+    again: zuzu('car.q3.again', "Still shaking. Let's test it."),
+    jamilla: jamilla('car.q3.jamilla', "What's the starting point? Drive it once and watch the cup."),
+    predict: {
+      question: 'Can one spring setting be the softest ride and the best turning?',
+      options: [
+        { id: 'yes', label: 'Yes. Just find the magic setting.' },
+        { id: 'no', label: 'No. We have to trade.' },
+        { id: 'stiff', label: 'Only stiff matters.' },
+      ],
+      feedback: {
+        yes: zuzu('car.q3.a', 'I wish. Move the slider and watch both meters.'),
+        no: zuzu('car.q3.b', "I think so too. Let's see how much we trade."),
+        stiff: zuzu('car.q3.c', 'Try full stiff on the bumps. Watch the tires.'),
+      },
+    },
+    name: {
+      question: 'What did you find?',
+      options: [
+        { id: 'wrong', label: 'Harder springs are always better.' },
+        { id: 'right', label: 'Comfort and handling pull different ways. Soft rides nice. Firm turns nice. Pick your fight.' },
+      ],
+    },
+    parallel: [jamilla('car.q3.parallel', 'What a sheep eats matters. Poor pasture, and even a good sheep grows less.')],
+    close: zuzu('car.q3.close', "So the road and the grass both set limits. Good enough. Let's go!"),
+  },
 });
 
 export const COOLING_TEXT = Object.freeze({
@@ -137,4 +165,16 @@ export const BRAKING_TEXT = Object.freeze({
   front: zuzu('car.q2.front', "Front wheels locked. It slides, and I can't steer. Give the back some work."),
   good: zuzu('car.q2.good', 'Short stop, no skid. The front does more, and the back still helps.'),
   real: zuzu('car.q2.real', 'Many real cars have a helper called ABS. It stops the wheels from locking.'),
+});
+
+export const SUSPENSION_TEXT = Object.freeze({
+  sliderTitle: 'Suspension',
+  sliderLow: 'soft',
+  sliderHigh: 'stiff',
+  bumps: { title: 'Ride: the cup', hint: 'The rippled road. Set the springs. Then press Test.' },
+  bend: { title: 'Grip: the tires', hint: 'Now the bend. Set the springs. Then press Test.' },
+  soft: zuzu('car.q3.soft', 'Soft and comfy. The cup is calm.'),
+  softTurn: zuzu('car.q3.softturn', 'Whoa, it leans way over in the turn.'),
+  stiff: zuzu('car.q3.stiff', "Too stiff! The tires hop off the bumps. A tire in the air can't grip."),
+  good: zuzu('car.q3.good', 'A little shake, a little lean. Tires stay down.'),
 });

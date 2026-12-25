@@ -4,7 +4,7 @@
  */
 
 const C = {
-  sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff,
+  sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff, water: 0x3f8fd0,
 };
 
 const at = (box) => ({ x: (f) => box.x + box.w * f, y: (f) => box.y + box.h * f });
@@ -48,6 +48,25 @@ const PICTURES = {
     const wheel = art.skid === 'rear' ? 0.26 : 0.74;
     g.fillStyle(C.tyre, 1);
     [0.2, 0.14, 0.08].forEach((back) => g.fillRect(p.x(wheel - back), p.y(0.87), L.art.w * 0.05, L.art.h * 0.05));
+  },
+  suspension(g, L, art) {
+    drawCar(g, L.art);
+    if (art.cup !== null) {
+      // the more shake, the more water jumps out of the cup
+      const p = at(L.picL);
+      g.fillStyle(C.white, 0.9).fillRect(p.x(0.3), p.y(0.35), L.picL.w * 0.4, L.picL.h * 0.55);
+      g.fillStyle(C.water, 1).fillRect(p.x(0.33), p.y(0.45 + art.cup * 0.25), L.picL.w * 0.34, L.picL.h * (0.42 - art.cup * 0.25));
+      const drops = Math.round(art.cup * 8);
+      for (let i = 0; i < drops; i += 1) g.fillCircle(p.x(0.15 + (i % 4) * 0.23), p.y(0.3 - (i % 3) * 0.1), L.picL.h * 0.04);
+    }
+    if (art.tire !== null) {
+      // the less grip, the higher the tire is off the road
+      const p = at(L.picR);
+      const r = L.picR.h * 0.24;
+      g.fillStyle(C.sand, 1).fillRect(L.picR.x, p.y(0.85), L.picR.w, L.picR.h * 0.1);
+      g.fillStyle(C.tyre, 1).fillCircle(p.x(0.5), p.y(0.85) - r - L.picR.h * art.tire * 0.5, r);
+      g.fillStyle(C.glass, 1).fillCircle(p.x(0.5), p.y(0.85) - r - L.picR.h * art.tire * 0.5, r * 0.4);
+    }
   },
 };
 

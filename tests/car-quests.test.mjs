@@ -65,6 +65,29 @@ test('braking: three answers, both ends lock, the middle stops short', () => {
   assert.deepEqual(game.heard.slice(-3), ['car.q2.real', 'car.q2.parallel', 'car.q2.close']);
 });
 
+test('suspension: the bumps then the bend, one picture at a time', () => {
+  const game = play(scene('suspension'));
+  game.choose('no');
+  assert.equal(game.drain().readout.title, 'Ride: the cup');
+  assert.equal(game.view().art.tire, null);
+  game.test();
+  assert.equal(game.view().lineId, 'car.q3.soft');
+  assert.equal(game.view().art.tire, null, 'the cup stays up while he talks about the cup');
+  assert.equal(game.drain().readout.title, 'Grip: the tires');
+  assert.equal(game.view().art.cup, null);
+  game.test();
+  assert.equal(game.view().lineId, 'car.q3.softturn');
+  game.slide('suspension', 100).test();
+  assert.equal(game.view().lineId, 'car.q3.stiff', 'too stiff sends the car back to the bumps');
+  game.slide('suspension', 45).test();
+  assert.equal(game.view().lineId, 'car.q3.good');
+  assert.equal(car.getQuestRecord(game.session.state, 'suspension').setting, null, 'the bend is still to come');
+  game.test();
+  assert.equal(car.getQuestRecord(game.session.state, 'suspension').setting, 45);
+  game.choose('right').drain();
+  assert.equal(car.isCarQuestDone(game.session.state, 'suspension'), true);
+});
+
 test('a control that is not on screen does nothing', () => {
   const game = createSession(scene('cooling'), {});
   for (const action of [{ type: 'choose', id: 'false' }, { type: 'test' }, { type: 'slide', key: 'cooling', value: 90 }]) {

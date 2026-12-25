@@ -30,6 +30,11 @@ const SCRIPTS = {
     steps: [['p', '1-guess'], ['c', 'choiceA'], ['t'], ['p', '2-rear-lock'], ['s', 'slider', 40], ['t'], ['p', '3-good'], ['c', 'choiceA'], ['p', '4-done']],
     done: (save) => save.carBuild.quests.braking.named,
   },
+  suspension: {
+    steps: [['p', '1-guess'], ['c', 'choiceB'], ['t'], ['p', '2-bend'], ['s', 'slider', 100], ['t'], ['p', '3-stiff'],
+      ['s', 'slider', 45], ['t'], ['t'], ['p', '4-good'], ['c', 'choiceB'], ['p', '5-done']],
+    done: (save) => save.carBuild.quests.suspension.named,
+  },
 };
 
 async function open(page, quest) {
