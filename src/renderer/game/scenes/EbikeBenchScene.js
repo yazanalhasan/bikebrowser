@@ -208,6 +208,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const t = this.add.text(x, y, str, {
       fontFamily: FONT, fontSize: '13px', color: C.cream, ...style,
     });
+    // Below 1x zoom (phones) nearest sampling drops whole pixel rows: a 7 lost its top bar.
+    if (this.cameras.main.zoom < 1) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
     return this._add(t);
   }
 
@@ -246,8 +248,14 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const tx = align === 'left' ? x + 8 : x + w / 2;
     const ox = align === 'left' ? 0 : 0.5;
     if (sub) {
-      this._text(tx, y + h / 2 - 8, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - 8 } }).setOrigin(ox, 0.5);
-      this._text(tx, y + h / 2 + 8, sub, { fontSize: `${subSize}px`, color: dark ? '#4a2e0e' : disabled ? '#7d6a52' : C.dimText, wordWrap: { width: w - 8 } }).setOrigin(ox, 0.5);
+      const name = this._text(tx, y + h / 2 - 8, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - 8 } }).setOrigin(ox, 0.5);
+      const under = this._text(tx, y + h / 2 + 8, sub, { fontSize: `${subSize}px`, color: dark ? '#4a2e0e' : disabled ? '#7d6a52' : C.dimText, align: align === 'left' ? 'left' : 'center', wordWrap: { width: w - 8 } }).setOrigin(ox, 0.5);
+      // A sub-label that wraps (narrow phone buttons) would climb over the name: stack the two instead.
+      if (name.y + name.height / 2 > under.y - under.height / 2 + 2) {
+        const top = y + Math.round((h - name.height - under.height) / 2);
+        name.setY(top + name.height / 2);
+        under.setY(top + name.height + under.height / 2);
+      }
     } else {
       this._text(tx, y + h / 2, label, { fontSize: `${fontSize}px`, fontStyle: 'bold', color, wordWrap: { width: w - 8 }, align: align === 'left' ? 'left' : 'center' }).setOrigin(ox, 0.5);
     }
@@ -453,7 +461,9 @@ export default class EbikeBenchScene extends Phaser.Scene {
       slot.options.forEach((opt, i) => {
         const x = a.x + a.labelW + i * (cw + gap);
         this._button(`opt_${slot.id}_${opt.id}`, x, y + 2, cw, a.rowH - 6, slot.id === 'capacity' ? capacityLabel(opt.id, design.chemistry) : opt.label, () => this._choose(slot.id, opt.id), {
-          selected: design[slot.id] === opt.id && !(design.pack === 'built' && slot.id === 'capacity'), // a built pack sets its own capacity sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
+          // a built pack sets its own capacity
+          selected: design[slot.id] === opt.id && !(design.pack === 'built' && slot.id === 'capacity'),
+          sub: opt.short || '', fontSize: n >= 4 ? 12 : 13, subSize: 10,
         });
       });
     });
