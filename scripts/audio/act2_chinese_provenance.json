@@ -1,0 +1,279 @@
+{
+ "card": 502,
+ "region": "chinese",
+ "build_script": "scripts/audio/build_act2_chinese_audio.py",
+ "seed": 5020,
+ "note": "Original sound. No recording or sample, no AI model, no voice, no borrowed or traditional tune.",
+ "files": [
+  {
+   "file": "public/game/audio/act2-chinese/fit_bamboo_frame_repair.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d1cd0be87540378b12a93de0bfc57bc38750a263576affc6ec369f6e04ed370e"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_bamboo_frame_repair.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "3b4ac18100c9656693f4de80b87cc7aaae626f1b89893c90201471c104b5dd61"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_cargo_bay.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "91231d40c70e1c152657fc0ab1d8ef016539e3e51fcd26809632f17482dbed38"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_cargo_bay.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "3c2ee4d65b25f0752e322edfbd0b00bedcb8d40391d70022a632239a00285ea6"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_monsoon_radar.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "6c688d5547c47b31c6bc14bb517f05ed6742e89a1a60d01416c02aef16884af5"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_monsoon_radar.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "0776de053d20fe81fff322655554f0a565a5c7458468cebcaed06847976f71df"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_short_runway_gear.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "3ce804714086f771cbfeb437fadcfa82158b018e9c32af16c15fe8009c609f1a"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/fit_short_runway_gear.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "35ec338814797c3c65e53ec98a0f9ada112e3f32079a635c71d3cb60e92a89c1"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/guide_greet.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "9426b68eb6fcff3695ceb1c116d53bc47883c5040b60712bfc632a70c15e3f55"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/guide_greet.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "084be0bd2f602d81975ed967dcb33e5bd52f86feb5c6e049a1b2482eef1df5fc"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/guide_hint.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "838b244f88a75ac6271876ff5c400da45487a56b9d562b6f5a5569ffe6d6afb3"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/guide_hint.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "7613bf44720fadcd555475e579fc68c9755334932b43fbf8e68cf16da6375b4c"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/plane_flight.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "b2e0f4d05fd85daf06e55f6f2e06d84ed74c83f065f60ff2f4fb563672a9f31a"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/plane_flight.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "5d0a2e2d668c17236868cde6c4ef4fada0877295fb5c1d980c104db1d24b108c"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/plane_start.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "166cc978083441651e8f0b42c982f0357882fd2d30a791b3d6c3d461d95ae552"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/plane_start.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "037728bdb5de0a91150e0daaba32a73ff496498be874db1dbe7f3a37caa4b325"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/plane_take_off.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "18d05e37f61f1b0b7335f13f1791d58e7372dfbd84577882da22871f78755893"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/plane_take_off.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "c34f1e41e893db682acde9239c53794ba0b4b05363196ae685c770a7cb4774af"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/rainy_airfield_night.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d59bd02c23d066bbbc7479750266b73db233ad7438e1356f91d9180b9144e683"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/rainy_airfield_night.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "662327b834bfd5946c76bb480b49e8b736978f151cc79ffaea819c0a39ee9ce3"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/region_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "1a95fd074d40751d2d661522e5c6144a3957f8e75cb12b2324322c9bb13f6f8d"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/region_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d00bdb8948c62facdd9000e15a4e90d2da8111a5eacaabad20ce1d4710560c5b"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_match.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "7e7b0a8c4fe2f37d4d2e1a6c7b3cbf4dcd23be9ee3e380eb20b27d36fc1e2240"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_match.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "d3d08c562fe3f2174213bda8fcee4cc139635807cde517ccb62a004ff296bef8"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_pick.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "0496e3fc8679cdf25ed673c905797d154158218c5c115214e646d2cae87adadf"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_pick.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "e08c30297be1f35d8b7d76ab27332db05fca9245af11454a91654c5b5d5705a2"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_round_complete.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "cad67999788d10a1cdfea7a2bb46ab023f93fc742e1be035d320f2d00eccdbc8"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_round_complete.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "16e7bb389592032a2fa84fcf4f6b71504ab4aea06d5f8b3425a079349723710d"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_try_again.mp3",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libmp3lame",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "8b04d5e05d76b8a873a444de739ea1fff7f99e0879e14082b47f7a3f13edd586"
+  },
+  {
+   "file": "public/game/audio/act2-chinese/word_try_again.ogg",
+   "tool": "NumPy 2.5.0 and SciPy 1.18.0 synthesis, encoded with FFmpeg 6.1.1-3ubuntu5+esm7",
+   "encoder": "libvorbis",
+   "model": null,
+   "source_material": null,
+   "licence": "CC0-1.0",
+   "sha256": "7935ab06eb9a0c90575fc20b419f8786a210285cc2d66a39981f6455e8dca459"
+  }
+ ]
+}

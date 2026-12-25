@@ -1,0 +1,122 @@
+[
+ {
+  "file": "act2-chinese/plane_start",
+  "seconds": 1.9,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -11.2
+ },
+ {
+  "file": "act2-chinese/plane_take_off",
+  "seconds": 3.4,
+  "lufs": -20.1,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.5,
+  "true_peak_dbtp": -11.0
+ },
+ {
+  "file": "act2-chinese/fit_monsoon_radar",
+  "seconds": 1.71,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -16.6,
+  "true_peak_dbtp": -9.8
+ },
+ {
+  "file": "act2-chinese/fit_bamboo_frame_repair",
+  "seconds": 1.44,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -16.1,
+  "true_peak_dbtp": -10.0
+ },
+ {
+  "file": "act2-chinese/fit_cargo_bay",
+  "seconds": 1.36,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.2,
+  "true_peak_dbtp": -10.5
+ },
+ {
+  "file": "act2-chinese/fit_short_runway_gear",
+  "seconds": 1.28,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -17.4,
+  "true_peak_dbtp": -11.0
+ },
+ {
+  "file": "act2-chinese/guide_greet",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.4,
+  "true_peak_dbtp": -11.6
+ },
+ {
+  "file": "act2-chinese/guide_hint",
+  "seconds": 0.85,
+  "lufs": -20.1,
+  "mp3_lufs": -20.7,
+  "max_momentary_lufs": -17.6,
+  "true_peak_dbtp": -12.4
+ },
+ {
+  "file": "act2-chinese/word_pick",
+  "seconds": 0.38,
+  "lufs": -20.0,
+  "mp3_lufs": -20.3,
+  "max_momentary_lufs": -19.6,
+  "true_peak_dbtp": -13.3
+ },
+ {
+  "file": "act2-chinese/word_match",
+  "seconds": 0.95,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.0,
+  "true_peak_dbtp": -11.0
+ },
+ {
+  "file": "act2-chinese/word_try_again",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.9,
+  "true_peak_dbtp": -12.6
+ },
+ {
+  "file": "act2-chinese/word_round_complete",
+  "seconds": 1.35,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.5,
+  "true_peak_dbtp": -11.7
+ },
+ {
+  "file": "act2-chinese/region_complete",
+  "seconds": 2.75,
+  "lufs": -16.0,
+  "mp3_lufs": -16.5,
+  "max_momentary_lufs": -13.6,
+  "true_peak_dbtp": -8.1
+ },
+ {
+  "file": "act2-chinese/plane_flight",
+  "seconds": 12.0,
+  "lufs": -20.0,
+  "mp3_lufs": -20.3,
+  "max_momentary_lufs": -19.4,
+  "true_peak_dbtp": -11.4
+ },
+ {
+  "file": "act2-chinese/rainy_airfield_night",
+  "seconds": 32.0,
+  "lufs": -16.0,
+  "mp3_lufs": -16.2,
+  "max_momentary_lufs": -15.0,
+  "true_peak_dbtp": -6.5
+ }
+]
