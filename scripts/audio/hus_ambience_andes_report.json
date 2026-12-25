@@ -1,0 +1,10 @@
+[
+ {
+  "file": "husbandry-andes/herd_layer",
+  "seconds": 32.0,
+  "lufs": -16.0,
+  "mp3_lufs": -16.5,
+  "max_momentary_lufs": -12.8,
+  "true_peak_dbtp": -8.0
+ }
+]
