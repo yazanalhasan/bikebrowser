@@ -68,6 +68,7 @@ export function playShipBench(test, { quest, sceneKey, guess, settings, wrongNam
         };
 
         await shot('1-guess');
+        expect((await read(page, 'debugState')).ring, 'no answer looks chosen').toBeNull();
         await press(`guess_${guess}`);
         for (const [i, value] of settings.entries()) {
           await moveTo(value);
@@ -94,7 +95,10 @@ export function playShipBench(test, { quest, sceneKey, guess, settings, wrongNam
   test('keyboard alone finishes the bench', async ({ page }) => {
     await open(page);
     const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(100); };
-    await key('Enter'); // the first guess has the focus
+    await key('Enter'); // shows the ring, presses nothing
+    expect((await read(page, 'debugState')).step).toBe('predict');
+    expect((await read(page, 'debugState')).ring).toMatch(/^guess_/);
+    await key('Enter');
     let at = (await read(page, 'debugState')).setting;
     for (const value of settings) {
       for (; at < value; at += 1) await key('ArrowRight');

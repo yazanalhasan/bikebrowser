@@ -46,6 +46,7 @@ for (const view of VIEWS) {
       const shot = (n) => page.screenshot({ path: path.join(SHOT_DIR, `${view.name}-${n}.png`) });
 
       await shot('1-guess');
+      expect((await read(page, 'debugState')).ring, 'no answer looks chosen').toBeNull();
       await press('guess_both_up');
       await press('track_start');
       await press('test');
@@ -76,7 +77,10 @@ test('keyboard alone finishes the bench', async ({ page }) => {
   await page.goto('/ship-preview.html');
   await ready(page);
   const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(100); };
-  await key('Enter'); // the first guess has the focus
+  await key('Enter'); // shows the ring, presses nothing
+  expect((await read(page, 'debugState')).step).toBe('predict');
+  expect((await read(page, 'debugState')).ring).toMatch(/^guess_/);
+  await key('Enter');
   await key('Enter'); // launch with a little fuel
   for (let i = 0; i < 5; i += 1) await key('ArrowRight');
   await key('Enter');

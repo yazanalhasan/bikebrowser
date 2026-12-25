@@ -23,6 +23,7 @@ test('the picture moves, and the paths meet only inside the window', async ({ pa
   await page.waitForFunction(
     () => window.__shipPreview?.scene.getScene('ShipLaunchWindowScene')?.debugControls().length > 2,
   );
+  await page.keyboard.press('Enter'); // shows the ring
   await page.keyboard.press('Enter'); // the first guess
   for (let day = 0; day <= 10; day += 1) {
     if (day > 0) await page.keyboard.press('ArrowRight');

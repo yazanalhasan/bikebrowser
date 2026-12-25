@@ -75,6 +75,9 @@ export default class ShipBenchScene extends Phaser.Scene {
       this.registry.set(flag, true);
     }
     this._focusId = null;
+    // The focus ring is for the keyboard. Until a key is pressed nothing is
+    // ringed, so no answer looks already chosen.
+    this._keyNav = data?.keyNav ?? false;
     this._controls = [];
     this._dragging = false;
     this._dirty = true;
@@ -110,6 +113,9 @@ export default class ShipBenchScene extends Phaser.Scene {
     this._dimRect.setInteractive();
     this._layer = this.add.container(0, 0).setDepth(110);
 
+    const byPointer = () => { if (this._keyNav) { this._keyNav = false; this._dirty = true; } };
+    this.input.on('pointerdown', byPointer);
+    this.events.once('shutdown', () => this.input.off('pointerdown', byPointer));
     this.input.keyboard?.on('keydown', this._onKey, this);
     this.events.once('shutdown', () => this.input.keyboard?.off('keydown', this._onKey, this));
     const drag = (pointer) => { if (this._dragging && pointer.isDown) this._slideTo(pointer.worldX); };
@@ -143,7 +149,7 @@ export default class ShipBenchScene extends Phaser.Scene {
     if (portrait !== Boolean(this._design.portrait) || compact !== Boolean(this._design.compact)) {
       this.scene.restart({
         returnSceneKey: this._returnSceneKey, setting: this._setting, tested: this._tested,
-        message: this._message, messageColor: this._messageColor,
+        message: this._message, messageColor: this._messageColor, keyNav: this._keyNav,
       });
       return;
     }
@@ -387,7 +393,7 @@ export default class ShipBenchScene extends Phaser.Scene {
       c = live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
       this._focusId = c?.id || null;
     }
-    if (!c) return;
+    if (!c || !this._keyNav) return;
     const g = this.add.graphics();
     g.lineStyle(3, C.focus, 1);
     g.strokeRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
@@ -399,6 +405,14 @@ export default class ShipBenchScene extends Phaser.Scene {
   _onKey(ev) {
     const k = ev.key;
     if (k === 'Escape') { this._close(); return; }
+    const moves = k === 'ArrowUp' || k === 'ArrowDown' || k === 'Tab';
+    const presses = k === 'Enter' || k === ' ';
+    if (!this._keyNav && (moves || presses || k === 'ArrowLeft' || k === 'ArrowRight')) {
+      this._keyNav = true;
+      this._dirty = true;
+      // The first key only shows the ring: nothing is pressed unseen.
+      if (moves || presses) { ev.preventDefault?.(); return; }
+    }
     if (k === 'ArrowLeft') this._setSetting(this._setting - 1);
     else if (k === 'ArrowRight') this._setSetting(this._setting + 1);
     else if (k === 'ArrowUp' || (k === 'Tab' && ev.shiftKey)) this._moveFocus(-1);
@@ -443,7 +457,7 @@ export default class ShipBenchScene extends Phaser.Scene {
   debugState() {
     const p = questProgress(this._gs(), this.bench.quest);
     return {
-      step: p.step, seen: p.seen, setting: this._setting, tested: this._tested,
+      ring: this._keyNav ? this._focusId : null, step: p.step, seen: p.seen, setting: this._setting, tested: this._tested,
       reading: this._lastReading(), message: this._message,
     };
   }
