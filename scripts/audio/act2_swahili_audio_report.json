@@ -1,0 +1,122 @@
+[
+ {
+  "file": "act2-swahili/reef_boat_launch",
+  "seconds": 1.9,
+  "lufs": -20.0,
+  "mp3_lufs": -20.2,
+  "max_momentary_lufs": -17.8,
+  "true_peak_dbtp": -9.4
+ },
+ {
+  "file": "act2-swahili/reef_boat_wind_shift",
+  "seconds": 3.2,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -15.7,
+  "true_peak_dbtp": -8.6
+ },
+ {
+  "file": "act2-swahili/fit_lateen_sail",
+  "seconds": 1.39,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -17.1,
+  "true_peak_dbtp": -10.3
+ },
+ {
+  "file": "act2-swahili/fit_hull_caulking",
+  "seconds": 1.44,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -16.3,
+  "true_peak_dbtp": -9.6
+ },
+ {
+  "file": "act2-swahili/fit_reef_keel",
+  "seconds": 1.39,
+  "lufs": -19.9,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -16.7,
+  "true_peak_dbtp": -10.0
+ },
+ {
+  "file": "act2-swahili/fit_spice_cargo",
+  "seconds": 1.44,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -16.7,
+  "true_peak_dbtp": -9.8
+ },
+ {
+  "file": "act2-swahili/guide_greet",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.5,
+  "true_peak_dbtp": -11.6
+ },
+ {
+  "file": "act2-swahili/guide_hint",
+  "seconds": 0.85,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.3,
+  "true_peak_dbtp": -11.8
+ },
+ {
+  "file": "act2-swahili/word_pick",
+  "seconds": 0.38,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -19.6,
+  "true_peak_dbtp": -12.4
+ },
+ {
+  "file": "act2-swahili/word_match",
+  "seconds": 0.95,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.3,
+  "true_peak_dbtp": -10.7
+ },
+ {
+  "file": "act2-swahili/word_try_again",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -12.3
+ },
+ {
+  "file": "act2-swahili/word_round_complete",
+  "seconds": 1.35,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -11.8
+ },
+ {
+  "file": "act2-swahili/region_complete",
+  "seconds": 2.75,
+  "lufs": -16.0,
+  "mp3_lufs": -16.5,
+  "max_momentary_lufs": -14.0,
+  "true_peak_dbtp": -7.3
+ },
+ {
+  "file": "act2-swahili/reef_boat_sailing",
+  "seconds": 12.0,
+  "lufs": -20.0,
+  "mp3_lufs": -20.3,
+  "max_momentary_lufs": -18.5,
+  "true_peak_dbtp": -10.9
+ },
+ {
+  "file": "act2-swahili/mangrove_creek",
+  "seconds": 32.0,
+  "lufs": -16.0,
+  "mp3_lufs": -16.2,
+  "max_momentary_lufs": -15.0,
+  "true_peak_dbtp": -6.6
+ }
+]
