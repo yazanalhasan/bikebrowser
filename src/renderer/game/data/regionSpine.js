@@ -136,8 +136,9 @@ export const REGION_SPINE = deepFreeze({
       { id: 'bishapur', name: 'Bishapur Ancient City', role: 'cooling_repair' },
       { id: 'zagros_folds', name: 'Zagros Mountain Folds', role: 'geology_lookout' },
     ],
-    // Roles only. The named real mentor in spec card 4 is held until the owner
-    // answers board #237 (living people) and #226 (named partners).
+    // Roles only: card #248 asks for composite guides. Ruling #368 item 6 allows
+    // the named real mentor in spec card 4 (it settled #237), but only with a
+    // why-note and opened sources, which are not written yet.
     guides: [
       { role: 'dream_guide', real: false },
       { role: 'migration_guide', real: false },
