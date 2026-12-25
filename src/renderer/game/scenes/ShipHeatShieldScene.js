@@ -4,6 +4,7 @@
  * ShipBenchScene.
  */
 
+import Phaser from 'phaser';
 import ShipBenchScene, { BENCH_COLORS as C } from './ShipBenchScene.js';
 import { SHIP_HEAT_SHIELD_TEXT as T } from '../data/shipText.js';
 import { HEAT_SHIELD } from '../systems/shipModel.js';
@@ -32,7 +33,7 @@ export default class ShipHeatShieldScene extends ShipBenchScene {
   }
 
   /**
-   * Placeholder capsule, blunt side down. Before a test the shield is as thick
+   * Placeholder capsule, shield side down, with the shield named. Before a test the shield is as thick
    * as the slider; after one it is charred and thinner by what wore away.
    */
   drawPicture(r) {
@@ -50,14 +51,36 @@ export default class ShipHeatShieldScene extends ShipBenchScene {
       g.fillStyle(0xe2603f, 0.45);
       g.fillEllipse(cx, floor + step * this._setting * 0.5, w * 1.35, r.h * 0.3);
     }
+    // A cone with a flat hatch end and a window, sitting on a rounded shield.
+    const points = (list) => list.map(([x, y]) => new Phaser.Math.Vector2(x, y));
+    const tall = floor - nose;
     g.fillStyle(through ? 0xe2603f : 0xd9dee4, 1);
-    g.fillTriangle(cx - w / 2, floor, cx + w / 2, floor, cx, nose);
+    g.fillPoints(points([
+      [cx - w * 0.12, nose], [cx + w * 0.12, nose], [cx + w / 2, floor], [cx - w / 2, floor],
+    ]), true);
+    g.fillRect(cx - w * 0.08, nose - tall * 0.08, w * 0.16, tall * 0.08);
     g.fillStyle(C.panel, 1);
-    g.fillCircle(cx, floor - (floor - nose) * 0.35, w * 0.07);
+    g.fillCircle(cx, floor - tall * 0.5, w * 0.09);
+    g.lineStyle(2, 0x8f949b, 1);
+    g.strokeCircle(cx, floor - tall * 0.5, w * 0.09);
+    // The shield bulges down in the middle. With none on, its place is outlined.
+    const curve = (depth) => points([
+      [cx - w / 2, floor], [cx + w / 2, floor], [cx + w * 0.4, floor + depth * 0.65],
+      [cx + w * 0.2, floor + depth], [cx - w * 0.2, floor + depth], [cx - w * 0.4, floor + depth * 0.65],
+    ]);
+    const depth = thickness * step;
     if (thickness > 0) {
       g.fillStyle(flown ? 0x3a2a24 : 0xa9744f, 1);
-      g.fillRect(cx - w / 2, floor, w, thickness * step);
+      g.fillPoints(curve(depth), true);
+    } else {
+      g.lineStyle(2, 0xa9744f, 1);
+      g.strokePoints(curve(step * 4), true, true);
     }
+    const tipY = floor + Math.max(depth, step * 4) / 2;
+    const labelX = cx + w / 2 + 18;
+    g.lineStyle(2, 0xf1e3c4, 1);
+    g.lineBetween(cx + w * 0.3, tipY, labelX - 4, tipY);
     this._add(g);
+    this._text(labelX, tipY, T.shieldLabel, { fontSize: '13px', fontStyle: 'bold' }).setOrigin(0, 0.5);
   }
 }

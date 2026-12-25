@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { SHIP_HEAT_SHIELD_TEXT } from '../src/renderer/game/data/shipText.js';
@@ -27,4 +28,10 @@ test('heat inside is high only when the shield wears through', () => {
     const r = readHeatShield(n);
     assert.equal(r.heat > 40, r.status === 'burns_through', `thickness ${n}`);
   }
+});
+
+test('the shield is named on the picture', () => {
+  assert.equal(SHIP_HEAT_SHIELD_TEXT.shieldLabel, 'Heat shield');
+  const source = readFileSync(new URL('../src/renderer/game/scenes/ShipHeatShieldScene.js', import.meta.url), 'utf8');
+  assert.match(source, /T\.shieldLabel/);
 });

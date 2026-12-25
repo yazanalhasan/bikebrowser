@@ -179,6 +179,7 @@ export const SHIP_HEAT_SHIELD_TEXT = Object.freeze({
   little: 'thin',
   lot: 'thick',
   status: (n) => `Shield thickness: ${n}`,
+  shieldLabel: 'Heat shield',
   heat: 'Heat inside',
   weight: 'Launch weight',
   lineHint: 'Keep both bars under the white line.',
