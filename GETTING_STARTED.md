@@ -1,3 +1,5 @@
+> **STALE (April 2026 MVP install guide).** Setup steps were not re-run in the 2026-12-24 docs pass. For current commands see `docs/ARCHITECTURE.md` (Startup Commands) and `package.json` scripts; CI builds with Node 22 (`.github/workflows/deploy-cloudflare-pages.yml`). Does not cover the game. (Banner added 2026-12-24.)
+
 # 🚴 BikeBrowser - Complete Getting Started Guide
 
 ## ⚠️ IMPORTANT: First-Time Installation

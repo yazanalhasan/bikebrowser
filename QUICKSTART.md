@@ -1,3 +1,5 @@
+> **STALE (April 2026).** Not re-verified 2026-12-24; may still work for the web/Electron shell but omits the game and the API-server split. Current commands: `docs/ARCHITECTURE.md`. (Banner added 2026-12-24.)
+
 # Quick Start Guide
 
 ## First Time Setup

@@ -1,3 +1,5 @@
+> **Note 2026-12-24:** the table below calls the web environment a `bike-browser.com` *tunnel*. Production is now Cloudflare Pages from `main` (see `docs/DEPLOYMENT.md`); a tunnel is for private/dev hostnames only. The `window.api` rules themselves were not re-verified in this pass.
+
 # Mobile / Web Compatibility Guide
 
 BikeBrowser runs in two environments:

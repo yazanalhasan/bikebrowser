@@ -1,3 +1,5 @@
+> **SUPERSEDED - see `docs/README-docs-index.md`** for the current status-tagged index of every doc (this April 2026 index lists only the MVP docs and links to a planning document "in conversation history"). (Banner added 2026-12-24.)
+
 # 📚 BikeBrowser Documentation Index
 
 Welcome to BikeBrowser! This index will help you find the right documentation for your needs.

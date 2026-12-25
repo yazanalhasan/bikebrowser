@@ -1,3 +1,5 @@
+> **UNMEASURED CLAIMS - banner added 2026-12-24.** April 2026 "second-pass" optimization guide. Its percentages (e.g. "60-80% reduction", "85%+ cache hit rate") and the Before/After goals table ("~3-5s" to "~1-2s" startup, marked "Achieved") are **not backed by any benchmark script or recorded measurement in the repo** (no bench script under `scripts/` or `tests/`), so treat every figure as **unmeasured / author's estimate**, not as evidence. The code it describes does partly exist (`src/workers/{rankingWorker,workerManager,workerPool}.js`, `src/services/optimizedRankingEngine.js`, `src/cache/lruCache.js`, `src/renderer/components/VirtualGrid.jsx`, `src/main/performance-monitor.js`); whether it is wired in and delivers the stated gains was not verified. The text below is preserved unedited as a record. Index: `docs/README-docs-index.md`.
+
 # 🚀 Performance Optimization Guide
 
 ## Overview
