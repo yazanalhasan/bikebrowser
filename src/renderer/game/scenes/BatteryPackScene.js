@@ -35,7 +35,7 @@ import {
   STAGES, ISSUE_COPY, STATUS_COPY, SAFETY_NOTE, LAMP_LEVEL_COPY, UNIT_WORDS, COMPARE_COPY,
 } from '../data/batteryPackStages.js';
 import {
-  analyzePack, loadTest, isHealthy, meetsTarget, makeCell, stageUnits,
+  analyzePack, loadTest, isHealthy, noteIssue, meetsTarget, makeCell, stageUnits,
   getBatteryState, lockPrediction, completeStage, unlockedStageCount,
   termPos, termNeg, LEAD_POS, LEAD_NEG, CELL_TYPES, isFighting, explainParts, comparePacks, COMPARE_LAMP,
 } from '../systems/batteryPack.js';
@@ -905,9 +905,9 @@ export default class BatteryPackScene extends Phaser.Scene {
       return { tone: 'good', text: [this._justDone.feedback, st.learn, this._justDone.extra].filter(Boolean).join('\n'), why: false };
     }
     if (this._message) return { tone: this._tone, text: this._message, why: true };
+    const bad = noteIssue(a);
+    if (bad && ISSUE_COPY[bad.code]) return { tone: 'warn', text: ISSUE_COPY[bad.code](bad), why: false };
     if (a.status !== 'ok') return { tone: 'info', text: STATUS_COPY[a.status] || '', why: false };
-    const bad = a.issues.find((i) => i.code !== 'loose' && ISSUE_COPY[i.code]);
-    if (bad) return { tone: 'warn', text: ISSUE_COPY[bad.code](bad), why: false };
     if (meetsTarget(a, st.target)) return { tone: 'good', text: `That is the goal: ${a.voltage} V, ${a.ah} Ah. Press Log it.`, why: true };
     const loose = a.issues.find((i) => i.code === 'loose');
     return { tone: 'info', text: `${loose ? `${ISSUE_COPY.loose(loose)} ` : ''}${bs.done.includes(st.id) ? '' : st.hint}`, why: true };

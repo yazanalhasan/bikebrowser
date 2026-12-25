@@ -124,7 +124,7 @@ export const ISSUE_COPY = Object.freeze({
   reversed: (i) => `${i.ids.length === 1 ? 'One cell is' : `${i.ids.length} cells are`} facing the wrong way. A backwards cell takes its voltage away instead of adding it. Tap it to turn it round.`,
   leads_swapped: () => 'The pack leads are the wrong way round, so the meter reads below zero. Swap the red and black leads.',
   leads_touching: () => 'The two pack leads are joined to each other. Nothing is left to measure.',
-  cell_shorted: () => 'One cell has its own plus and minus joined together, so nothing is left for the pack. Remove that wire.',
+  cell_shorted: () => 'One cell has its own plus and minus joined together, so nothing is left for the pack. That is a short circuit: a real cell would heat up fast. Remove that wire.',
   closed_loop: () => 'Some cells are wired in a closed ring that does not reach the pack leads.',
   parallel_mismatch: (i) => `These branches push at different voltages (${i.deltaV} V apart), so about ${i.equalizeA} A would flow between them even with nothing connected. Disconnect the odd cell or match voltages first: cells in parallel must start at the same voltage. Until then the pack is switched off.`,
   parallel_reversed: (i) => `One cell is facing backwards, so these branches push against each other (${i.deltaV} V apart). Turn the marked cell around. Until then the pack is switched off.`,
