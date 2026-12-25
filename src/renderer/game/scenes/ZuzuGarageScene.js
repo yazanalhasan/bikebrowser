@@ -874,6 +874,29 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       },
     });
 
+    // === PRACTICE STAND (lower right): the bicycle's repair rigs ===
+    {
+      const o = this.layout.practice_stand_glyph;
+      this.addProp(ART.wrench, o.x, o.y + 12, { maxPx: 34, depth: 3 });
+    }
+    {
+      const o = this.layout.practice_stand_label;
+      this.add.text(o.x, o.y, 'Practice Stand', {
+        fontSize: '12px', fontFamily: 'sans-serif', color: '#5a3e28', fontStyle: 'bold',
+        stroke: '#fef3c7', strokeThickness: 2,
+      }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
+    }
+    this.addInteractable({
+      x: this.layout.interact_practice.x, y: this.layout.interact_practice.y,
+      label: 'Practice Stand',
+      icon: null, // the wrench is drawn above
+      showNameLabel: false,
+      radius: 60,
+      onInteract: () => {
+        this.scene.start('BicycleDemoScene');
+      },
+    });
+
     // === CENTER AREA DECORATIONS ===
     // Oil stain
     const oilGfx = this.add.graphics();

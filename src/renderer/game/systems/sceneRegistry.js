@@ -67,6 +67,7 @@ const SCENES = {
       fromOverworld: { x: 400, y: 350 },
       fromMaterialLab: { x: 400, y: 350 },
       fromThermalRig: { x: 100, y: 250 },
+      fromPracticeStand: { x: 640, y: 450 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },
@@ -116,6 +117,24 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromThermalRig' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  BicycleDemoScene: {
+    key: 'BicycleDemoScene',
+    layer: 'local',
+    name: 'Bike Practice Corner',
+    iconArt: ART.wrench,
+    description: 'Three hands-on repair stations for the bicycle.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 540 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'fromPracticeStand' },
     },
     unlockReq: null,
     region: 'home',

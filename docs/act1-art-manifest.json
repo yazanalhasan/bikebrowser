@@ -7292,7 +7292,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Backgrounds/garage_floor_tile.png",
       "kind": "scene_ground",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "scenes": "ZuzuGarageScene",
+      "scenes": "ZuzuGarageScene, RepairRigScene",
       "replaces": "flat add.rectangle/graphics fill",
       "size": [
         96,

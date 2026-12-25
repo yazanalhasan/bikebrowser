@@ -16,6 +16,7 @@ const ZONE_OVERRIDES = {
   ZuzuGarageScene: "Zuzu's Garage",
   MaterialLabScene: 'Materials Test Lab',
   ThermalRigScene: 'Thermal Lab',
+  BicycleDemoScene: 'Bike Practice Corner',
   DryWashScene: 'Dry Wash',
   LakeEdgeScene: 'Lake Edge',
   DesertTrailScene: 'Desert Trail',
