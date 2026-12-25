@@ -24,6 +24,26 @@ export function flaggedIn(text) {
   return out;
 }
 
+/**
+ * A line of code with the string arguments of each `source(...)` citation
+ * blanked. Strings outside the call's own brackets are kept.
+ */
+function withoutCitations(line) {
+  // Whole strings and a line comment are single tokens, so brackets and
+  // "source(" inside them are never read as code.
+  const tokens = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|\/\/.*|(?<![.\w$])source\(|[\s\S]/g;
+  let depth = 0;
+  return line.replace(tokens, (token) => {
+    if (depth === 0) {
+      if (token === 'source(') depth = 1;
+      return token;
+    }
+    if (token === '(') depth += 1;
+    else if (token === ')') depth -= 1;
+    return /^['"`]/.test(token) && token.length > 1 ? ' ' : token;
+  });
+}
+
 /** The part of a line that is our own text: URLs, quoted sources and citations removed. */
 function ownText(line, isMarkdown, state) {
   if (/<!--\s*content-lint:off\s*-->/.test(line)) { state.off = true; return ''; }
@@ -39,8 +59,7 @@ function ownText(line, isMarkdown, state) {
       .replace(/"[^"]*"|\u201c[^\u201d]*\u201d/g, ' ');
   }
   // In code, only a source(...) entry is a citation; any other string is our text.
-  const code = /\bsource\(/.test(line) ? line.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`[^`]*`/g, ' ') : line;
-  return code.replace(/https?:\/\/[^\s'"`]+/g, ' ');
+  return withoutCitations(line).replace(/https?:\/\/[^\s'"`]+/g, ' ');
 }
 
 /** Problems in a whole file, as `path:line: rule: "term"`. */

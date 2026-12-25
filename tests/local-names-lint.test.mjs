@@ -56,6 +56,18 @@ test('a place named in region text needs a record', () => {
   assert.match(lintLocalNames(without).join('\n'), /pakistan description: place "Khewra" has no record/);
 });
 
+test('a source(...) call cites only its own arguments', () => {
+  const run = cli('tests/fixtures/local-names/term-beside-citation.json');
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /fx\.js:2: israel-place-or-source: "Israel"/);
+  const found = (line) => flaggedProblems(line, 'a.js').length;
+  assert.equal(found("const own = 'Israel'; source('x', 'A title')"), 1);
+  assert.equal(found("source('x', 'A title'), label('The Negev')"), 1);
+  assert.equal(found("map.source('The Negev')"), 1);
+  assert.equal(found("const s = 'source('; const own = 'Negev';"), 1);
+  assert.equal(found("source('x', 'Survey (Israel), part 1', 'https://example.org/a'),"), 0);
+});
+
 test('every record file is read, and each record needs every field', () => {
   for (const id of ['andes-qhapaq-nan', 'palestine-al-quds']) assert.ok(real.records.some((r) => r.id === id), id);
   const project = fixture('good');
