@@ -101,7 +101,7 @@ async function press(page, sceneKey, id) {
 
 const shot = async (page, name) => { await page.waitForTimeout(300); await page.screenshot({ path: path.join(SHOT_DIR, `${name}.png`) }); };
 
-for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'tablet', width: 1024, height: 768 }, { name: 'phone', width: 390, height: 844 }]) {
+for (const vp of [{ name: 'desktop', width: 1280, height: 720 }, { name: 'tablet', width: 1024, height: 768 }, { name: 'phone', width: 390, height: 844 }]) {
   test(`${vp.name}: battery workshop and e-bike bench are heard`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: vp.width, height: vp.height });
