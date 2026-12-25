@@ -73,6 +73,38 @@ test('after naming, only one thing changes at a time', () => {
   assert.deepEqual(bench.values, { water: 55, light: 0, nutrient: 55 });
 });
 
+// Stages 1-3 share one walk: guess, move the one slider to its end, name.
+function walk(module, end) {
+  let bench = startBench(module);
+  assert.equal(setSlider(module, bench, module.test.slider, end), bench, 'no sliding before a guess');
+  bench = makeGuess(module, bench, module.predict.answer);
+  for (const s of module.sliders.filter((x) => x.id !== module.test.slider)) {
+    assert.equal(setSlider(module, bench, s.id, 0), bench, `${s.id} is locked in the test`);
+  }
+  const before = reading(module, bench);
+  bench = setSlider(module, bench, module.test.slider, end);
+  assert.equal(bench.step, 'name');
+  assert.ok(reading(module, bench) < before, 'the indicator falls');
+  assert.equal(module.predict.feedback.length, module.predict.choices.length);
+  assert.match(module.predict.feedback[module.predict.answer], /^Yes!/);
+  module.predict.feedback.forEach((line, i) => {
+    if (i !== module.predict.answer) assert.match(line, /^Not quite/);
+  });
+  return bench;
+}
+
+test('stage 1: half the oxygen, fewer microbes; one change at a time', () => {
+  const m = LAB_MODULES[1];
+  let bench = walk(m, 50);
+  assert.equal(reading(m, bench), 50);
+  bench = setSlider(m, bench, 'uv', 100);
+  assert.deepEqual(bench.values, { temperature: 55, oxygen: 100, uv: 100 });
+  assert.ok(reading(m, bench) < 100);
+  bench = setSlider(m, bench, 'temperature', 0);
+  assert.deepEqual(bench.values, { temperature: 0, oxygen: 100, uv: 55 });
+  assert.equal(reading(m, bench), 0);
+});
+
 test('every layout shape places everything the scene asks for', () => {
   const names = Object.keys(layout.objects);
   for (const i of [0, 1, 2, 3, 4, 5, 6, 7]) assert.ok(names.includes(`station_${i}`));

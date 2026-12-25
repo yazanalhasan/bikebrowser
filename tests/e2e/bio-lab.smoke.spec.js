@@ -42,12 +42,21 @@ const at = (page, name, fx = 0.5, fy = 0.5) => scene(page, (s, a) => {
 
 const bench = (page) => scene(page, (s) => s._bench && { ...s._bench, open: s._module.id });
 
-for (const [name, viewport, touch] of [
+const VIEWPORTS = [
   ['desktop', { width: 1280, height: 720 }, false],
   ['tablet', { width: 1024, height: 768 }, false],
   ['phone', { width: 390, height: 844 }, true],
   ['phone-sideways', { width: 844, height: 390 }, true],
-]) {
+];
+
+/** Click, or tap on a touch screen. */
+const presser = (page, touch) => async (p) => {
+  if (touch) await page.touchscreen.tap(p.x, p.y);
+  else await page.mouse.click(p.x, p.y);
+  await page.waitForTimeout(150);
+};
+
+for (const [name, viewport, touch] of VIEWPORTS) {
   test.describe(name, () => {
     test.use({ viewport, hasTouch: touch, isMobile: touch });
 
@@ -55,11 +64,7 @@ for (const [name, viewport, touch] of [
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await openLab(page);
-      const press = async (p) => {
-        if (touch) await page.touchscreen.tap(p.x, p.y);
-        else await page.mouse.click(p.x, p.y);
-        await page.waitForTimeout(150);
-      };
+      const press = presser(page, touch);
       await page.screenshot({ path: `${SHOTS}/${name}-1-menu.png` });
 
       await press(await at(page, 'station_1'));
@@ -89,6 +94,53 @@ for (const [name, viewport, touch] of [
       expect(errors).toEqual([]);
     });
   });
+}
+
+// Benches behind a region quest: finish the quest in memory, then walk the
+// bench. `end` is where the one test slider stops (0-100).
+const QUEST_BENCHES = [
+  { stage: 1, quest: 'andes_biology', answer: 2, slider: 1, end: 0.5 },
+];
+
+for (const b of QUEST_BENCHES) {
+  for (const [name, viewport, touch] of VIEWPORTS) {
+    test.describe(`stage ${b.stage} ${name}`, () => {
+      test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+      test(`stage ${b.stage} predict, test, name (${name})`, async ({ page }) => {
+        const errors = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        await openLab(page);
+        const press = presser(page, touch);
+        await page.evaluate((quest) => {
+          const { registry } = window.__phaserGame;
+          const state = registry.get('gameState') || {};
+          registry.set('gameState', {
+            ...state, completedQuests: [...(state.completedQuests || []), quest],
+          });
+          window.__phaserGame.scene.getScene('BioLabScene')._render();
+        }, b.quest);
+        const shot = (n) => page.screenshot({ path: `${SHOTS}/s${b.stage}-${name}-${n}.png` });
+
+        await press(await at(page, `station_${b.stage}`));
+        expect((await bench(page)).step).toBe('predict');
+        await shot('1-predict');
+
+        await press(await at(page, `bench_choice_${b.answer}`));
+        expect((await bench(page)).step).toBe('test');
+        await shot('2-test');
+
+        const row = await scene(page, (s, i) => s.layout[`bench_slider_${i}`], b.slider);
+        // A hair past the goal, so rounding never leaves it one short.
+        const v = b.end > 0.9 ? 100 : b.end * 100 - 1;
+        await press(await at(page, `bench_slider_${b.slider}`,
+          (24 + ((row.w - 48) * v) / 100) / row.w, (row.h / 2 + 12) / row.h));
+        expect((await bench(page)).step).toBe('name');
+        await shot('3-named');
+        expect(errors).toEqual([]);
+      });
+    });
+  }
 }
 
 test('keyboard only, then back to the garage and in again', async ({ page }) => {

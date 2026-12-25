@@ -22,7 +22,7 @@ import { addBackdrop } from '../../../game/assets/act1Art.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { LAB_MODULES } from '../data/labModules.js';
 import {
-  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider,
+  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider, RIG_MODELS,
 } from '../systems/lab/labBench.js';
 
 const SCENE_KEY = 'BioLabScene';
@@ -223,7 +223,8 @@ export default class BioLabScene extends LocalSceneBase {
     const color = value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b;
     const w = (o.w - 6) * (value / 100);
     if (w > 0) this._panel(o.x - o.w / 2 + 3 + w / 2, o.y, w, o.h - 6, color).setDepth(3);
-    const word = value >= 70 ? 'healthy' : value >= 35 ? 'struggling' : 'very sick';
+    const words = this._module.indicator.words || ['healthy', 'struggling', 'very sick'];
+    const word = words[value >= 70 ? 0 : value >= 35 ? 1 : 2];
     this._text(o.x, o.y + o.h / 2 + 12, `${this._module.indicator.label}: ${word}`, 15);
   }
 
@@ -243,8 +244,9 @@ export default class BioLabScene extends LocalSceneBase {
     const knobX = track.left + (track.width * bench.values[slider.id]) / 100;
     this._keep(this.add.circle(knobX, track.y, 14, live ? FOCUS : 0x8a9a90)
       .setStrokeStyle(2, 0xffffff).setDepth(4));
-    this._text(o.x - o.w / 2 + 34, o.y - 16, 'less', 12);
-    this._text(o.x + o.w / 2 - 34, o.y - 16, 'more', 12);
+    const [low, high] = slider.ends || ['less', 'more'];
+    this._text(o.x - o.w / 2 + 34, o.y - 16, low, 12);
+    this._text(o.x + o.w / 2 - 34, o.y - 16, high, 12);
     // The whole row answers a finger, not just the thin track.
     const hit = this._keep(this.add.zone(o.x, o.y, o.w, o.h).setDepth(5)
       .setInteractive({ useHandCursor: live }));
@@ -280,6 +282,10 @@ export default class BioLabScene extends LocalSceneBase {
     const wrap = { wordWrap: { width: p.w }, fontStyle: 'bold' };
     if (bench.step === 'test') {
       this._text(p.x, p.y, bench.missedBest ? module.test.again : module.test.ask, 18, wrap);
+      // The line for the guess, where the choices were.
+      const line = module.predict.feedback?.[bench.guess];
+      const f = this.layout.bench_feedback;
+      if (line) this._text(f.x, f.y, line, 16, { wordWrap: { width: f.w } });
       return;
     }
     this._text(p.x, p.y, `Guess first. ${module.predict.question}`, 18, wrap);
@@ -350,11 +356,50 @@ export default class BioLabScene extends LocalSceneBase {
 }
 
 /**
+ * A game-scale line (no numbers): the reading across one slider, with a dot
+ * where the child is now.
+ */
+function drawCurve(g, module, values, id, box) {
+  const at = (x) => ({
+    x: box.x + (box.w * x) / 100,
+    y: box.y + box.h - (box.h * RIG_MODELS[module.rig]({ ...values, [id]: x })) / 100,
+  });
+  g.fillStyle(0xffffff).fillRect(box.x, box.y, box.w, box.h);
+  g.lineStyle(2, 0x8a9a90).strokeRect(box.x, box.y, box.w, box.h);
+  g.lineStyle(3, 0x1f2a24).beginPath();
+  g.moveTo(at(0).x, at(0).y);
+  for (let x = 5; x <= 100; x += 5) g.lineTo(at(x).x, at(x).y);
+  g.strokePath();
+  const now = at(values[id]);
+  g.fillStyle(FOCUS).fillCircle(now.x, now.y, 6);
+}
+
+/**
  * Placeholder apparatus per rig, drawn inside its layout entry.
  * The plant droops and browns as health falls; the can, lamp and bottle
  * fill with their sliders.
  */
 const APPARATUS = {
+  // Chamber window with microbes (fewer lit as survival falls), a UV lamp,
+  // and the survival line for the slider in use.
+  'alpine-microbes': (scene, o, survival, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const r = Math.min(o.w, o.h * 0.6) * 0.46;
+    const cy = o.y - o.h / 2 + r + 2;
+    g.fillStyle(0xdbeefa).fillCircle(o.x, cy, r);
+    g.lineStyle(4, 0x1f2a24).strokeCircle(o.x, cy, r);
+    const alive = Math.round((survival / 100) * 12);
+    for (let i = 0; i < 12; i += 1) {
+      const angle = i * 2.4;
+      const far = r * 0.8 * Math.sqrt((i + 0.5) / 12);
+      g.fillStyle(i < alive ? 0x3f9142 : 0xb3aea3)
+        .fillEllipse(o.x + Math.cos(angle) * far, cy + Math.sin(angle) * far, r * 0.24, r * 0.15);
+    }
+    g.fillStyle(0x8b5cf6, values.uv / 100).fillCircle(o.x + o.w * 0.4, cy - r * 0.8, o.w * 0.07);
+    g.lineStyle(2, 0x1f2a24).strokeCircle(o.x + o.w * 0.4, cy - r * 0.8, o.w * 0.07);
+    drawCurve(g, scene._module, values, scene._bench.active,
+      { x: o.x - o.w / 2, y: o.y + o.h * 0.16, w: o.w, h: o.h * 0.34 });
+  },
   'life-needs': (scene, o, health, values) => {
     const g = scene._keep(scene.add.graphics().setDepth(2));
     const h = health / 100;
