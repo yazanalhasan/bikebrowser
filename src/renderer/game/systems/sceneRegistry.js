@@ -75,7 +75,7 @@ const SCENES = {
       fromMotorboatStand: { x: 140, y: 440 },
       fromAirplaneStand: { x: 140, y: 330 },
       fromSpaceshipStand: { x: 250, y: 330 },
-      fromBioLab: { x: 680, y: 500 },
+      fromBioLab: { x: 690, y: 100 },
     },
     exits: {
       toStreet: { target: 'StreetBlockScene', spawn: 'fromGarage' },

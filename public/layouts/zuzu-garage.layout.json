@@ -168,14 +168,14 @@
     },
     "bio_lab_door": {
       "x": 746,
-      "y": 500,
+      "y": 95,
       "w": 38,
       "h": 56
     },
     "interact_bio_lab": {
       "x": 743,
-      "y": 500,
-      "_note": "Right wall, below the water bottle, above the south wall."
+      "y": 95,
+      "_note": "Right wall, top: the low corner holds the e-bike bench."
     },
     "bike_mat": {
       "x": 330,

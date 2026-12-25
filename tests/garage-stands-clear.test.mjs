@@ -32,3 +32,15 @@ test('every hotspot a stand competes with is farther than its reach', () => {
     }
   });
 });
+
+test("the door to Jamilla's lab is clear of the e-bike bench and battery station", () => {
+  const door = garage.bio_lab_door;
+  for (const key of ['bench', 'battery_station']) {
+    const b = ebike[key];
+    const hit = Math.abs(door.x - b.x) < (door.w + b.w) / 2 && Math.abs(door.y - b.y) < (door.h + b.h) / 2;
+    assert.ok(!hit, `the lab door overlaps ${key}`);
+  }
+  for (const o of [ebike.interact_ebike, ebike.interact_battery, garage.interact_notebook]) {
+    assert.ok(Math.hypot(garage.interact_bio_lab.x - o.x, garage.interact_bio_lab.y - o.y) > 70);
+  }
+});
