@@ -146,8 +146,8 @@ Checked with fontTools on the fixtures below. OpenDyslexic (WOFF2) was **not** c
 
 | Font | Missing |
 |---|---|
-| Lexend | Arabic, Chinese, pinyin `ǜ`, several Lushootseed letters. Turkish, Quechua (incl. U+02BC), Aymara, Kurmanji fixtures covered. |
-| Atkinson Hyperlegible | Arabic, Chinese, `İ`, U+02BC, pinyin `ǎ ǐ ǔ ǜ`, Lushootseed |
+| Lexend | Arabic, Chinese, pinyin `ǖ ǘ ǚ ǜ`, Lushootseed `ʔ ʷ ƛ ɬ` and U+0315. Turkish, Quechua (incl. U+02BC), Aymara, Kurmanji, O'odham fixtures covered. |
+| Atkinson Hyperlegible (both weights) | Arabic, Chinese, `İ`, U+02BC, pinyin `ǎ ǐ ǔ ǖ ǘ ǚ ǜ`, O'odham `ḍ ṣ ḷ ŋ Ḍ Ṣ`, Lushootseed `ʔ ʷ ə ƛ ɬ` and U+0315 |
 
 Canvas labels use `sans-serif` today, so the other scripts depend on whatever the device has.
 
