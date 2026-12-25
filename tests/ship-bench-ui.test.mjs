@@ -58,3 +58,10 @@ test('helper text is 13px or more, in a bright enough colour', () => {
   }
   for (const [name, source] of SCENES) assert.match(source, /dimText: '#e2d0aa'/, name);
 });
+
+test('sideways phone: a two-line message fits inside the panel', () => {
+  for (const slug of ['propellant', 'oxidizer', 'staging', 'heatshield', 'launchwindow']) {
+    const { objects: L } = JSON.parse(read(`public/layouts/ship-${slug}.layout.json`)).landscapeCompact;
+    assert.ok(L.message.y + 34 <= L.panel.y + L.panel.h - 2, slug);
+  }
+});
