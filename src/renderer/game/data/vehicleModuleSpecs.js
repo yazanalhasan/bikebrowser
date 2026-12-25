@@ -481,12 +481,12 @@ export const VEHICLE_MODULE_SPECS = Object.freeze({
       Object.freeze({
         id: 'spacecraft_navigation',
         eraId: 'era_7_space',
-        label: 'Guidance & Sensor Shielding',
+        label: 'Guidance & Sensor Assembly',
         role: 'navigation',
         allowedCategories: Object.freeze(['metal']),
         tests: Object.freeze([
           Object.freeze({ id: 'sc_nav_econd', label: 'Sensor Signal Conductivity', propertyPath: 'electrical.conductivity', min: 0.6 }),
-          Object.freeze({ id: 'sc_nav_refl', label: 'Radiation & Optical Reflectivity', propertyPath: 'coating.reflectivity', min: 0.8 }),
+          Object.freeze({ id: 'sc_nav_refl', label: 'Optical Reflectivity', propertyPath: 'coating.reflectivity', min: 0.8 }),
           Object.freeze({ id: 'sc_nav_strength', label: 'Mount Structural Strength', propertyPath: 'structural.strength', min: 0.3 }),
           Object.freeze({ id: 'sc_nav_reactivity', label: 'Chemical Stability', propertyPath: 'chemical.reactivity', max: 0.55 }),
         ]),

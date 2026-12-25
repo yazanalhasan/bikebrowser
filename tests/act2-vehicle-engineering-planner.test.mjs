@@ -653,4 +653,14 @@ if (specsMod && certMod && plannerMod) {
       assert.equal(planner.certifyTier(key).reason, 'unknown_tier', key);
     }
   });
+
+  test('30. No test claims that optical reflectivity stops radiation', () => {
+    for (const spec of VEHICLE_LADDER_SPECS) {
+      for (const mod of spec.modules) {
+        for (const t of mod.tests.filter((x) => x.propertyPath === 'coating.reflectivity')) {
+          assert.equal(/radiation|shield/i.test(t.label + ' ' + mod.label), false, mod.id);
+        }
+      }
+    }
+  });
 }
