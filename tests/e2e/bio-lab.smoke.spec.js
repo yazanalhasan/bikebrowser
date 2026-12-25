@@ -102,6 +102,9 @@ const QUEST_BENCHES = [
   { stage: 1, quest: 'andes_biology', answer: 2, slider: 1, end: 0.5 },
   { stage: 3, quest: 'zagros_biology', answer: 1, slider: 0, end: 1 },
   { stage: 2, quest: 'anatolia_biology', answer: 0, slider: 0, end: 1 },
+  { stage: 4, quest: 'arabia_biology', answer: 1, slider: 0, end: 1 },
+  { stage: 5, quest: 'swahili_biology', answer: 2, slider: 0, end: 1 },
+  { stage: 6, quest: 'yunnan_biology', answer: 1, slider: 0, end: 1 },
 ];
 
 for (const b of QUEST_BENCHES) {
@@ -139,6 +142,12 @@ for (const b of QUEST_BENCHES) {
           (24 + ((row.w - 48) * v) / 100) / row.w, (row.h / 2 + 12) / row.h));
         expect((await bench(page)).step).toBe('name');
         await shot('3-named');
+
+        if (await scene(page, (s) => !!s._module.toggle)) {
+          await press(await at(page, 'bench_switch'));
+          expect((await bench(page)).switchOn).toBe(true);
+          await shot('4-switched');
+        }
         expect(errors).toEqual([]);
       });
     });
@@ -162,6 +171,184 @@ test('keyboard only, then back to the garage and in again', async ({ page }) => 
   await active(page, 'BioLabScene');
 });
 
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`banner ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`a banner waits until the child leaves the lab (${name})`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await openLab(page);
+      await presser(page, touch)(await at(page, 'station_0'));
+      await page.evaluate(() => window.__phaserGame.registry.set('mcpAlert', {
+        id: 'e2e_banner', message: 'Continue your adventure.', severity: 'info',
+      }));
+      await page.waitForTimeout(800);
+      // Counted once: a retrying check would pass when the banner expired.
+      expect(await page.locator('.game-toast').count()).toBe(0);
+      // Longer than a banner lives: it is held, not thrown away.
+      await page.waitForTimeout(6500);
+      await page.evaluate(() => window.__phaserGame.scene.getScene('BioLabScene').leaveScene());
+      await active(page, 'ZuzuGarageScene');
+      await expect(page.locator('.game-toast')).toContainText('Continue your adventure.');
+    });
+  });
+}
+
+/** The colour of the middle of each choice card's left edge. */
+async function choiceEdges(page) {
+  const edges = [];
+  for (const i of [0, 1, 2]) {
+    const p = await at(page, `bench_choice_${i}`, 0, 0.5);
+    const shot = await page.screenshot({ clip: { x: p.x, y: p.y, width: 1, height: 1 } });
+    edges.push(shot.toString('base64'));
+  }
+  return edges;
+}
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`no pre-selected answer ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`all three choices look alike until a key is used (${name})`, async ({ page }) => {
+      await openLab(page);
+      await presser(page, touch)(await at(page, 'station_0'));
+      const fresh = await choiceEdges(page);
+      expect(new Set(fresh).size).toBe(1);
+
+      // The first key only shows the ring; it does not answer.
+      await page.keyboard.press('Enter', { delay: 120 });
+      await page.waitForTimeout(150);
+      expect((await bench(page)).step).toBe('predict');
+      const ringed = await choiceEdges(page);
+      expect(ringed[0]).not.toBe(fresh[0]);
+      expect(ringed[1]).toBe(fresh[1]);
+    });
+  });
+}
+
+/** Open a quest bench directly, at its guess step. */
+async function openBench(page, stage, quest) {
+  await page.evaluate(([n, id]) => {
+    const s = window.__phaserGame.scene.getScene('BioLabScene');
+    s.registry.set('gameState', { ...s.registry.get('gameState'), completedQuests: [id] });
+    s._openStation(n);
+  }, [stage, quest]);
+  await page.waitForTimeout(200);
+}
+
+const LABELS = [
+  [1, 'andes_biology', ['UV', 'Higher dot = more alive']],
+  [2, 'anatolia_biology', ['heat', 'helpers']],
+  [3, 'zagros_biology', ['white = salt', 'sweet stuff']],
+  [4, 'arabia_biology', ['doors', 'tiny pieces', 'start']],
+];
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`labels ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`drawn objects are named (${name})`, async ({ page }) => {
+      await openLab(page);
+      for (const [stage, quest, words] of LABELS) {
+        await openBench(page, stage, quest);
+        const texts = await scene(page, (s) => s._parts.filter((p) => p.type === 'Text').map((p) => {
+          const b = p.getBounds();
+          return { text: p.text, x: b.x, y: b.y, r: b.right, b: b.bottom };
+        }));
+        for (const word of words) {
+          const label = texts.find((t) => t.text === word);
+          expect(label, `stage ${stage}: ${word}`).toBeTruthy();
+          const hit = texts.filter((t) => t !== label
+            && t.x < label.r && label.x < t.r && t.y < label.b && label.y < t.b);
+          expect(hit.map((t) => t.text), `stage ${stage}: ${word} is clear of other words`).toEqual([]);
+        }
+        await page.screenshot({ path: `${SHOTS}/s${stage}-${name}-labels.png` });
+        await scene(page, (s) => s._closeBench());
+      }
+    });
+  });
+}
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`header ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`each naming line is clear of the title and the bench (${name})`, async ({ page }) => {
+      await openLab(page);
+      for (const b of QUEST_BENCHES) {
+        await openBench(page, b.stage, b.quest);
+        const bad = await scene(page, (s) => {
+          s._bench = { ...s._bench, step: 'name', guess: 0 };
+          s._render();
+          const [title, line] = s._parts.filter((p) => p.type === 'Text').map((p) => p.getBounds());
+          const slider = s.layout.bench_slider_0;
+          return {
+            title: line.y < title.bottom - 4,
+            slider: line.bottom > slider.y - slider.h / 2 + 2 && line.right > slider.x - slider.w / 2,
+          };
+        });
+        expect(bad, `stage ${b.stage}`).toEqual({ title: false, slider: false });
+        await scene(page, (s) => s._closeBench());
+      }
+    });
+  });
+}
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`locked cards ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`a locked card is a lock and a place; a tap says how to open it (${name})`, async ({ page }) => {
+      await openLab(page);
+      const texts = () => scene(page, (s) => s._parts.filter((p) => p.type === 'Text').map((p) => p.text));
+      const before = await texts();
+      expect(before.filter((t) => t === 'Locked')).toHaveLength(7);
+      expect(before.join('|')).not.toMatch(/unlock|Alpine Microbe/);
+
+      await presser(page, touch)(await at(page, 'station_1'));
+      expect(await bench(page)).toBeFalsy();
+      expect(await texts()).toContain(
+        'Complete the Andes biology quest to unlock this module. (A module is a lab bench.)');
+      const clear = await scene(page, (s) => {
+        const [title, line] = s._parts.filter((p) => p.type === 'Text').map((p) => p.getBounds());
+        const card = s.layout.station_0;
+        return line.y >= title.bottom - 4 && line.bottom <= card.y - card.h / 2 + 2;
+      });
+      expect(clear).toBe(true);
+      await page.screenshot({ path: `${SHOTS}/${name}-5-locked-tap.png` });
+    });
+  });
+}
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`cards ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`notebook and garage words sit inside their cards (${name})`, async ({ page }) => {
+      await openLab(page);
+      const tight = [];
+      for (const b of [{ stage: 0 }, ...QUEST_BENCHES]) {
+        await openBench(page, b.stage, b.quest || 'none');
+        tight.push(...await scene(page, (s, stage) => {
+          s._bench = { ...s._bench, step: 'name', guess: 0 };
+          s._render();
+          const texts = s._parts.filter((p) => p.type === 'Text');
+          return ['card_notebook', 'card_garage'].map((key, i) => {
+            const card = s.layout[key];
+            const t = texts.find((p) => p.text.startsWith(i ? "Zuzu's garage card" : "Jamilla's notebook"));
+            const box = t.getBounds();
+            // 5px of air above and below the words.
+            const room = Math.min(box.y - (card.y - card.h / 2), card.y + card.h / 2 - box.bottom);
+            return room < 5 ? `stage ${stage} ${key}: ${Math.round(room)}` : null;
+          }).filter(Boolean);
+        }, b.stage));
+        await scene(page, (s) => s._closeBench());
+      }
+      expect(tight).toEqual([]);
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);
@@ -174,3 +361,52 @@ test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.waitForTimeout(500);
   expect((await bench(page)).step).toBe('test');
 });
+
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`naming line ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`no naming line runs into the title, the lab tag or a control (${name})`, async ({ page }) => {
+      await openLab(page);
+      const bad = [];
+      for (const b of [{ stage: 0 }, ...QUEST_BENCHES]) {
+        await openBench(page, b.stage, b.quest || 'none');
+        const found = await scene(page, (s, stage) => {
+          s._bench = { ...s._bench, step: 'name', guess: 0 };
+          s._render();
+          const cam = s.cameras.main;
+          const rect = s.game.canvas.getBoundingClientRect();
+          const onPage = (b) => ({
+            left: rect.x + (b.x - cam.worldView.x) * cam.zoom,
+            top: rect.y + (b.y - cam.worldView.y) * cam.zoom,
+            right: rect.x + (b.right - cam.worldView.x) * cam.zoom,
+            bottom: rect.y + (b.bottom - cam.worldView.y) * cam.zoom,
+          });
+          const texts = s._parts.filter((p) => p.type === 'Text');
+          const line = texts.find((p) => p.text === s._module.concept);
+          const title = texts.find((p) => p.text === s._module.title);
+          const a = onPage(line.getBounds());
+          const others = [['title', onPage(title.getBounds())]];
+          for (const el of document.querySelectorAll('[data-testid="zone-label"], button')) {
+            const r = el.getBoundingClientRect();
+            if (r.width && r.height) others.push([el.textContent.trim() || el.title || 'button', r]);
+          }
+          for (const key of Object.keys(s.layout).filter((k) => /^bench_(plant|slider_\d|switch)$/.test(k))) {
+            const i = Number(key.split('_')[2]);
+            if (key === 'bench_switch' && !s._module.toggle) continue;
+            if (key.startsWith('bench_slider') && !s._module.sliders[i]) continue;
+            const o = s.layout[key];
+            others.push([key, onPage({ x: o.x - o.w / 2, y: o.y - o.h / 2, right: o.x + o.w / 2, bottom: o.y + o.h / 2 })]);
+          }
+          return others
+            .filter(([, o]) => a.left < o.right && o.left < a.right && a.top < o.bottom && o.top < a.bottom)
+            .map(([what, o]) => `stage ${stage}: ${what} (${Math.round(Math.min(a.bottom, o.bottom) - Math.max(a.top, o.top))}px)`);
+        }, b.stage);
+        bad.push(...found);
+        if (b.stage === 4) await page.screenshot({ path: `${SHOTS}/${name}-6-membrane-named.png` });
+        await scene(page, (s) => s._closeBench());
+      }
+      expect(bad).toEqual([]);
+    });
+  });
+}

@@ -31,6 +31,17 @@ export const RIG_MODELS = {
   'alpine-microbes': (v) => Math.round(Math.min(
     needScore(v.temperature), v.oxygen, fallsAfter(v.uv, 55, 20),
   )),
+  // Through the wall, speed stays in step with the difference. The helper
+  // doors are much faster, until they are all busy.
+  membrane: (v) => Math.round(v.doorsOpen ? Math.min(v.difference * 1.8, 85) : v.difference * 0.5),
+  // Coral colour: the algae leave in warm water, and also in too much light
+  // or dirty water.
+  'coral-reef': (v) => Math.round(Math.min(
+    fallsAfter(v.temperature, 55, 5), fallsAfter(v.light, 60, 35), fallsAfter(v.pollution, 10, 25),
+  )),
+  // Lettuce in thinner air: smaller leaves, more red. Game scales only.
+  'thin-air': (v) => Math.round(100 - v.air * 0.55),
+  'thin-air-red': (v) => Math.round(20 + v.air * 0.7),
   // A cell stays full in a little salt and shrinks as salt goes up outside.
   'cell-water': (v) => Math.round(fallsAfter(v.salt, 25, 10)),
   // Folded through ordinary warmth, then it comes loose.
@@ -55,6 +66,7 @@ export function startBench(module) {
     step: 'predict', // predict -> test -> name
     guess: null,
     values,
+    switchOn: false,
     active: module.test.slider,
     // A rig that starts at its best has already shown it.
     sawBest: RIG_MODELS[module.rig](values) >= module.test.needAtLeast,
@@ -63,7 +75,13 @@ export function startBench(module) {
 }
 
 export function reading(module, bench) {
-  return RIG_MODELS[module.rig](bench.values);
+  return RIG_MODELS[module.rig]({ ...bench.values, doorsOpen: bench.switchOn });
+}
+
+/** Flip a bench's switch. It only works after the naming line. */
+export function toggleSwitch(module, bench) {
+  if (!module.toggle || bench.step !== 'name') return bench;
+  return { ...bench, switchOn: !bench.switchOn };
 }
 
 export function makeGuess(module, bench, index) {

@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 import { LAB_MODULES } from '../src/renderer/game/data/labModules.js';
 import {
-  isLabModuleUnlocked, startBench, reading, makeGuess, setSlider, RIG_MODELS,
+  isLabModuleUnlocked, startBench, reading, makeGuess, setSlider, toggleSwitch, RIG_MODELS,
 } from '../src/renderer/game/systems/lab/labBench.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -81,9 +81,11 @@ test('stage 0 and the locked stages say what TEXT.md says', () => {
   assert.match(zero.garage, /^Bike tires need balance too\./);
   assert.match(arabia.concept, /^A difference in crowding drives diffusion\./);
   assert.match(arabia.garage, /^Wind is air moving too\./);
+  // Review 2026-12-25: a child needs "drives" explained.
+  assert.match(arabia.concept, /"Drives" means "makes it happen\."$/);
   assert.match(reef.notebook, /^Algae live inside coral/);
   assert.match(air.garage, /^A plane feels thin air too\./);
-  for (const m of [zero, arabia, reef, air]) {
+  for (const m of [zero]) {
     assert.equal(m.predict.answer, 0, m.id);
     assert.equal(m.predict.feedback.length, m.predict.choices.length, m.id);
   }
@@ -104,7 +106,7 @@ function walk(module, end) {
   assert.equal(module.predict.feedback.length, module.predict.choices.length);
   assert.match(module.predict.feedback[module.predict.answer], /^Yes!/);
   module.predict.feedback.forEach((line, i) => {
-    if (i !== module.predict.answer) assert.match(line, /^Not quite/);
+    if (i !== module.predict.answer) assert.match(line, /^(Not quite|Good guess)/);
   });
   return bench;
 }
@@ -135,6 +137,51 @@ test('stage 3: more salt outside, less water in the cell', () => {
   assert.equal(reading(m, bench), 10);
   bench = setSlider(m, bench, 'salt', 20);
   assert.equal(reading(m, bench), 100);
+});
+
+test('stage 4: twice the difference, twice the speed; busy doors level off', () => {
+  const m = LAB_MODULES[4];
+  let bench = startBench(m);
+  assert.equal(toggleSwitch(m, bench), bench, 'no doors before the naming line');
+  bench = makeGuess(m, bench, m.predict.answer);
+  assert.equal(toggleSwitch(m, bench), bench);
+  const before = reading(m, bench);
+  bench = setSlider(m, bench, 'difference', 100);
+  assert.equal(bench.step, 'name');
+  assert.equal(reading(m, bench), before * 2);
+  assert.match(m.predict.feedback[m.predict.answer], /^Yes!/);
+
+  bench = toggleSwitch(m, bench);
+  const at = (d) => reading(m, setSlider(m, bench, 'difference', d));
+  assert.ok(at(30) > RIG_MODELS.membrane({ difference: 30 }), 'doors are faster');
+  assert.ok(at(30) > at(20), 'still speeding up');
+  assert.equal(at(60), at(100), 'all doors busy');
+  assert.equal(reading(m, toggleSwitch(m, bench)), 50);
+});
+
+test('stage 5: warm water bleaches, cooling brings colour back', () => {
+  const m = LAB_MODULES[5];
+  let bench = walk(m, 100);
+  assert.equal(reading(m, bench), 5);
+  bench = setSlider(m, bench, 'temperature', 45);
+  assert.equal(reading(m, bench), 100);
+  for (const [id, to] of [['light', 100], ['pollution', 100]]) {
+    bench = setSlider(m, bench, id, to);
+    assert.ok(reading(m, bench) < 70, `${id} stresses the coral`);
+    assert.equal(bench.values.temperature, 45, 'one change at a time');
+  }
+  assert.deepEqual(bench.values, { temperature: 45, light: 55, pollution: 100 });
+});
+
+test('stage 6: thin air, smaller leaves and more red', () => {
+  const m = LAB_MODULES[6];
+  const red = RIG_MODELS[m.secondIndicator.model];
+  const before = red(startBench(m).values);
+  const bench = walk(m, 100);
+  assert.equal(reading(m, bench), 45);
+  assert.ok(red(bench.values) > before);
+  const { id, ...shown } = m;
+  assert.doesNotMatch(JSON.stringify(shown), /pressure(?! toward)/i, 'lead note 1: say thin air');
 });
 
 test('each station names its own picture slot and every shape places it', () => {

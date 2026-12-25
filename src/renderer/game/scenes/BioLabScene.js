@@ -23,7 +23,7 @@ import { addArt, addBackdrop, hasArt } from '../../../game/assets/act1Art.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { LAB_MODULES } from '../data/labModules.js';
 import {
-  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider, RIG_MODELS,
+  isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider, toggleSwitch, RIG_MODELS,
 } from '../systems/lab/labBench.js';
 
 const SCENE_KEY = 'BioLabScene';
@@ -77,13 +77,19 @@ export default class BioLabScene extends LocalSceneBase {
 
   createWorld() {
     this.registry.set('sceneOwnsHud', true);
-    this.events.once('shutdown', () => this.registry.set('sceneOwnsHud', false));
+    // No banner may cover a question, a slider or the experiment.
+    this.registry.set('holdToasts', true);
+    this.events.once('shutdown', () => {
+      this.registry.set('sceneOwnsHud', false);
+      this.registry.set('holdToasts', false);
+    });
 
     // Each visit starts at the menu; only a rotation keeps the bench.
     if (!this._keepView) {
       this._module = null;
       this._bench = null;
       this._focus = 0;
+      this._lockedTap = null;
     }
     this._keepView = false;
     this._drag = null;
@@ -117,6 +123,12 @@ export default class BioLabScene extends LocalSceneBase {
     return this._keep(this.add.text(x, y, content, {
       fontFamily: 'sans-serif', fontSize: `${size}px`, color: INK, align: 'center', ...extra,
     }).setOrigin(0.5).setDepth(3));
+  }
+
+  /** A small name tag on a drawn object, so a child knows what it is. */
+  _label(x, y, content) {
+    return this._text(x, y, content, 13, { backgroundColor: '#ffffff', padding: { x: 3, y: 1 } })
+      .setDepth(4);
   }
 
   /** A rounded UI panel centred on (x, y). */
@@ -175,16 +187,20 @@ export default class BioLabScene extends LocalSceneBase {
     return this._keep(addArt(this, key, box.x, box.y, { scale, anchor: 'icon', depth }));
   }
 
-  _renderHeader(title, subtitle) {
+  _renderHeader(title, subtitle, slot = 'subtitle') {
     const t = this.layout.title;
-    const s = this.layout.subtitle;
+    const s = this.layout[slot];
     this._text(t.x, t.y, title, 24, { fontStyle: 'bold', wordWrap: { width: t.w } });
     this._text(s.x, s.y, subtitle, 16, { wordWrap: { width: s.w } });
   }
 
   _renderMenu() {
     const state = this.registry.get('gameState');
-    this._renderHeader("Jamilla's Lab", 'Pick a bench.');
+    // A locked card is only a lock and a place; tapping it says how to open
+    // it, with the script's hint and a plain word for "module".
+    const tapped = this._lockedTap;
+    this._renderHeader("Jamilla's Lab",
+      tapped ? `${tapped.hint} (A module is a lab bench.)` : 'Pick a bench.');
     LAB_MODULES.forEach((module, i) => {
       const o = this.layout[`station_${module.stage}`];
       const open = isLabModuleUnlocked(module, state, LAB_MODULES);
@@ -195,7 +211,7 @@ export default class BioLabScene extends LocalSceneBase {
       });
       const note = open
         ? (module.rig ? 'Open' : 'Open. This bench is still being built.')
-        : `Locked. ${module.hint}`;
+        : 'Locked';
       // With a picture, the words move over to its right.
       const art = this.layout[`station_art_${module.stage}`];
       const picture = this._picture(module.art, art);
@@ -207,8 +223,9 @@ export default class BioLabScene extends LocalSceneBase {
           { x: art.x + art.w * 0.3, y: art.y + art.h * 0.2, w: art.w * 0.4, h: art.h * 0.5 }, 4);
       }
       const wrap = { wordWrap: { width: width - (picture ? 10 : 16) } };
-      this._text(left + width / 2, o.y - o.h * 0.24, `${module.region}: ${module.title}`, 15, { fontStyle: 'bold', ...wrap });
-      this._text(left + width / 2, o.y + o.h * 0.18, note, 12, wrap);
+      const name = open ? `${module.region}: ${module.title}` : module.region;
+      this._text(left + width / 2, o.y - o.h * 0.24, name, 15, { fontStyle: 'bold', ...wrap });
+      this._text(left + width / 2, o.y + o.h * 0.18, note, open ? 12 : 15, wrap);
     });
   }
 
@@ -216,11 +233,14 @@ export default class BioLabScene extends LocalSceneBase {
     const module = LAB_MODULES[i];
     this._focus = i;
     const open = isLabModuleUnlocked(module, this.registry.get('gameState'), LAB_MODULES);
-    // Locked and unbuilt benches keep the menu up; their card says why.
+    // Locked and unbuilt benches keep the menu up.
+    this._lockedTap = open ? null : module;
     if (open && module.rig) {
       this._module = module;
       this._bench = startBench(module);
       this._focus = 0;
+      // No answer looks chosen until a key is used on the choices.
+      this._ring = false;
       this.registry.get('audioManager')?.playSfx?.('ui_tap');
     }
     this._render();
@@ -238,7 +258,8 @@ export default class BioLabScene extends LocalSceneBase {
     const module = this._module;
     const bench = this._bench;
     const value = reading(module, bench);
-    this._renderHeader(module.title, bench.step === 'name' ? module.concept : `${module.region} bench`);
+    if (bench.step === 'name') this._renderHeader(module.title, module.concept, 'bench_concept');
+    else this._renderHeader(module.title, `${module.region} bench`);
 
     const back = this.layout.benches_button;
     this._box(back, { onTap: () => this._closeBench() });
@@ -249,22 +270,33 @@ export default class BioLabScene extends LocalSceneBase {
     if (module.rig !== 'life-needs') this._picture(module.art, this.layout.bench_art);
     APPARATUS[module.rig]?.(this, this.layout.bench_plant, value, bench.values);
     this._renderIndicator(value);
+    const second = module.secondIndicator;
+    if (second) {
+      this._renderIndicator(RIG_MODELS[second.model](bench.values), second, this.layout.bench_health_2);
+    }
     module.sliders.forEach((slider, i) => this._renderSlider(slider, this.layout[`bench_slider_${i}`], i));
 
-    if (bench.step === 'name') this._renderCards();
-    else this._renderPrompt();
+    if (bench.step === 'name') {
+      this._renderSwitch();
+      this._renderCards();
+    } else this._renderPrompt();
   }
 
-  _renderIndicator(value) {
-    const o = this.layout.bench_health;
+  _renderIndicator(value, indicator = this._module.indicator, o = this.layout.bench_health) {
     this._box(o, { fill: 0xffffff });
-    const color = value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b;
+    // A fixed colour for readings where low is not bad, such as a speed.
+    const color = indicator.color ?? (value >= 70 ? 0x3f9142 : value >= 35 ? 0xd99a1b : 0xc0392b);
     const w = (o.w - 6) * (value / 100);
     if (w > 0) this._panel(o.x - o.w / 2 + 3 + w / 2, o.y, w, o.h - 6, color).setDepth(3);
-    const words = this._module.indicator.words || ['healthy', 'struggling', 'very sick'];
+    if (indicator.markStart) {
+      const x = o.x - o.w / 2 + 3 + ((o.w - 6) * reading(this._module, startBench(this._module))) / 100;
+      this._keep(this.add.rectangle(x, o.y, 4, o.h + 8, 0x1f2a24).setDepth(4));
+      this._label(x, o.y - o.h / 2 - 10, 'start');
+    }
+    const words = indicator.words || ['healthy', 'struggling', 'very sick'];
     const word = words[value >= 70 ? 0 : value >= 35 ? 1 : 2];
     // Wraps rather than run off a narrow bench.
-    this._text(o.x, o.y + o.h / 2 + 3, `${this._module.indicator.label}: ${word}`, 15,
+    this._text(o.x, o.y + o.h / 2 + 3, `${indicator.label}: ${word}`, 15,
       { wordWrap: { width: o.w + 16 } }).setOrigin(0.5, 0);
   }
 
@@ -333,7 +365,7 @@ export default class BioLabScene extends LocalSceneBase {
     this._text(p.x, p.y, `Guess first. ${module.predict.question}`, 18, wrap);
     module.predict.choices.forEach((choice, i) => {
       const o = this.layout[`bench_choice_${i}`];
-      this._box(o, { edge: i === this._focus ? FOCUS : EDGE, onTap: () => this._guess(i) });
+      this._box(o, { edge: this._ring && i === this._focus ? FOCUS : EDGE, onTap: () => this._guess(i) });
       this._text(o.x, o.y, `${i + 1}. ${choice}`, 16, { wordWrap: { width: o.w - 14 } });
     });
   }
@@ -341,6 +373,23 @@ export default class BioLabScene extends LocalSceneBase {
   _guess(i) {
     this._bench = makeGuess(this._module, this._bench, i);
     this._focus = this._module.sliders.findIndex((s) => s.id === this._module.test.slider);
+    this._render();
+  }
+
+  _renderSwitch() {
+    const module = this._module;
+    if (!module.toggle) return;
+    const on = this._bench.switchOn;
+    const o = this.layout.bench_switch;
+    this._box(o, { edge: FOCUS, onTap: () => this._flip() });
+    this._text(o.x, o.y, on ? module.toggle.on : module.toggle.off, 16, { fontStyle: 'bold' });
+    const line = this.layout.bench_second;
+    if (on) this._text(line.x, line.y, module.secondLook, 16, { wordWrap: { width: line.w } });
+  }
+
+  _flip() {
+    this._bench = toggleSwitch(this._module, this._bench);
+    this.registry.get('audioManager')?.playSfx?.('ui_tap');
     this._render();
   }
 
@@ -378,7 +427,11 @@ export default class BioLabScene extends LocalSceneBase {
       this._closeBench();
     } else if (this._bench.step === 'predict') {
       const n = this._module.predict.choices.length;
-      if (step) {
+      if ((step || enter) && !this._ring) {
+        // The first press only shows where the keyboard is.
+        this._ring = true;
+        this._render();
+      } else if (step) {
         this._focus = (this._focus + step + n) % n;
         this._render();
       } else if (enter) this._guess(this._focus);
@@ -393,6 +446,8 @@ export default class BioLabScene extends LocalSceneBase {
       }
       const id = sliders[this._focus].id;
       this._setValue(id, this._bench.values[id] + step * KEY_STEP);
+    } else if (enter && this._bench.step === 'name' && this._module.toggle) {
+      this._flip();
     }
   }
 }
@@ -460,6 +515,115 @@ function lifeNeedsPictures(scene, o, health, values) {
  * fill with their sliders.
  */
 const APPARATUS = {
+  // A sealed chamber with a lettuce. Leaves shrink and redden as the air
+  // thins, and there are fewer dots of air around it.
+  'thin-air': (scene, o, size, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const left = o.x - o.w / 2;
+    const top = o.y - o.h / 2;
+    g.fillStyle(0xeef7ff).fillRoundedRect(left, top, o.w, o.h, 24);
+    g.lineStyle(4, 0x1f2a24).strokeRoundedRect(left, top, o.w, o.h, 24);
+    const air = 30 - Math.round(values.air * 0.22);
+    for (let i = 0; i < air; i += 1) {
+      g.fillStyle(0x7fb2d9).fillCircle(
+        left + o.w * (0.08 + 0.84 * ((i * 0.7549) % 1)), top + o.h * (0.08 + 0.6 * ((i * 0.5698) % 1)), 3,
+      );
+    }
+    const base = top + o.h * 0.76;
+    g.fillStyle(0xb5623c).fillRect(o.x - o.w * 0.2, base, o.w * 0.4, o.h * 0.18);
+    const red = RIG_MODELS['thin-air-red'](values) / 100;
+    const leaf = Math.min(o.w, o.h) * 0.42 * (size / 100);
+    for (const [dx, dy] of [[-0.6, -0.3], [0.6, -0.3], [-0.3, -0.75], [0.3, -0.75], [0, -0.4]]) {
+      const x = o.x + dx * leaf;
+      const y = base + dy * leaf;
+      g.fillStyle(0x5cab4a).fillEllipse(x, y, leaf, leaf * 0.8);
+      g.fillStyle(0xa3324b, red).fillEllipse(x, y - leaf * 0.08, leaf * 0.75, leaf * 0.55);
+      g.lineStyle(2, 0x2f5a2a).strokeEllipse(x, y, leaf, leaf * 0.8);
+    }
+  },
+  // A tank with a branching coral. Its colour and the algae inside it go as
+  // the reading falls; the lost algae drift in the water.
+  'coral-reef': (scene, o, color, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const h = color / 100;
+    const left = o.x - o.w / 2;
+    const top = o.y - o.h / 2;
+    const warm = Math.max(0, (values.temperature - 45) / 55);
+    g.fillStyle(warm > 0.5 ? 0xcfe8e4 : 0xbfe0f5).fillRoundedRect(left, top, o.w, o.h, 8);
+    // Sun, thermometer, dirt.
+    g.fillStyle(0xffd84d, 0.2 + 0.8 * (values.light / 100)).fillCircle(left + o.w * 0.14, top + o.h * 0.12, o.w * 0.07);
+    const tube = o.h * 0.4;
+    const x = left + o.w * 0.9;
+    const bulb = top + o.h * 0.5;
+    g.fillStyle(0xffffff).fillRect(x - 4, bulb - tube, 8, tube);
+    g.fillStyle(0xe4572e).fillRect(x - 4, bulb - (tube * values.temperature) / 100, 8, (tube * values.temperature) / 100);
+    g.fillCircle(x, bulb, 8);
+    g.fillStyle(0xc9a86a).fillRect(left, top + o.h * 0.88, o.w, o.h * 0.12);
+    const mix = (from, to) => [16, 8, 0].reduce((out, shift) => {
+      const a = (from >> shift) & 0xff;
+      const b = (to >> shift) & 0xff;
+      return out | (Math.round(a + (b - a) * h) << shift);
+    }, 0);
+    const body = mix(0xffffff, 0xd9648a);
+    const base = top + o.h * 0.88;
+    const thick = Math.min(o.w, o.h) * 0.11;
+    const tips = [[-0.26, 0.5], [-0.08, 0.66], [0.12, 0.58], [0.28, 0.42]]
+      .map(([dx, up]) => ({ x: o.x + o.w * dx, y: base - o.h * up }));
+    const fork = { x: o.x, y: base - o.h * 0.16 };
+    // Dark edge first, so a white coral still shows.
+    for (const [width, tint] of [[thick + 4, 0x6b4a55], [thick, body]]) {
+      g.lineStyle(width, tint).lineBetween(o.x, base, fork.x, fork.y);
+      for (const tip of tips) {
+        g.lineBetween(fork.x, fork.y, tip.x, tip.y);
+        g.fillStyle(tint).fillCircle(tip.x, tip.y, width / 2);
+      }
+    }
+    const inside = Math.round(h * 16);
+    const dot = thick * 0.2;
+    for (let i = 0; i < 16; i += 1) {
+      const tip = tips[i % 4];
+      const along = 0.3 + 0.2 * Math.floor(i / 4);
+      const at = i < inside
+        ? { x: fork.x + (tip.x - fork.x) * along, y: fork.y + (tip.y - fork.y) * along }
+        : { x: left + o.w * (0.08 + 0.84 * ((i * 0.7549) % 1)), y: top + o.h * (0.14 + 0.3 * ((i * 0.5698) % 1)) };
+      g.fillStyle(0x6b7f2a).fillCircle(at.x, at.y, dot);
+    }
+    g.fillStyle(0x7a6a45, (values.pollution / 100) * 0.55).fillRoundedRect(left, top, o.w, o.h, 8);
+  },
+  // Two sides of a wall: one crowded, one not. Pieces in the wall show how
+  // fast they cross. The helper doors are the two gaps.
+  membrane: (scene, o, speed, values) => {
+    const g = scene._keep(scene.add.graphics().setDepth(2));
+    const top = o.y - o.h / 2;
+    g.fillStyle(0xdbeefa).fillRoundedRect(o.x - o.w / 2, top, o.w, o.h, 8);
+    const wall = o.w * 0.08;
+    g.fillStyle(0xd9b36c).fillRect(o.x - wall / 2, top, wall, o.h);
+    const size = Math.min(o.w, o.h) * 0.03;
+    const dot = (x, y) => g.fillStyle(0xd97706).fillCircle(x, y, size);
+    const side = (from, count) => {
+      for (let i = 0; i < count; i += 1) {
+        dot(from + o.w * (0.04 + 0.32 * ((i * 0.7549) % 1)), top + o.h * (0.06 + 0.88 * ((i * 0.5698) % 1)));
+      }
+    };
+    side(o.x - o.w / 2, 4 + Math.round(values.difference * 0.3));
+    side(o.x + wall, 4);
+    const open = scene._bench.switchOn;
+    for (const at of [0.3, 0.7]) {
+      const y = top + o.h * at;
+      g.fillStyle(0x7c5cbf).fillRoundedRect(o.x - wall, y - o.h * 0.09, wall * 2, o.h * 0.18, 4);
+      g.fillStyle(open ? 0xdbeefa : 0x4a3580).fillRect(o.x - wall, y - o.h * 0.025, wall * 2, o.h * 0.05);
+    }
+    scene._label(o.x, top + o.h * 0.5, 'doors');
+    scene._label(o.x - o.w * 0.27, top + o.h * 0.07, 'tiny pieces');
+    const crossing = Math.round(speed / 10);
+    for (let i = 0; i < crossing; i += 1) {
+      // Open doors carry the pieces; closed, they slip through the wall.
+      const y = open
+        ? top + o.h * (i % 2 ? 0.7 : 0.3)
+        : top + o.h * (0.08 + 0.84 * ((i * 0.618) % 1));
+      dot(o.x + (open ? (i - crossing / 2) * size * 1.6 : 0), y);
+    }
+  },
   // A cell that shrinks, salt crowding the water around it, and a tray of
   // compatible solutes that show inside the cell once it is named.
   'cell-water': (scene, o, hydration, values) => {
@@ -487,6 +651,8 @@ const APPARATUS = {
     const trayY = o.y + o.h * 0.42;
     g.lineStyle(3, 0x3f6b52).strokeRect(o.x - o.w * 0.4, trayY - o.h * 0.07, o.w * 0.8, o.h * 0.14);
     for (let i = 0; i < 7; i += 1) dot(o.x + (i - 3) * o.w * 0.1, trayY);
+    scene._label(o.x, o.y + o.h * 0.295, 'sweet stuff');
+    scene._label(o.x - o.w * 0.34, top + 11, 'white = salt');
     if (scene._bench.step === 'name') {
       for (let i = 0; i < 6; i += 1) dot(o.x + Math.cos(i) * size * 0.3, cy + Math.sin(i) * size * 0.3);
     }
@@ -520,6 +686,8 @@ const APPARATUS = {
     g.lineStyle(3, 0x3f6b52).strokeRect(o.x - o.w * 0.4, trayY - o.h * 0.07, o.w * 0.8, o.h * 0.14);
     const helper = (x, y) => g.fillStyle(0x7c5cbf).fillRoundedRect(x - size * 2, y - size, size * 4, size * 2, size);
     for (const dx of [-0.25, 0, 0.25]) helper(o.x + dx * o.w, trayY);
+    scene._label(o.x + o.w * 0.24, base - o.h * 0.05, 'heat');
+    scene._label(o.x - o.w * 0.29, base + o.h * 0.04, 'helpers');
     if (scene._bench.step === 'name') {
       for (const i of [2, 9]) helper(beads[i].x, beads[i].y - size * 2);
     }
@@ -541,6 +709,8 @@ const APPARATUS = {
     }
     g.fillStyle(0x8b5cf6, values.uv / 100).fillCircle(o.x + o.w * 0.4, cy - r * 0.8, o.w * 0.07);
     g.lineStyle(2, 0x1f2a24).strokeCircle(o.x + o.w * 0.4, cy - r * 0.8, o.w * 0.07);
+    scene._label(o.x + o.w * 0.4, cy - r * 0.8 + o.w * 0.07 + 10, 'UV');
+    scene._label(o.x, o.y + o.h * 0.16 - 9, 'Higher dot = more alive');
     drawCurve(g, scene._module, values, scene._bench.active,
       { x: o.x - o.w / 2, y: o.y + o.h * 0.16, w: o.w, h: o.h * 0.34 });
   },

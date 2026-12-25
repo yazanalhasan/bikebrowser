@@ -376,6 +376,9 @@ export default function GameContainer() {
   // AI notification toasts
   const [aiToasts, setAiToasts] = useState([]);
   const [heatHud, setHeatHud] = useState(null);
+  // A scene with a question on screen (the biology lab) holds banners
+  // back; they show, with a full life, once the child has left.
+  const [toastsHeld, setToastsHeld] = useState(false);
 
   // Crafting panel
   const [showCrafting, setShowCrafting] = useState(false);
@@ -821,7 +824,7 @@ export default function GameContainer() {
     // And seed the keys the HUD watches, so the two never disagree
     // about which event is coming.
     for (const key of ['physicsQuestion', 'physicsHUD', 'mcpAlert',
-      'dialogEvent', 'sceneModalOpen']) {
+      'dialogEvent', 'sceneModalOpen', 'holdToasts']) {
       if (!game.registry.has(key)) game.registry.set(key, null);
     }
 
@@ -869,6 +872,8 @@ export default function GameContainer() {
       setAssistantStatus(value.severity === 'critical' ? 'warning' : 'analyzing');
       setTimeout(() => setAssistantStatus('idle'), 3000);
     });
+
+    bridgeRegistry('holdToasts', (_p, v) => setToastsHeld(Boolean(v)));
 
     // Listen for physics education data
     bridgeRegistry('physicsHUD', (_p, v) => setPhysicsHUD(v));
@@ -998,12 +1003,16 @@ export default function GameContainer() {
 
   // Auto-dismiss AI toasts after 6 seconds
   useEffect(() => {
-    if (aiToasts.length === 0) return;
+    if (aiToasts.length === 0 || toastsHeld) return;
     const timer = setInterval(() => {
       setAiToasts((prev) => prev.filter((t) => Date.now() - t.shownAt < TOAST_LIFE_MS));
     }, 1000);
     return () => clearInterval(timer);
-  }, [aiToasts.length]);
+  }, [aiToasts.length, toastsHeld]);
+
+  useEffect(() => {
+    if (!toastsHeld) setAiToasts((prev) => prev.map((t) => ({ ...t, shownAt: Date.now() })));
+  }, [toastsHeld]);
 
   // ------------------------------------------------------------------
   // Sync React state → gameplay arbiter busy flags
@@ -2506,7 +2515,7 @@ export default function GameContainer() {
       {/* ---- AI Toast Notifications ---- */}
       {/* Hidden while a dialog is open: a hint floating over the conversation
           it is hinting about is just noise. */}
-      {phase === 'playing' && !dialog && aiToasts.length > 0 && (
+      {phase === 'playing' && !dialog && !toastsHeld && aiToasts.length > 0 && (
         <div className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
           {aiToasts.map((toast) => {
             const icon = toast.severity === 'critical' ? <HudIcon slot="toast:critical" />
