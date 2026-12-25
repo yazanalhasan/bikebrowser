@@ -685,6 +685,10 @@ export default function GameContainer() {
       // changedata when the value actually changes, so a missed first write
       // would otherwise never be seen.
       setActiveSceneKey(game.registry.get('activeSceneKey') || null);
+      // A scene change ends the line being read. `start` rather than
+      // `shutdown`: an overlay that stops itself writes its completion
+      // dialog first, and that line must still be heard.
+      game.scene.scenes.forEach((s) => s.sys.events.on('start', cancelSpeech));
     });
 
     // Listen for registry changes to keep HUD in sync
@@ -904,8 +908,13 @@ export default function GameContainer() {
       game.registry.set('audioManager', audio);
     }
 
+    // A browser can go on talking after the page is closed or reloaded.
+    window.addEventListener('pagehide', cancelSpeech);
+
     // Cleanup on unmount
     return () => {
+      window.removeEventListener('pagehide', cancelSpeech);
+      cancelSpeech(); // Exit Game, Home
       resizeObserver.disconnect();
       game.destroy(true);
       gameRef.current = null;
@@ -1276,7 +1285,11 @@ export default function GameContainer() {
   // Auto-speak NPC dialogue when dialog changes
   const prevDialogTextRef = useRef(null);
   useEffect(() => {
+    // However the box closed (Continue, a choice, the scene clearing it),
+    // its line stops with it. Only when a box was open: a physics question
+    // is read aloud with no dialog on screen.
     if (!dialog) {
+      if (prevDialogTextRef.current !== null) cancelSpeech();
       prevDialogTextRef.current = null;
       return;
     }
@@ -1288,6 +1301,7 @@ export default function GameContainer() {
 
     if (textToSpeak && textToSpeak !== prevDialogTextRef.current) {
       prevDialogTextRef.current = textToSpeak;
+      cancelSpeech(); // the last line, even when auto-speak is off
       const voiceOptions = {
         npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
       };
