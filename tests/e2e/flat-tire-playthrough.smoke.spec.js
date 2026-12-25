@@ -71,11 +71,11 @@ test('a new player can finish the flat tire quest', async ({ page }) => {
 
   // Tire lever, quiz, patch, thank-you.
   await expect.poll(step).toBe(3);
-  await press(page, 'Use tire lever');
+  await press(page, 'Use Tire Lever');
   await expect.poll(step).toBe(4);
   await press(page, 'A hole lets the air out');
   await expect.poll(step).toBe(5);
-  await press(page, 'Use patch kit');
+  await press(page, 'Use Patch Kit');
   await expect.poll(step).toBe(6);
 
   // The thank-you needs Mrs. Ramirez there: dismiss the note and go to her.
