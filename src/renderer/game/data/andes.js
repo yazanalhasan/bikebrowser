@@ -92,3 +92,13 @@ export const VEHICLE_UPGRADES = Object.freeze({
   altitude_battery: Object.freeze({ label: 'Altitude battery', effect: 'Loses less up in thin air', stat: 'thinAirLossPct', value: 4 }),
   spoke_reinforcement: Object.freeze({ label: 'Stronger spokes', effect: 'Wheels hold 130 kg', stat: 'wheelLoadKg', value: 130 }),
 });
+
+/** What the world map shows of the next region once the three jobs are done (#263). */
+export const NEXT_REGION_MARKER = Object.freeze({
+  region: 'turkish',
+  name: 'Anatolia',
+  mapPos: Object.freeze({ x: 0.9, y: 0.18 }),
+  hint: 'Needs a finished motorcycle.',
+});
+
+export const ANDES_DONE_LINE = 'Andes: all three jobs are done. The road to Anatolia is on the map. It needs a finished motorcycle.';

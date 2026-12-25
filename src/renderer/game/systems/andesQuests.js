@@ -7,8 +7,11 @@
  * once with regionSystem, which owns unlocking and completion.
  */
 
-import { ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS, REPAIR } from '../data/andes.js';
-import { completeRegion, completeRegionQuest } from './regionSystem.js';
+import {
+  ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS, REPAIR,
+  NEXT_REGION_MARKER, ANDES_DONE_LINE,
+} from '../data/andes.js';
+import { completeRegion, completeRegionQuest, getRegionStatus, isRegionExposed } from './regionSystem.js';
 import { verifiedRoute } from './altiplanoQuest.js';
 
 export function getAndesState(state) {
@@ -119,5 +122,19 @@ export function syncAndesQuests(state) {
     if (recorded === next) continue;
     next = { ...recorded, journal: [...(recorded.journal || []), quest.journal] };
   }
+  if (next !== state && isRegionExposed(next, NEXT_REGION_MARKER.region) && !next.journal.includes(ANDES_DONE_LINE)) {
+    next = { ...next, journal: [...next.journal, ANDES_DONE_LINE] };
+  }
+  // Marks the region complete only when its own rule is met: that needs a
+  // husbandry job too (#390, #304), so engineering alone never completes it.
   return completeRegion(next, 'andes');
+}
+
+/**
+ * The next region as the map shows it, or null before the three jobs are
+ * done. There is no scene for it yet, so it is always shown locked.
+ */
+export function nextRegionMarker(state) {
+  if (getRegionStatus(state, NEXT_REGION_MARKER.region).status === 'locked') return null;
+  return NEXT_REGION_MARKER;
 }

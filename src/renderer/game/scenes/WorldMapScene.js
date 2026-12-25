@@ -13,6 +13,7 @@
 import Phaser from 'phaser';
 import { saveGame } from '../systems/saveSystem.js';
 import { WORLD_LOCATIONS, REGIONS, isLocationUnlocked, getLocationsByRegion } from '../data/worldMapData.js';
+import { nextRegionMarker } from '../systems/andesQuests.js';
 import { getSideQuestStatus } from '../systems/sideQuestSystem.js';
 import { setBusy } from '../systems/gameplayArbiter.js';
 import { BIOME } from '../data/regions.js';
@@ -499,6 +500,8 @@ export default class WorldMapScene extends Phaser.Scene {
       // Store game objects keyed by locationId so revealNode() can tween them.
       this._nodeObjects[loc.id] = { circle, icon, nameLabel, x, y };
     }
+
+    this._drawNextRegion(state);
 
     // ── Neighborhood marker (home base) ──
     // homeX / homeY declared above (before _renderPathLayer call).
@@ -1500,6 +1503,27 @@ export default class WorldMapScene extends Phaser.Scene {
         this.scene.start(this._origin);
       }
     });
+  }
+
+  /** The region after the Andes: on the map, locked, with what it needs. */
+  _drawNextRegion(state) {
+    const next = nextRegionMarker(state);
+    if (!next) return;
+    const { padX, padY, usableW, usableH } = this._mapLayout;
+    const x = padX + next.mapPos.x * usableW;
+    const y = padY + next.mapPos.y * usableH + 20;
+    const circle = this.add.circle(x, y, 22, 0x666666, 0.4).setStrokeStyle(3, 0x888888).setDepth(1);
+    addArt(this, ART.map_lock, x, y, { anchor: 'icon', maxPx: 30, depth: 1 });
+    const label = this.add.text(x, y + 32, `${next.name}\nlocked`, {
+      fontSize: '11px', fontFamily: 'sans-serif', fontStyle: 'bold', color: '#6b6b6b',
+      stroke: '#f5e6c8', strokeThickness: 3, align: 'center',
+    }).setOrigin(0.5, 0).setDepth(1);
+    circle.setInteractive().on('pointerdown', () => {
+      this.registry.set('dialogEvent', {
+        speaker: NARRATOR, text: `${next.name} is locked. ${next.hint}`, choices: null, step: null,
+      });
+    });
+    this._nextRegion = { circle, label };
   }
 
   _showLockHint(loc, state) {
