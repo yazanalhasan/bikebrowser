@@ -45,7 +45,7 @@ async function boot(page, save = SAVE) {
     window.__started = [];
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function patched(...a) {
-      window.__started.push(Math.round((this.buffer?.duration || 0) * 100) / 100);
+      window.__started.push(this.buffer);
       return start.apply(this, a);
     };
   }, save);
@@ -62,7 +62,12 @@ async function boot(page, save = SAVE) {
 }
 
 const cues = (page) => page.evaluate(() => window.__cues.splice(0));
-const started = (page) => page.evaluate(() => window.__started);
+// True once a source playing the decoded file of `key` has really started. The
+// buffer itself is compared: decoded lengths carry codec padding.
+const started = (page, key) => page.evaluate((k) => {
+  const buf = window.__phaserGame.registry.get('audioManager')._buffers.get(k);
+  return Boolean(buf) && window.__started.includes(buf);
+}, key);
 const mix = (page) => page.evaluate(() => {
   const m = window.__phaserGame.registry.get('audioManager');
   return { ctx: m.ctx.state, master: m.masterGain.gain.value, sfx: m.sfxGain.gain.value, music: m._currentMusicKey, ambient: m._currentAmbientKey };
@@ -131,7 +136,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 720 }, { name: 'tablet
     const bench = await cues(page);
     expect(bench).toContain('ebike_motor_whirr');
     expect(bench.some((k) => k === 'ui_success' || k === 'ui_error')).toBe(true);
-    await expect.poll(async () => started(page), { message: 'the 1.3 s motor buffer really started' }).toContain(1.3);
+    await expect.poll(() => started(page, 'ebike_motor_whirr'), { message: 'the motor file really started' }).toBe(true);
     await shot(page, `${vp.name}-02-bench`);
     await page.keyboard.press('Escape');
     await expect.poll(async () => cues(page)).toContain('ui_panel_close');
@@ -165,7 +170,7 @@ test('a wired lead clips, a short circuit warns once', async ({ page }) => {
   const heard = await cues(page);
   expect(heard).toContain('battery_lead_clip');
   expect(heard.filter((k) => k === 'ui_error')).toHaveLength(1);
-  await expect.poll(async () => started(page)).toContain(0.18);
+  await expect.poll(() => started(page, 'battery_lead_clip'), { message: 'the clip file really started' }).toBe(true);
   await shot(page, 'desktop-03-battery-short');
   await press(page, B, 'undo');
   expect(await cues(page)).toContain('ui_tap');
@@ -182,7 +187,9 @@ test('mute is obeyed and remembered; a paused game stays quiet when the tab retu
   await page.getByRole('button', { name: 'Sound ON' }).click();
   await expect.poll(async () => (await mix(page)).master).toBeLessThan(0.02);
   await shot(page, 'desktop-04-muted');
-  await page.reload();
+  // boot() navigates again, which is the reload. Let the first load finish so
+  // the navigation does not cut its requests off.
+  await page.waitForLoadState('networkidle');
   await boot(page);
   await expect.poll(async () => (await mix(page)).master).toBeLessThan(0.02);
   await page.evaluate(() => window.__phaserGame.registry.get('audioManager').setSetting('masterMute', false));
