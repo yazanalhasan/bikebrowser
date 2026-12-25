@@ -369,6 +369,12 @@ export function loadGame() {
     // rather than in a version migration because a save at ANY
     // version can be missing it.
     if (!merged.saveId) merged.saveId = newSaveId();
+
+    // The Dog Park fence used to use up the wrench. Every child starts with
+    // it and nothing else removes it, so a mended fence without one is that bug.
+    if (merged.solvedObstacles?.includes('broken_fence') && !merged.inventory?.includes('wrench')) {
+      merged.inventory = [...(merged.inventory || []), 'wrench'];
+    }
     setQuizSalt(merged.saveId);
 
     // Hydrate the discovery module from the merged save. Older saves without
