@@ -137,3 +137,32 @@ test('the chain repair result stays until Continue', async ({ page }) => {
   await choose(page, /^Continue/);
   await expect(dialog(page)).toContainText('What does the chain do');
 });
+
+for (const [stepId, stepIndex, result] of [
+  ['use_lever', 3, 'tire lever slips'],
+  ['use_patch', 5, 'patch seals'],
+]) {
+  test(`the flat repair result for ${stepId} stays until Continue`, async ({ page }) => {
+    await stubSpeech(page);
+    await bootToScene(page, 'StreetBlockScene');
+    await clearSaid(page);
+    await page.evaluate((index) => {
+      const game = window.__phaserGame;
+      game.registry.set('gameState', {
+        ...game.registry.get('gameState'),
+        activeQuest: { id: 'flat_tire_repair', stepIndex: index },
+        completedQuests: [],
+        inventory: ['tire_lever', 'patch_kit'],
+      });
+      game.scene.getScene('StreetBlockScene')._handleRamirezBikeInteract();
+    }, stepIndex);
+
+    await expect(dialog(page)).toContainText(result);
+    await page.waitForTimeout(2000);
+    await expect(dialog(page)).toContainText(result);
+    expect(await said(page)).toHaveLength(1);
+    await choose(page, /^Continue/);
+    await expect(dialog(page)).not.toContainText(result);
+    await expect.poll(async () => (await said(page)).length).toBe(2);
+  });
+}
