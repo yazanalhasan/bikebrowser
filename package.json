@@ -21,6 +21,8 @@
     "build": "vite build",
     "build:electron": "electron-builder",
     "lint": "eslint src --ext js,jsx",
+    "lint:local-names": "node scripts/lint-local-names.mjs",
+    "test": "node scripts/lint-local-names.mjs && node --test \"tests/**/*.test.mjs\"",
     "tunnel": "cloudflared tunnel run bikebrowser",
     "check:health": "node scripts/check-health.js",
     "check:production-routing": "node scripts/check-production-routing.mjs",

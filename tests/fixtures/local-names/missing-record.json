@@ -1,0 +1,33 @@
+{
+  "regions": [
+    "andes"
+  ],
+  "sources": [
+    "fx:s1"
+  ],
+  "records": [
+    {
+      "id": "fx-tool",
+      "kind": "tool",
+      "regionId": "andes",
+      "localName": "fixture tool",
+      "romanized": "fixture tool",
+      "language": "qu",
+      "meaning": null,
+      "pronunciation": null,
+      "ipa": null,
+      "scientificName": null,
+      "alsoKnownAs": [],
+      "sourceIds": [
+        "fx:s1"
+      ],
+      "verified": "source",
+      "nativeCheck": "pending",
+      "audioKey": null,
+      "artLabelKey": null
+    }
+  ],
+  "files": {
+    "src/renderer/game/data/fx.js": "export const sign = { localNameId: 'fx-place', regionId: 'andes' };\n"
+  }
+}

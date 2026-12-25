@@ -1,0 +1,59 @@
+{
+  "regions": [
+    "andes"
+  ],
+  "sources": [
+    "fx:s1"
+  ],
+  "records": [
+    {
+      "id": "fx-place",
+      "kind": "place",
+      "regionId": "andes",
+      "localName": "Fixture Place",
+      "romanized": "Fixture Place",
+      "language": "qu",
+      "meaning": null,
+      "pronunciation": null,
+      "ipa": null,
+      "scientificName": null,
+      "alsoKnownAs": [
+        {
+          "name": "fixture place",
+          "language": "en",
+          "note": "Same words."
+        }
+      ],
+      "sourceIds": [
+        "fx:s1"
+      ],
+      "verified": "source",
+      "nativeCheck": "pending",
+      "audioKey": null,
+      "artLabelKey": null
+    },
+    {
+      "id": "fx-tool",
+      "kind": "tool",
+      "regionId": "andes",
+      "localName": "fixture tool",
+      "romanized": "fixture tool",
+      "language": "qu",
+      "meaning": null,
+      "pronunciation": null,
+      "ipa": null,
+      "scientificName": null,
+      "alsoKnownAs": [],
+      "sourceIds": [
+        "fx:s1"
+      ],
+      "verified": "source",
+      "nativeCheck": "pending",
+      "audioKey": null,
+      "artLabelKey": null
+    }
+  ],
+  "files": {
+    "src/renderer/game/data/fx.js": "export const sign = { localNameId: 'fx-place', regionId: 'andes' };\n"
+  }
+}
