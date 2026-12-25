@@ -263,6 +263,43 @@ for (const vp of [
   });
 }
 
+// Card #174: the preview bike is at least life size.
+for (const vp of [
+  { width: 1440, height: 900 },
+  { width: 1280, height: 720 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+]) {
+  const tag = `${vp.width}x${vp.height}`;
+  test.describe(`e-bike preview @ ${tag}`, () => {
+    test.use({ viewport: vp, hasTouch: vp.width < 500 });
+
+    test('bike drawn at >=1x', async ({ page }) => {
+      test.setTimeout(120_000);
+      const problems = watchErrors(page);
+      await boot(page);
+      await openBenchFromGarage(page);
+
+      const check = async (stage) => {
+        await shot(page, `preview-${tag}-${stage}`);
+        const p = await page.evaluate(() => window.__phaserGame.scene.getScene('EbikeBenchScene').debugPreview());
+        if (!p) return false;
+        console.log(`preview ${tag} ${stage}: scale ${p.scale.toFixed(3)}`);
+        expect(p.scale, `${stage} bike scale`).toBeGreaterThanOrEqual(1);
+        return true;
+      };
+
+      expect(await check('assemble')).toBe(true);
+      // The stand shows the same picture where there is room for it (not on the phone).
+      await page.keyboard.press('2');
+      await page.waitForTimeout(300);
+      expect(await check('bench')).toBe(vp.width >= 500);
+
+      expect(problems.filter((p) => !/UX audit service error/.test(p) && !PRE_EXISTING_AUDIO_ABORT.test(p))).toEqual([]);
+    });
+  });
+}
+
 test.describe('e-bike bench: keyboard only', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 

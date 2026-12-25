@@ -276,6 +276,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     this._layer.removeAll(true);
     const prevFocusId = this._controls[this._focusIndex]?.id || null;
     this._controls = [];
+    this._previewBike = null;
+    this._previewChips = [];
 
     const L = this.layout;
     const eb = getEbikeState(this._gs());
@@ -516,6 +518,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       const scale = Math.min((r.w - 16) / img.width, (r.h - 16) / img.height);
       img.setScale(Math.max(1, Math.floor(scale)) === 1 ? scale : Math.floor(scale));
       this._add(img);
+      this._previewBike = img;
       // Chosen parts shown as chips along the bottom when only the bare frame is registered.
       if (!eb.proven) this._drawPartChips(r);
       return;
@@ -587,6 +590,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       const img = this.add.image(x0 + i * 30 + 12, r.y + 18, tex);
       img.setScale(Math.min(24 / img.width, 24 / img.height));
       this._add(img);
+      this._previewChips.push(img);
     });
   }
 
@@ -919,6 +923,26 @@ export default class EbikeBenchScene extends Phaser.Scene {
       y: (t.y - cam.worldView.y) * cam.zoom * sy + box.top,
       w: t.width * cam.zoom * sx, h: t.height * cam.zoom * sy,
     }));
+  }
+
+  /** The preview picture and its part chips in CSS pixels (scale = CSS px per art px). Read-only. */
+  debugPreview() {
+    const cam = this.cameras.main;
+    const box = this.game.canvas.getBoundingClientRect();
+    const sx = box.width / this.game.canvas.width;
+    const sy = box.height / this.game.canvas.height;
+    const css = (img) => {
+      const b = img.getBounds();
+      return {
+        x: (b.x - cam.worldView.x) * cam.zoom * sx + box.left,
+        y: (b.y - cam.worldView.y) * cam.zoom * sy + box.top,
+        w: b.width * cam.zoom * sx, h: b.height * cam.zoom * sy,
+      };
+    };
+    const bike = this._previewBike;
+    return bike
+      ? { scale: bike.scaleY * cam.zoom * sy, bike: css(bike), chips: (this._previewChips || []).map(css) }
+      : null;
   }
 
   debugState() {
