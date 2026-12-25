@@ -156,6 +156,8 @@ export default class DesertEdgeScene extends LocalSceneBase {
     const sign = this.add.container(x, y)
       .setDepth(WORLD_SIGN_ART_DEPTH).setSize(184, 40);
     sign.setData('hudDodgeGroup', true);
+    // It marks the gate: slide along it, never follow the view up or down.
+    sign.setData('hudDodgeAxis', 'x');
 
     const gfx = this.add.graphics();
     gfx.fillStyle(0x8a5a2b, 1);

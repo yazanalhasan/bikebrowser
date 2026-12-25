@@ -135,3 +135,27 @@ test('1280x720: walking north into the left part of the sign exits', async ({ pa
   await onScene(page, 'StreetBlockScene');
   await page.keyboard.up('ArrowUp');
 });
+
+// The HUD dodge once carried the sign down the screen with the view, until it
+// stood under the quest card in open desert, pointing "up" at nothing.
+for (const size of [...SIZES, { width: 844, height: 390 }]) {
+  const at = `${size.width}x${size.height}`;
+  test(`${at}: the sign stays by the gate when Zuzu walks south`, async ({ page }, info) => {
+    await boot(page, size);
+    const where = () => page.evaluate(() => {
+      const scene = window.__phaserGame.scene.getScene('DesertEdgeScene');
+      return { y: scene._streetSign.y, zuzu: scene.player.sprite.y };
+    });
+    const home = await where();
+    const seen = [];
+    await page.keyboard.down('ArrowDown');
+    for (let i = 0; i < 12; i += 1) {
+      await page.waitForTimeout(250);
+      seen.push(await where());
+    }
+    await page.keyboard.up('ArrowDown');
+    await page.screenshot({ path: info.outputPath(`south-${at}.png`) });
+    expect(seen.at(-1).zuzu, 'Zuzu walked south').toBeGreaterThan(home.zuzu + 200);
+    expect([...new Set(seen.map((s) => s.y))], 'sign world y').toEqual([home.y]);
+  });
+}
