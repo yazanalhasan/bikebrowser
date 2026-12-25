@@ -349,7 +349,7 @@ export const KNOWLEDGE_CONCEPTS = {
     category: 'physics',
     icon: '🦠',
     description: 'How bacteria colonize food and what affects their growth.',
-    explanation: 'Bacteria double every 20 minutes in warm, moist conditions. Ground contact transfers millions of microbes instantly. Temperature, moisture, and time are the three factors. If someone feels sick after eating, tell a grown-up so a doctor can help.',
+    explanation: 'Bacteria double every 20 minutes in warm, moist conditions. Ground contact transfers millions of microbes instantly. Temperature, moisture, and time are the three factors. Antimicrobial compounds (creosote resin, juniper oil) kill bacteria by disrupting their cell membranes.',
     unlockedBy: { quest: 'desert_infection' },
     prerequisiteFor: [],
   },

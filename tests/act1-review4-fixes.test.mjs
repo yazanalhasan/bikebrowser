@@ -224,6 +224,7 @@ test('SHOULD: a treatment cannot be applied away from the patient', () => {
   // alone in the desert, nowhere near the arm.
   for (const [questId, stepId] of [
     ['desert_healer', 'use_salve'],
+    ['desert_infection', 'treat_infection'],
   ]) {
     const step = QUESTS[questId].steps.find((s) => s.id === stepId);
     assert.ok(step, `${questId}/${stepId} exists`);

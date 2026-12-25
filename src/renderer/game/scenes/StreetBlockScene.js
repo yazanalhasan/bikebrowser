@@ -982,7 +982,7 @@ ${line.caption}`;
         return;
       }
 
-      const waitingText = (npcId === 'mrs_ramirez' && state.activeQuest.id === 'desert_healer')
+      const waitingText = (npcId === 'mrs_ramirez' && (state.activeQuest.id === 'desert_infection' || state.activeQuest.id === 'desert_healer'))
         ? "Take your time, Zuzu — I'll rest right here while you and Jamilla get the desert plant ready!"
         : (offered
           ? "Take your time with your current quest, Zuzu — come talk to me whenever you're ready to switch!"
