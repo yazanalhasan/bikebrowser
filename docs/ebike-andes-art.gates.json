@@ -1,0 +1,74 @@
+{
+ "upgrade_suspension.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_suspension_installed.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_suspension_locked.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_cargo_rack.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_cargo_rack_installed.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_cargo_rack_locked.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_altitude_battery.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_altitude_battery_installed.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_altitude_battery_locked.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_spoke_reinforcement.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_spoke_reinforcement_installed.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ },
+ "upgrade_spoke_reinforcement_locked.png": {
+  "edge_purple": 0,
+  "ring_purple": 0,
+  "keyish": 0,
+  "dark_violet": 0
+ }
+}

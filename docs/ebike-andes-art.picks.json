@@ -1,0 +1,154 @@
+{
+  "title": "Andes e-bike upgrade icons",
+  "card": 271,
+  "const": "EBIKE_ANDES",
+  "fn": "ebikeAndesArtKey",
+  "prefix": "ebikeAndes",
+  "dir": "public/game/ebike-andes",
+  "contract": "src/renderer/game/data/ebikeAndesArt.js",
+  "provenance": "docs/ebike-andes-art.provenance.json",
+  "doc": "docs/ebike-andes-art.md",
+  "gates": "docs/ebike-andes-art.gates.json",
+  "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+  "workflow": "none",
+  "authored_source": "scripts/art/author_andes_upgrades.py",
+  "replaces": "procedural upgrade stand-in (e-bike bench)",
+  "manifest_kind": {
+    "icon": "world_prop"
+  },
+  "qa_note": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation",
+  "reproduce": [
+    "python scripts/art/author_andes_upgrades.py"
+  ],
+  "intro": "Icons for the four Andes e-bike upgrades (ruling #368: all four go into the existing bench): suspension, cargo rack, altitude battery, spoke reinforcement, each as the plain icon (available), `_installed` (green check badge) and `_locked` (dimmed, padlock badge) = 12 files, 32x32 like the Build 2 HUD icons. All status **reference**, **authored** in Pillow with the Build 2 icon method (no model, no GPU, no paid call). No text, no people. Machine-readable copy: the .provenance.json beside this file.",
+  "items": [
+    {
+      "key": "upgrade_suspension",
+      "file": "upgrade_suspension.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Suspension: red coil spring on a steel shock with mount eyes top and bottom.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+    },
+    {
+      "key": "upgrade_suspension_installed",
+      "file": "upgrade_suspension_installed.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Suspension: red coil spring on a steel shock with mount eyes top and bottom. Installed state: green check badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "installed"
+    },
+    {
+      "key": "upgrade_suspension_locked",
+      "file": "upgrade_suspension_locked.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Suspension: red coil spring on a steel shock with mount eyes top and bottom. Locked state: dimmed with a padlock badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "locked"
+    },
+    {
+      "key": "upgrade_cargo_rack",
+      "file": "upgrade_cargo_rack.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Cargo rack: steel rack over the rear wheel with a wooden crate on top.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+    },
+    {
+      "key": "upgrade_cargo_rack_installed",
+      "file": "upgrade_cargo_rack_installed.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Cargo rack: steel rack over the rear wheel with a wooden crate on top. Installed state: green check badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "installed"
+    },
+    {
+      "key": "upgrade_cargo_rack_locked",
+      "file": "upgrade_cargo_rack_locked.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Cargo rack: steel rack over the rear wheel with a wooden crate on top. Locked state: dimmed with a padlock badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "locked"
+    },
+    {
+      "key": "upgrade_altitude_battery",
+      "file": "upgrade_altitude_battery.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Altitude battery: the Build 2 battery shell with a snow-capped peak above the cells.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+    },
+    {
+      "key": "upgrade_altitude_battery_installed",
+      "file": "upgrade_altitude_battery_installed.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Altitude battery: the Build 2 battery shell with a snow-capped peak above the cells. Installed state: green check badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "installed"
+    },
+    {
+      "key": "upgrade_altitude_battery_locked",
+      "file": "upgrade_altitude_battery_locked.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Altitude battery: the Build 2 battery shell with a snow-capped peak above the cells. Locked state: dimmed with a padlock badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "locked"
+    },
+    {
+      "key": "upgrade_spoke_reinforcement",
+      "file": "upgrade_spoke_reinforcement.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Spoke reinforcement: a wheel with thick golden cross-braced spokes.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+    },
+    {
+      "key": "upgrade_spoke_reinforcement_installed",
+      "file": "upgrade_spoke_reinforcement_installed.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Spoke reinforcement: a wheel with thick golden cross-braced spokes. Installed state: green check badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "installed"
+    },
+    {
+      "key": "upgrade_spoke_reinforcement_locked",
+      "file": "upgrade_spoke_reinforcement_locked.png",
+      "kind": "icon",
+      "anchor": "icon",
+      "max_px": 32,
+      "origin": "authored",
+      "description": "Spoke reinforcement: a wheel with thick golden cross-braced spokes. Locked state: dimmed with a padlock badge.",
+      "post": "authored in Pillow, 1-px #3a2315 outline, top-left light",
+      "state": "locked"
+    }
+  ]
+}
