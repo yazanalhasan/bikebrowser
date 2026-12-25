@@ -285,7 +285,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'coolant',
         title: 'Refill and bleed the cooling system',
-        placeholder: 'reservoir',
+        placeholder: 'radiator',
         tools: ['coolant', 'small wrench'],
         note: REAL_NOTE,
         goal: 'Fill the radiator and let the air out.',
@@ -308,7 +308,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'brake_pads',
         title: 'Replace the brake pads',
-        placeholder: 'wheel',
+        placeholder: 'caliper',
         tools: ['wheel chocks', 'jack and stands', 'lug wrench', 'socket wrench', 'piston tool'],
         note: REAL_NOTE,
         goal: 'Swap thin brake pads for new ones.',
@@ -334,7 +334,7 @@ export const REPAIR_BUILDS = {
       {
         id: 'ev_conversion',
         title: 'Install the electric conversion kit',
-        placeholder: 'frame',
+        placeholder: 'ev_bay',
         tools: ['socket wrench', 'straps', 'cable clips'],
         note: GAME_NOTE,
         goal: 'Turn the car into an electric car with a game kit.',

@@ -292,6 +292,21 @@ export default class RepairRigScene extends Phaser.Scene {
         box(-1, -0.8, 2, 1.6); box(-0.8, -0.55, 0.45, 0.2); box(0.45, 0.2, 0.3, 0.4);
         line(-0.35, -0.45, 0.1, -0.45); line(0.1, -0.45, 0.1, 0.4); line(0.1, 0.4, 0.45, 0.4);
         break;
+      case 'radiator':
+        // the core, its cap, and the two hoses
+        box(-0.8, -0.6, 1.6, 1.4); box(-0.2, -0.9, 0.4, 0.3);
+        for (let i = 1; i < 5; i += 1) line(-0.8 + i * 0.32, -0.6, -0.8 + i * 0.32, 0.8);
+        line(-1.1, -0.35, -0.8, -0.35); line(0.8, 0.55, 1.1, 0.55);
+        break;
+      case 'caliper':
+        // a brake disc with the caliper clamped over one edge
+        ring(-0.1, 0, 0.95); ring(-0.1, 0, 0.3); box(0.5, -0.55, 0.45, 1.1);
+        break;
+      case 'ev_bay':
+        // the battery box on its tray, a cable, and the controller
+        box(-1, 0.1, 1.2, 0.6); line(-1.1, 0.8, 0.3, 0.8); box(0.45, -0.7, 0.5, 0.5);
+        line(-0.4, 0.1, -0.4, -0.45); line(-0.4, -0.45, 0.45, -0.45);
+        break;
       default:
         box(-0.9, -0.6, 1.8, 1.2); line(-0.4, -0.6, -0.4, -0.85); line(0.4, -0.6, 0.4, -0.85);
     }

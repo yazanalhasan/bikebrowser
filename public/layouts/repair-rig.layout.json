@@ -23,9 +23,9 @@
     "designWidth": 400,
     "designHeight": 860,
     "objects": {
-      "title": { "x": 200, "y": 70, "size": 20 },
-      "subtitle": { "x": 200, "y": 96, "size": 13, "wrap": 384 },
-      "grownup": { "x": 200, "y": 124, "size": 13, "wrap": 384 },
+      "title": { "x": 200, "y": 66, "size": 20 },
+      "subtitle": { "x": 200, "y": 98, "size": 13, "wrap": 384 },
+      "grownup": { "x": 200, "y": 128, "size": 13, "wrap": 384 },
       "station_0": { "x": 200, "y": 248, "w": 380, "h": 196 },
       "station_1": { "x": 200, "y": 452, "w": 380, "h": 196 },
       "station_2": { "x": 200, "y": 656, "w": 380, "h": 196 },

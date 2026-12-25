@@ -1,4 +1,4 @@
-// The Bike Practice Corner, played the way a child plays it: from the
+// The repair demo scenes, played the way a child plays it: from the
 // garage, with a mouse, a finger and a keyboard. Muted by quietTest.js.
 //
 // BB_RIG_SHOTS=<dir> saves screenshots to look at.
@@ -9,8 +9,9 @@ import { REPAIR_BUILDS } from '../../src/renderer/game/data/repairRigs.js';
 const SHOTS = process.env.BB_RIG_SHOTS || '';
 // Every build that has a demo scene.
 const DEMOS = [
-  { build: 'bicycle', scene: 'BicycleDemoScene', stand: 'interact_practice', name: 'bicycle' },
-  { build: 'ebike', scene: 'EbikeDemoScene', stand: 'interact_ebike_stand', name: 'ebike' },
+  { build: 'bicycle', scene: 'BicycleDemoScene', stand: 'interact_practice' },
+  { build: 'ebike', scene: 'EbikeDemoScene', stand: 'interact_ebike_stand' },
+  { build: 'car', scene: 'CarDemoScene', stand: 'interact_car_stand' },
 ];
 /** The scene under test; each describe block sets it. */
 let SCENE = DEMOS[0].scene;

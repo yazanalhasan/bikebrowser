@@ -880,6 +880,8 @@ export default class ZuzuGarageScene extends LocalSceneBase {
         glyph: this.layout.practice_stand_glyph, sign: this.layout.practice_stand_label, spot: this.layout.interact_practice },
       { name: 'E-bike Stand', scene: 'EbikeDemoScene', art: ART.hud_icon_item_ebike_conversion_kit,
         glyph: this.layout.ebike_stand_glyph, sign: this.layout.ebike_stand_label, spot: this.layout.interact_ebike_stand },
+      { name: 'Car Stand', scene: 'CarDemoScene', art: ART.toolbox,
+        glyph: this.layout.car_stand_glyph, sign: this.layout.car_stand_label, spot: this.layout.interact_car_stand },
     ]) {
       this.addProp(stand.art, stand.glyph.x, stand.glyph.y + 12, { maxPx: 34, depth: 3 });
       this.add.text(stand.sign.x, stand.sign.y, stand.name, {
