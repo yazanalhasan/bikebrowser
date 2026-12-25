@@ -174,6 +174,16 @@ async function learnPhrase(page, listName, how) {
 
 /** The whole slice, in the order a child would do it. */
 async function playSlice(page, tag, how) {
+  // --- 0. Region guide and e-bike: rider oxygen, pack cold and route demand are separate (card 293) ---
+  await interact(page, 130, 618);
+  await expectDialog(page, /A battery does not breathe/);
+  await shot(page, `${tag}-00-guide`);
+  await choose(page, /^Close/, how);
+  await interact(page, 340, 698);
+  await expectDialog(page, /Thin air tires you, not the battery/);
+  await shot(page, `${tag}-00-ebike`);
+  await closeDialog(page, how);
+
   // --- 1. Courtesy board: learn the four Spanish phrases ---
   await interact(page, 250, 598);
   await expectDialog(page, /Courtesy Board/);

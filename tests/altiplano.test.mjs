@@ -15,7 +15,7 @@ import {
   takeBrine, takeResource, isAltiplanoComplete, finishAltiplano, ebikeProven,
 } from '../src/renderer/game/systems/altiplanoQuest.js';
 import {
-  coldFactor, packTemperature, rideAltiplano, bandForReserve, predictionMatches, airDensity, riderPower,
+  coldFactor, packTemperature, rideAltiplano, bandForReserve, predictionMatches, airDensity, riderPower, failureText,
 } from '../src/renderer/game/systems/altiplanoRoute.js';
 import { openStation, applyAction, actionForChoice } from '../src/renderer/game/systems/altiplanoFlow.js';
 import { isLocationUnlocked, WORLD_LOCATIONS } from '../src/renderer/game/data/worldMapData.js';
@@ -379,4 +379,16 @@ test('the guide post and the bike keep rider oxygen, pack cold and route demand 
     assert.ok(sentences.some((s) => /distance/i.test(s) && /climb/i.test(s)), `${where}: the route sets the demand`);
     assert.doesNotMatch(text, /pack does too|(battery|pack) (tires|will tire)/i, `${where}: no tiring battery`);
   }
+});
+
+test('ride screens label air temperature, and keep route demand apart from what the cold pack gives', () => {
+  const air = /air -?\d+ °C/;
+  let st = recordsDone();
+  assert.match(openStation(st, 'routeboard').text, air);
+  const press = (action) => { const r = applyAction(st, action); st = r.state; return r.dialog; };
+  assert.match(press({ t: 'plan_leg', leg: 0, plan: [], prediction: 'ok' }).text, air);
+  const result = press({ t: 'plan_leg', leg: ROUTE.length, plan: PLAN_DRY, prediction: 'ok' }).text;
+  assert.match(result, /pack -?[\d.]+ °C \(gives \d+%\), ride needed \d+ Wh, used \d+ Wh of the label/);
+  const empty = failureText({ failure: 'pack_empty', broken: { leg: 1 }, legs: [...ROUTE] });
+  for (const cause of [/distance/i, /climbing/i, /assist/i, /cold/i]) assert.match(empty, cause);
 });

@@ -54,7 +54,7 @@ Free resource nodes: silver ore and a handful of quinoa (one each, no gating).
 
 ## Facts used, with sources to check
 
-- The altiplano is a high plain near 3,700 m, with about two thirds of sea-level oxygen. (Standard atmosphere tables; the model uses the barometric formula.)
+- The altiplano is a high plain near 3,700 m, with about two thirds of sea-level oxygen. (Standard atmosphere tables; the model uses the barometric formula.) Thinner air limits the rider, not the sealed battery cells; on screen, rider oxygen, pack temperature and route demand are named as separate causes (card #293).
 - Lithium for batteries is often recovered from brines by solar evaporation in shallow ponds over many months; water use is the sensitive point. (USGS Mineral Commodity Summaries: Lithium.)
 - Quinoa is in the amaranth family with beets and spinach, not a true grain. (FAO quinoa factsheet.)
 - Terraces hold soil and warmth on a steep slope. (General Andean agronomy; no figure used.)

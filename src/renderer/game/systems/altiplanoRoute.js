@@ -228,7 +228,7 @@ export function failureText(ride) {
       return 'The e-bike failed its own bench check, so it cannot make this trip. Fix it at the bench first.';
     case 'pack_empty': {
       const leg = ride.legs[ride.broken?.leg ?? 0];
-      return `The pack ran out on "${leg.name}". Cold packs give back less than the label says.`;
+      return `The pack ran out on "${leg.name}". Distance, climbing and assist set what the ride needs, and the cold pack gave less than its label says.`;
     }
     case 'too_slow':
       return `You rode ${ride.hours.toFixed(1)} hours, past the ${ROUTE_LIMITS.daylightHours} hours of daylight. The ponds close at dusk.`;

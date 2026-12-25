@@ -243,7 +243,7 @@ function routeIntro(state) {
     return dlg('Route board', text, null, CLOSE);
   }
   const { line, spec } = packReadout(state);
-  const legs = ROUTE.map((l, i) => `${i + 1}. ${l.name}: ${l.km} km, ${Math.round(l.grade * 100)}% grade, ${l.ambientC} °C, ${l.altitudeM.toLocaleString('en-US')} m`).join('\n');
+  const legs = ROUTE.map((l, i) => `${i + 1}. ${l.name}: ${l.km} km, ${Math.round(l.grade * 100)}% grade, air ${l.ambientC} °C, ${l.altitudeM.toLocaleString('en-US')} m`).join('\n');
   const total = ROUTE.reduce((s, l) => s + l.km, 0);
   const text = `Route board. Ride out to the brine ponds and back, ${total} km.\n${legs}\n\n${line}\nThe ponds close at dusk: ${ROUTE_LIMITS.daylightHours} hours of riding. Keep ${Math.round(ROUTE_LIMITS.reserveFraction * 100)}% of the pack in hand.`;
   const choices = [{ label: 'Plan the ride', action: { t: 'plan_predict' } }];
@@ -271,7 +271,7 @@ function legDialog(state, action) {
     label: `${a.label}: about ${legSpeedKmh(design, i, a.id)} km/h`,
     action: { t: 'plan_leg', leg: i + 1, plan: [...action.plan, a.id], prediction: action.prediction },
   }));
-  const text = `Leg ${i + 1} of ${ROUTE.length}: ${leg.name}\n${leg.km} km, ${Math.round(leg.grade * 100)}% grade, ${leg.ambientC} °C, ${leg.altitudeM.toLocaleString('en-US')} m.\nHow much assist? Your own pedalling is weaker up here: thin air.`;
+  const text = `Leg ${i + 1} of ${ROUTE.length}: ${leg.name}\n${leg.km} km, ${Math.round(leg.grade * 100)}% grade, air ${leg.ambientC} °C, ${leg.altitudeM.toLocaleString('en-US')} m.\nHow much assist? Your own pedalling is weaker up here: thin air.`;
   return dlg('Route board', text, choices);
 }
 
@@ -295,7 +295,7 @@ function runPlan(state, { plan, useSleeve, prediction }) {
     return { state, dialog: routeIntro(state), effects: [] };
   }
   const ride = res.ride;
-  const rows = ride.legs.map((l, i) => `${i + 1}. ${l.assist.toUpperCase()}: ${l.speedKmh} km/h, ${l.hours.toFixed(2)} h, pack ${l.packTempC} °C (${Math.round(l.coldFactor * 100)}%), ${Math.round(l.nominalWh)} Wh of the label, ${pct(l.reserveAfter)} left`).join('\n');
+  const rows = ride.legs.map((l, i) => `${i + 1}. ${l.assist.toUpperCase()}: ${l.speedKmh} km/h, ${l.hours.toFixed(2)} h, pack ${l.packTempC} °C (gives ${Math.round(l.coldFactor * 100)}%), ride needed ${Math.round(l.wh)} Wh, used ${Math.round(l.nominalWh)} Wh of the label, ${pct(l.reserveAfter)} left`).join('\n');
   const guess = PREDICTION_BANDS.find((b) => b.id === prediction);
   const actualBand = ride.broken ? 'short' : bandForReserve(ride.reserve);
   const actual = PREDICTION_BANDS.find((b) => b.id === actualBand);
