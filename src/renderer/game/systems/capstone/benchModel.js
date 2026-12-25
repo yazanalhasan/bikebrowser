@@ -7,7 +7,9 @@
  */
 
 import { createCulture, designModules, runGenerations } from './designLifeSim.js';
-import { checkProtection, scoreRun } from './capstoneScore.js';
+import {
+  CONTAINMENT_LAYERS, RELEASE_PLANS, RETURN_HANDLING, SHUTDOWN_PLANS, checkProtection, releaseAllowed, scoreRun,
+} from './capstoneScore.js';
 import { CONDITION_IDS, getTargetWorld } from '../../data/targetWorlds.js';
 import { getGeneModule } from '../../data/geneModules.js';
 import { getOrganismType } from '../../data/biology.js';
@@ -28,6 +30,45 @@ export const NAME_OPTIONS = Object.freeze(['wishing', 'selection', 'growing']);
 
 export const slotsFor = (chassis) => getOrganismType(chassis).properties.genetic_capacity;
 
+/** Which answer each checklist item is about. */
+export const CHECK_FIELDS = Object.freeze({
+  know_target: 'nativeLifeAnswer',
+  open_or_sealed: 'release',
+  two_layers: 'containment',
+  landing_zone: 'landingZone',
+  reversible: 'shutdownPlan',
+  back_contamination: 'returnHandling',
+  ask_before_release: 'releasePlan',
+});
+
+const SAFE_ZONES = Object.freeze(['dry_flat', 'rocky_rim']);
+
+/**
+ * What the clean-room panel offers for a world. A world that allows no release
+ * never offers one. Each list may hold wrong answers: the check explains them.
+ */
+export function protectionOptions(world, protection) {
+  const open = releaseAllowed(world);
+  return {
+    nativeLifeAnswer: ['none-known', 'unknown'],
+    release: open ? ['sealed', 'release'] : ['sealed'],
+    containment: [...CONTAINMENT_LAYERS],
+    landingZone: [...world.avoidZones, ...SAFE_ZONES],
+    shutdownPlan: [...SHUTDOWN_PLANS, 'none'],
+    returnHandling: [...RETURN_HANDLING, 'open_it'],
+    releasePlan: protection?.release === 'release'
+      ? ['test_then_ask', 'release_now'] : [...RELEASE_PLANS],
+  };
+}
+
+const emptyProtection = () => ({
+  nativeLifeAnswer: null, release: null, containment: [], landingZone: null,
+  shutdownPlan: null, returnHandling: null, releasePlan: null,
+});
+
+/** The checklist for the chosen world and the answers so far. */
+export const roomCheck = (state) => checkProtection(getTargetWorld(state.worldId), state.protection);
+
 /** Harshness 0-100 as a level 0-3, so no game figure has to be printed. */
 export const levelOf = (h) => (h >= 70 ? 3 : h >= 40 ? 2 : h >= 20 ? 1 : 0);
 
@@ -41,6 +82,8 @@ export function createBench() {
     knobs: { strength: 'some', change: 'medium', time: 'short', ramp: 'steps' },
     run: null,
     named: null,
+    protection: emptyProtection(),
+    checked: false,
   };
 }
 
@@ -82,11 +125,34 @@ export function reduceBench(state, action) {
       designModules(state.chassis, state.modules);
       const culture = createCulture({ chassis: state.chassis, modules: state.modules, seed: BENCH_SEED });
       const run = runGenerations(culture, getTargetWorld(state.worldId), simKnobs(state.knobs), BENCH_SEED);
-      return { ...state, step: 'result', run, named: null };
+      return { ...state, step: 'result', run, named: null, checked: false };
     }
     case 'name':
       if (state.step !== 'result' || !NAME_OPTIONS.includes(value)) return state;
       return { ...state, named: value };
+    case 'protect':
+      return state.step === 'result' ? { ...state, step: 'protect' } : state;
+    case 'answer': {
+      if (state.step !== 'protect') return state;
+      const world = getTargetWorld(state.worldId);
+      const { field } = action;
+      const options = protectionOptions(world, state.protection);
+      if (!Object.hasOwn(options, field) || !options[field].includes(value)) return state;
+      const protection = { ...state.protection };
+      if (field === 'containment') {
+        protection.containment = protection.containment.includes(value)
+          ? protection.containment.filter((v) => v !== value) : [...protection.containment, value];
+      } else {
+        protection[field] = value;
+      }
+      // A plan made for a sealed house is not a plan for letting it out.
+      if (field === 'release' && value !== state.protection.release) protection.releasePlan = null;
+      return { ...state, protection, checked: false };
+    }
+    case 'check':
+      return state.step === 'protect' ? { ...state, checked: true } : state;
+    case 'back':
+      return state.step === 'protect' ? { ...state, step: 'result' } : state;
     case 'redesign':
       return state.step === 'result' ? { ...state, step: 'design', run: null, named: null } : state;
     case 'newWorld':

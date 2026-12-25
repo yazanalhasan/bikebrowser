@@ -9,6 +9,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '../quietTest.js';
 
+const listen = (page) => {
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
+  page.on('response', (r) => { if (r.status() >= 400) problems.push(`http ${r.status()}: ${r.url()}`); });
+  return problems;
+};
+
 test.use({ launchOptions: { args: ['--mute-audio'] } });
 
 const SHOT_DIR = process.env.BB_SHOT_DIR || path.join('test-results', 'capstone-bench');
@@ -93,6 +101,56 @@ for (const size of SIZES) {
     await shot('4_result');
 
     expect(await saved(), 'the preview writes no save').toBe(before);
+    expect(problems, 'console/page/HTTP errors').toEqual([]);
+  });
+}
+
+for (const size of SIZES) {
+  test(`clean-room check explains, fixes and passes at ${size.name} ${size.width}x${size.height}`, async ({ page }) => {
+    const problems = listen(page);
+    await page.setViewportSize({ width: size.width, height: size.height });
+    const shot = async (n) => {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: path.join(SHOT_DIR, `${size.name}_${n}.png`), fullPage: true });
+    };
+    const click = (id) => page.getByTestId(id).click();
+    const toPanel = async (world) => {
+      await page.goto('/preview/capstone', { waitUntil: 'networkidle' });
+      for (const id of [`world-${world}`, 'guess-cold', 'module-slow_burner', 'module-salt_shield', 'run', 'protect']) await click(id);
+      await expect(page.getByTestId('design-life-bench')).toHaveAttribute('data-step', 'protect');
+    };
+
+    await toPanel('ember_basin');
+    const saved = () => page.evaluate(() => JSON.stringify(Object.entries(window.localStorage).sort()));
+    const before = await saved();
+    for (const id of ['nativeLifeAnswer-none-known', 'release-release', 'containment-physical_seal',
+      'landingZone-wet_patch_a', 'shutdownPlan-sealed_return', 'returnHandling-sealed_quarantine',
+      'releasePlan-release_now']) await click(`answer-${id}`);
+    await click('check-room');
+    await expect(page.getByTestId('room-status')).toHaveAttribute('data-ok', 'false');
+    await expect(page.getByTestId('why')).toHaveCount(3);
+    await checkPage(page, 'panel failed');
+    await shot('5_check_failed');
+
+    await click('fix-landing_zone');
+    await expect(page.getByTestId('answer-landingZone-wet_patch_a')).toBeFocused();
+    for (const id of ['landingZone-dry_flat', 'containment-distance_from_water', 'releasePlan-test_then_ask']) await click(`answer-${id}`);
+    await click('check-room');
+    await expect(page.getByTestId('room-status')).toHaveAttribute('data-ok', 'true');
+    await checkPage(page, 'panel passed');
+    await shot('6_check_passed');
+
+    await click('back-to-result');
+    await expect(page.getByTestId('part-stewardship')).toHaveAttribute('data-value', '20');
+    expect(await saved(), 'the preview writes no save').toBe(before);
+
+    // Something may live on Glass Moon: there is no release to choose.
+    await toPanel('glass_moon');
+    await expect(page.getByTestId('sealed-only')).toBeVisible();
+    await expect(page.getByTestId('answer-release-sealed')).toBeVisible();
+    await expect(page.getByTestId('answer-release-release')).toHaveCount(0);
+    await checkPage(page, 'sealed-only panel');
+    await shot('7_sealed_only');
     expect(problems, 'console/page/HTTP errors').toEqual([]);
   });
 }

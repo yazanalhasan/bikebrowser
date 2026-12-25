@@ -106,10 +106,11 @@ test('every id has words', () => {
 });
 
 test('real lines are the allowed game text word for word, and no line states a real figure', () => {
-  // docs/spaceship/FACTS.md s9, lines 14-17.
+  // docs/spaceship/FACTS.md s9, lines 13-17.
   assert.deepEqual(Object.values(REAL).sort(), [
     'Cells have helpers for heat, ways to hold water in salt, and tiny pumps.',
     'Coral and tiny algae share food.',
+    'Scientists protect other worlds from Earth germs, and Earth from space stuff.',
     'Scientists watch bacteria change over many generations.',
     'Some tiny living things can fix their DNA very well.',
   ]);

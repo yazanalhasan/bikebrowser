@@ -13,21 +13,17 @@
 import { useEffect, useReducer, useRef } from 'react';
 import { listTargetWorlds, getTargetWorld, CONDITION_IDS } from '../data/targetWorlds.js';
 import { listGeneModules } from '../data/geneModules.js';
-import { TEXT, REAL, MODULE_REAL, CONDITION_WORDS } from '../data/capstoneBenchText.js';
+import { TEXT, MODULE_REAL, CONDITION_WORDS } from '../data/capstoneBenchText.js';
+import ProtectionPanel from './ProtectionPanel.jsx';
+import { Real } from './RealLine.jsx';
+import { BTN, BTN_ON, ROW, CARD, Choice } from './benchUi.jsx';
 import {
   CHASSIS, KNOB_CHOICES, NAME_OPTIONS, createBench, reduceBench, slotsFor, levelOf,
   guessVerdict, benchScore,
 } from '../systems/capstone/benchModel.js';
 import { PART_MAX } from '../systems/capstone/capstoneScore.js';
 
-const BTN = {
-  minHeight: 48, minWidth: 44, padding: '10px 16px', borderRadius: 12, fontSize: 17,
-  border: '2px solid #1e40af', background: '#fff', color: '#1e293b', cursor: 'pointer', textAlign: 'left',
-};
-const BTN_ON = { ...BTN, background: '#1d4ed8', color: '#fff', boxShadow: 'inset 0 0 0 3px #fff' };
 const GRID = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 10 };
-const ROW = { display: 'flex', flexWrap: 'wrap', gap: 8 };
-const CARD = { background: '#fff', borderRadius: 16, padding: 14, margin: '12px 0', border: '2px solid #cbd5e1' };
 const CSS = `
 .dlb{max-width:960px;margin:0 auto;color:#1e293b;font-size:17px}
 .dlb h1{font-size:26px;font-weight:800;margin:4px 0}
@@ -37,12 +33,6 @@ const CSS = `
 .dlb button:disabled{opacity:.45;cursor:default}
 .dlb [tabindex="-1"]:focus{outline:none}
 `;
-
-const Real = ({ id }) => (
-  <p data-real={id} style={{ fontSize: 15, margin: '6px 0', color: '#14532d' }}>
-    <strong>{TEXT.realTag}</strong> {REAL[id]}
-  </p>
-);
 
 /** Round counters drawn with CSS; the words beside them carry the meaning. */
 const Dots = ({ filled, total }) => (
@@ -68,14 +58,6 @@ const ArtSlot = ({ slot }) => (
     style={{ height: 40, borderRadius: 10, border: '2px dashed #94a3b8', background: '#f1f5f9', marginBottom: 6 }}
   />
 );
-
-export function Choice({ on, children, ...rest }) {
-  return (
-    <button type="button" aria-pressed={on} style={on ? BTN_ON : BTN} {...rest}>
-      {children}
-    </button>
-  );
-}
 
 function Conditions({ world }) {
   return (
@@ -191,7 +173,7 @@ function Design({ state, dispatch }) {
 }
 
 function Result({ state, dispatch }) {
-  const score = benchScore(state);
+  const score = benchScore(state, state.checked ? state.protection : undefined);
   const verdict = guessVerdict(state);
   const { history, events, endState } = state.run;
   return (
@@ -222,7 +204,7 @@ function Result({ state, dispatch }) {
         {Object.keys(PART_MAX).map((part) => (
           <li key={part} data-testid={`part-${part}`} data-value={score.parts[part]} style={{ margin: '6px 0' }}>
             {TEXT.parts[part]}
-            {part === 'stewardship' && <em> {TEXT.notChecked}</em>}
+            {part === 'stewardship' && !state.checked && <em> {TEXT.notChecked}</em>}
             <div aria-hidden="true" style={{ height: 12, background: '#e2e8f0', borderRadius: 6 }}>
               <div style={{ width: `${(100 * score.parts[part]) / PART_MAX[part]}%`, height: '100%', background: '#1d4ed8', borderRadius: 6 }} />
             </div>
@@ -244,6 +226,7 @@ function Result({ state, dispatch }) {
       )}
 
       <div style={{ ...ROW, marginTop: 14 }}>
+        <button type="button" data-testid="protect" style={BTN_ON} onClick={() => dispatch({ type: 'protect' })}>{TEXT.toProtect}</button>
         <button type="button" data-testid="redesign" style={BTN} onClick={() => dispatch({ type: 'redesign' })}>{TEXT.redesign}</button>
         <button type="button" data-testid="new-world" style={BTN} onClick={() => dispatch({ type: 'newWorld' })}>{TEXT.newWorld}</button>
       </div>
@@ -251,7 +234,7 @@ function Result({ state, dispatch }) {
   );
 }
 
-const HEADINGS = { world: 'worldHeading', predict: 'predictHeading', design: 'designHeading', result: 'resultHeading' };
+const HEADINGS = { world: 'worldHeading', predict: 'predictHeading', design: 'designHeading', result: 'resultHeading', protect: 'protectHeading', };
 
 export default function DesignLifeBench({ onClose }) {
   const [state, dispatch] = useReducer(reduceBench, undefined, createBench);
@@ -297,6 +280,7 @@ export default function DesignLifeBench({ onClose }) {
       )}
       {state.step === 'design' && <Design state={state} dispatch={dispatch} />}
       {state.step === 'result' && <Result state={state} dispatch={dispatch} />}
+      {state.step === 'protect' && <ProtectionPanel state={state} dispatch={dispatch} />}
     </div>
   );
 }
