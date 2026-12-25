@@ -81,6 +81,8 @@ test('stage 0 and the locked stages say what TEXT.md says', () => {
   assert.match(zero.garage, /^Bike tires need balance too\./);
   assert.match(arabia.concept, /^A difference in crowding drives diffusion\./);
   assert.match(arabia.garage, /^Wind is air moving too\./);
+  // Review 2026-12-25: a child needs "drives" explained.
+  assert.match(arabia.concept, /"Drives" means "makes it happen\."$/);
   assert.match(reef.notebook, /^Algae live inside coral/);
   assert.match(air.garage, /^A plane feels thin air too\./);
   for (const m of [zero]) {

@@ -269,6 +269,31 @@ for (const [name, viewport, touch] of VIEWPORTS) {
   });
 }
 
+for (const [name, viewport, touch] of VIEWPORTS) {
+  test.describe(`header ${name}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test(`each naming line is clear of the title and the bench (${name})`, async ({ page }) => {
+      await openLab(page);
+      for (const b of QUEST_BENCHES) {
+        await openBench(page, b.stage, b.quest);
+        const bad = await scene(page, (s) => {
+          s._bench = { ...s._bench, step: 'name', guess: 0 };
+          s._render();
+          const [title, line] = s._parts.filter((p) => p.type === 'Text').map((p) => p.getBounds());
+          const slider = s.layout.bench_slider_0;
+          return {
+            title: line.y < title.bottom - 4,
+            slider: line.bottom > slider.y - slider.h / 2 + 2 && line.right > slider.x - slider.w / 2,
+          };
+        });
+        expect(bad, `stage ${b.stage}`).toEqual({ title: false, slider: false });
+        await scene(page, (s) => s._closeBench());
+      }
+    });
+  });
+}
+
 test('turning a phone keeps the bench and the guess', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openLab(page);

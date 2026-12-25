@@ -171,7 +171,7 @@ export const LAB_MODULES = [
     // A switch that appears after the naming line; secondLook shows while on.
     toggle: { off: 'Open the helper doors', on: 'Close the helper doors' },
     secondLook: 'Helper doors let some pieces cross much faster. But when all the doors are busy, the speed stops going up.',
-    concept: 'A difference in crowding drives diffusion. Diffusion means spreading out.',
+    concept: 'A difference in crowding drives diffusion. Diffusion means spreading out. "Drives" means "makes it happen."',
     notebook: 'Things spread from crowded places to less crowded places. Cells have doors to help. To push the other way, a cell must spend energy.',
     garage: 'Wind is air moving too. Air pushes from high pressure toward low pressure. Sailors use that wind.',
   },
