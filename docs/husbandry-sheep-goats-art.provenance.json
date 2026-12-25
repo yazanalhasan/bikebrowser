@@ -1,0 +1,182 @@
+[
+  {
+    "key": "hus_sheep_idle",
+    "file": "public/game/husbandry/sheep-goats/hus_sheep_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 56,
+    "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
+    "size": [
+      54,
+      44
+    ],
+    "sha256": "03e511e1928084abc05ee6398c77d4d64a7608478e786432bac866de124ad8d1",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Sheep standing: thick cream wool, small ears, no horns, faces right.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 21,
+    "prompt": "one single domestic sheep, full body in exact side view facing right, standing still in exact side view, calm friendly face, thick fluffy cream-white wool on the body, a small plain pale tan face with two eyes and small ears, thin dark legs, no horns, head turned neither up nor away, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, goat, cow, dog, horns, ram, bighorn, ground shadow, grass patch, front view, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "7a9af4c13ca1e682efdc0c2cb2db0b9ae6a4b46a9a5f0d30a75f82d91ba84dee",
+    "raw_file": "sheep_idle_21_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 6.0,
+    "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_sheep_act",
+    "file": "public/game/husbandry/sheep-goats/hus_sheep_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 56,
+    "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
+    "size": [
+      54,
+      36
+    ],
+    "sha256": "a9cbbae0e46523fdbd88abc85e5e7c7d50adc7bcd5eb452c0dbcad2935c76e23",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Sheep action frame: woolly, head lowered.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 21,
+    "prompt": "one single domestic sheep, full body in exact side view facing right, in exact side view with its head lowered to the ground grazing, thick fluffy cream-white wool, small plain pale tan face, thin dark legs, no horns, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, goat, cow, dog, horns, ram, bighorn, ground shadow, grass patch, front view, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "59de55bbeac6bc58ff1290d468843596dd57b9beac478598a084df421d130a4f",
+    "raw_file": "sheep_act_21_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 8.0,
+    "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_goat_idle",
+    "file": "public/game/husbandry/sheep-goats/hus_goat_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 56,
+    "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
+    "size": [
+      53,
+      54
+    ],
+    "sha256": "f8a4f99af91f0fa17f47a82df7aefcd297f881f5deebd33a7052e1e72874fe20",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Goat standing: brown coat, small horns, beard, faces right.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 9,
+    "prompt": "one single domestic goat standing still in exact side view, calm friendly face, short smooth tan and white coat, small curved horns, little beard under the chin, upright tail, long narrow face, ears out to the sides, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, sheep, wool, cow, deer, dog, large horns, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "7d43a357a537f0e7e12a1e42df9f520dda90befe8578fe3153052e9bca641b91",
+    "raw_file": "goat_idle_9_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 12.2,
+    "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_goat_act",
+    "file": "public/game/husbandry/sheep-goats/hus_goat_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 56,
+    "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
+    "size": [
+      54,
+      47
+    ],
+    "sha256": "54dc2bbbdae35830441606dbb5771608d153d210d67a6fca2d41c9943bf7ce95",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Goat action frame: brown goat walking, small horns.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 9,
+    "prompt": "one single domestic goat in exact side view with its head lowered to the ground grazing, short smooth tan and white coat, small curved horns, little beard, upright tail, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, sheep, wool, cow, deer, dog, large horns, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "d5b3fc00b5b2dc69e036004ed3b3ea96ba224cc9f5adfae4651dea62c7585a40",
+    "raw_file": "goat_act_9_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 8.0,
+    "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  }
+]

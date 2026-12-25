@@ -1,0 +1,76 @@
+{
+  "title": "Husbandry art: sheep and goats",
+  "card": 340,
+  "const": "HUSBANDRY_SHEEP_GOATS",
+  "fn": "husbandrySheepGoatsArtKey",
+  "prefix": "husbandry",
+  "dir": "public/game/husbandry/sheep-goats",
+  "contract": "src/renderer/game/data/husbandrySheepGoatsArt.js",
+  "provenance": "docs/husbandry-sheep-goats-art.provenance.json",
+  "doc": "docs/husbandry-sheep-goats-art.md",
+  "gates": "docs/husbandry-sheep-goats-art.gates.json",
+  "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
+  "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+  "authored_source": "none",
+  "replaces": "procedural animal stand-in (Act 2 husbandry)",
+  "manifest_kind": {
+    "sprite": "world_prop"
+  },
+  "post_base": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+  "qa_note": "Husbandry sheep-goats 2026-12-25: picked by eye from contact sheets of 7-10 seeds per frame, viewed in a scratch in-scene composite at 3 viewports and 3x beside Act 1 animals; no people, no text, humane neutral poses; status reference pending owner curation",
+  "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)",
+  "reproduce": [
+    "python scripts/art/comfy_husbandry.py --stage <dir> --key <animal>_idle|<animal>_act --seed <seeds>   # server on GPU1 with --use-pytorch-cross-attention"
+  ],
+  "intro": "Husbandry art: sheep and goats (card #340). Every file is status **reference** (owner curation pending), **generated** with the Act 1 ComfyUI chain (sd_xl_base_1.0 + bbact1style_v2 0.6 + pixel-art-xl 1.0, prompts only, **GPU1 only**, GPU0 never used; no image of any kind reached the model; no paid call), picked by eye from contact sheets, cut to the Act 1 sprite style and given the documented species-accuracy post-process listed under each recipe. Idle plus one action frame per animal; no people drawn, no text; herders are role signs elsewhere. A GPU event watch (nvlddmkm / WHEA-17 in the System log) ran after every image: none. The idle and action frames of one animal come from separate generations, so coat details can differ slightly (placeholder-grade, owner curation pending).",
+  "items": [
+    {
+      "key": "hus_sheep_idle",
+      "file": "hus_sheep_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "sheep_idle_21",
+      "ops": [],
+      "description": "Sheep standing: thick cream wool, small ears, no horns, faces right.",
+      "post": ""
+    },
+    {
+      "key": "hus_sheep_act",
+      "file": "hus_sheep_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "sheep_act_21",
+      "ops": [],
+      "description": "Sheep action frame: woolly, head lowered.",
+      "post": ""
+    },
+    {
+      "key": "hus_goat_idle",
+      "file": "hus_goat_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "goat_idle_9",
+      "ops": [],
+      "description": "Goat standing: brown coat, small horns, beard, faces right.",
+      "post": ""
+    },
+    {
+      "key": "hus_goat_act",
+      "file": "hus_goat_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "goat_act_9",
+      "ops": [],
+      "description": "Goat action frame: brown goat walking, small horns.",
+      "post": ""
+    }
+  ]
+}

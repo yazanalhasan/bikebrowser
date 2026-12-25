@@ -43,17 +43,17 @@ ce.SPECS.update({
     'guineapig_idle': A('one single guinea pig sitting in side view, round chunky body with no tail, short rounded ears, small round face, short legs, brown white and orange patched short fur', 'rabbit, hamster, rat, mouse, tail, long ears, cage, ', 32),
     'guineapig_act': A('one single guinea pig in side view nibbling a green leaf held in its front paws, round chunky body with no tail, short rounded ears, brown white and orange patched short fur', 'rabbit, hamster, rat, mouse, tail, long ears, cage, ', 32),
     # ---- sheep and goats (#340)
-    'sheep_idle': A('one single domestic sheep ' + IDLE + 'thick fluffy cream-white wool on the body, dark face and dark legs, small ears, no horns', 'goat, cow, dog, horns, ram, bighorn, ', 56),
-    'sheep_act': A('one single domestic sheep ' + ACT['graze'] + 'thick fluffy cream-white wool, dark face and dark legs, no horns', 'goat, cow, dog, horns, ram, bighorn, ', 56),
+    'sheep_idle': A('one single domestic sheep, full body in exact side view facing right, ' + IDLE + 'thick fluffy cream-white wool on the body, a small plain pale tan face with two eyes and small ears, thin dark legs, no horns, head turned neither up nor away', 'goat, cow, dog, horns, ram, bighorn, ground shadow, grass patch, front view, ', 56),
+    'sheep_act': A('one single domestic sheep, full body in exact side view facing right, ' + ACT['graze'] + 'thick fluffy cream-white wool, small plain pale tan face, thin dark legs, no horns', 'goat, cow, dog, horns, ram, bighorn, ground shadow, grass patch, front view, ', 56),
     'goat_idle': A('one single domestic goat ' + IDLE + 'short smooth tan and white coat, small curved horns, little beard under the chin, upright tail, long narrow face, ears out to the sides', 'sheep, wool, cow, deer, dog, large horns, ', 56),
     'goat_act': A('one single domestic goat ' + ACT['graze'] + 'short smooth tan and white coat, small curved horns, little beard, upright tail', 'sheep, wool, cow, deer, dog, large horns, ', 56),
     # ---- bovids (#339)
     'cattle_idle': A('one single dairy cow ' + IDLE + 'black and white patches, pink nose, small horns, hanging tail with a tuft, no hump on the back', 'bull, hump, buffalo, horse, ring, ', 72),
     'cattle_act': A('one single dairy cow ' + ACT['graze'] + 'black and white patches, pink nose, small horns, no hump on the back', 'bull, hump, buffalo, horse, ring, ', 72),
-    'zebu_idle': A('one single zebu cattle ' + IDLE + 'a clear fatty hump over the shoulders, loose hanging skin under the neck, long drooping ears, short light grey-white coat, short horns', 'buffalo, bison, horse, ring, spotted, ', 72),
-    'zebu_act': A('one single zebu cattle ' + ACT['graze'] + 'a clear fatty hump over the shoulders, loose skin under the neck, long drooping ears, light grey-white coat', 'buffalo, bison, horse, ring, spotted, ', 72),
-    'buffalo_idle': A('one single water buffalo ' + IDLE + 'dark grey-black bulky body, sparse hair, long swept-back crescent horns, a simple plain rope halter on the head with a loose rope hanging down', 'bison, cow with spots, hump, nose ring, ring, chain, ', 72),
-    'buffalo_act': A('one single water buffalo ' + ACT['walk'] + 'dark grey-black bulky body, long swept-back crescent horns, a simple plain rope halter on the head with a loose rope hanging down', 'bison, cow with spots, hump, nose ring, ring, chain, ', 72),
+    'zebu_idle': A('one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders ' + IDLE + 'long drooping ears, loose skin under the neck, reddish-brown coat with a paler face, whole body visible', 'buffalo, bison, horse, ring, spotted, grey coat, thin, skeleton, fragment, head only, front view, tree, ', 72),
+    'zebu_act': A('one single Brahman zebu cow, a sturdy cow with four strong legs and a big rounded hump over the shoulders ' + ACT['walk'] + 'long drooping ears, reddish-brown coat with a paler face, whole body visible', 'buffalo, bison, horse, ring, spotted, grey coat, thin, skeleton, fragment, head only, front view, tree, ', 72),
+    'buffalo_idle': A('one single water buffalo ' + IDLE + 'dark grey-black bulky body, sparse hair, long swept-back crescent horns, a clearly visible simple red rope halter around the muzzle and head with a loose rope hanging down', 'bison, cow with spots, hump, nose ring, ring, chain, ', 72),
+    'buffalo_act': A('one single water buffalo ' + ACT['walk'] + 'dark grey-black bulky body, long swept-back crescent horns, a clearly visible simple red rope halter around the muzzle and head with a loose rope hanging down', 'bison, cow with spots, hump, nose ring, ring, chain, ', 72),
 })
 
 
@@ -76,7 +76,7 @@ def main():
             ce.generate(args.key, seed, args.stage, cards)
             try:
                 ce.cut(args.key, seed, args.stage)
-            except SystemExit as e:
+            except (SystemExit, OSError) as e:
                 print('skip', seed, e)
         bad = ca.gpu_events(since)
         if bad:
