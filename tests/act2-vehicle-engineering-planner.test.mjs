@@ -225,7 +225,7 @@ if (specsMod && certMod && plannerMod) {
     assert.equal(evaluateMaterialForModule('potassium_ash', scPower).passed, false);
 
     const scThermal = scSpec.modules.find((m) => m.id === 'spacecraft_thermal');
-    assert.equal(evaluateMaterialForModule('bio_carbon', scThermal).passed, true);
+    assert.equal(evaluateMaterialForModule('steel', scThermal).passed, true);
     assert.equal(evaluateMaterialForModule('potassium_ash', scThermal).passed, false);
 
     // Same-category min-only failure (copper is metal, fails bike_drivetrain min strength)
@@ -603,5 +603,24 @@ if (specsMod && certMod && plannerMod) {
       ['boat_hull_contam']
     );
     assert.deepEqual(listQualifyingMaterials(hull), ['aluminum', 'abs_plastic']);
+  });
+
+  // No material in materials.js represents an ablator or insulating tile, so
+  // this module is a simplified hot structure and must not claim more.
+  test('27. The spacecraft thermal module is an honest hot structure, not a re-entry shield', () => {
+    const mod = getVehicleTierSpec('era_7_space').modules.find((m) => m.id === 'spacecraft_thermal');
+    const claims = [mod.label, ...mod.tests.map((t) => t.label)].join(' | ');
+    assert.match(mod.label, /simplified hot structure.*not a heat shield/i);
+    assert.equal(/re-?entry|ablat|oxidation/i.test(claims), false, claims);
+    assert.deepEqual(
+      mod.tests.map((t) => [t.propertyPath, t.min ?? null, t.max ?? null]),
+      [
+        ['thermal.meltingPoint', 0.85, null],
+        ['thermal.conductivity', null, 0.55],
+        ['structural.strength', 0.8, null],
+      ]
+    );
+    assert.equal(evaluateMaterialForModule('bio_carbon', mod).passed, false, 'charcoal burns in hot air');
+    assert.deepEqual(listQualifyingMaterials(mod), ['steel']);
   });
 }

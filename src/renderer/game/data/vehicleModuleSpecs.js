@@ -442,14 +442,16 @@ export const VEHICLE_MODULE_SPECS = Object.freeze({
       Object.freeze({
         id: 'spacecraft_thermal',
         eraId: 'era_7_space',
-        label: 'Re-Entry Thermal Protection Shield',
+        // Not a heat shield: a real one relies on ablation or insulating tiles,
+        // and materials.js has neither. This screens only the structure behind
+        // one and certifies nothing about surviving re-entry.
+        label: 'Simplified Hot Structure (not a heat shield)',
         role: 'thermal',
-        allowedCategories: Object.freeze(['carbon', 'metal']),
+        allowedCategories: Object.freeze(['metal']),
         tests: Object.freeze([
-          Object.freeze({ id: 'sc_thermal_melt', label: 'Extreme Re-Entry Melting Point', propertyPath: 'thermal.meltingPoint', min: 0.85 }),
-          Object.freeze({ id: 'sc_thermal_tcond', label: 'Low Heat Transfer to Cabin', propertyPath: 'thermal.conductivity', max: 0.55 }),
-          Object.freeze({ id: 'sc_thermal_contam', label: 'Atmospheric Ablation Resistance', propertyPath: 'chemical.contaminationResistance', min: 0.5 }),
-          Object.freeze({ id: 'sc_thermal_reactivity', label: 'High-Temp Oxidation Control', propertyPath: 'chemical.reactivity', max: 0.55 }),
+          Object.freeze({ id: 'sc_thermal_melt', label: 'High Melting Point', propertyPath: 'thermal.meltingPoint', min: 0.85 }),
+          Object.freeze({ id: 'sc_thermal_tcond', label: 'Limited Heat Conduction', propertyPath: 'thermal.conductivity', max: 0.55 }),
+          Object.freeze({ id: 'sc_thermal_strength', label: 'Hot Structure Strength', propertyPath: 'structural.strength', min: 0.8 }),
         ]),
       }),
       Object.freeze({
