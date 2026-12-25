@@ -269,6 +269,7 @@ export const DREAM_TEXT = Object.freeze({
     ],
   },
   tools: [['saw', 'Saw'], ['drill', 'Drill'], ['bolts', 'Bolts'], ['welder', 'Welder'], ['giant_oven', 'Giant oven']],
+  captions: { frameDrawName: "Zuzu's drawing", frameSteelName: 'Steel tube frame' },
   have: 'on the wall',
   missing: 'not here',
 });

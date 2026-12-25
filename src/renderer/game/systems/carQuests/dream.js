@@ -12,6 +12,8 @@ export default {
   intro: (state) => (getCarState(state).frame ? [] : [...T.intro]),
   view({ state }) {
     const base = {
+      art: { kind: 'frame', built: Boolean(getCarState(state).frame) },
+      captions: T.captions,
       checklist: T.tools.map(([id, label]) => ({ label, on: GARAGE_TOOLS.includes(id), yes: T.have, no: T.missing })),
     };
     if (getCarState(state).frame) return { ...base, speaker: 'Zuzu', text: T.feedback.buildable[2].text, done: true };

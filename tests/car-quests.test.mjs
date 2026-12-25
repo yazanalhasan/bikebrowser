@@ -201,6 +201,14 @@ test('"failure point" and "starting point" are explained under the line that say
   assert.equal(game.drain().explain, '', 'no explanation once the line is gone');
 });
 
+test('the dream frame: the drawing and the steel frame are both pictured and named', () => {
+  const game = play(scene('dream'));
+  assert.deepEqual(game.view().art, { kind: 'frame', built: false });
+  assert.deepEqual(game.view().captions, { frameDrawName: "Zuzu's drawing", frameSteelName: 'Steel tube frame' });
+  game.choose('buildable').drain();
+  assert.equal(game.view().art.built, true);
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

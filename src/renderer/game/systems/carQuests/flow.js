@@ -31,6 +31,7 @@ export function view(session) {
     title: def.title,
     readout: null,
     art: null,
+    captions: {},
     camel: null,
     checklist: null,
     ...v,

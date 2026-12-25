@@ -37,6 +37,8 @@ const C = Object.freeze({
 const TONE = Object.freeze({ good: C.good, bad: C.hot, cold: C.cold, warn: C.amber, plain: C.amber });
 const SLIDER_SLOTS = Object.freeze(['slider', 'slider2']);
 const CHOICE_SLOTS = Object.freeze(['choiceA', 'choiceB', 'choiceC']);
+/** Small names under parts of a picture; a quest's view says which show. */
+const CAPTION_SLOTS = Object.freeze(['frameDrawName', 'frameSteelName']);
 
 export default class CarQuestScene extends Phaser.Scene {
   constructor(questId) {
@@ -200,6 +202,7 @@ export default class CarQuestScene extends Phaser.Scene {
       text: this._label(`tool${i}`, { fontSize: '14px', fontStyle: 'bold', align: 'center', fixedWidth: L[`tool${i}`].w }),
     }));
 
+    this._captions = CAPTION_SLOTS.map((name) => this._label(name, { fontSize: '13px', align: 'center', fixedWidth: L[name].w }));
     this._art = this.add.graphics().setDepth(1);
     this._bars = this.add.graphics().setDepth(1);
     this._ring = this.add.graphics().setDepth(3);
@@ -285,6 +288,7 @@ export default class CarQuestScene extends Phaser.Scene {
     });
 
     this._drawBars(v);
+    this._captions.forEach((label) => this._say(label, v.captions[label.getData('name')] || ''));
     this._art.clear();
     drawArt(this._art, this.layout, v.art);
     if (v.camel) drawCamel(this._art, this.layout.camel);

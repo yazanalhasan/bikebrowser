@@ -5,6 +5,7 @@
 
 const C = {
   sand: 0xc9a46a, car: 0xb5523b, glass: 0x9ec7d8, tyre: 0x1c1712, white: 0xffffff, burst: 0xf2a93b, water: 0x3f8fd0,
+  paper: 0xf1e3c4, pencil: 0x5b4a3a, steel: 0xaab4bc, built: 0x7bbf5a,
 };
 
 const at = (box) => ({ x: (f) => box.x + box.w * f, y: (f) => box.y + box.h * f });
@@ -99,6 +100,28 @@ const PICTURES = {
       g.fillStyle(C.water, 1).fillRect(L.art.x + i * w + 2, p.y(0.35), w - 4, L.art.h * 0.45);
       g.fillStyle(C.white, 1).fillRect(L.art.x + i * w + w * 0.35, p.y(0.28), w * 0.3, L.art.h * 0.07);
     }
+  },
+  frame(g, L, art) {
+    // the drawing: thin pencil lines on paper
+    const d = at(L.frameDraw);
+    g.fillStyle(C.paper, 1).fillRect(L.frameDraw.x, L.frameDraw.y, L.frameDraw.w, L.frameDraw.h);
+    g.lineStyle(2, C.pencil, 1);
+    g.strokePoints([[0.08, 0.72], [0.2, 0.42], [0.4, 0.14], [0.68, 0.22], [0.92, 0.72], [0.08, 0.72]]
+      .map(([x, y]) => ({ x: d.x(x), y: d.y(y) })));
+    [[0.2, 0.42, 0.45, 0.72], [0.45, 0.72, 0.4, 0.14], [0.45, 0.72, 0.68, 0.22]]
+      .forEach(([a, b, c, e]) => g.lineBetween(d.x(a), d.y(b), d.x(c), d.y(e)));
+    [0.24, 0.76].forEach((f) => g.strokeCircle(d.x(f), d.y(0.8), L.frameDraw.h * 0.14));
+    // the real one: thick straight tubes, bolted at the corners
+    const s = at(L.frameSteel);
+    const corners = [[0.08, 0.7], [0.08, 0.45], [0.3, 0.45], [0.36, 0.12], [0.7, 0.12], [0.76, 0.45], [0.92, 0.45], [0.92, 0.7]]
+      .map(([x, y]) => ({ x: s.x(x), y: s.y(y) }));
+    g.lineStyle(6, C.steel, 1).strokePoints([...corners, corners[0]]);
+    g.lineBetween(s.x(0.3), s.y(0.45), s.x(0.76), s.y(0.45));
+    g.lineBetween(s.x(0.52), s.y(0.12), s.x(0.52), s.y(0.7));
+    g.fillStyle(C.burst, 1);
+    corners.forEach((c) => g.fillCircle(c.x, c.y, 3));
+    [0.24, 0.76].forEach((f) => g.fillStyle(C.tyre, 1).fillCircle(s.x(f), s.y(0.8), L.frameSteel.h * 0.16));
+    if (art.built) g.lineStyle(3, C.built, 1).strokeRect(L.frameSteel.x, L.frameSteel.y, L.frameSteel.w, L.frameSteel.h);
   },
   aero(g, L, art) {
     // the front (right) and back slope more as the shape gets sleeker
