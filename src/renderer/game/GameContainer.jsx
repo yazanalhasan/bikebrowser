@@ -3139,20 +3139,20 @@ function GameSettingsPanel({ state, speechOn, onChangeSetting, onClose }) {
 
       {/* Speech toggle */}
       <button
-        onClick={() => onChangeSetting('speechEnabled', !gs.speechEnabled)}
+        onClick={() => onChangeSetting('speechEnabled', !speechOn)}
         className={`w-full py-1.5 rounded-lg text-sm font-semibold mb-2 active:scale-[0.98]
-          ${gs.speechEnabled !== false
+          ${speechOn
             ? 'bg-green-100 text-green-700 border border-green-200'
             : 'bg-red-100 text-red-600 border border-red-200'}`}
       >
-        {gs.speechEnabled !== false ? 'NPC Voice ON' : 'NPC Voice OFF'}
+        {speechOn ? 'NPC Voice ON' : 'NPC Voice OFF'}
       </button>
 
       {/* Auto-speak toggle */}
       <div className="flex items-center justify-between py-1.5">
         <span className="text-xs text-gray-600">Auto-read dialogue</span>
         <button
-          onClick={() => onChangeSetting('autoSpeak', !gs.autoSpeak)}
+          onClick={() => onChangeSetting('autoSpeak', gs.autoSpeak === false)}
           className={`text-xs px-2 py-1 rounded-lg ${
             gs.autoSpeak !== false
               ? 'bg-blue-100 text-blue-700'

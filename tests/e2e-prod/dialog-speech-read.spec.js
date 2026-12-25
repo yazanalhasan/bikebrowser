@@ -102,9 +102,7 @@ test('the read-aloud button reads the line on screen', async ({ page }) => {
   await page.getByTitle('Pause').press('Enter');
   await page.getByRole('button', { name: /NPC & Dialogue/ }).press('Enter');
   const toggle = page.getByText('Auto-read dialogue').locator('..').getByRole('button');
-  // A save without the setting needs one press to write it before it flips.
   await toggle.press('Enter');
-  if ((await toggle.innerText()).trim() !== 'OFF') await toggle.press('Enter');
   await expect(toggle).toHaveText('OFF');
   await page.getByRole('button', { name: '✕' }).press('Enter');
   await clearSaid(page);
@@ -166,3 +164,45 @@ for (const [stepId, stepIndex, result] of [
     await expect.poll(async () => (await said(page)).length).toBe(2);
   });
 }
+
+// Card #639: each voice toggle changes on the first press.
+async function openVoiceSettings(page) {
+  await page.getByTitle('Pause').press('Enter');
+  await page.getByRole('button', { name: /NPC & Dialogue/ }).press('Enter');
+}
+const autoRead = (page) => page.getByText('Auto-read dialogue').locator('..').getByRole('button');
+
+/** A save written before the voice settings existed. */
+const dropVoiceSettings = (page) => page.evaluate(() => {
+  const { registry } = window.__phaserGame;
+  const { speechEnabled, autoSpeak, ...rest } = registry.get('gameState').gameSettings || {};
+  registry.set('gameState', { ...registry.get('gameState'), gameSettings: rest });
+});
+
+test('the voice settings turn off on the first press', async ({ page }) => {
+  await stubSpeech(page);
+  await bootToScene(page, 'StreetBlockScene');
+  await dropVoiceSettings(page);
+  await openVoiceSettings(page);
+
+  await page.getByRole('button', { name: 'NPC Voice ON' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'NPC Voice OFF' })).toBeVisible();
+  await expect(autoRead(page)).toHaveText('ON');
+  await autoRead(page).press('Enter');
+  await expect(autoRead(page)).toHaveText('OFF');
+});
+
+test('the settings panel follows the dialog voice button', async ({ page }) => {
+  await stubSpeech(page);
+  await bootToScene(page, 'StreetBlockScene');
+  await page.evaluate(() => window.__phaserGame.registry.set(
+    'dialogEvent', { speaker: 'Mr. Chen', text: 'Hello there.', choices: null, step: null },
+  ));
+  await tapElement(page, dialog(page).getByTitle('Voice on'));
+  await openVoiceSettings(page);
+
+  // One press turns the voice back on.
+  await page.getByRole('button', { name: 'NPC Voice OFF' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'NPC Voice ON' })).toBeVisible();
+  await expect(dialog(page).getByTitle('Voice on')).toBeVisible();
+});
