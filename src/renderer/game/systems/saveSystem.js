@@ -21,6 +21,7 @@ import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
 import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
 import { emptyCarBuild } from './carModel.js';
+import { emptyPlaneState, migratePlaneFields } from './planeProgress.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
 const CURRENT_VERSION = 9;
@@ -129,6 +130,8 @@ function defaultSave() {
     },
     carBuild: emptyCarBuild(), // car quests, body shape, frame (v9)
     spaceship_power: null,     // the voltage lesson result, for the spaceship (v9)
+    plane: emptyPlaneState(),  // airplane quests (systems/planeProgress.js)
+    spaceship_thrust: null,    // airplane lesson results, for the spaceship
     solvedObstacles: [],   // obstacle/puzzle IDs that have been solved
     milestones: {
       completed: [],       // milestone IDs
@@ -371,6 +374,9 @@ export function loadGame() {
         player: { ...migrated.player, scene: SCENE_MIGRATION[savedScene] },
       };
     }
+
+    // Airplane fields: added at any version, so no version bump is needed.
+    migrated = migratePlaneFields(migrated);
 
     // Fill any fields that may be missing from older saves.
     const merged = {

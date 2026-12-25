@@ -28,6 +28,10 @@ const MultiplicationTrainerApp = lazy(() => import('./multiplication/Multiplicat
 const CarCoolingPreviewPage = import.meta.env.DEV || import.meta.env.VITE_CAR_PREVIEW === 'true'
   ? lazy(() => import('./pages/CarCoolingPreviewPage'))
   : null;
+// Airplane quest preview: dev builds only, or a build that asks for it.
+const PlanePreviewPage = import.meta.env.DEV || import.meta.env.VITE_PLANE_PREVIEW === 'true'
+  ? lazy(() => import('./pages/PlanePreviewPage'))
+  : null;
 
 const VERSION_STORAGE_KEY = 'bikebrowser_cached_version';
 
@@ -85,6 +89,7 @@ function AppContent() {
           <Route path="/safe-search" element={<SafeSearchPage />} />
           <Route path="/play" element={<GamePage />} />
           {CarCoolingPreviewPage && <Route path="/preview-car" element={<CarCoolingPreviewPage />} />}
+          {PlanePreviewPage && <Route path="/preview-plane" element={<PlanePreviewPage />} />}
           <Route path="/spelling-trainer" element={<SpellingTrainerApp />} />
           <Route path="/learn/letter-detective" element={<LetterDetectivePage />} />
           <Route path="/game/letter-detective" element={<Navigate to="/learn/letter-detective" replace />} />
