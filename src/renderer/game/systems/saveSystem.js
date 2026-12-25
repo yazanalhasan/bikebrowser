@@ -20,6 +20,7 @@
 import { getDiscoveryState, loadDiscoveryState } from './discoverySystem.js';
 import { setQuizSalt } from './quiz/quizOrder.js';
 import { migrateActiveQuest, QUEST_DATA_VERSION } from './questSteps.js';
+import { emptyShipSaveFields, migrateShipFields } from './shipProgress.js';
 
 const SAVE_KEY = 'bikebrowser_game_save';
 const CURRENT_VERSION = 8;
@@ -126,6 +127,7 @@ function defaultSave() {
       lastVisited: null,
       visitCount: {},
     },
+    ...emptyShipSaveFields(), // spaceship (systems/shipProgress.js)
     solvedObstacles: [],   // obstacle/puzzle IDs that have been solved
     milestones: {
       completed: [],       // milestone IDs
@@ -354,6 +356,9 @@ export function loadGame() {
         player: { ...migrated.player, scene: SCENE_MIGRATION[savedScene] },
       };
     }
+
+    // Spaceship fields: added at any version, so no version bump is needed.
+    migrated = migrateShipFields(migrated);
 
     // Fill any fields that may be missing from older saves.
     const merged = {
