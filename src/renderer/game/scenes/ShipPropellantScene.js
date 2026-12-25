@@ -51,7 +51,7 @@ const C = Object.freeze({
   chipEdge: 0x7a5636,
   amber: 0xf2a93b,
   cream: '#f1e3c4',
-  dimText: '#c4ad86',
+  dimText: '#e2d0aa',
   darkText: '#2b1a0a',
   good: 0x7bbf5a,
   goodText: '#9be07a',
@@ -308,7 +308,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
       return;
     }
     if (!entries.length) return;
-    this._text(c.x, c.y, heading, { fontSize: '12px', color: C.dimText });
+    this._text(c.x, c.y, heading, { fontSize: '13px', color: C.dimText });
     const n = entries.length;
     const bw = c.stacked ? c.w : (c.w - c.gap * (n - 1)) / n;
     entries.forEach((e, i) => {
@@ -334,7 +334,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
       const m = L[key];
       this._text(m.x, m.y, label, { fontSize: '14px', fontStyle: 'bold' });
       this._text(m.x + m.w, m.y, shown ? String(shown[field]) : T.notLaunched, {
-        fontSize: shown ? '14px' : '12px', color: shown ? C.cream : C.dimText,
+        fontSize: shown ? '14px' : '13px', color: shown ? C.cream : C.dimText,
       }).setOrigin(1, 0);
       const barY = m.y + m.h - m.barH;
       this._box(m.x, barY, m.w, m.barH, C.panel, C.insetEdge);
@@ -347,11 +347,11 @@ export default class ShipPropellantScene extends Phaser.Scene {
       g.fillRect(m.x + 2 + (m.w - 4) * (needed / METER_FULL), barY - 2, 2, m.barH + 4);
       this._add(g);
     });
-    this._text(L.line_hint.x, L.line_hint.y, T.lineHint, { fontSize: '12px', color: C.dimText });
+    this._text(L.line_hint.x, L.line_hint.y, T.lineHint, { fontSize: '13px', color: C.dimText });
     const lines = QUEST_RULES[QUEST].mustSee.map(
       (status) => `${T.checklist[status]}: ${progress.seen.includes(status) ? T.tried : T.notTried}`,
     );
-    this._text(L.tried.x, L.tried.y, lines.join('\n'), { fontSize: '12px', color: C.dimText });
+    this._text(L.tried.x, L.tried.y, lines.join('\n'), { fontSize: '13px', color: C.dimText });
   }
 
   _track() {
@@ -374,8 +374,8 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._add(g);
     const zone = this._add(this.add.zone(t.x + t.w / 2, t.y, t.w + s.knobR * 2, s.buttonH).setInteractive({ useHandCursor: true }));
     zone.on('pointerdown', (pointer) => { this._dragging = true; this._slideTo(pointer.worldX); });
-    this._text(t.x, s.y + s.h - 16, T.little, { fontSize: '12px', color: C.dimText });
-    this._text(t.x + t.w, s.y + s.h - 16, T.lot, { fontSize: '12px', color: C.dimText }).setOrigin(1, 0);
+    this._text(t.x, s.y + s.h - 16, T.little, { fontSize: '13px', color: C.dimText });
+    this._text(t.x + t.w, s.y + s.h - 16, T.lot, { fontSize: '13px', color: C.dimText }).setOrigin(1, 0);
   }
 
   /**

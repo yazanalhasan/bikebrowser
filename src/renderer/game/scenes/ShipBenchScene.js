@@ -39,7 +39,7 @@ export const BENCH_COLORS = Object.freeze({
   chipEdge: 0x7a5636,
   amber: 0xf2a93b,
   cream: '#f1e3c4',
-  dimText: '#c4ad86',
+  dimText: '#e2d0aa',
   darkText: '#2b1a0a',
   good: 0x7bbf5a,
   goodText: '#9be07a',
@@ -320,7 +320,7 @@ export default class ShipBenchScene extends Phaser.Scene {
       }).setOrigin(0.5);
       return;
     }
-    this._text(c.x, c.y, heading, { fontSize: '12px', color: C.dimText });
+    this._text(c.x, c.y, heading, { fontSize: '13px', color: C.dimText });
     const n = entries.length;
     const bw = c.stacked ? c.w : (c.w - c.gap * (n - 1)) / n;
     entries.forEach((e, i) => {
@@ -345,7 +345,7 @@ export default class ShipBenchScene extends Phaser.Scene {
       const value = shown ? String(meter.show ? meter.show(shown) : shown[meter.field]) : text.notTested;
       this._text(m.x, m.y, meter.label, { fontSize: '14px', fontStyle: 'bold' });
       this._text(m.x + m.w, m.y, value, {
-        fontSize: shown ? '14px' : '12px', color: shown ? C.cream : C.dimText,
+        fontSize: shown ? '14px' : '13px', color: shown ? C.cream : C.dimText,
       }).setOrigin(1, 0);
       if (!meter.full) continue;
       const barY = m.y + m.h - m.barH;
@@ -361,11 +361,11 @@ export default class ShipBenchScene extends Phaser.Scene {
       }
       this._add(g);
     }
-    if (text.lineHint) this._text(L.line_hint.x, L.line_hint.y, text.lineHint, { fontSize: '12px', color: C.dimText });
+    if (text.lineHint) this._text(L.line_hint.x, L.line_hint.y, text.lineHint, { fontSize: '13px', color: C.dimText });
     const lines = QUEST_RULES[quest].mustSee.map(
       (status) => `${text.checklist[status]}: ${progress.seen.includes(status) ? text.tried : text.notTried}`,
     );
-    this._text(L.tried.x, L.tried.y, lines.join('\n'), { fontSize: '12px', color: C.dimText });
+    this._text(L.tried.x, L.tried.y, lines.join('\n'), { fontSize: '13px', color: C.dimText });
   }
 
   _track() {
@@ -390,8 +390,8 @@ export default class ShipBenchScene extends Phaser.Scene {
     this._add(g);
     const zone = this._add(this.add.zone(t.x + t.w / 2, t.y, t.w + s.knobR * 2, s.buttonH).setInteractive({ useHandCursor: true }));
     zone.on('pointerdown', (pointer) => { this._dragging = true; this._slideTo(pointer.worldX); });
-    this._text(t.x, s.y + s.h - 16, text.little, { fontSize: '12px', color: C.dimText });
-    this._text(t.x + t.w, s.y + s.h - 16, text.lot, { fontSize: '12px', color: C.dimText }).setOrigin(1, 0);
+    this._text(t.x, s.y + s.h - 16, text.little, { fontSize: '13px', color: C.dimText });
+    this._text(t.x + t.w, s.y + s.h - 16, text.lot, { fontSize: '13px', color: C.dimText }).setOrigin(1, 0);
   }
 
   _drawFocus() {

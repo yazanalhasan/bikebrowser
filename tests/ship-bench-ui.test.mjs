@@ -50,3 +50,11 @@ test('sideways phone: the ring stays clear of the heading, buttons stay 44px', (
     assert.ok(L.choices.y + L.choices.headH + L.choices.btnH <= L.message.y, slug);
   }
 });
+
+test('helper text is 13px or more, in a bright enough colour', () => {
+  const launch = read('src/renderer/game/scenes/ShipLaunchWindowScene.js');
+  for (const [name, source] of [...SCENES, ['ShipLaunchWindowScene', launch]]) {
+    assert.doesNotMatch(source, /'(?:[0-9]|1[0-2])px'/, name);
+  }
+  for (const [name, source] of SCENES) assert.match(source, /dimText: '#e2d0aa'/, name);
+});

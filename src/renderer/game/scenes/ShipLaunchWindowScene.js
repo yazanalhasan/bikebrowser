@@ -49,8 +49,8 @@ export default class ShipLaunchWindowScene extends ShipBenchScene {
 
   drawPicture(r) {
     this._sky = { r, g: this._add(this.add.graphics()) };
-    this._sky.earthLabel = this._text(0, 0, T.earth, { fontSize: '12px', color: C.cream });
-    this._sky.marsLabel = this._text(0, 0, T.mars, { fontSize: '12px', color: C.cream });
+    this._sky.earthLabel = this._text(0, 0, T.earth, { fontSize: '13px', color: C.cream });
+    this._sky.marsLabel = this._text(0, 0, T.mars, { fontSize: '13px', color: C.cream });
     // A key in the corner names the white dot and the dotted line.
     this._sky.key = [T.shipKey, T.pathKey].map(
       (words, i) => this._text(r.x + 24, r.y + 8 + i * 18, words, { fontSize: '13px' }),
