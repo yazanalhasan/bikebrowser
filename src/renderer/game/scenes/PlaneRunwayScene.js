@@ -61,6 +61,9 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || null;
     this._controls = [];
     this._focusIndex = 0;
+    this._ringOn = false;    // the focus ring waits for a key press
+    this._answers = null;    // which set of answers is on screen
+    this._ring = null;       // the control the ring is drawn on
     this._dirty = true;
     this._roll = null;       // { t, result, next } while the plane is rolling
     this._result = null;     // last finished run
@@ -209,6 +212,8 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     zone.on('pointerdown', () => {
       if (disabled) return;
       this._focusIndex = this._controls.indexOf(control);
+      this._ringOn = false;
+      this._dirty = true;
       onClick();
     });
     this._controls.push(control);
@@ -237,6 +242,11 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     this._text(L.story.x, L.story.y, TEXT.story[phase], { wordWrap: { width: L.story.w } });
     this._drawField();
 
+    // New answers start with no ring, so none of them looks chosen.
+    const answers = phase === 'predict' ? 'predict' : null;
+    if (answers && answers !== this._answers) this._ringOn = false;
+    this._answers = answers;
+
     if (phase === 'predict') this._drawPredict();
     else if (this._naming) this._drawName();
     else this._drawTest(phase);
@@ -250,7 +260,9 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
   _drawFocus() {
     const c = this._controls[this._focusIndex];
-    if (!c || c.disabled) return;
+    this._ring = null;
+    if (!this._ringOn || !c || c.disabled) return;
+    this._ring = c.id;
     const g = this.add.graphics();
     g.lineStyle(3, C.focus, 1).strokeRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
     this._add(g);
@@ -433,6 +445,15 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
   _onKey(ev) {
     if (ev.key === 'Escape') { this._close(); return; }
+    const used = ['Enter', ' ', 'Tab', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
+    if (!used.includes(ev.key)) return;
+    // The first key only shows the ring: nobody presses what they cannot see.
+    if (!this._ringOn) {
+      this._ringOn = true;
+      this._dirty = true;
+      ev.preventDefault?.();
+      return;
+    }
     if (ev.key === 'Enter' || ev.key === ' ') {
       const c = this._controls[this._focusIndex];
       if (c && !c.disabled) c.onClick();

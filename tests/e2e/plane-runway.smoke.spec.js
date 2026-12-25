@@ -90,6 +90,7 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
 test('the keyboard alone can predict and take off', async ({ page }) => {
   await page.goto('/preview-plane');
   await page.waitForFunction(() => window.__planeGame?.scene.getScene('PlaneRunwayScene')?._controls?.length);
+  await page.keyboard.press('Enter'); // shows the ring, chooses nothing
   await page.keyboard.press('Enter');
   await expect.poll(async () => (await state(page)).plane?.runway?.prediction).toBe('longer');
 
