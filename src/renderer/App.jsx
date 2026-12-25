@@ -32,6 +32,7 @@ const CarPreviewPage = import.meta.env.DEV || import.meta.env.VITE_CAR_PREVIEW =
 const PlanePreviewPage = import.meta.env.DEV || import.meta.env.VITE_PLANE_PREVIEW === 'true'
   ? lazy(() => import('./pages/PlanePreviewPage'))
   : null;
+const CapstonePreviewPage = lazy(() => import('./pages/CapstonePreviewPage'));
 
 const VERSION_STORAGE_KEY = 'bikebrowser_cached_version';
 
@@ -94,6 +95,7 @@ function AppContent() {
           <Route path="/learn/letter-detective" element={<LetterDetectivePage />} />
           <Route path="/game/letter-detective" element={<Navigate to="/learn/letter-detective" replace />} />
           <Route path="/multiplication-trainer" element={<MultiplicationTrainerApp />} />
+          <Route path="/preview/capstone" element={<CapstonePreviewPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
