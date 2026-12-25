@@ -24,7 +24,8 @@ function AppLayout({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const isGameRoute = location.pathname.startsWith('/play');
+  // The airplane preview is a game too: a child must not leave it by a stray tap.
+  const isGameRoute = location.pathname.startsWith('/play') || location.pathname.startsWith('/preview-plane');
   const [cartOpen, setCartOpen] = useState(false);
   const globalCart = useGlobalCart();
 

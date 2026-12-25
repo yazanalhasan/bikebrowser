@@ -47,7 +47,7 @@ export default function PlanePreviewPage() {
       ref={holder}
       data-testid="plane-preview"
       className="w-full overflow-hidden"
-      style={{ height: 'calc(100dvh - 90px)', touchAction: 'none' }}
+      style={{ height: '100dvh', touchAction: 'none' }}
     />
   );
 }

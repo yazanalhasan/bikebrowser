@@ -74,6 +74,15 @@ for (const [size, [width, height]] of Object.entries(SIZES)) {
       expect(await screen()).toEqual({ praised: false, stalled: true });
     });
 
+    test('the game has the whole screen, with no website bar to leave by', async ({ page }) => {
+      await open(page, 'controls');
+      await ready(page, 'controls');
+      await expect(page.getByTestId('app-header')).toHaveCount(0);
+      await expect(page.getByTestId('app-footer')).toHaveCount(0);
+      const box = await page.locator('canvas').boundingBox();
+      expect([Math.round(box.y), Math.round(box.height)]).toEqual([0, height]);
+    });
+
     test('reading the intro by keyboard does not leave an answer ringed', async ({ page }) => {
       await open(page, 'stall');
       await ready(page, 'stall');
