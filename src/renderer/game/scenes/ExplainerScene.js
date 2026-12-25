@@ -9,6 +9,7 @@ import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../u
 import {
   enforceReadableText, expandSmallTapTargets,
 } from '../systems/phoneReadable.js';
+import { inRing } from '../utils/ringHit.js';
 
 export default class ExplainerScene extends Phaser.Scene {
   constructor() {
@@ -179,9 +180,6 @@ export default class ExplainerScene extends Phaser.Scene {
     this.wheelGfx.strokeCircle(w.x, w.y, w.outerR);
     this.wheelGfx.lineStyle(20, 0x1f2937, 1);
     this.wheelGfx.strokeCircle(w.x, w.y, w.outerR - 4);
-    this.wheelGfx.lineStyle(2, 0x475569, 0.75);
-    this.wheelGfx.strokeCircle(w.x, w.y, w.outerR - 20);
-
     const treadGfx = this.add.graphics().setDepth(103);
     treadGfx.fillStyle(0x111827, 0.95);
     for (let deg = 0; deg < 360; deg += 10) {
@@ -202,10 +200,12 @@ export default class ExplainerScene extends Phaser.Scene {
     this.wheelGfx.lineStyle(3, 0xffffff, 0.9);
     this.wheelGfx.strokeCircle(w.x, w.y, rim.r + 7);
 
-    this.wheelGfx.lineStyle(tube.lineWidth, 0x38bdf8, 0.35);
+    // The tube fills the space between the rim and the outer tire.
+    this.wheelGfx.lineStyle(tube.lineWidth, 0x38bdf8, 0.85);
     this.wheelGfx.strokeCircle(w.x, w.y, tube.r);
-    this.wheelGfx.lineStyle(3, 0x0ea5e9, 0.8);
-    this.wheelGfx.strokeCircle(w.x, w.y, tube.r);
+    this.wheelGfx.lineStyle(2, 0x0369a1, 1);
+    this.wheelGfx.strokeCircle(w.x, w.y, tube.r - tube.lineWidth / 2);
+    this.wheelGfx.strokeCircle(w.x, w.y, tube.r + tube.lineWidth / 2);
 
     const spokeGfx = this.add.graphics().setDepth(102);
     for (let deg = 0; deg < 360; deg += 15) {
@@ -227,9 +227,13 @@ export default class ExplainerScene extends Phaser.Scene {
 
     const valve = this.add.graphics().setDepth(104);
     valve.fillStyle(0x1f2937, 1);
-    valve.fillRoundedRect(w.x - 4, w.y + rim.r - 6, 8, 34, 3);
+    // The valve is part of the tube: it passes through the rim toward the hub.
+    const tubeInner = tube.r - tube.lineWidth / 2;
+    valve.fillRoundedRect(w.x - 4, w.y + rim.r - 26, 8, tubeInner - rim.r + 30, 3);
     valve.fillStyle(0xf59e0b, 1);
-    valve.fillRoundedRect(w.x - 3, w.y + rim.r + 18, 6, 10, 2);
+    valve.fillRoundedRect(w.x - 3, w.y + rim.r - 30, 6, 10, 2);
+
+    this._drawNail();
 
     this.holePulse = [
       this.add.circle(hole.x, hole.y, hole.r + 10, 0xef4444, 0.18).setStrokeStyle(3, 0xef4444, 0.75).setDepth(104),
@@ -268,6 +272,26 @@ export default class ExplainerScene extends Phaser.Scene {
     });
   }
 
+  /** The nail goes in through the tire and into the tube. */
+  _drawNail() {
+    const w = this.layout.wheel;
+    const hole = this.layout.hole;
+    const nail = this.layout.nail;
+    const angle = Math.atan2(hole.y - w.y, hole.x - w.x);
+    const at = (r, side = 0) => ({
+      x: w.x + Math.cos(angle) * r - Math.sin(angle) * side,
+      y: w.y + Math.sin(angle) * r + Math.cos(angle) * side,
+    });
+    const tip = at(nail.rInner);
+    const head = at(nail.rOuter);
+    const headA = at(nail.rOuter, nail.headWidth / 2);
+    const headB = at(nail.rOuter, -nail.headWidth / 2);
+    const gfx = this.add.graphics().setDepth(103.5);
+    gfx.lineStyle(nail.lineWidth, 0x78716c, 1);
+    gfx.lineBetween(tip.x, tip.y, head.x, head.y);
+    gfx.lineBetween(headA.x, headA.y, headB.x, headB.y);
+  }
+
   _createElementZones() {
     const elementsBySpecificity = [...this.explainer.elements]
       .map((element) => {
@@ -277,8 +301,15 @@ export default class ExplainerScene extends Phaser.Scene {
       .sort((a, b) => b.areaSize - a.areaSize);
 
     for (const { element, area } of elementsBySpecificity) {
+      // Tire and tube are rings: the hub and spokes are neither.
+      const hit = area.rOuter ? {
+        hitArea: new Phaser.Geom.Circle(area.w / 2, area.h / 2, area.rOuter),
+        hitAreaCallback: (_shape, px, py) => inRing(
+          px - area.w / 2, py - area.h / 2, area.rInner, area.rOuter,
+        ),
+      } : {};
       const zone = this.add.zone(area.x, area.y, area.w, area.h)
-        .setInteractive({ useHandCursor: true })
+        .setInteractive({ ...hit, useHandCursor: true })
         .setDepth(110 + this._zones.size);
 
       zone.on('pointerover', () => this._showElement(element));
@@ -388,9 +419,7 @@ export default class ExplainerScene extends Phaser.Scene {
     const labelKey = element.labelLayoutKey;
     const labelLayout = this.layout[labelKey];
     const area = this.layout[element.layoutKey];
-    const highlight = this.add.ellipse(area.x, area.y, area.w, area.h, element.highlightColor, 0.13)
-      .setStrokeStyle(4, element.highlightColor, 0.85)
-      .setDepth(103);
+    const highlight = this._drawHighlight(area, element.highlightColor);
     const labelBg = this._drawRoundedPanel(labelLayout.x, labelLayout.y, labelLayout.w + 18, 58, 10, 0xffffff, 0.96, element.highlightColor, 2, 110);
     const label = this.add.text(labelLayout.x, labelLayout.y, `${element.label}\n${element.description}`, {
       fontSize: '12px',
@@ -400,6 +429,22 @@ export default class ExplainerScene extends Phaser.Scene {
       wordWrap: { width: labelLayout.w },
     }).setOrigin(0.5).setDepth(111);
     this._elementLabels.set(element.id, { highlight, labelBg, label });
+  }
+
+  /** A ring for the tire and tube, a disc for the puncture. */
+  _drawHighlight(area, color) {
+    if (!area.rOuter) {
+      return this.add.ellipse(area.x, area.y, area.w, area.h, color, 0.13)
+        .setStrokeStyle(4, color, 0.85)
+        .setDepth(103);
+    }
+    const gfx = this.add.graphics().setDepth(103);
+    gfx.lineStyle(area.rOuter - area.rInner, color, 0.3);
+    gfx.strokeCircle(area.x, area.y, (area.rInner + area.rOuter) / 2);
+    gfx.lineStyle(4, color, 0.85);
+    gfx.strokeCircle(area.x, area.y, area.rInner);
+    gfx.strokeCircle(area.x, area.y, area.rOuter);
+    return gfx;
   }
 
   _hideElement(element) {

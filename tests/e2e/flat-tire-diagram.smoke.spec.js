@@ -1,0 +1,70 @@
+// flat-tire-diagram.smoke.spec.js — card #766: real clicks on the rings. The
+// hub is not the inner tube, the tire is not the tube, the tube band is.
+
+import { test, expect } from '../quietTest.js';
+import { waitForGameBoot } from './helpers/gameBoot.js';
+
+const VIEWPORTS = [[1440, 900], [1024, 768], [390, 844]];
+
+for (const [width, height] of VIEWPORTS) {
+  test(`tube and tire are hit as rings at ${width}x${height}`, async ({ page }, testInfo) => {
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    await page.setViewportSize({ width, height });
+    // A fresh save opens the welcome dialog over the chalk tile.
+    await page.addInitScript(() => {
+      localStorage.setItem('bikebrowser_game_save', JSON.stringify({
+        version: 6,
+        player: { x: 400, y: 350, scene: 'StreetBlockScene' },
+        activeQuest: { id: 'flat_tire_repair', stepIndex: 1 },
+        hasSeenOnboarding: true,
+        gameSettings: { speechEnabled: false, autoSpeak: false },
+      }));
+    });
+    await waitForGameBoot(page);
+    await page.evaluate(() => window.__phaserGame.scene.start('StreetBlockScene'));
+    await page.waitForFunction(() => window.__phaserGame.scene.isActive('StreetBlockScene'));
+    await page.evaluate(() => {
+      window.__phaserGame.scene.getScene('StreetBlockScene').scene.launch('ExplainerScene', {
+        explainerId: 'flat_tire', returnSceneKey: 'StreetBlockScene',
+      });
+    });
+    await page.waitForFunction(() => window.__phaserGame.scene.getScene('ExplainerScene')?.patch?.active);
+    await page.waitForTimeout(400);
+
+    /** Page coordinates of a layout point, optionally offset from it. */
+    const point = (key, dx = 0, dy = 0) => page.evaluate(([k, ox, oy]) => {
+      const scene = window.__phaserGame.scene.getScene('ExplainerScene');
+      const at = scene.layout[k];
+      const cam = scene.cameras.main;
+      const canvas = scene.game.canvas.getBoundingClientRect();
+      return {
+        x: canvas.left + ((at.x + ox - cam.worldView.x) * cam.zoom + cam.x) * (canvas.width / scene.scale.width),
+        y: canvas.top + ((at.y + oy - cam.worldView.y) * cam.zoom + cam.y) * (canvas.height / scene.scale.height),
+      };
+    }, [key, dx, dy]);
+    const click = async (p) => { await page.mouse.click(p.x, p.y); await page.waitForTimeout(100); };
+    const state = () => page.evaluate(() => {
+      const s = window.__phaserGame.scene.getScene('ExplainerScene');
+      return { step: s._stepIndex, advancing: s._advancing, feedback: s.feedbackText.text };
+    });
+    const stepIs = (n) => expect.poll(async () => {
+      const s = await state();
+      return !s.advancing && s.step === n;
+    }).toBe(true);
+
+    await click(await point('hole'));
+    await stepIs(1);
+
+    const outerR = await page.evaluate(() => window.__phaserGame.scene.getScene('ExplainerScene').layout.wheel.outerR);
+    for (const [name, p] of [['hub', await point('wheel')], ['tire', await point('wheel', 0, -outerR)]]) {
+      await click(p);
+      expect((await state()).step, `${name} must not count as the tube`).toBe(1);
+    }
+    await click(await point('tap_tube'));
+    await stepIs(2);
+    await page.screenshot({ path: testInfo.outputPath(`diagram-${width}x${height}.png`) });
+
+    expect(errors).toEqual([]);
+  });
+}
