@@ -20,6 +20,7 @@
  *   getWorldSize()   — return { width, height } for this scene
  */
 
+import { isStaleInformationalDialog } from '../systems/staleDialog.js';
 import Phaser from 'phaser';
 import Player from '../entities/Player.js';
 import Npc from '../entities/Npc.js';
@@ -475,6 +476,9 @@ export default class LocalSceneBase extends Phaser.Scene {
     // modal's close handler, so a stale `true` meant no quiz ever
     // appeared again for the rest of the session (review item 5).
     this.registry.set('sceneModalOpen', false);
+    // An informational line left by the scene the child just came from does not follow them here
+    // (the garage welcome used to sit on top of the Altiplano). See systems/staleDialog.js.
+    if (isStaleInformationalDialog(this.registry.get('dialogEvent'))) this.registry.set('dialogEvent', null);
     this.events.once('shutdown', () => {
       this.registry.set('sceneModalOpen', false);
     });

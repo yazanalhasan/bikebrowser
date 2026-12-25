@@ -380,3 +380,30 @@ test.describe('Altiplano slice: keyboard only', () => {
     expect(problems.filter((p) => !ignorable(p))).toEqual([]);
   });
 });
+
+test.describe('Altiplano slice: arrival', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('a first visit to the garage leaves no garage text in the Altiplano on arrival', async ({ page }) => {
+    test.setTimeout(120_000);
+    const problems = watchErrors(page);
+    // A brand-new child: the garage welcome ("Welcome to my garage! ... Head outside ...") is said once.
+    await page.addInitScript((s) => { if (!localStorage.getItem('bikebrowser_game_save')) localStorage.setItem('bikebrowser_game_save', JSON.stringify(s)); },
+      seed({ hasSeenOnboarding: false, saveId: 'region-slice1-first-visit' }));
+    await waitForGameBoot(page);
+    await page.waitForFunction(() => window.__phaserGame.scene.getScene('ZuzuGarageScene')?.scene.isActive());
+    // The welcome really is on the screen (so this test can fail): the child has not closed it.
+    await expect(dialogBox(page)).toContainText(/Welcome to my garage/, { timeout: 8000 });
+    await page.evaluate(() => { window.__phaserGame.scene.stop('ZuzuGarageScene'); window.__phaserGame.scene.start('WorldMapScene'); });
+    await page.waitForFunction(() => window.__phaserGame.scene.getScene('WorldMapScene')?.scene.isActive());
+    await page.waitForTimeout(2500);
+    await enterFromMap(page, 'mouse');
+    await page.waitForTimeout(1200);
+    const regDialog = await page.evaluate(() => window.__phaserGame.registry.get('dialogEvent'));
+    expect(JSON.stringify(regDialog ?? null)).not.toMatch(/garage/i);
+    await expect(page.locator('body')).not.toContainText(/my garage|door at the bottom/i);
+    await expect(dialogBox(page)).toHaveCount(0);
+    await shot(page, 'arrival-no-garage-text');
+    expect(problems.filter((p) => !ignorable(p))).toEqual([]);
+  });
+});
