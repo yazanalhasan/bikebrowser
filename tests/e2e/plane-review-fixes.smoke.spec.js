@@ -83,6 +83,36 @@ for (const [size, [width, height]] of Object.entries(SIZES)) {
       expect([Math.round(box.y), Math.round(box.height)]).toEqual([0, height]);
     });
 
+    for (const id of ['runway', 'stall', 'balance', 'drag', 'engine', 'controls']) {
+      test(`${id}: the X button leaves the preview for home`, async ({ page }) => {
+        await open(page, id);
+        await ready(page, id);
+        const at = await page.evaluate((k) => {
+          const game = window.__planeGame;
+          const s = game.scene.getScene(k);
+          const c = s._controls.find((x) => x.id === 'close');
+          if (!c) return null;
+          const cam = s.cameras.main;
+          const box = game.canvas.getBoundingClientRect();
+          return {
+            x: box.left + (c.x + c.w / 2 - cam.worldView.x) * cam.zoom,
+            y: box.top + (c.y + c.h / 2 - cam.worldView.y) * cam.zoom,
+            size: Math.min(c.w, c.h) * cam.zoom,
+          };
+        }, key(id));
+        expect(at).not.toBeNull();
+        if (size !== 'desktop') expect(at.size).toBeGreaterThanOrEqual(44);
+        await page.screenshot({ path: test.info().outputPath('way-out.png') });
+        if (process.env.BB_SHOT_DIR) await page.screenshot({ path: `${process.env.BB_SHOT_DIR}/close-${id}-${width}.png` });
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        if (size === 'desktop') await page.mouse.click(at.x, at.y);
+        else await page.touchscreen.tap(at.x, at.y);
+        await expect(page).toHaveURL(/\/$/);
+        await expect(page.getByTestId('plane-preview')).toHaveCount(0);
+        await expect(page.getByTestId('app-header')).toBeVisible();
+      });
+    }
+
     test('a stall warning on the ground says what it means', async ({ page }) => {
       await open(page, 'balance', { plane: { balance: { introSeen: true, prediction: 'tip_up', position: 6 } } });
       await ready(page, 'balance');

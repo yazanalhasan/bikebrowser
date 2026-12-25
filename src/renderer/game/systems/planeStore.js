@@ -10,6 +10,8 @@
 import { loadGame, saveGame } from './saveSystem.js';
 
 export const PLANE_STORE_KEY = 'planeStore';
+// The preview route also puts its way home here: it has no scene to close to.
+export const PLANE_EXIT_KEY = 'planeExit';
 export const PREVIEW_SAVE_KEY = 'bikebrowser_plane_preview';
 
 const GAME_STORE = Object.freeze({ load: loadGame, save: saveGame });

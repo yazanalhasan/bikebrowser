@@ -72,7 +72,7 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
     await walk('0-warmup');
     await page.waitForFunction(() => window.__planeGame.registry.get('gameState').plane.runway?.warmedUp);
     await shot('1-predict');
-    const answers = await page.evaluate(() => window.__planeGame.scene.getScene('PlaneRunwayScene')._controls.map((c) => c.id));
+    const answers = await page.evaluate(() => window.__planeGame.scene.getScene('PlaneRunwayScene')._controls.map((c) => c.id).filter((id) => id !== 'close'));
     expect(answers.sort()).toEqual(['predict_longer', 'predict_same', 'predict_shorter']);
     await press(page, 'predict_longer');
 

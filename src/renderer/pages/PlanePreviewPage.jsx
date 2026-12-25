@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Phaser from 'phaser';
 
 import PlaneRunwayScene from '../game/scenes/PlaneRunwayScene.js';
@@ -7,7 +8,7 @@ import PlaneBalanceScene from '../game/scenes/PlaneBalanceScene.js';
 import PlaneDragScene from '../game/scenes/PlaneDragScene.js';
 import PlaneEngineScene from '../game/scenes/PlaneEngineScene.js';
 import PlaneControlsScene from '../game/scenes/PlaneControlsScene.js';
-import { PLANE_STORE_KEY, PREVIEW_STORE } from '../game/systems/planeStore.js';
+import { PLANE_EXIT_KEY, PLANE_STORE_KEY, PREVIEW_STORE } from '../game/systems/planeStore.js';
 
 // Preview of the airplane quests on their own, before they are wired into
 // the game. Dev builds only, or a build made with VITE_PLANE_PREVIEW=true
@@ -17,6 +18,10 @@ const QUESTS = { runway: PlaneRunwayScene, stall: PlaneStallScene, balance: Plan
 
 export default function PlanePreviewPage() {
   const holder = useRef(null);
+  // The website bar is hidden here, so the game's X button is the way home.
+  const navigate = useNavigate();
+  const goHome = useRef(navigate);
+  goHome.current = navigate;
 
   useEffect(() => {
     const asked = QUESTS[new URLSearchParams(window.location.search).get('quest')] || PlaneRunwayScene;
@@ -33,7 +38,12 @@ export default function PlanePreviewPage() {
       audio: { noAudio: true },
       scale: { mode: Phaser.Scale.RESIZE },
       scene: scenes,
-      callbacks: { preBoot: (g) => g.registry.set(PLANE_STORE_KEY, PREVIEW_STORE) },
+      callbacks: {
+        preBoot: (g) => {
+          g.registry.set(PLANE_STORE_KEY, PREVIEW_STORE);
+          g.registry.set(PLANE_EXIT_KEY, () => goHome.current('/'));
+        },
+      },
     });
     if (import.meta.env.DEV) window.__planeGame = game;
     return () => {

@@ -28,3 +28,23 @@ test('the preview page installs it, and no plane scene goes around it', () => {
   assert.match(read('src/renderer/pages/PlanePreviewPage.jsx'), /set\(PLANE_STORE_KEY, PREVIEW_STORE\)/);
   assert.doesNotMatch(read('src/renderer/game/scenes/PlaneRunwayScene.js'), /saveSystem|loadGame|saveGame/);
 });
+
+test('the preview gives every plane scene a way home', () => {
+  assert.match(read('src/renderer/pages/PlanePreviewPage.jsx'), /set\(PLANE_EXIT_KEY, \(\) => goHome\.current\('\/'\)\)/);
+  for (const scene of ['PlaneRunwayScene', 'PlaneQuestScene']) {
+    assert.match(read(`src/renderer/game/scenes/${scene}.js`), /get\(PLANE_EXIT_KEY\)\?\.\(\)/);
+  }
+});
+
+test('the preview X button is at least 44px on a phone held either way', () => {
+  for (const file of ['plane-quest', 'plane-runway']) {
+    const data = JSON.parse(read(`public/layouts/${file}.layout.json`));
+    for (const [block, [w, h]] of [['portrait', [390, 844]], ['landscapeCompact', [844, 390]]]) {
+      const { designWidth, designHeight, objects } = data[block];
+      const zoom = Math.min(w / designWidth, h / designHeight);
+      const { r } = objects.close || data.objects.close;
+      assert.ok(2 * r * zoom >= 44, `${file} ${block}: ${2 * r * zoom}px`);
+    }
+  }
+});
+

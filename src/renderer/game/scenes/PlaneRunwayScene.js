@@ -11,14 +11,14 @@
  * like the other benches, with startPlaneRunway().
  *
  * Input: mouse / touch, keyboard (arrows or Tab move the focus ring, Enter
- * or Space presses, Esc leaves when launched over a scene). No speech.
+ * or Space presses, Esc leaves, like the X button). No speech.
  */
 
 import Phaser from 'phaser';
 import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
-import { planeStore } from '../systems/planeStore.js';
+import { planeStore, PLANE_EXIT_KEY } from '../systems/planeStore.js';
 import { PLANE_SCENE_KEYS, completesPlane } from '../systems/planeQuest.js';
 import { PLANE_COMMON_TEXT as COMMON } from '../data/planeText.js';
 import { RUNWAY, liftAt, takeoff } from '../systems/planeFlight.js';
@@ -148,7 +148,7 @@ export default class PlaneRunwayScene extends Phaser.Scene {
   }
 
   _close() {
-    if (!this._returnSceneKey) return; // the preview has nothing to go back to
+    if (!this._returnSceneKey) { this.registry.get(PLANE_EXIT_KEY)?.(); return; }
     this.scene.stop(PLANE_RUNWAY_SCENE_KEY);
     this.scene.resume(this._returnSceneKey);
   }
@@ -273,7 +273,7 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
     this._box(L.panel, C.panel, C.panelEdge);
     this._text(L.title.x, L.title.y, TEXT.title, { fontSize: '22px', fontStyle: 'bold', color: C.title });
-    if (this._returnSceneKey) {
+    if (this._returnSceneKey || this.registry.get(PLANE_EXIT_KEY)) {
       this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, TEXT.close, () => this._close());
     }
     // "You solved it" never sits over a miss tried afterwards.
