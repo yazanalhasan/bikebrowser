@@ -7,6 +7,9 @@ Curriculum design, docs only. Board card #216. Nothing here is built, merged or 
 - **Signature resources (`regions.js`):** copper, zinc, lead, turquoise, lapis lazuli. Its `unlocks` are `alloy_system` and `pigment_chemistry`.
 - **Rules applied:** ruling #111; kid-safe; owner update on card #216 (teach preparation and dosing in depth; fictional compounds for anything medicinal; food-safe materials for real preparation).
 
+## Owner headline pair
+**Kurdish/Persian phrases + desert cooling physics.** Language lesson: greet and ask for help in Kurdish and Persian (s4). STEM concept: how a building and a box shed heat without a machine. **Tied quest: 3.0 "A house that cools itself"**, which uses the greeting chain at the workshop and the cooling bench together. Every other quest below supports the boat build and the car-to-boat handover.
+
 How to read the tags: **VERIFIED** = stated by a source I opened (list at the end). **PROPOSAL** = game design, invented here. **NATIVE CHECK** = a speaker must confirm before it ships as authoritative.
 
 ## 1. The field problem
@@ -34,6 +37,16 @@ Built like the Altiplano slice: the speakers are places, with no new named NPC.
 
 Every quest runs **predict → test → name**. The prediction is saved beside the result, a wrong guess costs nothing, and no quiz can replace the run (arc.md s3.1 "How a lesson plays").
 
+### 3.0 Headline quest: "A house that cools itself" (cooling physics)
+- **Language step:** the workshop window answers only after a greeting and a thanks from the s4 table (silav / spas, or salaam / mamnoon). English is always available and loses nothing.
+- **Need:** the workshop's shop floor and the e-bike controller case both overheat at noon; no power for a fan.
+- **Predict:** mark on a cutaway house which opening lets hot air out, and where the coolest room is.
+- **Test:** one dial at a time on the thermal rig: tower open to wind, tower with no wind, night versus noon, water at the intake, a room routed over cool ground. Compare temperature traces.
+- **Name:** pressure difference, rising warm air (stack effect), night flushing, evaporative cooling, ground as a heat store.
+- **Heritage hook:** VERIFIED (S11): a windcatcher (Persian *badgir*) cools a building by wind pressure and rising warm air, by night flushing, by routing air over cool underground spaces such as qanats, and by water at the intake in dry climates. S11 is an encyclopedia page; find a building-physics or UNESCO source before game text quotes it. Do not say qanats cool every windcatcher: S11 says air *can* be routed over them.
+- **Changed run:** same house in a humid coast town: evaporation helps less (predict first).
+- **Reuse:** `ThermalRigScene`, `thermalRigEngine.js`, `LabRigBase.js`.
+
 ### 3.1 Engineering: "Which fitting goes on the boat?"
 - **Need:** arc.md s5: compare weathered fittings against fresh ones before choosing boat hardware.
 - **Predict:** tap which of four fittings (fresh and weathered brass, fresh and weathered steel) gives way first, and mark where.
@@ -59,40 +72,27 @@ Every quest runs **predict → test → name**. The prediction is saved beside t
 - **Safety:** nobody eats mine-site plants; lead stays in sealed sample jars.
 - **Reuse:** `systems/biology/` Stage 2 (#183), ecology `Species` records.
 
-### 3.4 Pharmacology: "Same medicine, two animals, how often?"
-The plant (*lantern-root*), the compound (*lanternin*) and the animals (*mossbacks*) are **made up**, and the screen says so. The units and the arithmetic are real. A fixed line on the bench: "For real medicine, a grown-up with a pharmacist or doctor decides how much."
+### 3.4 Pharmacology: "From willow to aspirin, and why the clock slows"
+Real compound, real mechanism, real history, taught in the lab simulation. Nothing here is a protocol a child could follow with a real plant, and the bench carries the line: "This is how scientists study a drug. For real medicine, a doctor or pharmacist decides."
 
-**Step 1, extract.** 20 g of dried root holds 2% lanternin: 400 mg available. The player predicts, then compares 100 mL of each:
+**Step 1, the chemistry of the change.** Salicin (from willow) is converted in the body to salicylic acid; salicylic acid upset stomachs, so chemists added an acetyl group to the hydroxyl, making acetylsalicylic acid, which turns back into salicylic acid in the body. The player predicts, then adds or removes the acetyl group on a ball-and-stick model and watches which group changes. Reuse: Q8 atom-counting (#190).
+- VERIFIED (S12, Science History Institute): Büchner isolated salicin from willow in 1828 and Leroux a pure crystalline form in 1829; Bayer registered the name Aspirin on 6 March 1899; high doses of salicylic acid often caused stomach irritation; Hoffmann modified the hydroxyl group and the new form converted back to salicylic acid in the body. Credit for the discovery is disputed in that article (Hoffmann, Eichengrun, Dreser), so the game shows "the Bayer team", not one hero.
+- VERIFIED (S12): willow remedies are recorded from Sumerian tablets about 4,000 years ago and by Hippocrates and Dioscorides.
+- UNSOURCED: that salicin is converted to salicylic acid in the body is standard, but I did not open a source for the conversion. Needs one.
 
-| Method | Recovered | Concentration |
-|---|---|---|
-| Cold infusion | 20% (80 mg) | 0.8 mg/mL |
-| Warm infusion | 50% (200 mg) | 2 mg/mL |
-| Long boil (decoction) | 40% (160 mg), some broken down by heat | 1.6 mg/mL |
-| Oil as solvent | 5% (20 mg) | 0.2 mg/mL |
+**Step 2, the target.** Aspirin acetylates a serine in the channel leading to the active site of the enzyme cyclooxygenase (Ser-530 in COX-1, per S13). The player drags the acetyl group onto the serine and watches the channel close. Ibuprofen can block that acetylation because it also occupies the channel (S13).
 
-**Step 2, filter.** The wet pulp keeps 10 mL. Concentration stays 2 mg/mL; the amount in the flask drops to 180 mg. Predict which of the two changes.
+**Step 3, why one tablet lasts days.** Platelets have no nucleus, so their function stays inhibited for the rest of their roughly 8 to 10 day life (S13). Predict how long the effect lasts after a short-lived drug, then run a 10-day platelet-renewal strip with the model.
 
-**Step 3, standardize.** A second harvest is 3% strong and extracts to 3 mg/mL. Bring 100 mL to 2 mg/mL: C1 × V1 = C2 × V2, so 100 × 3 = 2 × V2, V2 = 150 mL.
+**Step 4, the clock that slows.** VERIFIED (S14, unil.ch teaching page; operator not named on the page): aspirin half-life about 0.25 h; salicylate about 2 h, rising to about 30 h with dose, because the main liver pathway saturates; at low dose about 90% goes through that pathway; clearance can fall from 3.6 to 0.6 L/h. The player predicts what a repeated dose does to the level, then runs a **model** whose clearance drops as the level rises (bounds taken from S14) and sees the level climb faster than a fixed-half-life drug would. Name: half-life, clearance, saturation, nonlinear accumulation.
+- The model is a game simplification and is labelled so. Dose sizes and blood-level thresholds are UNSOURCED here and are not shown; add them only from a drug label or WHO/NLM reference that is opened and cited.
 
-**Step 4, dose by body mass.** 2 mg per kg. The 40 kg animal needs 80 mg = 40 mL; the 20 kg animal needs 40 mg = 20 mL. Predict first what happens if both get 40 mL.
+**Step 5, the arithmetic of dose.** Dilution (C1V1 = C2V2), dose per body mass and a therapeutic window curve run on a neutral lab compound ("Compound X, training numbers") so the arithmetic does not borrow unsourced real doses. Earlier worked numbers (extraction yields, a 2 mg/kg example, 4-hour half-life schedule) are kept only as that neutral exercise: peaks 4, 6.83, 8.83, 10.24 mg/L on a 2-hourly schedule crossing a 10 mg/L harm line. Reuse: Q7 assay curves (#189).
 
-**Step 5, the window.** Model volume 0.5 L per kg (40 kg → 20 L), so 80 mg gives 4 mg/L. It helps at 3 mg/L or more and harms at 10 mg/L or more.
+**Step 6, the old checklist.** VERIFIED (S1): Ibn Sina's *Canon of Medicine* test rules (one condition at a time, lowest dose first and increase gradually, allow for time of action, expect a consistent effect). The player ticks which rule each of their trials followed.
 
-**Step 6, half-life and accumulation.** Half-life 4 h. Draw the predicted curve with a finger, then run three schedules:
-
-| Every | Peaks (mg/L) | What happens |
-|---|---|---|
-| 8 h | 4, 5, 5.25 (limit 5.33) | falls to about 1.3 between doses: does not help all day |
-| 4 h | 4, 6, 7, 7.5 (limit 8) | stays useful after the first few doses (lows approach 4) |
-| 2 h | 4, 6.83, 8.83, **10.24** | crosses the harm line on the fourth dose |
-
-Giving the 20 kg animal the large animal's 80 mg starts at 8 mg/L and reaches 12 on the second 4-hourly dose.
-
-**Name:** concentration, dilution, dose per body mass, therapeutic window, half-life, accumulation.
-**Real history:** VERIFIED (S1): the James Lind Library summarises Ibn Sina's *Canon of Medicine* rules for testing a drug, including: test one condition at a time, start at the lowest dose and increase gradually, allow for the time the drug needs to act, and expect the effect in all or most cases. The quest card "A very old checklist" lets the player tick which rule their trial followed.
-**Changed run:** a new batch of another strength and a 30 kg animal (60 mg, standardized stock, 30 mL).
-**Reuse:** Q7 assay curves (#189) and `pharmacodynamics.js` if #181 approves; new pure module for dilution and repeat dosing.
+**Changed run:** a second, different "patient model" with a slower clearance: predict what changes in the schedule.
+**Reuse:** `pharmacodynamics.js` if #181 approves; new pure module for dilution and repeat dosing.
 
 ### 3.5 Ethnobotany: "A colour that comes out the same twice"
 - **Need:** two dye pots from "the same recipe" do not match.
@@ -146,8 +146,9 @@ All: draft PR only, new logic in new files, Act 1 and old saves unchanged, 0 con
 | # | Task | Agent | Priority | Depends-on | Acceptance | Verify |
 |---|---|---|---|---|---|---|
 | Z1 | Region data, map node, scene shell with four stations and greetings | bikebrowser-engine-gameplay | normal | #171, #220; region slice 1 merged | node opens only with `ms_car_complete`; lead ore only as sealed sample | `node --test tests/region-persian.test.mjs`; e2e walk-through |
-| Z2 | Dilution, per-mass and repeat-dose pure module + preparation bench | bikebrowser-engine-gameplay | normal | #181, #189 | reproduces every number in s3.4; compounds flagged fictional; safety line on screen | `node --test tests/dose-bench.test.mjs` |
-| Z3 | Pharmacology quest | bikebrowser-engine-gameplay | normal | Z1, Z2 | six steps playable by real input; prediction saved | new e2e spec |
+| Z2 | Dilution, per-mass, repeat-dose and saturating-clearance pure module + bench (aspirin chemistry and COX steps in s3.4) | bikebrowser-engine-gameplay | normal | #181, #189 | reproduces every number in s3.4; compounds flagged fictional; safety line on screen | `node --test tests/dose-bench.test.mjs` |
+| Z3 | Pharmacology quest (s3.4) | bikebrowser-engine-gameplay | normal | Z1, Z2 | six steps playable by real input; prediction saved; no real dose or blood-level numbers on screen | new e2e spec |
+| Z0 | Headline quest 3.0 cooling house + greeting gate | bikebrowser-engine-gameplay | normal | Z1 | greeting needed, English always available; one dial per run | node tests + e2e spec |
 | Z4 | Fitting test + galvanic pairs | bikebrowser-engine-gameplay | normal | Z1, #184, #186 | traces compared; one variable at a time; anode choice saved for Build 5 | node tests + e2e spec |
 | Z5 | Qanat slope model + moisture survey | bikebrowser-engine-gameplay | low | Z1, #187 | three slope outcomes; leak found from readings | node tests + e2e spec |
 | Z6 | Metal-tolerance lines in Stage 2 | bikebrowser-engine-gameplay | low | Z1, #183 | labelled models; real species card cites S7 | node tests + e2e spec |
@@ -169,8 +170,14 @@ All: draft PR only, new logic in new files, Act 1 and old saves unchanged, 0 con
 - S8. Wikipedia, "Sar-i Sang". https://en.wikipedia.org/wiki/Sar-i_Sang
 - S9. Wikipedia, "Galvanic corrosion". https://en.wikipedia.org/wiki/Galvanic_corrosion
 - S10. Wikipedia, "Curcumin". https://en.wikipedia.org/wiki/Curcumin
+- S11. Wikipedia, "Windcatcher" (first 100,000 characters). https://en.wikipedia.org/wiki/Windcatcher
+- S12. Science History Institute, "Aspirin" (Distillations). https://www.sciencehistory.org/stories/magazine/aspirin/
+- S13. Ouellet, Riendeau, Percival (2001), PNAS, "A high level of cyclooxygenase-2 inhibitor selectivity is associated with a reduced interference of platelet cyclooxygenase-1 inactivation by aspirin". https://pmc.ncbi.nlm.nih.gov/articles/PMC64725/
+- S14. "Aspirin pharmacokinetic parameters", unil.ch pharmacology teaching page. https://sepia2.unil.ch/pharmacology/?p=209
 
 **Weaker support:** S2, S3, S8, S9, S10 are encyclopedia pages; upgrade them before game text quotes them. The UNESCO World Heritage pages for the qanat (list 1506) and Hawraman (1647) refused automated access (HTTP 403), so I have not read them.
+
+**Blocked or unopened, so unsourced:** the Nobel Prize page and an open-text page on artemisinin returned 403; search snippets said the artemisinin story involves Ge Hong's text, a heat problem and low-temperature ether extraction, but I did not open a source, so it is not claimed here. Real dose sizes and blood-level ranges are unsourced and omitted.
 
 **Left out on purpose:** early goat herding in the Zagros (Ganj Dareh) is a good biology hook, but I could not open the paper or an article about it. Add it only after someone reads the source.
 
