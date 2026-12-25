@@ -120,7 +120,7 @@ for (const size of SIZES) {
           await page.screenshot({ path: path.join(SHOT_DIR, `${size.name}-${quest}-press-${String(step).padStart(2, '0')}.png`) });
           if (verb === 'c') await press(arg);
           if (verb === 't') await press('testButton');
-          if (verb === 's') await press(arg, (c) => (c.h / 2 + (c.w - c.h) * (value / 100)) / c.w);
+          if (verb === 's') await press(arg, (c) => (c.h * 1.5 + (c.w - c.h * 3) * (value / 100)) / c.w);
         }
         await drain();
         await expect.poll(async () => script.done(await save(page))).toBeTruthy();
@@ -155,6 +155,24 @@ test('cooling plays with the keyboard alone and stays done after a reload', asyn
   await ready(page, 'cooling');
   expect((await view()).done).toBe(true);
   expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
+});
+
+test('the - and + buttons move a slider one step', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await open(page, 'aero');
+  const tapAt = async (name, fx) => {
+    const c = (await ask(page, 'aero', 'debugControls'))[name];
+    await page.mouse.click(c.x + fx(c), c.y + c.h / 2);
+    await settle(page);
+  };
+  await tapAt('next', (c) => c.w / 2);
+  const drag = async () => Number((await ask(page, 'aero', 'debugView')).readout.value);
+  expect(await drag()).toBe(100);
+  await tapAt('slider', (c) => c.w - c.h / 2); // +
+  await tapAt('slider', (c) => c.w - c.h / 2);
+  expect(await drag()).toBe(95); // 8 of 100 along
+  await tapAt('slider', (c) => c.h / 2); // -
+  expect(await drag()).toBe(98);
 });
 
 test('turning the phone swaps the layout and keeps the visit', async ({ page }) => {

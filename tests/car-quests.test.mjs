@@ -9,6 +9,7 @@ import { play } from './helpers/carPlay.mjs';
 const { CAR_SCENES } = await import('../src/renderer/game/systems/carQuests/index.js');
 const { createSession, view, act } = await import('../src/renderer/game/systems/carQuests/flow.js');
 const car = await import('../src/renderer/game/systems/carModel.js');
+const { sliderPress } = await import('../src/renderer/game/systems/carQuests/sliderParts.js');
 
 const scene = (id) => CAR_SCENES.find((d) => d.id === id);
 
@@ -162,6 +163,18 @@ test('body shape: too boxy, too sleek, and one that carries the bags', () => {
   game.slide('shape', 55).test();
   assert.equal(car.getCarState(game.session.state).shape, 55);
   assert.ok(game.drain().done);
+});
+
+test('a slider: "-" at the left end, "+" at the right, the track between', () => {
+  const r = { x: 100, w: 448, h: 48 };
+  assert.deepEqual(sliderPress(r, 100), { step: -1 });
+  assert.deepEqual(sliderPress(r, 147), { step: -1 });
+  assert.deepEqual(sliderPress(r, 548), { step: 1 });
+  assert.deepEqual(sliderPress(r, 501), { step: 1 });
+  assert.deepEqual(sliderPress(r, 160), { value: 0 });
+  assert.deepEqual(sliderPress(r, 172), { value: 0 });
+  assert.deepEqual(sliderPress(r, 324), { value: 50 });
+  assert.deepEqual(sliderPress(r, 476), { value: 100 });
 });
 
 test('the preview goes through every scene in the written order', () => {

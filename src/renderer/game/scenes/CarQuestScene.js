@@ -10,7 +10,8 @@
  * it provides `gameState` and `persistCar` in the registry. No speech.
  *
  * Input: mouse / touch (tap or drag), keyboard (up/down move the focus ring,
- * left/right move a slider, Enter or Space presses).
+ * left/right move a slider, Enter or Space presses). Each slider also has a
+ * "-" and a "+" button that move it one step.
  */
 
 import Phaser from 'phaser';
@@ -21,6 +22,7 @@ import { createSession, view, act } from '../systems/carQuests/flow.js';
 import { CAR_SCENES } from '../systems/carQuests/index.js';
 import { CAR_UI, CAMEL_TEXT } from '../data/carText.js';
 import { drawArt, drawCamel } from './carArt.js';
+import { sliderPress, sliderTrack } from '../systems/carQuests/sliderParts.js';
 
 export const carSceneKey = (id) => `CarQuest-${id}`;
 const LAYOUT_KEY = 'carQuestLayout';
@@ -29,7 +31,7 @@ const KEY_STEP = 4;
 
 const C = Object.freeze({
   back: 0x120c08, panel: 0x2b1d14, edge: 0x5b3a22, inset: 0x38261a, chip: 0x4a3322, chipEdge: 0x7a5636,
-  amber: 0xf2a93b, focus: 0xfff1b8, track: 0x241811, hot: 0xe0624a, cold: 0x5aa6e0, good: 0x7bbf5a,
+  amber: 0xf2a93b, focus: 0xfff1b8, track: 0x241811, rail: 0xb08d62, hot: 0xe0624a, cold: 0x5aa6e0, good: 0x7bbf5a,
   cream: '#f1e3c4', dim: '#c4ad86', warn: '#f7c561', gold: '#ffd27a',
 });
 const TONE = Object.freeze({ good: C.good, bad: C.hot, cold: C.cold, warn: C.amber, plain: C.amber });
@@ -163,6 +165,11 @@ export default class CarQuestScene extends Phaser.Scene {
     };
     zone.on('pointerdown', (p) => {
       if (!slider.key) return;
+      const press = sliderPress(slider.r, p.worldX);
+      if (press.step) {
+        this._nudge(slider.key, press.step);
+        return;
+      }
       this._drag = slider;
       this._slideTo(slider, p);
     });
@@ -205,9 +212,12 @@ export default class CarQuestScene extends Phaser.Scene {
 
   _slideTo(slider, pointer) {
     if (!slider.key) return;
-    const { r, key } = slider;
-    const inset = r.h / 2;
-    this._send({ type: 'slide', key, value: Phaser.Math.Clamp((pointer.worldX - r.x - inset) / (r.w - 2 * inset), 0, 1) * 100 });
+    const { from, length } = sliderTrack(slider.r);
+    this._send({ type: 'slide', key: slider.key, value: Phaser.Math.Clamp((pointer.worldX - from) / length, 0, 1) * 100 });
+  }
+
+  _nudge(key, direction) {
+    this._send({ type: 'slide', key, value: this._session.ui.values[key] + direction * KEY_STEP });
   }
 
   _onKey(event) {
@@ -222,8 +232,7 @@ export default class CarQuestScene extends Phaser.Scene {
       this._focus = (this._focus + (event.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length;
       this._drawFocus();
     } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && item.key) {
-      const value = this._session.ui.values[item.key] + (event.key === 'ArrowLeft' ? -KEY_STEP : KEY_STEP);
-      this._send({ type: 'slide', key: item.key, value });
+      this._nudge(item.key, event.key === 'ArrowLeft' ? -1 : 1);
     } else if (event.key === 'Enter' || event.key === ' ') {
       item.onClick?.();
     }
@@ -303,10 +312,18 @@ export default class CarQuestScene extends Phaser.Scene {
     this._say(slider.high, data?.high || '');
     g.clear();
     if (!data) return;
-    const inset = r.h / 2;
+    const { from, length } = sliderTrack(r);
     const y = r.y + r.h / 2;
-    g.fillStyle(C.track, 1).fillRect(r.x, y - 5, r.w, 10);
-    g.fillStyle(C.amber, 1).fillCircle(r.x + inset + (r.w - 2 * inset) * (data.value / 100), y, r.h * 0.36);
+    const half = r.h * 0.36;
+    g.fillStyle(C.rail, 1).fillRect(from - half, y - 5, length + 2 * half, 10);
+    g.fillStyle(C.amber, 1).fillCircle(from + length * (data.value / 100), y, half);
+    [r.x, r.x + r.w - r.h].forEach((x, side) => {
+      g.fillStyle(C.chip, 1).fillRect(x, r.y, r.h, r.h);
+      g.lineStyle(2, C.rail, 1).strokeRect(x, r.y, r.h, r.h);
+      const cx = x + r.h / 2;
+      g.fillStyle(Phaser.Display.Color.HexStringToColor(C.cream).color, 1).fillRect(cx - r.h * 0.22, y - 2, r.h * 0.44, 4);
+      if (side) g.fillRect(cx - 2, y - r.h * 0.22, 4, r.h * 0.44);
+    });
   }
 
   _drawFocus() {
