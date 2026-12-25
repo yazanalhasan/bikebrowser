@@ -11,7 +11,7 @@ import {
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
   completeProvingRun, savedTrialMatches, MOTORS, PACK_VOLTAGES, CHEMISTRIES, CAPACITIES,
-  CONTROLLERS, WIRINGS, capacityLabel, provingRunShortfall, PROVING_MIN_WH,
+  CONTROLLERS, WIRINGS, capacityLabel, provingRunShortfall, showsProvenBuild, PROVING_MIN_WH,
 } from '../src/renderer/game/systems/ebikeBench.js';
 import { defaultMilestoneState } from '../src/renderer/game/systems/milestoneEngine.js';
 
@@ -324,4 +324,17 @@ test('My pack with no workshop record cannot complete the Proving Run', () => {
   assert.equal(r.ok, false);
   assert.equal(r.reason, 'pack_not_built');
   assert.equal(r.state, forged);
+});
+
+test('after the run is logged, a changed design is not shown as the finished e-bike', () => {
+  let s = stateWith(GOOD, TOUR);
+  s = recordTrial(recordBench(s).state).state;
+  const ride = simulateTrial(GOOD, TOUR);
+  assert.equal(showsProvenBuild(s), false);
+  s = completeProvingRun(s, ride.limitingSegment).state;
+  assert.equal(showsProvenBuild(s), true);
+  const changed = setDesignChoice(s, 'controller', 'c36');
+  assert.equal(getEbikeState(changed).proven, true, 'the logged proof stays');
+  assert.equal(showsProvenBuild(changed), false);
+  assert.equal(showsProvenBuild(setDesignChoice(changed, 'controller', 'c48')), true);
 });

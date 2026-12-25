@@ -32,7 +32,7 @@ import {
   DESIGN_SLOTS, ASSIST_LEVELS, ROUTE, LIMITS,
   specSheet, runBenchTest, simulateTrial, designKey,
   getEbikeState, setDesignChoice, setAssistChoice, recordBench, recordTrial,
-  completeProvingRun, savedTrialMatches, capacityLabel, provingRunShortfall,
+  completeProvingRun, savedTrialMatches, capacityLabel, provingRunShortfall, showsProvenBuild,
 } from '../systems/ebikeBench.js';
 import { getBatteryState, unlockedStageCount } from '../systems/batteryPack.js';
 
@@ -292,8 +292,11 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
     this._box(L.panel.x, L.panel.y, L.panel.w, L.panel.h, C.panel, C.panelEdge);
     this._text(L.title.x, L.title.y, "E-bike bench", { fontSize: '22px', fontStyle: 'bold', color: '#ffd27a' });
-    if (L.subtitle?.show !== false) this._text(L.title.x, L.title.y + 26, eb.proven ? 'Proving run logged — your e-bike is complete.' : 'Assemble, test on the stand, then prove it on the road.', {
-      fontSize: '12px', color: eb.proven ? C.goodText : C.dimText,
+    if (L.subtitle?.show !== false) this._text(L.title.x, L.title.y + 26, showsProvenBuild(this._gs())
+      ? 'Proving run logged — your e-bike is complete.'
+      : eb.proven ? 'Your proven e-bike is logged. This design has not been proven.'
+        : 'Assemble, test on the stand, then prove it on the road.', {
+      fontSize: '12px', color: showsProvenBuild(this._gs()) ? C.goodText : C.dimText,
     });
     this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, 'X', () => this._close(), { fontSize: 15 });
 
@@ -520,8 +523,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   /** Hero picture: the registered art when there is some, a drawn bike otherwise. */
   _drawPreview(r) {
-    const eb = this._eb;
-    const heroKey = ebikeArtKey(eb.proven ? 'ebike_complete_side' : 'ebike_frame', this);
+    const proven = showsProvenBuild(this._gs());
+    const heroKey = ebikeArtKey(proven ? 'ebike_complete_side' : 'ebike_frame', this);
     const s = this._spec;
     if (heroKey) {
       const img = this.add.image(r.x + r.w / 2, r.y + r.h - 8, heroKey).setOrigin(0.5, 1);
@@ -529,7 +532,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       img.setScale(Math.max(1, Math.floor(scale)) === 1 ? scale : Math.floor(scale));
       this._add(img);
       // Chosen parts shown as chips along the bottom when only the bare frame is registered.
-      if (!eb.proven) this._drawPartChips(r);
+      if (!proven) this._drawPartChips(r);
       return;
     }
     const g = this.add.graphics();
@@ -587,7 +590,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
     g.lineStyle(gaugeW, 0x14100c, 1);
     g.lineBetween(px - packLen / 2 + 3, seat.y + 12, rx + 21, wy - 6);
     this._add(g);
-    this._text(r.x + r.w / 2, r.y + r.h - 12, eb.proven ? 'Proving run logged' : 'Your build', { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0.5);
+    this._text(r.x + r.w / 2, r.y + r.h - 12, proven ? 'Proving run logged' : 'Your build', { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 0.5);
   }
 
   _drawPartChips(r) {
