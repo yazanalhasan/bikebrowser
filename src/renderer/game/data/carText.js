@@ -22,6 +22,7 @@ const draft = (text) => Object.freeze({ speaker: 'Zuzu', id: null, text });
 export const CAR_UI = Object.freeze({
   thinking: 'Zuzu (thinking)',
   next: 'Next',
+  close: 'Close',
   nextQuest: 'Next quest',
   testButton: 'Test',
   testHint: 'Move the slider. Then press Test.',

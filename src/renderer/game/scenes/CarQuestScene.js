@@ -7,10 +7,10 @@
  *
  * Preview only: not in SCENE_LIST and not reachable from the game yet (see
  * pages/CarPreviewPage.jsx). It never touches the save itself: whoever runs
- * it provides `gameState` and `persistCar` in the registry. No speech.
+ * it provides `gameState`, `persistCar` and `closeCar` in the registry. No speech.
  *
  * Input: mouse / touch (tap or drag), keyboard (up/down move the focus ring,
- * left/right move a slider, Enter or Space presses). Each slider also has a
+ * left/right move a slider, Enter or Space presses, Escape closes). Each slider also has a
  * "-" and a "+" button that move it one step.
  */
 
@@ -208,6 +208,8 @@ export default class CarQuestScene extends Phaser.Scene {
     this._ring = this.add.graphics().setDepth(3);
     this._choices = CHOICE_SLOTS.map((name) => this._button(name));
     this._next = this._button('next');
+    this._close = this._button('close');
+    this._show(this._close, CAR_UI.close, () => this.registry.get('closeCar')?.());
     this._test = this._button('testButton');
     this._sliders = [...SLIDER_SLOTS.map((name) => this._slider(name)), this._slider('camelSlider')];
   }
@@ -229,6 +231,7 @@ export default class CarQuestScene extends Phaser.Scene {
     if (this._seenKeys.has(event)) return;
     this._seenKeys.add(event);
     if (!this._keys) { this._keys = true; this._drawFocus(); }
+    if (event.key === 'Escape') { this._close.onClick?.(); return; }
     const items = this._focusables();
     if (!items.length) return;
     const item = items[this._focus % items.length];
@@ -244,7 +247,7 @@ export default class CarQuestScene extends Phaser.Scene {
 
   _focusables() {
     const [first, second, camel] = this._sliders;
-    return [this._next, ...this._choices, first, second, this._test, camel]
+    return [this._next, ...this._choices, first, second, this._test, camel, this._close]
       .filter((i) => (i.bg ? i.bg.visible : Boolean(i.key)));
   }
 
@@ -359,7 +362,7 @@ export default class CarQuestScene extends Phaser.Scene {
   /** Names of words that do not fit their box, even at the smallest size. */
   debugOverflow() {
     const long = this._labels.filter((t) => t.visible && t.height > t.getData('box').h + 1).map((t) => t.getData('name'));
-    const buttons = [this._next, this._test, ...this._choices].filter((b) => b.bg.visible && b.text.height > b.r.h).map((b) => b.name);
+    const buttons = [this._next, this._test, this._close, ...this._choices].filter((b) => b.bg.visible && b.text.height > b.r.h).map((b) => b.name);
     return [...long, ...buttons];
   }
 }

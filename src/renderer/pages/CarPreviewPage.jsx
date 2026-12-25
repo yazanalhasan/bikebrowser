@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Phaser from 'phaser';
 import CarQuestScene from '../game/scenes/CarQuestScene.js';
 import { CAR_SCENES } from '../game/systems/carQuests/index.js';
@@ -21,6 +22,9 @@ function loadPreview() {
  */
 export default function CarPreviewPage() {
   const parentRef = useRef(null);
+  const navigate = useNavigate();
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
 
   useEffect(() => {
     const el = parentRef.current;
@@ -40,6 +44,7 @@ export default function CarPreviewPage() {
       callbacks: {
         preBoot: (g) => {
           g.registry.set('gameState', loadPreview());
+          g.registry.set('closeCar', () => navigateRef.current('/'));
           g.registry.set('persistCar', (state) => localStorage.setItem(CAR_PREVIEW_SAVE_KEY, JSON.stringify(state)));
         },
       },

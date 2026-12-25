@@ -260,6 +260,19 @@ test('cooling: one task at a time, the camel comes when the engine is finished',
   assert.deepEqual(game.view().sliders.map((s) => s.key), ['camel']);
 });
 
+test('every screen shape has a close button, clear of the title row and pictures', () => {
+  const layout = JSON.parse(readFileSync('public/layouts/car-quest.layout.json', 'utf8'));
+  for (const extra of [{}, layout.portrait.objects, layout.landscapeCompact.objects]) {
+    const objects = { ...layout.objects, ...extra };
+    const c = objects.close;
+    assert.ok(c && c.h >= 46 - 2 && c.w >= 56, 'no close button to tap');
+    for (const name of ['title', 'note', 'art', 'readBox', 'tool0', 'tool1', 'tool2', 'tool3', 'tool4']) {
+      const r = objects[name];
+      assert.ok(c.x >= r.x + r.w || r.x >= c.x + c.w || c.y >= r.y + r.h || r.y >= c.y + c.h, `close covers ${name}`);
+    }
+  }
+});
+
 test('the preview goes through every scene in the written order', () => {
   assert.deepEqual(CAR_SCENES.map((d) => d.id), ['cooling', 'braking', 'suspension', 'dream', 'stiffness', 'voltage', 'aero']);
 });

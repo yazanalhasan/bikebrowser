@@ -157,6 +157,18 @@ test('cooling plays with the keyboard alone and stays done after a reload', asyn
   expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
 });
 
+for (const size of SIZES) {
+  test(`${size.name}: the close button leaves the car build`, async ({ page }) => {
+    await page.setViewportSize(size.use.viewport);
+    await open(page, 'braking');
+    const close = (await ask(page, 'braking', 'debugControls')).close;
+    expect(close.h).toBeGreaterThanOrEqual(44);
+    await page.mouse.click(close.x + close.w / 2, close.y + close.h / 2);
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/');
+    expect(await page.evaluate((key) => localStorage.getItem(key), PLAYER_KEY)).toBe(PLAYER_SAVE);
+  });
+}
+
 test('the - and + buttons move a slider one step', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await open(page, 'aero');
