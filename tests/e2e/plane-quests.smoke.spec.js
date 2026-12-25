@@ -15,6 +15,7 @@ const KEYS = {
   balance: 'PlaneBalanceScene',
   drag: 'PlaneDragScene',
   engine: 'PlaneEngineScene',
+  controls: 'PlaneControlsScene',
 };
 
 const sceneReady = (page, key) => page.waitForFunction((k) => {
@@ -112,8 +113,16 @@ const PLAYS = {
     expect(await said(page, key)).toContain("we're over");
     await shot('3-cleared');
   },
+  controls: async (page, key, shot) => {
+    for (const [airspeed, deflection] of [['cruise', 1], ['cruise', 2], ['cruise', 4], ['slow', 4]]) {
+      await press(page, key, `airspeed_${airspeed}`);
+      await slide(page, key, 'deflection', deflection);
+      await fly(page, key);
+      await shot(`2-${airspeed}-${deflection}`);
+    }
+  },
 };
-const PREDICT = { stall: 'stall', balance: 'tip_up', drag: 'less_room', engine: 'less' };
+const PREDICT = { stall: 'stall', balance: 'tip_up', drag: 'less_room', engine: 'less', controls: 'costs_speed' };
 
 for (const [id, key] of Object.entries(KEYS)) {
   for (const [size, [width, height]] of Object.entries(SIZES)) {
@@ -146,3 +155,35 @@ for (const [id, key] of Object.entries(KEYS)) {
     });
   }
 }
+
+test('the last quest ends the airplane segment, after all the others', async ({ page }) => {
+  const key = KEYS.controls;
+  await page.addInitScript(() => {
+    const quests = Object.fromEntries(['runway', 'stall', 'balance', 'drag', 'engine']
+      .map((id) => [id, { done: true, predictedRight: true }]));
+    const controls = {
+      introSeen: true, prediction: 'costs_speed', seen: { small: true, neat: true, big: true, slowStall: true },
+    };
+    localStorage.setItem('bikebrowser_plane_preview', JSON.stringify({ plane: { quests, controls } }));
+  });
+  await page.goto('/preview-plane?quest=controls');
+  await sceneReady(page, key);
+  await press(page, key, 'name');
+  while (await has(page, key, 'next')) await press(page, key, 'next');
+  await page.screenshot({ path: path.join(SHOT_DIR, 'complete-last-line.png') });
+  await press(page, key, 'last');
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('bikebrowser_plane_preview'))
+    .spaceship_thrust.complete)).toBe(true);
+});
+
+test('each finished quest offers the next one', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('bikebrowser_plane_preview', JSON.stringify({
+    plane: { quests: { runway: { done: true }, stall: { done: true } } },
+  })));
+  await page.goto('/preview-plane');
+  await sceneReady(page, 'PlaneRunwayScene');
+  await press(page, 'PlaneRunwayScene', 'lesson');
+  await sceneReady(page, 'PlaneStallScene');
+  await press(page, 'PlaneStallScene', 'lesson');
+  await sceneReady(page, 'PlaneBalanceScene');
+});

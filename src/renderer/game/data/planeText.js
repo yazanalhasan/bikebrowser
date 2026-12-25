@@ -237,3 +237,49 @@ export const PLANE_ENGINE_TEXT = Object.freeze({
   notebook: 'High up: less lift and less engine. Plan before you go.',
   jamilla: "An elephant can't fill up on a tiny meal. Your engine can't fill up on thin air.",
 });
+
+export const PLANE_CONTROLS_TEXT = Object.freeze({
+  title: 'Turning',
+  intro: [
+    GYALTHANG,
+    ['Narrator', 'The airstrip is behind the hill. You need to turn.'],
+    ['Zuzu', 'Stick all the way over. Fastest turn ever.'],
+    ['Narrator', 'Ailerons are small flaps on the back of each wing tip. They roll the plane.'],
+  ],
+  again: ['Zuzu', 'Turn practice. Gentle or big?'],
+  story: { test: 'Pick a speed. Move the stick. Then turn!', done: 'You can turn the plane!' },
+  question: 'If I move the stick more, what happens to the turn?',
+  choices: { free: 'Faster turn, and nothing else changes', costs_speed: 'Faster turn, but I lose some speed', none: 'No change' },
+  toggle: { cruise: 'Good speed', slow: 'Already slow' },
+  meters: { turn: 'Turn', speed: 'Speed' },
+  strip: 'Airstrip',
+  stallWarning: 'STALL!',
+  slider: { label: 'Stick', marks: ['Small', 'Medium', 'Large', 'All the way'] },
+  action: 'Turn!',
+  busy: 'Turning...',
+  idle: 'Watch the speed bar.',
+  lines: {
+    small: [['Zuzu', "We'll be turning until dinner."]],
+    neat: [['Zuzu', 'Nailed it.']],
+    big: [['Zuzu', "Quick! But look, my speed's dropping."]],
+    slowStall: [['Zuzu', 'Too slow for that! Ease off!'], ['Narrator', 'Lower the nose. Ease the stick.']],
+    slowTurn: [['Narrator', 'Slow and gentle. The plane still turns.']],
+  },
+  checklist: {
+    small: 'A small move at good speed',
+    neat: 'A medium move at good speed',
+    big: 'A large move at good speed',
+    slowStall: 'A large move when slow',
+  },
+  name: [
+    ['Narrator', 'A small part in the right place can steer a big plane.'],
+    ['Narrator', 'Big moves cost speed. When you are slow, be gentle.'],
+  ],
+  feedback: {
+    costs_speed: ['Zuzu', 'Yes. A bigger move turns faster, and it costs speed.'],
+    free: ['Narrator', 'It did turn faster. It also slowed you down.'],
+    none: ['Narrator', 'The stick changes the wings. The turn changed.'],
+  },
+  notebook: 'Small flap, big plane. Gentle when slow.',
+  jamilla: "That's my buffalo's nose ring! Small spot, gentle touch, big animal.",
+});

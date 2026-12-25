@@ -4,16 +4,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { PLANE_QUEST_IDS } from '../src/renderer/game/systems/planeFlight.js';
-import { PLANE_SCENE_KEYS } from '../src/renderer/game/systems/planeQuest.js';
+import { PLANE_SCENE_KEYS, completesPlane } from '../src/renderer/game/systems/planeQuest.js';
+import { recordPlaneQuest } from '../src/renderer/game/systems/planeProgress.js';
 import * as text from '../src/renderer/game/data/planeText.js';
 import stall from '../src/renderer/game/systems/planeStallQuest.js';
 import balance from '../src/renderer/game/systems/planeBalanceQuest.js';
 import drag from '../src/renderer/game/systems/planeDragQuest.js';
 import engine from '../src/renderer/game/systems/planeEngineQuest.js';
+import controls from '../src/renderer/game/systems/planeControlsQuest.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT], [drag, text.PLANE_DRAG_TEXT], [engine, text.PLANE_ENGINE_TEXT]];
+const QUESTS = [[stall, text.PLANE_STALL_TEXT], [balance, text.PLANE_BALANCE_TEXT], [drag, text.PLANE_DRAG_TEXT], [engine, text.PLANE_ENGINE_TEXT], [controls, text.PLANE_CONTROLS_TEXT]];
 
 /** Intro read and a prediction made. */
 const ready = (quest, choice = quest.rightChoice) => quest.predict(quest.seeIntro({}), choice);
@@ -146,4 +148,24 @@ test('engine: thin air is too weak at full throttle until the cargo is lighter',
   assert.equal(engine.test(s).result.line, 'cleared');
   s = engine.finish(s);
   assert.equal(s.plane.quests.engine.predictedRight, true);
+});
+
+test('turning: a large move is fine at speed and stalls only when slow', () => {
+  let s = ready(controls);
+  for (const deflection of [1, 2, 4]) s = run(controls, s, { airspeed: 'cruise', deflection }).state;
+  assert.equal(controls.canName(s), false);
+  assert.equal(run(controls, s, { airspeed: 'slow', deflection: 2 }).result.line, 'slowTurn');
+  const stalled = run(controls, s, { airspeed: 'slow', deflection: 4 });
+  assert.equal(stalled.result.outcome, 'stall');
+  s = controls.finish(stalled.state);
+  assert.equal(s.plane.quests.controls.predictedRight, true);
+});
+
+test('the sixth quest completes the plane for the spaceship', () => {
+  let s = {};
+  for (const id of PLANE_QUEST_IDS.filter((q) => q !== 'controls')) s = recordPlaneQuest(s, id);
+  assert.equal(completesPlane(s, 'controls'), true);
+  assert.equal(completesPlane(s, 'runway'), false, 'a replay does not complete it');
+  s = recordPlaneQuest(s, 'controls');
+  assert.equal(s.spaceship_thrust.complete, true);
 });
