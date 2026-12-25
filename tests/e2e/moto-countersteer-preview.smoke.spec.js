@@ -25,6 +25,8 @@ for (const view of VIEWS) {
       await settled(b);
       expect((await b.read('debugState')).round).toBe(1);
       expect((await b.read('debugState')).message).toContain('I went right');
+      // The bike is still shown gone right while the child reads why.
+      expect((await b.read('debugState')).turned).toBe('right');
       await b.shot('2-wrong-way');
 
       await b.story();
@@ -35,9 +37,12 @@ for (const view of VIEWS) {
       // Both directions have been seen, but the right bend is still to ride.
       expect((await b.read('debugState')).round).toBe(2);
       expect((await b.read('debugState')).step).toBe('test');
+      expect((await b.read('debugState')).turned).toBe('left');
       await b.shot('4-right-bend');
 
       await b.story();
+      // Read through: the right bend is next and the bike is upright again.
+      expect((await b.read('debugState')).turned).toBeNull();
       await b.press('push_right');
       await settled(b);
       expect((await b.read('debugState')).step).toBe('name');

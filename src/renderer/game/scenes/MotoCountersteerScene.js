@@ -32,6 +32,8 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     this._round = data?.round ?? 1;
     this._bothRidden = data?.bothRidden ?? false;
     this._anim = null;
+    // The last push stays on screen, so there is something to look at while reading.
+    this._held = data?.held ?? null;
   }
 
   update() {
@@ -46,7 +48,7 @@ export default class MotoCountersteerScene extends MotoBenchScene {
   _keep() {
     // A turned phone does not replay the slow motion; it jumps to the end.
     if (this._anim) this._finishPush();
-    return { ...super._keep(), round: this._round, bothRidden: this._bothRidden };
+    return { ...super._keep(), round: this._round, bothRidden: this._bothRidden, held: this._held };
   }
 
   /** Both bends are ridden before anything is named. */
@@ -64,6 +66,7 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     const wasDone = this._progress().done;
     const r = recordTest(this._gs(), 'countersteer', { push: side, speed: 'road' });
     if (!r.ok) return;
+    this._held = null;
     this._anim = {
       side, round: this._round, wasDone, correct: side === this._wanted(), stage: -1, start: this.time.now,
     };
@@ -87,6 +90,7 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     const a = this._anim;
     this._showStage(T.steps.length - 1);
     this._anim = null;
+    this._held = { side: a.side, round: a.round, correct: a.correct };
     if (a.correct && a.round === 1) this._round = 2;
     if (a.correct && a.round === 2) {
       this._bothRidden = true;
@@ -98,9 +102,18 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     this._dirty = true;
   }
 
+  /** The push on screen: the one playing, or else the finished one. */
+  _shown() {
+    if (this._anim) return this._anim;
+    const h = this._held;
+    // A finished left bend gives way to the right bend once it has been read.
+    if (!h || (h.correct && h.round === 1 && !this._unread())) return null;
+    return { ...h, stage: T.steps.length - 1 };
+  }
+
   _stepLine(step) {
     // The road turns over once a round is finished, so the words follow it.
-    if (step === 'test') return this._round === 1 ? T.testStep : T.round2Step;
+    if (step === 'test') return (this._shown()?.correct ? this._shown().round : this._round) === 1 ? T.testStep : T.round2Step;
     if (step === 'predict') return MOTORCYCLE_SYSTEM_TEXT.countersteer.question;
     return step === 'name' ? T.nameStep : T.doneStep;
   }
@@ -110,8 +123,9 @@ export default class MotoCountersteerScene extends MotoBenchScene {
     this._text(L.safety.x, L.safety.y, T.safety, { fontSize: '13px', color: C.warnText, wordWrap: { width: L.safety.w } });
 
     const a = this._anim;
-    const bend = (a ? a.round : this._round) === 1 ? -1 : 1;
-    const pose = a ? { ...countersteerResult({ push: a.side, speed: 'road' }), stage: a.stage } : null;
+    const shown = this._shown();
+    const bend = (shown ? shown.round : this._round) === 1 ? -1 : 1;
+    const pose = shown ? { ...countersteerResult({ push: shown.side, speed: 'road' }), stage: shown.stage } : null;
     this._drawRoad(L.road, bend, pose);
     this._drawRear(L.rear, pose);
 
@@ -203,6 +217,10 @@ export default class MotoCountersteerScene extends MotoBenchScene {
   }
 
   debugState() {
-    return { ...super.debugState(), round: this._round, busy: Boolean(this._anim) };
+    const shown = this._shown();
+    // Which way the drawn bike has turned, or null while it is upright and waiting.
+    const turned = shown?.stage === T.steps.length - 1
+      ? countersteerResult({ push: shown.side, speed: 'road' }).turn : null;
+    return { ...super.debugState(), round: this._round, busy: Boolean(this._anim), turned };
   }
 }
