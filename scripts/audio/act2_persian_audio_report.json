@@ -1,0 +1,122 @@
+[
+ {
+  "file": "act2-persian/car_start",
+  "seconds": 1.85,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -16.8,
+  "true_peak_dbtp": -10.1
+ },
+ {
+  "file": "act2-persian/car_cooling",
+  "seconds": 3.0,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.8,
+  "true_peak_dbtp": -11.5
+ },
+ {
+  "file": "act2-persian/fit_cooling_system",
+  "seconds": 1.44,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.1,
+  "true_peak_dbtp": -10.2
+ },
+ {
+  "file": "act2-persian/fit_sand_tires",
+  "seconds": 1.36,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.1,
+  "true_peak_dbtp": -10.0
+ },
+ {
+  "file": "act2-persian/fit_water_tank",
+  "seconds": 1.49,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -18.2,
+  "true_peak_dbtp": -11.1
+ },
+ {
+  "file": "act2-persian/fit_roof_rack",
+  "seconds": 1.28,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -16.6,
+  "true_peak_dbtp": -9.8
+ },
+ {
+  "file": "act2-persian/guide_greet",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.4,
+  "true_peak_dbtp": -12.2
+ },
+ {
+  "file": "act2-persian/guide_hint",
+  "seconds": 0.85,
+  "lufs": -20.0,
+  "mp3_lufs": -20.7,
+  "max_momentary_lufs": -17.3,
+  "true_peak_dbtp": -10.9
+ },
+ {
+  "file": "act2-persian/word_pick",
+  "seconds": 0.38,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -19.6,
+  "true_peak_dbtp": -12.0
+ },
+ {
+  "file": "act2-persian/word_match",
+  "seconds": 0.95,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.1,
+  "true_peak_dbtp": -9.9
+ },
+ {
+  "file": "act2-persian/word_try_again",
+  "seconds": 1.05,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.8,
+  "true_peak_dbtp": -12.1
+ },
+ {
+  "file": "act2-persian/word_round_complete",
+  "seconds": 1.35,
+  "lufs": -20.0,
+  "mp3_lufs": -20.5,
+  "max_momentary_lufs": -17.7,
+  "true_peak_dbtp": -11.9
+ },
+ {
+  "file": "act2-persian/region_complete",
+  "seconds": 2.75,
+  "lufs": -16.1,
+  "mp3_lufs": -16.5,
+  "max_momentary_lufs": -13.9,
+  "true_peak_dbtp": -7.4
+ },
+ {
+  "file": "act2-persian/car_ride",
+  "seconds": 8.0,
+  "lufs": -20.0,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -19.7,
+  "true_peak_dbtp": -11.5
+ },
+ {
+  "file": "act2-persian/workshop_channel",
+  "seconds": 32.0,
+  "lufs": -16.0,
+  "mp3_lufs": -16.2,
+  "max_momentary_lufs": -14.9,
+  "true_peak_dbtp": -6.8
+ }
+]
