@@ -1,0 +1,432 @@
+[
+  {
+    "key": "dog_sled_idle",
+    "animal": "dog_sled",
+    "frame": "idle",
+    "file": "public/game/husbandry/canids/dog_sled_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      54,
+      64
+    ],
+    "sha256": "48349b7ccbebc2e9e8f75d6bb3686d241d4d91177b9cfd31cc8ea2937f788322",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 2074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3) with a dark grey face mask, thick double coat, upright pointed ears, a bushy tail curled over its back, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "3bf20f6aa36d44d9961cd3c70037fea746bc67b97714379aeb65030cd0b07f0f",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "dog_sled_action",
+    "animal": "dog_sled",
+    "frame": "action",
+    "file": "public/game/husbandry/canids/dog_sled_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      54,
+      64
+    ],
+    "sha256": "a993f78e87fe87a3ebd127cd7e77064ee87a79a554cff009737ea9a13a7077a9",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 4074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3), dark grey face mask, upright pointed ears, bushy curled tail, trotting with one front paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.8,
+    "init_image": "dog_sled_idle_2074_raw.png",
+    "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "dog_wool_idle",
+    "animal": "dog_wool",
+    "frame": "idle",
+    "file": "public/game/husbandry/canids/dog_wool_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      56,
+      46
+    ],
+    "sha256": "93ad34dd50766f8fc829883aaa738ee95849f4526c965fea4f417bcb22923ebf",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 1074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog with a thick woolly coat like a shorn-sheep cloud, floppy ears, short curled tail, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "f41817b6245dd4fb2d19bfb76c894115e702c4c303eff12556907d1938f520ab",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "dog_wool_action",
+    "animal": "dog_wool",
+    "frame": "action",
+    "file": "public/game/husbandry/canids/dog_wool_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      56,
+      52
+    ],
+    "sha256": "068e2c4e017bba5fbbcfafd8af3bfc72b20d799793aedda9b2370ea94e8dc008",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 4000,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.8,
+    "init_image": "dog_wool_idle_1074_raw.png",
+    "raw_sha256": "9f573ca8fe1ddff31f2123e1761502b55e683e19459ad9880f3ee8ad684178a8",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "dog_mastiff_idle",
+    "animal": "dog_mastiff",
+    "frame": "idle",
+    "file": "public/game/husbandry/canids/dog_mastiff_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      76,
+      66
+    ],
+    "sha256": "61cda8dd14a2f6cdb6dd998ca1fbd61fef2def6d4b56f853b652b4e35212c0e7",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 1037,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, broad head with a dark muzzle, drooping ears, thick legs, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "b7382d981e2a87be2b485f92138be95dc990094e774bc60786a4924348095c24",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "dog_mastiff_action",
+    "animal": "dog_mastiff",
+    "frame": "action",
+    "file": "public/game/husbandry/canids/dog_mastiff_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      76,
+      67
+    ],
+    "sha256": "5a21a5a0a6345730bc2a963c056d53702aa868ce715e3d4bb6b6998507f6071d",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 4074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.8,
+    "init_image": "dog_mastiff_idle_1037_raw.png",
+    "raw_sha256": "723993df13937f7dc0c57765268ec2fc91253acc46fcb21477005c22df0ccf28",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "dog_swahili_idle",
+    "animal": "dog_swahili",
+    "frame": "idle",
+    "file": "public/game/husbandry/canids/dog_swahili_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      64,
+      61
+    ],
+    "sha256": "1082958031ebf0cb6c65291d018e1665791d2fff171912337d488b8fd7b0eeaa",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 1037,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "67e52eae6783a9850cf2f0d46312c414a3d5fb94102d320040295671ae5cb730",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left",
+    "card": 337
+  },
+  {
+    "key": "dog_swahili_action",
+    "animal": "dog_swahili",
+    "frame": "action",
+    "file": "public/game/husbandry/canids/dog_swahili_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      64,
+      58
+    ],
+    "sha256": "873cb2ccf31f592e9572bd5344754414389250fc80dbe90145ff712ea4f23f27",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 4000,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.8,
+    "init_image": "dog_swahili_idle_1037_raw.png",
+    "raw_sha256": "0b66215adea6eb675ee5be8649a14298ca5b8f3be4384972b63c417233777327",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size, mirrored to face left",
+    "card": 337
+  },
+  {
+    "key": "fox_silver_idle",
+    "animal": "fox_silver",
+    "frame": "idle",
+    "file": "public/game/husbandry/canids/fox_silver_idle.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      50,
+      52
+    ],
+    "sha256": "08e21403a1f05f53eb2baad98f502f20fa6069cc58e9410491facdcb360e3084",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 2074,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, slender legs, standing curious, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 1.0,
+    "init_image": null,
+    "raw_sha256": "c8c70c7380ef85ce6f0ff4140e042fea4168bc5cfe16d2355b6c0616ef00ec7e",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  },
+  {
+    "key": "fox_silver_action",
+    "animal": "fox_silver",
+    "frame": "action",
+    "file": "public/game/husbandry/canids/fox_silver_action.png",
+    "kind": "prop",
+    "anchor": "ground",
+    "max_px": 128,
+    "size": [
+      49,
+      52
+    ],
+    "sha256": "b6b639d7012c83c6fda6af70bd692e19b71bbf46f64a10063fea874e3a5e357f",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "seed": 4000,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, playful pounce pose with front paws down and rump up, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "denoise": 0.8,
+    "init_image": "fox_silver_idle_2074_raw.png",
+    "raw_sha256": "232dc717286bf8ec76b0071c69362ae363585eebee94e7ba6a886898b84d3077",
+    "gpu_index": 0,
+    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "card": 337
+  }
+]
