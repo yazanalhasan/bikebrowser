@@ -418,7 +418,7 @@ export default class MCPSystem {
     if (player.health < 0.25 && !this._hintedLowHealth) {
       // Emit event → AI adapter picks it up and generates enhanced hint
       // Also push immediate deterministic alert
-      this._pushAlert('low_health', 'Health is low. Find healing plants or use a crafted salve.', 'warning');
+      this._pushAlert('low_health', 'Health is low. Rest and tell a grown-up.', 'warning');
       this._hintedLowHealth = true;
     }
     if (player.health >= 0.5) this._hintedLowHealth = false;

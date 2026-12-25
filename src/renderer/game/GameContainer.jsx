@@ -33,7 +33,7 @@ import { CATEGORY_ICONS, PHASE_NAMES } from './data/milestones.js';
 import { canCraft, craft, getAllRecipes } from './systems/craftingSystem.js';
 import { completeFieldLesson } from './systems/interactionManager.js';
 import { evaluateAct1 } from './systems/act1Progress.js';
-import ITEMS from './data/items.js';
+import ITEMS, { itemName } from './data/items.js';
 import MaterialLogEntry from './components/MaterialLogEntry.jsx';
 import HudIcon from './components/HudIcon.jsx';
 import { itemSlot, shopSlot } from './ui/hudIcons.js';
@@ -216,7 +216,7 @@ function getDialogPrimaryAction(dialog, state) {
       label: hasRequiredItem
         ? 'Continue'
         : craftCheck.canCraft
-          ? `Craft ${step.requiredRecipe.replace(/_/g, ' ')}`
+          ? `Craft ${itemName(step.requiredRecipe)}`
           : 'Close',
       canAdvance: hasRequiredItem || craftCheck.canCraft,
       craftRecipe: !hasRequiredItem && craftCheck.canCraft ? step.requiredRecipe : null,
@@ -227,7 +227,7 @@ function getDialogPrimaryAction(dialog, state) {
   if (step.type === 'use_item') {
     const hasRequiredItem = hasItem(inventory, step.requiredItem);
     return {
-      label: hasRequiredItem ? `Use ${step.requiredItem.replace(/_/g, ' ')}` : 'Close',
+      label: hasRequiredItem ? `Use ${itemName(step.requiredItem)}` : 'Close',
       canAdvance: hasRequiredItem,
       hint: step.hint || 'Find the required item first.',
     };
@@ -2670,7 +2670,7 @@ function CraftingPanel({ state, craftResult, onCraft, onClose }) {
 
       <div className="flex-1 overflow-y-auto px-3 py-2">
         <div className="rounded-lg bg-amber-50 border border-amber-200 px-2 py-1.5 mb-2 text-[11px] text-amber-900 leading-snug">
-          Crafts plant remedies (Desert Sun Balm, Healing Salve). For quest gear like Protective Coating or Plant Composite, use the Garage Workbench.
+          Crafts plant remedies (Desert Sun Balm, Resin Wax). For quest gear like Protective Coating or Plant Composite, use the Garage Workbench.
         </div>
         {/* Craft result feedback */}
         {craftResult && (

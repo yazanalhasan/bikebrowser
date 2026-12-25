@@ -59,7 +59,7 @@ export function fallbackGameplayHint(payload) {
     return { hint: 'Critical dehydration! Prickly pear fruit restores hydration. Barrel cactus works but causes nausea.', reason: 'Desert heat drains water fast.', nextAction: 'Find prickly pear or water.', priority: 'high', source: 'fallback' };
   }
   if (p.health < 0.2) {
-    return { hint: 'Health critical. Craft a healing salve (creosote + agave) or eat mesquite pods.', reason: 'Low health means you cannot survive further damage.', nextAction: 'Heal immediately.', priority: 'high', source: 'fallback' };
+    return { hint: 'Health critical. Rest somewhere cool and tell a grown-up.', reason: 'Low health means you cannot survive further damage.', nextAction: 'Heal immediately.', priority: 'high', source: 'fallback' };
   }
   if (env.temperature > 0.7 && p.hydration < 0.4) {
     return { hint: 'Extreme heat + low water is dangerous. Find shade and hydrate.', reason: 'Heat accelerates dehydration.', nextAction: 'Seek shade, then find water.', priority: 'high', source: 'fallback' };

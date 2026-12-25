@@ -272,18 +272,17 @@ function generateSurvivalQuest(questId, context, mcpState) {
   return {
     id: questId,
     title: 'Heal Yourself',
-    description: 'Your health is critical. Craft or find something to heal.',
+    description: 'Your health is low. Stop, tell a grown-up, and rest.',
     giver: 'mrs_ramirez',
     category: 'dynamic',
     dynamic: true,
     steps: [
-      { id: 'warn', type: 'dialogue', text: 'Zuzu, you\'re hurt! Creosote has anti-inflammatory properties. Find some and make a salve.' },
-      { id: 'forage', type: 'forage', text: 'Find creosote leaves for healing.', requiredItem: 'creosote_leaves', hint: 'Creosote bushes grow in dry desert areas.' },
-      { id: 'complete', type: 'complete', text: 'Good — creosote resin fights inflammation. But remember: too much is toxic to the liver!' },
+      { id: 'warn', type: 'dialogue', text: 'Zuzu, you\'re hurt! Stop and tell a grown-up. A scrape gets washed with soap and clean water. Wild plants are not medicine.' },
+      { id: 'complete', type: 'complete', text: 'Good. Telling a grown-up is the right first step. Now rest.' },
     ],
     reward: { items: [], xp: 25, zuzubucks: 12, reputation: 5 },
-    learningGoal: 'Emergency healing from desert plants.',
-    systemsUsed: ['ecology', 'foraging', 'pharmacology'],
+    learningGoal: 'Get help from a grown-up when you are hurt.',
+    systemsUsed: ['ecology'],
   };
 }
 

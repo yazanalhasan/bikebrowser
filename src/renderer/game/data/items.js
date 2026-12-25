@@ -87,7 +87,7 @@ const ITEMS = {
   creosote_leaves: {
     id: 'creosote_leaves',
     name: 'Creosote Leaves',
-    description: 'Fragrant, resinous leaves with anti-inflammatory properties. Use with caution.',
+    description: 'Fragrant, resinous leaves. Not medicine: never eat them or put them on a cut.',
     icon: '🌿',
     category: 'foraged',
     stackable: true,
@@ -176,8 +176,8 @@ const ITEMS = {
   },
   agave_fiber: {
     id: 'agave_fiber',
-    name: 'Agave Fiber & Sap',
-    description: 'Strong fibers for binding and healing sap for wounds.',
+    name: 'Agave Fiber',
+    description: 'Strong fibers for rope and cord. The sap can sting skin.',
     icon: '🧵',
     category: 'foraged',
     stackable: true,
@@ -223,12 +223,12 @@ const ITEMS = {
 
   healing_salve: {
     id: 'healing_salve',
-    name: 'Healing Salve',
-    description: 'Anti-inflammatory salve for cuts and scrapes. Heals over time.',
+    name: 'Resin Wax',
+    description: 'Waxy creosote resin worked into agave fiber. For bikes and gear, never for skin or eating.',
     icon: '🧴',
     category: 'crafted',
     stackable: true,
-    effectType: 'anti_inflammatory',
+    effectType: 'protective',
   },
   energy_cake: {
     id: 'energy_cake',

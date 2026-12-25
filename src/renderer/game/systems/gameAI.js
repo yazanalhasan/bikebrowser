@@ -213,7 +213,7 @@ export default class GameAISystem {
       return 'Critical dehydration! Prickly pear fruit restores hydration. Barrel cactus pulp works too, but causes nausea.';
     }
     if (player.health < 0.2) {
-      return 'Health critical. Craft a healing salve (creosote + agave) or eat mesquite pods for energy.';
+      return 'Health critical. Rest somewhere cool and tell a grown-up.';
     }
     if (environment.temperature > 0.75 && player.hydration < 0.4) {
       return 'Extreme heat is draining your water fast. Find shade and drink before continuing.';
@@ -344,7 +344,7 @@ export default class GameAISystem {
   // ── MCP Event Handlers ─────────────────────────────────────────────────────
 
   _onLowHealth(payload) {
-    this._pushHint('Health low. Craft a healing salve or eat mesquite pods.', 'health');
+    this._pushHint('Health low. Rest and tell a grown-up.', 'health');
   }
 
   _onDehydrated(payload) {

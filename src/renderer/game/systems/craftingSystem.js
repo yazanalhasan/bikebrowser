@@ -22,11 +22,11 @@ import ITEMS from '../data/items.js';
 export const RECIPES = {
   healing_salve: {
     id: 'healing_salve',
-    name: 'Healing Salve',
+    name: 'Resin Wax',
     ingredients: ['creosote_leaves', 'agave_fiber'],
     processing: 'topical',
     result: 'healing_salve',
-    description: 'Anti-inflammatory salve for cuts and scrapes.',
+    description: 'Waxy resin cord for bikes and gear. Not for skin.',
     effectSources: ['creosote', 'agave'],
     difficulty: 'beginner',
     learnedFrom: 'mrs_ramirez',

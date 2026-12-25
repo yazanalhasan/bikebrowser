@@ -98,7 +98,7 @@ export const RECIPES = {
 
   healing_salve: {
     id: 'healing_salve',
-    displayName: 'Healing Salve',
+    displayName: 'Resin Wax',
     category: 'biology',
     requiredInputs: [
       { slotId: 'leaf_slot', itemId: 'creosote_leaves', amount: 1 },
@@ -109,8 +109,8 @@ export const RECIPES = {
       visibleStages: ['grinding', 'mixing', 'curing'],
       failureConditions: [
         { trigger: 'missing-input', message: 'A required ingredient is missing.' },
-        { trigger: 'wrong-ratio', message: 'Wrong proportions — salve under-yields.' },
-        { trigger: 'wrong-condition', message: 'Too dry — paste cracks before it sets.' },
+        { trigger: 'wrong-ratio', message: 'Wrong proportions — less wax comes out.' },
+        { trigger: 'wrong-condition', message: 'Too dry — the wax cracks before it sets.' },
       ],
     },
     output: 'healing_salve',

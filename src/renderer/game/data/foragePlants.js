@@ -31,8 +31,8 @@ export const FORAGE_PLANTS = {
   creosote: {
     pick: 'Its leaves fight germs.',
     items: ['creosote_leaves'],
-    desc: 'Creosote bush — its resin is antimicrobial and anti-inflammatory. '
-      + 'Careful: toxic in large doses!',
+    desc: 'Creosote bush — its waxy resin smells like rain. '
+      + 'It is not medicine: never eat it or put it on a cut.',
   },
   prickly_pear: {
     pick: 'It is sweet and full of water.',
@@ -52,7 +52,7 @@ export const FORAGE_PLANTS = {
   agave: {
     pick: 'Its fibers make strong rope.',
     items: ['agave_fiber', 'bio_sample_agave'],
-    desc: 'Agave plant — strong fibers for rope and bandages. The sap has healing properties.',
+    desc: 'Agave plant — strong fibers for rope and cord. Ask a grown-up: the tips are sharp and the sap stings.',
   },
   yucca: {
     pick: 'The root makes natural soap.',

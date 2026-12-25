@@ -104,8 +104,8 @@ test('Mrs. Ramirez is the patient and thanks them; Jamilla does the teaching', (
   assert.match(say('talk_healer'), /Mrs\. Ramirez scraped her arm/);
   assert.match(say('learn_creosote'), /creosote/i);
   assert.match(say('learn_creosote'), /hard on the liver/);
-  assert.match(say('use_salve'), /Mrs\. Ramirez's arm/);
-  assert.match(say('complete_healer'), /Jamilla grins: "You're not just a bike mechanic, Zuzu\. You're a desert healer too\."/);
+  assert.match(say('use_salve'), /Mrs\. Ramirez's bike/);
+  assert.match(say('complete_healer'), /Jamilla grins: "You're not just a bike mechanic, Zuzu\. You're a careful desert helper too\."/);
   assert.match(say('complete_healer'), /"Thank you, both of you\./);
   // No heritage speech in a plant quest, and no new Arabic.
   for (const id of HERS) {

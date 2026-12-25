@@ -184,7 +184,7 @@ const QUESTS = {
     id: 'desert_healer',
     title: 'Desert Healer',
     description:
-      'Mrs. Ramirez scraped her arm fixing her bike. Jamilla knows which desert plants can help. Go with her and make a healing salve!',
+      'Mrs. Ramirez scraped her arm on a broken spoke. Learn what to do for a scrape, then help Jamilla make Resin Wax to cover the sharp spoke.',
     giver: 'jamilla',
     category: 'ecology',
     steps: [
@@ -192,7 +192,7 @@ const QUESTS = {
         id: 'talk_healer',
         type: 'dialogue',
         text:
-          'Zuzu, Mrs. Ramirez scraped her arm on a spoke. I know a plant that can help: creosote. Come on, let\'s find a bush and pick some leaves.',
+          'Zuzu, Mrs. Ramirez scraped her arm on a broken spoke. First things first: a scrape gets washed with soap and clean water, and you tell a grown-up. She is a grown-up, and she is washing it now. Our job is that sharp spoke. Let\'s pick some creosote leaves to help cover it.',
       },
       {
         id: 'find_creosote',
@@ -205,42 +205,42 @@ const QUESTS = {
         id: 'learn_creosote',
         type: 'dialogue',
         text:
-          'Smell that? That\'s creosote. Some of these bushes are thousands of years old! The sticky resin on the leaves fights swelling and germs. Here\'s the rule, though: a little, never a lot. Too much is hard on the liver.',
+          'Smell that? That\'s creosote. Some of these bushes are thousands of years old! The sticky, waxy resin on the leaves helps shed water. Here\'s the rule, though: wild plants are not medicine for us. Never put one on a cut, and never eat it or make tea from it. Creosote can be hard on the liver.',
       },
       {
         id: 'find_agave',
         type: 'forage',
         text:
-          'Now we need agave fiber to make a proper bandage.',
+          'Now we need agave fiber to make a strong cord. Watch out for the sharp tips!',
         requiredItem: 'agave_fiber',
-        hint: 'Agave plants grow in drier areas. Their fibers make strong bandages.',
+        hint: 'Agave plants grow in drier areas. Their fibers make strong cord.',
       },
       {
         id: 'craft_salve',
         type: 'craft',
-        text: 'Combine the creosote leaves and agave fiber to craft a Healing Salve!',
+        text: 'Work the creosote resin into the agave fiber to make Resin Wax!',
         requiredRecipe: 'healing_salve',
         hint: 'You need both creosote leaves and agave fiber in your inventory.',
       },
       {
         id: 'use_salve',
         type: 'use_item',
-        // The patient, not the quest giver: Jamilla gives and teaches this
-        // quest, but the treatment goes on Mrs. Ramirez, so she is the one
-        // who has to be standing there.
+        // It is Mrs. Ramirez's bike, so she is the one who has to be
+        // standing there. The wax goes on the spoke, never on a person
+        // (card #418). The ids still say salve so saved games keep working.
         requiresNpc: 'mrs_ramirez',
-        text: 'Apply the healing salve to help Mrs. Ramirez\'s arm.',
+        text: 'Wrap the waxy cord over the sharp spoke end on Mrs. Ramirez\'s bike, so it can\'t scratch anyone else. Then a grown-up can fix the spoke.',
         requiredItem: 'healing_salve',
-        hint: 'Use the salve you just crafted.',
+        hint: 'Use the Resin Wax you just made.',
       },
       {
         id: 'quiz_healer',
         type: 'quiz',
-        text: 'What risk comes with using too much creosote?',
+        text: 'You scrape your arm. What should you do?',
         choices: [
-          { label: 'It makes you sneeze', correct: false },
-          { label: 'It turns your skin green', correct: false },
-          { label: 'It can be toxic to the liver', correct: true },
+          { label: 'Rub a wild plant on it', correct: false },
+          { label: 'Hide it and keep riding', correct: false },
+          { label: 'Tell a grown-up and wash it with soap and water', correct: true },
         ],
       },
       {
@@ -249,7 +249,7 @@ const QUESTS = {
         // Finished at the patient's side.
         requiresNpc: 'mrs_ramirez',
         text:
-          'Mrs. Ramirez\'s arm feels much better!\n\n"Thank you, both of you. Here, take some Zuzubucks for your help."\n\nJamilla grins: "You\'re not just a bike mechanic, Zuzu. You\'re a desert healer too."\n\nYou learned: Creosote healing (with caution!)',
+          'The sharp spoke is covered, and Mrs. Ramirez\'s scrape is washed and clean.\n\n"Thank you, both of you. I\'ll get that spoke replaced. Here, take some Zuzubucks for your help."\n\nJamilla grins: "You\'re not just a bike mechanic, Zuzu. You\'re a careful desert helper too."\n\nYou learned: Wash a scrape, tell a grown-up, and never use a wild plant as medicine',
       },
     ],
     reward: {
