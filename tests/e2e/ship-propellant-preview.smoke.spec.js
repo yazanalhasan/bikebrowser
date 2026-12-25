@@ -60,6 +60,7 @@ for (const view of VIEWS) {
       const lots = await read(page, 'debugState');
       expect(lots.startPush).toBeLessThan(little.startPush);
       expect(lots.finalSpeed).toBeGreaterThan(little.finalSpeed);
+      expect(lots.message).toContain(`\nLast time: start ${little.startPush}`);
       await shot('2-launched');
       await press('track_end');
       await press('test');

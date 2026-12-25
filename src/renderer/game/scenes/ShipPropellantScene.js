@@ -206,7 +206,8 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._launched = this._setting;
     const words = [T.outcome[r.result.status]];
     if (last) words.push(T.lastLaunch(last.startPush, last.finalSpeed));
-    this._say(words.join(' '), r.result.ok ? C.goodText : C.cream);
+    // The last launch gets its own line, so it is not read as this one.
+    this._say(words.join('\n'), r.result.ok ? C.goodText : C.cream);
     this._commit(r.state);
   }
 
