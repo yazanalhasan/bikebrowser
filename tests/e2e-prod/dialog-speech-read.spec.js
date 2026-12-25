@@ -26,29 +26,26 @@ const clearSaid = (page) => page.evaluate(() => { window.__said.length = 0; });
 const dialog = (page) => page.locator('[data-testid="dialog-box"]').first();
 const choose = (page, name) => tapElement(page, dialog(page).getByRole('button', { name }));
 
-/** Mr. Chen's chain quiz, on screen, as the game writes it. */
-async function atChainQuiz(page) {
+/** Put Mr. Chen's chain job at `stepIndex` and tap his bike. */
+async function tapChenBike(page, stepIndex) {
   await stubSpeech(page);
   await bootToScene(page, 'StreetBlockScene');
   await clearSaid(page);
-  await page.evaluate(() => {
-    const { registry } = window.__phaserGame;
-    registry.set('gameState', {
-      ...registry.get('gameState'),
-      activeQuest: { id: 'chain_repair', stepIndex: 4 },
+  await page.evaluate((index) => {
+    const game = window.__phaserGame;
+    game.registry.set('gameState', {
+      ...game.registry.get('gameState'),
+      activeQuest: { id: 'chain_repair', stepIndex: index },
+      completedQuests: [],
       inventory: ['wrench', 'chain_lube'],
     });
-    registry.set('dialogEvent', {
-      speaker: 'Zuzu (thinking)',
-      text: 'What does the chain do on a bicycle?',
-      choices: [
-        { label: 'It makes the brakes work' },
-        { label: 'It connects the pedals to the rear wheel to make it spin' },
-        { label: 'It holds the handlebars in place' },
-      ],
-      step: { id: 'quiz', type: 'quiz' },
-    });
-  });
+    game.scene.getScene('StreetBlockScene')._handleChenBikeInteract();
+  }, stepIndex);
+}
+
+/** The chain quiz, on screen, as the game writes it (choices shuffled). */
+async function atChainQuiz(page) {
+  await tapChenBike(page, 4);
   await expect.poll(async () => (await said(page)).length).toBe(1);
   await clearSaid(page);
 }
