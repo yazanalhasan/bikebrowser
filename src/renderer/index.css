@@ -195,6 +195,18 @@ body {
   }
 }
 
+/* A lab rig on an upright phone: the band at 12.5rem is its START TEST
+ * button, so the toast sits along the bottom, beside Leave and under
+ * every station on the bench. */
+@media (max-width: 640px) and (min-height: 501px) {
+  .game-toast-stack.game-toast-stack--rig {
+    top: auto;
+    bottom: calc(2.25rem + env(safe-area-inset-bottom));
+    left: 7rem;
+    right: 0.75rem;
+  }
+}
+
 /* A short landscape screen (a phone on its side, a 1024x486 window):
  * anchor at the top centre under the scene heading. */
 @media (max-height: 500px) {
