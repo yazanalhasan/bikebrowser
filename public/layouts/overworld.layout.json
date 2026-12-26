@@ -37,11 +37,11 @@
       "_note": "Static scene label at bottom-center. Original: x = WORLD.width / 2 (1536/2=768), y = WORLD.height - 14 (1024-14=1010)."
     },
     "ground_desert_margin": {
-      "x": 0,
-      "y": 0,
-      "w": 1536,
-      "h": 1024,
-      "_note": "Desert sand base for the whole overworld, drawn from the Sonoran tileset (tile 6). Outer margin shows through around the grassy blocks."
+      "x": -96,
+      "y": -96,
+      "w": 1728,
+      "h": 1216,
+      "_note": "Desert sand base for the whole overworld, drawn from the Sonoran tileset (tile 6). Outer margin shows through around the grassy blocks. Also the camera bounds: it reaches 96px past the walkable world so the arrival view can bring edge pins out from under the HUD (card #949)."
     },
     "ground_grass_blocks": [
       {
