@@ -21,13 +21,15 @@ The preview is a DOM overlay above StreetBlockScene. It shows the PNGs, not Phas
 
 1. `jabal_ikmah.png`: the site is known for its rock inscriptions, and the art has none. It shows two striped
    cliffs, a modern-looking blue sign and a pale stick. Add carved marks on the rock face and drop the sign.
-   Source: [World History Encyclopedia](https://www.worldhistory.org/image/20347/inscriptions-and-petroglyphs-at-jabal-ikmah/).
-2. `hegra.png`: the crown is a stepped pyramid that narrows upward. The sources describe two symmetrical
-   half-crowsteps over a cornice (stairs that rise toward the outer corners). Four pilasters are consistent
-   with Qasr al-Farid. Source: [Google Arts & Culture](https://artsandculture.google.com/story/RQUhxatmfRWQLQ).
-3. `elephant_rock.png`: reads as a square gateway. Jabal AlFil reads as an elephant: a rounded body and a
+   Source: [Arab News](https://www.arabnews.com/saudi-arabia/theplace-jabal-ikmah-the-open-library-1963511).
+2. `hegra.png`: the crown is a stepped pyramid that narrows upward. Qasr al-Farid is crowned by two
+   symmetrical half-merlons over a cornice, on four pilasters (the art's four pilasters are right).
+   Draw two facing half-stairs that rise toward the outer corners.
+   Sources: [Following Hadrian](https://followinghadrianphotography.com/2026/02/03/hegra/),
+   [Hegra Conservation Project](https://hegraconservation.com/glossary/proto-hegra-type-1-tomb/).
+3. `elephant_rock.png`: reads as a square gateway. The rock is known for the shape of an elephant
+   ([Wikipedia](https://en.wikipedia.org/wiki/Elephant_Rock_(Saudi_Arabia))). Give it a rounded body and a
    separate trunk reaching the ground (reviewer judgement on the art).
-   Source: [Experience AlUla](https://experiencealula.com/en/discover-alula/nature-outdoors/jabal-alfil).
 
 ## SHOULD fix (reviewer judgement)
 
