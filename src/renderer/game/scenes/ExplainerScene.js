@@ -41,6 +41,13 @@ export default class ExplainerScene extends Phaser.Scene {
       return;
     }
 
+    // Portrait gets its own layout: contain-fitting the 800x600 landscape
+    // space onto a 390x844 phone lands at 0.4875, which rendered PATCH at
+    // 4.9 CSS px. See utils/loadLayout.js. Loaded before the text floor, which
+    // needs this design size: the 800x600 zoom doubled the phone callouts.
+    this._design = loadResponsiveLayout(this, this.explainer.layoutKey);
+    this.layout = this._design.objects;
+
     // The phone floors. These two are overlays launched over a room,
     // not LocalSceneBase scenes, so the floors added there do not
     // reach them: the explainer's hotspots measured 20.8-36.4 CSS px
@@ -68,11 +75,6 @@ export default class ExplainerScene extends Phaser.Scene {
       });
     }
 
-    // Portrait gets its own layout: contain-fitting the 800x600 landscape
-    // space onto a 390x844 phone lands at 0.4875, which rendered PATCH at
-    // 4.9 CSS px. See utils/loadLayout.js.
-    this._design = loadResponsiveLayout(this, this.explainer.layoutKey);
-    this.layout = this._design.objects;
     this._elementLabels = new Map();
     this._zones = new Map();
     this._solvedElements = new Set();
@@ -423,7 +425,6 @@ export default class ExplainerScene extends Phaser.Scene {
     const labelLayout = this.layout[labelKey];
     const area = this.layout[element.layoutKey];
     const highlight = this._drawHighlight(area, element.highlightColor);
-    const labelBg = this._drawRoundedPanel(labelLayout.x, labelLayout.y, labelLayout.w + 18, 58, 10, 0xffffff, 0.96, element.highlightColor, 2, 110);
     const label = this.add.text(labelLayout.x, labelLayout.y, `${element.label}\n${element.description}`, {
       fontSize: '12px',
       fontFamily: 'sans-serif',
@@ -431,7 +432,14 @@ export default class ExplainerScene extends Phaser.Scene {
       padding: { x: 8, y: 6 },
       wordWrap: { width: labelLayout.w },
     }).setOrigin(0.5).setDepth(111);
-    this._elementLabels.set(element.id, { highlight, labelBg, label });
+    // The box follows the text: the three descriptions wrap to different heights.
+    const height = Math.max(58, Math.ceil(label.height) + 4);
+    const labelBg = this._drawRoundedPanel(labelLayout.x, labelLayout.y, labelLayout.w + 18, height, 10, 0xffffff, 0.96, element.highlightColor, 2, 110);
+    const box = {
+      left: labelLayout.x - (labelLayout.w + 18) / 2, right: labelLayout.x + (labelLayout.w + 18) / 2,
+      top: labelLayout.y - height / 2, bottom: labelLayout.y + height / 2,
+    };
+    this._elementLabels.set(element.id, { highlight, labelBg, label, box });
   }
 
   /** A ring for the tire and tube, a disc for the puncture. */
