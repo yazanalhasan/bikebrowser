@@ -40,12 +40,21 @@ export default class ExplainerScene extends Phaser.Scene {
       return;
     }
 
+    // Portrait gets its own layout: contain-fitting the 800x600 landscape
+    // space onto a 390x844 phone lands at 0.4875, which rendered PATCH at
+    // 4.9 CSS px. See utils/loadLayout.js.
+    this._design = loadResponsiveLayout(this, this.explainer.layoutKey);
+    this.layout = this._design.objects;
+
     // The phone floors. These two are overlays launched over a room,
     // not LocalSceneBase scenes, so the floors added there do not
     // reach them: the explainer's hotspots measured 20.8-36.4 CSS px
     // at 844x390 (review item 2). Hit areas are grown at the end of
     // the first frame, once everything this scene draws exists.
     const cam = this.cameras.main;
+    // The floor keeps the strictest zoom it has seen; a restart for a
+    // turned phone must not inherit the other orientation's.
+    this._readableZoom = undefined;
     this._smallScreen = Math.min(cam.width, cam.height) < 500;
     if (this._smallScreen) {
       // The zoom this overlay will END AT. It contain-fits its design
@@ -67,11 +76,6 @@ export default class ExplainerScene extends Phaser.Scene {
       });
     }
 
-    // Portrait gets its own layout: contain-fitting the 800x600 landscape
-    // space onto a 390x844 phone lands at 0.4875, which rendered PATCH at
-    // 4.9 CSS px. See utils/loadLayout.js.
-    this._design = loadResponsiveLayout(this, this.explainer.layoutKey);
-    this.layout = this._design.objects;
     this._elementLabels = new Map();
     this._zones = new Map();
     this._solvedElements = new Set();
@@ -391,14 +395,16 @@ export default class ExplainerScene extends Phaser.Scene {
     const highlight = this.add.ellipse(area.x, area.y, area.w, area.h, element.highlightColor, 0.13)
       .setStrokeStyle(4, element.highlightColor, 0.85)
       .setDepth(103);
-    const labelBg = this._drawRoundedPanel(labelLayout.x, labelLayout.y, labelLayout.w + 18, 58, 10, 0xffffff, 0.96, element.highlightColor, 2, 110);
     const label = this.add.text(labelLayout.x, labelLayout.y, `${element.label}\n${element.description}`, {
       fontSize: '12px',
       fontFamily: 'sans-serif',
       color: '#0f172a',
       padding: { x: 8, y: 6 },
       wordWrap: { width: labelLayout.w },
-    }).setOrigin(0.5).setDepth(111);
+    }).setOrigin(0.5).setDepth(107);
+    // The card grows with its text, and stays under the patch being dragged.
+    const labelBg = this._drawRoundedPanel(labelLayout.x, labelLayout.y, labelLayout.w + 18,
+      Math.max(labelLayout.h || 58, label.height), 10, 0xffffff, 0.96, element.highlightColor, 2, 106);
     this._elementLabels.set(element.id, { highlight, labelBg, label });
   }
 
