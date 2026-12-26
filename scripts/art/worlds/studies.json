@@ -1,0 +1,114 @@
+{
+  "ember_basin_backdrop": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU0 RTX 5090",
+    "sha256": "e822b68e393eb3f9f659d382ef9ca593759a030db582df17954205b639bb9162",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, a vast dusty windswept rust red plain of Mars-like cold planet with terracotta layered mesas, pale peach thin sky, long blue shadows, orange stones and sparse yellow grass, distant tiny white moon, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 812240
+  },
+  "ember_basin_card": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU0 RTX 5090",
+    "sha256": "476275a2e0ae2bad4ea3c2e0b78a19b0082892e04edc887f019c10cc478daeb2",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, a vast dusty windswept rust red plain of Mars-like cold planet with terracotta layered mesas, pale peach thin sky, long blue shadows, orange stones and sparse yellow grass, distant tiny white moon, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 812241
+  },
+  "saltglass_backdrop": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU0 RTX 5090",
+    "sha256": "c0952ac350296fe8c59d8691f8f711d599e0abc1d0aee84221ca51e91d368e00",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, (bright pure white salt crust covering the entire foreground:1.45), white cracked hexagon patterned salt plain, ivory white flat dry desert of dazzling white salts, low pale blue distant hills, one burning orange star in a tangerine sky, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "grass, plants, bushes, lake, red dirt, letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 815297
+  },
+  "saltglass_card": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU0 RTX 5090",
+    "sha256": "985ddceef6580f70af4583aa12adaf2d0c644fed467c532645dbb21fbd49ed45",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, (bright pure white salt crust covering the entire foreground:1.45), white cracked hexagon patterned salt plain, ivory white flat dry desert of dazzling white salts, low pale blue distant hills, one burning orange star in a tangerine sky, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "trees, forest, river, lake, wood, frame, vignette, circle, mountains, grass, plants, bushes, lake, red dirt, letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 988932
+  },
+  "tidewarm_backdrop": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU0 RTX 5090",
+    "sha256": "29c019058d8219b4d322bfc5fa11fb51e5f562c5f28899308bd835b763d3e3fb",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, twilight beach of an alien tidal planet, narrow glowing golden sunset on far left meeting deep violet night on right, luminous turquoise tidal pools, layered purple cliffs, stars, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 812254
+  },
+  "tidewarm_card": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU1 RTX 5090",
+    "sha256": "7cd22af229fff5cc1bfcbc8e8de4233e95c994ec73d792c1ee8c26d1ffae4ddd",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, twilight beach of an alien tidal planet, narrow glowing golden sunset on far left meeting deep violet night on right, luminous turquoise tidal pools, layered purple cliffs, stars, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 812255
+  },
+  "glass_moon_backdrop": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "Spark GB10 via SSH",
+    "sha256": "f8ce926fe7d0bb4bd89870b5c3d40cb8a1cab5f4415a4af3b4c9b78c8c2086d7",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, (barren icy moon surface:1.35), fractured turquoise ice shelf with glowing cyan deep fissures in foreground, empty white and pale blue angular crystalline ice shards and pressure ridges, deep black outer space starfield, huge striped ringed gas giant in dark sky, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "trees, forest, river, lake, wood, frame, vignette, circle, mountains, grass, plants, bushes, lake, red dirt, letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 988945
+  },
+  "glass_moon_card": {
+    "purpose": "ComfyUI composition study only. Final PNG drawn independently in Aseprite.",
+    "device": "GPU1 RTX 5090",
+    "sha256": "aed19212e4b07bf1f3c3ece98647755c47f26851b8cd667068f73d566effc624",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "loras": [
+      "pixel-art-xl.safetensors"
+    ],
+    "prompts": [
+      "beautiful 16 bit pixel art, retro hand drawn pixel game environment, side view panoramic landscape, (barren icy moon surface:1.35), fractured turquoise ice shelf with glowing cyan deep fissures in foreground, empty white and pale blue angular crystalline ice shards and pressure ridges, deep black outer space starfield, huge striped ringed gas giant in dark sky, crisp clustered pixels, rich colors, layered parallax horizons, clear silhouettes, tranquil exploration for children, empty foreground, full bleed",
+      "trees, forest, river, lake, wood, frame, vignette, circle, mountains, grass, plants, bushes, lake, red dirt, letters, text, watermark, frames, UI, borders, captions, humans, people, creatures, buildings, vehicles, spaceships, flags, photorealism, noisy, blurry, horror"
+    ],
+    "seed": 988946
+  }
+}

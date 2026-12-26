@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":370};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":378};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -279,6 +279,14 @@ export const ACT1_ART = Object.freeze({
   "battery.bat_lead_neg": Object.freeze({ key: "battery.bat_lead_neg", path: "game/battery/bat_lead_neg.png", anchor: "icon", width: 40, height: 22, slot: "bat_lead_neg" }),
   "battery.bat_lead_pos": Object.freeze({ key: "battery.bat_lead_pos", path: "game/battery/bat_lead_pos.png", anchor: "icon", width: 40, height: 22, slot: "bat_lead_pos" }),
   "battery.bat_station": Object.freeze({ key: "battery.bat_station", path: "game/battery/bat_station.png", anchor: "ground", width: 131, height: 121, slot: "bat_station" }),
+  "capstone.worlds.ember_basin_backdrop": Object.freeze({ key: "capstone.worlds.ember_basin_backdrop", path: "game/capstone/worlds/ember_basin_backdrop.png", anchor: "backdrop", width: 384, height: 120, slot: "ember_basin_backdrop", safe: Object.freeze([100,0,184,120]), focal: Object.freeze([192,72]), scale: 2, cropsSides: true }),
+  "capstone.worlds.ember_basin_card": Object.freeze({ key: "capstone.worlds.ember_basin_card", path: "game/capstone/worlds/ember_basin_card.png", anchor: "icon", width: 80, height: 56, slot: "ember_basin_card", safe: Object.freeze([4,4,72,48]), focal: Object.freeze([40,34]), scale: 2, cropsSides: false }),
+  "capstone.worlds.glass_moon_backdrop": Object.freeze({ key: "capstone.worlds.glass_moon_backdrop", path: "game/capstone/worlds/glass_moon_backdrop.png", anchor: "backdrop", width: 384, height: 120, slot: "glass_moon_backdrop", safe: Object.freeze([100,0,184,120]), focal: Object.freeze([192,72]), scale: 2, cropsSides: true }),
+  "capstone.worlds.glass_moon_card": Object.freeze({ key: "capstone.worlds.glass_moon_card", path: "game/capstone/worlds/glass_moon_card.png", anchor: "icon", width: 80, height: 56, slot: "glass_moon_card", safe: Object.freeze([4,4,72,48]), focal: Object.freeze([40,34]), scale: 2, cropsSides: false }),
+  "capstone.worlds.saltglass_backdrop": Object.freeze({ key: "capstone.worlds.saltglass_backdrop", path: "game/capstone/worlds/saltglass_backdrop.png", anchor: "backdrop", width: 384, height: 120, slot: "saltglass_backdrop", safe: Object.freeze([100,0,184,120]), focal: Object.freeze([192,72]), scale: 2, cropsSides: true }),
+  "capstone.worlds.saltglass_card": Object.freeze({ key: "capstone.worlds.saltglass_card", path: "game/capstone/worlds/saltglass_card.png", anchor: "icon", width: 80, height: 56, slot: "saltglass_card", safe: Object.freeze([4,4,72,48]), focal: Object.freeze([40,34]), scale: 2, cropsSides: false }),
+  "capstone.worlds.tidewarm_backdrop": Object.freeze({ key: "capstone.worlds.tidewarm_backdrop", path: "game/capstone/worlds/tidewarm_backdrop.png", anchor: "backdrop", width: 384, height: 120, slot: "tidewarm_backdrop", safe: Object.freeze([100,0,184,120]), focal: Object.freeze([192,72]), scale: 2, cropsSides: true }),
+  "capstone.worlds.tidewarm_card": Object.freeze({ key: "capstone.worlds.tidewarm_card", path: "game/capstone/worlds/tidewarm_card.png", anchor: "icon", width: 80, height: 56, slot: "tidewarm_card", safe: Object.freeze([4,4,72,48]), focal: Object.freeze([40,34]), scale: 2, cropsSides: false }),
   "ebike.ebike_battery_pack": Object.freeze({ key: "ebike.ebike_battery_pack", path: "game/ebike/ebike_battery_pack.png", anchor: "icon", width: 56, height: 42, slot: "ebike_battery_pack" }),
   "ebike.ebike_charger": Object.freeze({ key: "ebike.ebike_charger", path: "game/ebike/ebike_charger.png", anchor: "icon", width: 54, height: 56, slot: "ebike_charger" }),
   "ebike.ebike_complete_side": Object.freeze({ key: "ebike.ebike_complete_side", path: "game/ebike/ebike_complete_side.png", anchor: "ground", width: 128, height: 112, slot: "ebike_complete_side" }),
@@ -452,6 +460,8 @@ export const ART = Object.freeze({
   "ecology_terrain_rock": "ecology.terrain.rock",
   "ecology_terrain_sand": "ecology.terrain.sand",
   "ecology_yucca": "ecology.plant.yucca",
+  "ember_basin_backdrop": "capstone.worlds.ember_basin_backdrop",
+  "ember_basin_card": "capstone.worlds.ember_basin_card",
   "fence_broken": "act1.props.fence_broken",
   "fence_panel": "act1.props.fence_panel",
   "fence_rail_h": "act1.props.fence_rail_h",
@@ -462,6 +472,8 @@ export const ART = Object.freeze({
   "fountain": "act1.props.drinking_fountain",
   "frog": "act1.animals.frog",
   "garage_lights": "act1.props.string_lights",
+  "glass_moon_backdrop": "capstone.worlds.glass_moon_backdrop",
+  "glass_moon_card": "capstone.worlds.glass_moon_card",
   "goat": "act1.animals.bighorn_sheep",
   "hawk": "act1.animals.hawk",
   "heron": "act1.animals.heron",
@@ -619,6 +631,8 @@ export const ART = Object.freeze({
   "rock_boulder": "act1.props.rock_boulder",
   "rowboat": "act1.props.rowboat",
   "saguaro": "act1.plants.saguaro",
+  "saltglass_backdrop": "capstone.worlds.saltglass_backdrop",
+  "saltglass_card": "capstone.worlds.saltglass_card",
   "saltriver_bank": "act1.grounds.saltriver_bank",
   "saltriver_water": "act1.grounds.saltriver_water",
   "scavenge_spot": "act1.props.scavenge_spot",
@@ -643,6 +657,8 @@ export const ART = Object.freeze({
   "surface_copper": "act1.items.surface_copper",
   "telescope": "act1.props.telescope",
   "tennis_ball": "act1.items.tennis_ball",
+  "tidewarm_backdrop": "capstone.worlds.tidewarm_backdrop",
+  "tidewarm_card": "capstone.worlds.tidewarm_card",
   "tool_wall": "act1.props.pegboard",
   "toolbox": "act1.props.toolbox",
   "towel_rack": "act1.props.towel_rack",
