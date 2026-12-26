@@ -80,3 +80,8 @@ test('salt-flat window shows the authored teal cars under an empty sky', async (
     for (let x = 62; x <= 417; x++) assert.ok(scenery.includes(px(x, y)), `sky ${x},${y} ${px(x, y)}`);
   }
 });
+
+test('asking for a rig picture that does not exist fails loudly', () => {
+  assert.throws(() => rigArtLoads('bicycle', ['flat_tyre']), /rig_flat_tyre/);
+  assert.throws(() => rigArtLoads('tram', []), /workshop_tram/);
+});

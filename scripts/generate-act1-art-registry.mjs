@@ -281,9 +281,11 @@ lines.push('/** The images one workshop needs, for its rig scene to load when it
 lines.push(' *  the backdrop plus the named stations. */');
 lines.push('export function rigArtLoads(room, stations) {');
 lines.push("  return ['workshop_' + room, ...stations.map((id) => 'rig_' + id)]");
-lines.push("    .map((slot) => ACT1_ART['rigs.' + slot])");
-lines.push('    .filter(Boolean)');
-lines.push("    .map((r) => ({ key: r.key, path: '/' + r.path }));");
+lines.push('    .map((slot) => {');
+lines.push("      const r = ACT1_ART['rigs.' + slot];");
+lines.push("      if (!r) throw new Error('no rig art for ' + slot);");
+lines.push("      return { key: r.key, path: '/' + r.path };");
+lines.push('    });');
 lines.push('}');
 lines.push('');
 lines.push('/** Look up an art record by texture key. Returns null when unknown. */');

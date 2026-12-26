@@ -689,9 +689,11 @@ export const ACT1_IMAGE_LOADS = Object.freeze(
  *  the backdrop plus the named stations. */
 export function rigArtLoads(room, stations) {
   return ['workshop_' + room, ...stations.map((id) => 'rig_' + id)]
-    .map((slot) => ACT1_ART['rigs.' + slot])
-    .filter(Boolean)
-    .map((r) => ({ key: r.key, path: '/' + r.path }));
+    .map((slot) => {
+      const r = ACT1_ART['rigs.' + slot];
+      if (!r) throw new Error('no rig art for ' + slot);
+      return { key: r.key, path: '/' + r.path };
+    });
 }
 
 /** Look up an art record by texture key. Returns null when unknown. */
