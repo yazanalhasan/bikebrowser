@@ -10328,6 +10328,734 @@
         "date": "2026-12-24",
         "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
+    },
+    {
+      "slot": "arabian_guide_diver",
+      "target_repo_path": "public/game/arabian/arabian_guide_diver.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "48faa6122168a4a82d64e81804b9635dc27d75da76b1310d1ff42b399d90f9f0",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "arabian_guide_trader",
+      "target_repo_path": "public/game/arabian/arabian_guide_trader.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "cf20da3ad0ed79d707b0399e08057dfcd417c9461fa05ae004fc05e9d0843e51",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "arabian_harbor_day",
+      "target_repo_path": "public/game/arabian/arabian_harbor_day.png",
+      "kind": "scene_ground",
+      "size": [
+        480,
+        270
+      ],
+      "anchor_hint": "backdrop",
+      "sha256": "7904a891bc3cc79215cc25aec8aba4c9706bc51de50f0b95ab21001410f77bac",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "arabian_harbor_dusk",
+      "target_repo_path": "public/game/arabian/arabian_harbor_dusk.png",
+      "kind": "scene_ground",
+      "size": [
+        480,
+        270
+      ],
+      "anchor_hint": "backdrop",
+      "sha256": "b7908509a6a7c32f8d51ddc9286fd509a50537f671b1c34a640711690779680e",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "cargo_hold",
+      "target_repo_path": "public/game/arabian/cargo_hold.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "e489e5250c1ced3f47d8d1fc05d90cb6c9d4513240f63f0e81caef046b807081",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow",
+      "target_repo_path": "public/game/arabian/coastal_dhow.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "4859ba850a756db33db1e808a3ed4a626e0d30ce9940f685f812426a739bef63",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_03",
+      "target_repo_path": "public/game/arabian/coastal_dhow_03.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a8bf644f3f3b00e92924151c6a95db1c2521941fc498ddc0ab105d2b420e2938",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_05",
+      "target_repo_path": "public/game/arabian/coastal_dhow_05.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "ea2ba6e38c59cf508f2fdf065977d9c290170c4858cac1b74b63160758c7f96f",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_06",
+      "target_repo_path": "public/game/arabian/coastal_dhow_06.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "3a70a9d18b4a7392e2a63485169b515a3c0ea78bb8cdc5646f43c9c3b53bf059",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_07",
+      "target_repo_path": "public/game/arabian/coastal_dhow_07.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "3cfae607677d8e66bef0eb4b0e5f2fef4fa4aa315f0ceb4b662d835e0e2cb31a",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_09",
+      "target_repo_path": "public/game/arabian/coastal_dhow_09.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "3dfce02906054e593efee44434e9e07e27dd690f03afb38208f61a6daf7c2fb6",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_10",
+      "target_repo_path": "public/game/arabian/coastal_dhow_10.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a90b9b042571b266a4e3f7feb0a9ebeba0e6f364f0860123bd51809d898718c4",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_11",
+      "target_repo_path": "public/game/arabian/coastal_dhow_11.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a724c22b94b64e2664357b5b1f0af887f2ae1affe4dd07576a4ae45663480e60",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_12",
+      "target_repo_path": "public/game/arabian/coastal_dhow_12.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "d784447c1037a3e840829da03b52183c5b7756000a4d80d31452eec0d1209303",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_13",
+      "target_repo_path": "public/game/arabian/coastal_dhow_13.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "0674b0329ae3ddfbf77161d078420d3997dde3cd333be1aae319a46268a0e2e7",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_14",
+      "target_repo_path": "public/game/arabian/coastal_dhow_14.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "9ae81f8fbf0e00fe3b5ff1cee92f6bdfcd33c1b57100c895a2b2121f52233247",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_cargo_hold",
+      "target_repo_path": "public/game/arabian/coastal_dhow_cargo_hold.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "91f31f8a4afd9241cb5de35c440c88619200f1c5c36e3420228e52096766718d",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_full",
+      "target_repo_path": "public/game/arabian/coastal_dhow_full.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "6751285fdfb1e8ab7d0dd77b8cd5043cc5b99058449428740f5c43f255697a97",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_hull_reinforcement",
+      "target_repo_path": "public/game/arabian/coastal_dhow_hull_reinforcement.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "35ac0bca3c98e2e06d3bee9cc4d8f2cbc46d7a9003d70179d714daa52a378ed9",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_navigation_light",
+      "target_repo_path": "public/game/arabian/coastal_dhow_navigation_light.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "8a8acfb0dba4fdf96fc7296991be0afa1e2710508d1281b0d43ce47e02371f83",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "coastal_dhow_sail_rigging",
+      "target_repo_path": "public/game/arabian/coastal_dhow_sail_rigging.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "22d0bd0be8d2e26beb2300346e371836330cd336cdd379ec4ec74c3cb967cd6f",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "elephant_rock",
+      "target_repo_path": "public/game/arabian/elephant_rock.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "2a063af0fed5ef50d31ffa370fbb45401f041958b1953919d0c8688cb16f8d90",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "hegra",
+      "target_repo_path": "public/game/arabian/hegra.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "475ea8c66a9b98042a7334f5e01ce68f91bb19609a520b03b058ac9ef9234069",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "hejaz_railway",
+      "target_repo_path": "public/game/arabian/hejaz_railway.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "7c0df1c0460429716fbf1f6c97db7638ff214e05aa94bab9c62f3464aaae12f2",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "hull_reinforcement",
+      "target_repo_path": "public/game/arabian/hull_reinforcement.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "decdeb6ca1f2c92a559e7c80163a8ffda9825260b0e3737ee81c5246800f888e",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "jabal_ikmah",
+      "target_repo_path": "public/game/arabian/jabal_ikmah.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "7e8bf6af09e0e985d60e4974102622d9064a0a1085d09ded5256465703cabad0",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "navigation_light",
+      "target_repo_path": "public/game/arabian/navigation_light.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "b7116c07c3caa15ed3ba2c43c9978d2f891c90897d0c4b56bcf37fa78d769890",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "sail_rigging",
+      "target_repo_path": "public/game/arabian/sail_rigging.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "e3e7e661c0d29f569871d6717c59a258eab45e267567bcd4defb88d7bf8b05c9",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Arabian Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/dhow/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 485
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
     }
   ]
 }
