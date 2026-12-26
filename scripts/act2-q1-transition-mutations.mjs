@@ -108,7 +108,14 @@ export function isKilled({ unitOnly, harness, unit }) {
   return Boolean(harness) && harness.exit === 1 && harness.failed.length > 0;
 }
 
+/** Something already answering on the port would be tested in place of this build. */
+export async function assertPortFree(port) {
+  const busy = await fetch(`http://127.0.0.1:${port}/`).then(() => true, () => false);
+  if (busy) throw new Error(`port ${port} is already in use`);
+}
+
 async function withPreview(fn) {
+  await assertPortFree(PORT);
   const srv = spawn(process.execPath, previewArgs(PORT), { cwd: ROOT, stdio: 'ignore' });
   try {
     for (let i = 0; i < 60; i += 1) {

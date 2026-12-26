@@ -7,6 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,7 +36,7 @@ import {
   assertMapSettled,
   biologyGovernance,
 } from '../scripts/act2-q1-transition-harness.mjs';
-import { MUTATIONS, BUILD_STEPS, previewArgs, isKilled } from '../scripts/act2-q1-transition-mutations.mjs';
+import { MUTATIONS, BUILD_STEPS, previewArgs, isKilled, assertPortFree } from '../scripts/act2-q1-transition-mutations.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -185,6 +186,15 @@ test('Q1 biology mutation applies to LF and CRLF checkouts', () => {
     const src = `new Set([${eol}  'extract_dna',${eol}  'understand_expression',${eol}]);`;
     assert.equal(m8.apply(src), `new Set([${eol}  'understand_expression',${eol}]);`);
   }
+});
+
+test('Q1 mutation runner refuses a port that another server already holds', async () => {
+  const other = createServer((req, res) => res.end('other'));
+  await new Promise((r) => other.listen(0, '127.0.0.1', r));
+  const { port } = other.address();
+  await assert.rejects(assertPortFree(port), /already in use/);
+  await new Promise((r) => { other.close(r); other.closeAllConnections(); });
+  await assertPortFree(port);
 });
 
 test('Q1 files carry no culture-specific content (arc.md sections 4 and 8)', () => {
