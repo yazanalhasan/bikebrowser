@@ -18,8 +18,6 @@ const READOUT_UNDER_BACK = ['360x640', '375x667'];
 const LONG_TOAST = 'Mr. Chen says to test all three samples, then compare how far '
   + 'each one stretched before you pick the metal for the bridge.';
 
-const PHONE = { name: '390x844', width: 390, height: 844 };
-
 const hit = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x
   && a.y < b.y + b.height && a.y + a.height > b.y;
 
@@ -57,50 +55,30 @@ function rigObjects(page, sceneKey) {
   }, sceneKey);
 }
 
-for (const key of ['ThermalRigScene', 'MaterialLabScene']) {
-  test(`${key}: a toast covers no rig control at ${PHONE.name}`, async ({ page }) => {
-    await page.setViewportSize({ width: PHONE.width, height: PHONE.height });
-    await bootToScene(page, key);
-    // The same registry write MCPSystem makes for its quest guidance.
-    await page.evaluate(() => window.__phaserGame.registry.set('mcpAlert', {
-      id: 'ai_quest', message: 'Continue your adventure.', severity: 'info', time: 0,
-    }));
-    const toast = page.locator('.game-toast');
-    await expect(toast).toBeVisible();
-    await shot(page, key, PHONE.name, 2, 'toast-clear-of-controls');
-
-    const box = await toast.boundingBox();
-    const leave = await page.getByTestId('leave-scene').boundingBox();
-    const controls = await page.evaluate((sceneKey) => {
-      const game = window.__phaserGame;
-      const scene = game.scene.getScenes(true).find((s) => s.scene.key === sceneKey);
-      const cam = scene.cameras.main;
-      const canvas = game.canvas.getBoundingClientRect();
-      const sx = canvas.width / game.canvas.width;
-      const sy = canvas.height / game.canvas.height;
-      // START TEST and every other thing a finger can press, in CSS px.
-      return scene.children.list
-        .filter((o) => o.input?.enabled && o.visible && o.getBounds)
-        .map((o) => {
-          const b = o.getBounds();
-          return {
-            name: o === scene._startBtnBg ? 'START TEST' : o.type,
-            x: canvas.x + (b.x - cam.worldView.x) * cam.zoom * sx,
-            y: canvas.y + (b.y - cam.worldView.y) * cam.zoom * sy,
-            width: b.width * cam.zoom * sx,
-            height: b.height * cam.zoom * sy,
-          };
-        });
-    }, key);
-
-    expect(controls.map((c) => c.name)).toContain('START TEST');
-    expect([...controls, { name: 'Leave', ...leave }].filter((c) => hit(box, c))).toEqual([]);
-    expect(box.y + box.height).toBeLessThanOrEqual(PHONE.height);
-  });
-}
-
 for (const vp of SIZES) {
   for (const key of RIGS) {
+    test(`${key}: a toast covers no rig control at ${vp.name}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await bootToScene(page, key);
+      // The same registry write MCPSystem makes for its quest guidance, under
+      // an id of its own: a repeat of an id already shown is ignored.
+      await page.evaluate((message) => window.__phaserGame.registry.set('mcpAlert', {
+        id: 'e2e_long_toast', message, severity: 'info', time: 0,
+      }), LONG_TOAST);
+      const toast = page.locator('.game-toast');
+      await expect(toast).toContainText(LONG_TOAST);
+      await shot(page, key, vp.name, 2, 'toast-clear-of-controls');
+
+      const box = await toast.boundingBox();
+      const leave = await page.getByTestId('leave-scene').boundingBox();
+      const controls = (await rigObjects(page, key)).found.filter((o) => o.control);
+
+      expect(controls.map((c) => c.name)).toContain('START TEST button');
+      expect([...controls, { name: 'Leave', ...leave }]
+        .filter((c) => hit(box, c)).map((c) => c.name)).toEqual([]);
+      expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+    });
+
     test(`${key}: heading text is clear of the HUD and on screen at ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await bootToScene(page, key);

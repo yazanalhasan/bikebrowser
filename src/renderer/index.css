@@ -196,13 +196,13 @@ body {
 }
 
 /* A lab rig on an upright phone: the band at 12.5rem is its START TEST
- * button, so the toast sits along the bottom, beside Leave and under
- * every station on the bench. */
+ * button and the bottom is its instrument bench, so the toast lies over the
+ * chart, the one large area with nothing to press. The rig is fitted whole
+ * into the screen, and 37% down is inside the chart at every phone shape. */
 @media (max-width: 640px) and (min-height: 501px) {
   .game-toast-stack.game-toast-stack--rig {
-    top: auto;
-    bottom: calc(2.25rem + env(safe-area-inset-bottom));
-    left: 7rem;
+    top: 37vh;
+    left: 0.75rem;
     right: 0.75rem;
   }
 }
