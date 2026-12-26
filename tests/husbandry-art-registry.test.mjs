@@ -1,6 +1,6 @@
 /**
  * Husbandry sprite groups (cards #336-#344): for every group that has a provenance file, every contract key has a
- * transparent, trimmed PNG within its size cap, a provenance row, a sha256 that matches the bytes, a manifest entry,
+ * transparent PNG (tight, or with the group margin) within its size cap, a provenance row, a sha256 that matches the bytes, a manifest entry,
  * a registry key the preloader loads and zero Act 1 purple/key-residue numbers. Also: each animal has idle + action.
  */
 import test from 'node:test';
@@ -10,7 +10,6 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import url from 'node:url';
 import { PNG } from 'pngjs';
-import { pngAlphaBounds } from '../scripts/lib/pngAlphaBounds.mjs';
 import { ART, ACT1_IMAGE_LOADS } from '../src/game/assets/act1ArtRegistry.js';
 
 import { husbandryArtKey } from '../src/renderer/game/data/husbandryArt/husbandryArtKey.js';
@@ -18,6 +17,7 @@ import { husbandryArtKey } from '../src/renderer/game/data/husbandryArt/husbandr
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'act1-art-manifest.json'), 'utf8'));
 const CONTRACTS = path.join(ROOT, 'src', 'renderer', 'game', 'data', 'husbandryArt');
+const MARGIN = { canids: 1 }; // transparent px at left, top and right
 const groups = fs.existsSync(CONTRACTS) ? fs.readdirSync(CONTRACTS).filter((f) => f.endsWith('Art.js')).map((f) => f.replace(/Art\.js$/, '')) : [];
 
 test('husbandryArtKey: null for an unknown slot or an unloaded texture, the key otherwise', () => {
@@ -35,7 +35,7 @@ test('at least one husbandry art group is registered', () => {
 });
 
 for (const group of groups) {
-  test(`husbandry ${group}: files, provenance, size caps, trim, sha256, gates`, async () => {
+  test(`husbandry ${group}: files, provenance, size caps, margin, sha256, gates`, async () => {
     const { SLOTS } = await import(url.pathToFileURL(path.join(CONTRACTS, `${group}Art.js`)).href);
     const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', `husbandry-${group}-art.provenance.json`), 'utf8'));
     const gates = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', `husbandry-${group}-art.gates.json`), 'utf8'));
@@ -53,15 +53,14 @@ for (const group of groups) {
       assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), row.sha256, `${slot.key}: sha256 differs`);
       const png = PNG.sync.read(bytes);
       assert.ok(Math.max(png.width, png.height) <= slot.maxPx, `${slot.key}: ${png.width}x${png.height} over ${slot.maxPx}`);
+      // Feet sit on the bottom row (ground anchor). Left, top and right are tight, except groups that carry a
+      // sampling margin (card #431: ChatGPT rejected canids whose noses, ears and tails touched the canvas edge).
+      const pad = MARGIN[group] ?? 0;
       const a = (x, y) => png.data[(y * png.width + x) * 4 + 3];
-      const edge = [
-        [...Array(png.width).keys()].some((x) => a(x, 0) > 0),
-        [...Array(png.width).keys()].some((x) => a(x, png.height - 1) > 0),
-        [...Array(png.height).keys()].some((y) => a(0, y) > 0),
-        [...Array(png.height).keys()].some((y) => a(png.width - 1, y) > 0),
-      ];
-      assert.deepEqual(edge, [true, true, true, true], `${slot.key}: not trimmed`);
-      assert.equal(pngAlphaBounds(file).left ?? 0, 0);
+      const xs = []; const ys = [];
+      for (let y = 0; y < png.height; y += 1) for (let x = 0; x < png.width; x += 1) if (a(x, y) > 0) { xs.push(x); ys.push(y); }
+      const clear = { left: Math.min(...xs), top: Math.min(...ys), right: png.width - 1 - Math.max(...xs), bottom: png.height - 1 - Math.max(...ys) };
+      assert.deepEqual(clear, { left: pad, top: pad, right: pad, bottom: 0 }, `${slot.key}: wrong transparent margin`);
       assert.equal(png.colorType, 6, `${slot.key}: not an RGBA PNG`);
       const g = gates[slot.file];
       assert.ok(g, `${slot.file}: no gate numbers`);

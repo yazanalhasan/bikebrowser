@@ -8,10 +8,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      54,
-      64
+      56,
+      65
     ],
-    "sha256": "ee1f15adb590aa75eba76f12684c7e0e510e5086d1e09dc856cd63faf05a2844",
+    "sha256": "b5f21bbfed2d1f3b2506313b04d40a9af8c624dd1e55db4a59408bdd8b396786",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -39,7 +39,7 @@
     "raw_sha256": "3bf20f6aa36d44d9961cd3c70037fea746bc67b97714379aeb65030cd0b07f0f",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337
   },
   {
@@ -51,10 +51,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      54,
-      64
+      56,
+      65
     ],
-    "sha256": "4a69ad75c18c4d1eac9732f432cc1e257d6972c8149d73f9023938a91b041f75",
+    "sha256": "9f2e89346a6c2e9ff5411792400d8590847761e85b031fad187334ed56991602",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -82,7 +82,7 @@
     "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337
   },
   {
@@ -94,10 +94,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      56,
-      46
+      58,
+      47
     ],
-    "sha256": "567acee6a812d4e0936391d45e19a7442f1b6a996a2c4e94549e25429a1a3f17",
+    "sha256": "12c003d95820357cf3927798c551ae71fb7f5703f17cdd55ed33982b4410b559",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -125,7 +125,7 @@
     "raw_sha256": "ded1ce8086a8d7edaef7706ca1fd79905568332202fa82cbefa9b57d554cda28",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor). Loose outline strokes removed (declump).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -145,10 +145,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      56,
-      52
+      58,
+      53
     ],
-    "sha256": "a78df82698319cae0d533b5458be517f8bbb1f47164c99ae2ced797388966ea7",
+    "sha256": "5562cc250655943603eb8bf08683767759f84aa9eafc6aedd032058ff0a130bb",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -176,7 +176,7 @@
     "raw_sha256": "cef0de597b6343db885d6dbd2922369f725cbaf3151cb1c84febe31700e63a3f",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor). Loose outline strokes removed (declump).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -196,10 +196,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      76,
-      66
+      78,
+      67
     ],
-    "sha256": "cf58a108e804940cfa1cb9c412c0a56f1454a2ad9d0b047d6a8f0a693258614a",
+    "sha256": "fff1cdf0580b7ab9e35f2b9fdef5b89022c55228c9f0247e88731161a2f3273c",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -227,7 +227,7 @@
     "raw_sha256": "98f10fdd83a122341d6ee30937cc2cfc4f8b78b0f3aba179d7ae7e2fed231d82",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -247,10 +247,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      76,
-      67
+      78,
+      68
     ],
-    "sha256": "4c4b64f1507ec891923fec602f40179d545d609804fd80efc3908d55d44fb286",
+    "sha256": "c5b2613f75e8cf3f15b91f333b7ad70f8634a20530d1bc85c6472af80409c161",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -278,7 +278,7 @@
     "raw_sha256": "fbf7633ac071aee6f8aadcd8f89cf6129577c85d157cd96cbb6c574a56bcd830",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -298,10 +298,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      64,
-      60
+      66,
+      61
     ],
-    "sha256": "c2d6fd29f546c3162b13c01835a0ae48c5deb72f33c51703bd4df569340f0f3a",
+    "sha256": "7465965091e9e64686f0549ddbefa76c4493ca451c4e712ce46db710ad904a8f",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -329,7 +329,7 @@
     "raw_sha256": "42d37f1b0ef25dc9d36ad88393fb65fb39fa9c5d7f1fa1ac02ce76ce14d27809",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -349,10 +349,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      64,
-      59
+      66,
+      60
     ],
-    "sha256": "16fe84541e9982710b9a2b15b2c5c45931d33a41df59a037633c0d6cc2248c84",
+    "sha256": "fab07db829e16d398fa812444ef40351236b88e703ba8372ba5ebfa39cee8b5f",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -380,7 +380,7 @@
     "raw_sha256": "03b46da9daa14225cb7222a34c31b89c0238659ae37258de8e651f10b9025f8b",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor). Loose outline strokes removed (declump).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -400,10 +400,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      50,
-      52
+      52,
+      53
     ],
-    "sha256": "08e21403a1f05f53eb2baad98f502f20fa6069cc58e9410491facdcb360e3084",
+    "sha256": "28d35eb9805ed681447321018746c888d98dd708ec154175623143772247cb38",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -431,7 +431,7 @@
     "raw_sha256": "c8c70c7380ef85ce6f0ff4140e042fea4168bc5cfe16d2355b6c0616ef00ec7e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337
   },
   {
@@ -443,10 +443,10 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      49,
-      52
+      51,
+      53
     ],
-    "sha256": "b6b639d7012c83c6fda6af70bd692e19b71bbf46f64a10063fea874e3a5e357f",
+    "sha256": "9af51bd7dd5804346d610903bc6812abec9f41d31855764a9797a11ef99a7231",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -474,7 +474,7 @@
     "raw_sha256": "232dc717286bf8ec76b0071c69362ae363585eebee94e7ba6a886898b84d3077",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
     "card": 337
   }
 ]

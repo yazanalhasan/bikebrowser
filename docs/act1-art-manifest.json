@@ -11240,21 +11240,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        54,
-        64
+        56,
+        65
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "ee1f15adb590aa75eba76f12684c7e0e510e5086d1e09dc856cd63faf05a2844",
+      "sha256": "b5f21bbfed2d1f3b2506313b04d40a9af8c624dd1e55db4a59408bdd8b396786",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 2074,
@@ -11269,21 +11269,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        54,
-        64
+        56,
+        65
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "4a69ad75c18c4d1eac9732f432cc1e257d6972c8149d73f9023938a91b041f75",
+      "sha256": "9f2e89346a6c2e9ff5411792400d8590847761e85b031fad187334ed56991602",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 4074,
@@ -11298,21 +11298,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        56,
-        46
+        58,
+        47
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "567acee6a812d4e0936391d45e19a7442f1b6a996a2c4e94549e25429a1a3f17",
+      "sha256": "12c003d95820357cf3927798c551ae71fb7f5703f17cdd55ed33982b4410b559",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor). Loose outline strokes removed (declump).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728301,
@@ -11327,21 +11327,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        56,
-        52
+        58,
+        53
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "a78df82698319cae0d533b5458be517f8bbb1f47164c99ae2ced797388966ea7",
+      "sha256": "5562cc250655943603eb8bf08683767759f84aa9eafc6aedd032058ff0a130bb",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor). Loose outline strokes removed (declump).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728302,
@@ -11356,21 +11356,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        76,
-        66
+        78,
+        67
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "cf58a108e804940cfa1cb9c412c0a56f1454a2ad9d0b047d6a8f0a693258614a",
+      "sha256": "fff1cdf0580b7ab9e35f2b9fdef5b89022c55228c9f0247e88731161a2f3273c",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728101,
@@ -11385,21 +11385,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        76,
-        67
+        78,
+        68
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "4c4b64f1507ec891923fec602f40179d545d609804fd80efc3908d55d44fb286",
+      "sha256": "c5b2613f75e8cf3f15b91f333b7ad70f8634a20530d1bc85c6472af80409c161",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728102,
@@ -11414,21 +11414,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        64,
-        60
+        66,
+        61
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "c2d6fd29f546c3162b13c01835a0ae48c5deb72f33c51703bd4df569340f0f3a",
+      "sha256": "7465965091e9e64686f0549ddbefa76c4493ca451c4e712ce46db710ad904a8f",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728401,
@@ -11443,21 +11443,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        64,
-        59
+        66,
+        60
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "16fe84541e9982710b9a2b15b2c5c45931d33a41df59a037633c0d6cc2248c84",
+      "sha256": "fab07db829e16d398fa812444ef40351236b88e703ba8372ba5ebfa39cee8b5f",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor). Loose outline strokes removed (declump).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728402,
@@ -11472,21 +11472,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        50,
-        52
+        52,
+        53
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "08e21403a1f05f53eb2baad98f502f20fa6069cc58e9410491facdcb360e3084",
+      "sha256": "28d35eb9805ed681447321018746c888d98dd708ec154175623143772247cb38",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 2074,
@@ -11501,21 +11501,21 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        49,
-        52
+        51,
+        53
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "b6b639d7012c83c6fda6af70bd692e19b71bbf46f64a10063fea874e3a5e357f",
+      "sha256": "9af51bd7dd5804346d610903bc6812abec9f41d31855764a9797a11ef99a7231",
       "qa": {
         "score": 4,
-        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+        "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 4000,
