@@ -9,9 +9,11 @@ import { expect, test } from '../quietTest.js';
 import { bootToScene, shot } from './helpers/touchOnly.js';
 
 const SIZES = [
+  { name: '1440x900', width: 1440, height: 900 },
   { name: '1280x720', width: 1280, height: 720 },
   { name: '1024x768', width: 1024, height: 768 },
   { name: '390x844', width: 390, height: 844 },
+  { name: '844x390', width: 844, height: 390 },
 ];
 
 for (const vp of SIZES) {
