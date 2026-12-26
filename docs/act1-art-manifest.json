@@ -12578,6 +12578,318 @@
         "date": "2026-12-25",
         "tool": "COMFYUI"
       }
+    },
+    {
+      "slot": "upgrade_suspension",
+      "target_repo_path": "public/game/ebike-andes/upgrade_suspension.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "e5d523dc28b52fee36e5f0c8152fc19ab8150d64b4df4d2e5dc6d9b8d0adf502",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_suspension_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_suspension_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "db44e182f2ef372b537ba8a24768cbfedaa4789ccad6ed06de830800de9780b2",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_suspension_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_suspension_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "2eb4c784bdec6aeeeb35e06dca5bd253b8586dcaf1c15d4b1f1814273669794a",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_cargo_rack",
+      "target_repo_path": "public/game/ebike-andes/upgrade_cargo_rack.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "e1c52f65b0883025cd6fa5a3cd6ddd82ded4ed10258de03e9ba89bf7fe4a0868",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_cargo_rack_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_cargo_rack_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "c18ff2f3728bee3059af7ec05e0b560f7d0bf6a7bb408a20f53f6e4e8055cf09",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_cargo_rack_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_cargo_rack_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "e29c788a9c31f9f739ef89d25d0bb3d29abf5d2a91a3aa43e6bc5a1f411c912a",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_altitude_battery",
+      "target_repo_path": "public/game/ebike-andes/upgrade_altitude_battery.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "c1de2a83791c882b8705b15593e76f78045f36f23523139ecc5e7a7f946d1223",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_altitude_battery_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_altitude_battery_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "3a6d5615305427acd21680fca6bc5a4e632e082981a903705c82557f7d595383",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_altitude_battery_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_altitude_battery_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "93c6902189c2e8f1f54570442f90faa6323036bce663876243c342a1600c48f6",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_spoke_reinforcement",
+      "target_repo_path": "public/game/ebike-andes/upgrade_spoke_reinforcement.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "dde6ccdaa7e2ca74a3951357cae0383d3021c016756c9a3f409c2d2c2ce8bf47",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_spoke_reinforcement_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_spoke_reinforcement_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "deeaebd6f638d69bb05d32fc8e0ea22757e344194b7ef12da2f41775a752473c",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_spoke_reinforcement_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_spoke_reinforcement_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "b5e0cdbf826d15420e91f9b7ec632df2c5b33c67c3f72177ae50438f8d3ff245",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
     }
   ]
 }
