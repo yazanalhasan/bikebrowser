@@ -11631,6 +11631,806 @@
         "score": 4,
         "notes": "Standalone gallery preview. Independent review pending."
       }
+    },
+    {
+      "slot": "rig_air_filter",
+      "target_repo_path": "public/game/rigs/rig_air_filter.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        62
+      ],
+      "sha256": "a2423d24f1ab6ffe1eb4758e3fa9ac9770e7924a43ae88d6c9f05c53434558e1",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_battery_swap",
+      "target_repo_path": "public/game/rigs/rig_battery_swap.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        65
+      ],
+      "sha256": "134e389fad7101a3805c9535b81f4b0c2710126eba982d0459487fe6456fcc5c",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_bleed_brakes",
+      "target_repo_path": "public/game/rigs/rig_bleed_brakes.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        76,
+        72
+      ],
+      "sha256": "6117100d2f40f90c3962a52d37d476085335244eeaaca7ba7d4b614314194f19",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_brake_cable",
+      "target_repo_path": "public/game/rigs/rig_brake_cable.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        75,
+        60
+      ],
+      "sha256": "a7655d258a64dfdaf102e295b1cd8d5d48c23e811d32d15cce9e8ce08922b888",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_brake_pads",
+      "target_repo_path": "public/game/rigs/rig_brake_pads.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        71,
+        64
+      ],
+      "sha256": "39fb0001d9c960f5aa310b24f5d772846d4118a94a9949c765146f16f6b86360",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_brakes",
+      "target_repo_path": "public/game/rigs/rig_brakes.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        69,
+        80
+      ],
+      "sha256": "6805a6ec6504e53d79b60bbb3eaeb18b8c3c0a8623ad8935c24d514b00edf037",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_cargo_rack",
+      "target_repo_path": "public/game/rigs/rig_cargo_rack.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        73
+      ],
+      "sha256": "e7d8d2f30078ba9a63587b1002bb7ca06733d56b89c6a483760e6d4656bf1c60",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_caulk",
+      "target_repo_path": "public/game/rigs/rig_caulk.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        69
+      ],
+      "sha256": "13b3f4ca2f4e3cf471b6393d09dfc217ff132663f733fe7c6abebda85fd8e001",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_chain_tension",
+      "target_repo_path": "public/game/rigs/rig_chain_tension.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        77,
+        39
+      ],
+      "sha256": "c877e40c3123beb9013bf8eca719a48403f17a91d63400d572f39417edbc14ec",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_coolant",
+      "target_repo_path": "public/game/rigs/rig_coolant.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        76,
+        73
+      ],
+      "sha256": "6e5e68aae1acf1a303f36044588d386d7e62da073ddae079111546dc2f86bf70",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_ev_conversion",
+      "target_repo_path": "public/game/rigs/rig_ev_conversion.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        53
+      ],
+      "sha256": "8a22c2821210d63dc6ba05a82c23082a45fce992ef391cee5036c68864c63e7e",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_flat_tire",
+      "target_repo_path": "public/game/rigs/rig_flat_tire.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        71
+      ],
+      "sha256": "f8ca6748b2766680652fd90b2a708186f5d1207160d33722e2fe5a4af97070de",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_fuel_service",
+      "target_repo_path": "public/game/rigs/rig_fuel_service.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        61
+      ],
+      "sha256": "ce9bcfcb5d8d5b1d1ab84dee7eeb28416bc48057d2446a89541334505fbaf9f9",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_heat_tile",
+      "target_repo_path": "public/game/rigs/rig_heat_tile.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        57
+      ],
+      "sha256": "e58389a441a46e93bb77245a61f99f9d618a6bc98aff0e6890e0d819ac4e04a0",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_hull_patch",
+      "target_repo_path": "public/game/rigs/rig_hull_patch.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        60
+      ],
+      "sha256": "302f98832ec7d67d7171eca45eeaf9f3a03dfb99acc08657c7b7f33be99e9e2d",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_life_support",
+      "target_repo_path": "public/game/rigs/rig_life_support.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        48,
+        78
+      ],
+      "sha256": "872c132bd9cae1d0309b49fc9f5efbf572a274c708e0d3e738d9580d241c0563",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_oil_change",
+      "target_repo_path": "public/game/rigs/rig_oil_change.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        61
+      ],
+      "sha256": "5381db75ce7887684d61aab46416fded682113a3ea8ebd275fdebeb934fae7fd",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_outboard",
+      "target_repo_path": "public/game/rigs/rig_outboard.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        66,
+        76
+      ],
+      "sha256": "708e310d5ee0d2e343bf444036c0d3d69fc98e315ce06b7ab695499717020ec8",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_propellant_line",
+      "target_repo_path": "public/game/rigs/rig_propellant_line.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        86,
+        65
+      ],
+      "sha256": "3894601b204861ad36283ddffce5b2e25d5c72a78209d578f30ec337284ed2f8",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_propeller",
+      "target_repo_path": "public/game/rigs/rig_propeller.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        61,
+        66
+      ],
+      "sha256": "a366f15e692bcb9fd52d015ab90132d64ea9d6b1d632512511e8f7473306c119",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_sail",
+      "target_repo_path": "public/game/rigs/rig_sail.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        78
+      ],
+      "sha256": "6658ad9ac3033557ae28db4332e7cad2947f05c032ca486a13fb8176369bc6a8",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_tire_brake",
+      "target_repo_path": "public/game/rigs/rig_tire_brake.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        77
+      ],
+      "sha256": "6f8ea861eb3db4d024e67e1bc4d8ab0ef3b1cfd5b522d747846f8fadc9427f57",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_true_wheel",
+      "target_repo_path": "public/game/rigs/rig_true_wheel.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        78
+      ],
+      "sha256": "34c4f4aba704cd70a2ebb3fad1084b9d996418ab4551eb63343b838c1fe9ca7f",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_wing_patch",
+      "target_repo_path": "public/game/rigs/rig_wing_patch.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        60
+      ],
+      "sha256": "c5eefc43e94253d7fd0c389fc60533b169a1265a77d4dc1ffcfb1967031bebc7",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_airplane",
+      "target_repo_path": "public/game/rigs/workshop_airplane.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ec200fa31fc34d23ad3a5d5f6e0bc17d7ef46532eeda501d64a2eb5b2fe03fe6",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_bicycle",
+      "target_repo_path": "public/game/rigs/workshop_bicycle.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "96765e85835e5a839d51ef8be7d462fec35e3c121e204ecbf6c58e2f7665eac5",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_car",
+      "target_repo_path": "public/game/rigs/workshop_car.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2df94cda7c0970232d97d2ee6429cbdf857e2d2c914085b492f3c72e9125f0a0",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_dhow",
+      "target_repo_path": "public/game/rigs/workshop_dhow.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4097092395e8afae14ef21da2efb50b677c7a9c871348bcc0c97febe6bac9127",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_ebike",
+      "target_repo_path": "public/game/rigs/workshop_ebike.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2e1b76ca83ce6a6e886389acc2f139a8320c897a1edb43fad09b51dee06c03ee",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_motorboat",
+      "target_repo_path": "public/game/rigs/workshop_motorboat.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1c522196f5ebcf336d8820c29b9160f4af0ac3c53a237b4d20545bb5d86a00ca",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_motorcycle",
+      "target_repo_path": "public/game/rigs/workshop_motorcycle.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "33e4ce84a0ae4681e2b8ef75d34413adc1eb4fd5e9cbf2d37b130d7de4c145e6",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_spaceship",
+      "target_repo_path": "public/game/rigs/workshop_spaceship.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4fc794ce2f7b81533b022a758d6751a691d8668adee1bc29150f44e4a643815d",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
     }
   ]
 }
