@@ -43,6 +43,7 @@ function keyFor(entry) {
   if (rel.startsWith('public/game/ebike/')) return `ebike.${entry.slot}`;
   // Act 2 Altiplano region art: public/game/altiplano/<slot>.png, texture key altiplano.<slot>
   if (rel.startsWith('public/game/altiplano/')) return `altiplano.${entry.slot}`;
+  if (rel.startsWith('public/game/turkish/')) return `turkish.${entry.slot}`;
   // Act 2 battery workshop art: public/game/battery/<slot>.png, texture key battery.<slot>
   if (rel.startsWith('public/game/battery/')) return `battery.${entry.slot}`;
   const parts = rel.split('/');            // public assets game act1 <dir> <file>
@@ -54,6 +55,7 @@ function keyFor(entry) {
 
 function anchorFor(entry, width, height) {
   const rel = entry.target_repo_path.split('#')[0];
+  if (rel.startsWith('public/game/turkish/')) return entry.anchor_hint;
   const dir = rel.split('/')[4];
   if (rel.startsWith('public/game/ebike/') || rel.startsWith('public/game/battery/')) return entry.anchor_hint === 'ground' ? 'ground' : 'icon';
   if (rel.startsWith('public/game/altiplano/')) return entry.anchor_hint || 'ground';

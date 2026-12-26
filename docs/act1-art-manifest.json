@@ -11231,6 +11231,760 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "cappadocia",
+      "target_repo_path": "public/game/turkish/cappadocia.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a9c7cf47184120e076ff03672897bc45d5d539763a690846582030e147262eb8",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "caravanserai",
+      "target_repo_path": "public/game/turkish/caravanserai.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "bf5f404110beaea88f0e74dbc599b65d4a911295959651c0e6137de83a891419",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "fuel_tank",
+      "target_repo_path": "public/game/turkish/fuel_tank.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "87cea9255f6128e1cd1cb55fac7c3d58545216535962c3cd4253ee0e2e70af48",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "gobeklitepe",
+      "target_repo_path": "public/game/turkish/gobeklitepe.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "57ef266f54172ac8e00d97dbdd3f1727e6d909d63f6b3f2ceeb4952b643a41f7",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "knobby_tires",
+      "target_repo_path": "public/game/turkish/knobby_tires.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "81ba60dd7a4f094bde42afc9f8bd6524cbb943635b836681132bbd024fe4c897",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "pamukkale",
+      "target_repo_path": "public/game/turkish/pamukkale.png",
+      "kind": "world_prop",
+      "size": [
+        88,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "8f94b84b52f896b3e5abd1670eb949a44a553a5c4cfa18a1682ca522374c747b",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "tool_roll",
+      "target_repo_path": "public/game/turkish/tool_roll.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "c74dd5552d417f1d09e5e3b1ac9cbc8ec76af2bd22af05fe437c66582f01670d",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle",
+      "target_repo_path": "public/game/turkish/trail_motorcycle.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "7b06cbd4976ca85c3c613a8dcbce0d8cc142e85437bef936caf1dee4673130fa",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_03",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_03.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "eda460b25405bffa9379289dce8a44ea5163d3c1436299a798eecce038c39e48",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_05",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_05.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "b19c32e7f001fe8544bcce28ba08f198f7cb8064cbed35ea88cbd3a0f5f39b7b",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_06",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_06.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "515b750f6ab8c53f9a12b6c2c58c48248702f82f4c6d89d062a485451c93623b",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_07",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_07.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "93a6dfb0b7ecc8c2e7f6fe2026a0d065348e17806ac4173454e1906b48b4efe8",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_09",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_09.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "02b632f7fffeab8a70d1827a7c71b2d02c6315f7b7b003b1a4096813037bb166",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_10",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_10.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "7df328703be5fb13427896d9d6007741bf51eca1a6a0eefbc0aea458170763da",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_11",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_11.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a41285f7918c39555d63bb807777eb09fbb4e18bf09c7982fdab144fa2b11952",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_12",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_12.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "2feb903450ec90775b93d5aba3cc10f8dd0aae6318da9a590ec65a31ac0d0bf1",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_13",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_13.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "f896a8c8caeec4c4f74c128b20b61efbf686091dc934b7ff75df8099e150012d",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_14",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_14.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "01738e5205ccbfe25c7bbc802f82dda1dc95fd0f58f7cc3fcfa6df14d9047dc6",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_fuel_tank",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_fuel_tank.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "69d7be1aed85f068cf747077d3e854514ef160ca96e71553a8899dd037141c82",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_full",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_full.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "1d808c70e78553a9dbcdbb3def679a62b6f61b087e201f70387d2d76cc9b31f7",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_knobby_tires",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_knobby_tires.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "0c66279db6e026e93eb683f936d46e9a7c4804fdd436a58233e17e080a4cfaa3",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_tool_roll",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_tool_roll.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "f5f49ea50ab5b01b2a720a7f638f57fbe618cb65944e69012024d68c522c91b7",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "trail_motorcycle_windshield",
+      "target_repo_path": "public/game/turkish/trail_motorcycle_windshield.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "dc2567231845fa8ab4a0027a28d257706e9f92d4c2e566ecf560f20b01f0e031",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "turkish_guide_fable",
+      "target_repo_path": "public/game/turkish/turkish_guide_fable.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "708059892c16762fcf42429fd1ab7d2a7f3024758b9c078bf2faee60f295d3c4",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "turkish_guide_poetry",
+      "target_repo_path": "public/game/turkish/turkish_guide_poetry.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "e3f9a7da7e9eef75a96740da144804007a60464b1fc92e745cccfb1383bfdfdd",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "turkish_guide_riddle",
+      "target_repo_path": "public/game/turkish/turkish_guide_riddle.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "678ad7c0ac9176abd75af15785e228e36c87027e11013063edb8b33ad9b11269",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "turkish_valley_day",
+      "target_repo_path": "public/game/turkish/turkish_valley_day.png",
+      "kind": "scene_ground",
+      "size": [
+        480,
+        270
+      ],
+      "anchor_hint": "backdrop",
+      "sha256": "b3b7e2b976188b5261c212c81d9d58c46efd794a4a7d93652108c71ac344a073",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "turkish_valley_dusk",
+      "target_repo_path": "public/game/turkish/turkish_valley_dusk.png",
+      "kind": "scene_ground",
+      "size": [
+        480,
+        270
+      ],
+      "anchor_hint": "backdrop",
+      "sha256": "c4e78c00d971c4f9199e83ec5b8b58300f4173aadafa246eeb8b042f4c76f2df",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "windshield",
+      "target_repo_path": "public/game/turkish/windshield.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "efae08120a34c18a9214bf96d53360a5a4a32ed4b30e34b7337ff6273de5b1ac",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Anatolia",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/trail/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 469
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
     }
   ]
 }
