@@ -20,7 +20,9 @@
  *      button or any visible HUD element. The ceremony dialog is fully on
  *      screen.
  *   6. Governance          -> the 4 biology quests locked on 2026-11-29 stay
- *      locked ("Coming in Act 2").
+ *      locked ("Coming in Act 2") while Act 1 is unfinished. Once Act 1 is
+ *      complete they stay locked too, unless the game has the Act 2 unlock
+ *      (PR #47), and then all four must be startable.
  *
  * Runs Desktop 1280x720, Tablet 1024x768 and Phone 390x844 (touch).
  *
@@ -431,14 +433,25 @@ export function loadQuestAvailability(root = ROOT) {
   return import(pathToFileURL(path.join(root, 'src/renderer/game/data/questAvailability.js')).href);
 }
 
+/** Check the biology locks with no save, an unfinished Act 1 and a finished one. */
+export function biologyGovernance(qa) {
+  const hasAct2Unlock = typeof qa.isAct2BiologyUnlocked === 'function';
+  const states = [
+    ['noSave', undefined, false],
+    ['act1Incomplete', ACT1_INCOMPLETE_SAVE, false],
+    ['act1Complete', ACT1_COMPLETE_SAVE, hasAct2Unlock],
+  ];
+  const biologyLocks = LOCKED_BIOLOGY_QUESTS.flatMap((id) => states.map(([state, save, expected]) => ({
+    id, state, expected, startable: qa.isQuestStartable(id, save), listed: qa.COMING_LATER_QUESTS.has(id),
+  })));
+  return { biologyLocks, ok: biologyLocks.every((r) => r.listed && r.startable === r.expected) };
+}
+
 export async function runHarness({ baseUrl, outDir, only = null }) {
   mkdirSync(outDir, { recursive: true });
   const report = { baseUrl, startedAt: new Date().toISOString(), viewports: {}, governance: {}, allPassed: true };
   // Governance: biology locks (read from the checked-out source; data only).
-  const qa = await loadQuestAvailability();
-  const bio = LOCKED_BIOLOGY_QUESTS.map((id) => [id, qa.isQuestStartable(id), qa.COMING_LATER_QUESTS.has(id)]);
-  report.governance.biologyLocks = bio;
-  report.governance.ok = bio.every(([, startable, listed]) => startable === false && listed === true);
+  report.governance = biologyGovernance(await loadQuestAvailability());
   if (!report.governance.ok) report.allPassed = false;
 
   const browser = await chromium.launch({ headless: true });

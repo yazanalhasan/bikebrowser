@@ -33,6 +33,7 @@ import {
   rectInside,
   loadQuestAvailability,
   assertMapSettled,
+  biologyGovernance,
 } from '../scripts/act2-q1-transition-harness.mjs';
 import { MUTATIONS, BUILD_STEPS, previewArgs, isKilled } from '../scripts/act2-q1-transition-mutations.mjs';
 
@@ -110,6 +111,22 @@ test('Q1 harness loads the quest lock data on every platform (file: URL, not a b
 test('Q1 harness fails when the map never settles', () => {
   assert.throws(() => assertMapSettled({ settled: false, nodes: 'a:0', waitedMs: 45000 }), /did not settle/);
   assert.doesNotThrow(() => assertMapSettled({ settled: true, nodes: 'a:1', waitedMs: 3000 }));
+});
+
+test('Q1 harness checks the biology locks before and after Act 1, with and without PR #47', () => {
+  const COMING_LATER = new Set(LOCKED_BIOLOGY_QUESTS);
+  const locked = { COMING_LATER_QUESTS: COMING_LATER, isQuestStartable: () => false };
+  const act2 = {
+    COMING_LATER_QUESTS: COMING_LATER,
+    isAct2BiologyUnlocked: (s) => s?.act1?.complete === true,
+    isQuestStartable: (id, s) => s?.act1?.complete === true,
+  };
+  assert.equal(biologyGovernance(locked).ok, true);
+  assert.equal(biologyGovernance(act2).ok, true);
+  assert.equal(biologyGovernance({ ...act2, isQuestStartable: () => false }).ok, false, 'Act 2 unlock that unlocks nothing');
+  assert.equal(biologyGovernance({ ...act2, isQuestStartable: () => true }).ok, false, 'unlocked during Act 1');
+  assert.equal(biologyGovernance({ ...locked, isQuestStartable: (id, s) => Boolean(s?.act1?.complete) }).ok, false,
+    'startable after Act 1 without the Act 2 unlock');
 });
 
 test('Q1 harness covers Desktop 1280x720, Tablet 1024x768 and Phone 390x844 (touch)', () => {
