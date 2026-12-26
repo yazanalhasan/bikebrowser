@@ -1261,6 +1261,9 @@ export default class LocalSceneBase extends Phaser.Scene {
       // sign there (the lab's SCALE) passes a positive offset to put the
       // prompt underneath instead.
       promptOffset = PROP_PROMPT_OFFSET,
+      // Where the caption goes, when "just above the prop" is taken: a
+      // point from the scene's layout.
+      captionAt = { x, y: y + PROP_CAPTION_OFFSET },
     } = config;
 
     // Three cases:
@@ -1287,7 +1290,7 @@ export default class LocalSceneBase extends Phaser.Scene {
     // Zuzu's own name tag lands when he walks up, and the two collided:
     // "Flat Tire" sat across "Zuzu" the moment the caption appeared.
     const nameLabel = showNameLabel
-      ? this.add.text(x, y + PROP_CAPTION_OFFSET, label, {
+      ? this.add.text(captionAt.x, captionAt.y, label, {
         fontSize: '11px', fontFamily: 'sans-serif', color: '#374151',
         fontStyle: 'bold', stroke: '#ffffff', strokeThickness: 2,
       }).setOrigin(0.5).setDepth(PROP_CAPTION_DEPTH).setVisible(false)
