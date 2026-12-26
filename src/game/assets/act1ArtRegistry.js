@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":467};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":480};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -317,6 +317,19 @@ export const ACT1_ART = Object.freeze({
   "altiplano.altiplano_stone_wall_b": Object.freeze({ key: "altiplano.altiplano_stone_wall_b", path: "game/altiplano/altiplano_stone_wall_b.png", anchor: "ground", width: 110, height: 36, slot: "altiplano_stone_wall_b" }),
   "altiplano.altiplano_stone_wall_c": Object.freeze({ key: "altiplano.altiplano_stone_wall_c", path: "game/altiplano/altiplano_stone_wall_c.png", anchor: "ground", width: 110, height: 43, slot: "altiplano_stone_wall_c" }),
   "altiplano.altiplano_terrace": Object.freeze({ key: "altiplano.altiplano_terrace", path: "game/altiplano/altiplano_terrace.png", anchor: "ground", width: 168, height: 85, slot: "altiplano_terrace" }),
+  "andes.andes_bundle": Object.freeze({ key: "andes.andes_bundle", path: "game/andes/andes_bundle.png", anchor: "icon", width: 48, height: 48, slot: "andes_bundle" }),
+  "andes.andes_copper": Object.freeze({ key: "andes.andes_copper", path: "game/andes/andes_copper.png", anchor: "icon", width: 48, height: 48, slot: "andes_copper" }),
+  "andes.andes_count_dot": Object.freeze({ key: "andes.andes_count_dot", path: "game/andes/andes_count_dot.png", anchor: "icon", width: 16, height: 16, slot: "andes_count_dot" }),
+  "andes.andes_count_sign": Object.freeze({ key: "andes.andes_count_sign", path: "game/andes/andes_count_sign.png", anchor: "icon", width: 64, height: 48, slot: "andes_count_sign" }),
+  "andes.andes_count_tray": Object.freeze({ key: "andes.andes_count_tray", path: "game/andes/andes_count_tray.png", anchor: "icon", width: 160, height: 72, slot: "andes_count_tray" }),
+  "andes.andes_grass_fibre": Object.freeze({ key: "andes.andes_grass_fibre", path: "game/andes/andes_grass_fibre.png", anchor: "icon", width: 48, height: 48, slot: "andes_grass_fibre" }),
+  "andes.andes_grass_rope": Object.freeze({ key: "andes.andes_grass_rope", path: "game/andes/andes_grass_rope.png", anchor: "icon", width: 48, height: 48, slot: "andes_grass_rope" }),
+  "andes.andes_rack_cracked": Object.freeze({ key: "andes.andes_rack_cracked", path: "game/andes/andes_rack_cracked.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_cracked" }),
+  "andes.andes_rack_fraying": Object.freeze({ key: "andes.andes_rack_fraying", path: "game/andes/andes_rack_fraying.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_fraying" }),
+  "andes.andes_rack_lashed": Object.freeze({ key: "andes.andes_rack_lashed", path: "game/andes/andes_rack_lashed.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_lashed" }),
+  "andes.andes_rack_repaired": Object.freeze({ key: "andes.andes_rack_repaired", path: "game/andes/andes_rack_repaired.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_repaired" }),
+  "andes.andes_wool": Object.freeze({ key: "andes.andes_wool", path: "game/andes/andes_wool.png", anchor: "icon", width: 48, height: 48, slot: "andes_wool" }),
+  "andes.andes_yarn": Object.freeze({ key: "andes.andes_yarn", path: "game/andes/andes_yarn.png", anchor: "icon", width: 48, height: 48, slot: "andes_yarn" }),
   "andesZones.andes_zone_machu_picchu": Object.freeze({ key: "andesZones.andes_zone_machu_picchu", path: "game/andes-zones/andes_zone_machu_picchu.png", anchor: "backdrop", width: 336, height: 192, slot: "andes_zone_machu_picchu" }),
   "andesZones.andes_zone_qhapaq_nan": Object.freeze({ key: "andesZones.andes_zone_qhapaq_nan", path: "game/andes-zones/andes_zone_qhapaq_nan.png", anchor: "backdrop", width: 336, height: 192, slot: "andes_zone_qhapaq_nan" }),
   "andesZones.andes_zone_titicaca": Object.freeze({ key: "andesZones.andes_zone_titicaca", path: "game/andes-zones/andes_zone_titicaca.png", anchor: "backdrop", width: 336, height: 192, slot: "andes_zone_titicaca" }),
@@ -493,6 +506,19 @@ export const ART = Object.freeze({
   "altiplano_stone_wall_b": "altiplano.altiplano_stone_wall_b",
   "altiplano_stone_wall_c": "altiplano.altiplano_stone_wall_c",
   "altiplano_terrace": "altiplano.altiplano_terrace",
+  "andes_bundle": "andes.andes_bundle",
+  "andes_copper": "andes.andes_copper",
+  "andes_count_dot": "andes.andes_count_dot",
+  "andes_count_sign": "andes.andes_count_sign",
+  "andes_count_tray": "andes.andes_count_tray",
+  "andes_grass_fibre": "andes.andes_grass_fibre",
+  "andes_grass_rope": "andes.andes_grass_rope",
+  "andes_rack_cracked": "andes.andes_rack_cracked",
+  "andes_rack_fraying": "andes.andes_rack_fraying",
+  "andes_rack_lashed": "andes.andes_rack_lashed",
+  "andes_rack_repaired": "andes.andes_rack_repaired",
+  "andes_wool": "andes.andes_wool",
+  "andes_yarn": "andes.andes_yarn",
   "andes_zone_machu_picchu": "andesZones.andes_zone_machu_picchu",
   "andes_zone_qhapaq_nan": "andesZones.andes_zone_qhapaq_nan",
   "andes_zone_titicaca": "andesZones.andes_zone_titicaca",

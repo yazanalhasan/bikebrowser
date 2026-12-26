@@ -1,0 +1,327 @@
+[
+  {
+    "slot": "andes_count_dot",
+    "target_repo_path": "public/game/andes/andes_count_dot.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes counting",
+    "size": [
+      16,
+      16
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "f005553c88128e3b94f3c4232e85d2aaaf412dfee5537352366cc8fe06ad02d6",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_count_tray",
+    "target_repo_path": "public/game/andes/andes_count_tray.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes counting",
+    "size": [
+      160,
+      72
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "aab2a0fec873a579931668f0ab4fce744e9e2b48ef1a8a20ac84d8b5c58b3eb4",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_count_sign",
+    "target_repo_path": "public/game/andes/andes_count_sign.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes counting",
+    "size": [
+      64,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "f09db071e609a8089e9bf7ec5b6f8b76dfe72ea86b00f8ac2703497f85003df7",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_grass_rope",
+    "target_repo_path": "public/game/andes/andes_grass_rope.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes cargo repair",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "2e2274aa3a903621dd7254e76cf6daf4be18fcef778227107a88d3d79689512c",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_grass_fibre",
+    "target_repo_path": "public/game/andes/andes_grass_fibre.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes cargo repair",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "71ed6cee6675144e6568e68855511b1d989060354ae6c8e9ba9ca99379c746fd",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_wool",
+    "target_repo_path": "public/game/andes/andes_wool.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes cargo repair",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "0b75a6007f97fbe963b25f168a283212155301b5ca76148681f7d62aece803d2",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_yarn",
+    "target_repo_path": "public/game/andes/andes_yarn.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes cargo repair",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "aeb5e70aa8373caac169d38eba381ddb4aa444cc7d4f113e89580e30c6292bba",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_copper",
+    "target_repo_path": "public/game/andes/andes_copper.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes cargo repair",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "4020eb117279a616ce0497f129a966644e89cfacb1569d8099a804a182c544c3",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_bundle",
+    "target_repo_path": "public/game/andes/andes_bundle.png",
+    "origin": "authored",
+    "kind": "ui_icon",
+    "scenes": "Andes cargo repair",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "4b0da6a1a6bb08da9fc841f337c7e4f523fadcbeeff62fa216454f3dfead3cf6",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_rack_cracked",
+    "target_repo_path": "public/game/andes/andes_rack_cracked.png",
+    "origin": "authored",
+    "kind": "world_prop",
+    "scenes": "Andes cargo repair",
+    "size": [
+      96,
+      64
+    ],
+    "anchor_hint": "ground",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "dabc2cab0e599ef73174760c063c658c689bdf91345392bc1fb8465549769b03",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_rack_fraying",
+    "target_repo_path": "public/game/andes/andes_rack_fraying.png",
+    "origin": "authored",
+    "kind": "world_prop",
+    "scenes": "Andes cargo repair",
+    "size": [
+      96,
+      64
+    ],
+    "anchor_hint": "ground",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "73502ca7ad1e5c1424643ef634373eacd6ff710007062050d090614d5a6735ab",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_rack_lashed",
+    "target_repo_path": "public/game/andes/andes_rack_lashed.png",
+    "origin": "authored",
+    "kind": "world_prop",
+    "scenes": "Andes cargo repair",
+    "size": [
+      96,
+      64
+    ],
+    "anchor_hint": "ground",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "e24da4d89f36e5b88706d933264da5f4910a87e41bc72819a53ab6730ca5229f",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  },
+  {
+    "slot": "andes_rack_repaired",
+    "target_repo_path": "public/game/andes/andes_rack_repaired.png",
+    "origin": "authored",
+    "kind": "world_prop",
+    "scenes": "Andes cargo repair",
+    "size": [
+      96,
+      64
+    ],
+    "anchor_hint": "ground",
+    "status": "reference",
+    "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+    "sha256": "69a46b5d0fef537bb0be5cd7834671e7c95209135d827133fbb6c5f56b22a70e",
+    "provenance": {
+      "tool": "Python Pillow ImageDraw, CPU",
+      "card": 424,
+      "date": "2026-12-26",
+      "script": "scripts/art/andes/parts.py"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison with Act 1. Independent art review pending."
+    }
+  }
+]
