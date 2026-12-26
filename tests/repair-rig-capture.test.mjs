@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const preview = 'docs/repair-rig-evidence/index.html';
 const slowLoad = `<script>
 const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'onload')
-Object.defineProperty(HTMLImageElement.prototype,'onload',{set(f){d.set.call(this,e=>setTimeout(()=>f.call(this,e),400))}})
+Object.defineProperty(HTMLImageElement.prototype,'onload',{set(f){d.set.call(this,e=>setTimeout(()=>f.call(this,e),3000))}})
 </script>
 <script>`;
 
