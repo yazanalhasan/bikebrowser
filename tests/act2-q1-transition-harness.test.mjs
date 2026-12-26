@@ -33,7 +33,7 @@ import {
   rectInside,
   loadQuestAvailability,
 } from '../scripts/act2-q1-transition-harness.mjs';
-import { BUILD_STEPS, previewArgs, isKilled } from '../scripts/act2-q1-transition-mutations.mjs';
+import { MUTATIONS, BUILD_STEPS, previewArgs, isKilled } from '../scripts/act2-q1-transition-mutations.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -153,6 +153,14 @@ test('Q1 mutation runner does not count a failed build or a crashed harness as a
   assert.equal(isKilled({ harness: { exit: 0, failed: [] }, unit }), false);
   assert.equal(isKilled({ harness: { exit: 1, failed: ['FAIL desktop x'] }, unit }), true);
   assert.equal(isKilled({ unitOnly: true, harness: null, unit: { exit: 1 } }), true);
+});
+
+test('Q1 biology mutation applies to LF and CRLF checkouts', () => {
+  const m8 = MUTATIONS.find((m) => m.id === 'M8-biology-quest-unlocked');
+  for (const eol of ['\n', '\r\n']) {
+    const src = `new Set([${eol}  'extract_dna',${eol}  'understand_expression',${eol}]);`;
+    assert.equal(m8.apply(src), `new Set([${eol}  'understand_expression',${eol}]);`);
+  }
 });
 
 test('Q1 files carry no culture-specific content (arc.md sections 4 and 8)', () => {

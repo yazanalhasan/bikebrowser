@@ -80,7 +80,7 @@ export const MUTATIONS = [
     id: 'M8-biology-quest-unlocked',
     file: QA,
     why: 'a locked biology quest becomes startable',
-    apply: (s) => s.replace("  'extract_dna',\n", ''),
+    apply: (s) => s.replace(/  'extract_dna',\r?\n/, ''),
     unitOnly: true,
   },
 ];
