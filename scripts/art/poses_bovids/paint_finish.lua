@@ -8,6 +8,8 @@ local w, h = image.width, image.height
 local source = image:clone()
 local transparent = pc.rgba(0, 0, 0, 0)
 local ink = pc.rgba(42, 26, 20, 255)
+-- The halter rope (paint_bovids.py RED) is 1-2 px wide: inking its edge breaks it into beads.
+local rope = pc.rgba(190, 38, 30, 255)
 
 local function solid(x, y)
   if x < 0 or y < 0 or x >= w or y >= h then return false end
@@ -19,8 +21,8 @@ for y = 0, h - 1 do
     local c = source:getPixel(x, y)
     if pc.rgbaA(c) < 128 then
       image:drawPixel(x, y, transparent)
-    elseif not solid(x - 1, y) or not solid(x + 1, y) or
-           not solid(x, y - 1) or not solid(x, y + 1) then
+    elseif c ~= rope and (not solid(x - 1, y) or not solid(x + 1, y) or
+           not solid(x, y - 1) or not solid(x, y + 1)) then
       image:drawPixel(x, y, ink)
     else
       image:drawPixel(x, y, pc.rgba(pc.rgbaR(c), pc.rgbaG(c), pc.rgbaB(c), 255))

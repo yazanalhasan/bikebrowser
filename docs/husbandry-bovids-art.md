@@ -8,8 +8,8 @@ The six frames are Blender 5.1.2 poses, painted procedurally by scripts/art/pain
 | `hus_cattle_act` | authored | 68x55 | 72 | ground | `cf78d5a78adc3048b0cb87b38a859a281fdfc6f7e44f3ccd5417a9400a60a00e` |
 | `hus_zebu_idle` | authored | 64x57 | 72 | ground | `3463ef239eead5e5c9fe1b683119c0ebc5e3cfef019cb5127ff97f9bd0b63a0d` |
 | `hus_zebu_act` | authored | 61x57 | 72 | ground | `97ba635b73f6920ee86a4024e48b7f802dfbd6890dbf543fd892c5414acbf1ca` |
-| `hus_buffalo_idle` | authored | 68x58 | 76 | ground | `76b51941d78301ce7b601d79da3c8c4bbf6d840352246be684bdf15704ec0494` |
-| `hus_buffalo_act` | authored | 66x58 | 76 | ground | `7411966a5a63a5529d2d35d08ab71a02e254628276bfcd5bcf9a2766bef3a68d` |
+| `hus_buffalo_idle` | authored | 68x58 | 76 | ground | `50b7dc87fd70578edfc35f96a2530e80e04943ed78e6941245e2cc3b8ac14875` |
+| `hus_buffalo_act` | authored | 66x58 | 76 | ground | `4a0aee738a0bc38c929e0086f92b6265eeb3d92e9ffe646b12b603e1df6526e7` |
 
 ## Generated recipes
 

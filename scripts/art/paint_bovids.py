@@ -16,9 +16,7 @@ CATTLE_BROWN = np.array([(70, 35, 25), (105, 52, 32), (142, 72, 40), (176, 94, 4
 CATTLE_CREAM = np.array([(159, 140, 108), (202, 190, 151), (230, 220, 178), (247, 239, 199)], dtype=np.uint8)
 ZEBU = np.array([(67, 35, 25), (101, 48, 27), (135, 59, 28), (168, 73, 30), (197, 93, 37), (224, 124, 51)], dtype=np.uint8)
 BUFFALO = np.array([(37, 37, 35), (51, 52, 48), (65, 67, 62), (80, 82, 75), (98, 99, 88)], dtype=np.uint8)
-RED_DARK = (83, 24, 20, 255)
 RED = (190, 38, 30, 255)
-RED_LIGHT = (231, 64, 43, 255)
 CROSS = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
 
 
@@ -125,13 +123,18 @@ def draw_halter(image, name):
         poll = [(49, 19), (52, 22), (54, 27)]
         muzzle = [(54, 27), (59, 27), (64, 28), (64, 30), (61, 31), (56, 30), (54, 27)]
         lead = [(61, 31), (62, 35), (63, 39), (62, 43), (64, 46)]
-    # Dark seating pixels keep the bright rope from looking pasted on.
-    draw.line(poll, fill=RED_DARK, width=2)
-    draw.line(muzzle, fill=RED_DARK, width=2)
-    draw.line(lead, fill=RED_DARK, width=2)
-    draw.line(poll, fill=RED, width=1)
-    draw.line(muzzle, fill=RED_LIGHT, width=1)
-    draw.line(lead, fill=RED, width=1)
+    # Draw on a mask first so the rope gets its ink edge outside, not over itself.
+    mask = Image.new("L", image.size, 0)
+    rope = ImageDraw.Draw(mask)
+    rope.line(poll, fill=255, width=1)
+    rope.line(muzzle, fill=255, width=1)
+    rope.line(lead, fill=255, width=2)
+    red = np.array(mask) > 0
+    data = np.array(image)
+    edge = ndi.binary_dilation(red, structure=CROSS) & ~red & (data[..., 3] == 0)
+    data[edge] = (*OUTLINE, 255)
+    data[red] = RED
+    image.paste(Image.fromarray(data, "RGBA"))
 
 
 def main():

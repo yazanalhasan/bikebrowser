@@ -11350,7 +11350,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
-      "sha256": "76b51941d78301ce7b601d79da3c8c4bbf6d840352246be684bdf15704ec0494",
+      "sha256": "50b7dc87fd70578edfc35f96a2530e80e04943ed78e6941245e2cc3b8ac14875",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
@@ -11376,7 +11376,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
-      "sha256": "7411966a5a63a5529d2d35d08ab71a02e254628276bfcd5bcf9a2766bef3a68d",
+      "sha256": "4a0aee738a0bc38c929e0086f92b6265eeb3d92e9ffe646b12b603e1df6526e7",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."

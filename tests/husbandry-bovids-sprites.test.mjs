@@ -29,3 +29,34 @@ function pixels(png, match) {
 test('the grazing cow has no baked-in ground: the scene terrain supplies it', () => {
   assert.deepEqual(pixels(read('hus_cattle_act'), (r, g, b) => g > r * 1.12 && g > b), []);
 });
+
+/** Number of 8-connected groups in a list of [x, y]. */
+function groups(points) {
+  const left = new Set(points.map(([x, y]) => `${x},${y}`));
+  let n = 0;
+  for (const start of left) {
+    n += 1;
+    const stack = [start];
+    left.delete(start);
+    while (stack.length) {
+      const [x, y] = stack.pop().split(',').map(Number);
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const k = `${x + dx},${y + dy}`;
+          if (left.delete(k)) stack.push(k);
+        }
+      }
+    }
+  }
+  return n;
+}
+
+for (const key of ['hus_buffalo_idle', 'hus_buffalo_act']) {
+  test(`${key}: halter and lead are one unbroken red rope, not beads`, () => {
+    const rope = pixels(read(key), (r, g, b) => r > 150 && g < 80 && b < 70);
+    assert.equal(groups(rope), 1);
+    const ys = rope.map(([, y]) => y);
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y += 1) assert.ok(ys.includes(y), `rope broken at row ${y}`);
+    assert.ok(Math.max(...ys) - Math.min(...ys) >= 20, 'lead rope hangs below the muzzle');
+  });
+}
