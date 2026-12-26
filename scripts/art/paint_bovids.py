@@ -53,15 +53,6 @@ def paint(path, output):
     rgb = data[..., :3]
     alpha = data[..., 3] > 0
     name = path.stem
-    if name.startswith("hus_buffalo"):
-        # Remove the old ear-to-chin red slash before drawing the real loop.
-        # Pixels embedded in the head become coat; dangling pixels become clear.
-        old_red = alpha & (rgb[..., 0] > rgb[..., 1] * 1.35) & (rgb[..., 0] > rgb[..., 2] * 1.2)
-        neighbours = ndi.convolve((alpha & ~old_red).astype(np.uint8), CROSS.astype(np.uint8), mode="constant")
-        embedded = old_red & (neighbours >= 3)
-        rgb[embedded] = BUFFALO[2]
-        alpha[old_red & ~embedded] = False
-        data[old_red & ~embedded] = 0
     inner = ndi.binary_erosion(alpha, structure=CROSS, border_value=0)
     rim = alpha & ~inner
     h, w = alpha.shape
@@ -118,21 +109,19 @@ def paint(path, output):
 
 
 def draw_halter(image, name):
-    """Seat a rope loop on the poll, cheek and muzzle, plus a loose lead."""
+    """Tie the rope behind the horns, down the cheek and round the muzzle, with a loose lead."""
     draw = ImageDraw.Draw(image)
-    if name.endswith("idle"):
-        poll = [(51, 19), (54, 22), (56, 27)]
-        muzzle = [(56, 27), (61, 27), (66, 28), (66, 30), (63, 31), (58, 30), (56, 27)]
-        lead = [(63, 31), (64, 35), (65, 39), (64, 43), (66, 46)]
-    else:
-        poll = [(49, 19), (52, 22), (54, 27)]
-        muzzle = [(54, 27), (59, 27), (64, 28), (64, 30), (61, 31), (56, 30), (54, 27)]
-        lead = [(61, 31), (62, 35), (63, 39), (62, 43), (64, 46)]
+    # The walking frame is two pixels narrower behind the head; the head itself is the same.
+    dx = 0 if name.endswith("idle") else -2
+    cheek = [(52, 11), (52, 18), (55, 23), (62, 25)]
+    noseband = [(63, 23), (62, 25), (61, 28), (62, 31)]
+    lead = [(62, 31), (62, 35), (64, 39), (63, 43), (65, 46)]
+    cheek, noseband, lead = ([(x + dx, y) for x, y in part] for part in (cheek, noseband, lead))
     # Draw on a mask first so the rope gets its ink edge outside, not over itself.
     mask = Image.new("L", image.size, 0)
     rope = ImageDraw.Draw(mask)
-    rope.line(poll, fill=255, width=1)
-    rope.line(muzzle, fill=255, width=1)
+    rope.line(cheek, fill=255, width=2)
+    rope.line(noseband, fill=255, width=2)
     rope.line(lead, fill=255, width=2)
     red = np.array(mask) > 0
     data = np.array(image)

@@ -163,15 +163,6 @@ def build(key, act):
     detail(1.1, -8.1, 1.2, (1.95, .96, 2.22), ink)
     detail(1.55, -8.94, 2.15, (.73, .55, .79), "#fffbea")
     detail(-.2, -7.5, 4.7, (2.2, .8, .64), light if buffalo else hoof, 13)
-    if buffalo:
-        red = "#f0462e"
-        path([p(-4, -7, 5), p(-3.7, -7.9, -2), p(3.5, -8.3, -6),
-              p(5, -8.2, -10.8), p(8, -5, -11)], .98, red)
-        detail(4.7, -8.6, -10.7, (1.4, 1.2, 1.4), "#fcc05d")
-        path([p(5, -8.7, -11), p(7, -8.7, -15), p(6 if stride else 9, -8, -19),
-              p(5 if stride else 8, -7.8, -22)], .85, red)
-
-
     if grazing:
         oval((26, 0, .8), (6.6, 3, .8), '#506528')
         for i in range(7):

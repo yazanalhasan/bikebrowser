@@ -99,15 +99,15 @@
     "max_px": 76,
     "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
     "size": [
-      68,
-      58
+      70,
+      60
     ],
-    "sha256": "50b7dc87fd70578edfc35f96a2530e80e04943ed78e6941245e2cc3b8ac14875",
+    "sha256": "7751cd0718af1241a9b009df54815f65ccdbcf1b3ac8fc8a2bfe4a91ee05d80c",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "authored",
     "description": "Water buffalo standing: dark grey, swept-back horns, simple red rope halter with the rope hanging.",
-    "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead.",
+    "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; red rope halter drawn behind the horns, down the cheek and round the muzzle with loose lead.",
     "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
     "seed": null,
     "prompt": null,
@@ -122,15 +122,15 @@
     "max_px": 76,
     "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
     "size": [
-      66,
-      58
+      68,
+      60
     ],
-    "sha256": "4a0aee738a0bc38c929e0086f92b6265eeb3d92e9ffe646b12b603e1df6526e7",
+    "sha256": "00d276425d28e1547f4218749e46641c1ca8e8b0ea16ff78151ed4abd1ab4615",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "authored",
     "description": "Water buffalo walking with its halter and rope.",
-    "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead.",
+    "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; red rope halter drawn behind the horns, down the cheek and round the muzzle with loose lead.",
     "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
     "seed": null,
     "prompt": null,

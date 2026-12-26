@@ -71,3 +71,17 @@ test('no leftover tuft outline under the grazing muzzle: the bottom rows are onl
     .filter(([x, y]) => ![-1, 0, 1].some((dy) => [-1, 0, 1].some((dx) => (dx === 0 || dy === 0) && body.has(`${x + dx},${y + dy}`))));
   assert.deepEqual(stray, []);
 });
+
+// The grazing cow is left out: its pose frame carries a grass tuft that the paint pass removes.
+for (const key of ['hus_buffalo_idle', 'hus_buffalo_act', 'hus_cattle_idle', 'hus_zebu_idle', 'hus_zebu_act']) {
+  test(`${key}: painting keeps every pixel of the posed silhouette (no holes in the head)`, () => {
+    const pose = PNG.sync.read(fs.readFileSync(new URL(`../scripts/art/poses_bovids/frames/${key}.png`, import.meta.url)));
+    const png = read(key);
+    assert.deepEqual([png.width, png.height], [pose.width, pose.height]);
+    const lost = [];
+    for (let i = 3; i < pose.data.length; i += 4) {
+      if (pose.data[i] && !png.data[i]) lost.push([(i >> 2) % pose.width, Math.floor((i >> 2) / pose.width)]);
+    }
+    assert.deepEqual(lost, []);
+  });
+}
