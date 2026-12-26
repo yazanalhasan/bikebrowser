@@ -11501,25 +11501,25 @@
       "replaces": "procedural stand-in (husbandry canids)",
       "scenes": "husbandry breeding bench / Altiplano and region slices",
       "size": [
-        51,
-        53
+        68,
+        46
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "9af51bd7dd5804346d610903bc6812abec9f41d31855764a9797a11ef99a7231",
+      "source": "scripts/art/pounce_fox.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "f1a76e6e392fafa84b026d0e620ea3bde9c64f5908ec4a2e5a27ccaf8a202fe2",
       "qa": {
         "score": 4,
         "notes": "Card #431: 1 px transparent margin left/top/right, ground anchor on the bottom row; seen at 3x beside Act 1 dog_brown and bighorn_sheep in running-game captures; reference status pending owner curation."
       },
       "provenance": {
-        "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-        "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
+        "tool": "scripts/art/pounce_fox.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/pounce_fox.py",
+        "post": "grey ground keyed, 8x nearest downscale, largest shape, 24 colours, hard alpha, nearest resize to 66 px; Aseprite pad_canids.lua (despeckle, warm #2a1a14 outline, 1 px clear left/top/right) and fox_pounce_face.lua (eyes, ear linings, frost).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
-        "seed": 4000,
-        "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, playful pounce pose with front paws down and rump up, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+        "seed": 4007,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, (playful pounce play-bow pose:1.4), chest down near the ground, both front legs stretched flat forward, rump raised high in the air, hind legs standing, (white-tipped bushy tail raised up:1.2), pointed ears, head low facing left, exact side view, detailed frosted fur clusters, white chest and muzzle, plain flat medium grey background, dark brown outline, friendly"
       }
     }
   ]

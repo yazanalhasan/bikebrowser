@@ -362,7 +362,7 @@ export const ACT1_ART = Object.freeze({
   "husbandry.dog_swahili_idle": Object.freeze({ key: "husbandry.dog_swahili_idle", path: "game/husbandry/canids/dog_swahili_idle.png", anchor: "ground", width: 66, height: 61, slot: "dog_swahili_idle" }),
   "husbandry.dog_wool_action": Object.freeze({ key: "husbandry.dog_wool_action", path: "game/husbandry/canids/dog_wool_action.png", anchor: "ground", width: 58, height: 53, slot: "dog_wool_action" }),
   "husbandry.dog_wool_idle": Object.freeze({ key: "husbandry.dog_wool_idle", path: "game/husbandry/canids/dog_wool_idle.png", anchor: "ground", width: 58, height: 47, slot: "dog_wool_idle" }),
-  "husbandry.fox_silver_action": Object.freeze({ key: "husbandry.fox_silver_action", path: "game/husbandry/canids/fox_silver_action.png", anchor: "ground", width: 51, height: 53, slot: "fox_silver_action" }),
+  "husbandry.fox_silver_action": Object.freeze({ key: "husbandry.fox_silver_action", path: "game/husbandry/canids/fox_silver_action.png", anchor: "ground", width: 68, height: 46, slot: "fox_silver_action" }),
   "husbandry.fox_silver_idle": Object.freeze({ key: "husbandry.fox_silver_idle", path: "game/husbandry/canids/fox_silver_idle.png", anchor: "ground", width: 52, height: 53, slot: "fox_silver_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),

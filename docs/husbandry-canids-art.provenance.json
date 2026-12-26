@@ -443,16 +443,16 @@
     "anchor": "ground",
     "max_px": 128,
     "size": [
-      51,
-      53
+      68,
+      46
     ],
-    "sha256": "9af51bd7dd5804346d610903bc6812abec9f41d31855764a9797a11ef99a7231",
+    "sha256": "f1a76e6e392fafa84b026d0e620ea3bde9c64f5908ec4a2e5a27ccaf8a202fe2",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
-    "seed": 4000,
-    "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, playful pounce pose with front paws down and rump up, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look",
-    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence",
+    "seed": 4007,
+    "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, (playful pounce play-bow pose:1.4), chest down near the ground, both front legs stretched flat forward, rump raised high in the air, hind legs standing, (white-tipped bushy tail raised up:1.2), pointed ears, head low facing left, exact side view, detailed frosted fur clusters, white chest and muzzle, plain flat medium grey background, dark brown outline, friendly",
+    "negative_prompt": "cropped, cut off, two animals, herd, group, background scenery, grass, ground, floor, shadow, person, human, rider, saddle, front view, rear view,  hand, text, letters, border, frame, purple, magenta, photo, realistic, blurry, watermark, blood, wound, injury, scary, angry, teeth showing, skeleton, meat, harness chains, cage, fence, sitting, standing upright",
     "model": "sd_xl_base_1.0.safetensors",
     "vae": "sdxl_vae.safetensors",
     "loras": [
@@ -469,12 +469,19 @@
     "scheduler": "karras",
     "steps": 30,
     "cfg": 7.0,
-    "denoise": 0.8,
-    "init_image": "fox_silver_idle_2074_raw.png",
-    "raw_sha256": "232dc717286bf8ec76b0071c69362ae363585eebee94e7ba6a886898b84d3077",
-    "gpu_index": 0,
-    "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Card #431: Aseprite scripts/art/pad_canids.lua adds 1 px clear at left, top and right (bottom row unchanged, ground anchor).",
-    "card": 337
+    "denoise": 0.5,
+    "init_image": "scripts/art/pounce_fox.py rough() play-bow sketch",
+    "raw_sha256": "c8cd87226d95086eeba750205bd1ab01b6fe984e021b75119d190b1b6c8ebedb",
+    "gpu_index": 1,
+    "source": "scripts/art/pounce_fox.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+    "post": "grey ground keyed, 8x nearest downscale, largest shape, 24 colours, hard alpha, nearest resize to 66 px; Aseprite pad_canids.lua (despeckle, warm #2a1a14 outline, 1 px clear left/top/right) and fox_pounce_face.lua (eyes, ear linings, frost).",
+    "card": 337,
+    "controlnet": {
+      "name": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "type": "canny/lineart/anime_lineart/mlsd",
+      "strength": 0.55,
+      "start": 0.0,
+      "end": 0.65
+    }
   }
 ]
