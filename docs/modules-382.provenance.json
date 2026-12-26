@@ -1,0 +1,602 @@
+[
+  {
+    "slot": "containment_diagram",
+    "target_repo_path": "public/game/capstone/modules/containment_diagram.png",
+    "size": [
+      176,
+      96
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        4,
+        4,
+        168,
+        88
+      ],
+      "focal": [
+        88,
+        48
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "968ffbc03788eba94c5b3eb53e2a1950f1f6001a6f5c5b5b9f61fe520678aa1c",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "diversity_meter",
+    "target_repo_path": "public/game/capstone/modules/diversity_meter.png",
+    "size": [
+      88,
+      12
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        0,
+        0,
+        88,
+        12
+      ],
+      "focal": [
+        44,
+        6
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "8a00f77a314ad260a56cde0a6e9930f76e6ba53137dcc97cda52aab09c66e532",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "generation_marker",
+    "target_repo_path": "public/game/capstone/modules/generation_marker.png",
+    "size": [
+      10,
+      10
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        0,
+        0,
+        10,
+        10
+      ],
+      "focal": [
+        5,
+        5
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "412b32dd1094ed29f3cb0c5c1657cd9ada0df9ced5b301ef289118ba4efe4989",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "generation_strip",
+    "target_repo_path": "public/game/capstone/modules/generation_strip.png",
+    "size": [
+      176,
+      12
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        0,
+        0,
+        176,
+        12
+      ],
+      "focal": [
+        88,
+        6
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "5b8a78ff662f24b127b1f87a2263e7710dba80e601b84a46164cf141a4ab71bd",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_fold_keeper",
+    "target_repo_path": "public/game/capstone/modules/module_fold_keeper.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "10a4baf23352c0db8b877cca0f0a429a8549c1af7188033f5f88017870b2f897",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_gate_pumps",
+    "target_repo_path": "public/game/capstone/modules/module_gate_pumps.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "e08aed0335c410e0f5708388b6db3ea50c72dcf184e7e1885c00b8ea63eb0717",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_reef_partner",
+    "target_repo_path": "public/game/capstone/modules/module_reef_partner.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "8caa2288e7d9f0e1c221c6d40fcb4bac0ec6febc05a66418be5adf5eea8232ff",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_repair_crew",
+    "target_repo_path": "public/game/capstone/modules/module_repair_crew.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "f2a66bcf08e8c752054fa27e9ceea5743822b5cd567f5118b2577759922519ff",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_salt_shield",
+    "target_repo_path": "public/game/capstone/modules/module_salt_shield.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "8cab6ed44d890cc3d8055ec9771d325d385da51f8ca718cfaf4370e154149cd4",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_slow_burner",
+    "target_repo_path": "public/game/capstone/modules/module_slow_burner.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "a62db793524197a92c5a67ab1c798398b0050cdfca6c65e51345505043bf8f1c",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_sun_pigment",
+    "target_repo_path": "public/game/capstone/modules/module_sun_pigment.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "b71eb60faa5eed95087c57dee56935e49838a3b042f7167b5bdbaefe26648417",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "module_thin_air_leaf",
+    "target_repo_path": "public/game/capstone/modules/module_thin_air_leaf.png",
+    "size": [
+      24,
+      24
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        22,
+        22
+      ],
+      "focal": [
+        12,
+        12
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "e16be7e1b7e5e4f796cafeff835f95588a041fd0022c875766de1537065cdd30",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "population_alive",
+    "target_repo_path": "public/game/capstone/modules/population_alive.png",
+    "size": [
+      6,
+      6
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        0,
+        0,
+        6,
+        6
+      ],
+      "focal": [
+        3,
+        3
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "fe049a06a1642b7c4b4776b7850d04bd2b56c573e1e79030a692ece410e7c084",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "population_lost",
+    "target_repo_path": "public/game/capstone/modules/population_lost.png",
+    "size": [
+      6,
+      6
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        0,
+        0,
+        6,
+        6
+      ],
+      "focal": [
+        3,
+        3
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "1dd8675093e78e27d596c6b692951584ef35e5e5a7b3f9c5802c318744c14d07",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  },
+  {
+    "slot": "seal_badge",
+    "target_repo_path": "public/game/capstone/modules/seal_badge.png",
+    "size": [
+      32,
+      32
+    ],
+    "kind": "ui_icon",
+    "anchor_hint": "icon",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Capstone module bench",
+    "display": {
+      "safe": [
+        1,
+        1,
+        30,
+        30
+      ],
+      "focal": [
+        16,
+        16
+      ],
+      "scale": 2,
+      "cropsSides": false
+    },
+    "source": "Native Aseprite pixel illustration",
+    "sha256": "4f7b6194989da2aff0f5fa7bdf8af2d9ba3dcbe9f9b8537053b2ea1fc8a8ac99",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2 Lua",
+      "script": "scripts/art/modules/paint.lua",
+      "card": 382,
+      "date": "2026-12-26",
+      "styleReference": "bench-ui #344 at f475b87e972cbb98518f733086d314150270ad2e"
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged comparison. Independent review pending."
+    }
+  }
+]
