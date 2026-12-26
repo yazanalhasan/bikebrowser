@@ -55,6 +55,13 @@ for (const size of SIZES) {
     expect(closeBox.x).toBeGreaterThanOrEqual(0);
     expect(closeBox.x + closeBox.width).toBeLessThanOrEqual(size.width);
     await expect(page.getByTestId('order-kit-summary')).not.toContainText('Checked');
+    await expect(page.getByTestId('order-kit-summary')).toContainText(/Can’t check yet|Compatible|warnings|problems/);
+    await expect(page.getByTestId('order-kit-summary')).not.toContainText('cannot_verify');
+    if (size.height > 500) {
+      await expect(page.getByTestId('order-kit-fit-label')).toHaveText(/Can’t check yet|Compatible|^\d+ warnings$|^\d+ problems$/);
+      const fitOverflow = await page.getByTestId('order-kit-fit-label').evaluate((node) => node.scrollWidth > node.clientWidth + 1);
+      expect(fitOverflow, 'fit check label overflow').toBe(false);
+    }
 
     const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,

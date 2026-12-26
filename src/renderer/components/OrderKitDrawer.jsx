@@ -168,6 +168,8 @@ export default function OrderKitDrawer({
               label="Fit check"
               value={fitCheck.label}
               detail={fitCheck.detail}
+              valueTestId="order-kit-fit-label"
+              detailTestId="order-kit-fit-detail"
             />
           </div>
         </div>
@@ -244,12 +246,12 @@ export default function OrderKitDrawer({
   );
 }
 
-function SummaryStat({ label, value, detail }) {
+function SummaryStat({ label, value, detail, valueTestId, detailTestId }) {
   return (
     <div className="min-w-0 rounded-xl bg-white p-3 [@media(max-height:500px)]:p-2">
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</p>
-      <p className="truncate text-lg font-bold text-slate-950">{value}</p>
-      <p className="text-xs text-slate-700">{detail}</p>
+      <p className="break-words text-base font-bold leading-tight text-slate-950 sm:text-lg" data-testid={valueTestId}>{value}</p>
+      <p className="break-words text-xs text-slate-700" data-testid={detailTestId}>{detail}</p>
     </div>
   );
 }

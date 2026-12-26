@@ -4,6 +4,7 @@ import {
   GOAL_TIERS,
   assembleKit,
   compatibleAlternatives,
+  shouldOpenOrderKit,
   swapKitPart,
 } from '../../../services/kitAssembler.js';
 
@@ -49,7 +50,7 @@ export default function AutoAssembleKitPanel({
     });
     onAssembled(result);
     if (result.build) onLoadBuild(result.build, result);
-    if (result.orderable && result.parts?.length) onOrderKit();
+    if (shouldOpenOrderKit(result)) onOrderKit();
   }
 
   function swapPart(partId) {

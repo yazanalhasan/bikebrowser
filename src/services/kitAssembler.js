@@ -424,11 +424,17 @@ function sanitizeDriveSlots(slots, catalogById) {
   }
   if (isHubMotor(motor)) {
     delete slots.hub;
-    const drive = drivetrainForHub(motor);
-    if (catalogById.has(drive.cassette)) slots.cassette = drive.cassette;
-    if (catalogById.has(drive.chain)) slots.chain = drive.chain;
-    if (catalogById.has(drive.rear_derailleur)) slots.rear_derailleur = drive.rear_derailleur;
-    if (catalogById.has(drive.shifter)) slots.shifter = drive.shifter;
+    if (motor.specs?.sprocket === 'single') {
+      delete slots.cassette;
+      delete slots.rear_derailleur;
+      delete slots.shifter;
+    } else {
+      const drive = drivetrainForHub(motor);
+      if (catalogById.has(drive.cassette)) slots.cassette = drive.cassette;
+      if (catalogById.has(drive.chain)) slots.chain = drive.chain;
+      if (catalogById.has(drive.rear_derailleur)) slots.rear_derailleur = drive.rear_derailleur;
+      if (catalogById.has(drive.shifter)) slots.shifter = drive.shifter;
+    }
     const torque = [...catalogById.values()].find((part) => part.category === 'torque_arm' && part.specs?.axle === motor.specs?.axle);
     if (torque) slots.torque_arm = torque.id;
   }
@@ -447,6 +453,10 @@ function reasoningFor(slot, part, extra) {
     category: part.category,
     explanation: extra || `${part.brand} ${part.model} matches the recorded standards for this ${slot.replaceAll('_', ' ')}.`,
   };
+}
+
+export function shouldOpenOrderKit(result) {
+  return Boolean(result?.orderable && Array.isArray(result.parts) && result.parts.length > 0);
 }
 
 export function compatibleAlternatives(slot, build, catalog, rules) {
@@ -504,7 +514,7 @@ export function assembleKit({
       const kit = kits.find((item) => (item.baseBikeIds || []).includes(resolvedDonor.id));
       if (kit?.slots) slots = { ...slots, ...kit.slots };
     }
-    notes.push('This category keeps the donor bike’s recorded kit and checks it as a complete build.');
+    notes.push('Kept this donor bike’s recorded kit and checked it as a complete build.');
   } else if (category === 'bicycle' && !['budget_hub', 'sweet_spot_mid_drive', 'high_power_mid_drive'].includes(goal)) {
     slots = { ...(resolvedDonor.slots || {}), ...mechanicalSlots(catalogById, frame) };
     if (frame) slots.frame = frame.id;

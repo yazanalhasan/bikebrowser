@@ -54,6 +54,8 @@ test('fit check does not say Checked when the verdict is cannot_verify', () => {
   const summary = fitCheckSummary({ verdict: 'cannot_verify', findings: [{ severity: 'cannot_verify' }] });
   assert.equal(summary.label, 'Can’t check yet');
   assert.notEqual(summary.label, 'Checked');
+  assert.doesNotMatch(summary.detail, /cannot_verify/);
+  assert.match(summary.detail, /grown-up|numbers|check/i);
   assert.equal(fitCheckSummary({ verdict: 'compatible', findings: [] }).label, 'Compatible');
 });
 

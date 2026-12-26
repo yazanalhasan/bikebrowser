@@ -60,6 +60,23 @@ for (const size of SIZES) {
     await press(page.getByTestId('assemble-donor-specialized-rockhopper-sport-29'), size.tap);
     await press(page.getByTestId('assemble-kit'), size.tap);
     await expect(page.getByTestId('assemble-verdict')).not.toContainText('incompatible');
+    if (await page.getByTestId('order-kit-drawer').count()) {
+      await press(page.getByTestId('order-kit-close'), size.tap);
+    }
+
+    await press(page.getByTestId('assemble-category-e-bike'), size.tap);
+    await press(page.getByTestId('assemble-donor-zuzu-bike'), size.tap);
+    await press(page.getByTestId('assemble-goal-budget_hub'), size.tap);
+    await press(page.getByTestId('assemble-kit'), size.tap);
+    await expect(page.getByTestId('assemble-result')).toContainText('No compatible motor was found for this frame');
+    await expect(page.getByTestId('order-kit-drawer')).toHaveCount(0);
+
+    await press(page.getByTestId('assemble-donor-eskute-mini-nova'), size.tap);
+    await press(page.getByTestId('assemble-kit'), size.tap);
+    await expect(page.getByTestId('assemble-verdict')).not.toContainText('incompatible');
+    await expect(page.getByTestId('order-kit-drawer')).toBeVisible();
+    await expect(page.getByTestId('order-kit-summary')).toContainText(/Can’t check yet|Compatible|warnings|problems/);
+    await expect(page.getByTestId('order-kit-summary')).not.toContainText('cannot_verify');
 
     expect(problems, 'console/page/HTTP errors').toEqual([]);
   });

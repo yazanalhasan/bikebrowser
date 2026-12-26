@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { checkBuild } from '../src/builder/engine.js';
 import {
   assembleKit,
   checkRearAxleFit,
@@ -165,6 +166,32 @@ test('family 29er donors get matching seatpost and headset', () => {
   });
   assert.equal(rockhopper.slots.headset, 'headset-integrated-is42');
   assert.notEqual(rockhopper.verdict, 'incompatible', rockhopper.error);
+});
+
+test('Eskute Mini Nova keeps its recorded single-sprocket kit and stays orderable', () => {
+  const eskute = readJson('data/builder/bikes/eskute-mini-nova.json');
+  const recorded = checkBuild(eskute, catalog, rules);
+  assert.notEqual(recorded.verdict, 'incompatible');
+  for (const category of ['bicycle', 'e-bike', 'e-dirt bike', 'gas dirt bike']) {
+    for (const goal of ['budget_hub', 'sweet_spot_mid_drive', 'high_power_mid_drive', 'ready_upgrade_kit', 'cheapest_complete']) {
+      const result = assembleKit({ catalog, rules, donor: eskute, category, goal, kits });
+      assert.equal(result.orderable, true, `${category} ${goal}: ${result.error}`);
+      assert.notEqual(result.verdict, 'incompatible', `${category} ${goal}: ${result.error}`);
+      assert.equal(result.slots.motor, 'motor-eskute-nova-mini-48');
+      assert.equal(result.slots.chain, 'chain-eskute-nova-mini');
+      assert.equal(result.slots.cassette, undefined);
+      assert.equal(result.slots.rear_derailleur, undefined);
+      assert.equal(result.slots.shifter, undefined);
+      assert.ok(result.notes.some((note) => /recorded kit/i.test(note)));
+    }
+  }
+});
+
+test('Zuzu bike motor conversions stay blocked when no compatible motor exists', () => {
+  const zuzu = readJson('data/builder/bikes/zuzu-bike.json');
+  const result = assembleKit({ catalog, rules, donor: zuzu, category: 'e-bike', goal: 'budget_hub', kits });
+  assert.equal(result.orderable, false);
+  assert.match(result.error, /No compatible motor was found for this frame/);
 });
 
 test('every orderable auto-assembled kit is not incompatible across donors and modes', () => {

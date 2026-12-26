@@ -148,11 +148,11 @@ export function fitCheckSummary(compatibility) {
   const problems = findings.filter((finding) => finding.severity === 'incompatible').length;
   const warnings = findings.filter((finding) => finding.severity === 'warning').length;
   const verdict = compatibility?.verdict || '';
-  if (problems) return { label: `${problems} problems`, detail: verdict || 'incompatible' };
-  if (warnings) return { label: `${warnings} warnings`, detail: verdict || 'warnings' };
-  if (verdict === 'cannot_verify') return { label: 'Can’t check yet', detail: 'cannot_verify' };
-  if (verdict === 'compatible') return { label: 'Compatible', detail: 'compatible' };
-  return { label: 'Can’t check yet', detail: verdict || 'cannot_verify' };
+  if (problems) return { label: `${problems} problems`, detail: 'These parts do not fit yet' };
+  if (warnings) return { label: `${warnings} warnings`, detail: 'These can fit, with a fix' };
+  if (verdict === 'cannot_verify') return { label: 'Can’t check yet', detail: 'Some numbers still need a grown-up' };
+  if (verdict === 'compatible') return { label: 'Compatible', detail: 'These parts fit' };
+  return { label: 'Can’t check yet', detail: 'Some numbers still need a grown-up' };
 }
 
 export function kitIdFromSlots(slots = {}) {
