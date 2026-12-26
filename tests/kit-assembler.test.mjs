@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -114,6 +114,79 @@ test('voltage mismatch is rejected', () => {
   assert.equal(check.ok, false);
   assert.match(check.reason, /36 V/);
   assert.match(check.reason, /48 V/);
+});
+
+test('bicycle ready and cheapest kits do not re-add crank or hub onto conversion donors', () => {
+  for (const goal of ['ready_upgrade_kit', 'cheapest_complete']) {
+    const mid = assembleKit({ catalog, rules, donor: midKit, category: 'bicycle', goal, kits });
+    assert.notEqual(mid.verdict, 'incompatible', `${goal} mid-drive: ${mid.error}`);
+    assert.equal(mid.slots.motor, 'motor-bbs02-48');
+    assert.equal(mid.slots.crankset, undefined);
+    assert.equal(mid.orderable, true);
+
+    const hub = assembleKit({ catalog, rules, donor: hubKit, category: 'bicycle', goal, kits });
+    assert.notEqual(hub.verdict, 'incompatible', `${goal} hub: ${hub.error}`);
+    assert.equal(hub.slots.motor, 'motor-hub-geared-135');
+    assert.equal(hub.slots.hub, undefined);
+    assert.equal(hub.orderable, true);
+  }
+});
+
+test('family 29er donors get matching seatpost and headset', () => {
+  const fsx = assembleKit({
+    catalog,
+    rules,
+    donor: readJson('data/builder/bikes/gravity-fsx-29.json'),
+    category: 'bicycle',
+    goal: 'cheapest_complete',
+    kits,
+  });
+  assert.equal(fsx.slots.seatpost, 'seatpost-27-2');
+  assert.notEqual(fsx.verdict, 'incompatible', fsx.error);
+
+  const zilla = assembleKit({
+    catalog,
+    rules,
+    donor: readJson('data/builder/bikes/gravity-zilla-29.json'),
+    category: 'e-bike',
+    goal: 'budget_hub',
+    kits,
+  });
+  assert.equal(zilla.slots.seatpost, 'seatpost-27-2');
+  assert.notEqual(zilla.verdict, 'incompatible', zilla.error);
+
+  const rockhopper = assembleKit({
+    catalog,
+    rules,
+    donor: readJson('data/builder/bikes/specialized-rockhopper-sport-29.json'),
+    category: 'bicycle',
+    goal: 'ready_upgrade_kit',
+    kits,
+  });
+  assert.equal(rockhopper.slots.headset, 'headset-integrated-is42');
+  assert.notEqual(rockhopper.verdict, 'incompatible', rockhopper.error);
+});
+
+test('every orderable auto-assembled kit is not incompatible across donors and modes', () => {
+  const donors = readdirSync(join(root, 'data/builder/bikes'))
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => readJson(`data/builder/bikes/${name}`));
+  const categories = ['bicycle', 'e-bike', 'e-dirt bike', 'gas dirt bike'];
+  const goals = ['budget_hub', 'sweet_spot_mid_drive', 'high_power_mid_drive', 'ready_upgrade_kit', 'cheapest_complete'];
+  for (const category of categories) {
+    for (const goal of goals) {
+      for (const donor of [null, ...donors]) {
+        const result = assembleKit({ catalog, rules, donor, category, goal, kits });
+        if (result.orderable) {
+          assert.notEqual(result.verdict, 'incompatible', `${category} ${goal} ${donor?.id || 'none'}: ${result.error}`);
+          assert.ok(result.parts.length > 0);
+        } else {
+          assert.equal(result.orderable, false);
+          assert.ok(result.error || result.notes?.length);
+        }
+      }
+    }
+  }
 });
 
 test('wheel-size mismatch is rejected', () => {

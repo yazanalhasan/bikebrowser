@@ -49,7 +49,7 @@ export default function AutoAssembleKitPanel({
     });
     onAssembled(result);
     if (result.build) onLoadBuild(result.build, result);
-    if (result.parts?.length) onOrderKit();
+    if (result.orderable && result.parts?.length) onOrderKit();
   }
 
   function swapPart(partId) {

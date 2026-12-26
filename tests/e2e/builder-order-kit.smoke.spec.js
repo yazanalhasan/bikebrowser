@@ -48,7 +48,13 @@ for (const size of SIZES) {
     await firstOrdered.check();
     await expect(page.getByTestId('order-kit-summary')).toContainText('Already ordered');
     await expect(page.getByRole('heading', { name: 'Order Kit' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Close' })).toBeVisible();
+    const close = page.getByTestId('order-kit-close');
+    await expect(close).toBeVisible();
+    const closeBox = await close.boundingBox();
+    expect(closeBox, 'Close button box').toBeTruthy();
+    expect(closeBox.x).toBeGreaterThanOrEqual(0);
+    expect(closeBox.x + closeBox.width).toBeLessThanOrEqual(size.width);
+    await expect(page.getByTestId('order-kit-summary')).not.toContainText('Checked');
 
     const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
@@ -56,7 +62,7 @@ for (const size of SIZES) {
     }));
     expect(overflow.scrollWidth, `${size.name} overflow`).toBeLessThanOrEqual(overflow.viewportWidth + 1);
 
-    await page.getByRole('button', { name: 'Close' }).click();
+    await close.click();
     await expect(page.getByTestId('order-kit-drawer')).toHaveCount(0);
 
     await page.getByTestId('tab-builder').click();

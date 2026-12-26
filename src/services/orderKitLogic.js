@@ -143,6 +143,18 @@ export function shareKitUrl(origin, pathname, payload) {
   return query ? `${base}?${query}` : base;
 }
 
+export function fitCheckSummary(compatibility) {
+  const findings = compatibility?.findings || [];
+  const problems = findings.filter((finding) => finding.severity === 'incompatible').length;
+  const warnings = findings.filter((finding) => finding.severity === 'warning').length;
+  const verdict = compatibility?.verdict || '';
+  if (problems) return { label: `${problems} problems`, detail: verdict || 'incompatible' };
+  if (warnings) return { label: `${warnings} warnings`, detail: verdict || 'warnings' };
+  if (verdict === 'cannot_verify') return { label: 'Can’t check yet', detail: 'cannot_verify' };
+  if (verdict === 'compatible') return { label: 'Compatible', detail: 'compatible' };
+  return { label: 'Can’t check yet', detail: verdict || 'cannot_verify' };
+}
+
 export function kitIdFromSlots(slots = {}) {
   const ids = Object.values(slots).filter((value) => typeof value === 'string').sort();
   return ids.length ? `build-${ids.join('_')}`.slice(0, 180) : 'empty-build';

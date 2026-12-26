@@ -379,21 +379,59 @@ function mechanicalSlots(catalogById, frame) {
   };
   const hub = pickHub(catalogById, frame);
   if (hub) slots.hub = hub.id;
-  take('front_hub', frame?.specs?.frontAxle === '15x110' ? 'front-hub-15x110' : 'front-hub-qr-100');
-  if (!slots.front_hub) take('front_hub', 'front-hub-qr-100');
+  const frontAxle = frame?.specs?.frontAxle;
+  const frontHub = [...catalogById.values()].find((part) => part.category === 'front_hub' && (!frontAxle || part.specs?.axle === frontAxle));
+  if (frontHub) slots.front_hub = frontHub.id;
+  else take('front_hub', frontAxle === '15x110' ? 'front-hub-15x110' : 'front-hub-qr-100');
   const drive = drivetrainForHub(hub);
   take('cassette', drive.cassette);
   take('chain', drive.chain);
   take('rear_derailleur', drive.rear_derailleur);
   take('shifter', drive.shifter);
   take('crankset', drive.shifter?.includes('sram') ? 'crank-sram-gx-32' : 'crank-1x-32');
-  take('bottom_bracket', Number(frame?.specs?.bbWidthMm) === 68 ? 'bb-bsa-68-shimano-24' : 'bb-bsa-shimano-24');
+  const shell = frame?.specs?.bbShell;
+  const width = Number(frame?.specs?.bbWidthMm);
+  const bracket = [...catalogById.values()].find((part) => (
+    part.category === 'bottom_bracket'
+    && (!shell || part.specs?.shell === shell)
+    && (part.specs?.widths || []).map(Number).includes(width || 73)
+    && part.specs?.spindle === 'shimano-24'
+  ));
+  if (bracket) slots.bottom_bracket = bracket.id;
+  else take('bottom_bracket', width === 68 ? 'bb-bsa-68-shimano-24' : 'bb-bsa-shimano-24');
   take('brake_lever', 'lever-shimano-bl-mt200');
   take('brake_caliper', 'caliper-shimano-br-mt200');
   take('rotor', hub?.specs?.rotorMount === 'center-lock' ? 'rotor-centerlock-180' : 'rotor-6bolt-180');
-  take('headset', 'headset-zs44-ec44');
-  take('seatpost', frame?.specs?.seatpostMm === 31.6 ? 'seatpost-31-6' : 'seatpost-30-9');
-  if (!slots.seatpost) take('seatpost', 'seatpost-30-9');
+  const headsetStd = frame?.specs?.headset;
+  if (headsetStd) {
+    const headset = [...catalogById.values()].find((part) => part.category === 'headset' && part.specs?.standard === headsetStd);
+    if (headset) slots.headset = headset.id;
+  }
+  const seatMm = Number(frame?.specs?.seatpostMm);
+  if (Number.isFinite(seatMm)) {
+    const post = [...catalogById.values()].find((part) => part.category === 'seatpost' && Number(part.specs?.diameterMm) === seatMm);
+    if (post) slots.seatpost = post.id;
+  }
+  return slots;
+}
+
+function sanitizeDriveSlots(slots, catalogById) {
+  const motor = catalogById.get(slots.motor);
+  if (!motor) return slots;
+  if (isMidDrive(motor)) {
+    delete slots.crankset;
+    delete slots.bottom_bracket;
+  }
+  if (isHubMotor(motor)) {
+    delete slots.hub;
+    const drive = drivetrainForHub(motor);
+    if (catalogById.has(drive.cassette)) slots.cassette = drive.cassette;
+    if (catalogById.has(drive.chain)) slots.chain = drive.chain;
+    if (catalogById.has(drive.rear_derailleur)) slots.rear_derailleur = drive.rear_derailleur;
+    if (catalogById.has(drive.shifter)) slots.shifter = drive.shifter;
+    const torque = [...catalogById.values()].find((part) => part.category === 'torque_arm' && part.specs?.axle === motor.specs?.axle);
+    if (torque) slots.torque_arm = torque.id;
+  }
   return slots;
 }
 
@@ -438,6 +476,7 @@ export function assembleKit({
   if (!wheelCheck.ok) {
     return {
       ok: false,
+      orderable: false,
       kitId: null,
       goal,
       category,
@@ -478,6 +517,7 @@ export function assembleKit({
     if (!motor) {
       return {
         ok: false,
+        orderable: false,
         kitId: null,
         goal,
         category,
@@ -500,6 +540,7 @@ export function assembleKit({
       rejected.push({ partId: motor.id, reason: axle.reason || bb.reason });
       return {
         ok: false,
+        orderable: false,
         kitId: null,
         goal,
         category,
@@ -550,6 +591,7 @@ export function assembleKit({
     if (!voltage.ok) {
       return {
         ok: false,
+        orderable: false,
         kitId: null,
         goal,
         category,
@@ -599,6 +641,8 @@ export function assembleKit({
     notes.push(`${motor.brand} ${motor.model} was selected for the ${goal.replaceAll('_', ' ')} goal.`);
   }
 
+  sanitizeDriveSlots(slots, catalogById);
+
   const caliper = catalogById.get(slots.brake_caliper);
   const rotor = catalogById.get(slots.rotor);
   const hubOrMotor = catalogById.get(slots.motor) || catalogById.get(slots.hub);
@@ -641,16 +685,19 @@ export function assembleKit({
   }
 
   const kitId = `kit-${goal}-${parts.map((part) => part.id).join('-')}`.slice(0, 120);
+  const incompatible = result.verdict === 'incompatible';
+  const orderable = !incompatible && parts.length > 0;
 
   return {
-    ok: result.verdict !== 'incompatible',
-    kitId,
+    ok: orderable,
+    orderable,
+    kitId: orderable ? kitId : null,
     goal,
     category,
     donorId: resolvedDonor.id,
-    build,
-    slots,
-    parts,
+    build: orderable ? build : null,
+    slots: orderable ? slots : {},
+    parts: orderable ? parts : [],
     reasoning,
     rejected,
     warnings: [
@@ -660,9 +707,9 @@ export function assembleKit({
     notes,
     verdict: result.verdict,
     findings: result.findings,
-    error: result.verdict === 'incompatible'
-      ? (result.findings.find((finding) => finding.severity === 'incompatible')?.messageAdult || 'This kit is incompatible.')
-      : null,
+    error: incompatible
+      ? (result.findings.find((finding) => finding.severity === 'incompatible')?.messageAdult || 'No compatible kit could be assembled for this bike.')
+      : (parts.length === 0 ? 'No compatible kit could be assembled for this bike.' : null),
   };
 }
 
@@ -706,6 +753,7 @@ export function swapKitPart(assembled, slot, partId, catalog, rules) {
   return {
     ...assembled,
     ok: result.verdict !== 'incompatible',
+    orderable: result.verdict !== 'incompatible',
     build: nextBuild,
     slots: nextBuild.slots,
     parts,

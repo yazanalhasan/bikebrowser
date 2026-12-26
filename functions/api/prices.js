@@ -55,7 +55,7 @@ export async function resolvePrices({ ids, env = {}, fetchImpl = fetch, now = Da
     const cached = await readCachedPrice(env, key);
     const cacheState = classifyCacheRecord(cached, now);
 
-    if (cacheState === 'fresh' && cached?.quote) {
+    if (cacheState === 'fresh' && cached?.quote?.status === 'live') {
       prices[id] = cached.quote;
       continue;
     }
@@ -85,7 +85,6 @@ export async function resolvePrices({ ids, env = {}, fetchImpl = fetch, now = Da
 
     const quote = catalogBaseline(id, { status: 'estimated', source: 'catalog-baseline' });
     prices[id] = quote;
-    await writeCachedPrice(env, key, { cachedAt: new Date(now).toISOString(), quote });
   }
 
   return prices;

@@ -7,6 +7,7 @@ import {
   loadOrderedMap,
   nextUnorderedItem,
   saveOrderedMap,
+  fitCheckSummary,
   shareKitUrl,
   summarizeOrder,
 } from '../../services/orderKitLogic.js';
@@ -83,9 +84,7 @@ export default function OrderKitDrawer({
   })), [items, ordered]);
 
   const summary = useMemo(() => summarizeOrder(rows, ordered), [rows, ordered]);
-  const findings = compatibility?.findings || [];
-  const problems = findings.filter((finding) => finding.severity === 'incompatible').length;
-  const warnings = findings.filter((finding) => finding.severity === 'warning').length;
+  const fitCheck = fitCheckSummary(compatibility);
 
   function toggleOrdered(id) {
     setOrdered((current) => {
@@ -140,8 +139,8 @@ export default function OrderKitDrawer({
         aria-labelledby="order-kit-title"
         className="flex h-[100dvh] w-full max-w-3xl flex-col overflow-hidden rounded-none bg-white shadow-xl sm:rounded-2xl"
       >
-        <header className="flex items-start justify-between gap-3 border-b border-slate-200 p-3 sm:p-4 [@media(max-height:500px)]:p-2">
-          <div className="min-w-0">
+        <header className="flex items-start justify-between gap-3 border-b border-slate-200 p-3 pr-4 sm:p-4 [@media(max-height:500px)]:p-2">
+          <div className="min-w-0 flex-1">
             <h2 id="order-kit-title" className="text-2xl font-bold text-slate-950">Order Kit</h2>
             <p className="mt-1 text-sm text-slate-700 [@media(max-height:500px)]:hidden">
               Direct merchant links for each part. Estimated prices stay labeled Estimated.
@@ -150,7 +149,8 @@ export default function OrderKitDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-11 min-w-11 rounded-xl border border-slate-400 px-3 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
+            data-testid="order-kit-close"
+            className="min-h-11 min-w-11 shrink-0 rounded-xl border border-slate-400 px-3 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900"
           >
             Close
           </button>
@@ -158,7 +158,7 @@ export default function OrderKitDrawer({
 
         <div className="border-b border-slate-200 bg-sky-50 p-3 sm:p-4 [@media(max-height:500px)]:p-2" data-testid="order-kit-summary">
           <p className="hidden text-sm font-semibold text-slate-900 [@media(max-height:500px)]:block">
-            Total {money(summary.total)} · Already ordered {money(summary.orderedTotal)} · Remaining {money(summary.remainingTotal)} · {problems ? `${problems} problems` : (warnings ? `${warnings} warnings` : 'Checked')}
+            Total {money(summary.total)} · Already ordered {money(summary.orderedTotal)} · Remaining {money(summary.remainingTotal)} · {fitCheck.label}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 [@media(max-height:500px)]:hidden">
             <SummaryStat label="Total kit" value={money(summary.total)} detail={`${summary.itemCount} parts`} />
@@ -166,8 +166,8 @@ export default function OrderKitDrawer({
             <SummaryStat label="Remaining" value={money(summary.remainingTotal)} detail={`${summary.remainingCount} parts`} />
             <SummaryStat
               label="Fit check"
-              value={problems ? `${problems} problems` : (warnings ? `${warnings} warnings` : 'Checked')}
-              detail={compatibility?.verdict || 'See Bike Builder'}
+              value={fitCheck.label}
+              detail={fitCheck.detail}
             />
           </div>
         </div>

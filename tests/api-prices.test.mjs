@@ -90,6 +90,52 @@ test('KV fresh hit returns the cached quote without calling upstream', async () 
   assert.equal(prices['motor-bbs02-48'].status, 'live');
 });
 
+test('estimated quotes are not treated as a fresh 8 hour cache hit', async () => {
+  resetMemoryCache();
+  const kv = memoryKv({
+    'price:v1:motor-bbs02-48': {
+      cachedAt: new Date().toISOString(),
+      quote: {
+        id: 'motor-bbs02-48',
+        status: 'estimated',
+        price: 220,
+        currency: 'USD',
+        inStock: null,
+        merchantName: 'Bafang',
+        buyUrl: 'https://www.bafang-e.com/',
+        updatedAt: new Date().toISOString(),
+        source: 'catalog-baseline',
+      },
+    },
+  });
+  let fetches = 0;
+  const prices = await resolvePrices({
+    ids: ['motor-bbs02-48'],
+    env: {
+      PROFILE_STORE: kv,
+      MERCHANT_PRICE_FEED_URL: 'https://example.com/feed.json',
+    },
+    fetchImpl: async () => {
+      fetches += 1;
+      return {
+        ok: true,
+        json: async () => ({
+          items: [{
+            id: 'motor-bbs02-48',
+            price: 199,
+            merchantName: 'Live merchant',
+            buyUrl: 'https://example.com/live',
+            inStock: true,
+          }],
+        }),
+      };
+    },
+  });
+  assert.ok(fetches >= 1);
+  assert.equal(prices['motor-bbs02-48'].status, 'live');
+  assert.equal(prices['motor-bbs02-48'].price, 199);
+});
+
 test('KV stale fallback is used when a live lookup fails', async () => {
   resetMemoryCache();
   const staleAt = new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString();

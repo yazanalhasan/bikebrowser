@@ -6,6 +6,7 @@ import {
   encodeKitShare,
   formatBomCsv,
   formatBomMarkdown,
+  fitCheckSummary,
   kitIdFromSlots,
   nextUnorderedItem,
   summarizeOrder,
@@ -47,6 +48,13 @@ test('markdown and CSV BOM formatting', () => {
   assert.match(csv, /^id,name,category,merchantName,price/);
   assert.match(csv, /battery-48-xt60/);
   assert.match(csv, /yes/);
+});
+
+test('fit check does not say Checked when the verdict is cannot_verify', () => {
+  const summary = fitCheckSummary({ verdict: 'cannot_verify', findings: [{ severity: 'cannot_verify' }] });
+  assert.equal(summary.label, 'Can’t check yet');
+  assert.notEqual(summary.label, 'Checked');
+  assert.equal(fitCheckSummary({ verdict: 'compatible', findings: [] }).label, 'Compatible');
 });
 
 test('shareable kit URL encodes and decodes the same slots', () => {
