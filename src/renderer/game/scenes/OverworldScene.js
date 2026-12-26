@@ -32,9 +32,10 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
-  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, HUD_RAIL_WIDTH, underHudRail,
+  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
+import { pinOnScreen, nameOnPin } from '../systems/mapPinNames.js';
 
 const SCENE_KEY = 'OverworldScene';
 
@@ -262,47 +263,22 @@ export default class OverworldScene extends Phaser.Scene {
   // ── Location marker interaction ────────────────────────────────────────────
 
   /**
-   * Keep every pin's name out from under the HUD rail.
-   *
-   * The map is 1536 wide in a 1280 camera, so it scrolls: a pin that
-   * reads fine in one position slides under the rail's icons in
-   * another, and "Sports Fields" was 42% hidden at the default spawn.
-   * Depth cannot fix it — the rail is DOM, above the whole canvas — so
-   * the label moves instead, from under its pin to the pin's left,
-   * which is the same yielding rule name tags already follow.
+   * Show a pin's name only while it sits against an on-screen pin.
+   * Runs after the HUD dodge, which is what moves names; the dodge
+   * skips hidden text, so every name is made visible before it.
    */
-  _dodgeHudRail() {
+  _tieNamesToPins() {
     const cam = this.cameras.main;
+    const yOffset = this.layout.marker_label.y_offset;
     for (const loc of this._locationMarkers) {
-      for (const text of [loc.label, loc.prompt]) {
-        if (!text?.visible) continue;
-        const home = text.getData('homeX') ?? text.x;
-        if (text.getData('homeX') == null) text.setData('homeX', home);
-
-        const halfW = text.displayWidth / 2;
-        const ox = cam.width / 2;
-        const screenRight = (home + halfW - cam.scrollX - ox) * cam.zoom + ox;
-        if (underHudRail(screenRight, cam.width)) {
-          // Clamp in SCREEN space, not relative to the pin: when the pin
-          // itself is under the rail, nudging the label a few pixels to
-          // its left leaves it under the rail too. This puts the label's
-          // right edge just clear of the rail wherever the map has
-          // scrolled to.
-          const limit = cam.width - HUD_RAIL_WIDTH - 4;
-          const worldRight = (limit - ox) / cam.zoom + cam.scrollX + ox;
-          text.setX(worldRight - halfW);
-        } else {
-          text.setX(home);
-        }
-      }
+      loc.label.setVisible(pinOnScreen(loc, cam) && nameOnPin(loc.label, loc, yOffset));
     }
   }
 
   _updateMarkerProximity() {
-    this._dodgeHudRail();
-    // The shared dodge as well: _dodgeHudRail only knows about the
-    // right-hand icon rail, and the map label was under the d-pad.
+    for (const loc of this._locationMarkers) loc.label.setVisible(true);
     dodgeHud(this);
+    this._tieNamesToPins();
     const px = this.player.sprite.x;
     const py = this.player.sprite.y;
 
