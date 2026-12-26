@@ -3,7 +3,9 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
 const dir='docs/repair-rig-evidence/';
-const browser=await chromium.launch({args:['--mute-audio','--disable-webgl','--disable-gpu']});
+// Partial raster made a button corner differ by a few shades when images loaded late
+// on a busy machine, so the same page gave different PNGs (board 629).
+const browser=await chromium.launch({args:['--mute-audio','--disable-webgl','--disable-gpu','--disable-partial-raster']});
 const failed=[];
 try {
   for(const [label,width,height] of [['desktop',1280,720],['tablet',1024,768],['phone',390,844]]) {
