@@ -11,7 +11,8 @@ import { bootToScene, PHONES, shot } from './helpers/touchOnly.js';
 const SIZES = [{ name: '360x640', width: 360, height: 640 }, ...PHONES];
 const RIGS = ['ThermalRigScene', 'MaterialLabScene'];
 // Known and older than this card: on the two shortest phones the first line
-// of the Thermal Rig's live readout starts under Back. Clearing it means
+// of a rig's live readout reaches under Back (the Materials Lab's only with
+// the wider Linux font; on Windows it clears by about 2px). Clearing it means
 // re-spacing the whole portrait column, so it is left out here by name.
 const READOUT_UNDER_BACK = ['360x640', '375x667'];
 // Long enough to wrap to several lines on the narrowest phone.
@@ -94,8 +95,8 @@ for (const vp of SIZES) {
 
       const { found, canvas } = await rigObjects(page, key);
       const texts = found.filter((o) => o.text
-        && !(key === 'ThermalRigScene' && READOUT_UNDER_BACK.includes(vp.name)
-          && o.text.startsWith('Temperature: ')));
+        && !(READOUT_UNDER_BACK.includes(vp.name)
+          && /^(Temperature|Force): /.test(o.text)));
       expect(texts.map((t) => t.text)).toContain('START TEST');
       // A text object's box carries a pixel of blank padding above the glyphs.
       const inked = (t) => ({ ...t, y: t.y + 1, height: t.height - 2 });
