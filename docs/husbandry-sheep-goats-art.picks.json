@@ -1,0 +1,76 @@
+{
+  "title": "Husbandry art: sheep and goats",
+  "card": 340,
+  "const": "HUSBANDRY_SHEEP_GOATS",
+  "fn": "husbandrySheepGoatsArtKey",
+  "prefix": "husbandry",
+  "dir": "public/game/husbandry/sheep-goats",
+  "contract": "src/renderer/game/data/husbandrySheepGoatsArt.js",
+  "provenance": "docs/husbandry-sheep-goats-art.provenance.json",
+  "doc": "docs/husbandry-sheep-goats-art.md",
+  "gates": "docs/husbandry-sheep-goats-art.gates.json",
+  "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
+  "workflow": "scripts/art/poses_sheep_goats/paint_pre_render.py",
+  "authored_source": "ComfyUI pre-render at 1c739c63~1; Pillow identity pixels; Aseprite hard-alpha",
+  "replaces": "procedural animal stand-in (Act 2 husbandry)",
+  "manifest_kind": {
+    "sprite": "world_prop"
+  },
+  "post_base": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+  "qa_note": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review.",
+  "reproduce": [
+    "python scripts/art/poses_sheep_goats/paint_pre_render.py"
+  ],
+  "intro": "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. The grazing sheep's flat neck patch now carries fleece texture; the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle goat grazing, built from the idle frame.",
+  "items": [
+    {
+      "key": "hus_sheep_idle",
+      "file": "hus_sheep_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "sheep_idle_21",
+      "ops": [],
+      "description": "Sheep standing: thick cream wool, small ears, no horns, faces right.",
+      "post": ""
+    },
+    {
+      "key": "hus_sheep_act",
+      "file": "hus_sheep_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "sheep_act_21",
+      "ops": [],
+      "description": "Sheep action frame: woolly, head lowered.",
+      "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded; flat fleece patch at the neck repainted with the sheep's own fleece texture (Pillow)."
+    },
+    {
+      "key": "hus_goat_idle",
+      "file": "hus_goat_idle.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "goat_idle_9",
+      "ops": [],
+      "description": "Goat standing: brown coat, small horns, beard, faces right.",
+      "post": "Mirror the standing goat to face right using sheep_goat_poses.py; two separated horns and hanging beard; Aseprite hard-alpha finish."
+    },
+    {
+      "key": "hus_goat_act",
+      "file": "hus_goat_act.png",
+      "kind": "sprite",
+      "anchor": "ground",
+      "max_px": 56,
+      "origin": "generated",
+      "stem": "goat_act_9",
+      "ops": [],
+      "description": "Goat action frame: brown goat grazing, two horns, beard.",
+      "post": "Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and outline drafted with Pillow. Aseprite head.lua repaints the face, horns and beard (#1085). The ComfyUI fields describe the idle paint."
+    }
+  ],
+  "pose_edits": "sheep_goat_poses"
+}
