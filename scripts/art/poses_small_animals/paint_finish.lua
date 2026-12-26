@@ -15,6 +15,46 @@ local function solid(x, y)
   return pc.rgbaA(im:getPixel(x, y)) >= 128
 end
 
+-- Optional ground=RRGGBB: key out the flat studio floor ComfyUI leaves under
+-- the paws, drop the ink it leaves behind, and close the outline around the paws.
+if app.params.ground then
+  local g = tonumber(app.params.ground, 16)
+  local floor = pc.rgba((g >> 16) & 255, (g >> 8) & 255, g & 255, 255)
+  local clear = pc.rgba(0, 0, 0, 0)
+  im = im:clone()
+  local function body(x, y)
+    return solid(x, y) and im:getPixel(x, y) ~= ink
+  end
+  local function touchesBody(x, y)
+    for dy = -1, 1 do
+      for dx = -1, 1 do
+        if body(x + dx, y + dy) then return true end
+      end
+    end
+    return false
+  end
+  local removed = {}
+  for y = 0, im.height - 1 do
+    for x = 0, im.width - 1 do
+      if im:getPixel(x, y) == floor then
+        im:drawPixel(x, y, clear)
+        removed[#removed + 1] = { x, y }
+      end
+    end
+  end
+  for y = 0, im.height - 1 do
+    for x = 0, im.width - 1 do
+      if im:getPixel(x, y) == ink and not touchesBody(x, y) then im:drawPixel(x, y, clear) end
+    end
+  end
+  for _, p in ipairs(removed) do
+    local x, y = p[1], p[2]
+    if body(x - 1, y) or body(x + 1, y) or body(x, y - 1) or body(x, y + 1) then
+      im:drawPixel(x, y, ink)
+    end
+  end
+end
+
 for y = 0, im.height - 1 do
   for x = 0, im.width - 1 do
     local c = im:getPixel(x, y)

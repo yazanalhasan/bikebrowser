@@ -48,7 +48,7 @@
       "stem": "cat_act_72533",
       "ops": [],
       "description": "Cat visiting: orange tabby walking with tail up, faces right.",
-      "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite."
+      "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite; grey floor keyed out (paint_finish.lua ground=807372)."
     },
     {
       "key": "hus_guineapig_idle",

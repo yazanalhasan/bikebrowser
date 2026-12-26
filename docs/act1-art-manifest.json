@@ -11300,13 +11300,13 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
       "size": [
-        38,
+        37,
         34
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
-      "sha256": "4c13d40af0589c3a43565bacb9e346b2d82a4c6e33c3cce09f466d3af2d2fab6",
+      "sha256": "034dd8935396506c07741f92cf4b4523836fc3fed4dc10068a4b885e95d6a06f",
       "qa": {
         "score": 4,
         "notes": "Blender pose held with ControlNet union; compact seated neck and distinct walking action. Compared beside Act 1 dog and bighorn sheep at desktop, tablet and phone sizes. Pending independent review."

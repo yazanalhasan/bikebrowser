@@ -354,7 +354,7 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
-  "husbandry.hus_cat_act": Object.freeze({ key: "husbandry.hus_cat_act", path: "game/husbandry/small-animals/hus_cat_act.png", anchor: "ground", width: 38, height: 34, slot: "hus_cat_act" }),
+  "husbandry.hus_cat_act": Object.freeze({ key: "husbandry.hus_cat_act", path: "game/husbandry/small-animals/hus_cat_act.png", anchor: "ground", width: 37, height: 34, slot: "hus_cat_act" }),
   "husbandry.hus_cat_idle": Object.freeze({ key: "husbandry.hus_cat_idle", path: "game/husbandry/small-animals/hus_cat_idle.png", anchor: "ground", width: 39, height: 40, slot: "hus_cat_idle" }),
   "husbandry.hus_guineapig_act": Object.freeze({ key: "husbandry.hus_guineapig_act", path: "game/husbandry/small-animals/hus_guineapig_act.png", anchor: "ground", width: 32, height: 25, slot: "hus_guineapig_act" }),
   "husbandry.hus_guineapig_idle": Object.freeze({ key: "husbandry.hus_guineapig_idle", path: "game/husbandry/small-animals/hus_guineapig_idle.png", anchor: "ground", width: 30, height: 21, slot: "hus_guineapig_idle" }),

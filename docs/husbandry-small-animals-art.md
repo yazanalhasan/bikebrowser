@@ -5,7 +5,7 @@ The paired hus_cat frames use shortened-neck Blender pose references, ComfyUI wi
 | key | origin | size | max | anchor | sha256 |
 |---|---|---|---|---|---|
 | `hus_cat_idle` | generated | 39x40 | 40 | ground | `d04231b027b69bcb055fa3d94e5a2461657cd5c59f73334d8c27599c9cd1981a` |
-| `hus_cat_act` | generated | 38x34 | 40 | ground | `4c13d40af0589c3a43565bacb9e346b2d82a4c6e33c3cce09f466d3af2d2fab6` |
+| `hus_cat_act` | generated | 37x34 | 40 | ground | `034dd8935396506c07741f92cf4b4523836fc3fed4dc10068a4b885e95d6a06f` |
 | `hus_guineapig_idle` | generated | 30x21 | 32 | ground | `946c8a8cea4efc9aef33b54b665e5d16cf243f7bffc1b3bf92dce619ba511e6b` |
 | `hus_guineapig_act` | generated | 32x25 | 32 | ground | `ee507378adb32042ae1d8dcd53cbdfcc713dee63dc8b2b9c0efc190c3dd0c89c` |
 
