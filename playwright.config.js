@@ -14,6 +14,7 @@
 // See tests/README.md for usage.
 
 import { defineConfig, devices } from 'playwright/test';
+import { gpuLaunch } from './tests/helpers/gpuLaunch.mjs';
 
 const PORT = process.env.BB_E2E_PORT || '5199';
 const BASE_URL = `http://localhost:${PORT}`;
@@ -37,7 +38,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], ...gpuLaunch() },
     },
   ],
   webServer: {

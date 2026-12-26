@@ -41,6 +41,45 @@ full stack) running, the test will reuse it.
 
 After the run, `npx playwright show-report` opens the HTML report.
 
+## Drawing on the GPU (`BB_E2E_GPU=1`)
+
+Headless Chromium draws the game on the CPU (SwiftShader). Set
+`BB_E2E_GPU=1` to draw on the NVIDIA GPU instead, with either config:
+
+```
+BB_E2E_GPU=1 npx playwright test
+```
+
+Windows uses ANGLE d3d11, Linux (the Spark) ANGLE Vulkan. It needs the
+full `chromium` build (`npx playwright install chromium`). Unset, or any
+other value, keeps the CPU renderer. A wrong or missing driver falls back
+to SwiftShader without an error, so check the renderer string
+(`UNMASKED_RENDERER_WEBGL`) when setting up a new machine.
+
+### Measured (2026-12-25, `cb468546`)
+
+Production build, project `prod`, 69 tests: `drywash-parallax`,
+`drywash-bridge`, `dog-park-foraging`, `bridge-test-ride`, `npc-talking`.
+CPU time is the whole process tree.
+
+| Machine | `BB_E2E_GPU` | Run | Wall | CPU time | Passed / failed |
+|---|---|---|---|---|---|
+| Spark (20 cores) | unset (0) | 1 | 620 s | 2710 s | 68 / 1 |
+| Spark | 1 | 1 | 510 s | 600 s | 68 / 1 |
+| Spark | unset (0) | 2 | 611 s | 2738 s | 68 / 1 |
+| Spark | 1 | 2 | 544 s | 623 s | 68 / 1 |
+| i9 | unset (0) | 1 | 1005 s | 2869 s | 68 / 1 |
+| i9 | 1 | 1 | 718 s | 880 s | 68 / 1 |
+
+The one failure is the same test each time: `drywash-bridge`, "the rider
+sits on the deck, not above it" (wheels -3.0 px from the deck), so it does
+not come from the renderer. The i9 was running other jobs, so its wall times
+are rough. A second i9 round was cut short and is left out.
+
+Renderer strings: Spark `ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA GB10
+(0x00002E12)), NVIDIA)`; i9 `ANGLE (NVIDIA, NVIDIA GeForce RTX 5090
+(0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11)`.
+
 ## What `runtime-audit.smoke.spec.js` asserts
 
 The smoke test boots `/play` in chromium, waits for `window.__phaserGame`
