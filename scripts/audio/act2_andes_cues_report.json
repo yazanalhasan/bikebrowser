@@ -1,0 +1,26 @@
+[
+ {
+  "file": "act2-andes/install_click",
+  "seconds": 0.55,
+  "lufs": -20.0,
+  "mp3_lufs": -20.3,
+  "max_momentary_lufs": -18.7,
+  "true_peak_dbtp": -9.7
+ },
+ {
+  "file": "act2-andes/number_match",
+  "seconds": 1.1,
+  "lufs": -19.9,
+  "mp3_lufs": -20.4,
+  "max_momentary_lufs": -16.8,
+  "true_peak_dbtp": -10.2
+ },
+ {
+  "file": "act2-andes/region_complete",
+  "seconds": 2.1,
+  "lufs": -16.0,
+  "mp3_lufs": -16.5,
+  "max_momentary_lufs": -13.1,
+  "true_peak_dbtp": -7.3
+ }
+]
