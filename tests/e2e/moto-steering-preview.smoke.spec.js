@@ -42,6 +42,7 @@ for (const view of VIEWS) {
       };
       const shot = (n) => page.screenshot({ path: path.join(SHOT_DIR, `${view.name}-${n}.png`) });
 
+      for (let i = 0; i < 2; i += 1) await press('next');
       await shot('1-guess');
       await press('guess_turns_quicker');
       await press('track_start');
@@ -67,6 +68,9 @@ test('keyboard alone finishes the bench', async ({ page }) => {
   await page.goto('/moto-preview.html');
   await page.waitForFunction(() => window.__motoPreview?.scene.getScene('MotoSteeringScene')?.debugControls().length > 2);
   const key = async (k) => { await page.keyboard.press(k); await page.waitForTimeout(100); };
+  await key('Enter'); // shows the ring
+  for (let i = 0; i < 2; i += 1) await key('Enter'); // reads the setup lines
+  await key('Enter'); // shows the ring again
   await key('Enter'); // the first guess has the focus
   for (let i = 0; i < 10; i += 1) await key('ArrowLeft');
   await key('Enter'); // test ride
@@ -81,4 +85,44 @@ test('keyboard alone finishes the bench', async ({ page }) => {
   }
   await key('Enter');
   expect((await read(page, 'debugState')).step).toBe('done');
+});
+
+// Each load gets its own repeatable Math.random, so the draws differ by load.
+// (A constant would break Phaser, which builds its keys from it.)
+test('the choices come in a shuffled order that survives a rotation', async ({ context }) => {
+  test.setTimeout(90_000); // four loads of the game
+  const orders = [];
+  for (const seed of [1, 2, 3, 4]) {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.addInitScript((start) => {
+      let n = start;
+      Math.random = () => { n = (n * 48271) % 2147483647; return n / 2147483647; };
+    }, seed * 7919);
+    await page.goto('/moto-preview.html');
+    await page.waitForFunction(() => window.__motoPreview?.scene.getScene('MotoSteeringScene')?.debugControls().length > 2);
+    const ids = async (prefix) => (await read(page, 'debugControls')).map((c) => c.id).filter((id) => id.startsWith(prefix));
+    const press = async (id) => {
+      await expect.poll(async () => (await read(page, 'debugControls')).some((c) => c.id === id && !c.disabled)).toBe(true);
+      const c = (await read(page, 'debugControls')).find((k) => k.id === id);
+      await page.mouse.click(c.x, c.y);
+      await page.waitForTimeout(150);
+    };
+    for (let i = 0; i < 2; i += 1) await press('next');
+    const guesses = await ids('guess_');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => ids('guess_')).toEqual(guesses);
+    await press('guess_turns_slower');
+    for (const end of ['track_start', 'track_end']) {
+      await press(end);
+      await press('test');
+    }
+    await expect.poll(async () => (await ids('name_')).length).toBe(3);
+    orders.push({ guesses, names: await ids('name_') });
+    await page.close();
+  }
+  for (const list of ['guesses', 'names']) {
+    expect(orders[0][list]).toHaveLength(3);
+    expect(new Set(orders.map((o) => o[list].join())).size).toBeGreaterThan(1);
+  }
 });

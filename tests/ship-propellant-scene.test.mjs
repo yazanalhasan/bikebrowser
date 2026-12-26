@@ -52,3 +52,7 @@ test('preview only: not registered in the game, and it never saves', () => {
   assert.doesNotMatch(read('src/renderer/game/config.js'), /ShipPropellant|shipPreview/);
   assert.doesNotMatch(scene, /saveSystem|saveGame\(|localStorage/);
 });
+
+test("last launch's numbers are on a line of their own", () => {
+  assert.match(scene, /this\._say\(words\.join\('\\n'\)/);
+});

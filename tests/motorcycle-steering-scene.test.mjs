@@ -39,7 +39,6 @@ test('every choice in the model has words, and each name is shown once', () => {
     const words = MOTORCYCLE_SYSTEM_TEXT[system.id];
     assert.deepEqual(Object.keys(words.predictions).sort(), [...system.predictions].sort(), system.id);
     assert.deepEqual(Object.keys(words.names).sort(), [...system.names].sort(), system.id);
-    assert.deepEqual([...words.nameOrder].sort(), [...system.names].sort(), system.id);
   }
 });
 
@@ -52,4 +51,29 @@ test('no angle or wheelbase figures, no gyroscopes, no "only one"', () => {
 test('preview only: not registered in the game, and it never saves', () => {
   assert.doesNotMatch(read('src/renderer/game/config.js'), /MotoSteering/);
   assert.doesNotMatch(scene, /saveSystem|saveGame\(|localStorage/);
+});
+
+test('the three setup lines from the script come first', () => {
+  assert.deepEqual([...MOTO_STEERING_TEXT.intro], [
+    'Zuzu: This bike wobbles on the long road.',
+    'Zuzu: And it has to make the tight bends too.',
+    'Jamilla: Look at the fork. It can lean back more or less.',
+  ]);
+  assert.match(scene, /data\?\.message \?\? T\.intro/);
+});
+
+test('the guess uses the words in the script', () => {
+  const { question, predictions } = MOTORCYCLE_SYSTEM_TEXT.steering;
+  assert.equal(question, 'Zuzu (thinking): I lean the fork back more. What happens?');
+  assert.deepEqual({ ...predictions }, {
+    turns_slower: 'It holds straight better, but turns slower',
+    turns_quicker: 'It holds straight better and turns faster',
+    turns_same: 'Nothing changes',
+  });
+});
+
+test('the guesses and the names are shuffled, and keep their order on rotation', () => {
+  assert.equal(scene.match(/Phaser\.Utils\.Array\.Shuffle/g)?.length, 2);
+  assert.doesNotMatch(scene, /nameOrder|Object\.entries\(words\.predictions\)/);
+  assert.match(scene, /order: this\._order/);
 });

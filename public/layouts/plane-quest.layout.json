@@ -1,0 +1,60 @@
+{
+  "scene": "PlaneQuestScene",
+  "version": 1,
+  "designWidth": 800,
+  "designHeight": 600,
+  "_note": "Shared by airplane quests 2-6. Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r).",
+  "objects": {
+    "panel": { "x": 16, "y": 12, "w": 768, "h": 576 },
+    "title": { "x": 36, "y": 24 },
+    "close": { "x": 748, "y": 42, "r": 22 },
+    "story": { "x": 36, "y": 66, "w": 728 },
+    "field": { "x": 36, "y": 110, "w": 728, "h": 218 },
+    "places": { "x": 36, "y": 338, "w": 352, "h": 46 },
+    "slider": { "x": 412, "y": 338, "w": 352, "h": 46, "buttonW": 48 },
+    "checklist": { "x": 36, "y": 394, "w": 352, "h": 122 },
+    "result": { "x": 412, "y": 394, "w": 352, "h": 122 },
+    "footer": { "x": 250, "y": 526, "w": 300, "h": 50 },
+    "question": { "x": 36, "y": 352, "w": 728 },
+    "choices": { "x": 36, "y": 420, "w": 728, "h": 72, "gap": 16, "stacked": false },
+    "nameCard": { "x": 36, "y": 338, "w": 728, "h": 178 }
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 700,
+    "objects": {
+      "panel": { "x": 6, "y": 6, "w": 388, "h": 688 },
+      "title": { "x": 20, "y": 22 },
+      "close": { "x": 366, "y": 34, "r": 22 },
+      "story": { "x": 20, "y": 58, "w": 360 },
+      "field": { "x": 20, "y": 122, "w": 360, "h": 170 },
+      "places": { "x": 20, "y": 300, "w": 360, "h": 46 },
+      "slider": { "x": 20, "y": 354, "w": 360, "h": 46, "buttonW": 48 },
+      "checklist": { "x": 20, "y": 408, "w": 360, "h": 108 },
+      "result": { "x": 20, "y": 522, "w": 360, "h": 110 },
+      "footer": { "x": 50, "y": 640, "w": 300, "h": 48 },
+      "question": { "x": 20, "y": 312, "w": 360 },
+      "choices": { "x": 20, "y": 412, "w": 360, "h": 62, "gap": 12, "stacked": true },
+      "nameCard": { "x": 20, "y": 312, "w": 360, "h": 300 }
+    }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "objects": {
+      "panel": { "x": 6, "y": 4, "w": 788, "h": 372 },
+      "title": { "x": 20, "y": 12 },
+      "close": { "x": 766, "y": 30, "r": 22 },
+      "story": { "x": 20, "y": 46, "w": 730 },
+      "field": { "x": 20, "y": 82, "w": 420, "h": 140 },
+      "places": { "x": 452, "y": 82, "w": 328, "h": 46 },
+      "slider": { "x": 452, "y": 136, "w": 328, "h": 46, "buttonW": 46 },
+      "checklist": { "x": 452, "y": 190, "w": 328, "h": 126 },
+      "result": { "x": 20, "y": 228, "w": 420, "h": 88 },
+      "footer": { "x": 250, "y": 322, "w": 300, "h": 46 },
+      "question": { "x": 452, "y": 82, "w": 328 },
+      "choices": { "x": 452, "y": 168, "w": 328, "h": 44, "gap": 8, "stacked": true },
+      "nameCard": { "x": 452, "y": 82, "w": 328, "h": 232 }
+    }
+  }
+}

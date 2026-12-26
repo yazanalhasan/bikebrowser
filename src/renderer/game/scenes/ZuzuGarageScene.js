@@ -36,6 +36,7 @@ import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { createTargetPointer, createOffscreenSign } from '../systems/targetPointer.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
+import { transitionTo } from '../systems/sceneTransition.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { addLamp } from '../systems/atmosphere.js';
 import { mountShowcase } from '../systems/driveTrainRig.js';
@@ -751,6 +752,20 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       },
     });
 
+    // === JAMILLA'S LAB DOORWAY (right wall, low) ===
+    // Always open: the first bench needs no quest.
+    {
+      const o = this.layout.bio_lab_door;
+      this.add.rectangle(o.x, o.y, o.w, o.h, 0x2f5a44).setStrokeStyle(2, 0x8fbf9f).setDepth(1);
+    }
+    this.addInteractable({
+      x: this.layout.interact_bio_lab.x, y: this.layout.interact_bio_lab.y,
+      label: "Jamilla's Lab",
+      icon: null,
+      radius: 70,
+      onInteract: () => transitionTo(this, 'BioLabScene', 'fromGarage'),
+    });
+
     // === HERO BIKE (center) ===
     const matGfx = this.add.graphics();
     matGfx.fillStyle(0x6b7280, 0.15);
@@ -891,6 +906,41 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       depth: WORLD_SIGN_DEPTH,
       blocked: (cam) => hudReservedRects(cam.width, cam.height, this.game.canvas),
     })).filter(Boolean);
+    // === REPAIR STANDS: one demo scene of repair rigs per build ===
+    for (const stand of [
+      { name: 'Practice Stand', scene: 'BicycleDemoScene', art: ART.wrench,
+        glyph: this.layout.practice_stand_glyph, sign: this.layout.practice_stand_label, spot: this.layout.interact_practice },
+      { name: 'E-bike Stand', scene: 'EbikeDemoScene', art: ART.hud_icon_item_ebike_conversion_kit,
+        glyph: this.layout.ebike_stand_glyph, sign: this.layout.ebike_stand_label, spot: this.layout.interact_ebike_stand },
+      { name: 'Car Stand', scene: 'CarDemoScene', art: ART.toolbox,
+        glyph: this.layout.car_stand_glyph, sign: this.layout.car_stand_label, spot: this.layout.interact_car_stand },
+      { name: 'Motorcycle Stand', scene: 'MotorcycleDemoScene', art: ART.hud_icon_item_chain_lube,
+        glyph: this.layout.motorcycle_stand_glyph, sign: this.layout.motorcycle_stand_label, spot: this.layout.interact_motorcycle_stand },
+      { name: 'Dhow Stand', scene: 'DhowDemoScene', art: ART.hud_icon_item_reed_fiber,
+        glyph: this.layout.dhow_stand_glyph, sign: this.layout.dhow_stand_label, spot: this.layout.interact_dhow_stand },
+      { name: 'Boat Stand', scene: 'MotorboatDemoScene', art: ART.hud_icon_item_basic_pump,
+        glyph: this.layout.motorboat_stand_glyph, sign: this.layout.motorboat_stand_label, spot: this.layout.interact_motorboat_stand },
+      { name: 'Plane Stand', scene: 'AirplaneDemoScene', art: ART.hud_icon_item_frame_components,
+        glyph: this.layout.airplane_stand_glyph, sign: this.layout.airplane_stand_label, spot: this.layout.interact_airplane_stand },
+      { name: 'Ship Stand', scene: 'SpaceshipDemoScene', art: ART.hud_icon_item_circuit_boards,
+        glyph: this.layout.spaceship_stand_glyph, sign: this.layout.spaceship_stand_label, spot: this.layout.interact_spaceship_stand },
+    ]) {
+      this.addProp(stand.art, stand.glyph.x, stand.glyph.y + 12, { maxPx: 34, depth: 3 });
+      this.add.text(stand.sign.x, stand.sign.y, stand.name, {
+        fontSize: '12px', fontFamily: 'sans-serif', color: '#5a3e28', fontStyle: 'bold',
+        stroke: '#fef3c7', strokeThickness: 2,
+      }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
+      this.addInteractable({
+        x: stand.spot.x, y: stand.spot.y,
+        label: stand.name,
+        icon: null, // drawn above
+        showNameLabel: false,
+        radius: 60,
+        onInteract: () => {
+          this.scene.start(stand.scene);
+        },
+      });
+    }
 
     // === CENTER AREA DECORATIONS ===
     // Oil stain

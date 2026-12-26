@@ -68,7 +68,7 @@ test('balancer: a middle weight shakes least, and weight only goes up', () => {
 });
 
 test('balancer: both ends and the best middle have to be tried before naming', () => {
-  let s = recordPrediction({}, 'balancer', 'shakes_less').state;
+  let s = recordPrediction({}, 'balancer', 'engine_lighter').state;
   for (const v of [1, 9]) s = recordTest(s, 'balancer', v).state;
   assert.deepEqual(systemProgress(s, 'balancer').missing, ['middle']);
   assert.equal(recordName(s, 'balancer', 'calm_but_heavy').reason, 'test_first');
@@ -110,7 +110,7 @@ test('the loop is predict, then test, then name', () => {
 });
 
 test('one end of the slider, or walking-pace runs, are not enough', () => {
-  let s = recordPrediction({}, 'swingarm', 'back_sinks').state;
+  let s = recordPrediction({}, 'swingarm', 'no_difference').state;
   for (const v of [0, 1, 2, 9]) s = recordTest(s, 'swingarm', v).state;
   assert.deepEqual(systemProgress(s, 'swingarm').missing, ['sweet']);
   let c = recordPrediction({}, 'countersteer', 'push_left').state;
@@ -135,7 +135,7 @@ test('a tampered save cannot claim a finished system', () => {
   const fake = {
     motorcycleBench: {
       steering: { named: 'stable_slower', done: true },
-      clutch: { prediction: 'creeps', runs: ['x', null, 4], named: 'little_at_a_time', done: true },
+      clutch: { prediction: 'ease_out', runs: ['x', null, 4], named: 'little_at_a_time', done: true },
       balancer: { runs: [1, 9], named: 'calm_but_heavy' },
     },
   };

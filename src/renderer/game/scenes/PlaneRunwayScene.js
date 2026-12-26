@@ -1,8 +1,8 @@
 /**
  * PlaneRunwayScene — airplane quest 1, the runway problem (PLANE-4).
  *
- * Predict (longer or shorter up high), test (runway slider, two airfields),
- * name. All rules live in systems/planeRunwayQuest.js and planeFlight.js;
+ * Intro, speed warm-up, predict (three answers, shuffled), test (runway
+ * slider, two airfields), name. One line per box. All rules live in systems/planeRunwayQuest.js and planeFlight.js;
  * all words in data/planeText.js; every position comes from
  * public/layouts/plane-runway.layout.json. The art is drawn placeholders.
  *
@@ -18,11 +18,14 @@ import Phaser from 'phaser';
 import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
-import { loadGame, saveGame } from '../systems/saveSystem.js';
-import { RUNWAY } from '../systems/planeFlight.js';
+import { planeStore } from '../systems/planeStore.js';
+import { PLANE_SCENE_KEYS, completesPlane } from '../systems/planeQuest.js';
+import { PLANE_COMMON_TEXT as COMMON } from '../data/planeText.js';
+import { RUNWAY, liftAt, takeoff } from '../systems/planeFlight.js';
 import {
   EVIDENCE_IDS, getRunwayQuest, runwayPhase, predictRunway, setRunwayPlace,
-  setRunwayLength, testRunway, canName, finishRunway,
+  setRunwayLength, testRunway, canName, finishRunway, RUNWAY_SOLVED,
+  WARMUP, seeRunwayIntro, finishRunwayWarmup, shuffledPredictions,
 } from '../systems/planeRunwayQuest.js';
 import { PLANE_RUNWAY_TEXT as TEXT } from '../data/planeText.js';
 
@@ -59,10 +62,18 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || null;
     this._controls = [];
     this._focusIndex = 0;
+    this._ringOn = false;    // the focus ring waits for a key press
+    this._answers = null;    // which set of answers is on screen
+    this._ring = null;       // the control the ring is drawn on
     this._dirty = true;
     this._roll = null;       // { t, result, next } while the plane is rolling
     this._result = null;     // last finished run
-    this._naming = false;
+    this._naming = null;     // the name step's lines, while it is open
+    this._page = 0;          // line shown in the intro, warm-up or name box
+    this._speed = WARMUP.min;
+    this._felt = false;      // the child has slid the speed up
+    // Kept across a restart for a new screen shape, so answers do not jump.
+    this._order = data?.order || shuffledPredictions();
   }
 
   preload() {
@@ -72,7 +83,9 @@ export default class PlaneRunwayScene extends Phaser.Scene {
   }
 
   create() {
-    if (!this.registry.get('gameState')) this.registry.set('gameState', loadGame());
+    // Always from the store: another quest may have written since.
+    this.registry.set('gameState', planeStore(this.registry).load());
+    this._returning = getRunwayQuest(this._gs()).introSeen;
     const cam = this.cameras.main;
     this._design = loadResponsiveLayout(this, PLANE_RUNWAY_LAYOUT_KEY);
     this.layout = this._design.objects;
@@ -120,7 +133,7 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     // a roll in progress is not thrown away.
     const next = loadResponsiveLayout(this, PLANE_RUNWAY_LAYOUT_KEY);
     if (next.designWidth !== this._design.designWidth || next.designHeight !== this._design.designHeight) {
-      this.scene.restart({ returnSceneKey: this._returnSceneKey });
+      this.scene.restart({ returnSceneKey: this._returnSceneKey, order: this._order });
       return;
     }
     stretchOverlayDim(this._dimRect, applyOverlayCameraFit(this, this._design));
@@ -130,7 +143,7 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
   _commit(next) {
     this.registry.set('gameState', next);
-    saveGame(next);
+    planeStore(this.registry).save(next);
     this._dirty = true;
   }
 
@@ -170,10 +183,40 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     this._commit(next);
   }
 
-  _openName() { this._naming = true; this._focusIndex = 0; this._dirty = true; }
+  _setSpeed(speed) {
+    this._speed = Math.min(WARMUP.max, Math.max(WARMUP.min, speed));
+    if (this._speed >= WARMUP.felt && !this._felt) { this._felt = true; this._page = 1; }
+    this._dirty = true;
+  }
+
+  _openName() {
+    const gs = this._gs();
+    this._naming = [
+      ...TEXT.name,
+      TEXT.feedback[getRunwayQuest(gs).prediction],
+      [COMMON.notebook, TEXT.notebook],
+      ...TEXT.jamilla.map((line) => ['Jamilla', line]),
+      ...(completesPlane(gs, 'runway') ? COMMON.complete : []),
+    ];
+    this._page = 0;
+    this._focusIndex = 0;
+    this._dirty = true;
+  }
+
+  _turnPage(lines, onLast) {
+    if (this._page < lines.length - 1) {
+      this._page += 1;
+      this._dirty = true;
+      return;
+    }
+    this._page = 0;
+    onLast();
+  }
 
   _finish() {
-    this._naming = false;
+    this._naming = null;
+    // Leave the picture on the success, not on the last thing tried.
+    this._result = takeoff(RUNWAY_SOLVED);
     this._commit(finishRunway(this._gs()));
   }
 
@@ -206,6 +249,8 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     zone.on('pointerdown', () => {
       if (disabled) return;
       this._focusIndex = this._controls.indexOf(control);
+      this._ringOn = false;
+      this._dirty = true;
       onClick();
     });
     this._controls.push(control);
@@ -231,11 +276,23 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     if (this._returnSceneKey) {
       this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, TEXT.close, () => this._close());
     }
-    this._text(L.story.x, L.story.y, TEXT.story[phase], { wordWrap: { width: L.story.w } });
+    // "You solved it" never sits over a miss tried afterwards.
+    const shown = this._roll?.result || this._result;
+    let story = '';
+    if (phase === 'done') story = shown && shown.outcome !== 'good' ? TEXT.story.test : TEXT.story.done;
+    else if (phase === 'test') story = this._returning ? TEXT.again.join(': ') : TEXT.story.test;
+    this._text(L.story.x, L.story.y, story, { wordWrap: { width: L.story.w } });
     this._drawField();
 
-    if (phase === 'predict') this._drawPredict();
-    else if (this._naming) this._drawName();
+    // New answers start with no ring, so none of them looks chosen.
+    const answers = phase === 'predict' ? 'predict' : null;
+    if (answers && answers !== this._answers) this._ringOn = false;
+    this._answers = answers;
+
+    if (phase === 'intro') this._drawBox(TEXT.intro, COMMON.next, () => this._commit(seeRunwayIntro(this._gs())));
+    else if (phase === 'warmup') this._drawWarmup();
+    else if (phase === 'predict') this._drawPredict();
+    else if (this._naming) this._drawBox(this._naming, COMMON.gotIt, () => this._finish());
     else this._drawTest(phase);
 
     // Keep the ring on the same control even while it is disabled (the plane
@@ -247,7 +304,9 @@ export default class PlaneRunwayScene extends Phaser.Scene {
 
   _drawFocus() {
     const c = this._controls[this._focusIndex];
-    if (!c || c.disabled) return;
+    this._ring = null;
+    if (!this._ringOn || !c || c.disabled) return;
+    this._ring = c.id;
     const g = this.add.graphics();
     g.lineStyle(3, C.focus, 1).strokeRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
     this._add(g);
@@ -331,14 +390,72 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     g.fillCircle(x + 10, y + 8, 4);
   }
 
+  /** One speaker and one line in a box. */
+  _drawLine(card, [speaker, line]) {
+    this._box(card, C.inset, C.insetEdge);
+    this._text(card.x + 12, card.y + 10, speaker, { fontSize: '16px', fontStyle: 'bold', color: C.title });
+    this._text(card.x + 12, card.y + 42, line, { fontSize: '18px', wordWrap: { width: card.w - 24 } });
+  }
+
+  /** A box of lines; the footer button turns the page. */
+  _drawBox(lines, lastLabel, onLast, { card = this.layout.nameCard, disabled = false } = {}) {
+    this._drawLine(card, lines[this._page]);
+    const f = this.layout.footer;
+    const last = this._page === lines.length - 1;
+    this._button(last ? 'last' : 'next', f.x, f.y, f.w, f.h, last ? lastLabel : COMMON.next,
+      () => this._turnPage(lines, onLast), { selected: !disabled, disabled, fontSize: 18 });
+  }
+
+  /** Speed slider and lift arrow. "Next" waits until the speed has gone up. */
+  _drawWarmup() {
+    const s = this.layout.warmSlider;
+    const speed = this._speed;
+    this._button('less', s.x, s.y, s.buttonW, s.h, TEXT.runway.shorter, () => this._setSpeed(speed - 1),
+      { disabled: speed <= WARMUP.min, fontSize: 24 });
+    this._button('more', s.x + s.w - s.buttonW, s.y, s.buttonW, s.h, TEXT.runway.longer, () => this._setSpeed(speed + 1),
+      { disabled: speed >= WARMUP.max, fontSize: 24 });
+    const trackX = s.x + s.buttonW + 8;
+    const seg = (s.w - 2 * s.buttonW - 16) / WARMUP.max;
+    const g = this.add.graphics();
+    for (let i = 0; i < WARMUP.max; i += 1) {
+      g.fillStyle(i < speed ? C.amber : C.chip, 1).fillRect(trackX + i * seg + 1, s.y + 22, seg - 2, s.h - 26);
+    }
+    this._add(g);
+    this._text(s.x + s.w / 2, s.y + 10, TEXT.warmup.slider, { fontSize: '13px', color: C.dimText }).setOrigin(0.5);
+    for (let i = 0; i < WARMUP.max; i += 1) {
+      const zone = this._add(this.add.zone(trackX + i * seg + seg / 2, s.y + s.h / 2, seg, s.h).setInteractive({ useHandCursor: true }));
+      zone.on('pointerdown', () => this._setSpeed(i + 1));
+    }
+    this._drawLiftArrow();
+    this._drawBox(TEXT.warmup.lines, COMMON.next, () => this._commit(finishRunwayWarmup(this._gs())),
+      { card: this.layout.warmLine, disabled: !this._felt });
+  }
+
+  /** Arrow above the plane; its height is the lift at this speed. */
+  _drawLiftArrow() {
+    const { start, ground } = this._track();
+    const x = start + 16;
+    const base = ground - 20;
+    const most = base - this.layout.field.y - 36;
+    const h = Math.max(6, (most * liftAt(this._speed, 'high')) / liftAt(WARMUP.max, 'high'));
+    const g = this.add.graphics();
+    g.fillStyle(C.amber, 1).fillRect(x - 5, base - h, 10, h);
+    g.fillTriangle(x - 13, base - h, x + 13, base - h, x, base - h - 14);
+    this._add(g);
+    this._text(x + 20, base - 18, TEXT.warmup.lift, { fontStyle: 'bold', color: C.darkText });
+  }
+
   _drawPredict() {
     const { question, choices } = this.layout;
-    this._text(question.x, question.y, TEXT.predict.question, { fontSize: '18px', wordWrap: { width: question.w } });
+    this._text(question.x, question.y, `${COMMON.thinking}: ${TEXT.question}`, {
+      fontSize: '17px', wordWrap: { width: question.w },
+    });
     const { x, y, w, h, gap, stacked } = choices;
-    const cw = stacked ? w : (w - gap) / 2;
-    this._button('predict_longer', x, y, cw, h, TEXT.predict.longer, () => this._predict('longer'), { fontSize: 20 });
-    this._button('predict_shorter', stacked ? x : x + cw + gap, stacked ? y + h + gap : y, cw, h,
-      TEXT.predict.shorter, () => this._predict('shorter'), { fontSize: 20 });
+    const cw = stacked ? w : (w - gap * (this._order.length - 1)) / this._order.length;
+    this._order.forEach((choice, i) => {
+      this._button(`predict_${choice}`, stacked ? x : x + i * (cw + gap), stacked ? y + i * (h + gap) : y, cw, h,
+        TEXT.choices[choice], () => this._predict(choice), { fontSize: 18 });
+    });
   }
 
   _drawTest(phase) {
@@ -385,45 +502,46 @@ export default class PlaneRunwayScene extends Phaser.Scene {
     });
 
     const r = L.result;
-    const outcome = this._result?.outcome;
-    this._text(r.x + 4, r.y + 4, TEXT.result[outcome || 'idle'], {
-      fontStyle: 'bold', wordWrap: { width: r.w - 8 },
-      color: outcome === 'good' ? C.goodText : outcome === 'ran_off' ? C.badText : outcome ? C.warnText : C.dimText,
-    });
+    const lines = this._result ? TEXT.lines[this._result.outcome] : [[null, TEXT.idle]];
+    let lineY = r.y + 2;
+    for (const [speaker, line] of lines) {
+      const t = this._text(r.x + 4, lineY, speaker ? `${speaker}: ${line}` : line, {
+        fontSize: '14px', wordWrap: { width: r.w - 8 }, color: speaker ? C.cream : C.dimText,
+      });
+      lineY += t.height + 2;
+    }
 
     const f = L.footer;
     if (phase !== 'done' && canName(this._gs())) {
       const half2 = (f.w - 10) / 2;
       this._button('takeoff', f.x, f.y, half2, f.h, rolling ? TEXT.rolling : TEXT.takeOff, () => this._takeOff(), { disabled: rolling });
-      this._button('name', f.x + half2 + 10, f.y, half2, f.h, TEXT.nameButton, () => this._openName(),
+      this._button('name', f.x + half2 + 10, f.y, half2, f.h, COMMON.nameButton, () => this._openName(),
         { selected: true, disabled: rolling, fontSize: 14 });
+    } else if (phase === 'done' && !this._returnSceneKey && this.scene.manager.keys[PLANE_SCENE_KEYS.stall]) {
+      // On the preview, the way on to the next quest.
+      const half2 = (f.w - 10) / 2;
+      this._button('takeoff', f.x, f.y, half2, f.h, rolling ? TEXT.rolling : TEXT.takeOff, () => this._takeOff(), { disabled: rolling });
+      this._button('lesson', f.x + half2 + 10, f.y, half2, f.h, COMMON.nextLesson,
+        () => this.scene.start(PLANE_SCENE_KEYS.stall), { selected: true, disabled: rolling });
     } else {
       this._button('takeoff', f.x, f.y, f.w, f.h, rolling ? TEXT.rolling : TEXT.takeOff, () => this._takeOff(),
         { selected: true, disabled: rolling, fontSize: 18 });
     }
   }
 
-  _drawName() {
-    const card = this.layout.nameCard;
-    this._box(card, C.inset, C.insetEdge);
-    const wrap = { width: card.w - 24 };
-    let y = card.y + 10;
-    const line = (str, style) => {
-      const t = this._text(card.x + 12, y, str, { wordWrap: wrap, ...style });
-      y += t.height + 8;
-    };
-    line(TEXT.name.title, { fontSize: '18px', fontStyle: 'bold', color: C.title });
-    line(TEXT.name.body, {});
-    line(TEXT.name.trade, { color: C.warnText });
-    line(this._q.prediction === 'longer' ? TEXT.name.predictedRight : TEXT.name.predictedWrong, { color: C.goodText });
-    const f = this.layout.footer;
-    this._button('gotit', f.x, f.y, f.w, f.h, TEXT.name.gotIt, () => this._finish(), { selected: true, fontSize: 18 });
-  }
-
   // ── keyboard ───────────────────────────────────────────────────────────────
 
   _onKey(ev) {
     if (ev.key === 'Escape') { this._close(); return; }
+    const used = ['Enter', ' ', 'Tab', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
+    if (!used.includes(ev.key)) return;
+    // The first key only shows the ring: nobody presses what they cannot see.
+    if (!this._ringOn) {
+      this._ringOn = true;
+      this._dirty = true;
+      ev.preventDefault?.();
+      return;
+    }
     if (ev.key === 'Enter' || ev.key === ' ') {
       const c = this._controls[this._focusIndex];
       if (c && !c.disabled) c.onClick();
