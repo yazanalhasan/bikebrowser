@@ -57,13 +57,22 @@ def jug(x,c):
 
 
 def build(i):
-    if i in (0,2,18):
+    if i==0:
+        # The tube is out of the tyre and off the wheel: a soft slack loop
+        # with its valve, and the patch pressed onto it. Two levers lie by.
+        loop=[(27*cos(a)+3*cos(2*a),0,31+21*sin(a)+3*sin(3*a))
+              for a in [j*2*pi/48 for j in range(49)]]
+        path(loop,4.6,'#4a5260')
+        rod((-27,0,39),(-37,0,50),1.7,metal)
+        rod((-37,0,50),(-39,0,53),2.2,black)
+        box(17,-6,15,17,4,13,'#ff8a3d',3,-.42)
+        box(17,-9,15,9,2,6,gold,1.5,-.42)
+        for x in (-8,4):
+            rod((x,-4,24),(x+9,-4,42),1.9,blue)
+            box(x+10,-4,44,5,4,4,blue,1.5,-.45)
+    elif i in (2,18):
         ring(0,0,35,27,8 if i==18 else 5,black)
         ring(0,-3,35,23,2,metal)
-        if i==0:
-            box(16,-5,13,18,7,11,red,2,-.55)
-            box(16,-9,13,11,2,6,gold,1,-.55)
-            rod((-20,0,18),(-13,0,25),2,metal)
         if i==2:
             for j in range(12):
                 a=j*pi/6
@@ -240,7 +249,7 @@ for i,key in enumerate(keys):
     bpy.ops.object.delete(use_global=False)
     build(i)
     direction=Vector((.35,-1,.68 if i in (4,21) else .32))
-    if i in (1,18): direction=Vector((0,-1,0))
+    if i in (0,1,18): direction=Vector((0,-1,0))
     bpy.ops.object.camera_add(location=Vector((0,0,34))+direction*450)
     cam=scene.camera=bpy.context.object
     cam.rotation_euler=(-direction).to_track_quat('-Z','Y').to_euler()

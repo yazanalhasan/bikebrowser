@@ -304,7 +304,7 @@ export const ACT1_ART = Object.freeze({
   "rigs.rig_chain_tension": Object.freeze({ key: "rigs.rig_chain_tension", path: "game/rigs/rig_chain_tension.png", anchor: "ground", width: 77, height: 39, slot: "rig_chain_tension" }),
   "rigs.rig_coolant": Object.freeze({ key: "rigs.rig_coolant", path: "game/rigs/rig_coolant.png", anchor: "ground", width: 76, height: 73, slot: "rig_coolant" }),
   "rigs.rig_ev_conversion": Object.freeze({ key: "rigs.rig_ev_conversion", path: "game/rigs/rig_ev_conversion.png", anchor: "ground", width: 82, height: 53, slot: "rig_ev_conversion" }),
-  "rigs.rig_flat_tire": Object.freeze({ key: "rigs.rig_flat_tire", path: "game/rigs/rig_flat_tire.png", anchor: "ground", width: 68, height: 71, slot: "rig_flat_tire" }),
+  "rigs.rig_flat_tire": Object.freeze({ key: "rigs.rig_flat_tire", path: "game/rigs/rig_flat_tire.png", anchor: "ground", width: 85, height: 55, slot: "rig_flat_tire" }),
   "rigs.rig_fuel_service": Object.freeze({ key: "rigs.rig_fuel_service", path: "game/rigs/rig_fuel_service.png", anchor: "ground", width: 68, height: 61, slot: "rig_fuel_service" }),
   "rigs.rig_heat_tile": Object.freeze({ key: "rigs.rig_heat_tile", path: "game/rigs/rig_heat_tile.png", anchor: "ground", width: 82, height: 57, slot: "rig_heat_tile" }),
   "rigs.rig_hull_patch": Object.freeze({ key: "rigs.rig_hull_patch", path: "game/rigs/rig_hull_patch.png", anchor: "ground", width: 74, height: 60, slot: "rig_hull_patch" }),
