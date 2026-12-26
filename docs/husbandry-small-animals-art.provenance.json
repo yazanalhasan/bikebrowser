@@ -7,15 +7,15 @@
     "max_px": 40,
     "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
     "size": [
-      39,
+      38,
       40
     ],
-    "sha256": "d04231b027b69bcb055fa3d94e5a2461657cd5c59f73334d8c27599c9cd1981a",
+    "sha256": "2514532d8dafc6b62750ff220979b5fcbece000a6505db9544a7e13d1c53a94c",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
     "description": "Cat staying: orange tabby sitting upright, white chest, faces right.",
-    "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite.",
+    "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite; grey floor keyed out (paint_finish.lua ground=6d534f floor_y=31).",
     "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
     "seed": 72523,
     "prompt": "one single house cat sitting upright in side view with tail curled around its feet, orange tabby stripes, white chest, pointed ears, calm friendly face, exact right-facing side profile, one visible eye, short natural neck, compact readable silhouette, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",

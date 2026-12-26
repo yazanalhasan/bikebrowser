@@ -17,6 +17,7 @@ end
 
 -- Optional ground=RRGGBB: key out the flat studio floor ComfyUI leaves under
 -- the paws, drop the ink it leaves behind, and close the outline around the paws.
+-- floor_y=N limits the key to rows >= N when the same grey also shades the body.
 if app.params.ground then
   local g = tonumber(app.params.ground, 16)
   local floor = pc.rgba((g >> 16) & 255, (g >> 8) & 255, g & 255, 255)
@@ -34,7 +35,8 @@ if app.params.ground then
     return false
   end
   local removed = {}
-  for y = 0, im.height - 1 do
+  local floorY = tonumber(app.params.floor_y or '0')
+  for y = floorY, im.height - 1 do
     for x = 0, im.width - 1 do
       if im:getPixel(x, y) == floor then
         im:drawPixel(x, y, clear)
@@ -42,7 +44,7 @@ if app.params.ground then
       end
     end
   end
-  for y = 0, im.height - 1 do
+  for y = floorY, im.height - 1 do
     for x = 0, im.width - 1 do
       if im:getPixel(x, y) == ink and not touchesBody(x, y) then im:drawPixel(x, y, clear) end
     end

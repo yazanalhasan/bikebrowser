@@ -36,7 +36,7 @@
       "stem": "cat_idle_72523",
       "ops": [],
       "description": "Cat staying: orange tabby sitting upright, white chest, faces right.",
-      "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite."
+      "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite; grey floor keyed out (paint_finish.lua ground=6d534f floor_y=31)."
     },
     {
       "key": "hus_cat_act",
