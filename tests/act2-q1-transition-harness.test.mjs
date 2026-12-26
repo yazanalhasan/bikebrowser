@@ -32,6 +32,7 @@ import {
   rectsOverlapArea,
   rectInside,
   loadQuestAvailability,
+  assertMapSettled,
 } from '../scripts/act2-q1-transition-harness.mjs';
 import { MUTATIONS, BUILD_STEPS, previewArgs, isKilled } from '../scripts/act2-q1-transition-mutations.mjs';
 
@@ -104,6 +105,11 @@ test('Q1 governance: the 4 biology quests locked on 2026-11-29 stay locked', () 
 test('Q1 harness loads the quest lock data on every platform (file: URL, not a bare path)', async () => {
   const qa = await loadQuestAvailability();
   assert.equal(typeof qa.isQuestStartable, 'function');
+});
+
+test('Q1 harness fails when the map never settles', () => {
+  assert.throws(() => assertMapSettled({ settled: false, nodes: 'a:0', waitedMs: 45000 }), /did not settle/);
+  assert.doesNotThrow(() => assertMapSettled({ settled: true, nodes: 'a:1', waitedMs: 3000 }));
 });
 
 test('Q1 harness covers Desktop 1280x720, Tablet 1024x768 and Phone 390x844 (touch)', () => {

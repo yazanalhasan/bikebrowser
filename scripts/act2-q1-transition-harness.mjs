@@ -153,6 +153,11 @@ async function waitForMapSettled(page, { timeout = 45000, stableMs = 2500 } = {}
   return { settled: false, nodes: last, waitedMs: Date.now() - start };
 }
 
+/** A map still revealing nodes when the wait runs out must not be measured as final. */
+export function assertMapSettled({ settled, nodes, waitedMs }) {
+  if (!settled) throw new Error(`world map did not settle in ${waitedMs} ms: ${nodes}`);
+}
+
 async function bootWithSave(browser, vp, save, errors) {
   const context = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
@@ -221,7 +226,7 @@ async function openMapViaBikeGps(page, vp) {
   // time. Wait for the node set to stop changing instead of a fixed sleep.
   await waitForMapSettled(page);
   await closeDialogs(page);
-  await waitForMapSettled(page);
+  assertMapSettled(await waitForMapSettled(page));
   return attempts;
 }
 
@@ -328,7 +333,7 @@ async function runViewport(browser, vp, baseUrl, outDir) {
     const geo = await readMapGeometry(page).catch(() => null);
     await page.screenshot({ path: path.join(outDir, `${vp.name}-01-act1-incomplete-map.png`) });
     const onMap = geo?.scene === 'WorldMapScene';
-    record('incomplete.reachedMapViaBikeGps', onMap, { attempts, openErr, scene: geo?.scene });
+    record('incomplete.reachedMapViaBikeGps', onMap && !openErr, { attempts, openErr, scene: geo?.scene });
     const gatePresent = Boolean(geo?.nodes?.[GATE_ID]);
     record('incomplete.gateNotOnMap', onMap && !gatePresent, { nodes: Object.keys(geo?.nodes || {}) });
     let dlg = { visible: false, text: '' };
@@ -355,7 +360,7 @@ async function runViewport(browser, vp, baseUrl, outDir) {
     try { attempts = await openMapViaBikeGps(page, vp); } catch (e) { openErr = String(e); }
     const geo = await readMapGeometry(page).catch(() => null);
     const onMap = geo?.scene === 'WorldMapScene';
-    record('complete.reachedMapViaBikeGps', onMap, { attempts, openErr, scene: geo?.scene });
+    record('complete.reachedMapViaBikeGps', onMap && !openErr, { attempts, openErr, scene: geo?.scene });
     const gate = geo?.nodes?.[GATE_ID] || null;
     record('complete.act1CompletionUnlocksGate', onMap && Boolean(gate) && gate.visible && gate.alpha > 0.05, {
       nodes: Object.keys(geo?.nodes || {}),
