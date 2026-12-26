@@ -39,6 +39,7 @@ function keyFor(entry) {
     const singular = cat === 'plants' ? 'plant' : cat === 'animals' ? 'animal' : 'terrain';
     return `ecology.${singular}.${path.basename(file, '.png')}`;
   }
+  if (rel.startsWith('public/game/andes/')) return `andes.${entry.slot}`;
   // Act 2 e-bike art: public/game/ebike/<slot>.png, texture key ebike.<slot>
   if (rel.startsWith('public/game/ebike/')) return `ebike.${entry.slot}`;
   // Act 2 battery workshop art: public/game/battery/<slot>.png, texture key battery.<slot>
@@ -51,6 +52,7 @@ function keyFor(entry) {
 }
 
 function anchorFor(entry, width, height) {
+  if (entry.target_repo_path.startsWith('public/game/andes/')) return entry.anchor_hint;
   const rel = entry.target_repo_path.split('#')[0];
   const dir = rel.split('/')[4];
   if (rel.startsWith('public/game/ebike/') || rel.startsWith('public/game/battery/')) return entry.anchor_hint === 'ground' ? 'ground' : 'icon';

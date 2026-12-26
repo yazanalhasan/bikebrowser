@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":370};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":383};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -267,6 +267,19 @@ export const ACT1_ART = Object.freeze({
   "act1.ui.badge_exclaim": Object.freeze({ key: "act1.ui.badge_exclaim", path: "assets/game/act1/ui/badge_exclaim.png", anchor: "icon", width: 32, height: 32, slot: "ui_exclaim" }),
   "act1.ui.badge_question": Object.freeze({ key: "act1.ui.badge_question", path: "assets/game/act1/ui/badge_question.png", anchor: "icon", width: 32, height: 32, slot: "ui_question" }),
   "act1.ui.star": Object.freeze({ key: "act1.ui.star", path: "assets/game/act1/ui/star.png", anchor: "icon", width: 24, height: 24, slot: "ui_star" }),
+  "andes.andes_bundle": Object.freeze({ key: "andes.andes_bundle", path: "game/andes/andes_bundle.png", anchor: "icon", width: 48, height: 48, slot: "andes_bundle" }),
+  "andes.andes_copper": Object.freeze({ key: "andes.andes_copper", path: "game/andes/andes_copper.png", anchor: "icon", width: 48, height: 48, slot: "andes_copper" }),
+  "andes.andes_count_dot": Object.freeze({ key: "andes.andes_count_dot", path: "game/andes/andes_count_dot.png", anchor: "icon", width: 16, height: 16, slot: "andes_count_dot" }),
+  "andes.andes_count_sign": Object.freeze({ key: "andes.andes_count_sign", path: "game/andes/andes_count_sign.png", anchor: "icon", width: 64, height: 48, slot: "andes_count_sign" }),
+  "andes.andes_count_tray": Object.freeze({ key: "andes.andes_count_tray", path: "game/andes/andes_count_tray.png", anchor: "icon", width: 160, height: 72, slot: "andes_count_tray" }),
+  "andes.andes_grass_fibre": Object.freeze({ key: "andes.andes_grass_fibre", path: "game/andes/andes_grass_fibre.png", anchor: "icon", width: 48, height: 48, slot: "andes_grass_fibre" }),
+  "andes.andes_grass_rope": Object.freeze({ key: "andes.andes_grass_rope", path: "game/andes/andes_grass_rope.png", anchor: "icon", width: 48, height: 48, slot: "andes_grass_rope" }),
+  "andes.andes_rack_cracked": Object.freeze({ key: "andes.andes_rack_cracked", path: "game/andes/andes_rack_cracked.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_cracked" }),
+  "andes.andes_rack_fraying": Object.freeze({ key: "andes.andes_rack_fraying", path: "game/andes/andes_rack_fraying.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_fraying" }),
+  "andes.andes_rack_lashed": Object.freeze({ key: "andes.andes_rack_lashed", path: "game/andes/andes_rack_lashed.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_lashed" }),
+  "andes.andes_rack_repaired": Object.freeze({ key: "andes.andes_rack_repaired", path: "game/andes/andes_rack_repaired.png", anchor: "ground", width: 96, height: 64, slot: "andes_rack_repaired" }),
+  "andes.andes_wool": Object.freeze({ key: "andes.andes_wool", path: "game/andes/andes_wool.png", anchor: "icon", width: 48, height: 48, slot: "andes_wool" }),
+  "andes.andes_yarn": Object.freeze({ key: "andes.andes_yarn", path: "game/andes/andes_yarn.png", anchor: "icon", width: 48, height: 48, slot: "andes_yarn" }),
   "battery.bat_cell_lfp": Object.freeze({ key: "battery.bat_cell_lfp", path: "game/battery/bat_cell_lfp.png", anchor: "icon", width: 49, height: 19, slot: "bat_cell_lfp" }),
   "battery.bat_cell_nmc": Object.freeze({ key: "battery.bat_cell_nmc", path: "game/battery/bat_cell_nmc.png", anchor: "icon", width: 49, height: 19, slot: "bat_cell_nmc" }),
   "battery.bat_clamp_neg": Object.freeze({ key: "battery.bat_clamp_neg", path: "game/battery/bat_clamp_neg.png", anchor: "icon", width: 22, height: 13, slot: "bat_clamp_neg" }),
@@ -365,6 +378,19 @@ export const ACT1_TILESETS = Object.freeze([
  */
 export const ART = Object.freeze({
   "algae": "act1.items.algae_sample",
+  "andes_bundle": "andes.andes_bundle",
+  "andes_copper": "andes.andes_copper",
+  "andes_count_dot": "andes.andes_count_dot",
+  "andes_count_sign": "andes.andes_count_sign",
+  "andes_count_tray": "andes.andes_count_tray",
+  "andes_grass_fibre": "andes.andes_grass_fibre",
+  "andes_grass_rope": "andes.andes_grass_rope",
+  "andes_rack_cracked": "andes.andes_rack_cracked",
+  "andes_rack_fraying": "andes.andes_rack_fraying",
+  "andes_rack_lashed": "andes.andes_rack_lashed",
+  "andes_rack_repaired": "andes.andes_rack_repaired",
+  "andes_wool": "andes.andes_wool",
+  "andes_yarn": "andes.andes_yarn",
   "animal_skull": "act1.props.animal_skull",
   "bat_cell_lfp": "battery.bat_cell_lfp",
   "bat_cell_nmc": "battery.bat_cell_nmc",
