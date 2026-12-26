@@ -86,7 +86,7 @@ def refresh_metadata() -> None:
         description=GOAT_ACT_DESCRIPTION,
         workflow="scripts/art/poses_sheep_goats/act_from_idle.py",
         post="Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and "
-        "outline drawn with Pillow; hard-alpha export through Aseprite 1.3.17.2. The ComfyUI fields describe the idle paint.",
+        "outline drafted with Pillow. Aseprite head.lua repaints the face, horns and beard (#1085). The ComfyUI fields describe the idle paint.",
     )
     by_key["hus_sheep_act"]["post"] = by_key["hus_sheep_act"]["post"].rstrip(". ") + (
         "; flat fleece patch at the neck repainted with the sheep's own fleece texture (Pillow)."
@@ -154,7 +154,7 @@ def refresh_metadata() -> None:
         "- Blender 5.1.2 pose renders remain reference only.",
         "- The retained paint is the local ComfyUI SDXL + `bbact1style_v2` + `pixel-art-xl` pre-render at `1c739c63~1`; prompts and seeds are in the per-file JSON.",
         "- Krita 5.3.5 successfully opened and exported the goat source during this pass.",
-        "- Pillow adds the idle goat horn/beard pixels and builds `hus_goat_act` from it (`act_from_idle.py`); Aseprite 1.3.17.2 performs the final hard-alpha export.",
+        "- Pillow adds the idle goat horn/beard pixels and builds `hus_goat_act` from it (`act_from_idle.py`); Aseprite 1.3.17.2 performs the hard-alpha export and repaints the grazing head with `head.lua` (#1085).",
         "", "## Rebuild", "", "```", "python scripts/art/poses_sheep_goats/paint_pre_render.py", "node scripts/generate-act1-art-registry.mjs", "```", "",
     ]
     (ROOT / "docs/husbandry-sheep-goats-art.md").write_text("\n".join(lines), encoding="utf-8")
@@ -188,7 +188,12 @@ def main() -> None:
             if name == "hus_goat_act":  # the rotation can leave purple rim pixels
                 with Image.open(TARGET / f"{name}.png") as out:
                     cleaned = clean_sprite(np.array(out.convert("RGBA")))[0]
-                Image.fromarray(cleaned).save(TARGET / f"{name}.png")
+                Image.fromarray(cleaned).save(staged)
+                subprocess.run([
+                    ASEPRITE, "-b", "--script-param", f"input={staged}",
+                    "--script-param", f"output={TARGET / (name + '.png')}",
+                    "--script", str(Path(__file__).with_name("head.lua")),
+                ], check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts/art/ebike_gates.py"), "--files",
                     *(str(TARGET / f"{n}.png") for n in ("hus_goat_act", "hus_goat_idle", "hus_sheep_act", "hus_sheep_idle")),
                     "--json", str(ROOT / "docs/husbandry-sheep-goats-art.gates.json")], check=True)

@@ -11393,7 +11393,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "2ffffaa87cf8eecf6da3fb307ad9909133664f48b86f9e037afe296c0f013313",
+      "sha256": "88d32e693f5aa7aa992fd7047115f1797874077fafd7223794e9f683e36a3d0f",
       "qa": {
         "score": 4,
         "notes": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
@@ -11421,7 +11421,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and outline drawn with Pillow; hard-alpha export through Aseprite 1.3.17.2. The ComfyUI fields describe the idle paint.",
+        "post": "Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and outline drafted with Pillow. Aseprite head.lua repaints the face, horns and beard (#1085). The ComfyUI fields describe the idle paint.",
         "raw_sha256": "d5b3fc00b5b2dc69e036004ed3b3ea96ba224cc9f5adfae4651dea62c7585a40",
         "gpu_index": 1,
         "date": "2026-12-25",
