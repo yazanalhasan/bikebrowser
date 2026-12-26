@@ -54,7 +54,7 @@
       54,
       64
     ],
-    "sha256": "4a69ad75c18c4d1eac9732f432cc1e257d6972c8149d73f9023938a91b041f75",
+    "sha256": "f9f1b367a684236968d12e111086821841a72b33f1bf28fe04fc133d2621e0a0",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -82,7 +82,7 @@
     "raw_sha256": "35a329a27211bd42e68284dd1bfd2b4224aeb5791db2007bb52da29af10e0b2e",
     "gpu_index": 0,
     "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
     "card": 337
   },
   {
@@ -97,7 +97,7 @@
       56,
       46
     ],
-    "sha256": "567acee6a812d4e0936391d45e19a7442f1b6a996a2c4e94549e25429a1a3f17",
+    "sha256": "66acd9f0d0e9ba01c1054c91fc30c0831a856d2f9070985c719b91234499f065",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -125,7 +125,7 @@
     "raw_sha256": "ded1ce8086a8d7edaef7706ca1fd79905568332202fa82cbefa9b57d554cda28",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -148,7 +148,7 @@
       56,
       52
     ],
-    "sha256": "a78df82698319cae0d533b5458be517f8bbb1f47164c99ae2ced797388966ea7",
+    "sha256": "928d24b66a41afd41da21f22f8539b6918611d3ca3f4749c202e3999cc60f90b",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -176,7 +176,7 @@
     "raw_sha256": "cef0de597b6343db885d6dbd2922369f725cbaf3151cb1c84febe31700e63a3f",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",
@@ -352,7 +352,7 @@
       64,
       59
     ],
-    "sha256": "16fe84541e9982710b9a2b15b2c5c45931d33a41df59a037633c0d6cc2248c84",
+    "sha256": "ffefcb79d72f3fefe9faca2c42d65159009ec916d68f4f4074911a732eb6f423",
     "date": "2026-12-25",
     "status": "reference",
     "origin": "generated",
@@ -380,7 +380,7 @@
     "raw_sha256": "03b46da9daa14225cb7222a34c31b89c0238659ae37258de8e651f10b9025f8b",
     "gpu_index": 0,
     "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+    "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
     "card": 337,
     "controlnet": {
       "name": "controlnet-union-sdxl-1.0-promax.safetensors",

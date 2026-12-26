@@ -11276,7 +11276,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
-      "sha256": "4a69ad75c18c4d1eac9732f432cc1e257d6972c8149d73f9023938a91b041f75",
+      "sha256": "f9f1b367a684236968d12e111086821841a72b33f1bf28fe04fc133d2621e0a0",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11284,7 +11284,7 @@
       "provenance": {
         "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 4074,
@@ -11306,7 +11306,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "567acee6a812d4e0936391d45e19a7442f1b6a996a2c4e94549e25429a1a3f17",
+      "sha256": "66acd9f0d0e9ba01c1054c91fc30c0831a856d2f9070985c719b91234499f065",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11314,7 +11314,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728301,
@@ -11336,7 +11336,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "a78df82698319cae0d533b5458be517f8bbb1f47164c99ae2ced797388966ea7",
+      "sha256": "928d24b66a41afd41da21f22f8539b6918611d3ca3f4749c202e3999cc60f90b",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11344,7 +11344,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728302,
@@ -11456,7 +11456,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
-      "sha256": "16fe84541e9982710b9a2b15b2c5c45931d33a41df59a037633c0d6cc2248c84",
+      "sha256": "ffefcb79d72f3fefe9faca2c42d65159009ec916d68f4f4074911a732eb6f423",
       "qa": {
         "score": 4,
         "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
@@ -11464,7 +11464,7 @@
       "provenance": {
         "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
         "workflow": "scripts/art/paint_canids.py",
-        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
         "date": "2026-12-25",
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728402,
