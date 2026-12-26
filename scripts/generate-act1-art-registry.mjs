@@ -43,6 +43,7 @@ function keyFor(entry) {
   if (rel.startsWith('public/game/ebike/')) return `ebike.${entry.slot}`;
   // Act 2 Altiplano region art: public/game/altiplano/<slot>.png, texture key altiplano.<slot>
   if (rel.startsWith('public/game/altiplano/')) return `altiplano.${entry.slot}`;
+  if (rel.startsWith('public/game/capstone/modules/')) return `capstone.modules.${entry.slot}`;
   // Act 2 battery workshop art: public/game/battery/<slot>.png, texture key battery.<slot>
   if (rel.startsWith('public/game/battery/')) return `battery.${entry.slot}`;
   const parts = rel.split('/');            // public assets game act1 <dir> <file>
@@ -53,6 +54,7 @@ function keyFor(entry) {
 }
 
 function anchorFor(entry, width, height) {
+  if (entry.target_repo_path.startsWith('public/game/capstone/modules/')) return entry.anchor_hint;
   const rel = entry.target_repo_path.split('#')[0];
   const dir = rel.split('/')[4];
   if (rel.startsWith('public/game/ebike/') || rel.startsWith('public/game/battery/')) return entry.anchor_hint === 'ground' ? 'ground' : 'icon';
@@ -177,6 +179,7 @@ for (const entry of manifest.entries) {
     // match its direction has to know this: the park assumed every dog
     // faced right, and the poodle (drawn facing left) walked backwards
     // in 100% of samples (review MUST 10).
+    frame: entry.target_repo_path.startsWith('public/game/capstone/modules/') ? entry.display : null,
     facing: entry.facing || null,
     replaces: entry.replaces || null,
     scenes: entry.scenes || null,
@@ -218,10 +221,11 @@ for (const r of [...sprites.values()].sort((a, b) => a.key.localeCompare(b.key))
   const trim = (r.trim || [0, 0, 0, 0]).some((n) => n > 0)
     ? `, trim: ${j(r.trim)}`
     : '';
+  const geometry = r.frame ? `, safe: Object.freeze(${j(r.frame.safe)}), focal: Object.freeze(${j(r.frame.focal)}), scale: ${r.frame.scale}, cropsSides: ${r.frame.cropsSides}` : '';
   const facing = r.facing ? `, facing: ${j(r.facing)}` : '';
   lines.push(`  ${j(r.key)}: Object.freeze({ key: ${j(r.key)}, path: ${j(r.path)}, `
     + `anchor: ${j(r.anchor)}, width: ${r.width}, height: ${r.height}, slot: ${j(r.slot)}`
-    + `${trim}${facing} }),`);
+    + `${trim}${facing}${geometry} }),`);
 }
 lines.push('});');
 lines.push('');
