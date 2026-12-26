@@ -4344,6 +4344,121 @@
       "bikeTypes": [
         "youth-edirt"
       ]
+    },
+    {
+      "id": "hub-135-qr-on-boost",
+      "version": 1,
+      "slots": [
+        "motor",
+        "frame"
+      ],
+      "severity": "incompatible",
+      "provenance": "industry_standard",
+      "predicate": {
+        "op": "and",
+        "args": [
+          {
+            "op": "in",
+            "left": "slot.motor.specs.motorType",
+            "right": [
+              "geared-hub",
+              "direct-drive-hub"
+            ]
+          },
+          {
+            "op": "eq",
+            "left": "slot.motor.specs.axle",
+            "right": "qr-135"
+          },
+          {
+            "op": "eq",
+            "left": "slot.frame.specs.rearAxle",
+            "right": "12x148"
+          }
+        ]
+      },
+      "messageAdult": "A conventional 135 mm QR rear hub-drive kit does not fit a 148 mm Boost frame. Ozark Trail Ridge Pro uses 12x148 Boost dropouts. Use a Boost hub motor, or convert with a BSA mid-drive instead.",
+      "messageKid": "This hub motor is made for a narrower 135 mm rear dropout. This frame uses a wider Boost dropout, so the motor wheel does not drop in.",
+      "fix": "Choose a 12x148 Boost hub motor, or use a BSA 68-73 mm mid-drive kit that does not sit in the rear dropout.",
+      "sourceUrl": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation",
+      "sourceRef": "QR 135 and 12x148 Boost are different rear standards. A 135 mm QR hub motor does not fit a Boost frame. Mid-drive kits use the bottom bracket, not the rear dropout."
+    },
+    {
+      "id": "fsx29-hailong-triangle",
+      "version": 1,
+      "slots": [
+        "battery",
+        "frame"
+      ],
+      "severity": "warning",
+      "provenance": "practitioner_rule",
+      "predicate": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": "slot.frame.specs.batteryClearance",
+            "right": "tight-triangle"
+          },
+          {
+            "op": "eq",
+            "left": "slot.battery.specs.mountStyle",
+            "right": "downtube-hailong"
+          }
+        ]
+      },
+      "messageAdult": "Gravity FSX 29 has a tight full-suspension front triangle. A standard downtube Hailong battery may not clear the shock and linkage. Measure the triangle, or use a frame-bag, rear-rack, or compact pack.",
+      "messageKid": "This full-suspension frame has a small front triangle. A long downtube battery may hit the shock. A grown-up measures first, or uses a bag or rack pack.",
+      "fix": "Measure the front triangle with the shock installed. If a Hailong pack does not fit, use a frame-bag battery, a rear-rack pack, or a compact pack.",
+      "sourceUrl": "https://bikeisland.com/cgi-bin/BKTK_STOR20.cgi?Action=Details&ProdID=3758",
+      "sourceRef": "BikeIsland Gravity FSX 29 is a full-suspension 29er frameset. Front-triangle battery clearance is a conversion fitment warning, not a published Hailong millimetre on that page."
+    },
+    {
+      "id": "zilla-tire-clearance",
+      "version": 1,
+      "slots": [
+        "tire",
+        "frame"
+      ],
+      "severity": "incompatible",
+      "provenance": "manufacturer_spec",
+      "predicate": {
+        "op": "gt",
+        "left": "slot.tire.specs.widthIn",
+        "right": {
+          "path": "slot.frame.specs.maxTireWidthIn"
+        }
+      },
+      "messageAdult": "This tire is wider than the frame and fork clearance. Gravity Zilla 29er lists tires up to 1.75 in.",
+      "messageKid": "This tire is too wide for this frame and fork. The Zilla 29er only has room for tires up to 1.75 inches.",
+      "fix": "Choose a tire at or under the frame and fork maximum, then look at the real gap.",
+      "messageAdultByStatus": {
+        "cannot_verify": "Tire width or frame tire clearance is blank, so this pair does not pass."
+      },
+      "messageKidByStatus": {
+        "cannot_verify": "We need the tire width and the frame tire limit before we can say it fits."
+      },
+      "sourceUrl": "https://bikeisland.com/cgi-bin/BKTK_STOR20.cgi?Action=Details&ProdID=2398",
+      "sourceRef": "BikeIsland Gravity Zilla 29er: frame and fork fit tires up to 1.75 in."
+    },
+    {
+      "id": "bare-frameset-components",
+      "version": 1,
+      "slots": [
+        "frame"
+      ],
+      "severity": "warning",
+      "provenance": "manufacturer_spec",
+      "predicate": {
+        "op": "eq",
+        "left": "slot.frame.specs.framesetKind",
+        "right": "bare"
+      },
+      "messageAdult": "This is a bare frameset. Additional donor components are still needed: wheels, drivetrain, cockpit, and brakes. A frame-only listing may also omit the fork.",
+      "messageKid": "This is just a frame set. It still needs wheels, gears, handlebars, and brakes before it can be a complete bike.",
+      "fix": "Add wheels, a drivetrain, a cockpit, and brakes. Add a fork if the frameset did not include one.",
+      "sourceUrl": "https://twitterbikeusa.com/products/twitter-mt390-alloy-mtb-frame-al6061-t6-29-27-5-xc-internal-routing",
+      "sourceRef": "Twitter MT390 is sold as a frame, seat clamp, and hanger. Gravity Zilla 29er and Gravity FSX 29 are sold as framesets. Missing donor parts are a warning, not a silent pass."
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "id": "gravity-zilla-29",
+  "name": "Gravity Zilla 29er",
+  "bikeType": "mountain",
+  "wheelSize": "29",
+  "yearNotes": "BikeIsland Gravity Zilla 29er frameset page checked 2026-12-26. Tire clearance is 1.75 in.",
+  "note": "Gravity Zilla 29er bare frameset with rigid fork. Frame and fork fit tires up to 1.75 in. Additional donor components needed: wheels, drivetrain, cockpit, and brakes.",
+  "estimatedPriceUsd": 149,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "cheapest"
+  ],
+  "slots": {
+    "frame": "frame-gravity-zilla-29",
+    "tire": "tire-29-175"
+  },
+  "sourceRef": "https://bikeisland.com/cgi-bin/BKTK_STOR20.cgi?Action=Details&ProdID=2398",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

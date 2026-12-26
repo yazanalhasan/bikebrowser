@@ -1,0 +1,19 @@
+{
+  "id": "twitter-mt390",
+  "name": "Twitter MT390",
+  "bikeType": "mountain",
+  "wheelSize": "29",
+  "yearNotes": "Twitter MT390 frameset page checked 2026-12-26. Bare frame: 135 mm QR, BB68, 31.6 mm post.",
+  "note": "Twitter MT390 bare AL6061-T6 hardtail frameset. Additional donor components needed: wheels, drivetrain, cockpit, brakes, and fork. Rear spacing is 135 mm QR.",
+  "estimatedPriceUsd": 309,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "cheapest"
+  ],
+  "slots": {
+    "frame": "frame-twitter-mt390"
+  },
+  "sourceRef": "https://twitterbikeusa.com/products/twitter-mt390-alloy-mtb-frame-al6061-t6-29-27-5-xc-internal-routing",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

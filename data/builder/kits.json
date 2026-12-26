@@ -411,6 +411,354 @@
         "handlebar": "bar-ktm-28",
         "footpeg": "peg-ktm"
       }
+    },
+    {
+      "id": "kit-mx650-electro-motor-brakes",
+      "name": "Razor MX650 Electro & Co Motor & Brakes Upgrade Kit",
+      "category": "power-brake",
+      "baseBikeIds": [
+        "razor-mx650"
+      ],
+      "yearNotes": "Electro & Co Ultimate 5000W V3.0 kit and 4-piston hydraulic brake kit, checked 2026-12-26. 72 V or 76 V battery required. MX650 tray millimetres stay unpublished.",
+      "goal": "Match Dr. Yazan’s upgraded Razor MX650: EC4P Lite motor, 72 V FOC controller, and Electro & Co hydraulic brakes.",
+      "parts": [
+        "motor-ec4p-lite-72",
+        "battery-eandc-72-20",
+        "controller-eandc-foc-72",
+        "throttle-eandc-emx-lite",
+        "harness-eandc-ec4p",
+        "mount-ec4p-direct",
+        "sprocket-ec4p-35-17mm",
+        "chain-youth-35",
+        "sprocket-youth-rear-35",
+        "lever-eandc-4piston",
+        "caliper-eandc-4piston",
+        "rotor-eandc-hydro"
+      ],
+      "requiredAdapters": [
+        "mount-ec4p-direct"
+      ],
+      "modificationsRequired": [
+        "A 72 V or 76 V battery is required. The stock 36 V MX650 pack does not feed this kit.",
+        "Measure the battery tray before fitting the 72 V pack. Tray millimetres are unpublished.",
+        "Install both hydraulic brakes. Do not ride with only one brake connected."
+      ],
+      "toolsRequired": [
+        "Metric hex keys",
+        "Bleed kit",
+        "Multimeter"
+      ],
+      "safetyNotes": [
+        "A parent or grown-up does the wiring.",
+        "Disconnect the pack before touching motor or controller plugs.",
+        "Electro & Co recommends the hydraulic brake upgrade with the Ultimate power kit."
+      ],
+      "confidenceTier": "parametric_match",
+      "sources": [
+        "https://electroandcompany.com/products/e-c-ultimate-razor-mx-kit",
+        "https://electroandcompany.com/products/ec4p-lite-brushless-motor",
+        "https://electroandcompany.com/products/razor-4-piston-hydro-brake-kit",
+        "https://support.electroandcompany.com/hc/en-us/articles/54822866909715-How-to-Upgrade-Your-Razor-MX650-or-SX500-The-Complete-Electro-Company-Guide",
+        "https://razor.com/product/mx650-dirt-rocket/"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 720,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular"
+      ],
+      "slots": {
+        "motor": "motor-ec4p-lite-72",
+        "battery": "battery-eandc-72-20",
+        "controller": "controller-eandc-foc-72",
+        "throttle": "throttle-eandc-emx-lite",
+        "harness": "harness-eandc-ec4p",
+        "motor_mount": "mount-ec4p-direct",
+        "countershaft_sprocket": "sprocket-ec4p-35-17mm",
+        "chain": "chain-youth-35",
+        "rear_sprocket": "sprocket-youth-rear-35",
+        "brake_lever": "lever-eandc-4piston",
+        "brake_caliper": "caliper-eandc-4piston",
+        "rotor": "rotor-eandc-hydro"
+      }
+    },
+    {
+      "id": "kit-eskute-nova-hydraulic-keep",
+      "name": "Eskute Mini Nova Stock Hydraulic Keep Kit",
+      "category": "power-brake",
+      "baseBikeIds": [
+        "eskute-mini-nova"
+      ],
+      "yearNotes": "Eskute NOVA Mini page lists hydraulic brakes and a 48 V 23 Ah pack. Aftermarket plug pinouts stay unpublished.",
+      "goal": "Keep the stock 48 V power system and hydraulic brakes together as the Mini Nova baseline.",
+      "parts": [
+        "motor-eskute-nova-mini-48",
+        "battery-eskute-nova-mini-48",
+        "controller-eskute-nova-mini-48",
+        "throttle-eskute-nova-mini"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Confirm the real motor layout. The product page lists both mid-drive and hub-motor wording."
+      ],
+      "toolsRequired": [
+        "Metric hex keys"
+      ],
+      "safetyNotes": [
+        "A grown-up confirms voltage before any pack change. Off-road use only, per Eskute."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://eskute.com/products/eskute%c2%ae-nova-mini-electric-dirt-bike-for-adults"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 655,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_available"
+      ],
+      "slots": {
+        "motor": "motor-eskute-nova-mini-48",
+        "battery": "battery-eskute-nova-mini-48",
+        "controller": "controller-eskute-nova-mini-48",
+        "throttle": "throttle-eskute-nova-mini"
+      }
+    },
+    {
+      "id": "kit-rawrr-mantis-stock-power",
+      "name": "Rawrr Mantis Stock 72 V Power Kit",
+      "category": "power",
+      "baseBikeIds": [
+        "rawrr-mantis"
+      ],
+      "yearNotes": "Rawrr 72V Mantis page checked 2026-12-26. Peak wattage stays unpublished because the page lists two peak figures.",
+      "goal": "Keep the stock 72 V 35 Ah pack, 5000 W rated motor, and FOC controller together.",
+      "parts": [
+        "motor-rawrr-mantis-72",
+        "battery-rawrr-mantis-72",
+        "controller-rawrr-mantis-72",
+        "throttle-rawrr-mantis"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Confirm peak power on the real bike. The product page lists both 7500 W and 9500 W."
+      ],
+      "toolsRequired": [
+        "Metric hex keys"
+      ],
+      "safetyNotes": [
+        "A grown-up confirms the 72 V system before any pack or controller change."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://rawrrmantis.com/products/rawrr-mantis-72v"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 1720,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular"
+      ],
+      "slots": {
+        "motor": "motor-rawrr-mantis-72",
+        "battery": "battery-rawrr-mantis-72",
+        "controller": "controller-rawrr-mantis-72",
+        "throttle": "throttle-rawrr-mantis"
+      }
+    },
+    {
+      "id": "kit-29er-mid-drive-bbs02",
+      "name": "Electric 29er BBS02B Mid-Drive Conversion Kit",
+      "category": "conversion",
+      "baseBikeIds": [
+        "ozark-trail-ridge-29",
+        "specialized-rockhopper-sport-29",
+        "twitter-mt390",
+        "gravity-zilla-29",
+        "gravity-fsx-29",
+        "ozark-trail-ridge-pro"
+      ],
+      "yearNotes": "Bafang BBS02B lists BSA 68-73 mm. Mid-drive kits do not use the rear dropout, so 135 mm QR and 148 mm Boost frames can both take this kit when the shell matches.",
+      "goal": "Convert a 29er donor with a Bafang BBS02B 48 V 750 W mid-drive, Hailong downtube pack, and Shimano MT200 brakes.",
+      "parts": [
+        "motor-bbs02-48",
+        "battery-hailong-48",
+        "controller-48-uart-xt60",
+        "display-uart",
+        "throttle-hall-thumb-julet",
+        "pas-8-julet",
+        "brake-sensor-no-julet",
+        "speed-julet",
+        "lever-shimano-bl-mt200",
+        "caliper-shimano-br-mt200",
+        "rotor-6bolt-180"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Remove the original crank and bottom bracket before the mid-drive goes in.",
+        "On Gravity FSX 29, measure the front triangle before fitting a downtube Hailong pack."
+      ],
+      "toolsRequired": [
+        "Crank puller",
+        "Bottom-bracket tool"
+      ],
+      "safetyNotes": [
+        "Match 48 V battery, motor, and controller. A missing voltage does not pass."
+      ],
+      "confidenceTier": "parametric_match",
+      "sources": [
+        "https://www.bafang-e.com/",
+        "https://www.lnenergytech.com/product/155.html",
+        "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 780,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular",
+        "most_available"
+      ],
+      "slots": {
+        "motor": "motor-bbs02-48",
+        "battery": "battery-hailong-48",
+        "controller": "controller-48-uart-xt60",
+        "display": "display-uart",
+        "throttle": "throttle-hall-thumb-julet",
+        "pas": "pas-8-julet",
+        "brake_sensor": "brake-sensor-no-julet",
+        "speed_sensor": "speed-julet",
+        "brake_lever": "lever-shimano-bl-mt200",
+        "brake_caliper": "caliper-shimano-br-mt200",
+        "rotor": "rotor-6bolt-180"
+      }
+    },
+    {
+      "id": "kit-29er-mid-drive-bbshd",
+      "name": "Electric 29er BBSHD 1000 W Mid-Drive Conversion Kit",
+      "category": "conversion",
+      "baseBikeIds": [
+        "ozark-trail-ridge-29",
+        "specialized-rockhopper-sport-29",
+        "twitter-mt390",
+        "gravity-zilla-29",
+        "gravity-fsx-29",
+        "ozark-trail-ridge-pro"
+      ],
+      "yearNotes": "Standard BBSHD conversion kits list BSA 68-73 mm. This is not the 100 mm fat-bike BBSHD.",
+      "goal": "Convert a 29er donor with a Bafang BBSHD 48 V 1000 W mid-drive on a 68-73 mm BSA shell.",
+      "parts": [
+        "motor-bbshd-48",
+        "battery-hailong-48",
+        "controller-48-uart-xt60",
+        "display-uart",
+        "throttle-hall-thumb-julet",
+        "pas-8-julet",
+        "brake-sensor-no-julet",
+        "speed-julet"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Remove the original crank and bottom bracket before the mid-drive goes in.",
+        "On Gravity FSX 29, measure the front triangle before fitting a downtube Hailong pack."
+      ],
+      "toolsRequired": [
+        "Crank puller",
+        "Bottom-bracket tool"
+      ],
+      "safetyNotes": [
+        "BBSHD 1000 W is a high-power off-road kit. A grown-up confirms local rules before riding."
+      ],
+      "confidenceTier": "parametric_match",
+      "sources": [
+        "https://www.bafang-e.com/",
+        "https://www.lnenergytech.com/product/155.html"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 920,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular"
+      ],
+      "slots": {
+        "motor": "motor-bbshd-48",
+        "battery": "battery-hailong-48",
+        "controller": "controller-48-uart-xt60",
+        "display": "display-uart",
+        "throttle": "throttle-hall-thumb-julet",
+        "pas": "pas-8-julet",
+        "brake_sensor": "brake-sensor-no-julet",
+        "speed_sensor": "speed-julet"
+      }
+    },
+    {
+      "id": "kit-29er-hub-135-qr",
+      "name": "Electric 29er 135 mm QR Hub Conversion Kit",
+      "category": "conversion",
+      "baseBikeIds": [
+        "ozark-trail-ridge-29",
+        "specialized-rockhopper-sport-29",
+        "twitter-mt390",
+        "gravity-zilla-29",
+        "gravity-fsx-29"
+      ],
+      "yearNotes": "This kit is listed for 135 mm QR donors only. Ozark Trail Ridge Pro uses 12x148 Boost and is not a listed base bike.",
+      "goal": "Convert a 135 mm QR 29er with a rear hub motor, Grin torque arm, Hailong pack, and Shimano MT200 brakes.",
+      "parts": [
+        "motor-hub-29-qr-135",
+        "torque-arm-grin-v6",
+        "battery-hailong-48",
+        "controller-48-uart-xt60",
+        "display-uart",
+        "throttle-hall-thumb-julet",
+        "pas-12-julet",
+        "brake-sensor-no-julet",
+        "speed-julet",
+        "lever-shimano-bl-mt200",
+        "caliper-shimano-br-mt200",
+        "rotor-6bolt-180"
+      ],
+      "requiredAdapters": [
+        "torque-arm-grin-v6"
+      ],
+      "modificationsRequired": [
+        "Confirm the hub motor OLD and axle flats on the real wheel.",
+        "Do not fit this 135 mm QR hub kit on a 12x148 Boost frame."
+      ],
+      "toolsRequired": [
+        "Cone wrenches or axle tools",
+        "Metric hex keys"
+      ],
+      "safetyNotes": [
+        "A hub motor needs a torque arm on a standard dropout."
+      ],
+      "confidenceTier": "parametric_match",
+      "sources": [
+        "https://www.bafang-e.com/en/oem-area/components/component/motor/rm-g020250350500ddc",
+        "https://grintech.com/products/ta-torqarm-v6",
+        "https://www.lnenergytech.com/product/155.html",
+        "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
+        "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 690,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_available"
+      ],
+      "slots": {
+        "motor": "motor-hub-29-qr-135",
+        "torque_arm": "torque-arm-grin-v6",
+        "battery": "battery-hailong-48",
+        "controller": "controller-48-uart-xt60",
+        "display": "display-uart",
+        "throttle": "throttle-hall-thumb-julet",
+        "pas": "pas-12-julet",
+        "brake_sensor": "brake-sensor-no-julet",
+        "speed_sensor": "speed-julet",
+        "brake_lever": "lever-shimano-bl-mt200",
+        "brake_caliper": "caliper-shimano-br-mt200",
+        "rotor": "rotor-6bolt-180"
+      }
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "id": "specialized-rockhopper-sport-29",
+  "name": "Specialized Rockhopper Sport 29",
+  "bikeType": "mountain",
+  "wheelSize": "29",
+  "yearNotes": "Specialized 2022 Rockhopper Sport 29 spec page checked 2026-12-26. Used-market seed price is a 200 to 350 dollar range estimate.",
+  "note": "Specialized Rockhopper Sport 29 donor. OEM sheet: Shimano MT200 hydraulic brakes, 135x9 mm rear QR, 100x9 mm front QR, square-taper 73 mm BB. Teaching 1x9 HG parts stand in for the OEM 2x9 MicroSHIFT drivetrain.",
+  "estimatedPriceUsd": 275,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "most_available"
+  ],
+  "slots": {
+    "frame": "frame-rockhopper-sport-29",
+    "cassette": "cassette-shimano-hg400-9-11-36",
+    "chain": "chain-shimano-hg-9",
+    "rear_derailleur": "shimano-rd-m3100-sgs",
+    "shifter": "shifter-shimano-alivio-m3100-9",
+    "front_hub": "front-hub-qr-100",
+    "brake_lever": "lever-shimano-bl-mt200",
+    "brake_caliper": "caliper-shimano-br-mt200",
+    "rotor": "rotor-6bolt-180"
+  },
+  "sourceRef": "https://www.specialized.com/us/en/rockhopper-sport-29/p/199575",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

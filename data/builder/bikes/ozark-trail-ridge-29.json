@@ -1,0 +1,26 @@
+{
+  "id": "ozark-trail-ridge-29",
+  "name": "Ozark Trail Ridge 29",
+  "bikeType": "mountain",
+  "wheelSize": "29",
+  "yearNotes": "Walmart listing and Mountain Bike Action review checked 2026-12-26. Rear spacing is 135 mm QR.",
+  "note": "Ozark Trail Ridge 29 donor. Aluminum hardtail, 1x9, front suspension, disc brakes, 135 mm QR rear. Seed price is the listed 398 dollar Walmart price. Teaching 9-speed HG parts stand in for the OEM LTWOO drivetrain so conversion kits can be checked. Crank and bottom bracket stay off the stock slots so a mid-drive kit can replace them.",
+  "estimatedPriceUsd": 398,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "cheapest",
+    "most_available"
+  ],
+  "slots": {
+    "frame": "frame-ozark-ridge-29",
+    "cassette": "cassette-shimano-hg400-9-11-36",
+    "chain": "chain-shimano-hg-9",
+    "rear_derailleur": "shimano-rd-m3100-sgs",
+    "shifter": "shifter-shimano-alivio-m3100-9",
+    "front_hub": "front-hub-qr-100",
+    "tire": "tire-29-235"
+  },
+  "sourceRef": "https://www.walmart.com/ip/1656914661",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}
