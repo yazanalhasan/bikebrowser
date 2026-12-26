@@ -35,7 +35,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -420,11 +420,16 @@ async function runViewport(browser, vp, baseUrl, outDir) {
   return result;
 }
 
+// import() needs a file: URL: a bare Windows path ("C:\\...") is read as a URL scheme.
+export function loadQuestAvailability(root = ROOT) {
+  return import(pathToFileURL(path.join(root, 'src/renderer/game/data/questAvailability.js')).href);
+}
+
 export async function runHarness({ baseUrl, outDir, only = null }) {
   mkdirSync(outDir, { recursive: true });
   const report = { baseUrl, startedAt: new Date().toISOString(), viewports: {}, governance: {}, allPassed: true };
   // Governance: biology locks (read from the checked-out source; data only).
-  const qa = await import(path.join(ROOT, 'src/renderer/game/data/questAvailability.js'));
+  const qa = await loadQuestAvailability();
   const bio = LOCKED_BIOLOGY_QUESTS.map((id) => [id, qa.isQuestStartable(id), qa.COMING_LATER_QUESTS.has(id)]);
   report.governance.biologyLocks = bio;
   report.governance.ok = bio.every(([, startable, listed]) => startable === false && listed === true);

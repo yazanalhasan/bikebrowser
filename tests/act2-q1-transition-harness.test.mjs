@@ -31,6 +31,7 @@ import {
   ACT1_INCOMPLETE_SAVE,
   rectsOverlapArea,
   rectInside,
+  loadQuestAvailability,
 } from '../scripts/act2-q1-transition-harness.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -97,6 +98,11 @@ test('Q1 governance: the 4 biology quests locked on 2026-11-29 stay locked', () 
     assert.equal(isQuestStartable(id), false, `${id} not startable`);
   }
   assert.equal(COMING_LATER_LABEL, 'Coming in Act 2');
+});
+
+test('Q1 harness loads the quest lock data on every platform (file: URL, not a bare path)', async () => {
+  const qa = await loadQuestAvailability();
+  assert.equal(typeof qa.isQuestStartable, 'function');
 });
 
 test('Q1 harness covers Desktop 1280x720, Tablet 1024x768 and Phone 390x844 (touch)', () => {
