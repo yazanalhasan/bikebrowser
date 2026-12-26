@@ -283,6 +283,8 @@ export const BIO_SPINE_LESSONS = deepFreeze([
       choices: ['The same speed', 'About twice as fast', 'Slower'],
       answer: 1,
     },
+    // "About twice as fast" is true of simple diffusion only (S4-1, S4-2).
+    predictCondition: 'Ask and test this with the helper doors closed.',
     geneModuleIds: ['gate_pumps'],
     lessonIds: ['membrane_transport'],
     packQuest: {

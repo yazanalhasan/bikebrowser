@@ -79,6 +79,10 @@ test('stage 0: the plant food slider has a source', () => {
   assert.ok(getBioSpineLesson(0).sources.some((s) => s.id === 'S0-3'));
 });
 
+test('stage 4: the record says the predict answer needs the helper doors closed', () => {
+  assert.match(getBioSpineLesson(4).predictCondition || '', /helper doors closed/i);
+});
+
 test('lesson text matches the lab bench', { skip: !existsSync(labPath) && 'labModules.js (#617) is not merged here' }, async () => {
   const { LAB_MODULES } = await import(pathToFileURL(labPath));
   for (const l of BIO_SPINE_LESSONS) {
