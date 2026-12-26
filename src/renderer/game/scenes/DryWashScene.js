@@ -70,6 +70,15 @@ const SCENE_KEY = 'DryWashScene';
 const BIKE_BASE_OFFSET = 20;
 
 /**
+ * The height the camera is centred on now. `midPoint` is only refreshed when
+ * the camera renders, so just after `centerOn` it still holds the old value:
+ * the build camera kept that and looked 44 px past the ground at 1440x900.
+ */
+function cameraCenterY(cam) {
+  return cam.scrollY + cam.height / 2;
+}
+
+/**
  * Living Basin ("shimmering oobleck mud") stays hidden during the Bridge Quest
  * so it never overlaps the bridge span; it appears once the Living Fluid side
  * quest is active or completed.
@@ -1165,7 +1174,7 @@ export default class DryWashScene extends LocalSceneBase {
       if (trackRideCamera && cam) {
         const half = viewWidth / 2;
         const startCamX = Math.min(Math.max(bike.x + rightRailShift, half), worldWidth - half);
-        cam.centerOn(startCamX, cam.midPoint.y);
+        cam.centerOn(startCamX, cameraCenterY(cam));
       }
 
       // Sound of the test ride. The bike rolls onto the deck and the
@@ -1208,7 +1217,7 @@ export default class DryWashScene extends LocalSceneBase {
           if (trackRideCamera && cam) {
             const half = viewWidth / 2;
             const camX = Math.min(Math.max(bx + rightRailShift, half), worldWidth - half);
-            cam.centerOn(camX, cam.midPoint.y);
+            cam.centerOn(camX, cameraCenterY(cam));
           }
 
           if (!result.held && tween.progress > 0.45) {
@@ -1272,7 +1281,10 @@ export default class DryWashScene extends LocalSceneBase {
       viewWidth: cam.width / cam.zoom,
       worldWidth: this.getWorldSize().width,
     });
-    const y = cam.midPoint.y;
+    const y = cameraCenterY(cam);
+    // The build can be framed before the first fit (from createWorld); that
+    // pan still aims at the unfitted height, so a re-fit has to stop it.
+    if (instant) cam.panEffect?.reset?.();
     if (instant) cam.centerOn(target.x, y);
     else cam.pan(target.x, y, 350, 'Sine.easeInOut', true);
   }
@@ -1311,7 +1323,7 @@ export default class DryWashScene extends LocalSceneBase {
     this._cameraMode = 'held';
     cam.stopFollow();
     cam.panEffect?.reset?.();
-    cam.centerOn(frame.x, cam.midPoint.y);
+    cam.centerOn(frame.x, cameraCenterY(cam));
     this._completionFrameActive = true;
     this._completionDialogSeen = Boolean(this.registry.get('dialogEvent'));
     if (!this._completionDialogWatch) {
