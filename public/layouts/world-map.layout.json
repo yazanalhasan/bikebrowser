@@ -4,8 +4,8 @@
   "objects": {
     "subtitle": {
       "y": 55,
-      "narrow_y": 47,
-      "_note": "Only y: x is centred at runtime between the HUD corners. narrow_y (screens under 600px) ends the line above the HUD stack (top 56px), where the heat cue sits on a phone (card 756). The wider title would collide with it on desktop."
+      "narrow_from_bottom": 182,
+      "_note": "Only y: x is centred at runtime (between the HUD corners at y; on the whole screen under 600px wide). On a phone the top is full (zone label, heat pill, quest card), so the line sits narrow_from_bottom px above the bottom edge, between Back to Neighborhood and the d-pad."
     }
   }
 }

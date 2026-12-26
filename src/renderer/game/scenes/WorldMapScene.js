@@ -249,7 +249,8 @@ export default class WorldMapScene extends Phaser.Scene {
     // The same parchment stroke the title uses. Without it this line is
     // dark brown on open sky and a child cannot read it.
     this.layout = loadLayout(this, 'worldMapLayout');
-    this.add.text(headX, width < 600 ? this.layout.subtitle.narrow_y : this.layout.subtitle.y, 'Tap a location to travel there', {
+    const narrowHint = width < 600;
+    this.add.text(narrowHint ? width / 2 : headX, narrowHint ? height - this.layout.subtitle.narrow_from_bottom : this.layout.subtitle.y, 'Tap a location to travel there', {
       fontSize: '12px', fontFamily: 'sans-serif', color: '#6b4f10',
       stroke: '#f5e6c8', strokeThickness: 3,
     }).setOrigin(0.5);
