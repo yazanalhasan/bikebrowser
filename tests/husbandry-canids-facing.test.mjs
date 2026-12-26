@@ -37,3 +37,9 @@ test('faceTravel points every canid sprite the way it moves', () => {
     }
   }
 });
+
+test('the canids contract comment does not claim one facing for the whole group', () => {
+  const source = fs.readFileSync(new URL('../src/renderer/game/data/husbandryArt/canidsArt.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /Sprites face LEFT/);
+  assert.match(source, /silver fox facing RIGHT/);
+});
