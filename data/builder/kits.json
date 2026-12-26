@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "notes": "Upgrade kits are teaching records. Seed prices are estimates, not live shop prices. Draft parts cannot become Verified Compatible.",
+  "kits": [
+    {
+      "id": "kit-mx650-brushless-power",
+      "name": "MX650 Brushless Power Upgrade Kit",
+      "category": "power",
+      "baseBikeIds": [
+        "razor-mx650"
+      ],
+      "yearNotes": "Confirm MX650 revision before ordering. Shared platform notes mention MX500 / SX500 / RSF650.",
+      "goal": "Move a Razor MX650 from the stock 36 V brushed system to a 48 V KR5V brushless kit.",
+      "parts": [
+        "motor-kr5v-brushless-48",
+        "battery-youth-48-xt90",
+        "controller-fardriver-48-6pin",
+        "throttle-eandc-hall",
+        "harness-eandc-6pin"
+      ],
+      "requiredAdapters": [
+        "mount-detfab-mx-adjustable"
+      ],
+      "modificationsRequired": [
+        "Bend battery tray tabs only if a grown-up measures a tab collision.",
+        "Trim heat sink only if a grown-up confirms the KR5V fins hit the frame."
+      ],
+      "toolsRequired": [
+        "Metric hex keys",
+        "Multimeter",
+        "Torque wrench"
+      ],
+      "safetyNotes": [
+        "A parent or grown-up does the wiring.",
+        "Disconnect the pack before touching motor or controller plugs.",
+        "This kit is a draft. Do not treat it as an OEM procedure."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://www.razor.com/",
+        "https://www.electroandcompany.com/"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 890,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular"
+      ],
+      "slots": {
+        "motor": "motor-kr5v-brushless-48",
+        "battery": "battery-youth-48-xt90",
+        "controller": "controller-fardriver-48-6pin",
+        "throttle": "throttle-eandc-hall",
+        "harness": "harness-eandc-6pin",
+        "motor_mount": "mount-detfab-mx-adjustable",
+        "countershaft_sprocket": "sprocket-kr5v-35-15mm",
+        "chain": "chain-youth-35",
+        "rear_sprocket": "sprocket-youth-rear-35"
+      }
+    },
+    {
+      "id": "kit-mx650-35-chain",
+      "name": "MX650 #35 Chain & Sprocket Upgrade Kit",
+      "category": "drivetrain",
+      "baseBikeIds": [
+        "razor-mx650"
+      ],
+      "yearNotes": "Stock MX650 teaching pitch is #25. Confirm the real chain before buying.",
+      "goal": "Move the MX650 from a #25 chain to a #35 chain and matching sprockets.",
+      "parts": [
+        "chain-youth-35",
+        "sprocket-my1020-35",
+        "sprocket-youth-rear-35"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Confirm the motor shaft before fitting a #35 sprocket. A #35 KR5V 15 mm sprocket does not fit the stock MY1020 motor."
+      ],
+      "toolsRequired": [
+        "Chain breaker",
+        "Metric sockets"
+      ],
+      "safetyNotes": [
+        "A #35 KR5V 15 mm sprocket is incompatible with the stock MY1020 motor."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://www.electroandcompany.com/"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 76,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "cheapest",
+        "most_available"
+      ],
+      "slots": {
+        "chain": "chain-youth-35",
+        "countershaft_sprocket": "sprocket-my1020-35",
+        "rear_sprocket": "sprocket-youth-rear-35"
+      }
+    },
+    {
+      "id": "kit-bicycle-1x",
+      "name": "Bicycle 1x Drivetrain Upgrade Kit",
+      "category": "drivetrain",
+      "baseBikeIds": [
+        "zuzu-bike"
+      ],
+      "yearNotes": "Zuzu’s rear derailleur model is still unknown.",
+      "goal": "Fit a 1x 9-speed mountain drivetrain with a hanger extender.",
+      "parts": [
+        "hub-hg-m-6bolt",
+        "cassette-vg-sports-9-11-42",
+        "chain-shimano-hg-9",
+        "shimano-rd-m3100-sgs",
+        "shifter-shimano-alivio-m3100-9",
+        "crank-1x-32",
+        "extender-vg-sports"
+      ],
+      "requiredAdapters": [
+        "extender-vg-sports"
+      ],
+      "modificationsRequired": [
+        "Set the B-screw after the hanger extender is installed."
+      ],
+      "toolsRequired": [
+        "Chain whip",
+        "Lockring tool",
+        "Hex keys"
+      ],
+      "safetyNotes": [
+        "A grown-up checks the rear derailleur model stamped on the cage."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://productinfo.shimano.com/en/compatibility/C-731"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 165,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular"
+      ],
+      "slots": {
+        "hub": "hub-hg-m-6bolt",
+        "cassette": "cassette-vg-sports-9-11-42",
+        "chain": "chain-shimano-hg-9",
+        "rear_derailleur": "shimano-rd-m3100-sgs",
+        "shifter": "shifter-shimano-alivio-m3100-9",
+        "crankset": "crank-1x-32",
+        "hanger_extender": "extender-vg-sports"
+      }
+    },
+    {
+      "id": "kit-ebike-48-mid-drive",
+      "name": "48V Mid-Drive Conversion Kit",
+      "category": "conversion",
+      "baseBikeIds": [
+        "mid-drive-48"
+      ],
+      "yearNotes": "Bottom-bracket shell and width must be confirmed on the donor bike.",
+      "goal": "Convert a bicycle with a 48 V BBS02-style mid-drive teaching kit.",
+      "parts": [
+        "frame-mtb-standard-post-180",
+        "hub-hg-m-6bolt",
+        "cassette-shimano-hg400-9-11-36",
+        "chain-shimano-hg-9",
+        "shimano-rd-m3100-sgs",
+        "shifter-shimano-alivio-m3100-9",
+        "motor-bbs02-48",
+        "battery-48-xt60",
+        "controller-48-uart-xt60",
+        "display-uart",
+        "throttle-hall-thumb-julet",
+        "pas-8-julet",
+        "brake-sensor-no-julet",
+        "speed-julet",
+        "light-6v-julet",
+        "front-hub-qr-100",
+        "headset-zs44-ec44",
+        "seatpost-30-9",
+        "lever-shimano-bl-mt200",
+        "caliper-shimano-br-mt200",
+        "rotor-6bolt-180"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Remove the original crank and bottom bracket before the mid-drive goes in."
+      ],
+      "toolsRequired": [
+        "Crank puller",
+        "Bottom-bracket tool"
+      ],
+      "safetyNotes": [
+        "Match 48 V battery, motor, and controller. A missing voltage does not pass."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://www.bafang-e.com/"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 720,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_available"
+      ],
+      "slots": {
+        "frame": "frame-mtb-standard-post-180",
+        "hub": "hub-hg-m-6bolt",
+        "cassette": "cassette-shimano-hg400-9-11-36",
+        "chain": "chain-shimano-hg-9",
+        "rear_derailleur": "shimano-rd-m3100-sgs",
+        "shifter": "shifter-shimano-alivio-m3100-9",
+        "motor": "motor-bbs02-48",
+        "battery": "battery-48-xt60",
+        "controller": "controller-48-uart-xt60",
+        "display": "display-uart",
+        "throttle": "throttle-hall-thumb-julet",
+        "pas": "pas-8-julet",
+        "brake_sensor": "brake-sensor-no-julet",
+        "speed_sensor": "speed-julet",
+        "light": "light-6v-julet",
+        "front_hub": "front-hub-qr-100",
+        "headset": "headset-zs44-ec44",
+        "seatpost": "seatpost-30-9",
+        "brake_lever": "lever-shimano-bl-mt200",
+        "brake_caliper": "caliper-shimano-br-mt200",
+        "rotor": "rotor-6bolt-180"
+      }
+    },
+    {
+      "id": "kit-surron-power-brake",
+      "name": "Sur-Ron Light Bee Power/Brake Kit",
+      "category": "power-brake",
+      "baseBikeIds": [
+        "e-dirt-light-bee"
+      ],
+      "yearNotes": "Light Bee numbers are still drafts.",
+      "goal": "Keep the Light Bee teaching power and brake parts together as one kit.",
+      "parts": [
+        "frame-surron-light-bee-x",
+        "wheel-surron-front-19",
+        "wheel-surron-rear-18",
+        "tire-surron-front",
+        "tire-surron-rear",
+        "chain-pitch-420",
+        "sprocket-surron-cs",
+        "sprocket-surron-rear",
+        "primary-surron-belt",
+        "motor-surron-lbx",
+        "battery-surron-60",
+        "controller-surron-lbx",
+        "charger-surron-60",
+        "rotor-surron-front-203",
+        "rotor-surron-rear-203",
+        "caliper-surron-front",
+        "caliper-surron-rear",
+        "fork-surron",
+        "shock-surron",
+        "stem-surron-fat",
+        "bar-fat-28-6",
+        "peg-surron",
+        "throttle-surron",
+        "display-surron",
+        "brake-sensor-surron",
+        "dcdc-surron-12",
+        "light-surron-12"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "Confirm rotor size and brake fluid on the real bike."
+      ],
+      "toolsRequired": [
+        "Hex keys",
+        "Bleed kit if the brakes are opened"
+      ],
+      "safetyNotes": [
+        "Mineral oil and DOT fluid do not mix."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://www.sur-ron.com/"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 540,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_popular"
+      ],
+      "slots": {
+        "frame": "frame-surron-light-bee-x",
+        "front_wheel": "wheel-surron-front-19",
+        "rear_wheel": "wheel-surron-rear-18",
+        "front_tire": "tire-surron-front",
+        "rear_tire": "tire-surron-rear",
+        "chain": "chain-pitch-420",
+        "countershaft_sprocket": "sprocket-surron-cs",
+        "rear_sprocket": "sprocket-surron-rear",
+        "primary": "primary-surron-belt",
+        "motor": "motor-surron-lbx",
+        "battery": "battery-surron-60",
+        "controller": "controller-surron-lbx",
+        "charger": "charger-surron-60",
+        "front_rotor": "rotor-surron-front-203",
+        "rear_rotor": "rotor-surron-rear-203",
+        "front_caliper": "caliper-surron-front",
+        "rear_caliper": "caliper-surron-rear",
+        "fork": "fork-surron",
+        "shock": "shock-surron",
+        "stem": "stem-surron-fat",
+        "handlebar": "bar-fat-28-6",
+        "footpeg": "peg-surron",
+        "throttle": "throttle-surron",
+        "display": "display-surron",
+        "brake_sensor": "brake-sensor-surron",
+        "dc_dc": "dcdc-surron-12",
+        "light": "light-surron-12"
+      }
+    },
+    {
+      "id": "kit-ktm-sx-125",
+      "name": "KTM SX 125 Teaching Kit",
+      "category": "engine",
+      "baseBikeIds": [
+        "dirt-ktm-sx-125"
+      ],
+      "yearNotes": "2022 SX 125 teaching kit. Year-sensitive parts stay draft.",
+      "goal": "Keep the 2022 SX 125 engine, intake, exhaust, and 32:1 premix together.",
+      "parts": [
+        "frame-ktm-sx-125-2022",
+        "engine-ktm-sx-125-2022",
+        "intake-ktm-sx-carb",
+        "exhaust-ktm-sx-2019",
+        "plastics-ktm-sx-2019",
+        "filter-ktm-sx",
+        "plug-br8",
+        "fuel-premix-32",
+        "wheel-ktm-sx-front-21",
+        "wheel-ktm-sx-rear-19",
+        "tire-ktm-sx-front",
+        "tire-ktm-sx-rear",
+        "chain-pitch-520",
+        "sprocket-ktm-cs",
+        "sprocket-ktm-rear",
+        "rotor-ktm-front-220",
+        "rotor-ktm-rear-200",
+        "caliper-ktm-front",
+        "caliper-ktm-rear",
+        "fork-ktm-sx",
+        "shock-ktm-sx",
+        "stem-ktm-22",
+        "bar-22-2",
+        "peg-ktm"
+      ],
+      "requiredAdapters": [],
+      "modificationsRequired": [
+        "A 2-stroke needs premix. Do not run straight gasoline."
+      ],
+      "toolsRequired": [
+        "Plug socket",
+        "Measuring cup for premix"
+      ],
+      "safetyNotes": [
+        "Premix ratio is a draft. Confirm the current KTM sheet."
+      ],
+      "confidenceTier": "draft",
+      "sources": [
+        "https://www.ktm.com/"
+      ],
+      "checkedAt": "2026-12-26",
+      "estimatedPriceUsd": 310,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [
+        "most_available"
+      ],
+      "slots": {
+        "frame": "frame-ktm-sx-125-2022",
+        "engine": "engine-ktm-sx-125-2022",
+        "intake": "intake-ktm-sx-carb",
+        "exhaust": "exhaust-ktm-sx-2019",
+        "plastics": "plastics-ktm-sx-2019",
+        "air_filter": "filter-ktm-sx",
+        "spark_plug": "plug-br8",
+        "fuel": "fuel-premix-32",
+        "front_wheel": "wheel-ktm-sx-front-21",
+        "rear_wheel": "wheel-ktm-sx-rear-19",
+        "front_tire": "tire-ktm-sx-front",
+        "rear_tire": "tire-ktm-sx-rear",
+        "chain": "chain-pitch-520",
+        "countershaft_sprocket": "sprocket-ktm-cs",
+        "rear_sprocket": "sprocket-ktm-rear",
+        "front_rotor": "rotor-ktm-front-220",
+        "rear_rotor": "rotor-ktm-rear-200",
+        "front_caliper": "caliper-ktm-front",
+        "rear_caliper": "caliper-ktm-rear",
+        "fork": "fork-ktm-sx",
+        "shock": "shock-ktm-sx",
+        "stem": "stem-ktm-22",
+        "handlebar": "bar-22-2",
+        "footpeg": "peg-ktm"
+      }
+    }
+  ]
+}

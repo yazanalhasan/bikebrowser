@@ -161,6 +161,7 @@ function getBreadcrumbText(pathname) {
     '/project-builder': 'Project Builder',
     '/current-projects': 'Current Projects',
     '/build-planner': 'Build Planner',
+    '/builder': 'Bike Builder & Upgrade Kits',
     '/saved-notes': 'Saved Parts / Notes',
     '/shop': 'Shop Materials',
     '/safe-search': 'Safe Search',

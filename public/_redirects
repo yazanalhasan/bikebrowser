@@ -1,6 +1,7 @@
 /project-builder / 200
 /current-projects / 200
 /build-planner / 200
+/builder / 200
 /shop / 200
 /saved-notes / 200
 /safe-search / 200
@@ -11,6 +12,10 @@
 /learn/* / 200
 /game/letter-detective /learn/letter-detective 302
 /youtube/* / 200
+/preview-car / 200
+/preview-plane / 200
+/preview/capstone / 200
+/lab/bench/* / 200
 # /play3d and its asset tree were removed on 2026-11-27 (plan 0.11).
 # Without this the catch-all below answers every /game3d-assets/ URL
 # with the app shell and a 200, so a dead asset path looks alive.

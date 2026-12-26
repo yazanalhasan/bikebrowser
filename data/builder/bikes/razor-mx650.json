@@ -1,0 +1,33 @@
+{
+  "id": "razor-mx650",
+  "name": "Razor MX650",
+  "bikeType": "youth-edirt",
+  "wheelSize": null,
+  "platform": "razor-mx650",
+  "sharedPlatform": [
+    "razor-mx500",
+    "razor-sx500",
+    "razor-rsf650"
+  ],
+  "yearNotes": "Model year and revision are not confirmed. Treat this as a teaching base bike.",
+  "note": "Draft Razor MX650. Tray millimetres, shaft diameter, and harness pinout stay unverified. Shared-platform notes mention MX500, SX500, and RSF650. A grown-up confirms the real bike before any upgrade.",
+  "estimatedPriceUsd": 499,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "cheapest",
+    "most_available",
+    "most_popular"
+  ],
+  "slots": {
+    "youth_frame": "youth-frame-razor-mx650",
+    "motor": "motor-razor-my1020-36",
+    "battery": "battery-razor-mx650-36",
+    "controller": "controller-razor-mx650-36",
+    "throttle": "throttle-razor-mx650",
+    "harness": "harness-razor-stock",
+    "motor_mount": "mount-my1020-stock",
+    "chain": "chain-youth-25",
+    "countershaft_sprocket": "sprocket-my1020-25",
+    "rear_sprocket": "sprocket-youth-rear-25"
+  }
+}
