@@ -91,6 +91,39 @@ for (const size of SIZES) {
       });
     }
 
+    test('tapping on and on at Use wrench never answers the quiz', async ({ page }) => {
+      const errors = await openStreet(page, size, save('chain_repair', 3, 1));
+      await talkTo(page, 'mr_chen', 'chain_repair');
+      const box = page.getByTestId('dialog-box');
+      const use = box.getByRole('button', { name: /use wrench/i });
+      await expect(use).toBeEnabled();
+      const { x, y, width, height } = await use.boundingBox();
+      const at = [x + width / 2, y + height / 2];
+      for (let i = 0; i < 16; i += 1) {
+        await (size.touch ? page.touchscreen.tap(...at) : page.mouse.click(...at));
+        await page.waitForTimeout(60);
+      }
+      await expect(box).toContainText('What does the chain do');
+      await expect(page.getByTestId('quiz-feedback')).toHaveCount(0);
+      expect((await gameState(page)).activeQuest.stepIndex).toBe(4);
+      expect(errors).toEqual([]);
+    });
+
+    test('a press begun during the wait does nothing when released later', async ({ page }) => {
+      const errors = await openStreet(page, size, save('chain_repair', 3, 1));
+      await talkTo(page, 'mr_chen', 'chain_repair');
+      const use = page.getByTestId('dialog-box').getByRole('button', { name: /use wrench/i });
+      const { x, y, width, height } = await use.boundingBox();
+      await page.mouse.move(x + width / 2, y + height / 2);
+      await page.mouse.down();
+      await expect(use).toBeEnabled();
+      await page.mouse.up();
+      await page.waitForTimeout(400);
+      await expect(use).toBeVisible();
+      expect((await gameState(page)).activeQuest.stepIndex).toBe(3);
+      expect(errors).toEqual([]);
+    });
+
     test('double-tapping Use patch kit keeps the thank-you on screen', async ({ page }, info) => {
       const errors = await openStreet(page, size, save('flat_tire_repair', 5, 1));
       await talkTo(page, 'mrs_ramirez', 'flat_tire_repair');

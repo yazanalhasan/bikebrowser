@@ -389,7 +389,7 @@ export default function GameContainer() {
   const [physicsQuestion, setPhysicsQuestion] = useState(null);
   const quizGuard = useTapGuard(physicsQuestion);
   // Every new quest dialog waits out a double tap before its buttons work.
-  const dialogGuard = useTapGuard(dialog, DIALOG_TAP_GUARD_MS);
+  const dialogGuard = useTapGuard(dialog, DIALOG_TAP_GUARD_MS, { restartOnEarlyPress: true });
 
   // Milestones panel
   const [showMilestones, setShowMilestones] = useState(false);
