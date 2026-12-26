@@ -9,10 +9,14 @@ Written by `scripts/audio/write_audio_credits.mjs`. Do not edit by hand: change 
 - **Suno** tracks: the owner, Dr. Yazan Al-Hasan, confirmed on 29 Nov 2026 that all eight were made on a **paid** Suno plan. Title, artist, date and song id are from each file's own tags.
 - No file here came from Freesound, a hosted generator, or a GPU model.
 
-## Files (108)
+## Files (112)
 
 | File (under `public/game/audio/`) | Source | Licence | URL |
 |---|---|---|---|
+| `husbandry-arabia/coast.mp3` | original, made with Python and NumPy (`scripts/audio/build_hus_ambience_arabia.py`: surf, breeze, palm leaves and soft camel- and horse-like tones synthesised from filtered noise and tones; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_hus_ambience_arabia.py` |
+| `husbandry-arabia/coast.ogg` | original, made with Python and NumPy (`scripts/audio/build_hus_ambience_arabia.py`: surf, breeze, palm leaves and soft camel- and horse-like tones synthesised from filtered noise and tones; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_hus_ambience_arabia.py` |
+| `husbandry-zagros/camp.mp3` | original, made with Python and NumPy (`scripts/audio/build_hus_ambience_zagros.py`: wind, water, bell partials and soft camel-like tones synthesised from tones and filtered noise; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_hus_ambience_zagros.py` |
+| `husbandry-zagros/camp.ogg` | original, made with Python and NumPy (`scripts/audio/build_hus_ambience_zagros.py`: wind, water, bell partials and soft camel-like tones synthesised from tones and filtered noise; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_hus_ambience_zagros.py` |
 | `act2-andes/install_click.mp3` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
 | `act2-andes/install_click.ogg` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
 | `act2-andes/number_match.mp3` | original, made with Python and NumPy (`scripts/audio/build_act2_andes_cues.py`: tones, struck-bell partials and filtered noise written sample by sample; nothing sampled) and encoded with FFmpeg | CC0 1.0 (made for this game) | `scripts/audio/build_act2_andes_cues.py` |
