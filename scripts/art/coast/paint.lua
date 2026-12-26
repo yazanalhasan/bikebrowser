@@ -41,7 +41,7 @@ local function save(name)
 end
 local function palm(x,y,h)
   for j=0,h do
-    local u=x+floor(6*sin(j/h*2.1))
+    local u=x+floor(5*(j/h)^1.6+.5)
     rect(u,y-j,4,1,umber)
     rect(u+1,y-j,2,1,j%4==0 and wood or clay)
   end
@@ -79,6 +79,9 @@ local function mangrove(x,y)
 end
 local function house(x,y,w,h)
   rect(x,y-h,w,h,'d28955');rect(x,y-h,w-6,h,'ffe1a1')
+  rect(x,y-h+3,w-6,2,sand);rect(x,y-h+5,2,h-6,cream)
+  for i=1,3 do rect(x+w-5,y-h+i*7,3,3,wood) end
+  for i=1,6 do rect(x+2+i*7%(w-10),y-4-i*3,3,1,sand) end
   rect(x+3,y-10,6,10,wood);oval(x+6,y-10,3,3,wood)
   for k=0,2 do rect(x+4+k*6,y-h+5,3,6,sea);rect(x+5+k*6,y-h+5,1,6,deep) end
   rect(x-2,y-h,w+4,3,umber)
@@ -109,11 +112,16 @@ for _,high in ipairs({false,true}) do
   oval(313,61,26,26,'ffdd94');oval(313,61,21,21,'fff1bb')
   for _,x in ipairs({15,109,250,380}) do
     local y=math.random(27,76)
+    local radii={}
     for i=1,9 do
       local r=math.random(6,16)
+      radii[i]=r
+      oval(x+i*7,y-r//3+2,r,r//2,'f5e0be')
+    end
+    for i,r in ipairs(radii) do
       oval(x+i*7,y-r//3,r,r//2,'fff4d8')
     end
-    rect(x,y,80,3,'f5e0be')
+
   end
   for x=0,479 do
     local v=math.floor(99+6*sin(x*.027)+4*sin(x*.08)+math.random(0,2))
@@ -156,6 +164,8 @@ end
 
 start(112,88)
 oval(55,71,52,12,wood);oval(55,69,52,11,sand);oval(55,67,48,10,leaf)
+oval(60,70,27,5,jade)
+oval(55,70,20,3,pine)
 for j=0,44 do
   local w=6+floor(10*(j/44)^4)
   rect(52-w,27+j,2*w,1,umber)
@@ -163,19 +173,34 @@ for j=0,44 do
 end
 for i=-2,2 do line(51,43,51+i*17,17+abs(i)*4,wood,5) end
 canopy(21,28,15);canopy(43,17,19);canopy(65,18,18);canopy(84,30,18)
+for _,t in ipairs({{27,76},{39,78},{64,79},{83,73}}) do
+  line(51,53,t[1],t[2]-6,umber,3)
+  line(51,53,t[1],t[2]-6,wood,2)
+end
 for x=17,95,13 do rect(x,73,2,4,leaf);rect(x-2,72,2,3,lime) end
 save('saadani_park')
 start(112,88)
 oval(55,64,52,18,deep);oval(55,62,52,18,aqua)
 for y=51,77,6 do rect(36+y%8,y,27,1,mint) end
-mangrove(25,61);mangrove(84,70);mangrove(77,49)
+for _,t in ipairs({{26,62},{84,66}}) do
+  local x,y=t[1],t[2]
+  oval(x,y,17,3,sea)
+  mangrove(x,y)
+  rect(x-14,y+1,7,1,mint);rect(x+3,y+2,9,1,mint)
+end
 for x=44,54,5 do line(x,60,x+4,64,cream,2);line(x+4,64,x,68,cream,2) end
 save('wami_river')
 start(112,88)
 oval(55,70,52,13,deep);oval(55,68,52,12,aqua)
 palm(80,61,39);house(15,62,27,31);house(43,62,31,39)
-for i=0,3 do rect(12+i*23,60,4,14,umber) end
+for i=0,3 do
+  local x=12+i*23
+  rect(x-3,73,12,2,sea);rect(x,60,4,14,umber);rect(x,65,1,7,clay)
+  rect(x-2,74,5,1,mint)
+end
 rect(8,58,86,6,wood);rect(8,58,86,2,sand)
+for x=9,88,8 do rect(x,58,1,5,umber);rect(x+1,58,6,1,cream) end
+rect(8,63,86,1,umber)
 sail(75,40,24,27);rect(68,71,34,4,wood);rect(70,75,27,2,red)
 save('zanzibar_port')
 
@@ -184,6 +209,10 @@ for _,role in ipairs({'fisher','storyteller','guardian'}) do
   start(56,72)
   rect(24,38,8,30,umber);rect(25,51,3,17,clay)
   rect(6,6,44,45,wood);rect(8,7,40,41,sand);rect(10,9,36,37,deep)
+  rect(6,6,43,1,cream);rect(6,7,1,41,clay)
+  rect(49,7,1,43,umber);rect(7,49,42,2,umber)
+  rect(10,9,36,2,'102e48');rect(10,11,2,34,'102e48')
+  rect(12,45,34,1,sea);rect(25,51,6,3,wood)
   for _,x in ipairs({8,46}) do for _,y in ipairs({8,46}) do rect(x,y,2,2,cream) end end
   if role=='fisher' then
     oval(25,26,10,6,mint);oval(24,24,8,3,cream)
@@ -212,6 +241,23 @@ for j=0,2 do
 end
 line(17,30,30,8,umber,6);line(18,30,31,8,sand,3);rect(27,4,12,8,deep);rect(27,5,12,3,aqua);save('hull_caulking')
 start(48,48)
-for j=0,24 do rect(9+j//5,13+j,30-j//2,1,j<21 and sea or sand) end
-rect(6,8,36,7,wood);rect(6,8,36,3,clay);line(34,16,27,34,mint,2);save('reef_keel')
+-- Show the submerged blade against a curved hull in profile.
+for j=0,18 do
+  local l=14+j//2
+  local r=34-j//5
+  rect(l,22+j,r-l+1,1,deep)
+  rect(l+1,22+j,r-l-3,1,j<4 and sea or aqua)
+  if j>3 then rect(l+1,22+j,2,1,mint) end
+end
+line(23,40,34,40,deep,2);line(24,40,32,40,sand)
+for x=3,44 do
+  local bend=floor(6*((x-23)/21)^2)
+  local top=12-bend
+  rect(x,top,1,math.min(11,2+(x-3)*2,2+(44-x)*2),umber)
+  rect(x,top,1,2,sand)
+  if x>5 and x<42 then rect(x,top+3,1,3,clay) end
+  if x>7 and x<40 then rect(x,top+7,1,2,wood) end
+end
+line(4,25,13,25,aqua);line(35,25,43,25,aqua)
+save('reef_keel')
 start(48,48);box(5,12);box(18,23);oval(30,19,8,4,red);oval(28,18,4,2,'ff9864');save('spice_cargo')

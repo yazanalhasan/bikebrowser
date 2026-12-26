@@ -476,7 +476,7 @@
       48
     ],
     "anchor_hint": "icon",
-    "sha256": "2cd89d4a29020eac45483c14cd32f03eec49908779bb029dad989278dd48e7d8",
+    "sha256": "0b7c984d6630b8bd13bd2ebb7659a60fd4ab47862bd742a1e5f68adfdcebc027",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -502,7 +502,7 @@
       88
     ],
     "anchor_hint": "ground",
-    "sha256": "9ee50670989991a91687bd7a38ecb3deeb07eda6a1c532f999dcbddc5467bd0d",
+    "sha256": "346de94da70e1d09fadfde5a43c4acd1fd6e48a1d7e18369f9f001b64807d9b7",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -554,7 +554,7 @@
       270
     ],
     "anchor_hint": "backdrop",
-    "sha256": "1b0504e02aeeadc188a0141b96ff5bac60c57e8213778985409ac7af5f00f09b",
+    "sha256": "1e9c33dced0d599005951d816c921f4430fa53816492a5d5958d4772cfce70aa",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -580,7 +580,7 @@
       270
     ],
     "anchor_hint": "backdrop",
-    "sha256": "790bbd3cc74d8cf656a2e49672ef5ebf7ddbd6db71dd317da9168ac0c050815a",
+    "sha256": "e8fb11025e9c574138208511b7a245bc3f5c23d6dd60d268ba8566482cc32d24",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -606,7 +606,7 @@
       72
     ],
     "anchor_hint": "ground",
-    "sha256": "7bd1bffbeda0dbf5739123a2c3fc9a306e5f239dfdfabaaf2d683aa1c1733700",
+    "sha256": "9960b50984a5bd1014f59ddbd5d2148fc88143728f86c43a2f16f20a6e4a0224",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -632,7 +632,7 @@
       72
     ],
     "anchor_hint": "ground",
-    "sha256": "0a2a02117d78ad600e1c2e74443efaee517664b21fa9bbd1f25248a2f4ee8570",
+    "sha256": "80264f789d9c085f9751f90a7e51665a09778b762a3a6539d0264842d51afcab",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -658,7 +658,7 @@
       72
     ],
     "anchor_hint": "ground",
-    "sha256": "448d6b5b13fc3ce423b4ccfc8d00ba009fcd07b4cfedb8898633e42596708a1e",
+    "sha256": "c77cc528211100f000be28c4500c02a2a2088372a7d8c2377f7143e967e5aee2",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -684,7 +684,7 @@
       88
     ],
     "anchor_hint": "ground",
-    "sha256": "38085aa9bd3a405db7e40d1be1e8094ac8e882433cff35a343805333d55d7b20",
+    "sha256": "bf67861c989e4fe063bb68c250f2f9066b017c4331dea5e0eef4c423a9edfee0",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
@@ -710,7 +710,7 @@
       88
     ],
     "anchor_hint": "ground",
-    "sha256": "3355d6279211b10e6977d374682155fd78e33f6985c58bf6ca31abac1e273948",
+    "sha256": "c1312a4325f17bd4f3ad2ad4f1f23021326acf5cf7bc48c707c96655c189c97c",
     "origin": "authored",
     "status": "reference",
     "scenes": "Swahili Coast",
