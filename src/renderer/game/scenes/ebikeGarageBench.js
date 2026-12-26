@@ -188,7 +188,7 @@ export function mountEbikeBench(scene, layout) {
 
   scene.addWall(coll.x, coll.y, coll.w, coll.h);
 
-  scene.add.text(label.x, label.y, 'E-bike bench', {
+  handle.sign = scene.add.text(label.x, label.y, 'E-bike bench', {
     fontSize: '16px', fontFamily: 'sans-serif', color: '#7c2d12', fontStyle: 'bold',
     stroke: '#ffedd5', strokeThickness: 2,
   }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);

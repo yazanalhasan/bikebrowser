@@ -156,3 +156,29 @@ export function createTargetPointer(scene, cfg) {
   update(0);
   return { update, destroy, badge, caption };
 }
+
+/**
+ * A world sign that is never seen in pieces. While the whole sign is on screen it shows where it is
+ * painted; otherwise it hides and the badge above leads to it (phone garage: the two stations sit
+ * off to the right on arrival and only a stray letter showed, review of 70e3c29b).
+ *
+ * @param {Phaser.Scene} scene
+ * @param {Phaser.GameObjects.Text} sign
+ * @param {object} cfg as createTargetPointer, without x, y and label
+ * @returns {{update:function}|null}
+ */
+export function createOffscreenSign(scene, sign, cfg) {
+  const pointer = createTargetPointer(scene, { ...cfg, x: sign.x, y: sign.y, label: sign.text });
+  if (!pointer) return null;
+  const update = (delta) => {
+    const view = scene.cameras.main.worldView;
+    const b = sign.getBounds();
+    const whole = b.x >= view.x && b.right <= view.right && b.y >= view.y && b.bottom <= view.bottom;
+    sign.setVisible(whole);
+    pointer.badge.setVisible(!whole);
+    pointer.caption.setVisible(!whole);
+    if (!whole) pointer.update(delta);
+  };
+  update(0);
+  return { update };
+}

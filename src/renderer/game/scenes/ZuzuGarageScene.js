@@ -33,7 +33,7 @@ import {
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
 import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
-import { createTargetPointer } from '../systems/targetPointer.js';
+import { createTargetPointer, createOffscreenSign } from '../systems/targetPointer.js';
 import { hudReservedRects } from '../ui/safeZones.js';
 import { addSceneTitle } from '../ui/sceneTitle.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
@@ -259,6 +259,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
   onUpdate(delta) {
     this._steelMarker?.update(delta);
     this._ebikeBench?.update?.();
+    this._stationSigns?.forEach((s) => s.update(delta));
   }
 
   createWorld() {
@@ -883,7 +884,13 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     // not wait for it (arc.md s2).
     this._ebikeBench = mountEbikeBench(this, loadLayout(this, EBIKE_GARAGE_LAYOUT_KEY));
     // Battery workshop (series vs parallel): its own station, also reachable from the bench.
-    mountBatteryStation(this, loadLayout(this, EBIKE_GARAGE_LAYOUT_KEY));
+    const battery = mountBatteryStation(this, loadLayout(this, EBIKE_GARAGE_LAYOUT_KEY));
+    // Both stations can be off screen on a phone: lead to them instead of showing half a sign.
+    this._stationSigns = [this._ebikeBench.sign, battery.sign].map((sign) => createOffscreenSign(this, sign, {
+      art: ART.ui_exclaim,
+      depth: WORLD_SIGN_DEPTH,
+      blocked: (cam) => hudReservedRects(cam.width, cam.height, this.game.canvas),
+    })).filter(Boolean);
 
     // === CENTER AREA DECORATIONS ===
     // Oil stain
