@@ -42,19 +42,19 @@
     "designHeight": 380,
     "_note": "Phone landscape 844x390. The 800x600 bench fitted at zoom 0.65, so choice 3 kissed the HUD Back button and the prompt sat on the water. This 800x380 bench keeps Back in the bottom-left clear of the right-hand choices, and leaves a gap under the prompt.",
     "objects": {
-      "panel": { "x": 8, "y": 4, "w": 784, "h": 372 },
-      "title": { "x": 400, "y": 22 },
-      "close": { "x": 760, "y": 24, "r": 22 },
-      "story": { "x": 400, "y": 58, "w": 620 },
-      "field": { "x": 20, "y": 104, "w": 396, "h": 156 },
-      "slider": { "x": 436, "y": 112, "w": 332, "h": 48, "knobR": 14 },
-      "slider_label": { "x": 602, "y": 92 },
-      "result": { "x": 602, "y": 176, "w": 332 },
-      "question": { "x": 602, "y": 168, "w": 332 },
-      "choice_0": { "x": 602, "y": 204, "w": 332, "h": 44 },
-      "choice_1": { "x": 602, "y": 254, "w": 332, "h": 44 },
-      "choice_2": { "x": 602, "y": 304, "w": 332, "h": 44 },
-      "action": { "x": 602, "y": 332, "w": 220, "h": 44 }
+      "panel": { "x": 8, "y": 54, "w": 784, "h": 322 },
+      "title": { "x": 400, "y": 70 },
+      "close": { "x": 760, "y": 72, "r": 22 },
+      "story": { "x": 400, "y": 96, "w": 620 },
+      "field": { "x": 20, "y": 128, "w": 396, "h": 140 },
+      "slider": { "x": 436, "y": 148, "w": 332, "h": 48, "knobR": 14 },
+      "slider_label": { "x": 602, "y": 128 },
+      "result": { "x": 602, "y": 210, "w": 332 },
+      "question": { "x": 602, "y": 208, "w": 332 },
+      "choice_0": { "x": 602, "y": 244, "w": 332, "h": 44 },
+      "choice_1": { "x": 602, "y": 292, "w": 332, "h": 44 },
+      "choice_2": { "x": 602, "y": 340, "w": 332, "h": 44 },
+      "action": { "x": 602, "y": 348, "w": 220, "h": 44 }
     }
   }
 }

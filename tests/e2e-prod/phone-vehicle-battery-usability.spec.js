@@ -11,7 +11,9 @@
  * Phone landscape 844×390: Boat Quest keeps `< Back to Vehicle Lab` at
  * least 8 CSS px from every choice and keeps the prompt clear of the
  * water box; Battery Pack play keeps every meter label and text box
- * from overlapping.
+ * from overlapping. Tabs stay clear of Home, Back, and the close
+ * control; meter rows keep a readable height; footer buttons stay
+ * at least 44 CSS px; Boat Quest's panel stays clear of Home and Back.
  *
  * Measurements are computed bounding boxes on the page (canvas scale ×
  * camera zoom), not design-pixel font sizes. Zero console or page errors.
@@ -262,7 +264,12 @@ async function measureBoatLandscape(page) {
       name: (leaveEl.innerText || leaveEl.getAttribute('aria-label') || 'Back').trim(),
       x: lb.x, y: lb.y, w: lb.width, h: lb.height,
     } : null;
-    return { texts, water, choices, leave, zoom };
+    const panel = scene.layout.panel;
+    const ptl = toScreen(panel.x, panel.y);
+    return {
+      texts, water, choices, leave, zoom,
+      panel: { name: 'panel', x: ptl.x, y: ptl.y, w: panel.w * zoom * sx, h: panel.h * zoom * sy },
+    };
   });
 }
 
@@ -297,6 +304,63 @@ async function measureBatteryScreenText(page) {
     walk(scene.children.list);
     return { texts, zoom };
   });
+}
+
+async function measureHudNav(page) {
+  return page.evaluate(() => [...document.querySelectorAll('button')].map((el) => {
+    const b = el.getBoundingClientRect();
+    const name = (el.getAttribute('aria-label') || el.textContent || '').trim();
+    return { name, x: b.x, y: b.y, w: b.width, h: b.height };
+  }).filter((b) => b.w >= 8 && b.h >= 8 && /^(Home|Back)$/.test(b.name)));
+}
+
+async function measureBatteryChrome(page) {
+  return page.evaluate(() => {
+    const scene = window.__phaserGame.scene.getScene('BatteryPackScene');
+    const cam = scene.cameras.main;
+    const canvas = window.__phaserGame.canvas;
+    const r = canvas.getBoundingClientRect();
+    const sx = r.width / canvas.width;
+    const sy = r.height / canvas.height;
+    const zoom = cam.zoom;
+    const toScreen = (wx, wy) => ({
+      x: r.x + ((wx - cam.worldView.x) * zoom) * sx,
+      y: r.y + ((wy - cam.worldView.y) * zoom) * sy,
+    });
+    const rect = (x, y, w, h) => {
+      const tl = toScreen(x, y);
+      return { x: tl.x, y: tl.y, w: w * zoom * sx, h: h * zoom * sy };
+    };
+    const L = scene.layout;
+    const t = L.tabs;
+    const tw = t.w / 5;
+    const tabs = [0, 1, 2, 3, 4].map((i) => ({
+      name: ['1 Series', '2 Parallel', '3 Both', '4 Bike', 'Compare'][i],
+      ...rect(t.x + i * tw + t.gap, t.y, tw - 2 * t.gap, t.h),
+    }));
+    const close = {
+      name: 'close',
+      ...rect(L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2),
+    };
+    const meters = rect(L.meters.x, L.meters.y, L.meters.w, L.meters.h);
+    const controls = (scene.debugControls() || [])
+      .filter((c) => ['undo', 'clear', 'primary'].includes(c.id))
+      .map((c) => ({ name: c.id, x: c.x - c.w / 2, y: c.y - c.h / 2, w: c.w, h: c.h }));
+    return {
+      tabs, close, meters, controls, zoom,
+      rows: L.meters.rows,
+      rowCss: {
+        big: L.meters.rows.big * zoom * sy,
+        small: L.meters.rows.small * zoom * sy,
+      },
+    };
+  });
+}
+
+function assertNoOverlap(a, b, label, failures) {
+  if (boxesOverlap(a, b, 0)) {
+    failures.push(`"${a.name}" overlaps "${b.name}"`);
+  }
 }
 
 function assertTapTargets(controls, vw, vh, label) {
@@ -450,6 +514,12 @@ test.describe(`phone landscape ${LANDSCAPE.width}x${LANDSCAPE.height}`, () => {
     expect(found.error).toBeUndefined();
     assertTapTargets(found.controls, found.vw, found.vh, 'Boat Quest phone landscape');
 
+    const nav = await measureHudNav(page);
+    expect(nav.map((b) => b.name).sort()).toEqual(['Back', 'Home']);
+    const panelHits = [];
+    for (const btn of nav) assertNoOverlap(boat.panel, btn, 'Boat Quest panel', panelHits);
+    expect(panelHits, 'Boat Quest panel vs Home/Back').toEqual([]);
+
     expect(problems).toEqual([]);
   });
 
@@ -492,6 +562,35 @@ test.describe(`phone landscape ${LANDSCAPE.width}x${LANDSCAPE.height}`, () => {
       }
     }
     expect(overlaps, 'Battery Pack phone landscape overlapping text').toEqual([]);
+
+    const chrome = await measureBatteryChrome(page);
+    const nav = await measureHudNav(page);
+    expect(nav.map((b) => b.name).sort()).toEqual(['Back', 'Home']);
+    const chromeHits = [];
+    for (const tab of chrome.tabs) {
+      for (const btn of nav) assertNoOverlap(tab, btn, 'Battery tab', chromeHits);
+      assertNoOverlap(tab, chrome.close, 'Battery tab', chromeHits);
+    }
+    expect(chromeHits, 'Battery Pack tabs vs Home/Back/close').toEqual([]);
+
+    expect(chrome.rowCss.big, 'Battery Pack landscape big meter row').toBeGreaterThanOrEqual(54);
+    expect(chrome.rowCss.small, 'Battery Pack landscape small meter row').toBeGreaterThanOrEqual(32);
+    expect(chrome.meters.h, 'Battery Pack landscape meters panel').toBeGreaterThanOrEqual(150);
+
+    const meterTexts = texts.filter((t) => /^(VOLTAGE|CAPACITY|ENERGY Wh|MAX AMPS|PACK|V = the push|Ah = stamina|\d+(\.\d+)? V|\d+(\.\d+)? Ah|-)$/.test(t.text));
+    expect(meterTexts.length, 'Battery Pack meter labels').toBeGreaterThanOrEqual(6);
+    const escaped = meterTexts
+      .filter((t) => t.x < chrome.meters.x - 1 || t.y < chrome.meters.y - 1
+        || t.x + t.w > chrome.meters.x + chrome.meters.w + 1
+        || t.y + t.h > chrome.meters.y + chrome.meters.h + 1)
+      .map((t) => `"${t.text}" leaves the meters panel`);
+    expect(escaped, 'Battery Pack meter text inside meters').toEqual([]);
+
+    const shortFooter = chrome.controls
+      .filter((c) => c.w + 0.5 < MIN_TAP || c.h + 0.5 < MIN_TAP)
+      .map((c) => `"${c.name}" ${c.w.toFixed(1)}x${c.h.toFixed(1)}`);
+    expect(shortFooter, 'Battery Pack landscape footer under 44 CSS px').toEqual([]);
+
     expect(problems).toEqual([]);
   });
 });
