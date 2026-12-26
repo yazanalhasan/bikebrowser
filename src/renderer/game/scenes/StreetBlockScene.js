@@ -33,7 +33,7 @@ import { getNextQuestForNPC } from '../data/questBoard.js';
 import QUESTS from '../data/quests.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
-import { startInteractiveExplainer } from '../systems/interactiveExplainerSystem.js';
+import { resumePendingCognitive, startInteractiveExplainer } from '../systems/interactiveExplainerSystem.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import { registerZuzuAnimations } from '../../../game/characters/registerCharacterAnimations.js';
 import { createWorldLabel } from '../../../game/ui/WorldLabel.js';
@@ -936,6 +936,7 @@ ${line.caption}`;
     if (state.activeQuest) {
       const activeQuest = QUESTS[state.activeQuest.id];
       if (activeQuest?.giver === npcId) {
+        if (resumePendingCognitive(this)) return;
         // This NPC owns the active quest — show current step
         const step = getCurrentStep(state);
         if (step) {
@@ -1003,6 +1004,7 @@ ${line.caption}`;
       state = resumeParkedQuest(state, parkedId);
       this.registry.set('gameState', state);
       saveGame(state);
+      if (resumePendingCognitive(this)) return;
       const resumed = getCurrentStep(state);
       if (resumed) {
         const resumedLine = dialogForStep(resumed, state, npcName, { giverPresent: true });
@@ -1101,6 +1103,8 @@ ${line.caption}`;
       });
       return;
     }
+
+    if (resumePendingCognitive(this)) return;
 
     let step = getCurrentStep(state);
     if (step?.id === 'talk') {

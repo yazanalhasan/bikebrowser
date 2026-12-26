@@ -74,27 +74,27 @@
     },
     "instruction": {
       "x": 455,
-      "y": 505,
+      "y": 500,
       "w": 450,
       "_note": "Clear of the PATCH tile (118-180). The drawn box is its border and padding wider than w, so at x=430/w=500 its left edge reached world 158 and covered a third of the tile."
     },
     "feedback": {
       "x": 400,
       "y": 545,
-      "w": 560
+      "w": 700
     },
     "label_tire": {
-      "x": 595,
-      "y": 245,
+      "x": 663,
+      "y": 345,
       "w": 150
     },
     "label_tube": {
-      "x": 190,
+      "x": 137,
       "y": 275,
       "w": 150
     },
     "label_hole": {
-      "x": 600,
+      "x": 663,
       "y": 165,
       "w": 150
     },
@@ -204,35 +204,35 @@
       ],
       "patch": {
         "x": 200,
-        "y": 630,
+        "y": 700,
         "w": 96,
         "h": 52,
         "r": 10
       },
       "instruction": {
         "x": 200,
-        "y": 715,
+        "y": 768,
         "w": 330
       },
       "feedback": {
         "x": 200,
-        "y": 790,
+        "y": 820,
         "w": 340
       },
       "label_tire": {
-        "x": 296,
-        "y": 150,
-        "w": 150
+        "x": 200,
+        "y": 612,
+        "w": 340
       },
       "label_tube": {
-        "x": 104,
-        "y": 310,
-        "w": 150
+        "x": 200,
+        "y": 556,
+        "w": 340
       },
       "label_hole": {
-        "x": 300,
-        "y": 96,
-        "w": 150
+        "x": 200,
+        "y": 498,
+        "w": 340
       },
       "zone_tire": {
         "x": 200,
@@ -255,17 +255,17 @@
       "step_pips": [
         {
           "x": 164,
-          "y": 560,
+          "y": 656,
           "r": 7
         },
         {
           "x": 200,
-          "y": 560,
+          "y": 656,
           "r": 7
         },
         {
           "x": 236,
-          "y": 560,
+          "y": 656,
           "r": 7
         }
       ]

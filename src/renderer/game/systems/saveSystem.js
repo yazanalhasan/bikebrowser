@@ -112,6 +112,7 @@ function defaultSave() {
     sideQuests: {},        // { [questId]: { id, stepIndex, completed } }
     solvedChallenges: [],  // embedded challenge IDs solved in sub-scenes
     solvedCognitiveQuests: [],
+    pendingCognitive: null,
     cognitiveProfile: {
       patternSkill: 0.5,
       spatialSkill: 0.5,
