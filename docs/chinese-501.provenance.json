@@ -1,0 +1,730 @@
+[
+  {
+    "slot": "bamboo_frame_repair",
+    "target_repo_path": "public/game/chinese/bamboo_frame_repair.png",
+    "kind": "ui_icon",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "sha256": "652a70a12bd36d5489211fbdba81b329da9f85a4b2ae76df6a552b8f52b996b4",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "cargo_bay",
+    "target_repo_path": "public/game/chinese/cargo_bay.png",
+    "kind": "ui_icon",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "sha256": "98566cbec54418e47c8367a5006f278eea2633e7cc3f9fa4371afa3fab97b5f2",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "chinese_marker_guide",
+    "target_repo_path": "public/game/chinese/chinese_marker_guide.png",
+    "kind": "world_prop",
+    "size": [
+      56,
+      72
+    ],
+    "anchor_hint": "ground",
+    "sha256": "3dcfeea2d3fcb780b799628daba00c0fd71cac8b92c74eaaf089e277d04b760b",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "chinese_marker_tea",
+    "target_repo_path": "public/game/chinese/chinese_marker_tea.png",
+    "kind": "world_prop",
+    "size": [
+      56,
+      72
+    ],
+    "anchor_hint": "ground",
+    "sha256": "1ccafcfc993557b94942f8572584eec444017d90840820f2c7d1f71013a5b655",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "chinese_marker_village",
+    "target_repo_path": "public/game/chinese/chinese_marker_village.png",
+    "kind": "world_prop",
+    "size": [
+      56,
+      72
+    ],
+    "anchor_hint": "ground",
+    "sha256": "d3f1063c204eead67159b03abf34c541b86965f197053954c39832c6909b5e17",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "chinese_valley_day",
+    "target_repo_path": "public/game/chinese/chinese_valley_day.png",
+    "kind": "scene_ground",
+    "size": [
+      480,
+      270
+    ],
+    "anchor_hint": "backdrop",
+    "sha256": "deff3e072c8949c7fa9fdf4c5d7c5d4660fe523e8f4df6fa539ec88c5ef86ba6",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "chinese_valley_dusk",
+    "target_repo_path": "public/game/chinese/chinese_valley_dusk.png",
+    "kind": "scene_ground",
+    "size": [
+      480,
+      270
+    ],
+    "anchor_hint": "backdrop",
+    "sha256": "e9a96d3e87424e9bf8a384d5c65473a13bf07000a3b7b13267adef318e45b894",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane",
+    "target_repo_path": "public/game/chinese/highland_plane.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "7ad0fb7d92e092302ae31433f976d7b928a5ce2c56a6fa059ea13a3011297616",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_03",
+    "target_repo_path": "public/game/chinese/highland_plane_03.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "6854e1211b0e9fcd9fa39a080bcea8a3487be792c39cc31abb094ca49e3727dd",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_05",
+    "target_repo_path": "public/game/chinese/highland_plane_05.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "f367606c3091418b204d31094988ecd5ccd2f3bca690f9c24bae09751c1fed2f",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_06",
+    "target_repo_path": "public/game/chinese/highland_plane_06.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "4eb6832a924d02d27684e76dd6bc84bb10665536b800e3c0024247dbeefc4408",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_07",
+    "target_repo_path": "public/game/chinese/highland_plane_07.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "65e7a119d62a7aee2ba1c6344d6317fce880f619cda992f408196db9a0d90e18",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_09",
+    "target_repo_path": "public/game/chinese/highland_plane_09.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "91a887bdaba7b98723870df7c16b01794c569d4c352ce8d662f7ae1146344c23",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_10",
+    "target_repo_path": "public/game/chinese/highland_plane_10.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "744c67898643f5f816146e25830cb95b89ed872fc60d506212f85ca4e60d21a0",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_11",
+    "target_repo_path": "public/game/chinese/highland_plane_11.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "2bf622bbc279067268a3fca444f603eebf98556e11b5d6287a8b67865a26e8c5",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_12",
+    "target_repo_path": "public/game/chinese/highland_plane_12.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "5fbacbb8bcc3856a06944f84246d4a0257d360bbe426137211c5cbc8d4d81221",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_13",
+    "target_repo_path": "public/game/chinese/highland_plane_13.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "b14416db831ca9bb1fd88de713fa9c6fcd02bede38bdd150624e1291605f56b3",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_14",
+    "target_repo_path": "public/game/chinese/highland_plane_14.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "e55b3250251986c2a1edc45ea75d41393685ffca73fff809ea9f14d12ee4850c",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_bamboo_frame_repair",
+    "target_repo_path": "public/game/chinese/highland_plane_bamboo_frame_repair.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "488173ce464ec502cc4d65c6e1d10edc62c834f09ab2effc4c25e6476d5b49ba",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_cargo_bay",
+    "target_repo_path": "public/game/chinese/highland_plane_cargo_bay.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "65f973731075b1541864de5919abf1699bd91cc77e9ffb5e7300e23b2c62bb45",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_full",
+    "target_repo_path": "public/game/chinese/highland_plane_full.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "6c9958ed75095b3f531c97fa4a29a10194065d2a795c902da0cb3fca3407beec",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_monsoon_radar",
+    "target_repo_path": "public/game/chinese/highland_plane_monsoon_radar.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "e9c5ef3868a1c38dade8e7066d871eac7beb5a0a6e7e95246be51bc390d90d6d",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "highland_plane_short_runway_gear",
+    "target_repo_path": "public/game/chinese/highland_plane_short_runway_gear.png",
+    "kind": "world_prop",
+    "size": [
+      160,
+      144
+    ],
+    "anchor_hint": "ground",
+    "sha256": "d78180416c035936f10067371d76e1d1215d43e0d589a590fa1604b01e3055d0",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/export.py",
+      "post": "finish.lua",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "manyuan_village",
+    "target_repo_path": "public/game/chinese/manyuan_village.png",
+    "kind": "world_prop",
+    "size": [
+      88,
+      88
+    ],
+    "anchor_hint": "ground",
+    "sha256": "1a416900d391184df964220e234adeb5708467d812048bea6e104a4d46ccbccd",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "monsoon_radar",
+    "target_repo_path": "public/game/chinese/monsoon_radar.png",
+    "kind": "ui_icon",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "sha256": "64e2766993468eb5bde7d3d988e06a8ff76fa5c3cd15fab2d9c45d42900814e5",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "rice_terraces",
+    "target_repo_path": "public/game/chinese/rice_terraces.png",
+    "kind": "world_prop",
+    "size": [
+      88,
+      88
+    ],
+    "anchor_hint": "ground",
+    "sha256": "1bd036ccb9cb22674f95dbf7757105ce4ad3cf5fc8ac54ca32dfc27ae36814fb",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "short_runway_gear",
+    "target_repo_path": "public/game/chinese/short_runway_gear.png",
+    "kind": "ui_icon",
+    "size": [
+      48,
+      48
+    ],
+    "anchor_hint": "icon",
+    "sha256": "76f8a5bc5c0ee8765cf865fdd453639a93a43949c90bce895bb2232c6b824eae",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  },
+  {
+    "slot": "tea_mountains",
+    "target_repo_path": "public/game/chinese/tea_mountains.png",
+    "kind": "world_prop",
+    "size": [
+      88,
+      88
+    ],
+    "anchor_hint": "ground",
+    "sha256": "33275e72e09ecb813a25fd3e13a83461021f2925e31b7e0f09a41a497c054713",
+    "origin": "authored",
+    "status": "reference",
+    "scenes": "Yunnan",
+    "source": "Aseprite 1.3.17.2",
+    "provenance": {
+      "tool": "Aseprite 1.3.17.2",
+      "script": "scripts/art/flight/paint.lua",
+      "post": "native pixel drawing",
+      "date": "2026-12-26",
+      "card": 501
+    },
+    "qa": {
+      "score": 4,
+      "notes": "Staged art preview only. Independent review pending."
+    }
+  }
+]
