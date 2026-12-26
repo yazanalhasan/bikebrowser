@@ -14,6 +14,7 @@
 //   npx playwright test --config playwright.preview.config.js
 //
 import { defineConfig, devices } from 'playwright/test';
+import { gpuLaunch } from './tests/helpers/gpuLaunch.mjs';
 
 const PORT = process.env.BB_PREVIEW_PORT || '5200';
 const BASE_URL = `http://localhost:${PORT}`;
@@ -41,14 +42,14 @@ export default defineConfig({
       // page.touchscreen and nothing else. A mouse click reaches
       // controls a finger cannot, which is how the lab soft-lock
       // (review MUST 1) passed every test I had.
-      use: { ...devices['Desktop Chrome'], hasTouch: true },
+      use: { ...devices['Desktop Chrome'], hasTouch: true, ...gpuLaunch() },
     },
     {
       // 0.15's acceptance, re-run against the built bundle.
       name: 'prod-legacy-art',
       testDir: './tests/e2e',
       testMatch: /no-legacy-art\.smoke\.spec\.js/,
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], ...gpuLaunch() },
     },
   ],
   webServer: {
