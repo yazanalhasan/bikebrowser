@@ -2536,9 +2536,11 @@ export default function GameContainer() {
       {/* ---- AI Toast Notifications ---- */}
       {/* Hidden while a dialog is open: a hint floating over the conversation
           it is hinting about is just noise. */}
-      {phase === 'playing' && !dialog && aiToasts.length > 0 && (
+      {/* Under a full-screen overlay only a success notice shows: the heat
+          warning covered the repair on a phone. */}
+      {phase === 'playing' && !dialog && aiToasts.some((t) => !overlayOpen || t.severity === 'success') && (
         <div className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
-          {aiToasts.map((toast) => {
+          {aiToasts.filter((t) => !overlayOpen || t.severity === 'success').map((toast) => {
             const icon = toast.severity === 'critical' ? <HudIcon slot="toast:critical" />
               : toast.severity === 'warning' ? <HudIcon slot="toast:warning" />
               : <HudIcon slot="toast:info" />;

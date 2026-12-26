@@ -72,3 +72,24 @@ test.describe('390x844 touch', () => {
     expect(hits).toEqual([]);
   });
 });
+
+test.describe('390x844 touch, ambient toast', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  const alert = (page, id, severity) => page.evaluate((value) => {
+    window.__phaserGame.registry.set('mcpAlert', { ...value, message: value.id });
+  }, { id, severity });
+
+  test('a heat warning does not cover the repair', async ({ page }) => {
+    await openExplainer(page);
+    // The HUD reads overlayOpen on a 400ms poll.
+    await page.waitForTimeout(600);
+    await alert(page, 'heat_probe', 'warning');
+    // A success notice still shows: it answers something the player did, and
+    // it proves the toast stack is alive when the warning is absent.
+    await page.waitForTimeout(300);
+    await expect(page.locator('.game-toast')).toHaveCount(0);
+    await alert(page, 'done_probe', 'success');
+    await expect(page.locator('.game-toast')).toContainText('done_probe');
+  });
+});
