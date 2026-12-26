@@ -65,3 +65,16 @@ test('stations and the room are shaded pixel art, not flat fills', async () => {
     assert.ok(colours.size >= 60, `${row.slot}: ${colours.size} colours`);
   }
 });
+
+// Card 628: the review asked for visible algae on the reef; the painted source has none.
+test('the reef station shows green algae', async () => {
+  const { width, height, at } = await pixels(rows.find(r => r.slot === 'lab_reef'));
+  let green = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const [r, g, b, a] = at(x, y);
+      if (a && g > r + 30 && g > b + 30) green++;
+    }
+  }
+  assert.ok(green >= 120, `${green} green pixels`);
+});

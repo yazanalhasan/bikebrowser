@@ -38,6 +38,8 @@ FRAMING = {
 TANK_W, TANK_H = 128, 78
 STATION = (153, 128)
 DESK_TOP = 37  # Height of the bench's working surface above its foot.
+# Reef algae (the painter left it out): each tuft's foot in interior pixels, and its height.
+ALGAE = ((66, 77, 15), (97, 66, 11), (43, 68, 10), (118, 38, 9))
 
 
 def import_picks(stage):
@@ -112,7 +114,23 @@ def interior(name):
     # The median pass clears painted background speckle that would shimmer at phone size.
     crop = source.crop((round(left), round(top), round(left + width), round(top + height)))
     small = crop.filter(ImageFilter.MedianFilter(5)).resize((TANK_W, TANK_H), Image.Resampling.BOX)
-    return palette(ImageEnhance.Color(ImageEnhance.Contrast(small).enhance(1.08)).enhance(1.08), 40)
+    painted = palette(ImageEnhance.Color(ImageEnhance.Contrast(small).enhance(1.08)).enhance(1.08), 40)
+    if name == 'reef':
+        algae(painted)
+    return painted
+
+
+def algae(image):
+    """Wavy green tufts, dark at the back and lit from the top left."""
+    d = ImageDraw.Draw(image)
+    for x, foot, height in ALGAE:
+        for dx, share, lean, colour in ((-3, .7, -3, (38, 98, 52)), (3, .8, 3, (38, 98, 52)),
+                                        (-1, 1, -2, (86, 158, 62)), (1, .65, 2, (86, 158, 62))):
+            tall = round(height * share)
+            blade = [(x + dx, foot), (x + dx + lean // 2 + 1, foot - tall // 3),
+                     (x + dx + lean // 2 - 1, foot - 2 * tall // 3), (x + dx + lean, foot - tall)]
+            d.line(blade, fill=colour, width=2)
+            d.point(blade[-1], fill=(172, 212, 96))
 
 
 def tank(name):

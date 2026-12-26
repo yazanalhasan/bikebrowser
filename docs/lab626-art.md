@@ -31,4 +31,6 @@ node --test tests/act1-art-registry.test.mjs tests/lab626-art.test.mjs
 
 Painting new sources needs a local ComfyUI: `python scripts/art/lab626/gen.py <stage folder>`, then `finish.py --import <stage folder>`.
 
-In-game captures of this set in the engine branch `feat/bio-lab-4-6@e750144d` (scratch copy, not the wiring commit): [desktop](lab626-evidence/in_scene_desktop.png), [tablet](lab626-evidence/in_scene_tablet.png), [phone](lab626-evidence/in_scene_phone.png).
+Card 628 added green algae tufts to the reef (`ALGAE` in finish.py), which the art review asked for and the painted source lacked. [Current lab menu at three sizes](lab626-evidence/in_scene_reef.png): a scratch copy of `feat/bio-lab-art@26f28260` with this art, benches unlocked in memory. The reef bench is not built there, so the reef shows as its menu picture. This is not the wired-in approval.
+
+Older in-game captures of this set (reef without algae) in the engine branch `feat/bio-lab-4-6@e750144d` (scratch copy, not the wiring commit): [desktop](lab626-evidence/in_scene_desktop.png), [tablet](lab626-evidence/in_scene_tablet.png), [phone](lab626-evidence/in_scene_phone.png).

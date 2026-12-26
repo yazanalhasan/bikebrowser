@@ -495,7 +495,7 @@
     "status": "reference",
     "origin": "generated",
     "source": "ComfyUI sd_xl_base_1.0 + bbact1style_v2 + pixel-art-xl",
-    "sha256": "ad9ab0ff3da5e7509be6965877c495ed7e26083b4fa4c93c51d0d6d1e1a122ea",
+    "sha256": "870d8e20b7317593fb77084d1d7d1ec1be5d8dd029d26dd8faee5d7b0e583e00",
     "provenance": {
       "tool": "ComfyUI 0.22.0",
       "model": "sd_xl_base_1.0",
