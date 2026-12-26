@@ -10221,7 +10221,7 @@
       "model": "MX650 36 V teaching pack",
       "specs": {
         "voltage": 36,
-        "maxCurrent": 30,
+        "maxCurrent": null,
         "connector": "razor-36"
       },
       "sourceUrl": "https://www.razor.com/",
@@ -10274,7 +10274,7 @@
         "acceptedVoltages": [
           36
         ],
-        "maxCurrent": 35,
+        "maxCurrent": null,
         "powerW": 650,
         "batteryConnector": "razor-36",
         "protocol": "brushed",

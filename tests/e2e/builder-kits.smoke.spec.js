@@ -34,10 +34,17 @@ for (const size of SIZES) {
     await page.getByTestId('bucket-most_popular').click();
     await page.getByTestId('bucket-all').click();
 
+    await page.getByTestId('start-mx650').click();
+    await expect(page.getByText('These parts do not fit yet')).toHaveCount(0);
+
     await page.getByTestId('tab-upgrade-kits').click();
     await expect(page.getByTestId('upgrade-kits-panel')).toBeVisible();
     await page.getByTestId('base-bike-razor-mx650').click();
     await expect(page.getByTestId('selected-bike-note')).toContainText('Razor MX650');
+
+    await page.getByTestId('kit-card-kit-mx650-35-chain').click();
+    await expect(page.getByTestId('kit-detail')).toBeVisible();
+    await expect(page.getByTestId('kit-status')).not.toHaveText('Incompatible');
 
     await page.getByTestId('kit-card-kit-mx650-brushless-power').click();
     await expect(page.getByTestId('kit-detail')).toBeVisible();

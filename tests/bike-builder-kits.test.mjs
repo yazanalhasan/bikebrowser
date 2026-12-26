@@ -159,6 +159,42 @@ test('validateUpgradeKit can pass when every part is approved and rules pass', (
   assert.equal(result.label, 'Verified Compatible');
 });
 
+test('stock MX650 current ratings stay blank so the bike does not fail against itself', () => {
+  assert.equal(partsById.get('battery-razor-mx650-36').specs.maxCurrent, null);
+  assert.equal(partsById.get('controller-razor-mx650-36').specs.maxCurrent, null);
+  const result = checkBuild(mx650, catalog, rules);
+  assert.equal(findings(result, 'battery-current-covers-controller', 'incompatible').length, 0);
+  assert.notEqual(result.verdict, 'incompatible');
+});
+
+test('every base bike and starter kit is not incompatible with its listed base bike', () => {
+  const bikeFiles = [
+    'data/builder/bikes/zuzu-bike.json',
+    'data/builder/bikes/mid-drive-48.json',
+    'data/builder/bikes/hub-motor-48.json',
+    'data/builder/bikes/e-dirt-light-bee.json',
+    'data/builder/bikes/dirt-ktm-sx-125.json',
+    'data/builder/bikes/razor-mx650.json',
+  ];
+  const bikes = bikeFiles.map((rel) => readJson(rel));
+  const bikesById = new Map(bikes.map((bike) => [bike.id, bike]));
+
+  for (const bike of bikes) {
+    const result = checkBuild(bike, catalog, rules);
+    assert.notEqual(result.verdict, 'incompatible', `${bike.id} is incompatible with itself`);
+  }
+
+  for (const kit of kitsFile.kits) {
+    assert.ok(Array.isArray(kit.baseBikeIds) && kit.baseBikeIds.length > 0, kit.id);
+    for (const bikeId of kit.baseBikeIds) {
+      const bike = bikesById.get(bikeId);
+      assert.ok(bike, `${kit.id} lists unknown base bike ${bikeId}`);
+      const result = validateUpgradeKit(kit, bike, partsById, rules);
+      assert.notEqual(result.status, 'incompatible', `${kit.id} is incompatible with ${bikeId}: ${(result.blockers || []).join('; ')}`);
+    }
+  }
+});
+
 test('starter kits cover all five tiers and seed prices stay estimates', () => {
   assert.ok(kitsFile.kits.length >= 6);
   const ids = kitsFile.kits.map((kit) => kit.id);

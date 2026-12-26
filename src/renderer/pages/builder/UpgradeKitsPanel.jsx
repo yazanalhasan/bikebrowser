@@ -130,7 +130,7 @@ export default function UpgradeKitsPanel({
           {validation.reasons.length > 0 && (
             <div className="mt-3">
               <h4 className="font-bold">Needs verification</h4>
-              <ul className="mt-1 max-h-48 list-disc overflow-y-auto pl-5" data-testid="kit-reasons">
+              <ul className="mt-1 list-disc space-y-1 pb-2 pl-5" data-testid="kit-reasons">
                 {validation.reasons.slice(0, 12).map((item) => (
                   <li key={item}>{item}</li>
                 ))}

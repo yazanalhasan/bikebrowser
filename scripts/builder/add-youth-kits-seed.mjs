@@ -138,7 +138,7 @@ const youthParts = [
     model: 'MX650 36 V teaching pack',
     estimatedPriceUsd: 110,
     seedBuckets: ['cheapest', 'most_available'],
-    specs: { voltage: 36, maxCurrent: 30, connector: 'razor-36' },
+    specs: { voltage: 36, maxCurrent: null, connector: 'razor-36' },
     sourceUrl: RAZOR,
     sourceRef: '36 V is the teaching pack voltage for MX650. Current and plug stay draft.',
   }),
@@ -162,7 +162,7 @@ const youthParts = [
     seedBuckets: ['most_available'],
     specs: {
       acceptedVoltages: [36],
-      maxCurrent: 35,
+      maxCurrent: null,
       powerW: 650,
       batteryConnector: 'razor-36',
       protocol: 'brushed',
