@@ -96,7 +96,7 @@ export default class ThermalRigScene extends LabRigBase {
   // ── Identity ──────────────────────────────────────────────────────
   getSceneKey() { return SCENE_KEY; }
   getRigTitle() { return 'THERMAL EXPANSION LAB'; }
-  getUprightSubtitleY() { return loadLayout(this, LAYOUT_KEY).subtitle_upright.y; }
+  getUprightSubtitleSpot() { return loadLayout(this, LAYOUT_KEY).subtitle_upright; }
   getRigSubtitle() { return 'how much does each metal stretch when heated?'; }
   getQuestId() { return 'heat_failure'; }
   getExitSpawnName() { return 'fromThermalRig'; }

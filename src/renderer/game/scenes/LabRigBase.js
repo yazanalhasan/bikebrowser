@@ -156,8 +156,9 @@ export default class LabRigBase extends LocalSceneBase {
   /** Optional one-line subtitle under the title. */
   getRigSubtitle() { return null; }
 
-  /** Where the subtitle sits on an upright phone, under the zone badge. */
-  getUprightSubtitleY() { return 42; }
+  /** `{x, y, width}` for the subtitle on an upright phone, or null to
+   *  leave it in the title bar. */
+  getUprightSubtitleSpot() { return null; }
 
   /**
    * Sample set the player tests. (Required.)
@@ -651,9 +652,19 @@ export default class LabRigBase extends LocalSceneBase {
 
     const subtitle = this.getRigSubtitle();
     if (subtitle) {
-      this.add.text(headX, upright ? this.getUprightSubtitleY() : 42, subtitle, {
-        fontSize: '10px', fontFamily: 'sans-serif', color: COL_TEXT_DIM,
-      }).setOrigin(0.5).setDepth(upright ? PANEL_TEXT_DEPTH : 3);
+      // The title bar's ends are under Home and Back on a small phone, so
+      // an upright rig may give the subtitle a row of its own (card #538).
+      const spot = upright ? this.getUprightSubtitleSpot() : null;
+      // Off the title bar it is over the painted wall, so it brings the
+      // bar's colour with it.
+      this.add.text(spot?.x ?? headX, spot?.y ?? 42, subtitle, {
+        fontSize: '10px', fontFamily: 'sans-serif',
+        color: spot ? COL_TEXT : COL_TEXT_DIM, align: 'center',
+        ...(spot && {
+          wordWrap: { width: spot.width },
+          backgroundColor: '#14151a', padding: { x: 6, y: 2 },
+        }),
+      }).setOrigin(0.5).setDepth(spot ? PANEL_TEXT_DEPTH : 3);
     }
   }
 

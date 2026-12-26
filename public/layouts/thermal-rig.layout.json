@@ -4,6 +4,6 @@
   "designHeight": 600,
   "objects": {
     "start_button": { "x": 140, "y": 440 },
-    "subtitle_upright": { "y": 48 }
+    "subtitle_upright": { "x": 200, "y": 245, "width": 372 }
   }
 }
