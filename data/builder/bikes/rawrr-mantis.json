@@ -1,0 +1,24 @@
+{
+  "id": "rawrr-mantis",
+  "name": "Rawrr Mantis",
+  "bikeType": "e-dirt",
+  "wheelSize": null,
+  "yearNotes": "Rawrr 72V Mantis product page checked 2026-12-26. Peak wattage on that page is inconsistent and stays blank.",
+  "note": "Rawrr Mantis 72V. Official page: 5000 W rated PMSM motor, 72 V 35 Ah pack, 6061 aluminum frame, 19 in wheels, 4-piston hydraulic brakes, 200 mm fork travel. Peak power is listed as both 7500 W and 9500 W, so peak stays blank.",
+  "estimatedPriceUsd": 4089,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "most_popular"
+  ],
+  "slots": {
+    "frame": "frame-rawrr-mantis-72",
+    "motor": "motor-rawrr-mantis-72",
+    "battery": "battery-rawrr-mantis-72",
+    "controller": "controller-rawrr-mantis-72",
+    "throttle": "throttle-rawrr-mantis",
+    "chain": "chain-rawrr-mantis"
+  },
+  "sourceRef": "https://rawrrmantis.com/products/rawrr-mantis-72v",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

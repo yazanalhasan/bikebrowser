@@ -1,0 +1,24 @@
+{
+  "id": "ozark-trail-ridge-pro",
+  "name": "Ozark Trail Ridge Pro",
+  "bikeType": "mountain",
+  "wheelSize": "29",
+  "yearNotes": "Walmart Ridge Pro listing and 99 Spokes 2026 sheet checked 2026-12-26. Rear axle is 12x148 Boost.",
+  "note": "Ozark Trail Ridge Pro donor. Aluminum hardtail, Boost 12x148 rear and 15x110 front, SRAM UDH, hydraulic brakes, dropper post. A conventional 135 mm QR hub-drive kit does not drop into these Boost dropouts. Teaching HG 9-speed parts stand in for the OEM CUES drivetrain.",
+  "estimatedPriceUsd": 598,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "most_popular"
+  ],
+  "slots": {
+    "frame": "frame-ozark-ridge-pro-29",
+    "cassette": "cassette-shimano-hg400-9-11-36",
+    "chain": "chain-shimano-hg-9",
+    "rear_derailleur": "shimano-rd-m3100-sgs",
+    "shifter": "shifter-shimano-alivio-m3100-9",
+    "front_hub": "front-hub-15x110"
+  },
+  "sourceRef": "https://www.walmart.com/ip/17359864965",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

@@ -175,6 +175,14 @@ test('every base bike and starter kit is not incompatible with its listed base b
     'data/builder/bikes/e-dirt-light-bee.json',
     'data/builder/bikes/dirt-ktm-sx-125.json',
     'data/builder/bikes/razor-mx650.json',
+    'data/builder/bikes/eskute-mini-nova.json',
+    'data/builder/bikes/rawrr-mantis.json',
+    'data/builder/bikes/ozark-trail-ridge-29.json',
+    'data/builder/bikes/specialized-rockhopper-sport-29.json',
+    'data/builder/bikes/twitter-mt390.json',
+    'data/builder/bikes/gravity-zilla-29.json',
+    'data/builder/bikes/gravity-fsx-29.json',
+    'data/builder/bikes/ozark-trail-ridge-pro.json',
   ];
   const bikes = bikeFiles.map((rel) => readJson(rel));
   const bikesById = new Map(bikes.map((bike) => [bike.id, bike]));
@@ -272,6 +280,9 @@ test('starter kits cover all five tiers and seed prices stay estimates', () => {
   assert.ok(ids.includes('kit-ebike-48-mid-drive'));
   assert.ok(ids.includes('kit-surron-power-brake'));
   assert.ok(ids.includes('kit-ktm-sx-125'));
+  assert.ok(ids.includes('kit-mx650-electro-motor-brakes'));
+  assert.ok(ids.includes('kit-29er-mid-drive-bbs02'));
+  assert.ok(ids.includes('kit-29er-hub-135-qr'));
   for (const kit of kitsFile.kits) {
     assert.equal(kit.priceStatus, 'seed_estimate');
     assert.ok(Array.isArray(kit.seedBuckets));
