@@ -3,7 +3,7 @@
   "name": "48 V hub-motor kit",
   "bikeType": "conversion-hub",
   "wheelSize": "26",
-  "note": "Teaching kit. Geared rear hub motor is the rear hub. QR 135, HG cassette, torque arm included. Draft parts.",
+  "note": "Teaching kit. Bafang H400B RM G020.500 48 V 500 W geared rear hub, official OLD 138 mm, on a teaching QR 135 frame. Torque arm included.",
   "slots": {
     "frame": "frame-mtb-standard-post-180",
     "cassette": "cassette-shimano-hg400-9-11-36",
@@ -33,5 +33,8 @@
   "priceStatus": "seed_estimate",
   "seedBuckets": [
     "most_available"
-  ]
+  ],
+  "sourceRef": "https://www.bafang-e.com/en/oem-area/components/component/motor/rm-g020250350500ddc",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "parametric_match"
 }

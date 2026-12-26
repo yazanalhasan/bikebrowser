@@ -352,6 +352,8 @@ test('kid view of a finding has no URL', () => {
 test('source links allow manufacturer pages and reject shops', () => {
   assert.equal(isAllowedSourceUrl('https://productinfo.shimano.com/en/compatibility/C-731'), true);
   assert.equal(isAllowedSourceUrl('https://www.sram.com/en/learn/understanding-udh-and-full-mount'), true);
+  assert.equal(isAllowedSourceUrl('https://www.surron.com/lightbee/x'), true);
+  assert.equal(isAllowedSourceUrl('https://www.bafang-e.com/en/oem-area/components/component/motor/rm-g020250350500ddc'), true);
   assert.equal(isAllowedSourceUrl('https://www.amazon.com/dp/B09VBNTGCD'), false);
   assert.equal(isAllowedSourceUrl('https://www.ebay.com/itm/1'), false);
   assert.equal(isAllowedSourceUrl('http://productinfo.shimano.com/en/compatibility/C-731'), false);

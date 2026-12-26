@@ -366,6 +366,12 @@ export default function BuilderPage() {
                           {state.kind === 'empty' ? `Choose a ${slot.label.toLowerCase()}` : state.label}
                         </span>
                         <span className="block text-sm text-slate-700">{slot.kid}</span>
+                        {grownup && state.kind === 'part' && (
+                          <span className="mt-1 block text-sm text-slate-700" data-testid={`part-provenance-${slot.id}`}>
+                            {state.part.sourceRef || 'No source recorded.'}
+                            {state.part.checkedAt ? ` Checked ${state.part.checkedAt}.` : ''}
+                          </span>
+                        )}
                       </button>
                       {state.kind !== 'empty' && (
                         <button type="button" onClick={() => clearSlot(slot.id)} className="min-h-11 rounded-lg px-3 text-sm font-semibold text-slate-800 underline">

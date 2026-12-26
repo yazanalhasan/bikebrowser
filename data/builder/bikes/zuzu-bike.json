@@ -6,7 +6,7 @@
   "wheelSize": null,
   "kitName": "VG Sports 9-speed MTB kit",
   "asin": "B09VBNTGCD",
-  "note": "The rear derailleur model was not recorded. A grown-up needs to read the number stamped on it. The kit name and ASIN identify the cassette, chain, and hanger extender. There is no shop link and no price.",
+  "note": "The rear derailleur model was not recorded. A grown-up needs to read the number stamped on it. The kit name and ASIN identify the cassette, chain, and hanger extender. Shimano 9-speed HG spline M notes are cited. There is no shop link and no price.",
   "slots": {
     "hub": "hub-hg-m-6bolt",
     "cassette": "cassette-vg-sports-9-11-42",
@@ -28,5 +28,8 @@
   "seedBuckets": [
     "cheapest",
     "most_popular"
-  ]
+  ],
+  "sourceRef": "https://productinfo.shimano.com/en/compatibility/C-731",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "draft"
 }

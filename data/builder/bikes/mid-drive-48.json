@@ -3,7 +3,7 @@
   "name": "48 V mid-drive kit",
   "bikeType": "conversion-mid",
   "wheelSize": "26",
-  "note": "Teaching kit. BBS02-style 48 V mid-drive on a BSA 73 mm frame. The motor replaces the crank. Draft parts.",
+  "note": "Teaching kit. Bafang BBS02B 48 V 750 W mid-drive, BSA 68/73 mm, 25 A controller maximum. The motor replaces the crank. Unpublished teaching-kit plugs stay draft.",
   "slots": {
     "frame": "frame-mtb-standard-post-180",
     "hub": "hub-hg-m-6bolt",
@@ -31,5 +31,8 @@
   "priceStatus": "seed_estimate",
   "seedBuckets": [
     "most_available"
-  ]
+  ],
+  "sourceRef": "https://www.bafang-e.com/",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "parametric_match"
 }

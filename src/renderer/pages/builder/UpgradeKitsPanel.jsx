@@ -93,6 +93,13 @@ export default function UpgradeKitsPanel({
           <p className="mt-2 text-lg font-semibold" data-testid="kit-status">{validation.label}</p>
           <p className="mt-2 text-sm">{selectedKit.yearNotes}</p>
           <p className="mt-2 text-sm font-semibold">{money(selectedKit)}. Price status: seed estimate.</p>
+          <p className="mt-2 text-sm" data-testid="kit-provenance">
+            Confidence: {selectedKit.confidenceTier || 'draft'}.
+            {selectedKit.checkedAt ? ` Checked ${selectedKit.checkedAt}.` : ''}
+            {Array.isArray(selectedKit.sources) && selectedKit.sources.length > 0
+              ? ` Sources: ${selectedKit.sources.join(' · ')}`
+              : ''}
+          </p>
 
           {selectedKit.requiredAdapters?.length > 0 && (
             <div className="mt-3">

@@ -56,6 +56,12 @@ function PartButton({ part, badge, reason, grownup, onChoose }) {
       {grownup && (source.sourceRef || source.sourceUrl) && (
         <span className="mt-2 block text-sm text-slate-700">
           {source.sourceRef}
+          {part.checkedAt && (
+            <>
+              {' '}
+              Checked {part.checkedAt}.
+            </>
+          )}
           {source.sourceUrl && (
             <>
               {' '}

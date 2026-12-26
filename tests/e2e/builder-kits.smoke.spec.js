@@ -54,7 +54,7 @@ for (const size of SIZES) {
 
     await page.getByTestId('load-kit-into-builder').click();
     await expect(page.getByTestId('tab-builder')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByText('KR5V brushless teaching motor')).toBeVisible();
+    await expect(page.getByText('KR5V brushless motor, updated 15 mm shaft')).toBeVisible();
 
     expect(problems, 'console/page/HTTP errors').toEqual([]);
   });

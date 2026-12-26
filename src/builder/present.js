@@ -49,8 +49,23 @@ const ALLOWED_SOURCE_HOSTS = new Set([
   'creativecommons.org',
   'www.razor.com',
   'razor.com',
+  'assets.razor.com',
   'www.electroandcompany.com',
   'electroandcompany.com',
+  'www.surron.com',
+  'surron.com',
+  'us.surron.com',
+  'shop.sur-ron.com',
+  'www.ktmshop.se',
+  'ktmshop.se',
+  'www.ngk-sparkplugs.jp',
+  'ngk-sparkplugs.jp',
+  'www.electricvelocitypnw.com',
+  'electricvelocitypnw.com',
+  'www.detfab.com',
+  'detfab.com',
+  'www.monsterscooterparts.com',
+  'monsterscooterparts.com',
 ]);
 
 export function isAllowedSourceUrl(url) {

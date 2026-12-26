@@ -195,6 +195,63 @@ test('every base bike and starter kit is not incompatible with its listed base b
   }
 });
 
+test('every approved or verified_oem record has a sourceRef and checkedAt', () => {
+  for (const part of catalog.parts) {
+    if (part.reviewStatus === 'approved' || part.confidenceTier === 'verified_oem') {
+      assert.equal(typeof part.sourceRef, 'string', part.id);
+      assert.match(part.sourceRef, /\S/, part.id);
+      assert.match(String(part.checkedAt || ''), /\S/, part.id);
+    }
+  }
+  for (const kit of kitsFile.kits) {
+    if (kit.confidenceTier === 'verified_oem' || kit.confidenceTier === 'parametric_match') {
+      assert.ok(Array.isArray(kit.sources) && kit.sources.length > 0, kit.id);
+      assert.equal(kit.checkedAt, '2026-12-26', kit.id);
+    }
+  }
+});
+
+test('known incompatible swaps still fail closed', () => {
+  const voltage = checkBuild(
+    { ...mx650, slots: { ...mx650.slots, controller: 'controller-fardriver-48-6pin' } },
+    catalog,
+    rules,
+  );
+  assert.ok(findings(voltage, 'youth-voltage-battery-controller', 'incompatible').length >= 1
+    || findings(voltage, 'battery-controller-voltage', 'incompatible').length >= 1);
+
+  const freehub = checkBuild({
+    bikeType: 'mountain',
+    wheelSize: '26',
+    slots: {
+      hub: 'hub-hg-m-6bolt',
+      cassette: 'cassette-shimano-m6100-10-51',
+      chain: 'chain-shimano-hg-12',
+      rear_derailleur: 'shimano-rd-m6100-sgs',
+      shifter: 'shifter-shimano-slx-m7100-12',
+      crankset: 'crank-1x-32',
+      hanger_extender: 'extender-vg-sports',
+      frame: 'frame-mtb-standard-post-180',
+    },
+  }, catalog, rules);
+  assert.equal(findings(freehub, 'cassette-freehub-driver', 'incompatible').length, 1);
+
+  const pull = checkBuild({
+    bikeType: 'mountain',
+    wheelSize: '26',
+    slots: {
+      hub: 'hub-xd-6bolt',
+      cassette: 'cassette-sram-gx-10-52',
+      chain: 'chain-sram-eagle-12',
+      rear_derailleur: 'sram-rd-gx-eagle',
+      shifter: 'shifter-shimano-slx-m7100-12',
+      crankset: 'crank-sram-gx-32',
+      frame: 'frame-mtb-standard-post-180',
+    },
+  }, catalog, rules);
+  assert.equal(findings(pull, 'actuation-family', 'incompatible').length, 1);
+});
+
 test('starter kits cover all five tiers and seed prices stay estimates', () => {
   assert.ok(kitsFile.kits.length >= 6);
   const ids = kitsFile.kits.map((kit) => kit.id);
