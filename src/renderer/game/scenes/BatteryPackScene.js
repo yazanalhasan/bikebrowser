@@ -246,8 +246,20 @@ export default class BatteryPackScene extends Phaser.Scene {
 
   _add(obj) { this._layer.add(obj); return obj; }
 
+  /** Design-pixel floor that lands at 12 CSS px after the phone camera zoom. */
+  _phoneTextFloor() {
+    if (!this._smallScreen) return 0;
+    const zoom = this.cameras.main.zoom || 1;
+    return Math.ceil(12 / zoom);
+  }
+
   _text(x, y, str, style = {}) {
     const t = this.add.text(x, y, str, { fontFamily: FONT, fontSize: '13px', color: C.cream, ...style });
+    const floor = this._phoneTextFloor();
+    if (floor) {
+      const cur = parseFloat(t.style.fontSize);
+      if (Number.isFinite(cur) && cur < floor) t.setFontSize(floor);
+    }
     // Below 1x zoom (phones) nearest sampling drops whole pixel rows: a 7 lost its top bar.
     if (this.cameras.main.zoom < 1) t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
     return this._add(t);
@@ -370,11 +382,12 @@ export default class BatteryPackScene extends Phaser.Scene {
     this._add(g);
   }
 
-  /** Shrink text until it fits a box (never below 10px), so a long line can never spill out of its card. */
+  /** Shrink text until it fits a box, never below the phone readable floor. */
   _fit(x, y, w, h, str, style = {}) {
     const t = this._text(x, y, str, { ...style, wordWrap: { width: w } });
-    let size = parseInt(style.fontSize || '13', 10);
-    while (t.height > h && size > 10) { size -= 1; t.setFontSize(size); }
+    const floor = this._phoneTextFloor() || 10;
+    let size = parseInt(t.style.fontSize || style.fontSize || '13', 10);
+    while (t.height > h && size > floor) { size -= 1; t.setFontSize(size); }
     return t;
   }
 
@@ -387,13 +400,13 @@ export default class BatteryPackScene extends Phaser.Scene {
       const done = bs.done.includes(s.id);
       const locked = i >= open;
       this._button(`tab_${s.id}`, t.x + i * w + t.gap, t.y, w - 2 * t.gap, t.h, `${i + 1}  ${this._portrait ? (s.tabShort || s.tab) : s.tab}`, () => this._setStage(i), {
-        selected: this._view === 'stage' && this._stageIdx === i, locked, fontSize: this._portrait ? 12 : 14,
-        sub: locked ? 'next lesson' : done ? 'done' : '', subSize: this._portrait ? 11 : 10,
+        selected: this._view === 'stage' && this._stageIdx === i, locked, fontSize: this._portrait ? 13 : 14,
+        sub: locked ? 'next lesson' : done ? 'done' : '', subSize: this._portrait ? 13 : 10,
       });
     });
     const cmpOpen = this._compareOpen(bs);
     this._button('tab_compare', t.x + STAGES.length * w + t.gap, t.y, w - 2 * t.gap, t.h, this._portrait ? 'Compare' : `${count}  Compare`, () => this._openCompare(), {
-      selected: this._view === 'compare', locked: !cmpOpen, fontSize: this._portrait ? 12 : 14, sub: cmpOpen ? '' : 'next lesson', subSize: this._portrait ? 11 : 10,
+      selected: this._view === 'compare', locked: !cmpOpen, fontSize: this._portrait ? 13 : 14, sub: cmpOpen ? '' : 'next lesson', subSize: this._portrait ? 13 : 10,
     });
   }
 
@@ -975,7 +988,8 @@ export default class BatteryPackScene extends Phaser.Scene {
     const shown = this._text(x + w - L.valueRight, vy, value, { fontSize: `${size}px`, fontStyle: 'bold', color, fontFamily: 'monospace', wordWrap: { width: w - L.valuePad }, align: 'right' }).setOrigin(1, 1);
     // Fonts differ by device, and the value is anchored at the bottom: shrink it so it never climbs into the heading.
     const room = shown.getBounds().bottom - (y + L.labelY + head.height);
-    for (let px = size - 1; shown.height > room && px >= 8; px -= 1) shown.setFontSize(px);
+    const minPx = this._phoneTextFloor() || 8;
+    for (let px = size - 1; shown.height > room && px >= minPx; px -= 1) shown.setFontSize(px);
     if (sub) this._fit(x + L.subX, y + h - L.subBottom, w - L.subPad, L.subH, sub, { fontSize: this._portrait ? '12px' : '10px', color: tone === 'off' ? C.lcdOff : '#a9c993' });
   }
 

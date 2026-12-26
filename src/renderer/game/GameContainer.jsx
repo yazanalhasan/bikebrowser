@@ -88,7 +88,7 @@ const PHYSICS_HUD_ENABLED =
 const E2E_HANDLE_ENABLED =
   import.meta.env.DEV || import.meta.env.VITE_E2E_HANDLE === 'true';
 const HUD_BUTTON_CLASS =
-  'bg-white/90 rounded-lg w-10 h-10 sm:w-11 sm:h-11 shadow text-lg flex items-center justify-center transition-all duration-75 active:scale-90 hover:bg-white cursor-pointer';
+  'bg-white/90 rounded-lg w-11 h-11 shadow text-lg flex items-center justify-center transition-all duration-75 active:scale-90 hover:bg-white cursor-pointer';
 const HUD_PANEL_STYLE = { right: 'calc(max(0.5rem, env(safe-area-inset-right)) + 3rem)' };
 
 function readGameplayReports() {

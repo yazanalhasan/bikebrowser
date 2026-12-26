@@ -6,7 +6,7 @@
 import Phaser from 'phaser';
 import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, overlayCameraFit } from '../utils/overlayCameraFit.js';
-import { enforceReadableText } from '../systems/phoneReadable.js';
+import { enforceReadableText, expandSmallTapTargets } from '../systems/phoneReadable.js';
 import { getBoatQuest, SETTING_MIN, SETTING_MAX } from '../systems/boatModel.js';
 import {
   questProgress, recordPrediction, recordTest, recordName, nextBoatQuest,
@@ -54,13 +54,26 @@ export default class BoatQuestScene extends Phaser.Scene {
     applyOverlayCameraFit(this, this._design);
     this._draw();
     this.input.keyboard?.on('keydown', this._onKey, this);
+    this.scale.on('resize', this._refit, this);
     this.events.once('shutdown', () => {
       this.input.keyboard?.off('keydown', this._onKey, this);
+      this.scale.off('resize', this._refit, this);
       const lab = this.scene.get('VehicleLabScene');
       if (!lab?.scene?.isPaused() && !lab?.scene?.isActive()) {
         this.registry.set('sceneOwnsHud', false);
       }
     });
+  }
+
+  _refit() {
+    const cam = this.cameras?.main;
+    if (!cam || !this._design) return;
+    const now = loadResponsiveLayout(this, LAYOUT_KEY);
+    if (now.portrait !== this._design.portrait) {
+      this.scene.restart({ questId: this._questId, returnSceneKey: this._returnSceneKey });
+      return;
+    }
+    applyOverlayCameraFit(this, this._design);
   }
 
   leaveScene() {
@@ -106,11 +119,12 @@ export default class BoatQuestScene extends Phaser.Scene {
     this.add.text(L.slider_label.x, L.slider_label.y, `${words.slider}: ${this._setting}`, {
       fontFamily: 'sans-serif', fontSize: '14px', color: C.cream,
     }).setOrigin(0.5);
-    const track = this.add.rectangle(L.slider.x + L.slider.w / 2, L.slider.y + L.slider.h / 2, L.slider.w, 10, 0x241811)
-      .setInteractive({ useHandCursor: true });
+    const track = this.add.rectangle(
+      L.slider.x + L.slider.w / 2, L.slider.y + L.slider.h / 2, L.slider.w, L.slider.h, 0x241811,
+    ).setInteractive({ useHandCursor: true });
     track.on('pointerdown', (p) => this._slide(p));
     const knobX = L.slider.x + ((this._setting - SETTING_MIN) / (SETTING_MAX - SETTING_MIN)) * L.slider.w;
-    this.add.circle(knobX, L.slider.y + L.slider.h / 2, 12, 0xf2a93b);
+    this.add.circle(knobX, L.slider.y + L.slider.h / 2, L.slider.knobR, 0xf2a93b);
 
     if (progress.step === 'predict' || progress.step === 'name') {
       const map = progress.step === 'predict' ? words.predictions : words.names;
@@ -151,6 +165,9 @@ export default class BoatQuestScene extends Phaser.Scene {
           fontFamily: 'sans-serif', fontSize: '16px', color: C.good, fontStyle: 'bold',
         }).setOrigin(0.5);
       }
+    }
+    if (Math.min(this.cameras.main.width, this.cameras.main.height) < 500) {
+      expandSmallTapTargets(this, this.cameras.main.zoom || 1);
     }
   }
 
