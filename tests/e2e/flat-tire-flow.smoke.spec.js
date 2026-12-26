@@ -366,4 +366,5 @@ test.describe('flat tire repair flow', () => {
     }
     await page.screenshot({ path: 'test-results/card277-phone-hint.png' });
   });
+
 });

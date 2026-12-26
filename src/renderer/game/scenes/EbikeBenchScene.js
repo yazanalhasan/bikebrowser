@@ -35,6 +35,9 @@ import {
   completeProvingRun, savedTrialMatches, capacityLabel, provingRunShortfall, showsProvenBuild,
 } from '../systems/ebikeBench.js';
 import { getBatteryState, unlockedStageCount } from '../systems/batteryPack.js';
+import { installUpgrade, installedUpgrades, upgradeLock } from '../systems/vehicleSystem.js';
+import { getRegion } from '../data/regions.js';
+import { VEHICLE_UPGRADES } from '../data/andes.js';
 
 export const EBIKE_BENCH_SCENE_KEY = 'EbikeBenchScene';
 export const EBIKE_BENCH_LAYOUT_KEY = 'ebikeBenchLayout';
@@ -68,6 +71,7 @@ const STAGES = Object.freeze([
   { id: 'assemble', label: 'Assemble', key: '1' },
   { id: 'bench', label: 'Bench test', key: '2' },
   { id: 'ride', label: 'Proving run', key: '3' },
+  { id: 'upgrades', label: 'Upgrades', key: '4' },
 ]);
 
 // The controller-temperature axis of the telemetry chart, °C.
@@ -309,6 +313,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
     this._drawTabs();
     if (this._stage === 'assemble') this._drawAssemble();
     else if (this._stage === 'bench') this._drawBench();
+    else if (this._stage === 'upgrades') this._drawUpgrades();
     else this._drawRide();
     this._drawFooter();
 
@@ -442,6 +447,8 @@ export default class EbikeBenchScene extends Phaser.Scene {
     const bx = f.stacked ? f.x : f.x + f.w - f.buttonW;
     if (this._stage === 'assemble') {
       this._button('primary', bx, by, f.buttonW, f.buttonH, 'Bench test  ▸', () => this._setStage('bench'), { primary: true, fontSize: 14 });
+    } else if (this._stage === 'upgrades') {
+      this._button('primary', bx, by, f.buttonW, f.buttonH, 'Done', () => this._close(), { primary: true, fontSize: 14 });
     } else if (this._stage === 'bench') {
       this._button('primary', bx, by, f.buttonW, f.buttonH, this._bench ? 'Test again' : 'Run bench test', () => this._runBench(), { primary: true, fontSize: 14 });
     } else {
@@ -451,8 +458,38 @@ export default class EbikeBenchScene extends Phaser.Scene {
 
   _defaultHint() {
     if (this._stage === 'assemble') return 'Labels are ratings, not results. Test the build to find out how it behaves.';
+    if (this._stage === 'upgrades') return 'Parts for the mountain road. Each one is fitted once and stays on your bike.';
     if (this._stage === 'bench') return 'The stand cannot load the wheel or heat the garage to a summer morning.';
     return 'Pick an assist level for each segment, ride, then read the traces.';
+  }
+
+  // ── stage 4: mountain upgrades ───────────────────────────────────────
+
+  _drawUpgrades() {
+    const u = this.layout.d_upgrades;
+    const state = this._gs();
+    const locked = upgradeLock(state);
+    const fitted = installedUpgrades(state);
+    this._panelBox(u, locked ? `Mountain upgrades (locked). ${locked}` : `Mountain upgrades: ${fitted.length} of ${getRegion('andes').vehicle.upgrades.length} fitted`);
+    getRegion('andes').vehicle.upgrades.forEach((id, i) => {
+      const part = VEHICLE_UPGRADES[id];
+      const have = fitted.includes(id);
+      const x = u.x + 8 + (i % u.cols) * ((u.w - 8) / u.cols);
+      const y = u.y + 30 + Math.floor(i / u.cols) * u.rowH;
+      this._button(`up_${id}`, x, y, (u.w - 8) / u.cols - 8, u.rowH - 10, `${part.label}${have ? ' (fitted)' : ''}`, () => this._fit(id), {
+        selected: have, disabled: Boolean(locked), sub: part.effect, fontSize: 14, subSize: 11,
+      });
+    });
+  }
+
+  _fit(id) {
+    const next = installUpgrade(this._gs(), id);
+    if (next === this._gs()) {
+      this._say(`${VEHICLE_UPGRADES[id].label} is already on your bike.`, 'info');
+      return;
+    }
+    this._commit(next);
+    this._say(`Fitted: ${VEHICLE_UPGRADES[id].label}. ${VEHICLE_UPGRADES[id].effect}.`, 'good');
   }
 
   // ── stage 1: assemble ──────────────────────────────────────────────────────
@@ -865,7 +902,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
   _onKey(ev) {
     const k = ev.key;
     if (k === 'Escape') { this._close(); return; }
-    if (k === '1' || k === '2' || k === '3') { this._setStage(STAGES[Number(k) - 1].id); return; }
+    if (STAGES.some((s) => s.key === k)) { this._setStage(STAGES[Number(k) - 1].id); return; }
     if (k === 'Enter' || k === ' ') {
       const c = this._controls[this._focusIndex];
       if (c && !c.disabled) c.onClick();

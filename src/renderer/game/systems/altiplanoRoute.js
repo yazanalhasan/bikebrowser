@@ -28,6 +28,7 @@ import { specSheet, resolveDesign, normalizeDesign, DEFAULT_DESIGN } from './ebi
 import {
   ROUTE, ASSISTS, DEFAULT_PLAN, ROUTE_LIMITS, SLEEVE, RECORDS, PREDICTION_BANDS,
 } from '../data/altiplano.js';
+import { curveFraction } from '../data/husbandryProgress.js';
 
 const G = 9.81;
 const CRR = 0.012;
@@ -35,7 +36,6 @@ const CDA = 0.55;
 const DRIVE_EFF = 0.95;
 const RIDER_KG = 70;
 const RIDER_W_SEA = 90;          // sustained pedalling power of a kid at sea level
-const RIDER_LOSS_PER_KM = 0.07;  // fraction lost per 1000 m above 1500 m
 const SPEED_CAP = 25 / 3.6;      // assist cut-off, m/s
 const IDLE_W = 8;                // controller and display
 
@@ -47,8 +47,8 @@ export function airDensity(altitudeM) {
 
 /** Sustained rider output (W) at an altitude. */
 export function riderPower(altitudeM) {
-  const above = Math.max(0, altitudeM - 1500) / 1000;
-  return RIDER_W_SEA * Math.max(0.4, 1 - RIDER_LOSS_PER_KM * above);
+  // The same curve the llama bench reads (data/husbandryProgress.js, #303).
+  return RIDER_W_SEA * curveFraction('andes_altitude_load', altitudeM);
 }
 
 /** Linear interpolation on a sorted [x, y] list, clamped at both ends. */
@@ -125,13 +125,14 @@ export function legSpeedKmh(design, legIndex, assistId) {
  * @param {object} design  e-bike design ids (state.ebike.design)
  * @param {string[]} plan  assist id per leg
  * @param {boolean} hasSleeve  the pack is wearing the felted sleeve
+ * @param {number} [extraKg]  load on the rack (the Andes repair replays the route with it)
  */
-export function rideAltiplano(design, plan, hasSleeve = false) {
+export function rideAltiplano(design, plan, hasSleeve = false, extraKg = 0) {
   const normalized = normalizeDesign(design || DEFAULT_DESIGN);
   const r = resolveDesign(normalized);
   const spec = specSheet(normalized);
   const assistPlan = normalizeAltiplanoPlan(plan);
-  const massKg = RIDER_KG + spec.bikeKg;
+  const massKg = RIDER_KG + spec.bikeKg + extraKg;
   const usableNominalWh = spec.wh * ROUTE_LIMITS.usableFraction;
 
   const legs = [];

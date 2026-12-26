@@ -55,11 +55,14 @@ test('three andes quests expose turkish, locked until the motorcycle milestone',
   assert.equal(isRegionExposed(two, 'turkish'), false);
   const done = quest(two, 'andes', 'q3');
   assert.deepEqual(getRegionStatus(done, 'anatolia'), {
-    id: 'turkish', status: 'locked_visible', hint: 'Build your motorcycle to travel there.',
+    id: 'turkish', status: 'locked_visible', hint: 'Finish a job for Zuzu and one for Jamilla, then build your motorcycle.',
   });
   assert.equal(isRegionExposed(done, 'persian'), false);
+  // Engineering alone shows Anatolia but never opens it (#390, #304).
   const riding = freeze({ ...done, milestones: { completed: ['ms_motorcycle_complete'] } });
-  assert.equal(isRegionUnlocked(riding, 'turkish'), true);
+  assert.equal(isRegionUnlocked(riding, 'turkish'), false);
+  const both = quest(two, 'andes', 'llama', 'husbandry');
+  assert.equal(isRegionUnlocked({ ...both, milestones: riding.milestones }, 'turkish'), true);
 });
 
 test('a milestone alone opens nothing', () => {

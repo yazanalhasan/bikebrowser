@@ -27,6 +27,8 @@ import {
 } from './altiplanoQuest.js';
 import { legSpeedKmh, failureText, bandForReserve } from './altiplanoRoute.js';
 import { specSheet, resolveDesign } from './ebikeBench.js';
+import { openAndesStation, applyAndesAction } from './andesFlow.js';
+import { syncAndesQuests } from './andesQuests.js';
 
 const STEP = (next = null) => ({ type: 'altiplano', next });
 
@@ -55,7 +57,7 @@ export function openStation(state, id) {
     case 'brine': return brineDialog(state);
     case 'silver': return resourceDialog(state, ITEM_IDS.silver, 'Silver Ore', 'Grey rock threaded with bright metal: silver ore, from the hills above the plain. Silver carries electricity better than copper does, but it costs far more, so wires are copper.');
     case 'quinoa': return resourceDialog(state, ITEM_IDS.quinoa, 'Quinoa', 'Quinoa heads are heavy with seed in red, gold and cream. Quinoa is a relative of beets and spinach, not a true grain. It grows here because terraces hold soil and warmth on the slope.');
-    default: return dlg('Zuzu', 'Nothing to do here yet.', null, CLOSE);
+    default: return openAndesStation(state, id) || dlg('Zuzu', 'Nothing to do here yet.', null, CLOSE);
   }
 }
 
@@ -246,7 +248,7 @@ function routeIntro(state) {
   const legs = ROUTE.map((l, i) => `${i + 1}. ${l.name}: ${l.km} km, ${Math.round(l.grade * 100)}% grade, ${l.ambientC} °C, ${l.altitudeM.toLocaleString('en-US')} m`).join('\n');
   const total = ROUTE.reduce((s, l) => s + l.km, 0);
   const text = `Route board. Ride out to the brine ponds and back, ${total} km.\n${legs}\n\n${line}\nThe ponds close at dusk: ${ROUTE_LIMITS.daylightHours} hours of riding. Keep ${Math.round(ROUTE_LIMITS.reserveFraction * 100)}% of the pack in hand.`;
-  const choices = [{ label: 'Plan the ride', action: { t: 'plan_predict' } }];
+  const choices = [{ label: 'Plan the ride', action: { t: 'plan_predict' } }, { label: 'Three questions about range', action: { t: 'andes_quiz' } }];
   const own = verifiedRoute(state);
   if (own) choices.unshift({ label: `Your recorded ride: ${pct(own.reserve)} left. Plan another?`, action: { t: 'plan_predict' } });
   if (spec.errors.length) choices.unshift({ label: 'Your e-bike has a bench fault. Fix it at the bench first.', action: CLOSE });
@@ -351,6 +353,12 @@ function resourceDialog(state, itemId, name, blurb) {
 // ── The reducer ─────────────────────────────────────────────────────────────
 
 export function applyAction(state, action, now = Date.now()) {
+  const result = reduceAction(state, action, now);
+  // Any choice can finish a region job (a ride, an answer, a knot): record it.
+  return result.state === state ? result : { ...result, state: syncAndesQuests(result.state) };
+}
+
+function reduceAction(state, action, now) {
   const a = action || CLOSE;
   switch (a.t) {
     case 'close': return { state, dialog: null, effects: [] };
@@ -426,7 +434,7 @@ export function applyAction(state, action, now = Date.now()) {
       return { state: res.state, dialog: dlg('Zuzu', 'Taken. A small handful, so there is plenty for the next person.', null, CLOSE), effects: [{ type: 'sfx', key: 'item_pickup' }] };
     }
     default:
-      return { state, dialog: null, effects: [] };
+      return applyAndesAction(state, a, now) || { state, dialog: null, effects: [] };
   }
 }
 

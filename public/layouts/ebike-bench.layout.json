@@ -62,6 +62,7 @@
       "stacked": false,
       "gap": 12
     },
+    "d_upgrades": { "x": 36, "y": 172, "w": 728, "h": 354, "cols": 2, "rowH": 120 },
     "a_choices": {
       "x": 36,
       "y": 172,
@@ -265,6 +266,7 @@
         "stacked": true,
         "gap": 12
       },
+      "d_upgrades": { "x": 14, "y": 192, "w": 372, "h": 570, "cols": 1, "rowH": 100 },
       "a_choices": {
         "x": 14,
         "y": 192,
