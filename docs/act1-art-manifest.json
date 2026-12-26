@@ -12,7 +12,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/algae_sample.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🧪 Algae Sample",
+      "replaces": "\ud83e\uddea Algae Sample",
       "scenes": "SaltRiver",
       "size": [
         48,
@@ -139,7 +139,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/animal_skull.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "💀",
+      "replaces": "\ud83d\udc80",
       "scenes": "DesertTrail",
       "size": [
         48,
@@ -161,7 +161,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
         "seed": 5103,
@@ -188,7 +188,7 @@
       "source": "gen:prop_bleachers",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_bleachers.png",
       "kind": "world_prop",
-      "replaces": "🪑x5",
+      "replaces": "\ud83e\ude91x5",
       "scenes": "SportsFields",
       "size": [
         128,
@@ -224,7 +224,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/parts_bin.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔩",
+      "replaces": "\ud83d\udd29",
       "scenes": "ZuzuGarage",
       "size": [
         48,
@@ -260,7 +260,7 @@
         "tile": "Seamless single-segment deck tile, 130x88 = one blueprint slot (beam_a..d, slotWidth 130). 10 transverse boards x 13px = 130, so the board rhythm continues across tile joins. Left edge column x=0 and right edge column x=129 continue into each other; verified by tiling 4x into a 520x88 strip.",
         "replaces": "the 160x43 side-on mesquite plank (grey underside, opaque background) that read as a strip lying along the wash",
         "supersedes_provenance": {
-          "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+          "tool": "ComfyUI 0.22.0 on the i9 \u2014 local, open weights only",
           "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
           "seed": 5101,
           "date": "2026-11-28"
@@ -324,7 +324,7 @@
       "source": "gen:prop_burner_flame",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_burner_flame.png",
       "kind": "world_prop",
-      "replaces": "🔥",
+      "replaces": "\ud83d\udd25",
       "scenes": "ThermalRig",
       "size": [
         28,
@@ -359,7 +359,7 @@
       "source": "gen:prop_filing_cabinet",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_filing_cabinet.png",
       "kind": "world_prop",
-      "replaces": "🗄️",
+      "replaces": "\ud83d\uddc4\ufe0f",
       "scenes": "ZuzuGarage",
       "size": [
         44,
@@ -394,7 +394,7 @@
       "source": "gen:prop_cave_entrance",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_cave_entrance.png",
       "kind": "world_prop",
-      "replaces": "🕳️",
+      "replaces": "\ud83d\udd73\ufe0f",
       "scenes": "LakeEdge,Mountain",
       "size": [
         128,
@@ -430,7 +430,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/conductivity_test_station.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "⚡",
+      "replaces": "\u26a1",
       "scenes": "CopperMine",
       "size": [
         96,
@@ -456,7 +456,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/mine_depth_marker.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "📏",
+      "replaces": "\ud83d\udccf",
       "scenes": "CopperMine",
       "size": [
         29,
@@ -482,7 +482,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/flow_rate_marker.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌊 Flow Rate",
+      "replaces": "\ud83c\udf0a Flow Rate",
       "scenes": "SaltRiver",
       "size": [
         45,
@@ -508,7 +508,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/macroinvertebrate_tray.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔄 Food Chain",
+      "replaces": "\ud83d\udd04 Food Chain",
       "scenes": "SaltRiver",
       "size": [
         72,
@@ -549,7 +549,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/thermometer.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌡️ Heat Math / Thermal",
+      "replaces": "\ud83c\udf21\ufe0f Heat Math / Thermal",
       "scenes": "DesertForaging,ThermalRig,ZuzuGarage",
       "size": [
         36,
@@ -575,7 +575,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/irrigation_channel_sign.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "💧 Irrigation Math",
+      "replaces": "\ud83d\udca7 Irrigation Math",
       "scenes": "SaltRiver",
       "size": [
         34,
@@ -601,7 +601,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Labs/microscope.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔬 Plant Ratio",
+      "replaces": "\ud83d\udd2c Plant Ratio",
       "scenes": "DesertForaging",
       "size": [
         37,
@@ -627,7 +627,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/sample_bucket.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🧮 Water Math",
+      "replaces": "\ud83e\uddee Water Math",
       "scenes": "DesertForaging",
       "size": [
         54,
@@ -653,7 +653,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/clipboard.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "📋 Density Slate / Pool Rules",
+      "replaces": "\ud83d\udccb Density Slate / Pool Rules",
       "scenes": "MaterialLab,CommunityPool",
       "size": [
         35,
@@ -794,7 +794,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/deep_copper_ore.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔶",
+      "replaces": "\ud83d\udd36",
       "scenes": "CopperMine",
       "size": [
         63,
@@ -820,7 +820,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Neighborhood/creosote_bush.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌿(decor)",
+      "replaces": "\ud83c\udf3f(decor)",
       "scenes": "DesertTrail,DryWash",
       "size": [
         63,
@@ -876,7 +876,7 @@
       "source": "gen:prop_diving_board",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_diving_board.png",
       "kind": "world_prop",
-      "replaces": "🤿 Diving Board",
+      "replaces": "\ud83e\udd3f Diving Board",
       "scenes": "CommunityPool",
       "size": [
         96,
@@ -911,7 +911,7 @@
       "source": "gen:animal_dog_brown",
       "source_path": "/workspace/bb-art-work/gen_selected/animal_dog_brown.png",
       "kind": "world_prop",
-      "replaces": "🐕",
+      "replaces": "\ud83d\udc15",
       "scenes": "DogPark",
       "size": [
         56,
@@ -954,7 +954,7 @@
       "source": "gen:animal_dog_poodle",
       "source_path": "/workspace/bb-art-work/gen_selected/animal_dog_poodle.png",
       "kind": "world_prop",
-      "replaces": "🐩",
+      "replaces": "\ud83d\udc29",
       "scenes": "DogPark",
       "size": [
         50,
@@ -997,7 +997,7 @@
       "source": "gen:animal_dog_vest",
       "source_path": "/workspace/bb-art-work/gen_selected/animal_dog_vest.png",
       "kind": "world_prop",
-      "replaces": "🐕‍🦺",
+      "replaces": "\ud83d\udc15\u200d\ud83e\uddba",
       "scenes": "DogPark",
       "size": [
         50,
@@ -2534,12 +2534,12 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "post": "background key by flood fill from the edges, trim, nearest-neighbour to size, quantise to the 152-colour hue-balanced Act 1 palette",
-        "background_note": "Generated on GREY. The style guide says raw art is made on magenta and keyed, which is right for a human painting it — but asking a diffusion model for a magenta background bleeds magenta INTO the subject: three of four benches came back bright pink, and the only seed that came back the right colour was the one that ignored the instruction and used grey.",
-        "palette_note": "The hue-balanced palette also had to learn to ignore chroma-key residue. Ranking by frequency hid it; balancing by hue PROMOTED it, because key magenta was the only thing in that hue bucket — and a maroon bench then quantised to pink.",
+        "background_note": "Generated on GREY. The style guide says raw art is made on magenta and keyed, which is right for a human painting it \u2014 but asking a diffusion model for a magenta background bleeds magenta INTO the subject: three of four benches came back bright pink, and the only seed that came back the right colour was the one that ignored the instruction and used grey.",
+        "palette_note": "The hue-balanced palette also had to learn to ignore chroma-key residue. Ranking by frequency hid it; balancing by hue PROMOTED it, because key magenta was the only thing in that hue bucket \u2014 and a maroon bench then quantised to pink.",
         "seed": 4242,
         "staging": "20261127_2141_act1_complete/props/fence_broken"
       },
@@ -2566,12 +2566,12 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "post": "background key by flood fill from the edges, trim, nearest-neighbour to size, quantise to the 152-colour hue-balanced Act 1 palette",
-        "background_note": "Generated on GREY. The style guide says raw art is made on magenta and keyed, which is right for a human painting it — but asking a diffusion model for a magenta background bleeds magenta INTO the subject: three of four benches came back bright pink, and the only seed that came back the right colour was the one that ignored the instruction and used grey.",
-        "palette_note": "The hue-balanced palette also had to learn to ignore chroma-key residue. Ranking by frequency hid it; balancing by hue PROMOTED it, because key magenta was the only thing in that hue bucket — and a maroon bench then quantised to pink.",
+        "background_note": "Generated on GREY. The style guide says raw art is made on magenta and keyed, which is right for a human painting it \u2014 but asking a diffusion model for a magenta background bleeds magenta INTO the subject: three of four benches came back bright pink, and the only seed that came back the right colour was the one that ignored the instruction and used grey.",
+        "palette_note": "The hue-balanced palette also had to learn to ignore chroma-key residue. Ranking by frequency hid it; balancing by hue PROMOTED it, because key magenta was the only thing in that hue bucket \u2014 and a maroon bench then quantised to pink.",
         "seed": 1337,
         "staging": "20261127_2141_act1_complete/props/fence_panel"
       },
@@ -2598,7 +2598,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
         "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
@@ -2609,7 +2609,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "One repeating bay of post-and-rail fence, cut post-centre to post-centre so copies sit flush. The old fence was 64px panels stepped every 80px — a 16px hole every 80px."
+        "notes": "One repeating bay of post-and-rail fence, cut post-centre to post-centre so copies sit flush. The old fence was 64px panels stepped every 80px \u2014 a 16px hole every 80px."
       },
       "outline_cleanup": {
         "date": "2026-11-28",
@@ -2659,7 +2659,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "seed": 1337,
@@ -2684,7 +2684,7 @@
       "origin": "generated",
       "source": "comfyui sdxl + bbact1style_v2 + pixel-art-xl; staging C:/Users/admin/Documents/executive-brain/artifacts/creative/comfyui/bikebrowser/20261129_050000_fish",
       "kind": "world_prop",
-      "replaces": "🐟",
+      "replaces": "\ud83d\udc1f",
       "scenes": "SaltRiver",
       "size": [
         89,
@@ -2773,7 +2773,7 @@
       "source": "gen:prop_fishing_rod",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_fishing_rod.png",
       "kind": "world_prop",
-      "replaces": "🎣",
+      "replaces": "\ud83c\udfa3",
       "scenes": "LakeEdge",
       "size": [
         53,
@@ -2808,7 +2808,7 @@
       "source": "gen:prop_drinking_fountain",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_drinking_fountain.png",
       "kind": "world_prop",
-      "replaces": "🚰",
+      "replaces": "\ud83d\udeb0",
       "scenes": "SportsFields",
       "size": [
         36,
@@ -2844,7 +2844,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/frog.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🐸",
+      "replaces": "\ud83d\udc38",
       "scenes": "SaltRiver",
       "size": [
         40,
@@ -2889,7 +2889,7 @@
       "source": "gen:animal_bighorn_sheep",
       "source_path": "/workspace/bb-art-work/gen_selected/animal_bighorn_sheep.png",
       "kind": "world_prop",
-      "replaces": "🐐",
+      "replaces": "\ud83d\udc10",
       "scenes": "Mountain",
       "size": [
         60,
@@ -2933,7 +2933,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/hawk_silhouette.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🦅",
+      "replaces": "\ud83e\udd85",
       "scenes": "DesertForaging,Mountain",
       "size": [
         40,
@@ -2962,7 +2962,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/heron.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🦩",
+      "replaces": "\ud83e\udda9",
       "scenes": "SaltRiver",
       "size": [
         51,
@@ -2988,7 +2988,7 @@
       "source": "gen:prop_basketball_hoop",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_basketball_hoop.png",
       "kind": "world_prop",
-      "replaces": "🏀",
+      "replaces": "\ud83c\udfc0",
       "scenes": "SportsFields",
       "size": [
         54,
@@ -3110,7 +3110,7 @@
       "source": "gen:prop_test_coupons",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_test_coupons.png",
       "kind": "world_prop",
-      "replaces": "🧪 Coupons",
+      "replaces": "\ud83e\uddea Coupons",
       "scenes": "MaterialLab",
       "size": [
         64,
@@ -3145,7 +3145,7 @@
       "source": "gen:prop_balance_scale",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_balance_scale.png",
       "kind": "world_prop",
-      "replaces": "⚖️ Scale",
+      "replaces": "\u2696\ufe0f Scale",
       "scenes": "MaterialLab",
       "size": [
         64,
@@ -3221,7 +3221,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/lantern.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🏮",
+      "replaces": "\ud83c\udfee",
       "scenes": "CopperMine",
       "size": [
         26,
@@ -3246,7 +3246,7 @@
       "source": "gen:prop_lifeguard_chair",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_lifeguard_chair.png",
       "kind": "world_prop",
-      "replaces": "🏖️",
+      "replaces": "\ud83c\udfd6\ufe0f",
       "scenes": "CommunityPool",
       "size": [
         54,
@@ -3281,7 +3281,7 @@
       "source": "gen:prop_garage_lamp",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_garage_lamp.png",
       "kind": "world_prop",
-      "replaces": "💡",
+      "replaces": "\ud83d\udca1",
       "scenes": "ZuzuGarage",
       "size": [
         26,
@@ -3381,7 +3381,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/mud_puddle.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "💧 Living Basin",
+      "replaces": "\ud83d\udca7 Living Basin",
       "scenes": "DryWash",
       "size": [
         64,
@@ -3407,7 +3407,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/small_lizard.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🦎",
+      "replaces": "\ud83e\udd8e",
       "scenes": "DesertTrail,DesertForaging",
       "size": [
         48,
@@ -3427,7 +3427,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/load_weight_marker.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "⚖️ Load Calculation",
+      "replaces": "\u2696\ufe0f Load Calculation",
       "scenes": "CopperMine",
       "size": [
         48,
@@ -3452,7 +3452,7 @@
       "source": "gen:prop_dog_collar",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_dog_collar.png",
       "kind": "world_prop",
-      "replaces": "📿",
+      "replaces": "\ud83d\udcff",
       "scenes": "DogPark",
       "size": [
         32,
@@ -3484,7 +3484,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "seed": 1337,
@@ -3511,7 +3511,7 @@
       "source": "gen:map_icon_desert",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_desert.png",
       "kind": "world_prop",
-      "replaces": "🏜️",
+      "replaces": "\ud83c\udfdc\ufe0f",
       "scenes": "worldMap",
       "size": [
         64,
@@ -3546,7 +3546,7 @@
       "source": "gen:map_icon_home",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_home.png",
       "kind": "world_prop",
-      "replaces": "🏠",
+      "replaces": "\ud83c\udfe0",
       "scenes": "WorldMap",
       "size": [
         63,
@@ -3581,7 +3581,7 @@
       "source": "gen:map_icon_lake",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_lake.png",
       "kind": "world_prop",
-      "replaces": "🏞️",
+      "replaces": "\ud83c\udfde\ufe0f",
       "scenes": "worldMap",
       "size": [
         63,
@@ -3609,7 +3609,7 @@
       "source": "gen:map_icon_lock",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_lock.png",
       "kind": "world_prop",
-      "replaces": "🔒(map)",
+      "replaces": "\ud83d\udd12(map)",
       "scenes": "WorldMap,Overworld",
       "size": [
         36,
@@ -3644,7 +3644,7 @@
       "source": "gen:map_icon_mine",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_mine.png",
       "kind": "world_prop",
-      "replaces": "⛏️",
+      "replaces": "\u26cf\ufe0f",
       "scenes": "worldMap",
       "size": [
         63,
@@ -3672,7 +3672,7 @@
       "source": "gen:map_icon_mountain",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_mountain.png",
       "kind": "world_prop",
-      "replaces": "⛰️",
+      "replaces": "\u26f0\ufe0f",
       "scenes": "worldMap",
       "size": [
         63,
@@ -3707,7 +3707,7 @@
       "source": "gen:map_icon_map",
       "source_path": "/workspace/bb-art-work/gen_selected/map_icon_map.png",
       "kind": "world_prop",
-      "replaces": "🗺️",
+      "replaces": "\ud83d\uddfa\ufe0f",
       "scenes": "worldMap",
       "size": [
         64,
@@ -3736,7 +3736,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Repair/bike_wheel.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🚲 travelIcon",
+      "replaces": "\ud83d\udeb2 travelIcon",
       "scenes": "worldMap,ZuzuGarage",
       "size": [
         62,
@@ -3801,7 +3801,7 @@
         "derived_from": "mariam_idle",
         "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
         "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
-        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "mouths": "None. Three face detectors were tried and discarded \u2014 at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
         "date": "2026-11-28"
       },
       "qa": {
@@ -3855,7 +3855,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Labs/beaker_green_liquid.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🧪 Materials Lab",
+      "replaces": "\ud83e\uddea Materials Lab",
       "scenes": "ZuzuGarage",
       "size": [
         33,
@@ -3892,10 +3892,10 @@
         "row_order": "rows down,left,right,up; 4-frame walk cycle (col 0 neutral contact, col 1 left stride, col 2 passing, col 3 right stride)"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
+        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 \u2014 the pose and the proportions come from shipped art",
         "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
         "seed": 4242,
         "character_brief": "Dr. Maya: a friendly adult woman river biologist, khaki field clothes under an open white lab coat, notebook, hair tied back. No culture markers.",
@@ -3938,7 +3938,7 @@
         "derived_from": "maya_idle",
         "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
         "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
-        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "mouths": "None. Three face detectors were tried and discarded \u2014 at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
         "date": "2026-11-28"
       },
       "qa": {
@@ -3959,7 +3959,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/microbial_sample_jar.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔬 Microbial Sample",
+      "replaces": "\ud83d\udd2c Microbial Sample",
       "scenes": "SaltRiver",
       "size": [
         28,
@@ -3985,7 +3985,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/mine_cart.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🚃",
+      "replaces": "\ud83d\ude83",
       "scenes": "CopperMine",
       "size": [
         90,
@@ -4041,7 +4041,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/mineral_deposit.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "💎 Mineral Deposit",
+      "replaces": "\ud83d\udc8e Mineral Deposit",
       "scenes": "SaltRiver",
       "size": [
         48,
@@ -4094,7 +4094,7 @@
       "source": "gen:prop_mountain_spring",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_mountain_spring.png",
       "kind": "world_prop",
-      "replaces": "💧 Mountain Spring",
+      "replaces": "\ud83d\udca7 Mountain Spring",
       "scenes": "Mountain",
       "size": [
         64,
@@ -4141,10 +4141,10 @@
         "row_order": "rows down,left,right,up; 4-frame walk cycle (col 0 neutral contact, col 1 left stride, col 2 passing, col 3 right stride)"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
+        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 \u2014 the pose and the proportions come from shipped art",
         "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
         "seed": 1337,
         "character_brief": "Ranger Nita: a friendly adult woman park ranger, plain green ranger uniform, wide brown ranger hat, hair tied back. No tribal or culture markers (plan 2.3).",
@@ -4187,7 +4187,7 @@
         "derived_from": "nita_idle",
         "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
         "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
-        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "mouths": "None. Three face detectors were tried and discarded \u2014 at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
         "date": "2026-11-28"
       },
       "qa": {
@@ -4207,7 +4207,7 @@
       "source": "gen:prop_notebook",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_notebook.png",
       "kind": "world_prop",
-      "replaces": "📓",
+      "replaces": "\ud83d\udcd3",
       "scenes": "ZuzuGarage",
       "size": [
         40,
@@ -4277,7 +4277,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/old_crate.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "📦",
+      "replaces": "\ud83d\udce6",
       "scenes": "DesertTrail",
       "size": [
         71,
@@ -4321,12 +4321,12 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "post": "background key by flood fill from the edges, trim, nearest-neighbour to size, quantise to the 152-colour hue-balanced Act 1 palette",
-        "background_note": "Generated on GREY. The style guide says raw art is made on magenta and keyed, which is right for a human painting it — but asking a diffusion model for a magenta background bleeds magenta INTO the subject: three of four benches came back bright pink, and the only seed that came back the right colour was the one that ignored the instruction and used grey.",
-        "palette_note": "The hue-balanced palette also had to learn to ignore chroma-key residue. Ranking by frequency hid it; balancing by hue PROMOTED it, because key magenta was the only thing in that hue bucket — and a maroon bench then quantised to pink.",
+        "background_note": "Generated on GREY. The style guide says raw art is made on magenta and keyed, which is right for a human painting it \u2014 but asking a diffusion model for a magenta background bleeds magenta INTO the subject: three of four benches came back bright pink, and the only seed that came back the right colour was the one that ignored the instruction and used grey.",
+        "palette_note": "The hue-balanced palette also had to learn to ignore chroma-key residue. Ranking by frequency hid it; balancing by hue PROMOTED it, because key magenta was the only thing in that hue bucket \u2014 and a maroon bench then quantised to pink.",
         "seed": 1337,
         "staging": "20261127_2141_act1_complete/props/park_bench"
       },
@@ -4349,7 +4349,7 @@
       "source": "gen:prop_pencil",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_pencil.png",
       "kind": "world_prop",
-      "replaces": "✏️",
+      "replaces": "\u270f\ufe0f",
       "scenes": "ZuzuGarage",
       "size": [
         25,
@@ -4396,10 +4396,10 @@
         "row_order": "rows down,left,right,up; 4-frame walk cycle (col 0 neutral contact, col 1 left stride, col 2 passing, col 3 right stride)"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
+        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 \u2014 the pose and the proportions come from shipped art",
         "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
         "seed": 1337,
         "character_brief": "Old Miner Pete: a friendly older adult man, a mine worker, tan hard hat, teal work shirt, brown trousers, short grey beard. No culture markers.",
@@ -4442,7 +4442,7 @@
         "derived_from": "pete_idle",
         "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
         "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
-        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "mouths": "None. Three face detectors were tried and discarded \u2014 at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
         "date": "2026-11-28"
       },
       "qa": {
@@ -4462,7 +4462,7 @@
       "source": "gen:plant_ponderosa_pine",
       "source_path": "/workspace/bb-art-work/gen_selected/plant_ponderosa_pine.png",
       "kind": "world_prop",
-      "replaces": "🌲",
+      "replaces": "\ud83c\udf32",
       "scenes": "Mountain",
       "size": [
         81,
@@ -4882,7 +4882,7 @@
       "source": "gen:prop_pool_slide",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_pool_slide.png",
       "kind": "world_prop",
-      "replaces": "🛝",
+      "replaces": "\ud83d\udedd",
       "scenes": "CommunityPool",
       "size": [
         84,
@@ -5051,7 +5051,7 @@
       "source": "gen:prop_race_start_flag",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_race_start_flag.png",
       "kind": "world_prop",
-      "replaces": "🏁",
+      "replaces": "\ud83c\udfc1",
       "scenes": "SportsFields",
       "size": [
         51,
@@ -5098,10 +5098,10 @@
         "row_order": "rows down,left,right,up; 4-frame front walk stride cycle preserving 39x81 bbox and feet_baseline_y=91"
       },
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0 (trained in plan 1.3 on shipped Act 1 art), pixel-art-xl @0.8",
-        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 — the pose and the proportions come from shipped art",
+        "controlnet": "controlnet-union-sdxl-1.0-promax @0.55, ending at 60%, from mariam_idle.png's four idle frames composed as a 2x2 \u2014 the pose and the proportions come from shipped art",
         "prompt_summary": "one 2x2 turnaround per sheet so all four directions are the same character: generating directions separately gave four different men",
         "seed": 771,
         "character_brief": "Mrs. Ramirez: an older woman with short curly grey hair, a bright teal zip-up hoodie, dark trousers and white trainers. Described from her existing single atlas frame so she is the same neighbour a child already knows (plan 2.6 row f).",
@@ -5144,7 +5144,7 @@
         "derived_from": "ramirez_idle",
         "method": "every pixel copied from the idle sheet; columns 1 and 3 lifted 1px for a speech bob. Column 0 is byte-identical to idle.",
         "why": "The talk sheets were separate ControlNet renders of the same prompt, so the same character changed clothes when it spoke (review MUST 7): measured 9-26% of pixels differing, over the whole sheet. A derived sheet cannot differ.",
-        "mouths": "None. Three face detectors were tried and discarded — at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
+        "mouths": "None. Three face detectors were tried and discarded \u2014 at 96px these faces have no eye pixels, and a skin-tone box puts the mouth on Pete's chin because his straw hat is the same tan. Mouths would be hand-painted in Aseprite, 15 frames.",
         "date": "2026-11-28"
       },
       "qa": {
@@ -5164,7 +5164,7 @@
       "source": "gen:prop_crystal_cluster",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_crystal_cluster.png",
       "kind": "world_prop",
-      "replaces": "💎 Rare Minerals",
+      "replaces": "\ud83d\udc8e Rare Minerals",
       "scenes": "Mountain",
       "size": [
         39,
@@ -5197,7 +5197,7 @@
       "anchor": "ground",
       "max_px": 56,
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "prompt_summary": "single plant on a flat magenta field, which is the style guide's own step 1",
@@ -5219,7 +5219,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/reed_fiber_plant.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌿 River Reed Fiber",
+      "replaces": "\ud83c\udf3f River Reed Fiber",
       "scenes": "SaltRiver",
       "size": [
         32,
@@ -5245,7 +5245,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/SaltRiver/cattail_plant.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌾",
+      "replaces": "\ud83c\udf3e",
       "scenes": "LakeEdge,SaltRiver",
       "size": [
         21,
@@ -5271,7 +5271,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/agave_fiber_bundle.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌱 Agave Fiber",
+      "replaces": "\ud83c\udf31 Agave Fiber",
       "scenes": "DesertForaging",
       "size": [
         48,
@@ -5296,7 +5296,7 @@
       "source": "gen:prop_cactus_water_cup",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_cactus_water_cup.png",
       "kind": "world_prop",
-      "replaces": "💧 Barrel Cactus Water",
+      "replaces": "\ud83d\udca7 Barrel Cactus Water",
       "scenes": "DesertForaging",
       "size": [
         48,
@@ -5331,7 +5331,7 @@
       "source": "gen:prop_creosote_resin_jar",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_creosote_resin_jar.png",
       "kind": "world_prop",
-      "replaces": "🧴 Creosote Resin",
+      "replaces": "\ud83e\uddf4 Creosote Resin",
       "scenes": "DesertForaging",
       "size": [
         27,
@@ -5367,7 +5367,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/yucca_fiber_bundle.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌿 Yucca Fiber",
+      "replaces": "\ud83c\udf3f Yucca Fiber",
       "scenes": "DesertForaging",
       "size": [
         48,
@@ -5392,7 +5392,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/mesquite_branch.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🪵/🍃",
+      "replaces": "\ud83e\udeb5/\ud83c\udf43",
       "scenes": "SaltRiver",
       "size": [
         48,
@@ -5418,7 +5418,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Neighborhood/desert_rock_cluster.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🪨",
+      "replaces": "\ud83e\udea8",
       "scenes": "DesertTrail,DesertForaging,LakeEdge,Mountain,CopperMine",
       "size": [
         64,
@@ -5436,7 +5436,7 @@
       "source": "gen:prop_rowboat",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_rowboat.png",
       "kind": "world_prop",
-      "replaces": "🚣",
+      "replaces": "\ud83d\udea3",
       "scenes": "LakeEdge",
       "size": [
         96,
@@ -5472,7 +5472,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Neighborhood/saguaro_cactus.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🌵",
+      "replaces": "\ud83c\udf35",
       "scenes": "DesertTrail,DesertForaging,DryWash,worldMap",
       "size": [
         58,
@@ -5550,7 +5550,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/scavenge_spot.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔍",
+      "replaces": "\ud83d\udd0d",
       "scenes": "DesertTrail",
       "size": [
         49,
@@ -5600,7 +5600,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/hex_key_set.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🪛",
+      "replaces": "\ud83e\ude9b",
       "scenes": "ZuzuGarage",
       "size": [
         48,
@@ -5625,7 +5625,7 @@
       "source": "gen:prop_freshwater_shell",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_freshwater_shell.png",
       "kind": "world_prop",
-      "replaces": "🐚",
+      "replaces": "\ud83d\udc1a",
       "scenes": "LakeEdge",
       "size": [
         32,
@@ -5660,7 +5660,7 @@
       "source": "gen:plant_cottonwood",
       "source_path": "/workspace/bb-art-work/gen_selected/plant_cottonwood.png",
       "kind": "world_prop",
-      "replaces": "🌳",
+      "replaces": "\ud83c\udf33",
       "scenes": "DogPark,LakeEdge,SaltRiver,SportsFields,StreetBlock",
       "size": [
         128,
@@ -5733,7 +5733,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
         "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
@@ -5761,7 +5761,7 @@
       "source": "gen:prop_soccer_ball",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_soccer_ball.png",
       "kind": "world_prop",
-      "replaces": "⚽",
+      "replaces": "\u26bd",
       "scenes": "SportsFields",
       "size": [
         28,
@@ -5979,7 +5979,7 @@
       "source": "gen:ui_sparkle",
       "source_path": "/workspace/bb-art-work/gen_selected/ui_sparkle.png",
       "kind": "world_prop",
-      "replaces": "✨",
+      "replaces": "\u2728",
       "scenes": "all",
       "size": [
         23,
@@ -6067,7 +6067,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
         "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
@@ -6163,7 +6163,7 @@
       "anchor": "ground",
       "provenance": {
         "tool": "authored pixel art (scripted draw), not a diffusion model",
-        "why": "Every generated candidate was a portrait sign, and a street NAME plate has to be wide — stretching one 3x sideways looked exactly like a stretched sprite. A plate, a trim line and a pole is a shape worth drawing rather than sampling.",
+        "why": "Every generated candidate was a portrait sign, and a street NAME plate has to be wide \u2014 stretching one 3x sideways looked exactly like a stretched sprite. A plate, a trim line and a pole is a shape worth drawing rather than sampling.",
         "palette": "Act 1 sign green with the 1px dark warm outline",
         "candidates_rejected": "20261127_2141_act1_complete/props/street_sign_blank (4 generated)",
         "date": "2026-11-28"
@@ -6219,7 +6219,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/surface_copper_rocks.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🟤",
+      "replaces": "\ud83d\udfe4",
       "scenes": "CopperMine",
       "size": [
         48,
@@ -6244,7 +6244,7 @@
       "source": "gen:prop_telescope",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_telescope.png",
       "kind": "world_prop",
-      "replaces": "🔭",
+      "replaces": "\ud83d\udd2d",
       "scenes": "Mountain",
       "size": [
         48,
@@ -6279,7 +6279,7 @@
       "source": "gen:prop_tennis_ball",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_tennis_ball.png",
       "kind": "world_prop",
-      "replaces": "🎾",
+      "replaces": "\ud83c\udfbe",
       "scenes": "DogPark",
       "size": [
         24,
@@ -6308,7 +6308,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/pegboard_tool_rack.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔧🪛 tool wall",
+      "replaces": "\ud83d\udd27\ud83e\ude9b tool wall",
       "scenes": "ZuzuGarage",
       "size": [
         96,
@@ -6327,7 +6327,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/metal_toolbox.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🧰",
+      "replaces": "\ud83e\uddf0",
       "scenes": "ZuzuGarage",
       "size": [
         64,
@@ -6345,7 +6345,7 @@
       "source": "gen:prop_towel_rack",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_towel_rack.png",
       "kind": "world_prop",
-      "replaces": "🧴 Towel Rack",
+      "replaces": "\ud83e\uddf4 Towel Rack",
       "scenes": "CommunityPool",
       "size": [
         62,
@@ -6381,7 +6381,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/trail_lock_marker.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔒(trail)",
+      "replaces": "\ud83d\udd12(trail)",
       "scenes": "DryWash",
       "size": [
         23,
@@ -6407,7 +6407,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Desert/trail_marker_sign.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🪧",
+      "replaces": "\ud83e\udea7",
       "scenes": "DesertTrail",
       "size": [
         54,
@@ -6432,7 +6432,7 @@
       "source": "gen:ui_badge_check",
       "source_path": "/workspace/bb-art-work/gen_selected/ui_badge_check.png",
       "kind": "world_prop",
-      "replaces": "✅/✓",
+      "replaces": "\u2705/\u2713",
       "scenes": "BaseSubScene,LabRigBase",
       "size": [
         32,
@@ -6460,7 +6460,7 @@
       "source": "gen:ui_badge_exclaim",
       "source_path": "/workspace/bb-art-work/gen_selected/ui_badge_exclaim.png",
       "kind": "world_prop",
-      "replaces": "❗",
+      "replaces": "\u2757",
       "scenes": "Overworld,StreetBlock,ZuzuGarage",
       "size": [
         32,
@@ -6496,7 +6496,7 @@
       "source": "gen:ui_badge_question",
       "source_path": "/workspace/bb-art-work/gen_selected/ui_badge_question.png",
       "kind": "world_prop",
-      "replaces": "❓",
+      "replaces": "\u2753",
       "scenes": "BaseSubScene",
       "size": [
         32,
@@ -6535,7 +6535,7 @@
       ],
       "anchor": "ground",
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v1 @0.9, pixel-art-xl @0.9",
         "post": "background keyed, trimmed, nearest-neighbour down to the grid, quantised to the 152-colour hue-balanced Act 1 palette",
@@ -6556,7 +6556,7 @@
       "source": "gen:prop_beach_umbrella",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_beach_umbrella.png",
       "kind": "world_prop",
-      "replaces": "⛱️",
+      "replaces": "\u26f1\ufe0f",
       "scenes": "CommunityPool",
       "size": [
         89,
@@ -6638,7 +6638,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/DryWash/monsoon_warning_sign.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "⚠",
+      "replaces": "\u26a0",
       "scenes": "DryWash",
       "size": [
         29,
@@ -6663,7 +6663,7 @@
       "source": "gen:prop_water_bottle",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_water_bottle.png",
       "kind": "world_prop",
-      "replaces": "🧃",
+      "replaces": "\ud83e\uddc3",
       "scenes": "ZuzuGarage",
       "size": [
         14,
@@ -6698,7 +6698,7 @@
       "source": "gen:prop_dog_water_bowl",
       "source_path": "/workspace/bb-art-work/gen_selected/prop_dog_water_bowl.png",
       "kind": "world_prop",
-      "replaces": "🥣",
+      "replaces": "\ud83e\udd63",
       "scenes": "DogPark",
       "size": [
         40,
@@ -6738,7 +6738,7 @@
       "anchor": "ground",
       "max_px": 56,
       "provenance": {
-        "tool": "ComfyUI 0.22.0 on the i9, GPU0 — local, open weights only",
+        "tool": "ComfyUI 0.22.0 on the i9, GPU0 \u2014 local, open weights only",
         "checkpoint": "sd_xl_base_1.0 + sdxl_vae",
         "loras": "bbact1style_v2 @1.0, pixel-art-xl @0.9",
         "prompt_summary": "single plant on a flat magenta field, which is the style guide's own step 1",
@@ -6749,7 +6749,7 @@
       },
       "qa": {
         "score": 4,
-        "notes": "A plant that needs water: drooping dry leaves, no pot — it grows out of the desert floor, where a child finds it."
+        "notes": "A plant that needs water: drooping dry leaves, no pot \u2014 it grows out of the desert floor, where a child finds it."
       }
     },
     {
@@ -6760,7 +6760,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/CopperMine/wire_spool.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔌",
+      "replaces": "\ud83d\udd0c",
       "scenes": "CopperMine",
       "size": [
         38,
@@ -6786,7 +6786,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/wooden_workbench_tools.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔧 Workbench",
+      "replaces": "\ud83d\udd27 Workbench",
       "scenes": "ZuzuGarage",
       "size": [
         128,
@@ -6824,7 +6824,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Garage/multi_tool.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🔧",
+      "replaces": "\ud83d\udd27",
       "scenes": "ZuzuGarage",
       "size": [
         48,
@@ -6850,7 +6850,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Props/Bike/small_safety_check_bike.png",
       "kind": "world_prop",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "replaces": "🚲 Zuzu's Bike",
+      "replaces": "\ud83d\udeb2 Zuzu's Bike",
       "scenes": "ZuzuGarage",
       "size": [
         128,
@@ -11231,6 +11231,306 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "dog_sled_idle",
+      "target_repo_path": "public/game/husbandry/canids/dog_sled_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        54,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "ee1f15adb590aa75eba76f12684c7e0e510e5086d1e09dc856cd63faf05a2844",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 2074,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3) with a dark grey face mask, thick double coat, upright pointed ears, a bushy tail curled over its back, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_sled_action",
+      "target_repo_path": "public/game/husbandry/canids/dog_sled_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        54,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "f9f1b367a684236968d12e111086821841a72b33f1bf28fe04fc133d2621e0a0",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size. Forepaw and planted leg drawn in scripts/art/canid_stride.py. Selected from 58db04c1~1 because its stride reads more clearly than the controlled repaint; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 4074,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3), dark grey face mask, upright pointed ears, bushy curled tail, trotting with one front paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_wool_idle",
+      "target_repo_path": "public/game/husbandry/canids/dog_wool_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        56,
+        46
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "66acd9f0d0e9ba01c1054c91fc30c0831a856d2f9070985c719b91234499f065",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 728301,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog with a thick woolly coat like a shorn-sheep cloud, floppy ears, short curled tail, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_wool_action",
+      "target_repo_path": "public/game/husbandry/canids/dog_wool_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        56,
+        52
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "928d24b66a41afd41da21f22f8539b6918611d3ca3f4749c202e3999cc60f90b",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 728302,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_mastiff_idle",
+      "target_repo_path": "public/game/husbandry/canids/dog_mastiff_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        76,
+        66
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "cf58a108e804940cfa1cb9c412c0a56f1454a2ad9d0b047d6a8f0a693258614a",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 728101,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, broad head with a dark muzzle, drooping ears, thick legs, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_mastiff_action",
+      "target_repo_path": "public/game/husbandry/canids/dog_mastiff_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        76,
+        67
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "4c4b64f1507ec891923fec602f40179d545d609804fd80efc3908d55d44fb286",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 728102,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_swahili_idle",
+      "target_repo_path": "public/game/husbandry/canids/dog_swahili_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        64,
+        60
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "c2d6fd29f546c3162b13c01835a0ae48c5deb72f33c51703bd4df569340f0f3a",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary.",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 728401,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "dog_swahili_action",
+      "target_repo_path": "public/game/husbandry/canids/dog_swahili_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        64,
+        59
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+      "sha256": "ffefcb79d72f3fefe9faca2c42d65159009ec916d68f4f4074911a732eb6f423",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/paint_canids.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl + ControlNet union)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "Pre-render colour/proportion source with Blender pose reference; grey key and 8x nearest cut; Krita PNG cleanup; Aseprite hard alpha and warm #2a1a14 native-grid boundary. Aseprite native pixel pass scripts/art/poses_canids/retouch.lua (#1076).",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 728402,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
+      },
+      "facing": "left"
+    },
+    {
+      "slot": "fox_silver_idle",
+      "target_repo_path": "public/game/husbandry/canids/fox_silver_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        50,
+        52
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "08e21403a1f05f53eb2baad98f502f20fa6069cc58e9410491facdcb360e3084",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 2074,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, slender legs, standing curious, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      },
+      "facing": "right"
+    },
+    {
+      "slot": "fox_silver_action",
+      "target_repo_path": "public/game/husbandry/canids/fox_silver_action.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural stand-in (husbandry canids)",
+      "scenes": "husbandry breeding bench / Altiplano and region slices",
+      "size": [
+        49,
+        52
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+      "sha256": "b6b639d7012c83c6fda6af70bd692e19b71bbf46f64a10063fea874e3a5e357f",
+      "qa": {
+        "score": 4,
+        "notes": "Card #728: compared at native size and 3x beside Act 1 dog_brown and bighorn_sheep; phone evidence is 390x844; transparent trimmed PNG; reference status pending owner curation."
+      },
+      "provenance": {
+        "tool": "scripts/art/comfy_husbandry.py (ComfyUI, SDXL base + bbact1style_v2 + pixel-art-xl)",
+        "workflow": "scripts/art/paint_canids.py",
+        "post": "grey ground keyed, 8x nearest downscale, ground shadow peeled, largest shape, 24 colours, hard alpha, nearest resize to the target size",
+        "date": "2026-12-25",
+        "model": "sd_xl_base_1.0.safetensors",
+        "seed": 4000,
+        "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, playful pounce pose with front paws down and rump up, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
+      },
+      "facing": "right"
     }
   ]
 }

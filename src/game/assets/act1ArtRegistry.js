@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":404};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":414};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -354,6 +354,16 @@ export const ACT1_ART = Object.freeze({
   "ecology.terrain.dry_wash": Object.freeze({ key: "ecology.terrain.dry_wash", path: "assets/ecology/terrain/dry_wash.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_dry_wash", trim: [3,2,3,2] }),
   "ecology.terrain.rock": Object.freeze({ key: "ecology.terrain.rock", path: "assets/ecology/terrain/rock.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_rock" }),
   "ecology.terrain.sand": Object.freeze({ key: "ecology.terrain.sand", path: "assets/ecology/terrain/sand.png", anchor: "tile", width: 128, height: 128, slot: "ecology_terrain_sand" }),
+  "husbandry.dog_mastiff_action": Object.freeze({ key: "husbandry.dog_mastiff_action", path: "game/husbandry/canids/dog_mastiff_action.png", anchor: "ground", width: 76, height: 67, slot: "dog_mastiff_action", facing: "left" }),
+  "husbandry.dog_mastiff_idle": Object.freeze({ key: "husbandry.dog_mastiff_idle", path: "game/husbandry/canids/dog_mastiff_idle.png", anchor: "ground", width: 76, height: 66, slot: "dog_mastiff_idle", facing: "left" }),
+  "husbandry.dog_sled_action": Object.freeze({ key: "husbandry.dog_sled_action", path: "game/husbandry/canids/dog_sled_action.png", anchor: "ground", width: 54, height: 64, slot: "dog_sled_action", facing: "left" }),
+  "husbandry.dog_sled_idle": Object.freeze({ key: "husbandry.dog_sled_idle", path: "game/husbandry/canids/dog_sled_idle.png", anchor: "ground", width: 54, height: 64, slot: "dog_sled_idle", facing: "left" }),
+  "husbandry.dog_swahili_action": Object.freeze({ key: "husbandry.dog_swahili_action", path: "game/husbandry/canids/dog_swahili_action.png", anchor: "ground", width: 64, height: 59, slot: "dog_swahili_action", facing: "left" }),
+  "husbandry.dog_swahili_idle": Object.freeze({ key: "husbandry.dog_swahili_idle", path: "game/husbandry/canids/dog_swahili_idle.png", anchor: "ground", width: 64, height: 60, slot: "dog_swahili_idle", facing: "left" }),
+  "husbandry.dog_wool_action": Object.freeze({ key: "husbandry.dog_wool_action", path: "game/husbandry/canids/dog_wool_action.png", anchor: "ground", width: 56, height: 52, slot: "dog_wool_action", facing: "left" }),
+  "husbandry.dog_wool_idle": Object.freeze({ key: "husbandry.dog_wool_idle", path: "game/husbandry/canids/dog_wool_idle.png", anchor: "ground", width: 56, height: 46, slot: "dog_wool_idle", facing: "left" }),
+  "husbandry.fox_silver_action": Object.freeze({ key: "husbandry.fox_silver_action", path: "game/husbandry/canids/fox_silver_action.png", anchor: "ground", width: 49, height: 52, slot: "fox_silver_action", facing: "right" }),
+  "husbandry.fox_silver_idle": Object.freeze({ key: "husbandry.fox_silver_idle", path: "game/husbandry/canids/fox_silver_idle.png", anchor: "ground", width: 50, height: 52, slot: "fox_silver_idle", facing: "right" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });
@@ -471,8 +481,16 @@ export const ART = Object.freeze({
   "deserttrail_ground": "act1.grounds.deserttrail_ground",
   "diving_board": "act1.props.diving_board",
   "dog_brown": "act1.animals.dog_brown",
+  "dog_mastiff_action": "husbandry.dog_mastiff_action",
+  "dog_mastiff_idle": "husbandry.dog_mastiff_idle",
   "dog_poodle": "act1.animals.dog_poodle",
+  "dog_sled_action": "husbandry.dog_sled_action",
+  "dog_sled_idle": "husbandry.dog_sled_idle",
+  "dog_swahili_action": "husbandry.dog_swahili_action",
+  "dog_swahili_idle": "husbandry.dog_swahili_idle",
   "dog_vest": "act1.animals.dog_vest",
+  "dog_wool_action": "husbandry.dog_wool_action",
+  "dog_wool_idle": "husbandry.dog_wool_idle",
   "dogpark_dirt_patch": "act1.props.dogpark_dirt_patch",
   "dogpark_grass": "act1.grounds.dogpark_grass",
   "dogpark_path": "act1.grounds.dogpark_path",
@@ -525,6 +543,8 @@ export const ART = Object.freeze({
   "fish": "act1.animals.fish",
   "fishing_spot": "act1.props.fishing_rod",
   "fountain": "act1.props.drinking_fountain",
+  "fox_silver_action": "husbandry.fox_silver_action",
+  "fox_silver_idle": "husbandry.fox_silver_idle",
   "frog": "act1.animals.frog",
   "garage_lights": "act1.props.string_lights",
   "goat": "act1.animals.bighorn_sheep",
