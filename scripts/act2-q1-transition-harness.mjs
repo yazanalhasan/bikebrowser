@@ -269,7 +269,7 @@ async function readMapGeometry(page) {
     const layout = sc._mapLayout;
     const expected = layout ? {
       x: cv.left + (layout.padX + 0.85 * layout.usableW) * sx,
-      y: cv.top + (layout.padY + 0.78 * layout.usableH + 20) * sy,
+      y: cv.top + (layout.padY + 0.77 * layout.usableH + 20) * sy,
     } : null;
     // DOM HUD / controls that sit over the canvas.
     const dom = [];

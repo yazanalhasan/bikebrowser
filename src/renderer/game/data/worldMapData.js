@@ -149,7 +149,9 @@ export const WORLD_LOCATIONS = {
     // (0.15, 0.20) — so the labels smeared together and clicking the
     // ceremony icon sent the child home instead of ending Act 1. Only
     // the top few pixels were actually clickable.
-    mapPos: { x: 0.85, y: 0.78 },
+    // y 0.77, not lower: on a 390px phone the travel hint sits just under the
+    // label, and at 0.78 the two boxes overlap.
+    mapPos: { x: 0.85, y: 0.77 },
     unlockReq: { act1Complete: true },
     educationalDomain: 'systems thinking — tools travel with you',
     rewards: ['regional_travel'],

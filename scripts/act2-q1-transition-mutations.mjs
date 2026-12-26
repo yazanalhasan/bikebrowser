@@ -68,13 +68,13 @@ export const MUTATIONS = [
     id: 'M6-gate-moved-onto-dry-wash',
     file: WMD,
     why: 'gate overlaps another map node',
-    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?mapPos: )\{ x: 0\.85, y: 0\.78 \}/, '$1{ x: 0.5, y: 0.55 }'),
+    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?mapPos: )\{ x: 0\.85, y: 0\.77 \}/, '$1{ x: 0.5, y: 0.55 }'),
   },
   {
     id: 'M7-gate-moved-offscreen',
     file: WMD,
     why: 'gate clipped outside the map',
-    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?mapPos: )\{ x: 0\.85, y: 0\.78 \}/, '$1{ x: 1.08, y: 0.78 }'),
+    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?mapPos: )\{ x: 0\.85, y: 0\.77 \}/, '$1{ x: 1.08, y: 0.77 }'),
   },
   {
     id: 'M8-biology-quest-unlocked',
