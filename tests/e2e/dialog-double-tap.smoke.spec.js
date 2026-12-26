@@ -91,6 +91,38 @@ for (const size of SIZES) {
       });
     }
 
+    test('a rejected second tap leaves no answer looking selected', async ({ page }, info) => {
+      const errors = await openStreet(page, size, save('chain_repair', 3, 1));
+      await talkTo(page, 'mr_chen', 'chain_repair');
+      const box = page.getByTestId('dialog-box');
+      const use = box.getByRole('button', { name: /use wrench/i });
+      await expect(use).toBeEnabled();
+      const { x, y, width, height } = await use.boundingBox();
+      const at = [x + width / 2, y + height / 2];
+      const press = () => (size.touch ? page.touchscreen.tap(...at) : page.mouse.click(...at));
+      await press();
+      await page.waitForTimeout(55);
+      await press();
+
+      const look = () => page.evaluate(([px, py]) => {
+        const under = document.elementFromPoint(px, py)?.closest('button');
+        const answers = [...document.querySelectorAll('[data-testid="dialog-box"] button.text-left')];
+        return {
+          onAnswer: answers.includes(under),
+          waiting: under?.getAttribute('aria-disabled') === 'true',
+          colours: new Set(answers.map((b) => getComputedStyle(b).backgroundColor)).size,
+        };
+      }, at);
+      expect(await look()).toEqual({ onAnswer: true, waiting: true, colours: 1 });
+      await page.screenshot({ path: info.outputPath(`${size.name}-rejected.png`) });
+
+      // Once ready, a finger leaves no highlight behind; a mouse still hovers.
+      await expect.poll(async () => (await look()).waiting).toBe(false);
+      expect((await look()).colours).toBe(size.touch ? 1 : 2);
+      await page.screenshot({ path: info.outputPath(`${size.name}-ready.png`) });
+      expect(errors).toEqual([]);
+    });
+
     test('tapping on and on at Use wrench never answers the quiz', async ({ page }) => {
       const errors = await openStreet(page, size, save('chain_repair', 3, 1));
       await talkTo(page, 'mr_chen', 'chain_repair');

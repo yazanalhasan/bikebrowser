@@ -2341,9 +2341,9 @@ export default function GameContainer() {
                       if (!dialogGuard.accepts(e)) return;
                       handleDialogContinue(i);
                     }}
-                    className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-3 text-base
-                               min-h-12 font-medium text-blue-800 hover:bg-blue-100 active:scale-[0.98]
-                               text-left"
+                    className={`bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-3 text-base
+                               min-h-12 font-medium text-blue-800 text-left ${dialogGuard.armed
+                        ? '[@media(hover:hover)]:hover:bg-blue-100 active:scale-[0.98]' : ''}`}
                   >
                     {choice.label}
                   </button>
@@ -2362,8 +2362,8 @@ export default function GameContainer() {
                     if (!dialogGuard.accepts(e)) return;
                     handleDialogContinue(null);
                   }}
-                  className="bg-blue-500 text-white px-5 py-3 rounded-xl text-base min-h-12 font-semibold
-                             hover:bg-blue-600 active:scale-95"
+                  className={`bg-blue-500 text-white px-5 py-3 rounded-xl text-base min-h-12 font-semibold ${
+                    dialogGuard.armed ? '[@media(hover:hover)]:hover:bg-blue-600 active:scale-95' : ''}`}
                 >
                   {primaryAction.label}
                 </button>
@@ -2378,8 +2378,8 @@ export default function GameContainer() {
                       if (!dialogGuard.accepts(e)) return;
                       handleDialogClose();
                     }}
-                    className="bg-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm
-                               hover:bg-gray-300 active:scale-95"
+                    className={`bg-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm ${
+                      dialogGuard.armed ? '[@media(hover:hover)]:hover:bg-gray-300 active:scale-95' : ''}`}
                   >
                     Close
                   </button>
