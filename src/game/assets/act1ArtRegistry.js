@@ -358,8 +358,8 @@ export const ACT1_ART = Object.freeze({
   "husbandry.hus_buffalo_idle": Object.freeze({ key: "husbandry.hus_buffalo_idle", path: "game/husbandry/bovids/hus_buffalo_idle.png", anchor: "ground", width: 70, height: 60, slot: "hus_buffalo_idle" }),
   "husbandry.hus_cattle_act": Object.freeze({ key: "husbandry.hus_cattle_act", path: "game/husbandry/bovids/hus_cattle_act.png", anchor: "ground", width: 68, height: 55, slot: "hus_cattle_act" }),
   "husbandry.hus_cattle_idle": Object.freeze({ key: "husbandry.hus_cattle_idle", path: "game/husbandry/bovids/hus_cattle_idle.png", anchor: "ground", width: 69, height: 63, slot: "hus_cattle_idle" }),
-  "husbandry.hus_zebu_act": Object.freeze({ key: "husbandry.hus_zebu_act", path: "game/husbandry/bovids/hus_zebu_act.png", anchor: "ground", width: 61, height: 57, slot: "hus_zebu_act" }),
-  "husbandry.hus_zebu_idle": Object.freeze({ key: "husbandry.hus_zebu_idle", path: "game/husbandry/bovids/hus_zebu_idle.png", anchor: "ground", width: 64, height: 57, slot: "hus_zebu_idle" }),
+  "husbandry.hus_zebu_act": Object.freeze({ key: "husbandry.hus_zebu_act", path: "game/husbandry/bovids/hus_zebu_act.png", anchor: "ground", width: 61, height: 58, slot: "hus_zebu_act" }),
+  "husbandry.hus_zebu_idle": Object.freeze({ key: "husbandry.hus_zebu_idle", path: "game/husbandry/bovids/hus_zebu_idle.png", anchor: "ground", width: 64, height: 58, slot: "hus_zebu_idle" }),
   "showcase.bike_on_stand": Object.freeze({ key: "showcase.bike_on_stand", path: "assets/game/act1/showcase/bike_on_stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_bike_on_stand" }),
   "showcase.stand": Object.freeze({ key: "showcase.stand", path: "assets/game/act1/showcase/stand.png", anchor: "ground", width: 128, height: 112, slot: "showcase_stand" }),
 });

@@ -16,16 +16,16 @@
   "manifest_kind": {
     "sprite": "world_prop"
   },
-  "post_base": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite",
+  "post_base": "Blender pose silhouette; volume shading deepened by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite",
   "register_finish": false,
-  "qa_note": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review.",
+  "qa_note": "Idle/action silhouettes keep their matched scale and facing; volume shading is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review.",
   "seeds_surveyed": "",
   "reproduce": [
     "# pose frames (scripts/art/poses_bovids/frames): rig.py with herd.py, then finish.lua (see export.py)",
     "python scripts/art/paint_bovids.py --source scripts/art/poses_bovids/frames --stage <paint-stage>",
     "Aseprite batch: scripts/art/poses_bovids/paint_finish.lua (paint-stage -> public/game/husbandry/bovids)"
   ],
-  "intro": "The six frames are Blender 5.1.2 poses, painted procedurally by scripts/art/paint_bovids.py and finished in Aseprite 1.3.17.2. ComfyUI coat studies were rendered (scripts/art/comfy_bovids_paint.py) but the paint script does not read them: no generated pixels are in these sprites. Krita 5.3.5 was attempted once and hung without output. All assets have reference status pending curation.",
+  "intro": "The six frames are Blender 5.1.2 poses, shaded procedurally by scripts/art/paint_bovids.py and finished in Aseprite 1.3.17.2. ComfyUI coat studies were rendered (scripts/art/comfy_bovids_paint.py) but the paint script does not read them: no generated pixels are in these sprites. Krita 5.3.5 was attempted once and hung without output. All assets have reference status pending curation.",
   "items": [
     {
       "key": "hus_cattle_idle",
@@ -35,7 +35,7 @@
       "max_px": 72,
       "origin": "authored",
       "description": "Cattle standing: brown and white cow, no hump, faces right.",
-      "post": "Brown/cream coat clusters painted without changing the standing silhouette."
+      "post": "Pose shading deepened per coat with top-left light, belly shade and hair strokes."
     },
     {
       "key": "hus_cattle_act",
@@ -45,7 +45,7 @@
       "max_px": 72,
       "origin": "authored",
       "description": "Cattle grazing, no hump.",
-      "post": "Brown/cream coat clusters painted; the pose grass tuft is removed so scene terrain shows."
+      "post": "Pose shading deepened; the pose grass tuft is removed so scene terrain shows."
     },
     {
       "key": "hus_zebu_idle",
@@ -55,7 +55,7 @@
       "max_px": 72,
       "origin": "authored",
       "description": "Zebu standing: red-brown cow with a shoulder hump, faces right.",
-      "post": "Layered russet short-fur clusters; pale belly bar integrated into the coat."
+      "post": "Upswept horns, long drooping ear and dewlap modelled; pose shading deepened."
     },
     {
       "key": "hus_zebu_act",
@@ -65,7 +65,7 @@
       "max_px": 72,
       "origin": "authored",
       "description": "Zebu walking: red-brown cow with a shoulder hump.",
-      "post": "Layered russet short-fur clusters without changing the walking silhouette."
+      "post": "Upswept horns, long drooping ear and dewlap modelled; pose shading deepened."
     },
     {
       "key": "hus_buffalo_idle",
@@ -75,7 +75,7 @@
       "max_px": 76,
       "origin": "authored",
       "description": "Water buffalo standing: dark grey, swept-back horns, simple red rope halter with the rope hanging.",
-      "post": "Sparse charcoal coat clusters; red rope halter drawn behind the horns, down the cheek and round the muzzle with loose lead."
+      "post": "Charcoal-grey volume shading; red rope halter drawn behind the horns, down the cheek and round the muzzle with loose lead."
     },
     {
       "key": "hus_buffalo_act",
@@ -85,7 +85,7 @@
       "max_px": 76,
       "origin": "authored",
       "description": "Water buffalo walking with its halter and rope.",
-      "post": "Sparse charcoal coat clusters; red rope halter drawn behind the horns, down the cheek and round the muzzle with loose lead."
+      "post": "Charcoal-grey volume shading; red rope halter drawn behind the horns, down the cheek and round the muzzle with loose lead."
     }
   ]
 }

@@ -85,3 +85,16 @@ for (const key of ['hus_buffalo_idle', 'hus_buffalo_act', 'hus_cattle_idle', 'hu
     assert.deepEqual(lost, []);
   });
 }
+
+for (const key of ['hus_buffalo_idle', 'hus_buffalo_act']) {
+  test(`${key}: the coat keeps volume shading and is not a flat near-black blob`, () => {
+    const png = read(key);
+    const lum = pixels(png, (r, g, b) => !(r > 150 && g < 80 && b < 70) && !(r === 42 && g === 26 && b === 20))
+      .map(([x, y]) => png.data.subarray((y * png.width + x) * 4, (y * png.width + x) * 4 + 3))
+      .map(([r, g, b]) => 0.3 * r + 0.55 * g + 0.15 * b)
+      .sort((a, b) => a - b);
+    const at = (q) => lum[Math.floor(q * (lum.length - 1))];
+    assert.ok(at(0.9) - at(0.1) >= 60, `tonal range ${at(0.9) - at(0.1)}`);
+    assert.ok(at(0.5) >= 70, `median ${at(0.5)}`);
+  });
+}

@@ -1,8 +1,10 @@
-"""Cleanup/paint pass for the card #727 bovids.
+"""Paint pass for the card #727 bovids.
 
-Krita's unattended export is known to hang on this machine. This documented
-Pillow fallback keeps the accepted Blender silhouettes while translating the
-ComfyUI coat treatment into deliberate pixel clusters for Aseprite finishing.
+Takes the lit Blender pose frames (scripts/art/poses_bovids/frames) and keeps their
+volume shading: it deepens contrast per coat, adds top-left light and belly shade,
+lines the overlaps between body parts, and ties the buffalo halter on. The silhouette
+is never cut into, except to remove the grass tuft under the grazing cow.
+Krita's unattended export hangs on this machine, hence Pillow. No generated pixels.
 """
 import argparse
 from pathlib import Path
@@ -12,19 +14,8 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 OUTLINE = np.array((42, 26, 20), dtype=np.uint8)
-CATTLE_BROWN = np.array([(70, 35, 25), (105, 52, 32), (142, 72, 40), (176, 94, 48), (204, 126, 66)], dtype=np.uint8)
-CATTLE_CREAM = np.array([(159, 140, 108), (202, 190, 151), (230, 220, 178), (247, 239, 199)], dtype=np.uint8)
-ZEBU = np.array([(67, 35, 25), (101, 48, 27), (135, 59, 28), (168, 73, 30), (197, 93, 37), (224, 124, 51)], dtype=np.uint8)
-BUFFALO = np.array([(37, 37, 35), (51, 52, 48), (65, 67, 62), (80, 82, 75), (98, 99, 88)], dtype=np.uint8)
 RED = (190, 38, 30, 255)
 CROSS = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
-
-
-def texture_index(x, y, level, count, seed):
-    # Horizontal two-pixel clusters read as short coat, not procedural static.
-    stroke = ((x // 2) * 17 + y * 11 + seed * 23) % 29
-    delta = -1 if stroke in (0, 1, 7) else (1 if stroke in (13, 14, 21) else 0)
-    return int(np.clip(level + delta, 0, count - 1))
 
 
 def strip_ground(data):
@@ -46,63 +37,77 @@ def strip_ground(data):
     data[grass | orphan] = 0
 
 
+def coat_masks(rgb, alpha):
+    """Split a pose into coat families so each one gets its own tonal range."""
+    r, g, b = (rgb[..., i].astype(float) for i in range(3))
+    top, low = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    pale = alpha & (low > 135) & (top - low < 110)
+    grey = alpha & ~pale & (r < g * 1.3)
+    warm = alpha & ~pale & ~grey
+    return pale, grey, warm
+
+
+def shade(rgb, alpha, name):
+    """Deepen the pose lighting into pixel-art volume. Returns painted RGB."""
+    source = rgb.astype(float)
+    value = source @ (0.3, 0.55, 0.15)
+    ink = alpha & (rgb == OUTLINE).all(axis=2)
+    body = alpha & ~ink
+    light = value.copy()
+    pale, grey, warm = coat_masks(rgb, body)
+    for mask, contrast, lift in ((pale, 1.35, 0), (grey, 1.9, 16 if "buffalo" in name else 0), (warm, 1.5, 4)):
+        if mask.any():
+            mid = np.median(value[mask])
+            light[mask] = mid + lift + (value[mask] - mid) * contrast
+
+    # Belly and inner legs sit in shade; the back catches the sun.
+    for x in range(alpha.shape[1]):
+        ys = np.flatnonzero(alpha[:, x])
+        if ys.size:
+            span = max(1, ys[-1] - ys[0])
+            light[ys, x] *= 1.14 - 0.3 * (ys - ys[0]) / span
+
+    # One-to-two pixel rim: lit from the upper left, shaded to the lower right.
+    def outside(dy, dx):
+        return body & ~ndi.shift(body.astype(np.uint8), (dy, dx), order=0).astype(bool)
+
+    light[outside(1, 1)] *= 1.22
+    light[outside(2, 2) & ~outside(1, 1)] *= 1.08
+    light[outside(-2, -2)] *= 0.78
+
+    # Line the overlaps between parts: the darker side of a hard tonal step.
+    brighter = ndi.grey_dilation(np.where(body, value, 0), footprint=CROSS)
+    light[body & (brighter - value > 14) & ~pale] *= 0.74
+
+    # Short slanted hair strokes on the coat.
+    yy, xx = np.indices(alpha.shape)
+    stroke = (xx * 3 + yy * 5 + (yy // 3) * 7) % 23
+    coat = body & ~pale
+    light[coat & (stroke < 2)] *= 0.88
+    light[coat & (stroke == 11)] *= 1.12
+
+    light = np.clip(np.round(light / 13) * 13, 24, 250)
+    painted = source * (light / np.maximum(value, 1))[..., None]
+    # Hue shift: shadows go warm brown, highlights go straw, as in the Act 1 sprites.
+    tone = np.clip((light - 110) / 110, -1, 1)[..., None]
+    painted += np.where(tone < 0, -tone * np.array((8, 0, -7)), tone * np.array((10, 6, -8)))
+    painted = np.clip(painted, 0, 255).astype(np.uint8)
+    # Eyes keep their authored values so the face stays readable.
+    eye = body & (ndi.uniform_filter((value < 50).astype(float), 5) > 0.04) & (ndi.maximum_filter(value, 5) > 215)
+    painted[eye & ~pale] = rgb[eye & ~pale]
+    painted[~body] = rgb[~body]
+    return painted
+
+
 def paint(path, output):
     image = Image.open(path).convert("RGBA")
     data = np.array(image)
     strip_ground(data)
-    rgb = data[..., :3]
-    alpha = data[..., 3] > 0
     name = path.stem
-    inner = ndi.binary_erosion(alpha, structure=CROSS, border_value=0)
-    rim = alpha & ~inner
-    h, w = alpha.shape
-    seed = sum(map(ord, name))
-    original = rgb.copy()
-    luminance = original.astype(int).sum(axis=2) / 3
-
-    for y in range(h):
-        for x in range(w):
-            if not inner[y, x]:
-                continue
-            r, g, b = map(int, original[y, x])
-            if name.startswith("hus_cattle"):
-                # Keep eyes, horns and the pink muzzle as authored accents.
-                if r > g * 1.28 and b > g * 0.82:
-                    continue
-                cream = min(r, g, b) > 112 and max(r, g, b) - min(r, g, b) < 105
-                palette = CATTLE_CREAM if cream else CATTLE_BROWN
-                level = round((luminance[y, x] / 255) * (len(palette) - 1))
-                rgb[y, x] = palette[texture_index(x, y, level, len(palette), seed)]
-            elif name.startswith("hus_zebu"):
-                # Preserve neutral horn/eye pixels. Repaint the old pale belly bar
-                # into the coat so it no longer reads as a separate object.
-                neutral = max(r, g, b) - min(r, g, b) < 28
-                if neutral and (y < h * 0.42 or x > w * 0.72):
-                    continue
-                level = round((luminance[y, x] / 255) * (len(ZEBU) - 1))
-                # Shade under the belly and behind the hump with broad paint bands.
-                if y > h * 0.63:
-                    level -= 1
-                if y < h * 0.32 and x < w * 0.58:
-                    level += 1
-                rgb[y, x] = ZEBU[texture_index(x, y, level, len(ZEBU), seed)]
-            else:
-                # Preserve red rope, warm horns/hooves and the eye.
-                red = r > g * 1.35 and r > b * 1.2
-                warm = r > b * 1.28 and g > b * 1.08
-                bright_eye = max(r, g, b) > 155 and x > w * 0.62
-                if red or warm or bright_eye:
-                    continue
-                level = round((luminance[y, x] / 255) * (len(BUFFALO) - 1))
-                if y > h * 0.65:
-                    level -= 1
-                rgb[y, x] = BUFFALO[texture_index(x, y, level, len(BUFFALO), seed)]
-
-    rgb[rim] = OUTLINE
-    data[..., :3] = rgb
+    alpha = data[..., 3] > 0
+    data[..., :3] = shade(data[..., :3], alpha, name)
     data[..., 3] = np.where(alpha, 255, 0)
     result = Image.fromarray(data, "RGBA")
-
     if name.startswith("hus_buffalo"):
         draw_halter(result, name)
     result.crop(result.getbbox()).save(output)

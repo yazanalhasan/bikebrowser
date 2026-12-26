@@ -98,8 +98,8 @@ def build(key, act):
     else:
         # The shoulder hump and the hanging dewlap distinguish the zebu.
         oval((7, 0, 43), (8.8, 9, 11.8), "#d96a2a", 14)
-        oval((14, 0, 28), (5.2, 6, 10.5), point, -17)
-        oval((16, -4, 28), (3, 2, 7.4), "#de804b", -17)
+        oval((15, 0, 27), (5.6, 6, 12), point, -24)
+        oval((17.5, -5, 24.5), (3.2, 2, 9.5), "#efad6b", -24)
         oval((-4, 0, 21.5), (13, 8, 4.25), "#e29361")
 
     # The poll, muzzle, markings and ears travel in a single head frame.
@@ -134,9 +134,12 @@ def build(key, act):
     # Far ear peeks past the forehead. The near ear hangs low on a zebu.
     droop = not (dairy or buffalo)
     detail(6.2, 4, 4.2, (4.8, 2, 2.4), point, 21)
-    ex, ez, tilt = (-7, 0, 47) if droop else (-8, 3.4, 8)
-    detail(ex, -5.6, ez, (6, 2.6, 3.1), point, tilt)
-    detail(ex - .6, -7.5, ez - .2, (4.3, 1, 1.65),
+    ex, ez, tilt = (-6.5, -3.5, 62) if droop else (-8, 3.4, 8)
+    if droop:
+        detail(ex, -7.6, ez, (8.2, 2.6, 3.4), "#6b2c17", tilt)
+    else:
+        detail(ex, -5.6, ez, (6, 2.6, 3.1), point, tilt)
+    detail(ex - .6, -10.2 if droop else -7.5, ez - .2, (5.4 if droop else 4.3, 1, 1.65),
            "#ba7863" if buffalo else "#e89378", tilt)
     if buffalo:
         # Long crescent horns with dark bases and paler worn tips.
@@ -149,11 +152,17 @@ def build(key, act):
                 cone(arc[i], arc[i + 1], r1, r2, "#382b27" if i < 2 else "#9e846a")
                 if i:
                     oval(arc[i], (r1, r1, r1), "#463733")
+    elif not dairy:
+        # Zebu horns: thick, upswept and clear of the hump.
+        for x, y in [(1, -2), (6, 2)]:
+            elbow = p(x + 2.2, y, 13)
+            cone(p(x, y, 6), elbow, 2.5, 1.8, horn)
+            cone(elbow, p(x + 1.2, y, 19), 1.8, .5, "#ffe6af")
     else:
         for x, y, sign in [(-3, -2, -1), (4, 2, 1)]:
             elbow = p(x + sign * 1.6, y, 10)
             cone(p(x, y, 6), elbow, 2.1, 1.4, horn)
-            cone(elbow, p(x + sign * 2, y, 14 if dairy else 12), 1.45, .22, "#ffe6af")
+            cone(elbow, p(x + sign * 2, y, 14), 1.45, .22, "#ffe6af")
 
     detail(5.8, -1.8, -8.1, (5.9, 6.2, 4.1), nose)
     detail(6.8, -7.5, -7.8, (1.25, .85, 1.1), ink, 18)
