@@ -179,7 +179,8 @@ test('the base scene grows ground through groundApron and keeps the tile pattern
 
 test('the rigs, the lake plate and the Dry Wash bake all carry on past the room', () => {
   const rig = read('src/renderer/game/scenes/LabRigBase.js');
-  assert.match(rig, /this\.addGroundTexture\(ART\.materiallab_wall_backdrop, 0, 0, w, h/);
+  // The wall is a painting fitted over the view (tests/lab-wall-cover), not a tile.
+  assert.match(rig, /this\._drawWall\(\);/);
   assert.match(rig, /this\.addGroundTexture\(ART\.materiallab_floor,/);
   assert.match(read('src/renderer/game/scenes/DryWashScene.js'), /if \(baked\) this\.addMirrorApron\(baked\);/);
   assert.match(read('src/renderer/game/scenes/LocalSceneBase.js'),

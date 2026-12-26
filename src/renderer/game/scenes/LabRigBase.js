@@ -38,6 +38,7 @@ import { hudReservedRects } from '../ui/safeZones.js';
 import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { layoutReadout } from '../utils/readoutLines.js';
 import { localCameraFit } from '../utils/localCameraFit.js';
+import { coverRect } from '../utils/coverRect.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -605,9 +606,7 @@ export default class LabRigBase extends LocalSceneBase {
     const w = this._worldDim.w, h = this._worldDim.h;
     // Painted lab wall and bench floor. The faint instrument grid stays on
     // top — it is rig chrome that helps read the apparatus, not scenery.
-    if (!this.addGroundTexture(ART.materiallab_wall_backdrop, 0, 0, w, h, { depth: -1 })) {
-      this.add.rectangle(w / 2, h / 2, w, h, COL_BG);
-    }
+    this._drawWall();
     const grid = this.add.graphics();
     grid.lineStyle(1, COL_GRID, 0.25);
     for (let x = 0; x <= w; x += 40) grid.lineBetween(x, 60, x, h - 40);
@@ -615,6 +614,37 @@ export default class LabRigBase extends LocalSceneBase {
     if (!this.addGroundTexture(ART.materiallab_floor, 0, h - 55, w, 55, { depth: 0 })) {
       this.add.rectangle(w / 2, h - 30, w, 50, COL_FLOOR).setDepth(0);
     }
+  }
+
+  /**
+   * The wall is a painting, not a tile: fitted over the whole view, and
+   * fitted again when the window changes shape.
+   */
+  _drawWall() {
+    const key = ART.materiallab_wall_backdrop;
+    const w = this._worldDim.w, h = this._worldDim.h;
+    const wall = this.addBackdropTexture(key, 0, 0, w, h, { depth: -1, apron: false });
+    if (!wall) {
+      this.add.rectangle(w / 2, h / 2, w, h, COL_BG);
+      return;
+    }
+    const fit = () => {
+      const cam = this.cameras?.main;
+      if (!cam) return;
+      const view = localCameraFit({
+        camWidth: cam.width, camHeight: cam.height,
+        worldWidth: w, worldHeight: h, mode: 'contain',
+      });
+      const r = coverRect({
+        viewWidth: view.viewWidth, viewHeight: view.viewHeight,
+        worldWidth: w, worldHeight: h,
+        artWidth: wall.width, artHeight: wall.height,
+      });
+      wall.setPosition(r.x, r.y).setDisplaySize(r.w, r.h);
+    };
+    fit();
+    this.scale.on('resize', fit);
+    this.events.once('shutdown', () => this.scale.off('resize', fit));
   }
 
   _drawTitle() {
