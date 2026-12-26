@@ -70,6 +70,26 @@ def build(i):
         for x in (-8,4):
             rod((x,-4,24),(x+9,-4,42),1.9,blue)
             box(x+10,-4,44,5,4,4,blue,1.5,-.45)
+    elif i==1:
+        # Side view of the wheel with the rim brake at the top: black tyre,
+        # wide silver rim, and the red pad sitting on the rim, below the tyre.
+        ring(0,0,32,27.5,4.2,black)
+        for k in range(40):
+            a=k*pi/20
+            oval((20.4*cos(a),0,32+20.4*sin(a)),(2.6,1.2,2.6),metal)
+        for k in range(12):
+            a=k*pi/6+.13
+            rod((0,0,32),(19*cos(a),0,32+19*sin(a)),.55,white)
+        disc(0,-3,32,5,blue,5)
+        disc(0,-7,32,2,gold,4)
+        # One-piece caliper reaching over the tyre from its pivot.
+        path([(0,-9,66),(-12,-9,61),(-12,-9,50)],2.4,blue)
+        path([(0,-9,66),(10,-9,68),(14,-9,62)],2.2,blue)
+        disc(0,-12,66,3.2,gold,3)
+        box(-11.8,-11,48.8,10,6,4.6,red,1,-.61)
+        # Brake cable from the lever side, clamped by the pinch bolt.
+        path([(14,-9,62),(24,-9,70),(36,-9,66)],1.3,black)
+        disc(14,-12,62,2.6,metal,3)
     elif i in (2,18):
         ring(0,0,35,27,8 if i==18 else 5,black)
         ring(0,-3,35,23,2,metal)
@@ -98,24 +118,6 @@ def build(i):
             for k in range(10):
                 h=13-k
                 box(-40+1.8*k,0,h/2,2.2,14,h,gold,.25)
-    elif i==1:
-        # Cut across the wheel at its top. Both shoes meet the flat rim
-        # sidewalls below the tire bead, with a clear gap to the rubber.
-        oval((0,0,43),(14,10,13),black)
-        for x in (-8,0,8):
-            box(x,-8,45,3,3,8,'#455565',1)
-        box(0,0,23,23,14,18,metal,1)
-        box(0,-8,23,15,2,15,'#d0dee1',1)
-        box(0,-10,23,9,2,11,blue,1)
-        for side in (-1,1):
-            rod((side*3,0,14),(side*9,0,1),1.4,metal)
-            path([(26*side,0,6),(29*side,0,36),(15*side,0,64)],3,blue)
-            box(21*side,0,23,13,11,11,red,1)
-            box(13*side,0,23,3,11,10,black,.4)
-            disc(26*side,-4,6,4,gold)
-            disc(26*side,-7,6,1.8,black)
-        rod((-16,0,64),(16,0,64),1.7,metal)
-        rod((0,0,64),(0,0,75),2,black)
     elif i in (3,11):
         box(0,0,6,68,32,10,black,2)
         if i==3:

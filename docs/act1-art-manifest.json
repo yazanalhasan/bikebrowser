@@ -9689,10 +9689,10 @@
       "status": "reference",
       "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
       "size": [
-        72,
-        86
+        76,
+        79
       ],
-      "sha256": "68035d67a8ec43358ced1a881401a4980045ae5c115d38bec78b3fc823ba89e2",
+      "sha256": "3974cad1ae5c10200051e08476fe3e9384e61f470672d178edfd484daa459e02",
       "scenes": "Repair workshops",
       "anchor_hint": "ground",
       "provenance": {

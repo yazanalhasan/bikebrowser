@@ -298,7 +298,7 @@ export const ACT1_ART = Object.freeze({
   "rigs.rig_bleed_brakes": Object.freeze({ key: "rigs.rig_bleed_brakes", path: "game/rigs/rig_bleed_brakes.png", anchor: "ground", width: 76, height: 72, slot: "rig_bleed_brakes" }),
   "rigs.rig_brake_cable": Object.freeze({ key: "rigs.rig_brake_cable", path: "game/rigs/rig_brake_cable.png", anchor: "ground", width: 75, height: 60, slot: "rig_brake_cable" }),
   "rigs.rig_brake_pads": Object.freeze({ key: "rigs.rig_brake_pads", path: "game/rigs/rig_brake_pads.png", anchor: "ground", width: 71, height: 64, slot: "rig_brake_pads" }),
-  "rigs.rig_brakes": Object.freeze({ key: "rigs.rig_brakes", path: "game/rigs/rig_brakes.png", anchor: "ground", width: 72, height: 86, slot: "rig_brakes" }),
+  "rigs.rig_brakes": Object.freeze({ key: "rigs.rig_brakes", path: "game/rigs/rig_brakes.png", anchor: "ground", width: 76, height: 79, slot: "rig_brakes" }),
   "rigs.rig_cargo_rack": Object.freeze({ key: "rigs.rig_cargo_rack", path: "game/rigs/rig_cargo_rack.png", anchor: "ground", width: 82, height: 73, slot: "rig_cargo_rack" }),
   "rigs.rig_caulk": Object.freeze({ key: "rigs.rig_caulk", path: "game/rigs/rig_caulk.png", anchor: "ground", width: 74, height: 69, slot: "rig_caulk" }),
   "rigs.rig_chain_tension": Object.freeze({ key: "rigs.rig_chain_tension", path: "game/rigs/rig_chain_tension.png", anchor: "ground", width: 77, height: 39, slot: "rig_chain_tension" }),
