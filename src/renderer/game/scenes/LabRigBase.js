@@ -47,6 +47,7 @@ const DEFAULT_TEST_DURATION_MS = 3500;
 
 // Visual palette shared across rigs.
 const COL_BG = 0x2a2a32;
+const PORTRAIT_WALL_SHADE = 0x808080;
 const COL_FLOOR = 0x35353f;
 const COL_GRID = 0x4a4a55;
 const COL_PANEL = 0x1c1d22;
@@ -641,6 +642,10 @@ export default class LabRigBase extends LocalSceneBase {
         artWidth: wall.width, artHeight: wall.height,
       });
       wall.setPosition(r.x, r.y).setDisplaySize(r.w, r.h);
+      // Upright, the headings sit straight on the blackboard: shade the
+      // wall so its chalk does not read through them.
+      if (view.viewHeight > view.viewWidth) wall.setTint(PORTRAIT_WALL_SHADE);
+      else wall.clearTint();
     };
     fit();
     this.scale.on('resize', fit);
