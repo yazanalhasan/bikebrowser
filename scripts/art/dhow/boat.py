@@ -110,11 +110,22 @@ for z in [52,68]: box(60,-8,z,15,12,3,sea)
 oval((60,-8,70),(3,3,3),red)
 finish(4,before)
 before=start()
-box(-5,-12,31,45,18,17,wood)
-box(-5,-12,40,48,20,5,red)
-for x in [-23,-12,1,12]:
-    box(x,-22,32,3,2,20,sun)
-box(-6,-23,33,8,3,6,milk)
+# Low hatch, cross-braced tea crate and a strapped chest.
+box(-6,-10,24,46,20,5,ink)
+box(-6,-10,26,46,20,2,wood)
+box(-17,-10,36,19,17,18,wood)
+for x in [-25,-9]:
+    box(x,-19,36,2,2,18,sun)
+for z in [28,44]:
+    box(-17,-19,z,18,2,2,sun)
+rod((-25,-20,28),(-9,-20,44),1.5,sun)
+rod((-25,-20,44),(-9,-20,28),1.5,sun)
+box(5,-11,32,22,18,12,wood)
+box(5,-11,39,23,19,5,red)
+for x in [-3,13]:
+    box(x,-21,34,2.6,2,15,sun)
+    box(x,-11,42,2.6,19,1.5,sun)
+box(5,-22,37,5,2,5,milk)
 finish(8,before)
 for mask in range(16):
     for bit,objects in groups.items():

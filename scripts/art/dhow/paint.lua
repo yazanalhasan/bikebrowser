@@ -128,31 +128,89 @@ end
 local function base()
   start(88,88);oval(44,73,40,10,wood);oval(44,70,40,10,sand)
 end
-base()
-cliff(43,10,32,60,clay,wood)
-rect(22,32,44,40,'f6b570')
-for i=0,3 do
-  rect(21+i*4,28-i*4,46-i*8,4,sand);rect(21+i*4,31-i*4,46-i*8,1,wood)
+local light,peach,rust,brown='ffda95','eb9b5a','b55532','803c2b'
+-- Sandstone strata follow the top and the weathered sides of each mass.
+local function ridge(y,l,r)
+  local side=math.max(2,math.floor((r-l)*.22+sin(y*.31)*2))
+  local lip=y%11==3 or y%13==8
+  rect(l,y,r-l+1,1,lip and rust or clay)
+  rect(l,y,math.max(2,r-l-side),1,lip and clay or peach)
+  rect(l,y,2,1,lip and peach or light)
+  rect(r-side+1,y,side,1,lip and brown or rust)
+  rect(r-1,y,2,1,brown)
+  if r-l>12 then rect(l+3+y*17%(r-l-8),y,2+y%3,1,y%3==0 and light or clay) end
 end
-for _,x in ipairs{24,32,52,60} do rect(x,34,4,36,cream);rect(x-1,36,6,2,wood) end
-rect(39,50,10,22,umber);rect(36,47,16,3,wood)
+local function ground()
+  oval(46,72,34,5,clay)
+  for i=1,12 do rect(13+i*17%59,76+i%3,2+i%3,1,i%2==0 and light or peach) end
+end
+base();ground()
+for y=8,70 do
+  local w=math.floor(21+math.min(10,(y-8)*1.6)+sin(y*.3)*2)
+  ridge(y,44-w,44+w)
+end
+-- Four pilasters and paired inward-descending half merlons.
+rect(20,31,48,41,rust);rect(21,34,45,36,'f2a95f')
+for i=0,4 do
+  local top=13+4*i
+  for _,x in ipairs{20+5*i,63-5*i} do
+    rect(x,top-2,5,33-top,brown);rect(x,top,5,32-top,sand)
+    rect(x,top,5,1,cream);rect(x+4,top+1,1,31-top,peach)
+  end
+end
+rect(18,31,52,5,brown);rect(18,31,52,2,light);rect(19,33,50,1,clay)
+for _,x in ipairs{23,31,52,60} do
+  rect(x,37,6,33,clay);rect(x,38,4,32,sand);rect(x,38,2,32,light)
+  rect(x-1,36,7,2,cream);rect(x-1,38,7,1,wood)
+  rect(x-1,68,7,2,light)
+end
+rect(38,50,12,20,brown);rect(40,51,9,19,I)
+rect(36,47,16,3,wood);rect(36,47,16,1,cream)
+for j=0,4 do rect(43-j,42+j,2*j+2,1,clay) end
+rect(19,70,50,2,sand);rect(17,72,54,2,light)
 save('hegra')
-base()
-for y=0,55 do
-  local x=math.floor(9*math.sin(y/16))
-  rect(9+x,15+y,65-x,1,wood)
-  rect(9+x,15+y,56-x,1,y%10<2 and 'e38d55' or clay)
+base();ground()
+-- Rounded wind-worn shoulder and a tapering column separated by a high arch.
+for y=10,71 do
+  local t=y-10
+  local l=math.floor(32-24*math.sqrt(math.max(0,1-((y-36)/26)^2)))
+  if y>36 then l=math.floor(8+4*sin((y-36)*.09)) end
+  local r=math.floor(40+math.min(31,math.sqrt(t)*7)+sin(y*.28))
+  if y<34 then
+    ridge(y,l,r)
+  else
+    local a=math.min(12,math.floor(math.sqrt(y-34)*3))
+    ridge(y,l,55-a)
+    local bend=math.floor(4*sin((y-32)*.082))
+    ridge(y,55+a+bend,75+bend+math.max(0,y-66))
+  end
 end
-for y=0,42 do
-  local r=math.floor(math.min(13,math.sqrt(y)*3))
-  if y<27 then for x=52-r,52+r do A:drawPixel(x,36+y,0) end else rect(52-r,36+y,r*2+1,1,sand) end
+for y=18,48 do
+  local x=math.floor(38+6*sin((y-18)*.13))
+  rect(x,y,3,1,rust);p(x-1,y,light)
 end
-oval(48,19,23,9,clay);line(28,15,59,15,sand,2)
 save('elephant_rock')
-base()
-cliff(19,19,17,49,clay,wood);cliff(61,9,18,60,clay,umber)
-line(39,70,41,46,cream,3);line(41,46,35,38,cream,2)
-rect(42,48,22,10,deep);rect(50,58,4,14,wood);line(46,52,59,52,mint,2)
+base();ground()
+for y=9,70 do
+  local x=math.floor(sin(y*.24)*2)
+  ridge(y,37+x-math.min(4,y//10),math.min(80,62+y//2)+x)
+  if y>19 then ridge(y,math.max(5,18-y//4)+x,27+x) end
+end
+-- Incised strokes suggest panels of carvings without inventing readable text.
+for row=0,2 do
+  for col=0,3 do
+    local x,y=40+col*7,24+row*12+col%2
+    local k=(col+row*3)%4
+    for d=1,0,-1 do
+      local c=d==1 and light or umber
+      line(x,y+d,x,y+7+d,c)
+      line(x,y+3+d,x+4,y+k+d,c)
+      if k==1 then line(x+4,y+d,x+4,y+6+d,c)
+      elseif k==2 then line(x,y+6+d,x+4,y+4+d,c)
+      else line(x+1,y+3+d,x+4,y+7+d,c) end
+    end
+  end
+end
 save('jabal_ikmah')
 base()
 for y=60,76,4 do line(6,y,80,y,umber,2) end
@@ -161,6 +219,15 @@ rect(13,32,53,24,deep);rect(47,16,26,40,jade);rect(43,13,34,5,red)
 rect(53,21,13,13,mint);rect(18,18,8,16,umber);rect(14,15,16,5,umber)
 rect(8,49,68,6,red);rect(10,36,6,9,sand)
 for _,x in ipairs{22,42,63} do oval(x,56,9,9,I);oval(x,56,7,7,clay);oval(x,56,3,3,sand) end
+rect(13,32,34,2,aqua);rect(15,45,33,4,'112e46')
+rect(43,13,34,2,peach);rect(47,18,26,2,pine);rect(48,20,2,26,leaf)
+rect(53,21,13,2,deep);rect(59,22,2,12,wood);rect(66,21,2,25,pine)
+rect(9,49,66,1,sand);rect(14,15,16,1,clay)
+for x=22,42,10 do rect(x,34,2,11,sea);rect(x+2,34,1,11,deep) end
+for _,x in ipairs{22,42,63} do
+  for i=0,7 do line(x,56,x+floor(6*cos(i*.785)),56+floor(6*sin(i*.785)),wood) end
+  oval(x,56,3,3,sand)
+end
 line(22,55,62,55,cream,2);save('hejaz_railway')
 local function chest(x,y)
   rect(x,y,34,24,wood);rect(x,y,34,8,red);rect(x+1,y,32,2,sand)
