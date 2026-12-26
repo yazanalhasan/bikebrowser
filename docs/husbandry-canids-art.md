@@ -19,5 +19,9 @@ The four dog pairs were painted from the `58db04c1~1` pre-render cuts. Blender s
 
 ```powershell
 python scripts/art/paint_canids.py --stage <stage> --pose-dir <blender-reference-dir>
+python scripts/art/fix_canids_455.py block
+python scripts/art/fix_canids_455.py legs
+python scripts/art/fix_canids_455.py specks
+node scripts/generate-act1-art-registry.mjs
 python scripts/art/husbandry_evidence.py --group canids --ref dog_brown bighorn_sheep --ground dogpark_grass
 ```

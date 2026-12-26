@@ -2,7 +2,8 @@
 """Scratch in-scene composites for a husbandry sprite group: the new sprites on the Act 1 ground at the three
 review viewports (1280x720, 1024x768, 390x844), at 1x and 3x, beside Act 1 originals.
     python scripts/art/husbandry_evidence.py --group canids --ref dog_brown dog_poodle --ground dogpark_grass
-Writes docs/husbandry-<group>-art-evidence/<group>_{desktop_1280x720,tablet_1024x768,phone_390x844}.png and a contact sheet.
+Writes docs/husbandry-<group>-art-evidence/<group>_{desktop_1280x720,tablet_1024x768,phone_390x844}.png, a 3x sheet of
+every sprite (<group>_3x_all.png, since the viewports only fit a few) and a contact sheet.
 """
 import argparse, glob, os
 from PIL import Image, ImageDraw
@@ -53,6 +54,9 @@ def main():
         d.text((8, y + 2), '3x: Act 1 original (left) beside new sprites', fill=(20, 12, 8, 255))
         y = flow(im, ref[:1] + new[: (2 if w < 600 else 4)], y + 16, w, scale=3) if h - y > 100 else y
         im.convert('RGB').save(os.path.join(out, '%s_%s_%dx%d.png' % (a.group, name, w, h)))
+    big = tile(ground, 1280, 40 + (len(ref) + len(new) + 3) // 4 * 340)
+    end = flow(big, ref + new, 20, big.width, scale=3)
+    big.crop((0, 0, big.width, end)).convert('RGB').save(os.path.join(out, '%s_3x_all.png' % a.group))
     sheet = Image.new('RGBA', (900, 40 + ((len(new) + 4) // 5) * 150), (150, 190, 120, 255))
     flow(sheet, new, 20, 900)
     sheet.convert('RGB').save(os.path.join(REPO, 'docs', 'husbandry-%s-contact-sheet.png' % a.group))

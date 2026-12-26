@@ -118,6 +118,10 @@ def finalize(stage: Path) -> None:
     markdown += "| key | size | sha256 | seed |\n|---|---:|---|---:|\n" + "\n".join(rows) + "\n\n"
     markdown += ("## Rebuild\n\n```powershell\n"
                  "python scripts/art/paint_canids.py --stage <stage> --pose-dir <blender-reference-dir>\n"
+                 "python scripts/art/fix_canids_455.py block\n"
+                 "python scripts/art/fix_canids_455.py legs\n"
+                 "python scripts/art/fix_canids_455.py specks\n"
+                 "node scripts/generate-act1-art-registry.mjs\n"
                  "python scripts/art/husbandry_evidence.py --group canids --ref dog_brown bighorn_sheep --ground dogpark_grass\n"
                  "```\n")
     (ROOT / "docs/husbandry-canids-art.md").write_text(markdown, encoding="utf-8")
