@@ -29,9 +29,24 @@ def texture_index(x, y, level, count, seed):
     return int(np.clip(level + delta, 0, count - 1))
 
 
+def strip_ground(data):
+    """Remove the grass tuft in the pose reference, and the ink that only outlined it."""
+    r, g, b = (data[..., i].astype(float) for i in range(3))
+    alpha = data[..., 3] > 0
+    grass = alpha & (g > r * 1.12) & (g > b)
+    if not grass.any():
+        return
+    ink = alpha & (data[..., :3] == OUTLINE).all(axis=2)
+    around = np.ones((3, 3), dtype=bool)
+    body = alpha & ~grass & ~ink
+    orphan = ink & ndi.binary_dilation(grass, structure=around) & ~ndi.binary_dilation(body, structure=around)
+    data[grass | orphan] = 0
+
+
 def paint(path, output):
     image = Image.open(path).convert("RGBA")
     data = np.array(image)
+    strip_ground(data)
     rgb = data[..., :3]
     alpha = data[..., 3] > 0
     name = path.stem
@@ -57,8 +72,8 @@ def paint(path, output):
                 continue
             r, g, b = map(int, original[y, x])
             if name.startswith("hus_cattle"):
-                # Keep grass, eyes, horns and the pink muzzle as authored accents.
-                if g > r * 1.12 or (r > g * 1.28 and b > g * 0.82):
+                # Keep eyes, horns and the pink muzzle as authored accents.
+                if r > g * 1.28 and b > g * 0.82:
                     continue
                 cream = min(r, g, b) > 112 and max(r, g, b) - min(r, g, b) < 105
                 palette = CATTLE_CREAM if cream else CATTLE_BROWN

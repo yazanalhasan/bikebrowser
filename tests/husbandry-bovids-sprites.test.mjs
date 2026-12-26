@@ -4,9 +4,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { PNG } from 'pngjs';
 
 test('provenance does not credit a generator whose pixels are not in the sprites', () => {
   // scripts/art/paint_bovids.py paints the Blender poses procedurally; it never reads the ComfyUI output.
   const rows = JSON.parse(fs.readFileSync(new URL('../docs/husbandry-bovids-art.provenance.json', import.meta.url), 'utf8'));
   assert.deepEqual(rows.filter((r) => r.origin !== 'authored' || r.prompt || r.seed).map((r) => r.key), []);
+});
+
+const read = (key) => PNG.sync.read(fs.readFileSync(new URL(`../public/game/husbandry/bovids/${key}.png`, import.meta.url)));
+
+/** Opaque pixels matching `match(r, g, b)`, as [x, y]. */
+function pixels(png, match) {
+  const out = [];
+  for (let y = 0; y < png.height; y += 1) {
+    for (let x = 0; x < png.width; x += 1) {
+      const [r, g, b, a] = png.data.subarray((y * png.width + x) * 4, (y * png.width + x) * 4 + 4);
+      if (a && match(r, g, b)) out.push([x, y]);
+    }
+  }
+  return out;
+}
+
+test('the grazing cow has no baked-in ground: the scene terrain supplies it', () => {
+  assert.deepEqual(pixels(read('hus_cattle_act'), (r, g, b) => g > r * 1.12 && g > b), []);
 });

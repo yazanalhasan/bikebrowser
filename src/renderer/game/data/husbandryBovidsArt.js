@@ -11,7 +11,7 @@ export const HUSBANDRY_BOVIDS_ART_DIR = 'game/husbandry/bovids';
 
 export const HUSBANDRY_BOVIDS_ART_SLOTS = Object.freeze([
   Object.freeze({ key: 'hus_cattle_idle', file: 'hus_cattle_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 72, description: "Cattle standing: brown and white cow, no hump, faces right." }),
-  Object.freeze({ key: 'hus_cattle_act', file: 'hus_cattle_act.png', kind: 'sprite', anchor: 'ground', maxPx: 72, description: "Cattle grazing on a grass patch, no hump." }),
+  Object.freeze({ key: 'hus_cattle_act', file: 'hus_cattle_act.png', kind: 'sprite', anchor: 'ground', maxPx: 72, description: "Cattle grazing, no hump." }),
   Object.freeze({ key: 'hus_zebu_idle', file: 'hus_zebu_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 72, description: "Zebu standing: red-brown cow with a shoulder hump, faces right." }),
   Object.freeze({ key: 'hus_zebu_act', file: 'hus_zebu_act.png', kind: 'sprite', anchor: 'ground', maxPx: 72, description: "Zebu walking: red-brown cow with a shoulder hump." }),
   Object.freeze({ key: 'hus_buffalo_idle', file: 'hus_buffalo_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 76, description: "Water buffalo standing: dark grey, swept-back horns, simple red rope halter with the rope hanging." }),

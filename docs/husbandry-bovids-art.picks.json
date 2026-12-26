@@ -44,8 +44,8 @@
       "anchor": "ground",
       "max_px": 72,
       "origin": "authored",
-      "description": "Cattle grazing on a grass patch, no hump.",
-      "post": "Brown/cream coat clusters painted without changing the grazing silhouette or grass patch."
+      "description": "Cattle grazing, no hump.",
+      "post": "Brown/cream coat clusters painted; the pose grass tuft is removed so scene terrain shows."
     },
     {
       "key": "hus_zebu_idle",
