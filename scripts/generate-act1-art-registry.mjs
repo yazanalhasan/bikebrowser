@@ -270,10 +270,21 @@ for (const r of [...sprites.values()].sort((a, b) => a.slot.localeCompare(b.slot
 lines.push('});');
 lines.push('');
 
-lines.push('/** Every image texture Act 1 loads, as {key, path}. */');
+lines.push('/** Image textures loaded at boot, as {key, path}. Repair-rig art (rigs.*) is');
+lines.push(' *  left out: no boot scene draws it. See rigArtLoads. */');
 lines.push('export const ACT1_IMAGE_LOADS = Object.freeze(');
-lines.push('  Object.values(ACT1_ART).map((r) => Object.freeze({ key: r.key, path: r.path })),');
+lines.push("  Object.values(ACT1_ART).filter((r) => !r.key.startsWith('rigs.'))");
+lines.push('    .map((r) => Object.freeze({ key: r.key, path: r.path })),');
 lines.push(');');
+lines.push('');
+lines.push('/** The images one workshop needs, for its rig scene to load when it opens:');
+lines.push(' *  the backdrop plus the named stations. */');
+lines.push('export function rigArtLoads(room, stations) {');
+lines.push("  return ['workshop_' + room, ...stations.map((id) => 'rig_' + id)]");
+lines.push("    .map((slot) => ACT1_ART['rigs.' + slot])");
+lines.push('    .filter(Boolean)');
+lines.push("    .map((r) => ({ key: r.key, path: '/' + r.path }));");
+lines.push('}');
 lines.push('');
 lines.push('/** Look up an art record by texture key. Returns null when unknown. */');
 lines.push('export function getArt(key) {');

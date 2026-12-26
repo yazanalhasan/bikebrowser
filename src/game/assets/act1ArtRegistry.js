@@ -678,10 +678,21 @@ export const ART = Object.freeze({
   "zuzugarage_wall_backdrop": "act1.grounds.zuzugarage_wall_backdrop",
 });
 
-/** Every image texture Act 1 loads, as {key, path}. */
+/** Image textures loaded at boot, as {key, path}. Repair-rig art (rigs.*) is
+ *  left out: no boot scene draws it. See rigArtLoads. */
 export const ACT1_IMAGE_LOADS = Object.freeze(
-  Object.values(ACT1_ART).map((r) => Object.freeze({ key: r.key, path: r.path })),
+  Object.values(ACT1_ART).filter((r) => !r.key.startsWith('rigs.'))
+    .map((r) => Object.freeze({ key: r.key, path: r.path })),
 );
+
+/** The images one workshop needs, for its rig scene to load when it opens:
+ *  the backdrop plus the named stations. */
+export function rigArtLoads(room, stations) {
+  return ['workshop_' + room, ...stations.map((id) => 'rig_' + id)]
+    .map((slot) => ACT1_ART['rigs.' + slot])
+    .filter(Boolean)
+    .map((r) => ({ key: r.key, path: '/' + r.path }));
+}
 
 /** Look up an art record by texture key. Returns null when unknown. */
 export function getArt(key) {
