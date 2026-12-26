@@ -1,0 +1,74 @@
+{
+  "andes:ddc-glosario": {
+    "andes-qusqu": {"pdfPage": 47, "quote": "Qusqu Ciudad capital del Tahuantinsuyo"},
+    "andes-urqu": {"pdfPage": 94, "quote": "Urqu. Macho, cerro"},
+    "andes-sara": {"pdfPage": 60, "quote": "Sara Maíz"},
+    "andes-ayara": {"pdfPage": 10, "quote": "Ayara Quinua silvestre"},
+    "andes-kuntur": {"pdfPage": 29, "quote": "Kuntur Cóndor"},
+    "andes-llama": {"pdfPage": 36, "quote": "Llama Llama"},
+    "andes-paqucha": {"pdfPage": 41, "quote": "Paqucha Alpaca"},
+    "andes-wikuna": {"pdfPage": 84, "quote": "Wik'uña Vicuña"},
+    "andes-wiskacha": {"pdfPage": 85, "quote": "Wisk'acha Vizcacha"},
+    "andes-atuq": {"pdfPage": 10, "quote": "Atuq zorro"},
+    "andes-ukuku": {"pdfPage": 101, "quote": "Ukuku Oso"},
+    "andes-quwi": {"pdfPage": 101, "quote": "Quwi Cuy"},
+    "andes-taruka": {"pdfPage": 101, "quote": "Taruka Venado"},
+    "andes-qinti": {"pdfPage": 52, "quote": "Q'inti Colibrí"},
+    "andes-hampatu": {"pdfPage": 100, "quote": "Hamp'atu Sapo"},
+    "andes-pariwana": {"pdfPage": 41, "quote": "Pariwana Flamenco"},
+    "andes-chuno": {"pdfPage": 32, "quote": "Chuño. De papa. Ch'uñu"},
+    "andes-charki": {"pdfPage": 17, "quote": "Ch'arki Cecina. Carne salada y secada al sol"},
+    "andes-wathiya": {"pdfPage": 81, "quote": "Wathiya Tubérculos cocidos en pequeños hornos"},
+    "andes-awana": {"pdfPage": 10, "quote": "Awana Telar"},
+    "andes-chakitaklla": {"pdfPage": 66, "quote": "Taklla, chaki taklla. Arado de pie", "spelledAs": "chaki taklla"},
+    "andes-waqtana": {"pdfPage": 80, "quote": "Waqtana Objeto para golpear"},
+    "andes-yupana": {"pdfPage": 88, "quote": "Yupana Abaco andino"}
+  },
+  "andes:ddc-chakitaklla": {
+    "andes-chakitaklla": {"pdfPage": 3, "quote": "El museo “Chakitaklla” ha rescatado herramientas"},
+    "andes-allachu": {"pdfPage": 7, "quote": "Allachu Herramienta utilizada para desmalezado"},
+    "andes-waqtana": {"pdfPage": 10, "quote": "Waqtana Herramienta utilizada para desgrane"},
+    "andes-yupana": {"pdfPage": 14, "quote": "Yupana Instrumento utilizado como calculadora"}
+  },
+  "andes:cea-glosario": {
+    "andes-qullu": {"pdfPage": 36, "quote": "Qullu. Cerro"},
+    "andes-quta": {"pdfPage": 27, "quote": "Mama quta. Océano"},
+    "andes-jupha": {"pdfPage": 21, "quote": "Jupha, juyra. Quinua"},
+    "andes-muna": {"pdfPage": 29, "quote": "Muña, q'uwa. Menta"},
+    "andes-iru-wichhu": {"pdfPage": 17, "quote": "Iru wichhu. Paja brava"},
+    "andes-tutura": {"pdfPage": 44, "quote": "Tutura lawa. Palo de totora"},
+    "andes-pariwana": {"pdfPage": 32, "quote": "Parina, pariwana. Flamenco"},
+    "andes-allpachu": {"pdfPage": 9, "quote": "Allpachu. Alpaca"},
+    "andes-mallku": {"pdfPage": 27, "quote": "Mallku. Título de la máxima autoridad de la Marka, cóndor"},
+    "andes-uthurunku": {"pdfPage": 48, "quote": "Uthurunku, titi. Puma, gato montés"},
+    "andes-jampatu": {"pdfPage": 18, "quote": "Jamp'atu. Sapo"},
+    "andes-anu": {"pdfPage": 10, "quote": "Anu. Perro"},
+    "andes-tanta-ay": {"pdfPage": 45, "quote": "T'ant'a. Pan"},
+    "andes-amka": {"pdfPage": 9, "quote": "Amka. Tubérculo. (papa)"},
+    "andes-qhuna": {"pdfPage": 37, "quote": "Qhuna. Molino de piedra"},
+    "andes-walsa": {"pdfPage": 49, "quote": "Walsa, wampu. Balsa, bote, balsa de totora"}
+  },
+  "andes:minam-acora": {
+    "andes-kita-apilla": {"pdfPage": 85, "quote": "en aimara k'ita apilla"},
+    "andes-qachu-chuno": {"pdfPage": 59, "quote": "llamado en aimara qachu chuño"},
+    "andes-lijuana": {"pdfPage": 17, "quote": "en aimara se llama lijuana"},
+    "andes-jupha/jiwra": {"pdfPage": 8, "quote": "Jiwra cojicha o cosecha de quinua", "spelledAs": "Jiwra"}
+  },
+  "andes:bcp-yachaykuna": {
+    "andes-atuq": {"pdfPage": 57, "quote": "Zorro / Zorro / Atuq"},
+    "andes-ukuku": {"pdfPage": 57, "quote": "Oso / Oso / Ukuku"},
+    "andes-quwi": {"pdfPage": 60, "quote": "Cuy / Cuy / Quwi"}
+  },
+  "andes:bcp-kirkinchu": {
+    "andes-kuntur": {"pdfPage": 15, "quote": "KUNTUR Cóndor"}
+  },
+  "andes:unesco-qeswachaka": {
+    "andes-qeswachaka": {"quote": "the Q'eswachaka bridge"}
+  },
+  "andes:qhapaq-nan": {
+    "andes-qhapaq-nan": {"pdfPage": 2, "quote": "conocidos como Qhapaq Ñan —“camino del Inca” o “camino del Señor” en idioma quechua"}
+  },
+  "andes:hms-huayrachina": {
+    "andes-huayrachina": {"pdfPage": 1, "quote": "The word huayrachina comes from Quechua"}
+  }
+}

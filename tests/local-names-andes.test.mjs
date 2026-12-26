@@ -64,3 +64,38 @@ test('the local name leads and records cannot be changed (#392)', () => {
     }
   }
 });
+
+// Lines copied from the opened sources, by source id and record id. `spelledAs`
+// is set where the source writes the name another way. A key like
+// 'andes-jupha/jiwra' is the line behind another name of that record.
+const QUOTES = JSON.parse(fs.readFileSync(new URL('./fixtures/local-names-andes-quotes.json', import.meta.url), 'utf8'));
+const plain = (s) => s.normalize('NFC').replace(/[’‘]/g, "'").toLowerCase();
+
+test('every cited source has a line that writes the name', () => {
+  for (const r of records) {
+    for (const id of r.sourceIds) {
+      const e = QUOTES[id]?.[r.id];
+      assert.ok(e, `${r.id}: no line from ${id}`);
+      assert.ok(plain(e.quote).includes(plain(e.spelledAs ?? r.localName)), `${r.id}: ${id} does not write the name`);
+    }
+  }
+  for (const [id, lines] of Object.entries(QUOTES)) {
+    for (const [key, e] of Object.entries(lines)) {
+      const [rid, other] = key.split('/');
+      if (other) {
+        assert.ok(ANDES_NAMES[rid].alsoKnownAs.some((a) => a.name === other), key);
+        assert.ok(plain(e.quote).includes(plain(other)), key);
+      } else assert.ok(ANDES_NAMES[rid]?.sourceIds.includes(id), `${key}: ${id} is quoted but not cited`);
+    }
+  }
+});
+
+test('a language is claimed only where a cited source states it', () => {
+  const states = {
+    qu: ['andes:ddc-glosario', 'andes:bcp-yachaykuna', 'andes:bcp-kirkinchu', 'andes:qhapaq-nan', 'andes:hms-huayrachina'],
+    ay: ['andes:cea-glosario', 'andes:minam-acora'],
+  };
+  for (const r of records.filter((x) => x.language !== 'und')) {
+    assert.ok(r.sourceIds.some((id) => states[r.language].includes(id)), `${r.id}: ${r.language}`);
+  }
+});

@@ -8,23 +8,24 @@ Card #405, under rulings #391, #392, #393 and #394. Records: `src/renderer/game/
 - A name is recorded only when an opened source writes it. A meaning is recorded only when an opened source gives it; the game wording is a plain-English shortening.
 - Every name is **nativeCheck: pending**. No Quechua or Aymara speaker has checked any of them.
 - Spelling is the source's own. Quechua varies by area: the Cusco glossary and the chanka books are different varieties.
+- The line behind each citation is in `tests/fixtures/local-names-andes-quotes.json`. The UNESCO page answered a later automated recheck with a bot check, so its line comes from the audit's saved copy of the same day.
 - No opened source gave a pronunciation, so none is recorded and no audio should be made from these yet.
 - `und` means the source does not say which language the name is.
-- The Aymara glossary asks that it be cited, with the council's permission, when its information is reproduced. Only single words and short glosses written for the game are used here.
+- The Aymara glossary asks that it be cited, with the council's permission, when its information is reproduced. Only single words and short glosses are used here. No permission has been requested yet.
 
 ## Sources
 
 | id | Source | What was opened | Names it supports |
 |---|---|---|---|
-| `andes:ddc-glosario` | [Dirección Desconcentrada de Cultura de Cusco, Material lingüístico Quechua, glosario básico](https://www.culturacusco.gob.pe/wp-content/uploads/2025/07/Material_linguistico_QUECHUA_GLOSARIO_BASICO.pdf) | opened 2026-12-25. PDF text: the word list and the animal-name pages were searched and read. | Qusqu, Urqu, Sara, Ayara, Kuntur, Llama, Paqucha, Wik'uña, Wisk'acha, Atuq, Ukuku, Quwi, Taruka, Q'inti, Hamp'atu, Pariwana, Ch'uñu, Ch'arki, Wathiya, Awana |
+| `andes:ddc-glosario` | [Dirección Desconcentrada de Cultura de Cusco, Material lingüístico Quechua, glosario básico](https://www.culturacusco.gob.pe/wp-content/uploads/2025/07/Material_linguistico_QUECHUA_GLOSARIO_BASICO.pdf) | opened 2026-12-25. PDF text: the word list and the animal-name pages were searched and read. | Qusqu, Urqu, Sara, Ayara, Kuntur, Llama, Paqucha, Wik'uña, Wisk'acha, Atuq, Ukuku, Quwi, Taruka, Q'inti, Hamp'atu, Pariwana, Ch'uñu, Ch'arki, Wathiya, Awana, Chakitaklla (as *chaki taklla*), Waqtana, Yupana |
 | `andes:ddc-chakitaklla` | [Dirección Desconcentrada de Cultura de Cusco, Tecnologías de desarrollo Inka (Museo Chakitaklla catalogue)](https://museogarcilaso.culturacusco.gob.pe/mediaelement/pdf/catalogos/2017/CAT%C3%81LOGO%20TECNOLOG%C3%8DAS%20DE%20DESARROLLO%20INKA.pdf) | opened 2026-12-25. Whole PDF text: the tool captions. | Chakitaklla, Allachu, Waqtana, Yupana |
 | `andes:cea-glosario` | [Consejo Educativo Aymara (CEA), Semillero de palabras, glosario pedagógico aymara (La Paz, 2020)](https://cemse.edu.bo/wp-content/uploads/cartillas/GLOSARIO_AYMARA_FIN.pdf) | opened 2026-12-25. PDF text: title page and the Aymara to Spanish entries for each word. | Qullu, Quta, Jupha, Muña, Iru wichhu, Tutura, Pariwana, Allpachu, Mallku, Uthurunku, Jamp'atu, Anu, T'ant'a, Amka, Qhuna, Walsa |
-| `andes:minam-acora` | [Ministerio del Ambiente, Las cartas de Marcelina: saberes de las comunidades de Ácora, Puno (2023)](https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Las%20cartas%20de%20Marcelina.%20Saberes%20y%20pr%C3%A1cticas%20ancestrales%20para%20la%20crianza%20de%20la%20agrobiodiversidad.%20Compendio%20de%20saberes%20Puno.pdf) | opened 2026-12-25. PDF text: searched for Aymara words and read around each one. | Jupha, K'ita apilla, Qachu chuño, Lijuana |
+| `andes:minam-acora` | [Ministerio del Ambiente, Las cartas de Marcelina: saberes de las comunidades de Ácora, Puno (2023)](https://sinia.minam.gob.pe/sites/default/files/archivos/public/docs/Las%20cartas%20de%20Marcelina.%20Saberes%20y%20pr%C3%A1cticas%20ancestrales%20para%20la%20crianza%20de%20la%20agrobiodiversidad.%20Compendio%20de%20saberes%20Puno.pdf) | opened 2026-12-25. PDF text: searched for Aymara words and read around each one. | K'ita apilla, Qachu chuño, Lijuana, and *jiwra* (another name on the Jupha record) |
 | `andes:bcp-yachaykuna` | [Biblioteca del Congreso del Perú, Yachaykuna: aprendamos quechua juntos (2025)](https://www3.congreso.gob.pe/Docs/biblioteca/files/c_intercultural/YACHAYKUNA.pdf) | opened 2026-12-25. PDF text: the animals and numbers chapters. | Atuq, Ukuku, Quwi |
 | `andes:bcp-kirkinchu` | [Biblioteca del Congreso del Perú, Raíces con el Kirkinchu (Quechua chanka, 2026)](https://www3.congreso.gob.pe/Docs/biblioteca/files/c_intercultural/kirkinchu.pdf) | opened 2026-12-25. PDF text: the whole story. | Kuntur |
 | `andes:unesco-qeswachaka` | [UNESCO, Q'eswachaka bridge renewal](https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-q-eswachaka-bridge-00594) | opened 2026-12-25. The element page text. | Q'eswachaka |
 | `andes:qhapaq-nan` | [Chirinos and Borba, Qhapaq Ñan, patrimonio vivo (Proyecto Qhapaq Ñan, Ministry of Culture site)](https://qhapaqnan.cultura.pe/sites/default/files/articulos/Qhapaq%20%C3%91an%20-%20Patrimonio%20Vivo.pdf) | opened 2026-12-25. PDF text, read around the name. | Qhapaq Ñan |
-| `andes:hms-huayrachina` | [Historical Metallurgy, paper on the huayrachina furnace](https://hmsjournal.org/index.php/home/article/download/155/151) | opened 2026-12-25. PDF text: the introduction, with the origin of the word. | huayrachina |
+| `andes:hms-huayrachina` | [Cohen, Van Buren, Mills and Rehren, Current silver smelting in the Bolivian Andes, Historical Metallurgy 44(2), 2010](https://hmsjournal.org/index.php/home/article/download/155/151) | opened 2026-12-25. PDF text: the introduction, with the origin of the word. | huayrachina |
 
 ## Names with a source
 
@@ -32,13 +33,13 @@ Card #405, under rulings #391, #392, #393 and #394. Records: `src/renderer/game/
 |---|---|---|---|---|---|
 | Qusqu | qu | place | The city that was the capital of Tawantinsuyu. | ddc-glosario | pending |
 | Qhapaq Ñan | qu | place | In Quechua, the road of the Inca, or of the lord. | qhapaq-nan | pending |
-| Q'eswachaka | qu | place |  | unesco-qeswachaka | pending |
+| Q'eswachaka | und | place |  | unesco-qeswachaka | pending |
 | Urqu | qu | place | A hill or mountain. | ddc-glosario | pending |
 | Qullu | ay | place | A hill. | cea-glosario | pending |
 | Quta | ay | place | A lake. | cea-glosario | pending |
 | Sara | qu | plant | Maize. | ddc-glosario | pending |
 | Ayara | qu | plant | Wild quinoa. | ddc-glosario | pending |
-| Jupha | ay | plant | Quinoa. | cea-glosario, minam-acora | pending |
+| Jupha | ay | plant | Quinoa. | cea-glosario | pending |
 | K'ita apilla | ay | plant | Wild oca, a root crop growing on the hills. | minam-acora | pending |
 | Muña | ay | plant | A sweet-smelling mint plant. | cea-glosario | pending |
 | Iru wichhu | ay | plant | A tough wild grass. | cea-glosario | pending |
@@ -66,10 +67,10 @@ Card #405, under rulings #391, #392, #393 and #394. Records: `src/renderer/game/
 | Qachu chuño | ay | food | New chuño. | minam-acora | pending |
 | T'ant'a | ay | food | Bread. | cea-glosario | pending |
 | Amka | ay | food | A tuber, such as the potato. | cea-glosario | pending |
-| Chakitaklla | qu | tool | A foot plough for turning soil. | ddc-chakitaklla | pending |
+| Chakitaklla | qu | tool | A foot plough for turning soil. | ddc-chakitaklla, ddc-glosario | pending |
 | Allachu | und | tool | A hand tool for weeding and for digging up tubers. | ddc-chakitaklla | pending |
-| Waqtana | und | tool | A tool for knocking grain loose by hitting it. | ddc-chakitaklla | pending |
-| Yupana | und | tool | A counting tool, used like a calculator. | ddc-chakitaklla | pending |
+| Waqtana | qu | tool | A tool for knocking grain loose by hitting it. | ddc-chakitaklla, ddc-glosario | pending |
+| Yupana | qu | tool | A counting tool, used like a calculator. | ddc-chakitaklla, ddc-glosario | pending |
 | Awana | qu | tool | A loom for weaving. | ddc-glosario | pending |
 | huayrachina | qu | tool | From the Quechua huayra, wind: a small furnace that the wind blows through. | hms-huayrachina | pending |
 | Lijuana | ay | tool | A pick-like tool for heaping soil around plants. | minam-acora | pending |
@@ -89,7 +90,7 @@ Nothing below has a record here, and none of it may appear in game text as a sou
 | Machu Picchu, Tiwanaku, Illimani: original forms and meanings | No source that states them was opened. |
 | Aymara names for llama, vicuña, vizcacha, guinea pig and fox | Not found as a clear entry. The glossary's two-column text prints the fox word as "Qmaqi", which looks like a typing slip, so it is left out. |
 | uysu, jawqaña (farm tools) and huatia | The Ácora text writes them but does not say which language they are, or what uysu and jawqaña do one by one. |
-| Meaning of Q'eswachaka | The UNESCO page describes the bridge but does not explain the word. |
+| Meaning and language of Q'eswachaka | The UNESCO page describes the bridge but does not explain the word or say which language it is. |
 | Every pronunciation and IPA | None found. |
 | Mexico (the other half of the "Mexico & Andes" region) | Not collected: this card is Andes only. |
 
@@ -118,4 +119,7 @@ Not found in the searches for this pass: an online dictionary from the Academia 
 
 ## Still to decide
 
-- These records are not yet merged into `LOCAL_NAMES` (card #398 is waiting for approval).
+- These records are not yet merged into `LOCAL_NAMES`. Card #398's `data/localNames.js` is now on `main`, but not on this branch, so the merge is a follow-up.
+- In that file `andes-llama` and `andes-kuntur` are still unverified; the sourced records here should replace them.
+- That file marks `andes-quina` as sourced from pages this card did not open. That is for the #398 owner to check.
+- Whether to ask the Consejo Educativo Aymara for permission to use its glossary.

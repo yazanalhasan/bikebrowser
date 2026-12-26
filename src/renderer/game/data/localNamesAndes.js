@@ -3,9 +3,9 @@
  * Aymara, with the sources that were opened for them. Source notes and the
  * unverified list are in docs/regions/andes-local-names.md.
  *
- * Same record shape as data/localNames.js (card #398). Kept in its own file
- * until #398 is merged. Where an id here matches an id there, this record is
- * the one with the sources.
+ * Same record shape as data/localNames.js (card #398), kept in its own file
+ * and not yet merged into LOCAL_NAMES. Where an id here matches an id there,
+ * this record is the one with the sources.
  *
  * `language` 'und' means the source does not say which language the name is.
  * `meaning` is a plain-English shortening of the source; null where no opened
@@ -25,7 +25,7 @@ export const ANDES_NAME_SOURCES = Object.freeze({
   'andes:bcp-kirkinchu': source('Biblioteca del Congreso del Perú, Raíces con el Kirkinchu (Quechua chanka, 2026)', 'https://www3.congreso.gob.pe/Docs/biblioteca/files/c_intercultural/kirkinchu.pdf'),
   'andes:unesco-qeswachaka': source('UNESCO, Q\'eswachaka bridge renewal', 'https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-q-eswachaka-bridge-00594'),
   'andes:qhapaq-nan': source('Chirinos and Borba, Qhapaq Ñan, patrimonio vivo (Proyecto Qhapaq Ñan, Ministry of Culture site)', 'https://qhapaqnan.cultura.pe/sites/default/files/articulos/Qhapaq%20%C3%91an%20-%20Patrimonio%20Vivo.pdf'),
-  'andes:hms-huayrachina': source('Historical Metallurgy, paper on the huayrachina furnace', 'https://hmsjournal.org/index.php/home/article/download/155/151'),
+  'andes:hms-huayrachina': source('Cohen, Van Buren, Mills and Rehren, Current silver smelting in the Bolivian Andes, Historical Metallurgy 44(2), 2010', 'https://hmsjournal.org/index.php/home/article/download/155/151'),
 });
 
 /** A name an opened source states; `sources` are ids without the pack prefix. */
@@ -52,14 +52,14 @@ const ENTRIES = [
   // places
   name('qusqu', 'place', 'Qusqu', 'qu', 'The city that was the capital of Tawantinsuyu.', ['ddc-glosario']),
   name('qhapaq-nan', 'place', 'Qhapaq Ñan', 'qu', 'In Quechua, the road of the Inca, or of the lord.', ['qhapaq-nan']),
-  name('qeswachaka', 'place', 'Q\'eswachaka', 'qu', null, ['unesco-qeswachaka']),
+  name('qeswachaka', 'place', 'Q\'eswachaka', 'und', null, ['unesco-qeswachaka']),
   name('urqu', 'place', 'Urqu', 'qu', 'A hill or mountain.', ['ddc-glosario']),
   name('qullu', 'place', 'Qullu', 'ay', 'A hill.', ['cea-glosario']),
   name('quta', 'place', 'Quta', 'ay', 'A lake.', ['cea-glosario']),
   // plants
   name('sara', 'plant', 'Sara', 'qu', 'Maize.', ['ddc-glosario']),
   name('ayara', 'plant', 'Ayara', 'qu', 'Wild quinoa.', ['ddc-glosario']),
-  name('jupha', 'plant', 'Jupha', 'ay', 'Quinoa.', ['cea-glosario', 'minam-acora'], [['juyra', 'ay', 'Another Aymara word for quinoa in the same glossary.'], ['jiwra', 'ay', 'The word the Ácora communities use at quinoa harvest.']]),
+  name('jupha', 'plant', 'Jupha', 'ay', 'Quinoa.', ['cea-glosario'], [['juyra', 'ay', 'Another Aymara word for quinoa in the same glossary.'], ['jiwra', 'und', 'From the Ácora document, not the glossary: the word its communities use at quinoa harvest.']]),
   name('kita-apilla', 'plant', 'K\'ita apilla', 'ay', 'Wild oca, a root crop growing on the hills.', ['minam-acora']),
   name('muna', 'plant', 'Muña', 'ay', 'A sweet-smelling mint plant.', ['cea-glosario'], [['q\'uwa', 'ay', 'Another name in the same glossary.']]),
   name('iru-wichhu', 'plant', 'Iru wichhu', 'ay', 'A tough wild grass.', ['cea-glosario']),
@@ -90,10 +90,10 @@ const ENTRIES = [
   name('tanta-ay', 'food', 'T\'ant\'a', 'ay', 'Bread.', ['cea-glosario']),
   name('amka', 'food', 'Amka', 'ay', 'A tuber, such as the potato.', ['cea-glosario']),
   // tools
-  name('chakitaklla', 'tool', 'Chakitaklla', 'qu', 'A foot plough for turning soil.', ['ddc-chakitaklla']),
+  name('chakitaklla', 'tool', 'Chakitaklla', 'qu', 'A foot plough for turning soil.', ['ddc-chakitaklla', 'ddc-glosario'], [['chaki taklla', 'qu', 'The Cusco glossary writes it this way.']]),
   name('allachu', 'tool', 'Allachu', 'und', 'A hand tool for weeding and for digging up tubers.', ['ddc-chakitaklla']),
-  name('waqtana', 'tool', 'Waqtana', 'und', 'A tool for knocking grain loose by hitting it.', ['ddc-chakitaklla']),
-  name('yupana', 'tool', 'Yupana', 'und', 'A counting tool, used like a calculator.', ['ddc-chakitaklla']),
+  name('waqtana', 'tool', 'Waqtana', 'qu', 'A tool for knocking grain loose by hitting it.', ['ddc-chakitaklla', 'ddc-glosario']),
+  name('yupana', 'tool', 'Yupana', 'qu', 'A counting tool, used like a calculator.', ['ddc-chakitaklla', 'ddc-glosario']),
   name('awana', 'tool', 'Awana', 'qu', 'A loom for weaving.', ['ddc-glosario']),
   name('huayrachina', 'tool', 'huayrachina', 'qu', 'From the Quechua huayra, wind: a small furnace that the wind blows through.', ['hms-huayrachina']),
   name('lijuana', 'tool', 'Lijuana', 'ay', 'A pick-like tool for heaping soil around plants.', ['minam-acora']),
