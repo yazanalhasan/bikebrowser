@@ -11231,6 +11231,406 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "lab_gallery",
+      "target_repo_path": "public/assets/game/act1/grounds/lab_gallery.png",
+      "kind": "scene_ground",
+      "anchor_hint": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "e51c35a11d7da6e88fb3e3e682e169417576198a9edb314f76687c3acf4155d7",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_alpine",
+      "target_repo_path": "public/assets/game/act1/props/lab_alpine.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        118
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "72840b1694d87f340080c92cc75f8123e2310c92b9271f1e364a5fa910ce121c",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_bottle",
+      "target_repo_path": "public/assets/game/act1/props/lab_bottle.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        21,
+        32
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "6be75cc4a1e33f49b681bd1c505fb3dfee610fa05f94cf46bea0507a8fd768a2",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_capstone_link",
+      "target_repo_path": "public/assets/game/act1/props/lab_capstone_link.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        116
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "064a2e3e181ea212fcf91994595f02de414384fbb9ed9067bf7c1a901295c63b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_cell",
+      "target_repo_path": "public/assets/game/act1/props/lab_cell.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        118
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "fd66ab879df868799874b39f02851a9dd12dcb910033c14047c67489e10ac3a2",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_desk",
+      "target_repo_path": "public/assets/game/act1/props/lab_desk.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        42
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "c6c4f0dc80e3f6f4f1368a6975ef5227bd07a7a1cd256aab73d699ba7190627b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_dial",
+      "target_repo_path": "public/assets/game/act1/props/lab_dial.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        21,
+        21
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "ccb7d2c03cb6a37132f8b0e7b95de641376faf32816877f270724ef01bafcf12",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_folding",
+      "target_repo_path": "public/assets/game/act1/props/lab_folding.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        111
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "d108678cba8bb3a345817ac537114648fe3d51555a8183e7eee099b91921d029",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_lamp",
+      "target_repo_path": "public/assets/game/act1/props/lab_lamp.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        35,
+        57
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "838abf9640abce2254562725bcdbf3f87f1192a678c5b267fe88a40521a199a6",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_life_needs",
+      "target_repo_path": "public/assets/game/act1/props/lab_life_needs.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        140
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "7a200b446e5e3a3f4cff5292d3ecada54b1cb52405b330b2a28fa8da6c2e203b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_membrane",
+      "target_repo_path": "public/assets/game/act1/props/lab_membrane.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        116
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "99f2397f1ec6c7b81be1477a3216c9f5ef54f5a9a5881bbf302c300ae4198942",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_plant",
+      "target_repo_path": "public/assets/game/act1/props/lab_plant.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        83,
+        104
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "1f930ad530687e91d8ebddedaa450cc079e129e67734ae184d5567aa7b18e9e7",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_reef",
+      "target_repo_path": "public/assets/game/act1/props/lab_reef.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        116
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "94345ce0a1b4b27d24c84d3af3974a71d8dcc12a56f6050e891a3279e51bbebf",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_thin_air",
+      "target_repo_path": "public/assets/game/act1/props/lab_thin_air.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        121
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "a4585afb93ce13eeeefa6e1b0b369c0775a3aec73da5777d1baf2d0b8b02031b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_watering_can",
+      "target_repo_path": "public/assets/game/act1/props/lab_watering_can.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        47,
+        26
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "4c018a0f22d5a53dae28177e02cb786b390e1922cb10764abd5894371ea3f599",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_locked",
+      "target_repo_path": "public/assets/game/act1/ui/lab_locked.png",
+      "kind": "ui_icon",
+      "anchor_hint": "icon",
+      "size": [
+        38,
+        43
+      ],
+      "scenes": "Biology lab gallery",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "4d168f04e303c8f1b70f414d167c48ee596c7faae19f2571b61fdd823dae3fa7",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
     }
   ]
 }
