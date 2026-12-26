@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import catalogFile from '../../../../data/builder/parts.json';
 import rulesFile from '../../../../data/builder/rules.json';
 import zuzuBike from '../../../../data/builder/bikes/zuzu-bike.json';
@@ -16,6 +17,10 @@ import useProjectStore from '../../../store/projectStore';
 import GrownupToggle from './GrownupToggle';
 import PartPicker from './PartPicker';
 import UpgradeKitsPanel from './UpgradeKitsPanel';
+import AutoAssembleKitPanel from './AutoAssembleKitPanel';
+import OrderKitDrawer from '../../components/OrderKitDrawer';
+import { fetchPrices } from '../../../services/priceFeedService';
+import { decodeKitShare, kitIdFromSlots } from '../../../services/orderKitLogic';
 
 const BUILD_KEY = 'bikebrowser_builder_builds_v1';
 const PARTS = catalogFile.parts;
@@ -106,6 +111,10 @@ export default function BuilderPage() {
   const [bucket, setBucket] = useState('all');
   const [kitBikeId, setKitBikeId] = useState('razor-mx650');
   const [kitId, setKitId] = useState('kit-mx650-brushless-power');
+  const [assembled, setAssembled] = useState(null);
+  const [orderOpen, setOrderOpen] = useState(false);
+  const [prices, setPrices] = useState({});
+  const [searchParams] = useSearchParams();
   const createProject = useProjectStore((state) => state.createProject);
   const addItemToProject = useProjectStore((state) => state.addItemToProject);
 
@@ -113,9 +122,57 @@ export default function BuilderPage() {
     setSaved(loadSaved());
   }, []);
 
+  useEffect(() => {
+    const shared = decodeKitShare(searchParams.toString());
+    if (!shared.slots || Object.keys(shared.slots).length === 0) return;
+    setBuild((current) => ({
+      ...current,
+      name: 'Shared kit',
+      slots: { ...shared.slots },
+    }));
+    setView('builder');
+    setNote('Restored a shared kit from the link.');
+  }, [searchParams]);
+
   const result = useMemo(() => checkBuild(build, catalogFile, rulesFile), [build]);
   const banner = BANNER[result.verdict] || BANNER.cannot_verify;
   const gears = useMemo(() => gearInput(build), [build]);
+  const selectedPartIds = useMemo(
+    () => Object.values(build.slots || {}).filter((value) => typeof value === 'string'),
+    [build],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    if (selectedPartIds.length === 0) {
+      setPrices({});
+      return undefined;
+    }
+    fetchPrices(selectedPartIds, { catalog: catalogFile }).then((quotes) => {
+      if (!cancelled) setPrices(quotes);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedPartIds]);
+
+  const orderItems = useMemo(() => selectedPartIds.map((id) => {
+    const part = PARTS_BY_ID.get(id);
+    const quote = prices[id] || {};
+    const slot = Object.entries(build.slots || {}).find(([, value]) => value === id)?.[0];
+    return {
+      id,
+      slot,
+      name: quote.name || (part ? `${part.brand} ${part.model}` : id),
+      category: part?.category || quote.category,
+      price: quote.price ?? part?.estimatedPriceUsd ?? null,
+      currency: quote.currency || 'USD',
+      status: quote.status || 'estimated',
+      inStock: quote.inStock ?? null,
+      merchantName: quote.merchantName || part?.brand || 'Catalog baseline',
+      buyUrl: quote.buyUrl || part?.sourceUrl || null,
+    };
+  }), [selectedPartIds, prices, build.slots]);
 
   const grouped = {
     incompatible: result.findings.filter((finding) => finding.severity === 'incompatible'),
@@ -257,6 +314,18 @@ export default function BuilderPage() {
             >
               Upgrade Kits
             </button>
+            <button
+              type="button"
+              role="tab"
+              data-testid="tab-auto-assemble"
+              aria-selected={view === 'assemble'}
+              onClick={() => setView('assemble')}
+              className={`min-h-11 rounded-xl px-4 py-2 font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900 ${
+                view === 'assemble' ? 'bg-sky-800 text-white' : 'border border-slate-400 bg-white text-slate-900'
+              }`}
+            >
+              Auto-Assemble Kit
+            </button>
           </div>
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Seed inventory buckets">
             {BUCKETS.map((item) => (
@@ -318,6 +387,14 @@ export default function BuilderPage() {
             <button type="button" onClick={addToProjects} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
               Add to my projects
             </button>
+            <button
+              type="button"
+              data-testid="order-kit"
+              onClick={() => setOrderOpen(true)}
+              className="min-h-11 rounded-xl bg-amber-400 px-4 py-2 font-bold text-slate-950 focus:outline-none focus:ring-2 focus:ring-slate-900"
+            >
+              Order Kit
+            </button>
             <GrownupToggle on={grownup} onChange={setGrownup} />
           </div>
           {note && <p className="mt-3 text-base text-slate-800" role="status">{note}</p>}
@@ -335,6 +412,27 @@ export default function BuilderPage() {
             onSelectKit={setKitId}
             onLoadKit={loadKitIntoBuilder}
             bucket={bucket}
+          />
+        )}
+
+        {view === 'assemble' && (
+          <AutoAssembleKitPanel
+            catalog={catalogFile}
+            rules={rulesFile}
+            kits={KITS}
+            donors={BASE_BIKES}
+            assembled={assembled}
+            onAssembled={setAssembled}
+            onLoadBuild={(nextBuild, result) => {
+              setBuild({
+                name: nextBuild.name,
+                bikeType: nextBuild.bikeType,
+                wheelSize: nextBuild.wheelSize,
+                slots: { ...nextBuild.slots },
+              });
+              setNote(result?.ok === false ? (result.error || 'This kit still has fit problems.') : 'Loaded the auto-assembled kit.');
+            }}
+            onOrderKit={() => setOrderOpen(true)}
           />
         )}
 
@@ -366,6 +464,14 @@ export default function BuilderPage() {
                           {state.kind === 'empty' ? `Choose a ${slot.label.toLowerCase()}` : state.label}
                         </span>
                         <span className="block text-sm text-slate-700">{slot.kid}</span>
+                        {state.kind === 'part' && prices[state.part.id] && (
+                          <span className="mt-1 block text-sm text-slate-800" data-testid={`part-price-${slot.id}`}>
+                            {prices[state.part.id].price != null ? `$${Number(prices[state.part.id].price).toFixed(2)}` : 'Price unknown'}
+                            {' · '}
+                            {prices[state.part.id].status === 'live' ? 'Live' : prices[state.part.id].status === 'stale' ? 'Stale' : 'Estimated'}
+                            {prices[state.part.id].merchantName ? ` · ${prices[state.part.id].merchantName}` : ''}
+                          </span>
+                        )}
                         {grownup && state.kind === 'part' && (
                           <span className="mt-1 block text-sm text-slate-700" data-testid={`part-provenance-${slot.id}`}>
                             {state.part.sourceRef || 'No source recorded.'}
@@ -516,6 +622,18 @@ export default function BuilderPage() {
           onClose={() => setPickerSlot(null)}
         />
       )}
+
+      <OrderKitDrawer
+        open={orderOpen}
+        onClose={() => setOrderOpen(false)}
+        items={orderItems}
+        slots={build.slots}
+        kitId={assembled?.kitId || kitIdFromSlots(build.slots)}
+        goal={assembled?.goal || searchParams.get('goal') || ''}
+        category={assembled?.category || searchParams.get('category') || ''}
+        donorId={assembled?.donorId || searchParams.get('donor') || ''}
+        compatibility={result}
+      />
     </div>
   );
 }

@@ -81,12 +81,36 @@ function omitUnusedPublicAudio() {
   };
 }
 
+function pricesApiPlugin() {
+  return {
+    name: 'bikebrowser-prices-api',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = req.url || '';
+        if (!url.startsWith('/api/prices')) return next();
+        try {
+          const mod = await server.ssrLoadModule('/functions/api/prices.js');
+          const request = new Request(`http://localhost${url}`);
+          const response = await mod.onRequestGet({ request, env: {} });
+          res.statusCode = response.status;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(await response.text());
+        } catch (error) {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ ok: false, error: error?.message || 'prices failed' }));
+        }
+      });
+    },
+  };
+}
+
 // `/play3d` and its three.js stack were removed on 2026-11-27 (plan
 // 0.11, owner decision), so there is no heavy 3D chunk left to preload.
 const HEAVY_PRELOAD = [];
 
 export default defineConfig({
-  plugins: [react(), layoutSaverPlugin(), omitUnusedPublicAudio()],
+  plugins: [react(), layoutSaverPlugin(), pricesApiPlugin(), omitUnusedPublicAudio()],
   base: '/',
   optimizeDeps: {
     include: ['react', 'react-dom', 'react/jsx-runtime']
