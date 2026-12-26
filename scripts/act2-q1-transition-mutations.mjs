@@ -17,13 +17,14 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i === -1 ? d : process.argv[i + 1]; };
 const PORT = arg('--port', '4183');
-const OUT = path.resolve(arg('--out', path.join(ROOT, 'qa', 'act2-q1-mutations')));
+const OUT = path.resolve(arg('--out', path.join(os.tmpdir(), 'act2-q1-mutations')));
 
 const WMD = 'src/renderer/game/data/worldMapData.js';
 const WMS = 'src/renderer/game/scenes/WorldMapScene.js';

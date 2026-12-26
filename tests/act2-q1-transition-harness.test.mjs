@@ -215,6 +215,13 @@ test('Q1 mutation runner refuses a port that another server already holds', asyn
   await assertPortFree(port);
 });
 
+test('Q1 scripts keep default evidence out of the repo', () => {
+  for (const f of ['scripts/act2-q1-transition-harness.mjs', 'scripts/act2-q1-transition-mutations.mjs']) {
+    const src = readFileSync(path.join(ROOT, f), 'utf8');
+    assert.match(src, /arg\('--out', path\.join\(os\.tmpdir\(\),/, f);
+  }
+});
+
 test('Q1 files carry no culture-specific content (arc.md sections 4 and 8)', () => {
   const files = [
     'scripts/act2-q1-transition-harness.mjs',

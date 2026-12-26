@@ -36,6 +36,7 @@
  */
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -496,7 +497,7 @@ export async function runHarness({ baseUrl, outDir, only = null }) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const baseUrl = (arg('--url', process.env.BB_Q1_URL || 'http://127.0.0.1:4183')).replace(/\/$/, '');
-  const outDir = path.resolve(arg('--out', path.join(ROOT, 'qa', 'act2-q1-evidence')));
+  const outDir = path.resolve(arg('--out', path.join(os.tmpdir(), 'act2-q1-evidence')));
   const only = arg('--viewport', null);
   const report = await runHarness({ baseUrl, outDir, only });
   for (const [name, r] of Object.entries(report.viewports)) {
