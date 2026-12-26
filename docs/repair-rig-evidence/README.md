@@ -17,6 +17,7 @@ Get-ChildItem "$stage/render/*.png" | ForEach-Object {
 python scripts/art/rigs/shops.py
 python scripts/art/rigs/restyle.py --comfy http://127.0.0.1:8188 --flat "$stage/flat" --out "$stage/styled"
 Copy-Item "$stage/styled/*.png" public/game/rigs/
+aseprite -b --script scripts/art/rigs/hangar_lamps.lua
 python scripts/art/rigs/register.py
 node scripts/generate-act1-art-registry.mjs
 node scripts/art/rigs/capture.mjs
@@ -34,3 +35,7 @@ Run shops.py before every restyle.py run: the restyle reads the backdrops from p
 - Rig art is not loaded at boot. A rig scene loads `rigArtLoads(room, stations)` when it opens. No rig scene exists on this branch.
 
 brakes-before-after.png records the earlier review 1043 change and does not show the current sprites.
+
+## Hangar lamp correction (#1232)
+
+After the surface pass, Aseprite restores plain copper shades and warm light across the three hangar stations. To reproduce the correction alone, start with workshop_airplane.png from 45db9f02f86967668a55d847e55168d01257479f and run the rebuild commands starting at hangar_lamps.lua. Compare the original left lamp with the correction in lamp-comparison.png. The three airplane previews show all lamps at desktop, tablet and phone sizes where visible.

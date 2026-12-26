@@ -14,6 +14,10 @@ for path in sorted(folder.glob('*.png')):
     shop=path.stem.startswith('workshop_')
     base='Pillow original pixel geometry' if shop else 'Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2'
     source=base+', surface repainted by SDXL img2img (ComfyUI 0.22.0)'
+    finish=''
+    if path.stem=='workshop_airplane':
+        source+=', lamps finished in Aseprite 1.3.17.2'
+        finish=', then scripts/art/rigs/hangar_lamps.lua'
     name=path.stem if shop else path.stem[len('rig_'):]
     rows.append(dict(slot=path.stem, target_repo_path=path.relative_to(root).as_posix(),
                      kind='scene_ground' if shop else 'world_prop', origin='generated',
@@ -22,7 +26,7 @@ for path in sorted(folder.glob('*.png')):
                      scenes='Repair workshops', anchor_hint='backdrop' if shop else 'ground',
                      provenance=dict(tool=source, date='2026-12-26',
                                      script='scripts/art/rigs/'+('shops.py' if shop else 'parts.py'),
-                                     post=('' if shop else 'scripts/art/rigs/finish.lua, then ')+'scripts/art/rigs/restyle.py',
+                                     post=('' if shop else 'scripts/art/rigs/finish.lua, then ')+'scripts/art/rigs/restyle.py'+finish,
                                      model=restyle.CKPT, loras=[dict(name=n, weight=w) for n,w in restyle.LORAS],
                                      controlnet=restyle.CONTROLNET, seed=restyle.seed_for(path.stem if shop else name),
                                      prompt=restyle.STYLE+(restyle.ROOMS[path.stem[len('workshop_'):]] if shop else restyle.PARTS[name]),

@@ -989,19 +989,19 @@
     "kind": "scene_ground",
     "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0), lamps finished in Aseprite 1.3.17.2",
     "size": [
       1920,
       1080
     ],
-    "sha256": "effe569699b98374d44526f2e9d89443d4f2f4d294ef30136aee1e7ba097a53b",
+    "sha256": "b8c7618ed58e1bd47569759a3cf07288b7242917e2c9165ff48bcb2c6d78ff68",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0), lamps finished in Aseprite 1.3.17.2",
       "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "scripts/art/rigs/restyle.py",
+      "post": "scripts/art/rigs/restyle.py, then scripts/art/rigs/hangar_lamps.lua",
       "model": "sd_xl_base_1.0.safetensors",
       "loras": [
         {
