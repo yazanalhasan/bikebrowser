@@ -503,6 +503,19 @@ const ITEMS = {
     id: 'steel_sample', name: 'Steel Bracket', icon: '🔩', category: 'quest', stackable: false,
     description: 'A scrap steel bracket from the garage — heavy but strong.',
   },
+  // Act 2, Mexico & Andes altiplano slice (data/altiplano.js ITEM_IDS).
+  brine_sample_andes: {
+    id: 'brine_sample_andes', name: 'Brine Sample (Altiplano)', icon: '🧪', category: 'quest', stackable: false,
+    description: 'A small sealed jar of lithium-rich brine from a cooperative evaporation pond. One jar, labelled salmuera.',
+  },
+  silver_ore_andes: {
+    id: 'silver_ore_andes', name: 'Silver Ore (Andes)', icon: '🪨', category: 'material', stackable: true,
+    description: 'A grey rock threaded with bright silver. Silver conducts electricity better than any other metal.',
+  },
+  quinoa_grain: {
+    id: 'quinoa_grain', name: 'Quinoa Grain', icon: '🌾', category: 'material', stackable: true,
+    description: 'Seeds of the quinoa plant, grown on the altiplano terraces. Not a true grain: quinoa is a relative of beets and spinach.',
+  },
 };
 
 /**

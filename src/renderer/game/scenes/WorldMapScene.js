@@ -12,7 +12,7 @@
 
 import Phaser from 'phaser';
 import { saveGame } from '../systems/saveSystem.js';
-import { WORLD_LOCATIONS, REGIONS, isLocationUnlocked, getLocationsByRegion } from '../data/worldMapData.js';
+import { WORLD_LOCATIONS, REGIONS, isLocationUnlocked, getLocationsByRegion, describeLock } from '../data/worldMapData.js';
 import { getSideQuestStatus } from '../systems/sideQuestSystem.js';
 import { setBusy } from '../systems/gameplayArbiter.js';
 import { BIOME } from '../data/regions.js';
@@ -33,6 +33,7 @@ import { addArt, addBackdrop } from '../../../game/assets/act1Art.js';
 import { NARRATOR } from '../systems/questDialog.js';
 import { HUD_RAIL_WIDTH } from '../systems/labelLayout.js';
 import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
+import { loadLayout } from '../utils/loadLayout.js';
 
 const SCENE_KEY = 'WorldMapScene';
 
@@ -149,6 +150,7 @@ export default class WorldMapScene extends Phaser.Scene {
   preload() {
     // Act 1 art: map node icons, the padlock and the sky plate.
     preloadGameAssets(this);
+    this.load.json('worldMapLayout', 'layouts/world-map.layout.json');
   }
 
   /**
@@ -246,7 +248,9 @@ export default class WorldMapScene extends Phaser.Scene {
     // ── Subtitle with region ──
     // The same parchment stroke the title uses. Without it this line is
     // dark brown on open sky and a child cannot read it.
-    this.add.text(headX, 55, 'Tap a location to travel there', {
+    this.layout = loadLayout(this, 'worldMapLayout');
+    const narrowHint = width < 600;
+    this.add.text(narrowHint ? width / 2 : headX, narrowHint ? height - this.layout.subtitle.narrow_from_bottom : this.layout.subtitle.y, 'Tap a location to travel there', {
       fontSize: '12px', fontFamily: 'sans-serif', color: '#6b4f10',
       stroke: '#f5e6c8', strokeThickness: 3,
     }).setOrigin(0.5);
@@ -1503,13 +1507,9 @@ export default class WorldMapScene extends Phaser.Scene {
   }
 
   _showLockHint(loc, state) {
-    const req = loc.unlockReq || {};
-    const hints = [];
-    if (req.reputation) hints.push(`Need ${req.reputation} reputation (you have ${state?.reputation || 0})`);
-    if (req.questsAny) hints.push(`Complete a quest: ${req.questsAny.join(' or ')}`);
     this.registry.set('dialogEvent', {
       speaker: NARRATOR,
-      text: `${loc.name} is locked. ${hints.join('. ') || 'Keep exploring!'}`,
+      text: describeLock(loc, state),
       choices: null, step: null,
     });
   }

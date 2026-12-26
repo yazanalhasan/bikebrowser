@@ -1,0 +1,394 @@
+{
+ "altiplano_adobe_hall": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_stone_wall": {
+  "before": {
+   "edge_purple": 11,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_coop_gate": {
+  "before": {
+   "edge_purple": 68,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_solar_post": {
+  "before": {
+   "edge_purple": 7,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_counter": {
+  "before": {
+   "edge_purple": 3,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_terrace": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_quinoa": {
+  "before": {
+   "edge_purple": 8,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_cairn": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_stone_wall_b": {
+  "before": {
+   "edge_purple": 1,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_stone_wall_c": {
+  "before": {
+   "edge_purple": 2,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_ichu_b": {
+  "before": {
+   "edge_purple": 9,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_ichu_c": {
+  "before": {
+   "edge_purple": 10,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_ichu": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_pond_a": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_pond_b": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_pond_c": {
+  "before": {
+   "edge_purple": 15,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_channel": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_brine_jar": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_silver_ore": {
+  "before": {
+   "edge_purple": 2,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_quinoa_sack": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_guide_post": {
+  "before": {
+   "edge_purple": 4,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_courtesy_board": {
+  "before": {
+   "edge_purple": 7,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_scale": {
+  "before": {
+   "edge_purple": 2,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_records_window": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_route_board": {
+  "before": {
+   "edge_purple": 2,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_rope_h": {
+  "before": {
+   "edge_purple": 87,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_rope_v": {
+  "before": {
+   "edge_purple": 21,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ },
+ "altiplano_badge": {
+  "before": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  },
+  "after": {
+   "edge_purple": 0,
+   "ring_purple": 0,
+   "keyish": 0,
+   "dark_violet": 0
+  }
+ }
+}

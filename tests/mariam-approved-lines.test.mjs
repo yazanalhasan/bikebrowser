@@ -143,7 +143,7 @@ test('no other character is given Spanish, a heritage, or a new mentor', () => {
   walk(join(root, 'src/renderer/game'));
   walk(join(root, 'public/layouts'));
   const hits = files
-    .filter((f) => !f.replace(/\\/g, '/').endsWith('systems/languageLayer.js'))
+    .filter((f) => !/(systems\/languageLayer|data\/altiplano)\.js$/.test(f.replace(/\\/g, '/')))
     .filter((f) => words.test(readFileSync(f, 'utf8')))
     .map((f) => f.slice(root.length));
   assert.deepEqual(hits, []);

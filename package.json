@@ -28,7 +28,7 @@
     "generate:placeholder-game-assets": "node scripts/generate-placeholder-game-assets.js",
     "test:e2e": "playwright test",
     "test:e2e:smoke": "playwright test runtime-audit.smoke",
-    "test:e2e:playthrough": "playwright test full-game-playthrough.smoke flat-tire-flow.smoke gameplay-report-panel.smoke runtime-audit.smoke",
+    "test:e2e:playthrough": "playwright test full-game-playthrough.smoke flat-tire-flow.smoke flat-tire-playthrough.smoke gameplay-report-panel.smoke runtime-audit.smoke",
     "test:e2e:install": "playwright install chromium"
   },
   "keywords": [

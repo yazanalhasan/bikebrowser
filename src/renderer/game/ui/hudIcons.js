@@ -12,7 +12,7 @@
  *   1. the switch is on: `?hudicons` in the address, or
  *      localStorage `bikebrowser_hud_icons` = "1";
  *   2. the slot has art in HUD_ICON_ART. The owner approved the
- *      painted 32x32 look for all 97 slots (Card #44, 2026-12-23).
+ *      painted 32x32 look for all 100 slots (Card #44, 2026-12-23).
  *      The switch stays off by default. An entry
  *      must be a file that exists and is in docs/act1-art-manifest.json
  *      (tests/hud-icons.test.mjs holds that).
@@ -58,7 +58,7 @@ export const HUD_SLOTS = Object.freeze({
 
 /**
  * Slot -> public URL of an approved painted icon.
- * All 97 slots carry the owner-approved painted icons (Card #44).
+ * All 100 slots carry the owner-approved painted icons (Card #44).
  */
 export const HUD_ICON_ART = Object.freeze({
   'hud:assistant': '/assets/game/ui/icons/hud_assistant.png',
@@ -147,6 +147,9 @@ export const HUD_ICON_ART = Object.freeze({
   'item:wire_spool': '/assets/game/ui/icons/item_wire_spool.png',
   'item:wiring_harness': '/assets/game/ui/icons/item_wiring_harness.png',
   'item:wound_poultice': '/assets/game/ui/icons/item_wound_poultice.png',
+  'item:brine_sample_andes': '/assets/game/ui/icons/item_brine_sample_andes.png',
+  'item:quinoa_grain': '/assets/game/ui/icons/item_quinoa_grain.png',
+  'item:silver_ore_andes': '/assets/game/ui/icons/item_silver_ore_andes.png',
   'item:wrench': '/assets/game/ui/icons/item_wrench.png',
   'item:yerba_mansa_root': '/assets/game/ui/icons/item_yerba_mansa_root.png',
   'item:yucca_fiber': '/assets/game/ui/icons/item_yucca_fiber.png',

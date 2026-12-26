@@ -39,9 +39,9 @@ test('the switch is off by default, and on only by ?hudicons or the saved settin
   assert.equal(withPage({ stored: '0' }, hudIconsEnabled), false);
 });
 
-test('the owner-approved icon art covers every slot: all 97 are mapped', () => {
+test('the owner-approved icon art covers every slot: all 100 are mapped', () => {
   const slots = Object.keys(allHudSlots()).sort();
-  assert.equal(slots.length, 97);
+  assert.equal(slots.length, 100);
   assert.deepEqual(Object.keys(HUD_ICON_ART).sort(), slots);
 });
 
@@ -77,7 +77,7 @@ test('every item, shop row and HUD mark has a slot, and none is pending', () => 
   for (const row of SHOP_ITEMS) assert.equal(slots[shopSlot(row.id)], row.icon);
   const expected = Object.keys(HUD_SLOTS).length + Object.keys(ITEMS).length + SHOP_ITEMS.length;
   assert.equal(Object.keys(slots).length, expected);
-  assert.equal(expected, 97);
+  assert.equal(expected, 100);
   assert.equal(pendingHudIcons().length, 0);
   // With no art at all every slot is pending; one mapped slot leaves one fewer.
   assert.equal(pendingHudIcons({}).length, expected);

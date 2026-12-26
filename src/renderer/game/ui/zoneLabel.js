@@ -17,6 +17,7 @@ const ZONE_OVERRIDES = {
   MaterialLabScene: 'Materials Test Lab',
   ThermalRigScene: 'Thermal Lab',
   DryWashScene: 'Dry Wash',
+  AltiplanoScene: 'Altiplano Cooperative',
   LakeEdgeScene: 'Lake Edge',
   DesertTrailScene: 'Desert Trail',
   DesertForagingScene: 'Sonoran Foraging Grounds',

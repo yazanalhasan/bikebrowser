@@ -57,8 +57,13 @@ const NEWLINE = String.fromCharCode(10);
  * below (71 to 63) and the same glyphs are listed here once, as the
  * stand-in each slot shows until its painted icon is approved. That is
  * a move, not growth: no new glyph reaches a child.
+ *
+ * 422 to 428 (Act 2 slice 1, Altiplano): 3 item `icon` stand-ins (each
+ * with a painted 32x32 HUD icon already mapped in HUD_ICON_ART) and 3
+ * world-map location/travel icon fields that follow the existing
+ * WORLD_LOCATIONS pattern. Nothing mixes a glyph with words.
  */
-const KNOWN_ICON_FIELDS = 422;
+const KNOWN_ICON_FIELDS = 428;
 
 /**
  * Blank out the regex literals in a line, keeping its length.

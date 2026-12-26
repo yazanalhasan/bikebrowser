@@ -1,0 +1,113 @@
+/**
+ * Every motorcycle bench sentence a child reads, in one place (MOTO-2/3).
+ *
+ * Keys match the ids in systems/motorcycleBench.js. Written for a 9-year-old:
+ * short sentences, no formulas, and no angle or wheelbase figures until the
+ * source table is confirmed.
+ */
+
+export const MOTORCYCLE_SYSTEM_TEXT = Object.freeze({
+  steering: {
+    question: 'Lean the front fork back more. What happens to turning?',
+    predictions: {
+      turns_quicker: 'It turns quicker',
+      turns_slower: 'It turns slower',
+      turns_same: 'It turns the same',
+    },
+    // Display order, so the right sentence is not always first.
+    nameOrder: ['no_change', 'stable_slower', 'stable_quicker'],
+    names: {
+      stable_slower: 'More stable means slower to turn',
+      stable_quicker: 'More stable means quicker to turn',
+      no_change: 'The fork changes nothing',
+    },
+  },
+  clutch: {
+    question: 'Let the clutch go all at once from a stop. What happens?',
+    predictions: {
+      jumps_away: 'The bike zooms off',
+      stalls: 'The engine stops',
+      creeps: 'The bike creeps',
+    },
+    nameOrder: ['only_on_off', 'makes_power', 'little_at_a_time'],
+    names: {
+      little_at_a_time: 'The clutch lets power through a little at a time',
+      only_on_off: 'The clutch is only ever on or off',
+      makes_power: 'The clutch makes the power',
+    },
+  },
+  balancer: {
+    question: 'Add heavier balance weights. What happens to the shaking?',
+    predictions: {
+      shakes_less: 'It shakes less',
+      shakes_more: 'It shakes more',
+      shakes_same: 'It shakes the same',
+    },
+    nameOrder: ['calm_and_light', 'calm_but_heavy', 'bigger_smoother'],
+    names: {
+      calm_but_heavy: 'Balance weights calm the shaking but add weight',
+      calm_and_light: 'Balance weights calm the shaking for free',
+      bigger_smoother: 'Bigger weights are always smoother',
+    },
+  },
+  swingarm: {
+    question: 'Set the swingarm pivot low and speed up. What does the back do?',
+    predictions: {
+      back_sinks: 'The back sinks',
+      back_rises: 'The back rises',
+      back_stays: 'The back stays put',
+    },
+    nameOrder: ['higher_better', 'lower_better', 'best_between'],
+    names: {
+      best_between: 'The best grip is between too low and too high',
+      higher_better: 'Higher is always better',
+      lower_better: 'Lower is always better',
+    },
+  },
+  countersteer: {
+    question: 'You are riding fast. To turn left, which side do you push?',
+    predictions: {
+      push_left: 'Push the left side',
+      push_right: 'Push the right side',
+    },
+    nameOrder: ['push_right_go_left', 'bars_do_nothing', 'push_left_go_left'],
+    names: {
+      push_left_go_left: 'To turn left, push left. The bike leans, then turns',
+      push_right_go_left: 'To turn left, push right',
+      bars_do_nothing: 'The handlebar does nothing when you ride fast',
+    },
+    why: 'Pushing moves the tyres out from under you, so the bike leans.',
+  },
+});
+
+export const MOTO_STEERING_TEXT = Object.freeze({
+  title: 'Steering bench',
+  close: 'X',
+  guessHeading: 'First, guess',
+  testStep: 'Move the fork. Test ride it steep and laid back.',
+  nameHeading: 'What did your rides show?',
+  nameStep: 'You tried both ends. Now say what you found.',
+  doneStep: 'You found the steering trade.',
+  steep: 'Steep fork',
+  laidBack: 'Laid back fork',
+  less: '-',
+  more: '+',
+  testButton: 'Test ride',
+  stability: 'Stays straight',
+  agility: 'Turns quickly',
+  notRidden: 'Test ride to see',
+  tried: 'tried',
+  notTried: 'not yet',
+  outcome: {
+    quick: 'Quick to turn, but it wobbles when you go fast.',
+    middle: 'A bit of both. It is not the best at either one.',
+    steady: 'Goes straight and calm, but it is slow to turn.',
+  },
+  guessFirst: 'Make a guess before you ride.',
+  rideBoth: 'Try the other end too.',
+  guessRight: 'Your guess was right.',
+  guessOther: 'Your rides showed something else. Good thing you tested.',
+  wrongName: 'Look at the two bars again. Which one went down?',
+  done: 'Riders pick the setup that fits the road. Nothing wins at both.',
+  partsDone: (n, total) => `Motorcycle parts done: ${n} of ${total}`,
+});

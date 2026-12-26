@@ -174,7 +174,9 @@ test('one-shot effects are short and small; the build report says they are under
 
 test('no music was changed: the same files, the same scene mapping', () => {
   const music = audioFilesOnDisk().filter((f) => f.startsWith('music/'));
+  // Act 2 added one original loop (altiplano_loop); the older files are unchanged.
   assert.deepEqual(music, [
+    'music/altiplano_loop.mp3', 'music/altiplano_loop.ogg',
     'music/desert_discovery.ogg', 'music/garage_warm_oud.ogg', 'music/neighborhood_hybrid_ride.ogg',
     'music/pixel_pedal_parade.mp3', 'music/pixel_pedal_parade_v2.mp3', 'music/pixel_pedal_parade_v3.mp3',
     'music/pixel_pedal_parade_v4.mp3', 'music/pyramid_sandwalk.mp3', 'music/qanun_jar_lid.mp3',

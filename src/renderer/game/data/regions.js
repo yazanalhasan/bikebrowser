@@ -12,6 +12,8 @@
  * Rarity affects spawn chance: common=60%, uncommon=25%, rare=10%, epic=5%.
  */
 
+import { createRegionLookup } from './regionSpine.js';
+
 // ── Biome enum ──────────────────────────────────────────────────────────────
 // Canonical biome tags consumed by terrain rendering and biome-aware quests.
 // Each region carries a `biome:` field set to one of these values.
@@ -473,7 +475,7 @@ const REGIONS = [
     id: 'chinese',
     name: 'Chinese Region',
     culture: 'Chinese',
-    description: 'Rare earth elements, tungsten, and jade. The foundation of modern electronics.',
+    description: 'Rare earth elements and tungsten. The foundation of modern electronics.',
     icon: '🏯',
     color: '#B91C1C',
     // Existing data tagged "varied" (China spans many biomes); enum has no
@@ -515,18 +517,6 @@ const REGIONS = [
         properties: { conductivity: 0.30, strength: 0.20, weight: 0.60, energyValue: 0.50 },
         refinesTo: 'rare_earth_refined',
         uses: ['battery', 'crafting'],
-      },
-      {
-        id: 'jade',
-        name: 'Jade',
-        type: 'gem',
-        rarity: 'uncommon',
-        nodeType: 'crystal',
-        color: '#00A86B',
-        glowIntensity: 0.5,
-        properties: { conductivity: 0, strength: 0.60, weight: 0.50, energyValue: 0 },
-        refinesTo: null,
-        uses: ['trade'],
       },
       {
         id: 'coal',
@@ -708,6 +698,13 @@ export default REGIONS;
 // ── Indexes ─────────────────────────────────────────────────────────────────
 
 export const REGION_MAP = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
+
+// Region spine (order, aliases, vehicle / language data): data/regionSpine.js.
+export {
+  REGION_ORDER, REGION_ALIASES, REGION_SPINE, CAPSTONE, SPACE_PROGRAM,
+  resolveRegionId, validateRegion,
+} from './regionSpine.js';
+export const { getRegion, getNextRegion } = createRegionLookup(REGION_MAP);
 
 export function getRegionMaterial(regionId, materialId) {
   const region = REGION_MAP[regionId];

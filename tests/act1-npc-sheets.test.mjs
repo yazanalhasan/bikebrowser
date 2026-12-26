@@ -180,6 +180,13 @@ test('the registry is generated, not hand-edited', () => {
     + 'hand-edited, or the manifest changed without regenerating');
 });
 
+test('the registry is checked out with the line endings the generator writes', () => {
+  const attr = execFileSync('git', ['check-attr', 'eol', '--', 'src/game/assets/act1ArtRegistry.js'],
+    { cwd: fileURLToPath(root), encoding: 'utf8' });
+  assert.match(attr, /: eol: lf\s*$/,
+    '.gitattributes must pin act1ArtRegistry.js to eol=lf');
+});
+
 test('each character sheet points at its own file', () => {
   // The hand-edit the review made was maya_talk -> maya_idle.png. Two
   // slots sharing one path is the shape of that bug.

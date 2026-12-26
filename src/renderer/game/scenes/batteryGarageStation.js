@@ -30,7 +30,7 @@ export function mountBatteryStation(scene, layout) {
     g.setDepth(groundDepth(baseY));
   }
   scene.addWall(coll.x, coll.y, coll.w, coll.h);
-  scene.add.text(label.x, label.y, 'Battery station', {
+  const sign = scene.add.text(label.x, label.y, 'Battery station', {
     fontSize: '16px', fontFamily: 'sans-serif', color: '#7c2d12', fontStyle: 'bold',
     stroke: '#ffedd5', strokeThickness: 2,
   }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
@@ -38,4 +38,5 @@ export function mountBatteryStation(scene, layout) {
     x: hot.x, y: hot.y, label: 'Battery station', icon: null, showNameLabel: false, radius: 70,
     onInteract: () => { startBatteryWorkshop(scene); },
   });
+  return { sign };
 }

@@ -713,6 +713,8 @@ export default function GameContainer() {
             + 'Desert" on the Bike GPS map.',
           choices: null,
           step: null,
+          // Said once per act; a scene starting underneath must not wipe it (systems/staleDialog.js).
+          keepAcrossScenes: true,
         });
       }
 
@@ -1707,13 +1709,37 @@ export default function GameContainer() {
                 workbench underneath (review of 537f25b, MUST 2). */}
             <div
               data-hud-fades-at-prop
-              className={`flex flex-col gap-1.5 max-w-[55%] transition-opacity duration-200 ${
+              className={`flex flex-col items-start gap-1.5 max-w-[55%] transition-opacity duration-200 ${
                 atProp ? 'opacity-0 [&_*]:!pointer-events-none' : 'opacity-100'
               }`}
             >
-              {gameState && (
-                <Act1Checklist state={gameState} />
-              )}
+              {/* Goals, with the heat and hydration cue beside it. The cue
+                  was pinned bottom-centre, which is where scenes put their
+                  way out: it hid "Leave Park", "Return to Map" and
+                  "Irrigation Math". In this row it takes its own room in
+                  the stack, on two short lines; beside a wide goals card on a
+                  phone it wraps underneath instead of running into the rail. */}
+              <div className="flex flex-wrap items-start gap-1.5 w-max max-w-[calc(100vw-4rem)]">
+                {gameState && (
+                  <div className="max-w-[min(22rem,55vw)]">
+                    <Act1Checklist state={gameState} />
+                  </div>
+                )}
+                {!dialog && !anyPanelOpen
+                  && heatHud && (heatHud.warning || heatHud.hydration < 0.5) && (
+                  <div
+                    data-testid="heat-hydration-pill"
+                    role="status"
+                    aria-live="polite"
+                    data-heat-pill-slot="hud-stack"
+                    className="rounded-lg bg-amber-950/90 text-amber-100 border border-amber-400/80
+                               px-2 py-0.5 text-[10px] sm:text-[11px] leading-tight font-semibold shadow-md whitespace-nowrap"
+                  >
+                    <div>{heatHud.warning ? 'Heat: High' : 'Water Low'}</div>
+                    <div>Water {heatHud.waterPct ?? Math.round((heatHud.hydration ?? 0.8) * 100)}% - Shade or Pack</div>
+                  </div>
+                )}
+              </div>
               {questInfo && (
                 // While it is faded out at a prop it must not take
                 // taps either: an invisible card over the workbench
@@ -2509,27 +2535,6 @@ export default function GameContainer() {
                          text-gray-500 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-60"
             >Skip this one</button>
           </div>
-        </div>
-      )}
-
-      {/* ---- Visible Heat & Hydration Cue (outdoor heat / low water) ----
-          Bottom-centre at every size. On phones it sits above the d-pad
-          (bottom 11.5rem): the top-left corner is taken by the Act 1 card /
-          Goals chip, and the band under the HUD stack is where phone toasts
-          land (top 12.5rem), so neither can hold it without overlap (QA
-          Round 2 MUST). */}
-      {phase === 'playing' && !dialog && !anyPanelOpen && !overlayOpen && !sceneOwnsHud
-        && heatHud && (heatHud.warning || heatHud.hydration < 0.5) && (
-        <div
-          data-testid="heat-hydration-pill"
-          role="status"
-          aria-live="polite"
-          data-heat-pill-slot="bottom-center"
-          className="absolute bottom-[11.5rem] sm:bottom-3 left-1/2 -translate-x-1/2 z-15 pointer-events-none
-                     rounded-full bg-amber-950/90 text-amber-100 border border-amber-400/80
-                     px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold shadow-md whitespace-nowrap max-w-[calc(100vw-1rem)]"
-        >
-          {heatHud.warning ? 'Heat: High' : 'Water Low'} | Water {heatHud.waterPct ?? Math.round((heatHud.hydration ?? 0.8) * 100)}% - Shade or Pack
         </div>
       )}
 

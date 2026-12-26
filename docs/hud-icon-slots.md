@@ -4,13 +4,13 @@
 
 Generated from `src/renderer/game/ui/hudIcons.js`. A test fails if a slot is missing here.
 
-The HUD and inventory still show emoji. Each row below is a slot where a painted 32 x 32 icon (or a 16 x 16 icon drawn at 2x) can be plugged in. **The owner approved the painted 32 x 32 look for all 97 slots (Card #44, 2026-12-23), and every slot now has art in `HUD_ICON_ART`.** The switch is still off by default, so the emoji shows until `?hudicons` is added or the saved setting is on.
+The HUD and inventory still show emoji. Each row below is a slot where a painted 32 x 32 icon (or a 16 x 16 icon drawn at 2x) can be plugged in. **The owner approved the painted 32 x 32 look for all 100 slots (the last 3, Altiplano items, are `reference` art added 2026-12-24 and not yet owner-approved) (Card #44, 2026-12-23), and every slot now has art in `HUD_ICON_ART`.** The switch is still off by default, so the emoji shows until `?hudicons` is added or the saved setting is on.
 
 To see painted icons (art exists for all 97 slots): add `?hudicons` to the address, or set localStorage `bikebrowser_hud_icons` to `1`. With the switch off, or for a slot with no art, the emoji shows exactly as before.
 
 To add an approved icon: put the file under `public/`, add it to `docs/act1-art-manifest.json` with its provenance, and add `'<slot>': '/path/to/file.png'` to `HUD_ICON_ART`.
 
-Pending: 0 icons. Approved: 97 icons (13 HUD buttons and marks, 3 toast marks, 77 items, 4 shop rows), in `public/assets/game/ui/icons/`.
+Pending: 0 icons. Approved or reference: 100 icons (13 HUD buttons and marks, 3 toast marks, 80 items, 4 shop rows), in `public/assets/game/ui/icons/`.
 
 ## HUD buttons and marks
 

@@ -1,0 +1,63 @@
+{
+  "scene": "PlaneRunwayScene",
+  "version": 1,
+  "designWidth": 800,
+  "designHeight": 600,
+  "_note": "Every rect is TOP-LEFT x,y with w,h in design pixels (circles: centre x,y with r). The portrait and landscapeCompact blocks only list what moves.",
+  "objects": {
+    "panel": { "x": 16, "y": 12, "w": 768, "h": 576 },
+    "title": { "x": 36, "y": 24 },
+    "close": { "x": 748, "y": 42, "r": 22 },
+    "story": { "x": 36, "y": 66, "w": 728 },
+    "field": { "x": 36, "y": 110, "w": 728, "h": 218 },
+    "places": { "x": 36, "y": 338, "w": 352, "h": 46 },
+    "slider": { "x": 412, "y": 338, "w": 352, "h": 46, "buttonW": 48 },
+    "cost": { "x": 36, "y": 394, "w": 728 },
+    "checklist": { "x": 36, "y": 424, "w": 352, "h": 92 },
+    "result": { "x": 412, "y": 424, "w": 352, "h": 92 },
+    "footer": { "x": 250, "y": 526, "w": 300, "h": 50 },
+    "question": { "x": 36, "y": 352, "w": 728 },
+    "choices": { "x": 36, "y": 420, "w": 728, "h": 72, "gap": 24, "stacked": false },
+    "nameCard": { "x": 36, "y": 338, "w": 728, "h": 180 }
+  },
+  "portrait": {
+    "designWidth": 400,
+    "designHeight": 700,
+    "objects": {
+      "panel": { "x": 6, "y": 6, "w": 388, "h": 688 },
+      "title": { "x": 20, "y": 22 },
+      "close": { "x": 366, "y": 34, "r": 22 },
+      "story": { "x": 20, "y": 62, "w": 360 },
+      "field": { "x": 20, "y": 124, "w": 360, "h": 200 },
+      "places": { "x": 20, "y": 334, "w": 360, "h": 46 },
+      "slider": { "x": 20, "y": 388, "w": 360, "h": 46, "buttonW": 48 },
+      "cost": { "x": 20, "y": 442, "w": 360 },
+      "checklist": { "x": 20, "y": 486, "w": 360, "h": 82 },
+      "result": { "x": 20, "y": 576, "w": 360, "h": 56 },
+      "footer": { "x": 50, "y": 638, "w": 300, "h": 48 },
+      "question": { "x": 20, "y": 352, "w": 360 },
+      "choices": { "x": 20, "y": 444, "w": 360, "h": 64, "gap": 16, "stacked": true },
+      "nameCard": { "x": 20, "y": 336, "w": 360, "h": 294 }
+    }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "objects": {
+      "panel": { "x": 6, "y": 4, "w": 788, "h": 372 },
+      "title": { "x": 20, "y": 12 },
+      "close": { "x": 766, "y": 30, "r": 22 },
+      "story": { "x": 20, "y": 46, "w": 730 },
+      "field": { "x": 20, "y": 82, "w": 420, "h": 196 },
+      "places": { "x": 452, "y": 82, "w": 328, "h": 46 },
+      "slider": { "x": 452, "y": 136, "w": 328, "h": 46, "buttonW": 46 },
+      "cost": { "x": 452, "y": 190, "w": 328 },
+      "checklist": { "x": 452, "y": 226, "w": 328, "h": 92 },
+      "result": { "x": 20, "y": 284, "w": 420, "h": 30 },
+      "footer": { "x": 250, "y": 322, "w": 300, "h": 46 },
+      "question": { "x": 452, "y": 92, "w": 328 },
+      "choices": { "x": 452, "y": 184, "w": 328, "h": 56, "gap": 12, "stacked": true },
+      "nameCard": { "x": 452, "y": 80, "w": 328, "h": 236 }
+    }
+  }
+}

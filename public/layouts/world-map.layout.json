@@ -1,0 +1,11 @@
+{
+  "scene": "WorldMapScene",
+  "version": 1,
+  "objects": {
+    "subtitle": {
+      "y": 55,
+      "narrow_from_bottom": 182,
+      "_note": "Only y: x is centred at runtime (between the HUD corners at y; on the whole screen under 600px wide). On a phone the top is full (zone label, heat pill, quest card), so the line sits narrow_from_bottom px above the bottom edge, between Back to Neighborhood and the d-pad."
+    }
+  }
+}

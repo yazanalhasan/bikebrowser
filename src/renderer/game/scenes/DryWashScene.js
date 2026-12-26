@@ -110,17 +110,36 @@ export function computeBridgeRideRigY({
 /**
  * Compute a screen-fixed safe position and wrap width for the load-test
  * readout banner so it never clips on phone (390x844), tablet, or desktop.
+ *
+ * On a narrow screen the banner hangs by its top edge (originY 0) from the
+ * lowest thing above it: the measured HUD stack (quest card, Zuzubucks), a
+ * toast, or the material buttons. A fixed height put line 1 under the quest
+ * card and line 2 under the buttons (card #201).
+ *
+ * @param {{camWidth:number, camHeight:number, layout:object,
+ *   hudStackBottom?:number|null, toastBottom?:number|null,
+ *   pickerBottom?:number|null}} opts  layout is `load_readout` from
+ *   dry-wash.layout.json
+ * @returns {{x:number, y:number, originY:number, wrapWidth:number}}
  */
-export function computeReadoutScreenPos({ camWidth, camHeight, rightRailPx = 64 } = {}) {
-  const leftPad = 16;
-  const rightPad = camWidth < 640 ? rightRailPx + 12 : 24;
-  const safeWidth = Math.max(180, camWidth - leftPad - rightPad);
-  const wrapWidth = Math.min(360, safeWidth - 16);
-  const x = leftPad + safeWidth / 2;
-  const y = camWidth < 640
-    ? Math.max(152, Math.min(camHeight * 0.27, 235))
-    : Math.max(108, Math.min(camHeight * 0.26, 200));
-  return { x, y, wrapWidth };
+export function computeReadoutScreenPos({
+  camWidth, camHeight, layout,
+  hudStackBottom = null, toastBottom = null, pickerBottom = null,
+}) {
+  const narrow = camWidth < layout.narrow_below_w;
+  const rightPad = narrow ? layout.right_rail + layout.rail_gap : layout.right_pad;
+  const safeWidth = Math.max(layout.min_w, camWidth - layout.left_pad - rightPad);
+  const wrapWidth = Math.min(layout.max_wrap_w, safeWidth - layout.wrap_inset);
+  const x = layout.left_pad + safeWidth / 2;
+  if (narrow) {
+    const stackBottom = Number.isFinite(hudStackBottom)
+      ? hudStackBottom : layout.hud_fallback_bottom;
+    const y = Math.max(stackBottom, toastBottom || 0, pickerBottom || 0) + layout.anchor_gap;
+    return { x, y, originY: 0, wrapWidth };
+  }
+  const y = Math.max(layout.wide_min_y,
+    Math.min(camHeight * layout.wide_y_ratio, layout.wide_max_y));
+  return { x, y, originY: 0.5, wrapWidth };
 }
 
 
@@ -404,6 +423,18 @@ export default class DryWashScene extends LocalSceneBase {
       this.registry?.set?.('bridgePayoffActive', false);
       this._destroyMaterialPicker();
     });
+  }
+
+  /**
+   * While the bridge is being built and load-tested, companions wait on the
+   * near ground, clear of the plank outlines, the rider and the load label
+   * (card #202). No Talk chip while the test ride runs.
+   */
+  getCompanionHold() {
+    if (!this._buildPhaseActive) return null;
+    if (this.registry.get('gameState')?.bridgeBuilt) return null;
+    const { x, y } = this.layout.companion_wait;
+    return { x, y, quiet: Boolean(this._bridgeRideActive) };
   }
 
   onUpdate(delta) {
@@ -873,10 +904,19 @@ export default class DryWashScene extends LocalSceneBase {
    * @private
    */
   _measureHudStackBottom() {
+    return this._measureDomBottom('[data-hud-fades-at-prop]');
+  }
+
+  /**
+   * Bottom (in camera/CSS px) of a DOM overlay, or null when it is absent or
+   * cannot be measured.
+   * @private
+   */
+  _measureDomBottom(selector) {
     try {
       if (typeof document === 'undefined') return null;
       const canvas = this.game?.canvas;
-      const stack = document.querySelector('[data-hud-fades-at-prop]');
+      const stack = document.querySelector(selector);
       if (!canvas || !stack) return null;
       const c = canvas.getBoundingClientRect();
       const r = stack.getBoundingClientRect();
@@ -1407,10 +1447,24 @@ export default class DryWashScene extends LocalSceneBase {
       this._loadTestReadout = null;
     }
     const cam = scene.cameras.main;
-    const { x, y, wrapWidth } = computeReadoutScreenPos({
-      camWidth: cam.width,
-      camHeight: cam.height,
-    });
+    // Measured again while the banner is up: the quest card changes height
+    // as the quest advances, and toasts come and go above it.
+    const place = () => {
+      // A collapse brings the material buttons back under the HUD stack.
+      const hudStackBottom = this._measureHudStackBottom();
+      const picker = result.held ? null : computeMaterialPickerLayout({
+        camWidth: cam.width, camHeight: cam.height, hudStackBottom,
+      });
+      return computeReadoutScreenPos({
+        camWidth: cam.width,
+        camHeight: cam.height,
+        layout: this.layout.load_readout,
+        hudStackBottom,
+        toastBottom: this._measureDomBottom('.game-toast-stack'),
+        pickerBottom: picker ? picker.y + picker.pillH / 2 : null,
+      });
+    };
+    const { x, y, originY, wrapWidth } = place();
     const text = scene.add.text(x, y, describeLoadTest(result), {
       fontSize: cam.width < 460 ? '12px' : '13px',
       fontFamily: 'sans-serif',
@@ -1420,7 +1474,17 @@ export default class DryWashScene extends LocalSceneBase {
       padding: { x: 10, y: 6 },
       align: 'center',
       wordWrap: { width: wrapWidth },
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(CALLOUT_TEXT_DEPTH + 4);
+    }).setOrigin(0.5, originY).setScrollFactor(0).setDepth(CALLOUT_TEXT_DEPTH + 4)
+      .setName('bridge_load_readout');
+    const follow = scene.time.addEvent({
+      delay: 100,
+      loop: true,
+      callback: () => {
+        const next = place();
+        text.setOrigin(0.5, next.originY).setPosition(next.x, next.y);
+      },
+    });
+    text.once('destroy', () => follow.remove());
     this._loadTestReadout = text;
     scene.time.delayedCall(5200, () => {
       try { text.destroy(); } catch { /* swallow */ }

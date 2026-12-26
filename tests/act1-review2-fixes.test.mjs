@@ -43,7 +43,7 @@ test('MUST1: Act 1 completion reveals the ending node', () => {
 
   triggerQuestRevealsForState({ completedQuests: [], act1: { complete: true } });
   assert.deepEqual(
-    _drainPendingReveals(null), ['wider_earth_gate'],
+    _drainPendingReveals(null).sort(), ['andes_altiplano', 'wider_earth_gate'],
     'the ending node is queued once Act 1 is stamped',
   );
 });
