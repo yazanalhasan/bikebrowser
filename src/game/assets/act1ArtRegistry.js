@@ -16,7 +16,7 @@
  *   'backdrop' full-scene image
  */
 
-export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":455};
+export const ART_MANIFEST_PROVENANCE = {"project":"bikebrowser Act 1 placeholder replacement","pr":"yazanalhasan/bikebrowser#10 @2f4b40b","generated":"2026-11-28","entries":467};
 
 /** slot/key -> sprite record. Keyed by texture key. */
 export const ACT1_ART = Object.freeze({
@@ -347,6 +347,18 @@ export const ACT1_ART = Object.freeze({
   "ebike.icon_charge": Object.freeze({ key: "ebike.icon_charge", path: "game/ebike/icon_charge.png", anchor: "icon", width: 32, height: 32, slot: "icon_charge" }),
   "ebike.icon_motor_temp": Object.freeze({ key: "ebike.icon_motor_temp", path: "game/ebike/icon_motor_temp.png", anchor: "icon", width: 32, height: 32, slot: "icon_motor_temp" }),
   "ebike.icon_range": Object.freeze({ key: "ebike.icon_range", path: "game/ebike/icon_range.png", anchor: "icon", width: 32, height: 32, slot: "icon_range" }),
+  "ebikeAndes.upgrade_altitude_battery": Object.freeze({ key: "ebikeAndes.upgrade_altitude_battery", path: "game/ebike-andes/upgrade_altitude_battery.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_altitude_battery" }),
+  "ebikeAndes.upgrade_altitude_battery_installed": Object.freeze({ key: "ebikeAndes.upgrade_altitude_battery_installed", path: "game/ebike-andes/upgrade_altitude_battery_installed.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_altitude_battery_installed" }),
+  "ebikeAndes.upgrade_altitude_battery_locked": Object.freeze({ key: "ebikeAndes.upgrade_altitude_battery_locked", path: "game/ebike-andes/upgrade_altitude_battery_locked.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_altitude_battery_locked" }),
+  "ebikeAndes.upgrade_cargo_rack": Object.freeze({ key: "ebikeAndes.upgrade_cargo_rack", path: "game/ebike-andes/upgrade_cargo_rack.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_cargo_rack" }),
+  "ebikeAndes.upgrade_cargo_rack_installed": Object.freeze({ key: "ebikeAndes.upgrade_cargo_rack_installed", path: "game/ebike-andes/upgrade_cargo_rack_installed.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_cargo_rack_installed" }),
+  "ebikeAndes.upgrade_cargo_rack_locked": Object.freeze({ key: "ebikeAndes.upgrade_cargo_rack_locked", path: "game/ebike-andes/upgrade_cargo_rack_locked.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_cargo_rack_locked" }),
+  "ebikeAndes.upgrade_spoke_reinforcement": Object.freeze({ key: "ebikeAndes.upgrade_spoke_reinforcement", path: "game/ebike-andes/upgrade_spoke_reinforcement.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_spoke_reinforcement" }),
+  "ebikeAndes.upgrade_spoke_reinforcement_installed": Object.freeze({ key: "ebikeAndes.upgrade_spoke_reinforcement_installed", path: "game/ebike-andes/upgrade_spoke_reinforcement_installed.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_spoke_reinforcement_installed" }),
+  "ebikeAndes.upgrade_spoke_reinforcement_locked": Object.freeze({ key: "ebikeAndes.upgrade_spoke_reinforcement_locked", path: "game/ebike-andes/upgrade_spoke_reinforcement_locked.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_spoke_reinforcement_locked" }),
+  "ebikeAndes.upgrade_suspension": Object.freeze({ key: "ebikeAndes.upgrade_suspension", path: "game/ebike-andes/upgrade_suspension.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_suspension" }),
+  "ebikeAndes.upgrade_suspension_installed": Object.freeze({ key: "ebikeAndes.upgrade_suspension_installed", path: "game/ebike-andes/upgrade_suspension_installed.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_suspension_installed" }),
+  "ebikeAndes.upgrade_suspension_locked": Object.freeze({ key: "ebikeAndes.upgrade_suspension_locked", path: "game/ebike-andes/upgrade_suspension_locked.png", anchor: "icon", width: 32, height: 32, slot: "upgrade_suspension_locked" }),
   "ecology.animal.coyote": Object.freeze({ key: "ecology.animal.coyote", path: "assets/ecology/animals/coyote.png", anchor: "ground", width: 128, height: 128, slot: "ecology_coyote" }),
   "ecology.animal.elk": Object.freeze({ key: "ecology.animal.elk", path: "assets/ecology/animals/elk.png", anchor: "ground", width: 128, height: 128, slot: "ecology_elk" }),
   "ecology.animal.gila_monster": Object.freeze({ key: "ecology.animal.gila_monster", path: "assets/ecology/animals/gila_monster.png", anchor: "ground", width: 128, height: 128, slot: "ecology_gila_monster" }),
@@ -815,6 +827,18 @@ export const ART = Object.freeze({
   "ui_question": "act1.ui.badge_question",
   "ui_star": "act1.ui.star",
   "umbrella": "act1.props.patio_umbrella",
+  "upgrade_altitude_battery": "ebikeAndes.upgrade_altitude_battery",
+  "upgrade_altitude_battery_installed": "ebikeAndes.upgrade_altitude_battery_installed",
+  "upgrade_altitude_battery_locked": "ebikeAndes.upgrade_altitude_battery_locked",
+  "upgrade_cargo_rack": "ebikeAndes.upgrade_cargo_rack",
+  "upgrade_cargo_rack_installed": "ebikeAndes.upgrade_cargo_rack_installed",
+  "upgrade_cargo_rack_locked": "ebikeAndes.upgrade_cargo_rack_locked",
+  "upgrade_spoke_reinforcement": "ebikeAndes.upgrade_spoke_reinforcement",
+  "upgrade_spoke_reinforcement_installed": "ebikeAndes.upgrade_spoke_reinforcement_installed",
+  "upgrade_spoke_reinforcement_locked": "ebikeAndes.upgrade_spoke_reinforcement_locked",
+  "upgrade_suspension": "ebikeAndes.upgrade_suspension",
+  "upgrade_suspension_installed": "ebikeAndes.upgrade_suspension_installed",
+  "upgrade_suspension_locked": "ebikeAndes.upgrade_suspension_locked",
   "utm_crosshead": "act1.props.utm_crosshead",
   "utm_frame": "act1.props.utm_frame",
   "warning_sign": "act1.props.monsoon_warning_sign",
