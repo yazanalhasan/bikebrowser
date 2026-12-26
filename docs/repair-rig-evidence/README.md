@@ -33,4 +33,10 @@ Run shops.py before every restyle.py run: the restyle reads the backdrops from p
 - The eight rooms have their own wall, openings, floor, lamps and dressing. The benches stay at the same three places.
 - Rig art is not loaded at boot. A rig scene loads `rigArtLoads(room, stations)` when it opens. No rig scene exists on this branch.
 
+## Changes after the audit of 45db9f02
+
+- The hangar lamps are the authored shade and lit glow again. The repaint had written marks on them.
+- The salt-flat window shows the authored teal cars, now with sloped windscreens. The repaint had made them look like armour.
+- restyle.py keeps both areas from shops.py (`restore_authored`).
+
 brakes-before-after.png records the earlier review 1043 change and does not show the current sprites.

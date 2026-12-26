@@ -67,7 +67,8 @@ def draw(i,key):
     if i==3:
         for x in (60,210,372):
             v.rectangle((x,70,x+52,80),'#3f8c9c',ink)
-            v.rectangle((x+10,62,x+38,70),'#8fd0d8',ink)
+            v.polygon([(x+9,70),(x+16,62),(x+33,62),(x+43,70)],'#8fd0d8',ink)
+            v.line((x+25,62,x+25,70),ink)
             for u in (x+8,x+38): v.ellipse((u,76,u+10,86),ink)
 
     img=Image.new('RGB',(480,270),dark)

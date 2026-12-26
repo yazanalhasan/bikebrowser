@@ -68,3 +68,15 @@ test('hangar lamps are the authored plain shade with a lit glow', async () => {
     for (let u = -23; u <= 22; u++) assert.equal(px(x + u, 22), '#ffd77c', `glow ${x + u},22`);
   }
 });
+
+// Repainted grey with turrets and a barrel, the parked cars read as armour.
+test('salt-flat window shows the authored teal cars under an empty sky', async () => {
+  const px = await backdrop('car');
+  for (const x of [236, 398]) assert.equal(px(x, 74), '#3f8c9c', `car body ${x}`);
+  assert.equal(px(86, 74), '#3f8c9c', 'car body 86');
+  // Only sky, sun and far hills above the roofs: no turret, no gun.
+  const scenery = ['#e9956b', '#ffe8a1', '#6f9a8c', '#55806f'];
+  for (let y = 40; y <= 61; y++) {
+    for (let x = 62; x <= 417; x++) assert.ok(scenery.includes(px(x, y)), `sky ${x},${y} ${px(x, y)}`);
+  }
+});

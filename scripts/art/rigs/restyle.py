@@ -186,6 +186,8 @@ def restore_authored(pic, flat, key):
         for x in (80, 240, 400):
             d.polygon([(x - 20, 10), (x + 20, 10), (x + 28, 20), (x - 28, 20)], 255, 255)
             d.rectangle((x - 24, 21, x + 23, 23), 255)
+    if key == 'car':  # the parked cars came back grey, with turrets, like armour
+        d.rectangle((62, 40, 417, 90), 255)  # the whole view inside the door frame
     return np.where(np.array(mask)[..., None] > 0, flat, pic)
 
 
