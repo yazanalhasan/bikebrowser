@@ -33,6 +33,7 @@ import { addArt, addBackdrop } from '../../../game/assets/act1Art.js';
 import { NARRATOR } from '../systems/questDialog.js';
 import { HUD_RAIL_WIDTH } from '../systems/labelLayout.js';
 import { HUD_TOP_LEFT_WIDTH } from '../ui/sceneTitle.js';
+import { loadLayout } from '../utils/loadLayout.js';
 
 const SCENE_KEY = 'WorldMapScene';
 
@@ -149,6 +150,7 @@ export default class WorldMapScene extends Phaser.Scene {
   preload() {
     // Act 1 art: map node icons, the padlock and the sky plate.
     preloadGameAssets(this);
+    this.load.json('worldMapLayout', 'layouts/world-map.layout.json');
   }
 
   /**
@@ -246,7 +248,8 @@ export default class WorldMapScene extends Phaser.Scene {
     // ── Subtitle with region ──
     // The same parchment stroke the title uses. Without it this line is
     // dark brown on open sky and a child cannot read it.
-    this.add.text(headX, 55, 'Tap a location to travel there', {
+    this.layout = loadLayout(this, 'worldMapLayout');
+    this.add.text(headX, width < 600 ? this.layout.subtitle.narrow_y : this.layout.subtitle.y, 'Tap a location to travel there', {
       fontSize: '12px', fontFamily: 'sans-serif', color: '#6b4f10',
       stroke: '#f5e6c8', strokeThickness: 3,
     }).setOrigin(0.5);

@@ -1,0 +1,11 @@
+{
+  "scene": "WorldMapScene",
+  "version": 1,
+  "objects": {
+    "subtitle": {
+      "y": 55,
+      "narrow_y": 47,
+      "_note": "Only y: x is centred at runtime between the HUD corners. narrow_y (screens under 600px) ends the line above the HUD stack (top 56px), where the heat cue sits on a phone (card 756). The wider title would collide with it on desktop."
+    }
+  }
+}
