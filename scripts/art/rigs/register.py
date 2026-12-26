@@ -17,7 +17,7 @@ for path in sorted(folder.glob('*.png')):
                      status='reference', source=source, size=list(Image.open(path).size),
                      sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                      scenes='Repair workshops', anchor_hint='backdrop' if shop else 'ground',
-                     provenance=dict(tool=source, date='2026-12-25',
+                     provenance=dict(tool=source, date='2026-12-26' if path.stem in ('rig_brakes','rig_tire_brake') else '2026-12-25',
                                      script='scripts/art/rigs/'+('shops.py' if shop else 'parts.py'),
                                      post='4x nearest scaling' if shop else 'scripts/art/rigs/finish.lua'),
                      qa=dict(score=4, notes='Standalone workshop and 3x reference comparison. Independent review pending.')))

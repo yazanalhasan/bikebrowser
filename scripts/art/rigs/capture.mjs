@@ -13,7 +13,7 @@ try {
     await page.goto(pathToFileURL(dir+'index.html').href);
     for(let i=0;i<8;i++) {
       const [id]=await page.selectOption('select',{index:i});
-      const btn=page.locator('button').nth(i%3);
+      const btn=page.locator('button').nth(id==='bicycle'?1:i%3);
       if(width<1100) await btn.tap(); else await btn.click();
       // decode() can resolve before the preview's onload has sized each part.
       await page.waitForFunction(()=>[...document.querySelectorAll('#models img, aside img')]

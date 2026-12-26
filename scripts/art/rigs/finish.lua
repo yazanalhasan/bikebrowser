@@ -44,6 +44,36 @@ for y=y0-1,y1+1 do for x=x0-1,x1+1 do
   end
   if color then layer:drawPixel(x-x0+1,y-y0+1,color) end
 end end
+-- Brake cutaways (#1043). Keep contact edges crisp at native resolution.
+local function stripe(x,y,w,h,r,g,b)
+  for v=y,y+h-1 do for u=x,x+w-1 do
+    if pc.rgbaA(layer:getPixel(u,v))>0 then layer:drawPixel(u,v,pc.rgba(r,g,b,255)) end
+  end end
+end
+if dest:match("rig_brakes%.png$") then
+  assert(out.width==72 and out.height==86)
+  for j=0,4 do
+    stripe(33-j,26+4*j,3,2,82,94,102)
+    stripe(36+j,26+4*j,3,2,82,94,102)
+  end
+  for _,x in ipairs{7,52} do
+    stripe(x,55,11,2,255,139,80)
+    stripe(x,63,11,2,180,48,35)
+    for i=0,1 do stripe(x+3+4*i,58,2,4,204,54,31) end
+  end
+  for _,x in ipairs{24,46} do
+    stripe(x,52,2,15,226,239,233)
+    stripe(x,54,2,2,255,248,202)
+  end
+elseif dest:match("rig_tire_brake%.png$") then
+  assert(out.width==85 and out.height==78)
+  for j=0,9 do
+    stripe(2+j,66+j,3,1,159,83,33)
+    stripe(10+j,66+j,3,1,159,83,33)
+  end
+  stripe(56,31,6,2,255,157,87)
+  for i=0,2 do stripe(59,35+i*3,3,1,179,56,34) end
+end
 print(dest,out.width,out.height)
 out:saveAs(dest)
 out:close()

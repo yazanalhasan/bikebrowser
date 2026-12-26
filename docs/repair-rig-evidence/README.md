@@ -20,3 +20,7 @@ node scripts/generate-act1-art-registry.mjs
 node scripts/art/rigs/capture.mjs
 node --test tests/act1-art-registry.test.mjs tests/repair-rig-art.test.mjs
 ```
+
+## Brake revisions for review 1043
+
+In brakes-before-after.png the earlier sprites are on the left and corrections on the right. The bicycle shows the top of the wheel in cross section. The two pad faces align with the silver rim below the tread. The aircraft wheel shows the brake inside the wheel, with a separate striped ground chock. For just these Blender renders append brakes tire_brake after the staging directory. Keep the original output filenames for the Aseprite finishing pass.

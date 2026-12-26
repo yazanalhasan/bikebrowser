@@ -9689,15 +9689,15 @@
       "status": "reference",
       "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
       "size": [
-        69,
-        80
+        72,
+        86
       ],
-      "sha256": "6805a6ec6504e53d79b60bbb3eaeb18b8c3c0a8623ad8935c24d514b00edf037",
+      "sha256": "68035d67a8ec43358ced1a881401a4980045ae5c115d38bec78b3fc823ba89e2",
       "scenes": "Repair workshops",
       "anchor_hint": "ground",
       "provenance": {
         "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "script": "scripts/art/rigs/parts.py",
         "post": "scripts/art/rigs/finish.lua"
       },
@@ -10089,15 +10089,15 @@
       "status": "reference",
       "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
       "size": [
-        82,
-        77
+        85,
+        78
       ],
-      "sha256": "6f8ea861eb3db4d024e67e1bc4d8ab0ef3b1cfd5b522d747846f8fadc9427f57",
+      "sha256": "edbf752a68b340c4529be1dd68d1ec322bd8d517372ca3d50858e82ebc45eb53",
       "scenes": "Repair workshops",
       "anchor_hint": "ground",
       "provenance": {
         "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "script": "scripts/art/rigs/parts.py",
         "post": "scripts/art/rigs/finish.lua"
       },

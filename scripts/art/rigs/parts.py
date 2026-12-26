@@ -74,20 +74,39 @@ def build(i):
                 box(s*30,-3,34,12,7,5,gold)
             box(0,0,2,74,14,5,blue)
         if i==18:
+            # Show the internal rotor face-on, with the caliper inside the hub.
             disc(0,0,35,23,metal,10)
-            disc(0,-6,35,14,black)
-            disc(0,-8,35,7,gold)
-            box(19,-10,34,14,12,28,red,4)
-            box(-25,-2,6,28,25,11,gold,3)
+            disc(0,-6,35,19,black)
+            disc(0,-8,35,15,'#c2d3d9')
+            for j in range(8):
+                a=j*pi/4
+                disc(11*cos(a),-10,35+11*sin(a),1.55,blue)
+            disc(0,-11,35,7,blue)
+            disc(0,-13,35,4,gold)
+            box(12,-13,35,9,7,17,red,2)
+            box(13,-17,35,4,2,9,'#ff9963')
+            # Ground chock. A wedge, with a gap to the tire silhouette.
+            for k in range(10):
+                h=13-k
+                box(-40+1.8*k,0,h/2,2.2,14,h,gold,.25)
     elif i==1:
-        ring(0,0,28,25,5,black)
-        ring(0,-1,28,20,2,metal)
-        for s in (-1,1):
-            path([(26*s,-7,10),(30*s,-7,39),(13*s,-7,61)],3,blue)
-            box(23*s,-8,29,8,10,17,red)
-            disc(26*s,-11,11,4,gold)
-        rod((-14,-7,61),(14,-7,61),1.5,metal)
-        rod((0,-7,61),(0,-7,72),2,black)
+        # Cut across the wheel at its top. Both shoes meet the flat rim
+        # sidewalls below the tire bead, with a clear gap to the rubber.
+        oval((0,0,43),(14,10,13),black)
+        for x in (-8,0,8):
+            box(x,-8,45,3,3,8,'#455565',1)
+        box(0,0,23,23,14,18,metal,1)
+        box(0,-8,23,15,2,15,'#d0dee1',1)
+        box(0,-10,23,9,2,11,blue,1)
+        for side in (-1,1):
+            rod((side*3,0,14),(side*9,0,1),1.4,metal)
+            path([(26*side,0,6),(29*side,0,36),(15*side,0,64)],3,blue)
+            box(21*side,0,23,13,11,11,red,1)
+            box(13*side,0,23,3,11,10,black,.4)
+            disc(26*side,-4,6,4,gold)
+            disc(26*side,-7,6,1.8,black)
+        rod((-16,0,64),(16,0,64),1.7,metal)
+        rod((0,0,64),(0,0,75),2,black)
     elif i in (3,11):
         box(0,0,6,68,32,10,black,2)
         if i==3:
@@ -214,11 +233,14 @@ scene.render.resolution_percentage=100
 scene.render.image_settings.color_mode='RGBA'
 scene.view_settings.view_transform='Standard'
 stage=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+selected=sys.argv[sys.argv.index("--")+2:]
 for i,key in enumerate(keys):
+    if selected and key not in selected: continue
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
     build(i)
     direction=Vector((.35,-1,.68 if i in (4,21) else .32))
+    if i in (1,18): direction=Vector((0,-1,0))
     bpy.ops.object.camera_add(location=Vector((0,0,34))+direction*450)
     cam=scene.camera=bpy.context.object
     cam.rotation_euler=(-direction).to_track_quat('-Z','Y').to_euler()
