@@ -6,7 +6,7 @@
 // so a regression is caught even without a browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,6 +33,7 @@ import {
   rectInside,
   loadQuestAvailability,
 } from '../scripts/act2-q1-transition-harness.mjs';
+import { BUILD_STEPS, previewArgs, isKilled } from '../scripts/act2-q1-transition-mutations.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -135,6 +136,23 @@ test('Q1 harness drives the real player path and real input (no scene shortcuts)
   assert.match(src, /touchscreen\.tap/);
   assert.match(src, /mouse\.click/);
   assert.match(src, /Talk or use/);
+});
+
+test('Q1 mutation runner builds and previews through node (npm/npx do not spawn on Windows)', () => {
+  for (const [script] of [...BUILD_STEPS, previewArgs('1')]) {
+    assert.ok(existsSync(path.join(ROOT, script)) || script.startsWith('node_modules'), script);
+  }
+  const src = readFileSync(path.join(ROOT, 'scripts/act2-q1-transition-mutations.mjs'), 'utf8');
+  assert.ok(!/(run|spawn|spawnSync)\(\s*'(npm|npx)'/.test(src), 'npm/npx cannot be spawned without a shell');
+});
+
+test('Q1 mutation runner does not count a failed build or a crashed harness as a kill', () => {
+  const unit = { exit: 0 };
+  assert.equal(isKilled({ harness: { exit: 'build-failed', failed: ['build failed'] }, unit }), false);
+  assert.equal(isKilled({ harness: { exit: 1, failed: [] }, unit }), false, 'crash: no check ran');
+  assert.equal(isKilled({ harness: { exit: 0, failed: [] }, unit }), false);
+  assert.equal(isKilled({ harness: { exit: 1, failed: ['FAIL desktop x'] }, unit }), true);
+  assert.equal(isKilled({ unitOnly: true, harness: null, unit: { exit: 1 } }), true);
 });
 
 test('Q1 files carry no culture-specific content (arc.md sections 4 and 8)', () => {

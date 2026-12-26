@@ -23,14 +23,13 @@ const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i === -1 ? d : process.argv[i + 1]; };
 const PORT = arg('--port', '4183');
 const OUT = path.resolve(arg('--out', path.join(ROOT, 'qa', 'act2-q1-mutations')));
-mkdirSync(OUT, { recursive: true });
 
 const WMD = 'src/renderer/game/data/worldMapData.js';
 const WMS = 'src/renderer/game/scenes/WorldMapScene.js';
 const DB = 'src/renderer/game/systems/discoveryBridge.js';
 const QA = 'src/renderer/game/data/questAvailability.js';
 
-const MUTATIONS = [
+export const MUTATIONS = [
   {
     id: 'M1-gate-unlock-ignores-act1',
     file: WMD,
@@ -89,18 +88,35 @@ const MUTATIONS = [
 const sha = (f) => createHash('sha256').update(readFileSync(path.join(ROOT, f))).digest('hex');
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...opts });
 
+// npm and npx are .cmd shims on Windows and cannot be spawned without a shell,
+// so run the same steps as `npm run build` through node itself.
+const VITE = path.join('node_modules', 'vite', 'bin', 'vite.js');
+export const BUILD_STEPS = [['scripts/write-build-info.mjs'], [VITE, 'build']];
+export const previewArgs = (port) => [VITE, 'preview', '--port', port, '--strictPort', '--host', '127.0.0.1'];
+
 function build() {
-  const r = run('npm', ['run', 'build'], { env: { ...process.env, VITE_E2E_HANDLE: 'true' } });
-  return r.status === 0;
+  const env = { ...process.env, VITE_E2E_HANDLE: 'true' };
+  return BUILD_STEPS.every((args) => run(process.execPath, args, { env }).status === 0);
+}
+
+/**
+ * A mutation counts as killed only when a check ran and failed. A build that
+ * fails or a harness that crashes proves nothing about the harness.
+ */
+export function isKilled({ unitOnly, harness, unit }) {
+  if (unitOnly) return unit.exit === 1;
+  return Boolean(harness) && harness.exit === 1 && harness.failed.length > 0;
 }
 
 async function withPreview(fn) {
-  const srv = spawn('npx', ['vite', 'preview', '--port', PORT, '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+  const srv = spawn(process.execPath, previewArgs(PORT), { cwd: ROOT, stdio: 'ignore' });
   try {
     for (let i = 0; i < 60; i += 1) {
       try { const res = await fetch(`http://127.0.0.1:${PORT}/play`); if (res.ok) break; } catch { /* not up yet */ }
       await new Promise((r) => setTimeout(r, 500));
     }
+    // --strictPort: an early exit means the port belongs to someone else.
+    if (srv.exitCode !== null) throw new Error(`vite preview did not start on port ${PORT}`);
     return await fn();
   } finally {
     srv.kill('SIGTERM');
@@ -110,78 +126,81 @@ async function withPreview(fn) {
 
 function harness(tag) {
   const out = path.join(OUT, tag);
-  const r = run('node', ['scripts/act2-q1-transition-harness.mjs', '--url', `http://127.0.0.1:${PORT}`, '--out', out]);
+  const r = run(process.execPath, ['scripts/act2-q1-transition-harness.mjs', '--url', `http://127.0.0.1:${PORT}`, '--out', out]);
   writeFileSync(path.join(OUT, `${tag}.harness.txt`), (r.stdout || '') + (r.stderr || ''));
   const failed = (r.stdout || '').split('\n').filter((l) => l.startsWith('FAIL'));
   return { exit: r.status, failed };
 }
 
 function unit() {
-  const r = run('node', ['--test', 'tests/act2-q1-transition-harness.test.mjs']);
+  const r = run(process.execPath, ['--test', 'tests/act2-q1-transition-harness.test.mjs']);
   const failed = ((r.stdout || '') + (r.stderr || '')).split('\n').filter((l) => /^not ok/.test(l));
   return { exit: r.status, failed };
 }
 
-const files = [...new Set(MUTATIONS.map((m) => m.file))];
-const dirty = run('git', ['status', '--porcelain', '--', ...files]).stdout.trim();
-if (dirty) {
-  console.error('Refusing to mutate: target files have uncommitted changes:\n' + dirty);
-  process.exit(2);
-}
-const before = Object.fromEntries(files.map((f) => [f, sha(f)]));
-const results = [];
-
-for (const m of MUTATIONS) {
-  const orig = readFileSync(path.join(ROOT, m.file), 'utf8');
-  const mutated = m.apply(orig);
-  if (mutated === orig) {
-    results.push({ id: m.id, error: 'mutation did not change the file (pattern not found)' });
-    console.log(`ERROR ${m.id}: pattern not found`);
-    continue;
+async function main() {
+  mkdirSync(OUT, { recursive: true });
+  const files = [...new Set(MUTATIONS.map((m) => m.file))];
+  const dirty = run('git', ['status', '--porcelain', '--', ...files]).stdout.trim();
+  if (dirty) {
+    console.error('Refusing to mutate: target files have uncommitted changes:\n' + dirty);
+    process.exit(2);
   }
-  writeFileSync(path.join(ROOT, m.file), mutated);
-  let h = null;
-  let u = null;
-  try {
-    u = unit();
-    if (!m.unitOnly) {
-      if (!build()) {
-        h = { exit: 'build-failed', failed: ['build failed'] };
-      } else {
-        h = await withPreview(() => harness(m.id));
-      }
+  const before = Object.fromEntries(files.map((f) => [f, sha(f)]));
+  const results = [];
+
+  for (const m of MUTATIONS) {
+    const orig = readFileSync(path.join(ROOT, m.file), 'utf8');
+    const mutated = m.apply(orig);
+    if (mutated === orig) {
+      results.push({ id: m.id, error: 'mutation did not change the file (pattern not found)' });
+      console.log(`ERROR ${m.id}: pattern not found`);
+      continue;
     }
-  } finally {
-    run('git', ['checkout', '--', m.file]);
+    writeFileSync(path.join(ROOT, m.file), mutated);
+    let h = null;
+    let u = null;
+    try {
+      u = unit();
+      if (!m.unitOnly) {
+        if (!build()) {
+          h = { exit: 'build-failed', failed: ['build failed'] };
+        } else {
+          h = await withPreview(() => harness(m.id));
+        }
+      }
+    } finally {
+      run('git', ['checkout', '--', m.file]);
+    }
+    const restored = sha(m.file) === before[m.file];
+    const killed = isKilled({ unitOnly: m.unitOnly, harness: h, unit: u });
+    results.push({
+      id: m.id, file: m.file, why: m.why, restored,
+      harnessExit: h?.exit ?? null, harnessFailedChecks: h?.failed ?? null,
+      unitExit: u.exit, unitFailed: u.failed,
+      killed,
+    });
+    console.log(`${killed ? 'KILLED ' : 'SURVIVED'} ${m.id} (${m.why}) harness=${h ? h.exit : 'n/a'} unit=${u.exit} restored=${restored}`);
+    if (h?.failed) for (const l of h.failed) console.log('    ' + l);
   }
-  const restored = sha(m.file) === before[m.file];
-  const killedByHarness = h ? h.exit !== 0 : null;
-  const killedByUnit = u.exit !== 0;
-  const killed = m.unitOnly ? killedByUnit : killedByHarness;
-  results.push({
-    id: m.id, file: m.file, why: m.why, restored,
-    harnessExit: h?.exit ?? null, harnessFailedChecks: h?.failed ?? null,
-    unitExit: u.exit, unitFailed: u.failed,
-    killed,
-  });
-  console.log(`${killed ? 'KILLED ' : 'SURVIVED'} ${m.id} (${m.why}) harness=${h ? h.exit : 'n/a'} unit=${u.exit} restored=${restored}`);
-  if (h?.failed) for (const l of h.failed) console.log('    ' + l);
+
+  // Unmutated control: rebuild and require PASS.
+  const restoredAll = files.every((f) => sha(f) === before[f]);
+  let control = null;
+  if (build()) control = await withPreview(() => harness('control-unmutated'));
+  const controlUnit = unit();
+  const summary = {
+    mutations: results,
+    restoredAll,
+    control: { harnessExit: control?.exit ?? null, unitExit: controlUnit.exit },
+    allKilled: results.every((r) => r.killed === true && r.restored === true),
+    controlPassed: control?.exit === 0 && controlUnit.exit === 0,
+  };
+  writeFileSync(path.join(OUT, 'mutations.json'), JSON.stringify(summary, null, 2));
+  console.log(`restored all source files: ${restoredAll}`);
+  console.log(`control unmutated: harness=${control?.exit} unit=${controlUnit.exit}`);
+  console.log(summary.allKilled && summary.controlPassed && restoredAll ? 'MUTATION PROOF: PASS' : 'MUTATION PROOF: FAIL');
+  process.exit(summary.allKilled && summary.controlPassed && restoredAll ? 0 : 1);
 }
 
-// Unmutated control: rebuild and require PASS.
-const restoredAll = files.every((f) => sha(f) === before[f]);
-let control = null;
-if (build()) control = await withPreview(() => harness('control-unmutated'));
-const controlUnit = unit();
-const summary = {
-  mutations: results,
-  restoredAll,
-  control: { harnessExit: control?.exit ?? null, unitExit: controlUnit.exit },
-  allKilled: results.every((r) => r.killed === true && r.restored === true),
-  controlPassed: control?.exit === 0 && controlUnit.exit === 0,
-};
-writeFileSync(path.join(OUT, 'mutations.json'), JSON.stringify(summary, null, 2));
-console.log(`restored all source files: ${restoredAll}`);
-console.log(`control unmutated: harness=${control?.exit} unit=${controlUnit.exit}`);
-console.log(summary.allKilled && summary.controlPassed && restoredAll ? 'MUTATION PROOF: PASS' : 'MUTATION PROOF: FAIL');
-process.exit(summary.allKilled && summary.controlPassed && restoredAll ? 0 : 1);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
