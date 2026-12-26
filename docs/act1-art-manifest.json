@@ -11272,7 +11272,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
-      "sha256": "cf78d5a78adc3048b0cb87b38a859a281fdfc6f7e44f3ccd5417a9400a60a00e",
+      "sha256": "493162109e827bb6c9f4545c775852aa44db568fa46660f2d05b40296c748557",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."

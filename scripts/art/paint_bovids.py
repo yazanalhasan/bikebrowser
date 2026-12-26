@@ -35,9 +35,14 @@ def strip_ground(data):
     if not grass.any():
         return
     ink = alpha & (data[..., :3] == OUTLINE).all(axis=2)
+    # The tuft's shaded pixels are olive-brown, not green: take them from its top row down.
+    top = np.argmax(grass.any(axis=1))
+    shade = alpha & ~ink & (b <= 36) & (g >= r * 0.8)
+    shade[:top] = False
+    grass |= shade
     around = np.ones((3, 3), dtype=bool)
     body = alpha & ~grass & ~ink
-    orphan = ink & ndi.binary_dilation(grass, structure=around) & ~ndi.binary_dilation(body, structure=around)
+    orphan = ink & ndi.binary_dilation(grass, structure=around) & ~ndi.binary_dilation(body, structure=CROSS)
     data[grass | orphan] = 0
 
 

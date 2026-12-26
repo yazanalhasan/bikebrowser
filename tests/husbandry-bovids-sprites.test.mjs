@@ -60,3 +60,14 @@ for (const key of ['hus_buffalo_idle', 'hus_buffalo_act']) {
     assert.ok(Math.max(...ys) - Math.min(...ys) >= 20, 'lead rope hangs below the muzzle');
   });
 }
+
+test('no leftover tuft outline under the grazing muzzle: the bottom rows are only muzzle and hooves outline', () => {
+  const png = read('hus_cattle_act');
+  const ink = new Set(pixels(png, (r, g, b) => r === 42 && g === 26 && b === 20).map(([x, y]) => `${x},${y}`));
+  const body = new Set(pixels(png, (r, g, b) => !(r === 42 && g === 26 && b === 20)).map(([x, y]) => `${x},${y}`));
+  // Every outline pixel on the muzzle side of the lower body must sit beside paint.
+  const stray = [...ink].map((k) => k.split(',').map(Number))
+    .filter(([x, y]) => x > png.width / 2 && y > png.height / 2)
+    .filter(([x, y]) => ![-1, 0, 1].some((dy) => [-1, 0, 1].some((dx) => (dx === 0 || dy === 0) && body.has(`${x + dx},${y + dy}`))));
+  assert.deepEqual(stray, []);
+});

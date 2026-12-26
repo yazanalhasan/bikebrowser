@@ -5,7 +5,7 @@ The six frames are Blender 5.1.2 poses, painted procedurally by scripts/art/pain
 | key | origin | size | max | anchor | sha256 |
 |---|---|---|---|---|---|
 | `hus_cattle_idle` | authored | 69x63 | 72 | ground | `75fca830a9edd09e787d6456f04f0b8fa2d579276b7f99001233f7672d928acc` |
-| `hus_cattle_act` | authored | 68x55 | 72 | ground | `cf78d5a78adc3048b0cb87b38a859a281fdfc6f7e44f3ccd5417a9400a60a00e` |
+| `hus_cattle_act` | authored | 68x55 | 72 | ground | `493162109e827bb6c9f4545c775852aa44db568fa46660f2d05b40296c748557` |
 | `hus_zebu_idle` | authored | 64x57 | 72 | ground | `3463ef239eead5e5c9fe1b683119c0ebc5e3cfef019cb5127ff97f9bd0b63a0d` |
 | `hus_zebu_act` | authored | 61x57 | 72 | ground | `97ba635b73f6920ee86a4024e48b7f802dfbd6890dbf543fd892c5414acbf1ca` |
 | `hus_buffalo_idle` | authored | 68x58 | 76 | ground | `50b7dc87fd70578edfc35f96a2530e80e04943ed78e6941245e2cc3b8ac14875` |
