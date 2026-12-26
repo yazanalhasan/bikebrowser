@@ -368,8 +368,14 @@ export const BIO_SPINE_LESSONS = deepFreeze([
       {
         id: 'S5-5',
         claim: 'A set number of degrees bleaches coral.',
-        why: 'No threshold page opened. "For weeks" is game pacing.',
+        why: 'No threshold page opened.',
         onScreen: false,
+      },
+      {
+        id: 'S5-weeks',
+        claim: 'The predict question says the warm water stays "for weeks".',
+        why: 'Game pacing; no opened source gives a length of time.',
+        onScreen: true,
       },
       {
         id: 'S5-6',

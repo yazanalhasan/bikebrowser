@@ -83,6 +83,12 @@ test('stage 4: the record says the predict answer needs the helper doors closed'
   assert.match(getBioSpineLesson(4).predictCondition || '', /helper doors closed/i);
 });
 
+test('stage 5: "for weeks" is on screen and marked as unsourced pacing', () => {
+  const l = getBioSpineLesson(5);
+  assert.match(l.predict.question, /for weeks/);
+  assert.ok(l.unverified.some((u) => u.onScreen && /for weeks/.test(u.claim)));
+});
+
 test('lesson text matches the lab bench', { skip: !existsSync(labPath) && 'labModules.js (#617) is not merged here' }, async () => {
   const { LAB_MODULES } = await import(pathToFileURL(labPath));
   for (const l of BIO_SPINE_LESSONS) {

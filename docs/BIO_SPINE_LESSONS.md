@@ -10,7 +10,7 @@ Nothing in the game reads it yet; the `biologyProgress` record (#650) is the int
 | 2 Anatolia | `protein_folding` | `fold_keeper` | Anatolia T3 | 4 | none |
 | 3 Zagros | `water_retention` | `salt_shield` | Zagros 3.3 | 5 | S3-7, potassium note |
 | 4 Arabia | `membrane_transport` | `gate_pumps` | Arabia 3.3 | 4 | none |
-| 5 Swahili coast | `coral_reef` | `reef_partner` | Swahili 2.2 | 3 | S5-5, S5-6, S5-7, S5-8 |
+| 5 Swahili coast | `coral_reef` | `reef_partner` | Swahili 2.2 | 3 | S5-5, "for weeks" (game pacing), S5-6, S5-7, S5-8 |
 | 6 Yunnan | `low_pressure_plant` | `thin_air_leaf`, `sun_pigment` | Yunnan 2.2 | 5 | runway inference, Sun Pigment's light shield |
 
 Claim ids (S0-1 and so on) are those of `docs/bio-lab/FACTS.md` (#618, branch `docs/bio-lab-text`).
