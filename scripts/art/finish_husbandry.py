@@ -33,6 +33,8 @@ def main():
     ap.add_argument('--pick', nargs='+', required=True)
     ap.add_argument('--desc', default='')
     a = ap.parse_args()
+    if a.group == "canids":
+        ap.error("Use scripts/art/paint_canids.py to preserve the painted canids and their direction metadata.")
     spec = SPECS[a.group]
     out = os.path.join(REPO, 'public', 'game', 'husbandry', a.group)
     os.makedirs(out, exist_ok=True)

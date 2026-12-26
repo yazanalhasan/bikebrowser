@@ -21,3 +21,9 @@ The four dog pairs were painted from the `58db04c1~1` pre-render cuts. Blender s
 python scripts/art/paint_canids.py --stage <stage> --pose-dir <blender-reference-dir>
 python scripts/art/husbandry_evidence.py --group canids --ref dog_brown bighorn_sheep --ground dogpark_grass
 ```
+
+## Direction and preview verification (#728, #904)
+
+The dogs face left. The silver fox faces right. The manifest supplies native facing to faceTravel for both frames of each animal. Run node --test tests/canids-facing.test.mjs tests/husbandry-art-registry.test.mjs tests/act1-art-registry.test.mjs to verify the assets and travel in both directions.
+
+In docs/husbandry-canids-art-evidence, before.png shows the prior 58db04c1 poses. The StreetBlockScene screenshots use the comparison driver from 255e7835 (scripts/art/capture_canids.mjs) in the running game. The driver stages the textures beside Act 1 references at 1x and 3x. These captures do not verify natural encounters or scene wiring. The other three images are standalone sheets. No animal pixels changed during direction verification.

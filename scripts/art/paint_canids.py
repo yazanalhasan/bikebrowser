@@ -83,6 +83,7 @@ def finalize(stage: Path) -> None:
     for asset in manifest["entries"]:
         if not asset.get("target_repo_path", "").startswith("public/game/husbandry/canids/"):
             continue
+        asset["facing"] = "right" if asset["slot"].startswith("fox_silver_") else "left"
         entry = by_key[asset["slot"]]
         asset["origin"] = "generated"
         asset["size"] = entry["size"]
