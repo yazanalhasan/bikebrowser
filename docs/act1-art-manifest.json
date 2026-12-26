@@ -10328,6 +10328,734 @@
         "date": "2026-12-24",
         "post": "shapes painted with per-part 1-px #2a1a14 outline, top-left light rim and bottom-right shade"
       }
+    },
+    {
+      "slot": "hull_caulking",
+      "target_repo_path": "public/game/swahili/hull_caulking.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "d5ece615d190c6e7cf67c80952e3cce410b1c53c18c3fb7cf9a8ff49da32a7cf",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "lateen_sail",
+      "target_repo_path": "public/game/swahili/lateen_sail.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "07b82fa7c34f3d8e753c066716d962e69601b718aadfe5957ebb77df0c611b66",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat",
+      "target_repo_path": "public/game/swahili/reef_boat.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "613f8cba50c7fdc20aad7029aa9d2ab2bb81d576aeb78c8313f98cf499ff00b1",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_03",
+      "target_repo_path": "public/game/swahili/reef_boat_03.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "8d322131824223166c0cb65e3b822570095d1b70f654d4534b830b18ac63c383",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_05",
+      "target_repo_path": "public/game/swahili/reef_boat_05.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "d65ac34b04b7f068d0154e75461b135f4c3b358c53db9e82c79be8442675faf0",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_06",
+      "target_repo_path": "public/game/swahili/reef_boat_06.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "3d48d560585a4605f7b147e1eacb619ad5ec389903f52e8fb273bff3851d599a",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_07",
+      "target_repo_path": "public/game/swahili/reef_boat_07.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "3cc2989d88dcfe986c8aadf05b51c5894fa57f270464736e92a1e54666ca4428",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_09",
+      "target_repo_path": "public/game/swahili/reef_boat_09.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "1827c8f856e6cc744551eec99ccd9346033e35cb31afde96d017190831ecb9e4",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_10",
+      "target_repo_path": "public/game/swahili/reef_boat_10.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "e63fde071c1629c0c4feac74924cc0ead5e5bc44f608e8964f4ef4678d9866f6",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_11",
+      "target_repo_path": "public/game/swahili/reef_boat_11.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "20e37ef3b4aafac874af37ac82cd5eb862f20076d8528fc88066e04c6991dcb0",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_12",
+      "target_repo_path": "public/game/swahili/reef_boat_12.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a77762d757d9a3d7b1ab6b7b399a3e3971f0c6ba4b024d692afbc53fe4c431e5",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_13",
+      "target_repo_path": "public/game/swahili/reef_boat_13.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "78f06064c3f591cbf013b323262747ae8d6cab2fb1bc726d21fcf3becb31e7a2",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_14",
+      "target_repo_path": "public/game/swahili/reef_boat_14.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "cab72bcd3de1fddfc623dc4a4c98c9ae5dbddb02c9f90d815764a8d1781adc8a",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_full",
+      "target_repo_path": "public/game/swahili/reef_boat_full.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "87d9e5149c813ee30f86ba7f1091196692b9778803be4a80694a785c4b856624",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_hull_caulking",
+      "target_repo_path": "public/game/swahili/reef_boat_hull_caulking.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "85ad83531492a1684bcc2ac3a0b658d9b8b4f53719f267a67920ad38b049e59b",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_lateen_sail",
+      "target_repo_path": "public/game/swahili/reef_boat_lateen_sail.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "a5667e4e85699210d4bb4ffb94c9a518896d1eceec5771f4aa2836931109965a",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_reef_keel",
+      "target_repo_path": "public/game/swahili/reef_boat_reef_keel.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "b8b4cd042a4e297d4904ce578ae15b676affee4e4236a28da5eaa01b507adbb4",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_boat_spice_cargo",
+      "target_repo_path": "public/game/swahili/reef_boat_spice_cargo.png",
+      "kind": "world_prop",
+      "size": [
+        160,
+        144
+      ],
+      "anchor_hint": "ground",
+      "sha256": "cd3750b647232be3b551295fd97401f78478ded5cf3b097cd6a08105819470de",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Blender 5.1.2 Cycles CPU + Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/export.py",
+        "post": "finish.lua",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "reef_keel",
+      "target_repo_path": "public/game/swahili/reef_keel.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "2cd89d4a29020eac45483c14cd32f03eec49908779bb029dad989278dd48e7d8",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "saadani_park",
+      "target_repo_path": "public/game/swahili/saadani_park.png",
+      "kind": "world_prop",
+      "size": [
+        112,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "9ee50670989991a91687bd7a38ecb3deeb07eda6a1c532f999dcbddc5467bd0d",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "spice_cargo",
+      "target_repo_path": "public/game/swahili/spice_cargo.png",
+      "kind": "ui_icon",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "sha256": "98ee302a3754724ece7069a990355960b92f82895e293a8326daf020f9860da7",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "swahili_creek_high",
+      "target_repo_path": "public/game/swahili/swahili_creek_high.png",
+      "kind": "scene_ground",
+      "size": [
+        480,
+        270
+      ],
+      "anchor_hint": "backdrop",
+      "sha256": "1b0504e02aeeadc188a0141b96ff5bac60c57e8213778985409ac7af5f00f09b",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "swahili_creek_low",
+      "target_repo_path": "public/game/swahili/swahili_creek_low.png",
+      "kind": "scene_ground",
+      "size": [
+        480,
+        270
+      ],
+      "anchor_hint": "backdrop",
+      "sha256": "790bbd3cc74d8cf656a2e49672ef5ebf7ddbd6db71dd317da9168ac0c050815a",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "swahili_guide_fisher",
+      "target_repo_path": "public/game/swahili/swahili_guide_fisher.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "7bd1bffbeda0dbf5739123a2c3fc9a306e5f239dfdfabaaf2d683aa1c1733700",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "swahili_guide_guardian",
+      "target_repo_path": "public/game/swahili/swahili_guide_guardian.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "0a2a02117d78ad600e1c2e74443efaee517664b21fa9bbd1f25248a2f4ee8570",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "swahili_guide_storyteller",
+      "target_repo_path": "public/game/swahili/swahili_guide_storyteller.png",
+      "kind": "world_prop",
+      "size": [
+        56,
+        72
+      ],
+      "anchor_hint": "ground",
+      "sha256": "448d6b5b13fc3ce423b4ccfc8d00ba009fcd07b4cfedb8898633e42596708a1e",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "wami_river",
+      "target_repo_path": "public/game/swahili/wami_river.png",
+      "kind": "world_prop",
+      "size": [
+        112,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "38085aa9bd3a405db7e40d1be1e8094ac8e882433cff35a343805333d55d7b20",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
+    },
+    {
+      "slot": "zanzibar_port",
+      "target_repo_path": "public/game/swahili/zanzibar_port.png",
+      "kind": "world_prop",
+      "size": [
+        112,
+        88
+      ],
+      "anchor_hint": "ground",
+      "sha256": "3355d6279211b10e6977d374682155fd78e33f6985c58bf6ca31abac1e273948",
+      "origin": "authored",
+      "status": "reference",
+      "scenes": "Swahili Coast",
+      "source": "Aseprite 1.3.17.2",
+      "provenance": {
+        "tool": "Aseprite 1.3.17.2",
+        "script": "scripts/art/coast/paint.lua",
+        "post": "native pixel drawing",
+        "date": "2026-12-26",
+        "card": 493
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged art preview only. Independent review pending."
+      }
     }
   ]
 }
