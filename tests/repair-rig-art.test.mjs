@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import sharp from 'sharp';
 import { ART, ACT1_ART, rigArtLoads } from '../src/game/assets/act1ArtRegistry.js';
 import { ASSET_MANIFEST } from '../src/game/assets/assetManifest.js';
 
@@ -44,5 +45,26 @@ test('rig art is not loaded at boot; each workshop asks for its own four images'
     const slots = ['workshop_' + room, ...ids.split(' ').map(id => 'rig_' + id)];
     assert.deepEqual(rigArtLoads(room, ids.split(' ')),
       slots.map(slot => ({key: 'rigs.' + slot, path: '/game/rigs/' + slot + '.png'})));
+  }
+});
+
+// A pixel of a backdrop in the 480x270 grid shops.py draws on.
+async function backdrop(room) {
+  const { data, info } = await sharp(new URL(`../public/game/rigs/workshop_${room}.png`, import.meta.url)
+    .pathname.replace(/^\/(\w:)/, '$1')).raw().toBuffer({ resolveWithObject: true });
+  return (x, y) => {
+    const at = (y * 4 * info.width + x * 4) * info.channels;
+    return '#' + data.subarray(at, at + 3).toString('hex');
+  };
+}
+
+// The repaint once turned these shades into lettered signboards with no light.
+test('hangar lamps are the authored plain shade with a lit glow', async () => {
+  const px = await backdrop('airplane');
+  for (const x of [80, 240, 400]) {
+    for (let u = -18; u <= 18; u++) {
+      for (let y = 12; y <= 18; y++) assert.equal(px(x + u, y), '#d78440', `shade ${x + u},${y}`);
+    }
+    for (let u = -23; u <= 22; u++) assert.equal(px(x + u, 22), '#ffd77c', `glow ${x + u},22`);
   }
 });

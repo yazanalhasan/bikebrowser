@@ -17,7 +17,7 @@ import uuid
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 CKPT, VAE = 'sd_xl_base_1.0.safetensors', 'sdxl_vae.safetensors'
 CONTROLNET = 'controlnet-union-sdxl-1.0-promax.safetensors'
@@ -177,6 +177,18 @@ def part(comfy, key, src, dst, denoise, strength):
     Image.fromarray(out, 'RGBA').save(dst)
 
 
+def restore_authored(pic, flat, key):
+    """Put back the parts of shops.py's drawing that the repaint must not touch.
+    Works on the 480x270 arrays."""
+    mask = Image.new('L', (480, 270), 0)
+    d = ImageDraw.Draw(mask)
+    if key == 'airplane':  # the repaint wrote lettering on the lamp shades
+        for x in (80, 240, 400):
+            d.polygon([(x - 20, 10), (x + 20, 10), (x + 28, 20), (x - 28, 20)], 255, 255)
+            d.rectangle((x - 24, 21, x + 23, 23), 255)
+    return np.where(np.array(mask)[..., None] > 0, flat, pic)
+
+
 def room(comfy, key, src, dst, denoise, strength):
     flat = Image.open(src).convert('RGB').resize((480, 270), Image.NEAREST)
     name = 'workshop_%s.png' % key
@@ -184,6 +196,7 @@ def room(comfy, key, src, dst, denoise, strength):
     made = comfy.run(graph(name, STYLE + 'game background, front view, ' + ROOMS[key] +
                            ', three empty wooden workbenches', seed_for('workshop_' + key), denoise, strength))
     out = quantise(keep_hue(np.array(made.resize((480, 270), Image.BOX)), np.array(flat)), 56)
+    out = restore_authored(out, np.array(flat), key)
     Image.fromarray(out).resize((1920, 1080), Image.NEAREST).save(dst)
 
 
