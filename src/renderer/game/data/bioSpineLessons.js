@@ -396,6 +396,8 @@ export const BIO_SPINE_LESSONS = deepFreeze([
       choices: ['Bigger', 'Smaller', 'Just the same'],
       answer: 1,
     },
+    // Source ids behind each concept sentence, and behind the predict answer.
+    backing: { concept: [['S6-1', 'S6-4'], ['S6-8', 'S6-9']], answer: ['S6-1'] },
     geneModuleIds: ['thin_air_leaf', 'sun_pigment'],
     lessonIds: ['photosynthesis_low_pressure', 'protective_compounds'],
     packQuest: {
@@ -423,6 +425,18 @@ export const BIO_SPINE_LESSONS = deepFreeze([
         claim: 'A plane speeds up more slowly on takeoff in thin air.',
         url: 'https://en.wikipedia.org/wiki/Density_altitude',
         quote: 'accelerate more slowly on takeoff',
+      },
+      {
+        id: 'S6-8',
+        claim: 'In the same study, the red lettuce made more red pigment in low pressure.',
+        url: 'https://www.techscience.com/phyton/v95n1/65798',
+        quote: 'strong induction of anthocyanins',
+      },
+      {
+        id: 'S6-9',
+        claim: 'Red pigments can help protect plant cells from damage (a general statement the authors cite, not their measurement).',
+        url: 'https://www.techscience.com/phyton/v95n1/65798/TSP_Phyton-95-73450.pdf',
+        quote: 'Anthocyanins are powerful antioxidants that protect cell membranes and photosystems from oxidative damage',
       },
     ],
     unverified: [

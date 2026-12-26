@@ -64,6 +64,17 @@ test('every stage has two or more opened sources or is marked unverified', () =>
   }
 });
 
+test('stage 6: each concept sentence and the predict answer have an opened source', () => {
+  const l = getBioSpineLesson(6);
+  const ids = new Set(l.sources.map((s) => s.id));
+  const sentences = l.concept.split(/(?<=\.)\s+/);
+  assert.equal(l.backing?.concept.length, sentences.length, 'one list of source ids per concept sentence');
+  for (const list of [...l.backing.concept, l.backing.answer]) {
+    assert.ok(list.length, 'a sentence with no source');
+    for (const id of list) assert.ok(ids.has(id), `${id} is not an opened source`);
+  }
+});
+
 test('lesson text matches the lab bench', { skip: !existsSync(labPath) && 'labModules.js (#617) is not merged here' }, async () => {
   const { LAB_MODULES } = await import(pathToFileURL(labPath));
   for (const l of BIO_SPINE_LESSONS) {

@@ -11,9 +11,11 @@ Nothing in the game reads it yet; the `biologyProgress` record (#650) is the int
 | 3 Zagros | `water_retention` | `salt_shield` | Zagros 3.3 | 5 | S3-7, potassium note |
 | 4 Arabia | `membrane_transport` | `gate_pumps` | Arabia 3.3 | 4 | none |
 | 5 Swahili coast | `coral_reef` | `reef_partner` | Swahili 2.2 | 3 | S5-5, S5-6, S5-7, S5-8 |
-| 6 Yunnan | `low_pressure_plant` | `thin_air_leaf`, `sun_pigment` | Yunnan 2.2 | 3 | runway inference, Sun Pigment's light shield |
+| 6 Yunnan | `low_pressure_plant` | `thin_air_leaf`, `sun_pigment` | Yunnan 2.2 | 5 | runway inference, Sun Pigment's light shield |
 
 Claim ids (S0-1 and so on) are those of `docs/bio-lab/FACTS.md` (#618, branch `docs/bio-lab-text`).
+S6-8 and S6-9 are new here. They replace FACTS row S6-5 as the source for "red stuff that helps
+protect it": the "protective phytochemicals" in He et al. 2013 protect the people who eat them.
 Every source page was fetched again on 2026-12-25 and its `quote` was found in the page text
 (the PubMed abstract S1-6 through the Europe PMC record of the same paper).
 
