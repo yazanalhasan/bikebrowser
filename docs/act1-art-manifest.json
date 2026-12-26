@@ -11295,7 +11295,7 @@
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "f61d5c67539d2269843661ed26a0a32ce91c89efafe88de48d2ff4e28bed1ab5",
+      "sha256": "023960eabbc1b44e2c931ac4e0c18fcc05df67228a7014f4700671697b0b9293",
       "qa": {
         "score": 4,
         "notes": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
@@ -11323,7 +11323,7 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded.",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded; flat fleece patch at the neck repainted with the sheep's own fleece texture (Pillow).",
         "raw_sha256": "59de55bbeac6bc58ff1290d468843596dd57b9beac478598a084df421d130a4f",
         "gpu_index": 1,
         "date": "2026-12-25",

@@ -69,3 +69,29 @@ def goat_grazing(idle: Image.Image) -> Image.Image:
             if not empty(x,y) and (m.getpixel((x,y)) or head.getpixel((x,y))[3]) and any(empty(x+i,y+j) for i,j in ((1,0),(-1,0),(0,1),(0,-1))):
                 img.putpixel((x,y),(42,26,20,255))
     return img.crop(img.getbbox())
+
+
+PALE = (255, 242, 218, 255)  # flat fill left where the grazing sheep's neck was recomposed
+FLEECE = (246, 238, 227, 255)
+
+
+# Shading and outline of the same recomposed neck, mapped to the idle sheep's own colours.
+OFF_IDLE = {
+    (227, 182, 128, 255): (234, 194, 143, 255),
+    (244, 211, 166, 255): (234, 194, 143, 255),
+    (64, 33, 39, 255): (59, 6, 16, 255),
+}
+
+
+def patch_sheep_fleece(act: Image.Image) -> Image.Image:
+    """Give the flat patch the fleece texture found 16 px further back on the same sheep."""
+    out = act.copy()
+    wool = {FLEECE, (246, 239, 228, 255), (234, 194, 143, 255)}
+    for y in range(act.height):
+        for x in range(act.width):
+            if act.getpixel((x, y)) == PALE:
+                src = act.getpixel((x - 16, y))
+                out.putpixel((x, y), src if src in wool else FLEECE)
+            elif act.getpixel((x, y)) in OFF_IDLE:
+                out.putpixel((x, y), OFF_IDLE[act.getpixel((x, y))])
+    return out

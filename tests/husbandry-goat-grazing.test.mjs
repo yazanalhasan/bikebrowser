@@ -31,3 +31,16 @@ test('grazing goat has its head down, below the line of its back', () => {
   const top = (x) => [...Array(60).keys()].reverse().find((up) => at(x, up) !== null);
   for (const x of [w - 1, w - 2, w - 3]) assert.ok(top(x) < 30, `column ${x} reaches ${top(x)} px above ground`);
 });
+
+test('grazing sheep fleece uses the idle sheep colours (no flat off-colour patch)', () => {
+  const colours = (name) => {
+    const { w, h, at } = load(name);
+    const out = [];
+    for (let up = 0; up < h; up += 1) for (let x = 0; x < w; x += 1) if (at(x, up)) out.push(at(x, up));
+    return out;
+  };
+  const idle = new Set(colours('hus_sheep_idle'));
+  const act = colours('hus_sheep_act');
+  const foreign = act.filter((c) => !idle.has(c)).length;
+  assert.ok(foreign / act.length < 0.02, `${foreign} of ${act.length} pixels are not idle-sheep colours`);
+});

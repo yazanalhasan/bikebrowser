@@ -19,7 +19,7 @@ import tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 
-from act_from_idle import goat_grazing
+from act_from_idle import goat_grazing, patch_sheep_fleece
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ebike_gates import clean_sprite  # noqa: E402
 
@@ -88,6 +88,9 @@ def refresh_metadata() -> None:
         post="Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and "
         "outline drawn with Pillow; hard-alpha export through Aseprite 1.3.17.2. The ComfyUI fields describe the idle paint.",
     )
+    by_key["hus_sheep_act"]["post"] = by_key["hus_sheep_act"]["post"].rstrip(". ") + (
+        "; flat fleece patch at the neck repainted with the sheep's own fleece texture (Pillow)."
+    )
     provenance_path.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     picks = json.loads(source_text("docs/husbandry-sheep-goats-art.picks.json"))
@@ -99,7 +102,7 @@ def refresh_metadata() -> None:
     )
     picks["reproduce"] = ["python scripts/art/poses_sheep_goats/paint_pre_render.py"]
     picks["intro"] = (
-        "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; "
+        "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. The grazing sheep's flat neck patch now carries fleece texture; "
         "the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle "
         "goat grazing, built from the idle frame."
     )
@@ -109,6 +112,8 @@ def refresh_metadata() -> None:
         if item["key"] == "hus_goat_act":
             item["description"] = GOAT_ACT_DESCRIPTION
             item["post"] = by_key["hus_goat_act"]["post"]
+        elif item["key"] == "hus_sheep_act":
+            item["post"] = by_key["hus_sheep_act"]["post"]
         elif item["key"] == "hus_goat_idle":
             item["post"] = item["post"].rstrip(". ") + "; two separated horns and hanging beard; Aseprite hard-alpha finish."
     (ROOT / "docs/husbandry-sheep-goats-art.picks.json").write_text(
@@ -161,8 +166,10 @@ def main() -> None:
         stage = Path(stage_dir)
         for name in ("hus_sheep_idle", "hus_sheep_act", "hus_goat_idle", "hus_goat_act"):
             raw = source_png(name)
-            if name.startswith("hus_sheep"):
-                # Card requirement: no repainting beyond the accepted direction fix.
+            if name == "hus_sheep_act":  # only the flat neck patch is repainted
+                patch_sheep_fleece(Image.open(BytesIO(raw)).convert("RGBA")).save(TARGET / f"{name}.png")
+                continue
+            if name == "hus_sheep_idle":
                 (TARGET / f"{name}.png").write_bytes(raw)
                 continue
             if name == "hus_goat_act":

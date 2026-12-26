@@ -21,7 +21,7 @@
   "reproduce": [
     "python scripts/art/poses_sheep_goats/paint_pre_render.py"
   ],
-  "intro": "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle goat grazing, built from the idle frame.",
+  "intro": "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. The grazing sheep's flat neck patch now carries fleece texture; the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle goat grazing, built from the idle frame.",
   "items": [
     {
       "key": "hus_sheep_idle",
@@ -45,7 +45,7 @@
       "stem": "sheep_act_21",
       "ops": [],
       "description": "Sheep action frame: woolly, head lowered.",
-      "post": "Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded."
+      "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Recompose from the registered idle fleece and face with a lowered neck in sheep_goat_poses.py. The original action candidate is superseded; flat fleece patch at the neck repainted with the sheep's own fleece texture (Pillow)."
     },
     {
       "key": "hus_goat_idle",

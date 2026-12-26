@@ -1,11 +1,11 @@
 # Husbandry art: sheep and goats (card #726)
 
-Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle goat grazing, built from the idle frame.
+Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. The grazing sheep's flat neck patch now carries fleece texture; the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle goat grazing, built from the idle frame.
 
 | Frame | Size | SHA-256 |
 |---|---|---|
 | `hus_sheep_idle` | 54x44 | `03e511e1928084abc05ee6398c77d4d64a7608478e786432bac866de124ad8d1` |
-| `hus_sheep_act` | 56x40 | `f61d5c67539d2269843661ed26a0a32ce91c89efafe88de48d2ff4e28bed1ab5` |
+| `hus_sheep_act` | 56x40 | `023960eabbc1b44e2c931ac4e0c18fcc05df67228a7014f4700671697b0b9293` |
 | `hus_goat_idle` | 53x54 | `0f7d66f5877495f66de0f7a79f61290738b58c5ddc13c9eaf49f49d39d815e39` |
 | `hus_goat_act` | 56x36 | `2ffffaa87cf8eecf6da3fb307ad9909133664f48b86f9e037afe296c0f013313` |
 
