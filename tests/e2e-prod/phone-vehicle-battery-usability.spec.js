@@ -8,6 +8,11 @@
  * #1181: Battery Pack overlay text on a 390×844 phone renders at or above
  * the 12 CSS px readable floor.
  *
+ * Phone landscape 844×390: Boat Quest keeps `< Back to Vehicle Lab` at
+ * least 8 CSS px from every choice and keeps the prompt clear of the
+ * water box; Battery Pack play keeps every meter label and text box
+ * from overlapping.
+ *
  * Measurements are computed bounding boxes on the page (canvas scale ×
  * camera zoom), not design-pixel font sizes. Zero console or page errors.
  */
@@ -21,6 +26,8 @@ const VIEWPORTS = [
 
 const MIN_TAP = 44;
 const MIN_TEXT = 12;
+const MIN_GAP = 8;
+const LANDSCAPE = { name: 'phone-landscape', width: 844, height: 390, touch: true };
 
 const LADDER_SAVE = {
   version: 9,
@@ -200,6 +207,98 @@ async function measureBatteryText(page) {
   });
 }
 
+function boxesOverlap(a, b, slop = 1) {
+  const ow = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const oh = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return ow > slop && oh > slop;
+}
+
+function verticalOverlap(a, b) {
+  return Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+}
+
+async function measureBoatLandscape(page) {
+  return page.evaluate(() => {
+    const scene = window.__phaserGame.scene.getScene('BoatQuestScene');
+    const cam = scene.cameras.main;
+    const canvas = window.__phaserGame.canvas;
+    const r = canvas.getBoundingClientRect();
+    const sx = r.width / canvas.width;
+    const sy = r.height / canvas.height;
+    const zoom = cam.zoom;
+    const toScreen = (wx, wy) => ({
+      x: r.x + ((wx - cam.worldView.x) * zoom) * sx,
+      y: r.y + ((wy - cam.worldView.y) * zoom) * sy,
+    });
+    const texts = [];
+    const walk = (list) => {
+      for (const o of list) {
+        if (o.visible === false || (o.alpha != null && o.alpha <= 0.05)) continue;
+        if (o.type === 'Container' && o.list) { walk(o.list); continue; }
+        if (o.type !== 'Text' || !String(o.text || '').trim()) continue;
+        const b = o.getBounds();
+        const tl = toScreen(b.x, b.y);
+        texts.push({
+          text: String(o.text).trim().replace(/\n/g, ' '),
+          x: tl.x, y: tl.y, w: b.width * zoom * sx, h: b.height * zoom * sy,
+        });
+      }
+    };
+    walk(scene.children.list);
+    const field = scene.layout.field;
+    const ftl = toScreen(field.x, field.y);
+    const water = { x: ftl.x, y: ftl.y, w: field.w * zoom * sx, h: field.h * zoom * sy };
+    const choices = [0, 1, 2].map((i) => {
+      const box = scene.layout[`choice_${i}`];
+      const tl = toScreen(box.x - box.w / 2, box.y - box.h / 2);
+      return {
+        name: `choice ${i + 1}`,
+        x: tl.x, y: tl.y, w: box.w * zoom * sx, h: box.h * zoom * sy,
+      };
+    });
+    const leaveEl = document.querySelector('[data-testid="leave-scene"]');
+    const lb = leaveEl?.getBoundingClientRect();
+    const leave = lb ? {
+      name: (leaveEl.innerText || leaveEl.getAttribute('aria-label') || 'Back').trim(),
+      x: lb.x, y: lb.y, w: lb.width, h: lb.height,
+    } : null;
+    return { texts, water, choices, leave, zoom };
+  });
+}
+
+async function measureBatteryScreenText(page) {
+  return page.evaluate(() => {
+    const scene = window.__phaserGame.scene.getScene('BatteryPackScene');
+    const cam = scene.cameras.main;
+    const canvas = window.__phaserGame.canvas;
+    const r = canvas.getBoundingClientRect();
+    const sx = r.width / canvas.width;
+    const sy = r.height / canvas.height;
+    const zoom = cam.zoom;
+    const toScreen = (wx, wy) => ({
+      x: r.x + ((wx - cam.worldView.x) * zoom) * sx,
+      y: r.y + ((wy - cam.worldView.y) * zoom) * sy,
+    });
+    const texts = [];
+    const walk = (list) => {
+      for (const o of list) {
+        if (o.visible === false || (o.alpha != null && o.alpha <= 0.05)) continue;
+        if (o.type === 'Container' && o.list) { walk(o.list); continue; }
+        if (o.type !== 'Text' || !String(o.text || '').trim()) continue;
+        const b = o.getBounds();
+        const tl = toScreen(b.x, b.y);
+        texts.push({
+          text: String(o.text).trim().slice(0, 48).replace(/\n/g, ' '),
+          x: tl.x, y: tl.y, w: b.width * zoom * sx, h: b.height * zoom * sy,
+          css: parseFloat(o.style?.fontSize || '0') * zoom * sx,
+        });
+      }
+    };
+    walk(scene.children.list);
+    return { texts, zoom };
+  });
+}
+
 function assertTapTargets(controls, vw, vh, label) {
   const small = controls
     .filter((c) => c.w + 0.5 < MIN_TAP || c.h + 0.5 < MIN_TAP)
@@ -310,3 +409,89 @@ for (const vp of VIEWPORTS) {
     });
   });
 }
+
+test.describe(`phone landscape ${LANDSCAPE.width}x${LANDSCAPE.height}`, () => {
+  test.use({
+    viewport: { width: LANDSCAPE.width, height: LANDSCAPE.height },
+    hasTouch: LANDSCAPE.touch,
+  });
+
+  test('Boat Quest Back clears choices and the prompt clears the water box', async ({ page }) => {
+    test.setTimeout(120_000);
+    const problems = watchErrors(page);
+    await boot(page, LANDSCAPE);
+    await openScene(page, 'BoatQuestScene', { questId: 'hull', returnSceneKey: 'VehicleLabScene' });
+
+    const boat = await measureBoatLandscape(page);
+    expect(boat.leave, 'Boat Quest Back to Vehicle Lab').toBeTruthy();
+    expect(boat.choices).toHaveLength(3);
+
+    const kisses = [];
+    for (const choice of boat.choices) {
+      if (boxesOverlap(boat.leave, choice, 0)) {
+        kisses.push(`"${boat.leave.name}" overlaps ${choice.name}`);
+        continue;
+      }
+      if (verticalOverlap(boat.leave, choice) > 0) {
+        const gap = choice.x - (boat.leave.x + boat.leave.w);
+        if (gap + 0.05 < MIN_GAP) {
+          kisses.push(`"${boat.leave.name}" is ${gap.toFixed(1)} px from ${choice.name} (need ≥${MIN_GAP})`);
+        }
+      }
+    }
+    expect(kisses, 'Boat Quest Back vs choices').toEqual([]);
+
+    const prompt = boat.texts.find((t) => /dhow has to stay up/i.test(t.text));
+    expect(prompt, 'Boat Quest prompt').toBeTruthy();
+    const promptGap = boat.water.y - (prompt.y + prompt.h);
+    expect(promptGap, `Boat Quest prompt vs water box gap ${promptGap.toFixed(1)}`).toBeGreaterThanOrEqual(MIN_GAP);
+
+    const found = await measureControls(page, 'BoatQuestScene');
+    expect(found.error).toBeUndefined();
+    assertTapTargets(found.controls, found.vw, found.vh, 'Boat Quest phone landscape');
+
+    expect(problems).toEqual([]);
+  });
+
+  test('Battery Pack play meter labels and text stay unstacked', async ({ page }) => {
+    test.setTimeout(120_000);
+    const problems = watchErrors(page);
+    await boot(page, LANDSCAPE);
+    await openBattery(page);
+
+    const tapControl = async (id) => {
+      const c = await page.evaluate((want) => {
+        const s = window.__phaserGame.scene.getScene('BatteryPackScene');
+        return (s.debugControls() || []).find((x) => x.id === want) || null;
+      }, id);
+      expect(c, `Battery Pack control ${id}`).toBeTruthy();
+      await page.touchscreen.tap(c.x, c.y);
+      await page.waitForTimeout(250);
+    };
+    await tapControl('pred_v_14_8');
+    await tapControl('primary');
+    await expect.poll(async () => page.evaluate(() => (
+      window.__phaserGame.scene.getScene('BatteryPackScene').debugState().phase
+    ))).toBe('play');
+
+    const { texts } = await measureBatteryScreenText(page);
+    expect(texts.length, 'Battery Pack play drew text').toBeGreaterThan(5);
+    const tiny = texts
+      .filter((t) => t.css + 0.05 < MIN_TEXT)
+      .map((t) => `"${t.text}" ${t.css.toFixed(1)} CSS px`);
+    expect(tiny, 'Battery Pack phone landscape text under 12 CSS px').toEqual([]);
+
+    const overlaps = [];
+    for (let i = 0; i < texts.length; i += 1) {
+      for (let j = i + 1; j < texts.length; j += 1) {
+        const a = texts[i];
+        const b = texts[j];
+        if (boxesOverlap(a, b, 1)) {
+          overlaps.push(`"${a.text}" overlaps "${b.text}"`);
+        }
+      }
+    }
+    expect(overlaps, 'Battery Pack phone landscape overlapping text').toEqual([]);
+    expect(problems).toEqual([]);
+  });
+});

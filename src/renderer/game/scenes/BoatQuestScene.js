@@ -69,7 +69,8 @@ export default class BoatQuestScene extends Phaser.Scene {
     const cam = this.cameras?.main;
     if (!cam || !this._design) return;
     const now = loadResponsiveLayout(this, LAYOUT_KEY);
-    if (now.portrait !== this._design.portrait) {
+    if (now.portrait !== this._design.portrait
+      || Boolean(now.compact) !== Boolean(this._design.compact)) {
       this.scene.restart({ questId: this._questId, returnSceneKey: this._returnSceneKey });
       return;
     }

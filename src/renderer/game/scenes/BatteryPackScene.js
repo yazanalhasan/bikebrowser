@@ -140,6 +140,7 @@ export default class BatteryPackScene extends Phaser.Scene {
     this._design = loadResponsiveLayout(this, BATTERY_PACK_LAYOUT_KEY);
     this.layout = this._design.objects;
     this._portrait = Boolean(this._design.portrait);
+    this._compact = Boolean(this._design.compact);
 
     if (this._smallScreen) {
       enforceReadableText(this, overlayCameraFit({
@@ -181,7 +182,9 @@ export default class BatteryPackScene extends Phaser.Scene {
   _refit() {
     const cam = this.cameras?.main;
     if (!cam || !this._design) return;
-    if ((cam.height > cam.width) !== Boolean(this._design.portrait)) {
+    const now = loadResponsiveLayout(this, BATTERY_PACK_LAYOUT_KEY);
+    if (Boolean(now.portrait) !== Boolean(this._design.portrait)
+      || Boolean(now.compact) !== Boolean(this._design.compact)) {
       this.scene.restart({ returnSceneKey: this._returnSceneKey, stage: this._stageIdx });
       return;
     }
@@ -190,6 +193,9 @@ export default class BatteryPackScene extends Phaser.Scene {
   }
 
   _gs() { return this.registry.get('gameState') || {}; }
+
+  /** Portrait and short landscape both need the larger type and shorter labels. */
+  _narrowUi() { return Boolean(this._portrait || this._compact); }
 
   _commit(next) {
     this.registry.set('gameState', next);
@@ -399,14 +405,14 @@ export default class BatteryPackScene extends Phaser.Scene {
     STAGES.forEach((s, i) => {
       const done = bs.done.includes(s.id);
       const locked = i >= open;
-      this._button(`tab_${s.id}`, t.x + i * w + t.gap, t.y, w - 2 * t.gap, t.h, `${i + 1}  ${this._portrait ? (s.tabShort || s.tab) : s.tab}`, () => this._setStage(i), {
-        selected: this._view === 'stage' && this._stageIdx === i, locked, fontSize: this._portrait ? 13 : 14,
-        sub: locked ? 'next lesson' : done ? 'done' : '', subSize: this._portrait ? 13 : 10,
+      this._button(`tab_${s.id}`, t.x + i * w + t.gap, t.y, w - 2 * t.gap, t.h, `${i + 1}  ${this._narrowUi() ? (s.tabShort || s.tab) : s.tab}`, () => this._setStage(i), {
+        selected: this._view === 'stage' && this._stageIdx === i, locked, fontSize: this._narrowUi() ? 13 : 14,
+        sub: locked ? 'next lesson' : done ? 'done' : '', subSize: this._narrowUi() ? 12 : 10,
       });
     });
     const cmpOpen = this._compareOpen(bs);
-    this._button('tab_compare', t.x + STAGES.length * w + t.gap, t.y, w - 2 * t.gap, t.h, this._portrait ? 'Compare' : `${count}  Compare`, () => this._openCompare(), {
-      selected: this._view === 'compare', locked: !cmpOpen, fontSize: this._portrait ? 13 : 14, sub: cmpOpen ? '' : 'next lesson', subSize: this._portrait ? 13 : 10,
+    this._button('tab_compare', t.x + STAGES.length * w + t.gap, t.y, w - 2 * t.gap, t.h, this._narrowUi() ? 'Compare' : `${count}  Compare`, () => this._openCompare(), {
+      selected: this._view === 'compare', locked: !cmpOpen, fontSize: this._narrowUi() ? 13 : 14, sub: cmpOpen ? '' : 'next lesson', subSize: this._narrowUi() ? 12 : 10,
     });
   }
 
@@ -428,7 +434,7 @@ export default class BatteryPackScene extends Phaser.Scene {
     const g = this.layout.goal;
     this._box(g.x, g.y, g.w, g.h, C.inset, C.insetEdge, { bevel: false });
     const text = this._view === 'compare' ? `Compare  ·  ${COMPARE_COPY.title}` : `${st.title}  ·  Goal: ${st.target.label}`;
-    this._fit(g.x + g.textX, g.y + g.textY, g.w - g.padW, g.h - g.padH, text, { fontSize: this._portrait ? '13px' : '15px', fontStyle: 'bold', color: '#ffd27a' });
+    this._fit(g.x + g.textX, g.y + g.textY, g.w - g.padW, g.h - g.padH, text, { fontSize: this._narrowUi() ? '13px' : '15px', fontStyle: 'bold', color: '#ffd27a' });
   }
 
   // ── intro + prediction (the board stays visible and in place) ──────────────
@@ -441,7 +447,7 @@ export default class BatteryPackScene extends Phaser.Scene {
       const t = this._fit(r.x + r.padX, y, r.w - 2 * r.padX, r.messageMaxH, this._message, { fontSize: '12px', fontStyle: 'bold', color: C.warnText });
       y += t.height + r.gap;
     }
-    const intro = this._fit(r.x + r.padX, y, r.w - 2 * r.padX, r.introMaxH, st.intro, { fontSize: this._portrait ? '12px' : '13px' });
+    const intro = this._fit(r.x + r.padX, y, r.w - 2 * r.padX, r.introMaxH, st.intro, { fontSize: this._narrowUi() ? '12px' : '13px' });
     y += intro.height + r.gap;
     this._fit(r.x + r.padX, y, r.w - 2 * r.padX, r.promptH, `Predict first, ${this._portrait ? 'below' : 'on the right'}. A wrong guess costs nothing.`, { fontSize: '12px', fontStyle: 'bold', color: C.warnText });
     y += r.promptStep;
@@ -457,7 +463,7 @@ export default class BatteryPackScene extends Phaser.Scene {
       this._text(r.x + r.padX, y, 'YOUR PREDICTION', { fontSize: '11px', fontStyle: 'bold', color: C.warnText });
       y += r.headingH;
     }
-    const qSize = this._portrait ? '12px' : '13px';
+    const qSize = this._narrowUi() ? '12px' : '13px';
     st.questions.forEach((q) => {
       const qt = this._fit(r.x + r.padX, y, r.w - 2 * r.padX, r.questionMaxH, q.text, { fontSize: qSize, fontStyle: 'bold' });
       y += qt.height + r.questionGap;
@@ -470,7 +476,7 @@ export default class BatteryPackScene extends Phaser.Scene {
         this._button(`pred_${q.id}_${String(opt).replace('.', '_')}`, x, yy, cw, r.optionH, `${fmt(opt)} ${q.unit}`, () => {
           this._pred = { ...this._pred, [q.metric]: opt };
           this._dirty = true;
-        }, { selected: this._pred[q.metric] === opt, fontSize: this._portrait ? 13 : 15 });
+        }, { selected: this._pred[q.metric] === opt, fontSize: this._narrowUi() ? 13 : 15 });
       });
       y += Math.ceil(n / cols) * (r.optionH + r.optionGap) + r.groupGap;
     });
@@ -981,16 +987,16 @@ export default class BatteryPackScene extends Phaser.Scene {
     g.fillStyle(C.lcd, 1);
     g.fillRect(x + L.frame, y + L.frame, w - 2 * L.frame, h - 2 * L.frame);
     this._add(g);
-    const head = this._text(x + L.labelX, y + L.labelY, label, { fontSize: this._portrait ? '12px' : '10px', color: C.dimText });
+    const head = this._text(x + L.labelX, y + L.labelY, label, { fontSize: this._narrowUi() ? '12px' : '10px', color: C.dimText });
     const color = { ok: C.lcdText, off: C.lcdOff, bad: C.badText, warn: C.warnText }[tone];
-    const size = valueSize || (this._portrait ? 19 : 17);
+    const size = valueSize || (this._narrowUi() ? 19 : 17);
     const vy = y + h - (sub ? L.valueBottomWithSub : L.valueBottom);
     const shown = this._text(x + w - L.valueRight, vy, value, { fontSize: `${size}px`, fontStyle: 'bold', color, fontFamily: 'monospace', wordWrap: { width: w - L.valuePad }, align: 'right' }).setOrigin(1, 1);
     // Fonts differ by device, and the value is anchored at the bottom: shrink it so it never climbs into the heading.
     const room = shown.getBounds().bottom - (y + L.labelY + head.height);
     const minPx = this._phoneTextFloor() || 8;
     for (let px = size - 1; shown.height > room && px >= minPx; px -= 1) shown.setFontSize(px);
-    if (sub) this._fit(x + L.subX, y + h - L.subBottom, w - L.subPad, L.subH, sub, { fontSize: this._portrait ? '12px' : '10px', color: tone === 'off' ? C.lcdOff : '#a9c993' });
+    if (sub) this._fit(x + L.subX, y + h - L.subBottom, w - L.subPad, L.subH, sub, { fontSize: this._narrowUi() ? '12px' : '10px', color: tone === 'off' ? C.lcdOff : '#a9c993' });
   }
 
   _drawMeters(a, st) {
@@ -1009,8 +1015,8 @@ export default class BatteryPackScene extends Phaser.Scene {
     let y = m.y + pad;
     const inner = m.w - pad * 2;
     // VOLTAGE and CAPACITY: the number, and underneath the sum that makes it
-    const vSub = parts ? (this._portrait ? parts.vShort : parts.vLine) : (this._portrait ? UNIT_WORDS.vShort : UNIT_WORDS.v);
-    const aSub = parts ? (this._portrait ? parts.ahShort : parts.ahLine) : (this._portrait ? UNIT_WORDS.ahShort : UNIT_WORDS.ah);
+    const vSub = parts ? (this._narrowUi() ? parts.vShort : parts.vLine) : (this._narrowUi() ? UNIT_WORDS.vShort : UNIT_WORDS.v);
+    const aSub = parts ? (this._narrowUi() ? parts.ahShort : parts.ahLine) : (this._narrowUi() ? UNIT_WORDS.ahShort : UNIT_WORDS.ah);
     const bigW = cols === 2 ? (inner - pad) / 2 : inner;
     this._lcd(m.x + pad, y, bigW, big, 'VOLTAGE', fight ? dash : ok ? `${fmt(a.voltage)} V` : live ? '0 V' : '?', tone(ok && a.voltage <= 0), fight ? 'no output: fault' : vSub);
     if (cols === 2) {
@@ -1022,12 +1028,12 @@ export default class BatteryPackScene extends Phaser.Scene {
       y += big + gapY;
     }
     const half = (inner - pad) / 2;
-    this._lcd(m.x + pad, y, half, small, 'ENERGY Wh', fight ? dash : live ? `${a.wh}` : '?', tone(false), '', this._portrait ? 17 : 15);
-    this._lcd(m.x + pad + half + pad, y, half, small, 'MAX AMPS', fight ? dash : live ? `${fmt(a.maxA)}` : '?', tone(false), '', this._portrait ? 17 : 15);
+    this._lcd(m.x + pad, y, half, small, 'ENERGY Wh', fight ? dash : live ? `${a.wh}` : '?', tone(false), '', this._narrowUi() ? 17 : 15);
+    this._lcd(m.x + pad + half + pad, y, half, small, 'MAX AMPS', fight ? dash : live ? `${fmt(a.maxA)}` : '?', tone(false), '', this._narrowUi() ? 17 : 15);
     y += small + gapY;
     const words = parts ? parts.shapeWords : fight ? 'check the wiring' : ok ? 'check the wiring' : live ? '-' : '?';
     const abbr = parts && a.config ? a.config : '';
-    this._lcd(m.x + pad, y, inner, m.y + m.h - y - pad, 'PACK', words, tone(false), abbr, this._portrait ? 13 : 11);
+    this._lcd(m.x + pad, y, inner, m.y + m.h - y - pad, 'PACK', words, tone(false), abbr, this._narrowUi() ? 13 : 11);
     if (!live) {
       this._text(m.x + m.w / 2, m.y + m.h - m.footnoteBottom, 'Meters wake up after you predict', { fontSize: '10px', color: C.dimText }).setOrigin(0.5, 1);
     }
@@ -1052,7 +1058,7 @@ export default class BatteryPackScene extends Phaser.Scene {
     this._panelBox(r);
     const lampSpec = st.lamp;
     if (!lampSpec) {
-      this._text(r.x + r.emptyX, r.y + r.emptyY, this._portrait ? 'The e-bike is the load.' : 'No lamp this time: the e-bike will be the load.', { fontSize: this._portrait ? '11px' : '12px', color: C.dimText, wordWrap: { width: r.w - 2 * r.emptyX } });
+      this._text(r.x + r.emptyX, r.y + r.emptyY, this._narrowUi() ? 'The e-bike is the load.' : 'No lamp this time: the e-bike will be the load.', { fontSize: this._narrowUi() ? '12px' : '12px', color: C.dimText, wordWrap: { width: r.w - 2 * r.emptyX } });
       if (a && a.status === 'ok' && a.voltage > 0) {
         this._text(r.x + r.emptyX, r.y + r.packY, `Pack\n${fmt(a.voltage)} V\n${fmt(a.ah, 1)} Ah\n${a.wh} Wh`, { fontSize: '13px', fontStyle: 'bold', color: C.goodText });
       }
@@ -1076,16 +1082,16 @@ export default class BatteryPackScene extends Phaser.Scene {
     const lines = [];
     const one = loadTest(analyzePack({ units: [makeCell('x', 'nmc')], links: [[LEAD_POS, termPos('x')], [LEAD_NEG, termNeg('x')]] }), lampSpec);
     const levelName = (L) => LAMP_LEVEL_COPY[L].replace('Lamp: ', '');
-    lines.push(blocked ? (this._portrait ? 'OFF: switched off' : LAMP_LEVEL_COPY.blocked) : a ? (this._portrait ? levelName(test.level) : LAMP_LEVEL_COPY[test.level]) : 'Lamp: waiting');
-    if (blocked) lines.push(this._portrait ? 'Fix the wiring' : 'Switched off:\ncells must match.');
+    lines.push(blocked ? (this._narrowUi() ? 'OFF: switched off' : LAMP_LEVEL_COPY.blocked) : a ? (this._narrowUi() ? levelName(test.level) : LAMP_LEVEL_COPY[test.level]) : 'Lamp: waiting');
+    if (blocked) lines.push(this._narrowUi() ? 'Fix the wiring' : 'Switched off:\ncells must match.');
     // compare against one cell alone on the same lamp, so the lesson is felt in numbers
     if (!blocked && (test.lit || (a && a.status === 'ok'))) {
       lines.push(`Runs ~${fmt(test.runtimeH)} h`);
-      lines.push(this._portrait ? `1 cell: ${fmt(one.runtimeH)} h` : `(one cell: ${fmt(one.runtimeH)} h, ${levelName(one.level)})`);
+      lines.push(this._narrowUi() ? `1 cell: ${fmt(one.runtimeH)} h` : `(one cell: ${fmt(one.runtimeH)} h, ${levelName(one.level)})`);
     }
-    if (test.overload && !this._portrait) lines.push('More push than this lamp was made for.');
+    if (test.overload && !this._narrowUi()) lines.push('More push than this lamp was made for.');
     const body = lines.join('\n');
-    const style = { fontSize: this._portrait ? '11px' : '12px', color: blocked ? C.badText : test.overload ? C.warnText : C.cream };
+    const style = { fontSize: this._narrowUi() ? '12px' : '12px', color: blocked ? C.badText : test.overload ? C.warnText : C.cream };
     if (this._portrait) {
       this._text(r.x + r.textX, r.y + r.textY, body, { ...style, wordWrap: { width: r.textW }, align: 'center' }).setOrigin(0.5, 0);
     } else {
@@ -1241,7 +1247,7 @@ export default class BatteryPackScene extends Phaser.Scene {
       return;
     }
     const board = this._board();
-    const small = this._portrait ? 12 : 13;
+    const small = this._narrowUi() ? 12 : 13;
     this._button('undo', f.x, y, f.undoW, f.buttonH, 'Remove last lead', () => this._undo(), { disabled: !board.links.length, fontSize: small });
     this._button('clear', f.x + f.undoW + f.gap, y, f.clearW, f.buttonH, 'Clear all leads', () => this._clear(), { disabled: !board.links.length, fontSize: small });
     const justDone = this._justDone && this._justDone.stageId === st.id;
