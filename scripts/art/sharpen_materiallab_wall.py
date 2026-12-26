@@ -17,7 +17,7 @@ from spandrel import ModelLoader
 MODEL = 'C:/AI/ComfyUI/models/upscale_models/RealESRGAN_x4plus_anime_6B.pth'
 FONTS = 'C:/Windows/Fonts/'
 INK = (28, 24, 20)
-CHALK = (208, 212, 200)
+CHALK = (150, 162, 148)
 SS = 3  # letter supersampling
 
 
