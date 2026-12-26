@@ -6,7 +6,7 @@
 import Phaser from 'phaser';
 import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, overlayCameraFit } from '../utils/overlayCameraFit.js';
-import { enforceReadableText } from '../systems/phoneReadable.js';
+import { enforceReadableText, expandSmallTapTargets } from '../systems/phoneReadable.js';
 import { ladderStatus, isTierUnlocked, LADDER_LABELS } from '../systems/vehicleLadder.js';
 import { MOTORCYCLE_SYSTEMS, systemProgress } from '../systems/motorcycleBench.js';
 import { CAR_SCENES } from '../systems/carQuests/index.js';
@@ -71,14 +71,27 @@ export default class VehicleLabScene extends Phaser.Scene {
     applyOverlayCameraFit(this, this._design);
     this._draw();
     this.input.keyboard?.on('keydown', (e) => { if (e.key === 'Escape') this._close(); });
+    this.scale.on('resize', this._refit, this);
     this.events.on('resume', () => {
       this.registry.set('activeSceneKey', SCENE_KEY);
       this.registry.set('sceneOwnsHud', true);
       this._draw();
     });
     this.events.once('shutdown', () => {
+      this.scale.off('resize', this._refit, this);
       this.registry.set('sceneOwnsHud', false);
     });
+  }
+
+  _refit() {
+    const cam = this.cameras?.main;
+    if (!cam || !this._design) return;
+    const now = loadResponsiveLayout(this, LAYOUT_KEY);
+    if (now.portrait !== this._design.portrait) {
+      this.scene.restart({ returnSceneKey: this._returnSceneKey });
+      return;
+    }
+    applyOverlayCameraFit(this, this._design);
   }
 
   leaveScene() {
@@ -120,6 +133,9 @@ export default class VehicleLabScene extends Phaser.Scene {
     this.add.text(L.footer.x, L.footer.y, 'Repair stands in the garage open with the same ladder.', {
       fontFamily: 'sans-serif', fontSize: '13px', color: C.dim,
     }).setOrigin(0.5);
+    if (Math.min(this.cameras.main.width, this.cameras.main.height) < 500) {
+      expandSmallTapTargets(this, this.cameras.main.zoom || 1);
+    }
   }
 
   _open(tier) {
