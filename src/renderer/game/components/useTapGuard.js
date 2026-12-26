@@ -7,6 +7,8 @@
  *
  * Put `ref` on the card, `disabled` on its buttons,
  * `onPointerDown` on each of them, and only act when `accepts(event)`.
+ * Where the keyboard must keep its place, use `aria-disabled` instead:
+ * a button that turns `disabled` loses focus.
  */
 import { useCallback, useRef, useState } from 'react';
 

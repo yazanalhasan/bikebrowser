@@ -102,6 +102,21 @@ for (const size of SIZES) {
       expect(errors).toEqual([]);
     });
 
+    test('Enter carries on to the next dialog without tabbing back', async ({ page }) => {
+      const errors = await openStreet(page, size, save('chain_repair', 0, 1));
+      await talkTo(page, 'mr_chen', 'chain_repair');
+      const primary = page.getByTestId('dialog-box').getByRole('button').filter({ hasNotText: /^(Close|🔊|🗣️|🔇)$/ });
+      await expect(primary).toBeEnabled();
+      await primary.focus();
+      for (let step = 1; step <= 3; step += 1) {
+        await page.keyboard.press('Enter');
+        await expect.poll(async () => (await gameState(page)).activeQuest.stepIndex).toBe(step);
+        await expect(primary).toBeEnabled();
+        await expect(primary).toBeFocused();
+      }
+      expect(errors).toEqual([]);
+    });
+
     test('holding Enter on Use patch kit keeps the thank-you on screen', async ({ page }) => {
       const errors = await openStreet(page, size, save('flat_tire_repair', 5, 1));
       await talkTo(page, 'mrs_ramirez', 'flat_tire_repair');
@@ -110,7 +125,7 @@ for (const size of SIZES) {
       await expect(use).toBeEnabled();
       await use.focus();
       // A held key repeats, and each repeat clicks the focused button.
-      for (let i = 0; i < 6; i += 1) {
+      for (let i = 0; i < 30; i += 1) {
         await page.keyboard.down('Enter');
         await page.waitForTimeout(40);
       }

@@ -2238,6 +2238,9 @@ export default function GameContainer() {
           <div
             data-testid="dialog-box"
             ref={dialogGuard.ref}
+            // A held Enter repeats, and each repeat would press the focused
+            // button again as soon as its wait is over.
+            onKeyDownCapture={(e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }}
             className="bg-white rounded-2xl shadow-xl p-4 max-w-lg mx-auto border-2 border-blue-200"
             onPointerDown={(e) => e.stopPropagation()}
             onPointerUp={(e) => e.stopPropagation()}
@@ -2329,7 +2332,7 @@ export default function GameContainer() {
                   <button
                     type="button"
                     key={i}
-                    disabled={!dialogGuard.armed}
+                    aria-disabled={!dialogGuard.armed}
                     onPointerDown={(e) => { e.stopPropagation(); dialogGuard.onPointerDown(); markDialogPointerDown(); }}
                     onClick={(e) => {
                       e.preventDefault();
@@ -2350,7 +2353,7 @@ export default function GameContainer() {
               <div className="flex gap-2 justify-end">
                 <button
                   type="button"
-                  disabled={!dialogGuard.armed}
+                  aria-disabled={!dialogGuard.armed}
                   onPointerDown={(e) => { e.stopPropagation(); dialogGuard.onPointerDown(); markDialogPointerDown(); }}
                   onClick={(e) => {
                     e.preventDefault();
@@ -2367,7 +2370,7 @@ export default function GameContainer() {
                 {primaryAction.label !== 'Close' && (
                   <button
                     type="button"
-                    disabled={!dialogGuard.armed}
+                    aria-disabled={!dialogGuard.armed}
                     onPointerDown={(e) => { e.stopPropagation(); dialogGuard.onPointerDown(); }}
                     onClick={(e) => {
                       e.preventDefault();
