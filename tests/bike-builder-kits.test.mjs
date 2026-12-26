@@ -195,17 +195,28 @@ test('every base bike and starter kit is not incompatible with its listed base b
   }
 });
 
+function isIsoCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
 test('every approved or verified_oem record has a sourceRef and checkedAt', () => {
+  assert.equal(isIsoCalendarDate('2026-13-45'), false);
+  assert.equal(isIsoCalendarDate('2026-02-29'), false);
+  assert.equal(isIsoCalendarDate('2026-12-26'), true);
   for (const part of catalog.parts) {
     if (part.reviewStatus === 'approved' || part.confidenceTier === 'verified_oem') {
       assert.equal(typeof part.sourceRef, 'string', part.id);
       assert.match(part.sourceRef, /\S/, part.id);
-      assert.match(String(part.checkedAt || ''), /\S/, part.id);
+      assert.equal(isIsoCalendarDate(part.checkedAt), true, `${part.id} checkedAt ${part.checkedAt}`);
     }
   }
   for (const kit of kitsFile.kits) {
     if (kit.confidenceTier === 'verified_oem' || kit.confidenceTier === 'parametric_match') {
       assert.ok(Array.isArray(kit.sources) && kit.sources.length > 0, kit.id);
+      assert.equal(isIsoCalendarDate(kit.checkedAt), true, `${kit.id} checkedAt ${kit.checkedAt}`);
       assert.equal(kit.checkedAt, '2026-12-26', kit.id);
     }
   }

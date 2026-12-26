@@ -52,6 +52,31 @@ for (const size of SIZES) {
     await expect(page.getByTestId('kit-mods')).toContainText(/bend battery tray tabs/i);
     await expect(page.getByTestId('kit-mods')).toContainText(/trim heat sink/i);
 
+    if (size.name === 'phone') {
+      const kits = [
+        ['razor-mx650', 'kit-mx650-35-chain'],
+        ['razor-mx650', 'kit-mx650-brushless-power'],
+        ['zuzu-bike', 'kit-bicycle-1x'],
+        ['mid-drive-48', 'kit-ebike-48-mid-drive'],
+        ['e-dirt-light-bee', 'kit-surron-power-brake'],
+        ['dirt-ktm-sx-125', 'kit-ktm-sx-125'],
+      ];
+      for (const [bikeId, kitId] of kits) {
+        await page.getByTestId(`base-bike-${bikeId}`).click();
+        await page.getByTestId(`kit-card-${kitId}`).click();
+        await expect(page.getByTestId('kit-detail')).toBeVisible();
+        await expect(page.getByTestId('kit-provenance')).toBeVisible();
+        const overflow = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          viewportWidth: window.innerWidth,
+        }));
+        expect(overflow.scrollWidth, `${kitId} phone overflow`).toBeLessThanOrEqual(overflow.viewportWidth);
+        expect(overflow.viewportWidth).toBe(390);
+      }
+      await page.getByTestId('base-bike-razor-mx650').click();
+      await page.getByTestId('kit-card-kit-mx650-brushless-power').click();
+    }
+
     await page.getByTestId('load-kit-into-builder').click();
     await expect(page.getByTestId('tab-builder')).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByText('KR5V brushless motor, updated 15 mm shaft')).toBeVisible();
