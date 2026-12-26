@@ -1,0 +1,24 @@
+{
+  "id": "eskute-mini-nova",
+  "name": "Eskute Mini Nova",
+  "bikeType": "e-dirt",
+  "wheelSize": null,
+  "yearNotes": "Eskute lists this bike as the NOVA Mini electric dirt bike, not a folding commuter. Product page checked 2026-12-26.",
+  "note": "Eskute Mini Nova / NOVA Mini. Official page: 3500 W peak motor, 48 V 23 Ah battery, 14 x 3.0 in front and 12 x 3.0 in rear tires, hydraulic brakes, 125 lb, iron and aluminum frame, full suspension. The page lists both mid-drive and hub-motor wording. A grown-up confirms the real bike before any upgrade.",
+  "estimatedPriceUsd": 999,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "most_popular"
+  ],
+  "slots": {
+    "frame": "frame-eskute-nova-mini",
+    "motor": "motor-eskute-nova-mini-48",
+    "battery": "battery-eskute-nova-mini-48",
+    "controller": "controller-eskute-nova-mini-48",
+    "throttle": "throttle-eskute-nova-mini",
+    "chain": "chain-eskute-nova-mini"
+  },
+  "sourceRef": "https://eskute.com/products/eskute%c2%ae-nova-mini-electric-dirt-bike-for-adults",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

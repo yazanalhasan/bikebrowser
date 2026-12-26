@@ -341,6 +341,7 @@ export const SLOTS = [
   { id: 'light', category: 'light', label: 'Light', kid: 'A light powered by the controller. The light voltage has to match the controller’s light port.' },
   { id: 'torque_arm', category: 'torque_arm', label: 'Torque arm', kid: 'A hub motor can twist a normal dropout. A torque arm helps hold it.' },
   { id: 'hub', category: 'hub', label: 'Rear hub', kid: 'The hub is the part of the rear wheel the cassette slides onto.' },
+  { id: 'tire', category: 'tire', label: 'Tire', kid: 'The tire width has to fit the frame and the fork.', hideOn: ['youth-edirt', 'e-dirt', 'dirt'] },
   { id: 'front_hub', category: 'front_hub', label: 'Front hub', kid: 'The front hub axle has to match the fork.' },
   { id: 'cassette', category: 'cassette', label: 'Cassette', kid: 'The stack of cogs on the rear wheel.' },
   { id: 'chain', category: 'chain', label: 'Chain', kid: 'The chain has to match the speeds and the special systems.' },

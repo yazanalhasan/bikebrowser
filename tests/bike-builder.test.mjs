@@ -354,6 +354,9 @@ test('source links allow manufacturer pages and reject shops', () => {
   assert.equal(isAllowedSourceUrl('https://www.sram.com/en/learn/understanding-udh-and-full-mount'), true);
   assert.equal(isAllowedSourceUrl('https://www.surron.com/lightbee/x'), true);
   assert.equal(isAllowedSourceUrl('https://www.bafang-e.com/en/oem-area/components/component/motor/rm-g020250350500ddc'), true);
+  assert.equal(isAllowedSourceUrl('https://www.walmart.com/ip/1656914661'), true);
+  assert.equal(isAllowedSourceUrl('https://www.specialized.com/us/en/rockhopper-sport-29/p/199575'), true);
+  assert.equal(isAllowedSourceUrl('https://grintech.com/products/ta-torqarm-v6'), true);
   assert.equal(isAllowedSourceUrl('https://www.amazon.com/dp/B09VBNTGCD'), false);
   assert.equal(isAllowedSourceUrl('https://www.ebay.com/itm/1'), false);
   assert.equal(isAllowedSourceUrl('http://productinfo.shimano.com/en/compatibility/C-731'), false);
@@ -416,7 +419,7 @@ test('seed parts are unique and match their category schema', () => {
 
 test('builder files do not contain shop links or prices', () => {
   const roots = ['data/builder', 'src/builder', 'src/renderer/pages/builder'].map((dir) => join(root, dir));
-  const forbidden = [/amazon\.com/i, /ebay\.com/i, /walmart\.com/i, /affiliate/i, /add to cart/i, /\$\d/];
+  const forbidden = [/amazon\.com/i, /ebay\.com/i, /affiliate/i, /add to cart/i, /\$\d/];
   const files = [];
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {

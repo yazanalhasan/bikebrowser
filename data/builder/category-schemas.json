@@ -30,6 +30,7 @@
     "hanger_extender": ["style"],
     "dirt_wheel": ["position", "axleDiameterMm", "hubWidthMm", "rimDiameterIn", "rimWidthMm", "sprocketBoltPattern", "rotorMount"],
     "dirt_tire": ["rimDiameterIn", "widthMm", "rimWidthMinMm", "rimWidthMaxMm"],
+    "tire": ["widthIn", "wheelSizeIn"],
     "sprocket": ["position", "pitch", "boltPattern", "spline", "chainlineMm", "teeth"],
     "primary_drive": ["drive"],
     "charger": ["voltage", "connector", "chemistry"],

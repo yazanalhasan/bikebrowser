@@ -8,6 +8,14 @@ import hubMotorKit from '../../../../data/builder/bikes/hub-motor-48.json';
 import eDirtKit from '../../../../data/builder/bikes/e-dirt-light-bee.json';
 import gasDirtKit from '../../../../data/builder/bikes/dirt-ktm-sx-125.json';
 import mx650Bike from '../../../../data/builder/bikes/razor-mx650.json';
+import eskuteBike from '../../../../data/builder/bikes/eskute-mini-nova.json';
+import mantisBike from '../../../../data/builder/bikes/rawrr-mantis.json';
+import ridgeBike from '../../../../data/builder/bikes/ozark-trail-ridge-29.json';
+import rockhopperBike from '../../../../data/builder/bikes/specialized-rockhopper-sport-29.json';
+import twitterBike from '../../../../data/builder/bikes/twitter-mt390.json';
+import zillaBike from '../../../../data/builder/bikes/gravity-zilla-29.json';
+import fsxBike from '../../../../data/builder/bikes/gravity-fsx-29.json';
+import ridgeProBike from '../../../../data/builder/bikes/ozark-trail-ridge-pro.json';
 import kitsFile from '../../../../data/builder/kits.json';
 import { checkBuild, classifyCandidates } from '../../../builder/engine.js';
 import { formatGear, gearRange, WHEEL_SIZES } from '../../../builder/gearMath.js';
@@ -46,7 +54,22 @@ const BUCKETS = [
   { id: 'most_popular', label: 'Most Popular' },
 ];
 
-const BASE_BIKES = [zuzuBike, midDriveKit, hubMotorKit, eDirtKit, gasDirtKit, mx650Bike];
+const BASE_BIKES = [
+  zuzuBike,
+  midDriveKit,
+  hubMotorKit,
+  eDirtKit,
+  gasDirtKit,
+  mx650Bike,
+  eskuteBike,
+  mantisBike,
+  ridgeBike,
+  rockhopperBike,
+  twitterBike,
+  zillaBike,
+  fsxBike,
+  ridgeProBike,
+];
 const KITS = kitsFile.kits;
 
 function inBucket(item, bucket) {
@@ -380,6 +403,30 @@ export default function BuilderPage() {
             </button>
             <button type="button" data-testid="start-mx650" onClick={() => loadBike(mx650Bike, 'Loaded a Razor MX650 teaching bike. Tray size and shaft diameter are still unverified.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
               Start from a Razor MX650
+            </button>
+            <button type="button" data-testid="start-eskute" onClick={() => loadBike(eskuteBike, 'Loaded the Eskute Mini Nova. Official page: 48 V 23 Ah, 3500 W peak, hydraulic brakes.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from an Eskute Mini Nova
+            </button>
+            <button type="button" data-testid="start-mantis" onClick={() => loadBike(mantisBike, 'Loaded the Rawrr Mantis. Official page: 72 V 35 Ah, 5000 W rated motor.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from a Rawrr Mantis
+            </button>
+            <button type="button" data-testid="start-ridge-29" onClick={() => loadBike(ridgeBike, 'Loaded the Ozark Trail Ridge 29. Rear spacing is 135 mm QR.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from a Ridge 29
+            </button>
+            <button type="button" data-testid="start-ridge-pro" onClick={() => loadBike(ridgeProBike, 'Loaded the Ozark Trail Ridge Pro. Rear spacing is 12x148 Boost.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from a Ridge Pro
+            </button>
+            <button type="button" data-testid="start-zilla-29" onClick={() => loadBike(zillaBike, 'Loaded the Gravity Zilla 29er frameset. Tire clearance is 1.75 in.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from a Zilla 29er
+            </button>
+            <button type="button" data-testid="start-fsx-29" onClick={() => loadBike(fsxBike, 'Loaded the Gravity FSX 29 frameset. The front triangle is tight for a downtube battery.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from an FSX 29
+            </button>
+            <button type="button" data-testid="start-rockhopper" onClick={() => loadBike(rockhopperBike, 'Loaded the Specialized Rockhopper Sport 29. Rear spacing is 135x9 mm QR.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from a Rockhopper Sport 29
+            </button>
+            <button type="button" data-testid="start-twitter" onClick={() => loadBike(twitterBike, 'Loaded the Twitter MT390 bare frameset. Wheels, drivetrain, cockpit, and brakes are still needed.')} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              Start from a Twitter MT390
             </button>
             <button type="button" onClick={saveBuild} className="min-h-11 rounded-xl border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900">
               Save this build

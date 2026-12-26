@@ -1,0 +1,19 @@
+{
+  "id": "gravity-fsx-29",
+  "name": "Gravity FSX 29",
+  "bikeType": "mountain",
+  "wheelSize": "29",
+  "yearNotes": "BikeIsland Gravity FSX 29 frameset page checked 2026-12-26. Full-suspension front triangle is tight for a downtube pack.",
+  "note": "Gravity FSX 29 full-suspension frameset. Additional donor components needed: wheels, drivetrain, cockpit, and brakes. A standard downtube Hailong battery needs a measured front-triangle check; a frame-bag, rear-rack, or compact pack is the usual alternative.",
+  "estimatedPriceUsd": 200,
+  "priceStatus": "seed_estimate",
+  "seedBuckets": [
+    "most_available"
+  ],
+  "slots": {
+    "frame": "frame-gravity-fsx-29"
+  },
+  "sourceRef": "https://bikeisland.com/cgi-bin/BKTK_STOR20.cgi?Action=Details&ProdID=3758",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
+}

@@ -60,6 +60,10 @@ for (const size of SIZES) {
         ['mid-drive-48', 'kit-ebike-48-mid-drive'],
         ['e-dirt-light-bee', 'kit-surron-power-brake'],
         ['dirt-ktm-sx-125', 'kit-ktm-sx-125'],
+        ['razor-mx650', 'kit-mx650-electro-motor-brakes'],
+        ['ozark-trail-ridge-29', 'kit-29er-mid-drive-bbs02'],
+        ['ozark-trail-ridge-pro', 'kit-29er-mid-drive-bbshd'],
+        ['gravity-zilla-29', 'kit-29er-hub-135-qr'],
       ];
       for (const [bikeId, kitId] of kits) {
         await page.getByTestId(`base-bike-${bikeId}`).click();
