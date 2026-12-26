@@ -9,8 +9,8 @@
       "baseBikeIds": [
         "razor-mx650"
       ],
-      "yearNotes": "Confirm MX650 revision before ordering. Shared platform notes mention MX500 / SX500 / RSF650.",
-      "goal": "Move a Razor MX650 from the stock 36 V brushed system to a 48 V KR5V brushless kit.",
+      "yearNotes": "Confirm MX650 revision before ordering. DETFAB says the KR5V motor does not fit the MX style arm on its Rev 2 adjustable mount.",
+      "goal": "Teaching path from the stock 36 V MX650 toward a KR5V 15 mm shaft and #35 chain. This is not the Electro & Co 72 V EC4P kit.",
       "parts": [
         "motor-kr5v-brushless-48",
         "battery-youth-48-xt90",
@@ -33,12 +33,14 @@
       "safetyNotes": [
         "A parent or grown-up does the wiring.",
         "Disconnect the pack before touching motor or controller plugs.",
-        "This kit is a draft. Do not treat it as an OEM procedure."
+        "DETFAB lists KR5V as SX/RSF only on the Rev 2 adjustable mount. Do not treat this kit as an OEM procedure."
       ],
       "confidenceTier": "draft",
       "sources": [
-        "https://www.razor.com/",
-        "https://www.electroandcompany.com/"
+        "https://razor.com/product/mx650-dirt-rocket/",
+        "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set",
+        "https://detfab.com/product/adjustable-motor-mount-v2-razor-sx500-mx650-rsf/",
+        "https://electroandcompany.com/products/e-c-ultimate-razor-mx-kit"
       ],
       "checkedAt": "2026-12-26",
       "estimatedPriceUsd": 890,
@@ -65,7 +67,7 @@
       "baseBikeIds": [
         "razor-mx650"
       ],
-      "yearNotes": "Stock MX650 teaching pitch is #25. Confirm the real chain before buying.",
+      "yearNotes": "Stock MX650 chain is #25, Razor part W15128190012. A #35 KR5V 15 mm sprocket does not fit MY1020.",
       "goal": "Move the MX650 from a #25 chain to a #35 chain and matching sprockets.",
       "parts": [
         "chain-youth-35",
@@ -83,9 +85,10 @@
       "safetyNotes": [
         "A #35 KR5V 15 mm sprocket is incompatible with the stock MY1020 motor."
       ],
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "sources": [
-        "https://www.electroandcompany.com/"
+        "https://monsterscooterparts.com/products/ramxch",
+        "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set"
       ],
       "checkedAt": "2026-12-26",
       "estimatedPriceUsd": 76,
@@ -134,6 +137,8 @@
       ],
       "confidenceTier": "draft",
       "sources": [
+        "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
+        "https://bike.shimano.com/en-EU/product/component/alivio-m3100/RD-M3100-SGS.html",
         "https://productinfo.shimano.com/en/compatibility/C-731"
       ],
       "checkedAt": "2026-12-26",
@@ -159,8 +164,8 @@
       "baseBikeIds": [
         "mid-drive-48"
       ],
-      "yearNotes": "Bottom-bracket shell and width must be confirmed on the donor bike.",
-      "goal": "Convert a bicycle with a 48 V BBS02-style mid-drive teaching kit.",
+      "yearNotes": "Bottom-bracket shell and width must be confirmed on the donor bike. Bafang lists 68-73 mm.",
+      "goal": "Convert a bicycle with a Bafang BBS02B 48 V 750 W mid-drive.",
       "parts": [
         "frame-mtb-standard-post-180",
         "hub-hg-m-6bolt",
@@ -195,9 +200,11 @@
       "safetyNotes": [
         "Match 48 V battery, motor, and controller. A missing voltage does not pass."
       ],
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "sources": [
-        "https://www.bafang-e.com/"
+        "https://www.bafang-e.com/",
+        "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
+        "https://bike.shimano.com/en-EU/product/component/alivio-m3100/RD-M3100-SGS.html"
       ],
       "checkedAt": "2026-12-26",
       "estimatedPriceUsd": 720,
@@ -236,8 +243,8 @@
       "baseBikeIds": [
         "e-dirt-light-bee"
       ],
-      "yearNotes": "Light Bee numbers are still drafts.",
-      "goal": "Keep the Light Bee teaching power and brake parts together as one kit.",
+      "yearNotes": "Pinned to the current Light Bee X spec page. Unpublished fitment numbers stay blank.",
+      "goal": "Keep the Light Bee X power and brake parts together as one kit.",
       "parts": [
         "frame-surron-light-bee-x",
         "wheel-surron-front-19",
@@ -280,7 +287,8 @@
       ],
       "confidenceTier": "draft",
       "sources": [
-        "https://www.sur-ron.com/"
+        "https://www.surron.com/lightbee/x",
+        "https://shop.sur-ron.com/products/sur-ron-light-bee-front-disc-brake-disc-retrofit-aftermarket-%CF%86203mm-thickness-2mm-mounting-diameter%CF%8644-custom-pattern"
       ],
       "checkedAt": "2026-12-26",
       "estimatedPriceUsd": 540,
@@ -325,8 +333,8 @@
       "baseBikeIds": [
         "dirt-ktm-sx-125"
       ],
-      "yearNotes": "2022 SX 125 teaching kit. Year-sensitive parts stay draft.",
-      "goal": "Keep the 2022 SX 125 engine, intake, exhaust, and 32:1 premix together.",
+      "yearNotes": "2022 KTM 125 SX. Premix is 1:40. Spark plug is NGK BR9ECMVX.",
+      "goal": "Keep the 2022 125 SX engine, intake, exhaust, and 40:1 premix together.",
       "parts": [
         "frame-ktm-sx-125-2022",
         "engine-ktm-sx-125-2022",
@@ -335,7 +343,7 @@
         "plastics-ktm-sx-2019",
         "filter-ktm-sx",
         "plug-br8",
-        "fuel-premix-32",
+        "fuel-premix-40",
         "wheel-ktm-sx-front-21",
         "wheel-ktm-sx-rear-19",
         "tire-ktm-sx-front",
@@ -350,7 +358,7 @@
         "fork-ktm-sx",
         "shock-ktm-sx",
         "stem-ktm-22",
-        "bar-22-2",
+        "bar-ktm-28",
         "peg-ktm"
       ],
       "requiredAdapters": [],
@@ -362,11 +370,14 @@
         "Measuring cup for premix"
       ],
       "safetyNotes": [
-        "Premix ratio is a draft. Confirm the current KTM sheet."
+        "A 2-stroke needs premix. Do not run straight gasoline.",
+        "2022 KTM 125 SX premix is 1:40. Confirm the current KTM sheet before mixing."
       ],
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "sources": [
-        "https://www.ktm.com/"
+        "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
+        "https://www.ktmshop.se/bike-manuals/22_3214411_en_OM.pdf",
+        "https://www.ngk-sparkplugs.jp/ngk/sparkplugs/search/number_list/vx.html"
       ],
       "checkedAt": "2026-12-26",
       "estimatedPriceUsd": 310,
@@ -382,7 +393,7 @@
         "plastics": "plastics-ktm-sx-2019",
         "air_filter": "filter-ktm-sx",
         "spark_plug": "plug-br8",
-        "fuel": "fuel-premix-32",
+        "fuel": "fuel-premix-40",
         "front_wheel": "wheel-ktm-sx-front-21",
         "rear_wheel": "wheel-ktm-sx-rear-19",
         "front_tire": "tire-ktm-sx-front",
@@ -397,7 +408,7 @@
         "fork": "fork-ktm-sx",
         "shock": "shock-ktm-sx",
         "stem": "stem-ktm-22",
-        "handlebar": "bar-22-2",
+        "handlebar": "bar-ktm-28",
         "footpeg": "peg-ktm"
       }
     }

@@ -3,8 +3,8 @@
   "parts": [
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "HG spline M, outer body length 34.9 mm",
       "id": "hub-hg-m-6bolt",
       "category": "hub",
@@ -17,12 +17,13 @@
         "axle": "qr-135"
       },
       "sourceUrl": "https://productinfo.shimano.com/en/compatibility/C-731",
-      "sourceRef": "Shimano C-731: HG spline M is the 10/9/8/7 and MTB 11-speed body, outer length 34.9 mm.",
+      "sourceRef": "Shimano C-731: HG spline M is the 10/9/8/7 and MTB 11-speed body, outer length 34.9 mm. This teaching hub uses that freehub standard.",
       "estimatedPriceUsd": 45,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "most_available"
-      ]
+      ],
+      "confidenceTier": "parametric_match"
     },
     {
       "years": null,
@@ -317,9 +318,9 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "CS-HG400-9 (11-36T)",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "CS-HG400-9 11-36T; HG spline M",
       "category": "cassette",
       "id": "cassette-shimano-hg400-9-11-36",
       "brand": "Shimano",
@@ -346,16 +347,17 @@
           }
         ]
       },
-      "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Shimano 2025-2026 compatibility v037 lists CS-HG400-9 11-36T with 9-speed HG derailleurs.",
+      "sourceUrl": "https://productinfo.shimano.com/en/product/CS-HG400-9",
+      "sourceRef": "Shimano product page CS-HG400-9: 9 rear speeds, HG 9-speed chain, 11-36T combination, HG spline M.",
       "estimatedPriceUsd": 40,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "CS-HG400-9",
       "category": "cassette",
       "id": "cassette-shimano-hg400-9-11-34",
@@ -383,16 +385,17 @@
           }
         ]
       },
-      "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "CS-HG400-9 is a 9-speed HG cassette family. 11-34T is a common ratio in that family. Draft the exact tooth board.",
+      "sourceUrl": "https://productinfo.shimano.com/en/product/CS-HG400-9",
+      "sourceRef": "Shimano product page CS-HG400-9 lists the 11-34T combination and HG spline M.",
       "estimatedPriceUsd": 40,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "CS-HG400-9",
       "category": "cassette",
       "id": "cassette-shimano-hg400-9-11-32",
@@ -420,11 +423,12 @@
           }
         ]
       },
-      "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "9-speed HG cassette. Draft exact ratio.",
+      "sourceUrl": "https://productinfo.shimano.com/en/product/CS-HG400-9",
+      "sourceRef": "Shimano product page CS-HG400-9 lists the 11-32T combination and HG spline M.",
       "estimatedPriceUsd": 40,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -1320,8 +1324,8 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "9-speed standard",
       "id": "chain-shimano-hg-9",
       "category": "chain",
@@ -1332,14 +1336,15 @@
         "speeds": 9,
         "chainType": "standard"
       },
-      "sourceUrl": "https://www.parktool.com/en-us/blog/repair-help/chain-compatibility",
-      "sourceRef": "9-speed HG chain for the 9-speed kit. Draft the exact Shimano chain code on the bike.",
+      "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
+      "sourceRef": "Shimano 2025-2026 compatibility chart C-437 lists CN-HG53 as a 9-speed chain for the RD-M3100 / CS-HG400-9 group.",
       "estimatedPriceUsd": 18,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "cheapest",
         "most_available"
-      ]
+      ],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -1526,7 +1531,7 @@
     {
       "years": null,
       "reviewStatus": "approved",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "Max. low sprocket: 36T. Total capacity: 45T. Low sprocket min: 32T.",
       "category": "rear_derailleur",
       "id": "shimano-rd-m3100-sgs",
@@ -1546,12 +1551,13 @@
         "cage": "SGS"
       },
       "sourceUrl": "https://bike.shimano.com/en-EU/product/component/alivio-m3100/RD-M3100-SGS.html",
-      "sourceRef": "PRODUCT SPECIFICATIONS table, copied 2026-11-27. Rear speeds 9. Max low sprocket 36T. Min low sprocket 32T. Total capacity 45T. Max front difference 22T.",
+      "sourceRef": "Shimano RD-M3100-SGS product page: total capacity 45T, max low sprocket 36T. Compatibility chart C-437 lists RD-M3100-SGS with 9-speed shifters and CS-HG400-9.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "most_popular"
-      ]
+      ],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -1603,7 +1609,7 @@
         "actuationFamily": "shimano-road-6-9-10"
       },
       "sourceUrl": "https://bike.bikegremlin.com/1278/bicycle-rear-derailleur-compatibility/",
-      "sourceRef": "Teaching part for the 6\u20139 speed interchange exception. Not a specific current model. Draft the max cog.",
+      "sourceRef": "Teaching part for the 6–9 speed interchange exception. Not a specific current model. Draft the max cog.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1612,7 +1618,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "42T\u2264Largest sprocket\u226446T",
+      "quote": "42T≤Largest sprocket≤46T",
       "category": "rear_derailleur",
       "id": "shimano-rd-m5120-sgs",
       "brand": "Shimano",
@@ -1630,7 +1636,7 @@
         "actuationFamily": "shimano-mtb-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-M5120-SGS, 42T \u2264 largest sprocket \u2264 46T for 1x11 and 1x10. Seeded as 11-speed mountain actuation so a 10-speed mix does not pass. Needs review.",
+      "sourceRef": "Chart: RD-M5120-SGS, 42T ≤ largest sprocket ≤ 46T for 1x11 and 1x10. Seeded as 11-speed mountain actuation so a 10-speed mix does not pass. Needs review.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1639,7 +1645,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "51T\u2264Largest sprocket\u226451T",
+      "quote": "51T≤Largest sprocket≤51T",
       "category": "rear_derailleur",
       "id": "shimano-rd-m5100-sgs",
       "brand": "Shimano",
@@ -1657,7 +1663,7 @@
         "actuationFamily": "shimano-mtb-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-M5100-SGS (51T \u2264 largest sprocket \u2264 51T for 1x11-speed).",
+      "sourceRef": "Chart: RD-M5100-SGS (51T ≤ largest sprocket ≤ 51T for 1x11-speed).",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1666,7 +1672,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "40T\u2264Largest sprocket\u226446T for 1x11-speed",
+      "quote": "40T≤Largest sprocket≤46T for 1x11-speed",
       "category": "rear_derailleur",
       "id": "shimano-rd-m8000-sgs",
       "brand": "Shimano",
@@ -1684,7 +1690,7 @@
         "actuationFamily": "shimano-mtb-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-M8000-SGS, 40T \u2264 largest \u2264 46T for 1x11-speed. Capacity not on that row, left blank.",
+      "sourceRef": "Chart: RD-M8000-SGS, 40T ≤ largest ≤ 46T for 1x11-speed. Capacity not on that row, left blank.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1801,7 +1807,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "25T\u2264Largest sprocket\u226430T",
+      "quote": "25T≤Largest sprocket≤30T",
       "category": "rear_derailleur",
       "id": "shimano-rd-r7000-ss",
       "brand": "Shimano",
@@ -1819,7 +1825,7 @@
         "actuationFamily": "shimano-road-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-R7000-SS (25T \u2264 largest sprocket \u2264 30T). Capacity not on that row.",
+      "sourceRef": "Chart: RD-R7000-SS (25T ≤ largest sprocket ≤ 30T). Capacity not on that row.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1846,7 +1852,7 @@
         "actuationFamily": "shimano-road-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart lists RD-R7000-GS beside a 30\u201334T largest-sprocket note. The OCR of that row is messy, so capacity is blank and this stays draft.",
+      "sourceRef": "Chart lists RD-R7000-GS beside a 30–34T largest-sprocket note. The OCR of that row is messy, so capacity is blank and this stays draft.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1855,7 +1861,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "25T\u2264Largest sprocket\u226430T",
+      "quote": "25T≤Largest sprocket≤30T",
       "category": "rear_derailleur",
       "id": "shimano-rd-r8000-ss",
       "brand": "Shimano",
@@ -1873,7 +1879,7 @@
         "actuationFamily": "shimano-road-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-R8000-SS (25T \u2264 largest sprocket \u2264 30T).",
+      "sourceRef": "Chart: RD-R8000-SS (25T ≤ largest sprocket ≤ 30T).",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1882,7 +1888,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "28T\u2264Largest sprocket\u226434T",
+      "quote": "28T≤Largest sprocket≤34T",
       "category": "rear_derailleur",
       "id": "shimano-rd-r8000-gs",
       "brand": "Shimano",
@@ -1900,7 +1906,7 @@
         "actuationFamily": "shimano-road-11"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-R8000-GS (28T \u2264 largest sprocket \u2264 34T).",
+      "sourceRef": "Chart: RD-R8000-GS (28T ≤ largest sprocket ≤ 34T).",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -1992,7 +1998,7 @@
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-11-27",
-      "quote": "25T\u2264Largest sprocket\u226430T",
+      "quote": "25T≤Largest sprocket≤30T",
       "category": "rear_derailleur",
       "id": "shimano-rd-r8050",
       "brand": "Shimano",
@@ -2010,7 +2016,7 @@
         "actuationFamily": "shimano-di2-etube"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart: RD-R8050-SS (25T \u2264 largest sprocket \u2264 30T). Wired Di2 generation.",
+      "sourceRef": "Chart: RD-R8050-SS (25T ≤ largest sprocket ≤ 30T). Wired Di2 generation.",
       "estimatedPriceUsd": 55,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -2343,8 +2349,8 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "SL-M370-R",
       "category": "shifter",
       "id": "shifter-shimano-altus-m370-9",
@@ -2358,15 +2364,16 @@
         "actuationFamily": "shimano-road-6-9-10"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart lists SL-M370-R with 9-speed Altus derailleurs. Used as the 9-speed Shimano shifter stand-in. Confirm the shifter actually on Zuzu's bike.",
+      "sourceRef": "Shimano 2025-2026 compatibility chart C-437 lists SL-M370-R in the 9-speed MTB shifter group.",
       "estimatedPriceUsd": 25,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "SL-M3100-R",
       "category": "shifter",
       "id": "shifter-shimano-alivio-m3100-9",
@@ -2380,10 +2387,11 @@
         "actuationFamily": "shimano-road-6-9-10"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart lists SL-M3100-R with RD-M3100-SGS.",
+      "sourceRef": "Shimano 2025-2026 compatibility chart C-437 lists SL-M3100-R with RD-M3100-SGS and CS-HG400-9.",
       "estimatedPriceUsd": 25,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -2402,7 +2410,7 @@
         "actuationFamily": "shimano-road-6-9-10"
       },
       "sourceUrl": "https://bike.bikegremlin.com/1278/bicycle-rear-derailleur-compatibility/",
-      "sourceRef": "Teaching shifter for the 6\u20139 interchange. Draft.",
+      "sourceRef": "Teaching shifter for the 6–9 interchange. Draft.",
       "estimatedPriceUsd": 25,
       "priceStatus": "seed_estimate",
       "seedBuckets": []
@@ -3264,8 +3272,8 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "hydraulic-disc mineral",
       "id": "lever-shimano-bl-mt200",
       "category": "brake_lever",
@@ -3277,15 +3285,16 @@
         "fluid": "mineral"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Shimano MT200 lever. Mineral oil. Draft until the product page is re-opened.",
+      "sourceRef": "Shimano 2025-2026 compatibility chart pairs BL-MT200 with BR-MT200. The same chart notes Shimano mineral oil for these hydraulic brakes.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "post-mount",
       "id": "caliper-shimano-br-mt200",
       "category": "brake_caliper",
@@ -3298,10 +3307,11 @@
         "caliperMount": "post-mount"
       },
       "sourceUrl": "https://productinfo.shimano.com/pdfs/product/archive/2025-2026_Compatibility_v037_en.pdf",
-      "sourceRef": "Chart lists BR-MT200 as hydraulic with BL-MT200. Mineral oil. Post mount. Draft.",
+      "sourceRef": "Shimano 2025-2026 compatibility chart: BR-MT200 is hydraulic, paired with BL-MT200. Mount is listed as Standard in the caliper table.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -4274,15 +4284,15 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "BSA 68-73 mm, 48 V",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "controller has a maximum current of 25A; bottom bracket 68-73mm",
       "category": "motor",
       "sourceUrl": "https://www.bafang-e.com/",
       "id": "motor-bbs02-48",
       "brand": "Bafang",
-      "model": "BBS02 48 V mid-drive",
-      "modelCode": "BBS02",
+      "model": "BBS02B 48 V 750 W mid-drive, MM G340.750.C",
+      "modelCode": "MM G340.750.C",
       "specs": {
         "chainrings": [
           46
@@ -4309,17 +4319,18 @@
         "voltage": 48,
         "powerW": 750
       },
-      "sourceRef": "Draft. BBS02 is a mid-drive for a threaded BSA shell, 68 or 73 mm, in a 48 V version. It replaces the crank. Confirm the label on the unit. 36 V BBS02 is a different motor.",
+      "sourceRef": "Bafang BBS Series Drive System user manual BF-UM-S-M615-1-EN-PRINT: M615 / MM G340.750.C, bottom bracket 68-73 mm, controller maximum current 25 A, battery BMS greater than 25 A. Controller code chart lists BBS02B 48V 750W.",
       "estimatedPriceUsd": 220,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "most_popular"
-      ]
+      ],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "36 V",
       "category": "motor",
       "sourceUrl": "https://www.bafang-e.com/",
@@ -4353,10 +4364,11 @@
         "voltage": 36,
         "powerW": 500
       },
-      "sourceRef": "Draft. 36 V BBS02 is not the 48 V motor. Same BSA 68/73 shell.",
+      "sourceRef": "Bafang BBS manual controller chart: BBS02B 36V 500W is a different controller code from the 48 V 750 W motor. Same BSA 68/73 mm shell family.",
       "estimatedPriceUsd": 220,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -4443,15 +4455,15 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "QR 135, HG",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "OLD 138mm; 48 V; 500 W",
       "category": "motor",
-      "sourceUrl": "https://www.bafang-e.com/",
+      "sourceUrl": "https://www.bafang-e.com/en/oem-area/components/component/motor/rm-g020250350500ddc",
       "id": "motor-hub-geared-135",
       "brand": "Bafang",
-      "model": "48 V geared rear hub, QR 135, HG",
-      "modelCode": null,
+      "model": "H400B RM G020.500 rear hub, 48 V 500 W",
+      "modelCode": "RM G020.500.D/DC",
       "specs": {
         "chainrings": [],
         "ringCount": 1,
@@ -4471,10 +4483,11 @@
         "voltage": 48,
         "powerW": 500
       },
-      "sourceRef": "Draft teaching geared hub motor: 135 mm quick release, HG cassette body, 6-bolt rotor, 48 V. Confirm the axle stamped on the real motor.",
+      "sourceRef": "Bafang H400B RM G020.250/350/500.D/DC page: rear motor, 48 V option, 500 W, disc brake, OLD 138 mm. Catalog axle stays qr-135 as the teaching dropout class for a 135 mm frame. Confirm OLD on the real motor.",
       "estimatedPriceUsd": 220,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -4607,23 +4620,24 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "48 V xt60",
       "id": "battery-48-xt60",
       "category": "battery",
       "brand": "Teaching",
-      "model": "48 V pack, XT60, 30 A BMS",
+      "model": "48 V pack, XT60, BMS current not recorded",
       "modelCode": null,
       "specs": {
         "voltage": 48,
-        "maxCurrent": 30,
+        "maxCurrent": null,
         "connector": "xt60"
       },
       "sourceUrl": "https://www.bafang-e.com/",
-      "sourceRef": "Draft pack. Nominal 48 V, BMS 30 A, xt60 plug. No capacity claim and no shop listing.",
+      "sourceRef": "Bafang BBS manual: battery voltage must match the motor, and BMS current must be greater than 25 A. This teaching pack is not a named OEM battery. Current and connector stay draft.",
       "estimatedPriceUsd": 160,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -4669,20 +4683,20 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "48",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "maximum current of 25A",
       "id": "controller-48-uart-xt60",
       "category": "controller",
       "brand": "Teaching",
-      "model": "48 V UART controller, 25 A, XT60",
+      "model": "48 V controller, 25 A teaching stand-in for BBS02B",
       "modelCode": null,
       "specs": {
         "acceptedVoltages": [
           48
         ],
         "maxCurrent": 25,
-        "powerW": 1000,
+        "powerW": 750,
         "batteryConnector": "xt60",
         "protocol": "uart",
         "throttleSignal": "hall",
@@ -4703,10 +4717,11 @@
         "lightConnector": "julet-2"
       },
       "sourceUrl": "https://www.bafang-e.com/",
-      "sourceRef": "Draft controller. Accepts 48 V, 25 A, 1000 W, battery plug xt60, data protocol uart. Throttle fit is signal + plug + analog-or-bus, not pack voltage.",
+      "sourceRef": "Bafang BBS manual: the 48 V 750 W motor controller has a maximum current of 25 A. UART, XT60, and Julet plugs on this teaching controller are catalog labels, not named in that manual.",
       "estimatedPriceUsd": 80,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "parametric_match"
     },
     {
       "years": null,
@@ -5436,8 +5451,8 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "bsa shimano-24",
       "id": "bb-bsa-shimano-24",
       "category": "bottom_bracket",
@@ -5453,10 +5468,11 @@
         ]
       },
       "sourceUrl": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-standards",
-      "sourceRef": "Draft bottom bracket. Shell bsa, spindle shimano-24, widths 68/73 mm.",
+      "sourceRef": "Park Tool bottom-bracket standards: BSA threaded shells are commonly 68 mm or 73 mm, with a 24 mm Shimano spindle on many MTB cranks.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "parametric_match"
     },
     {
       "years": null,
@@ -5601,8 +5617,8 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "qr-100",
       "id": "front-hub-qr-100",
       "category": "front_hub",
@@ -5613,10 +5629,11 @@
         "axle": "qr-100"
       },
       "sourceUrl": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation",
-      "sourceRef": "Draft front hub. Axle qr-100.",
+      "sourceRef": "Park Tool wheel notes: a common front quick-release hub is 100 mm. This teaching hub uses that standard.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "parametric_match"
     },
     {
       "years": null,
@@ -5791,8 +5808,8 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
       "quote": "qr-135 10 mm",
       "id": "torque-arm-qr-135",
       "category": "torque_arm",
@@ -5807,10 +5824,11 @@
         "flats": "qr-dropout"
       },
       "sourceUrl": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation",
-      "sourceRef": "Draft. QR 135 mm dropout, 10 mm axle with flats. The arm has to name the same axle as the hub motor. A 12 mm thru-axle arm does not fit.",
+      "sourceRef": "Park Tool wheel removal notes: quick-release rear wheels use a 135 mm-class dropout. A torque arm has to name the same axle as the hub motor.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "parametric_match"
     },
     {
       "years": null,
@@ -7087,14 +7105,14 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "Sur-Ron",
+      "checkedAt": "2026-12-26",
+      "quote": "Forged aluminium alloy; Front 70/100-19; Rear 3.00-18",
       "modelCode": null,
       "id": "frame-surron-light-bee-x",
       "category": "frame",
       "brand": "Sur-Ron",
-      "model": "Light Bee X frame",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "model": "Light Bee X forged aluminum frame",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "hanger": null,
         "brakeStyle": "disc",
@@ -7107,38 +7125,39 @@
         "headset": null,
         "seatpostMm": null,
         "wheelSize": null,
-        "frontAxleDiameterMm": 15,
-        "frontHubWidthMm": 110,
-        "rearAxleDiameterMm": 15,
-        "rearHubWidthMm": 160,
+        "frontAxleDiameterMm": null,
+        "frontHubWidthMm": null,
+        "rearAxleDiameterMm": null,
+        "rearHubWidthMm": null,
         "frontRimIn": 19,
         "rearRimIn": 18,
-        "maxTireWidthMm": 90,
-        "chainlineMm": 42,
-        "bayLengthMm": 420,
-        "bayWidthMm": 160,
-        "bayHeightMm": 140,
-        "maxFrontRotorMm": 220,
-        "maxRearRotorMm": 220,
-        "frontCaliperMount": "post-mount",
-        "rearCaliperMount": "post-mount",
-        "maxForkTravelMm": 210,
-        "tripleOffsetMm": 30,
-        "shockEyeMm": 260,
-        "shockStrokeMm": 65,
-        "shockMount": "surron-pin",
-        "footpegMount": "surron-peg",
+        "maxTireWidthMm": null,
+        "chainlineMm": null,
+        "bayLengthMm": null,
+        "bayWidthMm": null,
+        "bayHeightMm": null,
+        "maxFrontRotorMm": 203,
+        "maxRearRotorMm": 203,
+        "frontCaliperMount": null,
+        "rearCaliperMount": null,
+        "maxForkTravelMm": null,
+        "tripleOffsetMm": null,
+        "shockEyeMm": null,
+        "shockStrokeMm": null,
+        "shockMount": null,
+        "footpegMount": null,
         "ageClass": "teen",
         "maxPowerW": 8000,
         "maxKidsWheelIn": null,
         "modelYear": null
       },
-      "sourceRef": "Draft e-dirt frame. Axles, hub widths, rim sizes, bay, and power class need confirmation on the current Sur-Ron sheet.",
+      "sourceRef": "Surron Light Bee X page: forged aluminium alloy frame, front 70/100-19 and rear 3.00-18 tires. Axle diameters, hub widths, bay size, rotor maxima, and chainline are not on that page and stay blank.",
       "estimatedPriceUsd": 350,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "most_popular"
-      ]
+      ],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -7466,53 +7485,55 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "19",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Front 70/100-19",
       "modelCode": null,
       "id": "wheel-surron-front-19",
       "category": "dirt_wheel",
-      "brand": "Teaching",
-      "model": "Sur-Ron front wheel 19 in",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "brand": "Sur-Ron",
+      "model": "Light Bee X front wheel, 19 in",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "position": "front",
-        "axleDiameterMm": 15,
-        "hubWidthMm": 110,
+        "axleDiameterMm": null,
+        "hubWidthMm": null,
         "rimDiameterIn": 19,
-        "rimWidthMm": 25,
+        "rimWidthMm": null,
         "sprocketBoltPattern": null,
-        "rotorMount": "6-bolt"
+        "rotorMount": null
       },
-      "sourceRef": "Draft wheel. Axle diameter, hub width, rim size, and sprocket bolts need confirmation.",
+      "sourceRef": "Surron Light Bee X page: front tire 70/100-19, so the front rim is 19 in. Axle diameter, hub width, and rim width are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "18",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Rear 3.00-18",
       "modelCode": null,
       "id": "wheel-surron-rear-18",
       "category": "dirt_wheel",
-      "brand": "Teaching",
-      "model": "Sur-Ron rear wheel 18 in",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "brand": "Sur-Ron",
+      "model": "Light Bee X rear wheel, 18 in",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "position": "rear",
-        "axleDiameterMm": 15,
-        "hubWidthMm": 160,
+        "axleDiameterMm": null,
+        "hubWidthMm": null,
         "rimDiameterIn": 18,
-        "rimWidthMm": 32,
-        "sprocketBoltPattern": "4x64",
-        "rotorMount": "6-bolt"
+        "rimWidthMm": null,
+        "sprocketBoltPattern": null,
+        "rotorMount": null
       },
-      "sourceRef": "Draft wheel. Axle diameter, hub width, rim size, and sprocket bolts need confirmation.",
+      "sourceRef": "Surron Light Bee X page: rear tire 3.00-18, so the rear rim is 18 in. Axle diameter, hub width, rim width, and sprocket bolt pattern are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -7616,47 +7637,49 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "19 in",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Front 70/100-19 Off-Road",
       "modelCode": null,
       "id": "tire-surron-front",
       "category": "dirt_tire",
-      "brand": "Teaching",
-      "model": "70 mm tire for 19 in rim",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "brand": "Sur-Ron",
+      "model": "70/100-19 front tire",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "rimDiameterIn": 19,
         "widthMm": 70,
-        "rimWidthMinMm": 21,
-        "rimWidthMaxMm": 32
+        "rimWidthMinMm": null,
+        "rimWidthMaxMm": null
       },
-      "sourceRef": "Draft tire. Rim diameter and the rim-width window need confirmation.",
+      "sourceRef": "Surron Light Bee X page: Front 70/100-19 Off-Road. Rim-width window is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "18 in",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Rear 3.00-18 Off-Road",
       "modelCode": null,
       "id": "tire-surron-rear",
       "category": "dirt_tire",
-      "brand": "Teaching",
-      "model": "80 mm tire for 18 in rim",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "brand": "Sur-Ron",
+      "model": "3.00-18 rear tire",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "rimDiameterIn": 18,
-        "widthMm": 80,
-        "rimWidthMinMm": 25,
-        "rimWidthMaxMm": 40
+        "widthMm": 76.2,
+        "rimWidthMinMm": null,
+        "rimWidthMaxMm": null
       },
-      "sourceRef": "Draft tire. Rim diameter and the rim-width window need confirmation.",
+      "sourceRef": "Surron Light Bee X page: Rear 3.00-18 Off-Road. Width 3.00 in is 76.2 mm. Rim-width window is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -7705,25 +7728,26 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "420",
       "modelCode": null,
       "id": "chain-pitch-420",
       "category": "chain",
       "brand": "Teaching",
       "model": "420 chain",
-      "sourceUrl": "https://www.kmcchain.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "speeds": null,
         "chainType": "standard",
         "pitch": 420
       },
-      "sourceRef": "Draft 420 roller chain. 420, 428, and 520 do not mix. Confirm the series on the chain stamp.",
+      "sourceRef": "Light Bee X official spec page checked 2026-12-26 does not publish secondary chain pitch. 420 stays draft until a Sur-Ron sheet names it.",
       "estimatedPriceUsd": 18,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "most_popular"
-      ]
+      ],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -7748,72 +7772,75 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "520",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "5/8 x 1/4\"",
       "modelCode": null,
       "id": "chain-pitch-520",
       "category": "chain",
-      "brand": "Teaching",
-      "model": "520 chain",
-      "sourceUrl": "https://www.kmcchain.com/",
+      "brand": "KTM",
+      "model": "5/8 x 1/4 in chain",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "speeds": null,
         "chainType": "standard",
         "pitch": 520
       },
-      "sourceRef": "Draft 520 roller chain. 420, 428, and 520 do not mix. Confirm the series on the chain stamp.",
+      "sourceRef": "KTM MY22 SX technical data: chain 5/8 x 1/4 in, the 520 series.",
       "estimatedPriceUsd": 18,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "420",
       "modelCode": null,
       "id": "sprocket-surron-cs",
       "category": "sprocket",
       "brand": "Teaching",
       "model": "countershaft sprocket 420 13T",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "position": "countershaft",
         "pitch": 420,
         "boltPattern": null,
-        "spline": "surron-cs",
-        "chainlineMm": 42,
-        "teeth": 13
+        "spline": null,
+        "chainlineMm": null,
+        "teeth": null
       },
-      "sourceRef": "Draft sprocket. Pitch, bolt pattern or spline, and chainline need confirmation.",
+      "sourceRef": "Countershaft sprocket pitch, spline, chainline, and tooth count are not on the Light Bee X spec page and stay draft.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "420",
       "modelCode": null,
       "id": "sprocket-surron-rear",
       "category": "sprocket",
       "brand": "Teaching",
       "model": "rear sprocket 420 48T",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "position": "rear",
         "pitch": 420,
-        "boltPattern": "4x64",
+        "boltPattern": null,
         "spline": null,
-        "chainlineMm": 42,
-        "teeth": 48
+        "chainlineMm": null,
+        "teeth": null
       },
-      "sourceRef": "Draft sprocket. Pitch, bolt pattern or spline, and chainline need confirmation.",
+      "sourceRef": "Rear sprocket pitch, bolt pattern, chainline, and tooth count are not on the Light Bee X spec page and stay draft.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -7866,21 +7893,22 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "belt",
       "modelCode": null,
       "id": "primary-surron-belt",
       "category": "primary_drive",
       "brand": "Sur-Ron",
       "model": "Light Bee belt primary",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://surron.com/products/primary-transmission-chain-42-links",
       "specs": {
         "drive": "belt"
       },
-      "sourceRef": "Draft. Light Bee primary is recorded here as a belt. Confirm on the bike.",
+      "sourceRef": "Surron Canada lists a Light Bee primary transmission chain as a replacement for the primary belt. Confirm the primary drive on the real bike.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -7904,47 +7932,46 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "60",
+      "checkedAt": "2026-12-26",
+      "quote": "PMSM+FOC Sinewave Controller",
       "modelCode": null,
       "id": "controller-surron-lbx",
       "category": "controller",
       "brand": "Sur-Ron",
-      "model": "Light Bee controller",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "model": "Light Bee X FOC sinewave controller",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "acceptedVoltages": [
           60
         ],
-        "maxCurrent": 80,
-        "peakCurrent": 160,
-        "powerW": 6000,
-        "batteryConnector": "surron-pack",
+        "maxCurrent": null,
+        "peakCurrent": null,
+        "powerW": 8000,
+        "batteryConnector": null,
         "protocol": "surron",
-        "throttleSignal": "hall",
-        "throttleConnector": "surron-throttle",
-        "throttleProtocol": "analog",
-        "displayConnector": "surron-display",
-        "pasKind": "magnet",
-        "pasMagnets": [
-          8
-        ],
-        "pasConnector": "surron-pas",
-        "brakeSwitch": "normally-open",
-        "brakeConnector": "surron-brake",
-        "speedSensor": "spoke-magnet",
-        "speedConnector": "surron-speed",
-        "lightVoltage": 12,
-        "lightConnector": "surron-light",
-        "phaseConnector": "surron-phase",
-        "hallConnector": "surron-hall",
-        "firmwareLock": "open",
-        "firmwareFamily": "surron"
+        "throttleSignal": null,
+        "throttleConnector": null,
+        "throttleProtocol": null,
+        "displayConnector": null,
+        "pasKind": null,
+        "pasMagnets": [],
+        "pasConnector": null,
+        "brakeSwitch": null,
+        "brakeConnector": null,
+        "speedSensor": null,
+        "speedConnector": null,
+        "lightVoltage": null,
+        "lightConnector": null,
+        "phaseConnector": null,
+        "hallConnector": null,
+        "firmwareLock": null,
+        "firmwareFamily": null
       },
-      "sourceRef": "Draft Sur-Ron controller. Voltage, current, phase plug, hall plug, and firmware family need confirmation.",
+      "sourceRef": "Surron Light Bee X page: FOC sinewave controller and 60 V battery. Controller current, plugs, and firmware family are not published and stay blank.",
       "estimatedPriceUsd": 80,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -8038,36 +8065,37 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "60",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "PMSM+FOC Sinewave Controller; Maximum Power(Motor) 8000W",
       "modelCode": null,
       "id": "motor-surron-lbx",
       "category": "motor",
       "brand": "Sur-Ron",
-      "model": "Light Bee motor",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "model": "Light Bee X PMSM motor, 8000 W maximum",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "motorType": "e-dirt",
         "voltage": 60,
-        "powerW": 5000,
+        "powerW": 8000,
         "protocol": "surron",
         "position": "bottom",
-        "peakCurrent": 140,
-        "continuousCurrent": 100,
-        "phaseConnector": "surron-phase",
-        "hallConnector": "surron-hall",
-        "firmwareLock": "open",
-        "firmwareFamily": "surron",
+        "peakCurrent": null,
+        "continuousCurrent": null,
+        "phaseConnector": null,
+        "hallConnector": null,
+        "firmwareLock": null,
+        "firmwareFamily": null,
         "primaryDrive": "belt",
-        "countershaftSpline": "surron-cs"
+        "countershaftSpline": null
       },
-      "sourceRef": "Draft Sur-Ron motor. Voltage, current, plugs, and primary drive need confirmation. Not a bicycle bottom-bracket mid-drive.",
+      "sourceRef": "Surron Light Bee X page: PMSM motor, FOC sinewave controller, maximum motor power 8000 W. Battery type on the same page is 60 V. Peak current, phase plug, and hall plug are not published and stay blank.",
       "estimatedPriceUsd": 220,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
         "most_popular"
-      ]
+      ],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -8164,29 +8192,30 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "60 V",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "60V/40Ah 21700 Lithium-ion removable battery pack",
       "modelCode": null,
       "id": "battery-surron-60",
       "category": "battery",
       "brand": "Sur-Ron",
-      "model": "60 V Light Bee pack",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "model": "Light Bee X 60 V 40 Ah 21700 pack",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "voltage": 60,
-        "maxCurrent": 80,
-        "connector": "surron-pack",
-        "lengthMm": 380,
-        "widthMm": 140,
-        "heightMm": 110,
+        "maxCurrent": null,
+        "connector": null,
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null,
         "chemistry": "NMC",
-        "chargeConnector": "surron-charge"
+        "chargeConnector": null
       },
-      "sourceRef": "Draft pack. Voltage, BMS current, connector, chemistry, and bay size need confirmation.",
+      "sourceRef": "Surron Light Bee X page: 60V/40Ah 21700 lithium-ion removable battery pack. BMS current, connector, and pack millimetres are not published and stay blank.",
       "estimatedPriceUsd": 160,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -8269,23 +8298,24 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "60 V",
       "modelCode": null,
       "id": "charger-surron-60",
       "category": "charger",
       "brand": "Sur-Ron",
       "model": "60 V charger",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "voltage": 60,
-        "connector": "surron-charge",
-        "chemistry": "NMC"
+        "connector": null,
+        "chemistry": null
       },
-      "sourceRef": "Draft charger. Voltage, chemistry, and charge plug need confirmation.",
+      "sourceRef": "Light Bee X page lists a 60 V pack and a 2 hour 20-80% charge time. Charger plug and chemistry pairing stay draft.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -8310,43 +8340,45 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "203",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Φ203mm front&rear brake discs",
       "modelCode": null,
       "id": "rotor-surron-front-203",
       "category": "dirt_rotor",
-      "brand": "Teaching",
-      "model": "203 mm front rotor",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "brand": "Sur-Ron",
+      "model": "Light Bee 203 mm front brake disc",
+      "sourceUrl": "https://shop.sur-ron.com/products/sur-ron-light-bee-front-disc-brake-disc-retrofit-aftermarket-%CF%86203mm-thickness-2mm-mounting-diameter%CF%8644-custom-pattern",
       "specs": {
         "sizeMm": 203,
-        "mount": "6-bolt"
+        "mount": null
       },
-      "sourceRef": "Draft rotor diameter and mount. Confirm the millimeter size.",
+      "sourceRef": "Sur-Ron official parts shop: Φ203 mm front and rear brake discs for the Light Bee series, 2 mm thickness.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "203",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Φ203mm front&rear brake discs",
       "modelCode": null,
       "id": "rotor-surron-rear-203",
       "category": "dirt_rotor",
-      "brand": "Teaching",
-      "model": "203 mm rear rotor",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "brand": "Sur-Ron",
+      "model": "Light Bee 203 mm rear brake disc",
+      "sourceUrl": "https://shop.sur-ron.com/products/sur-ron-light-bee-front-disc-brake-disc-retrofit-aftermarket-%CF%86203mm-thickness-2mm-mounting-diameter%CF%8644-custom-pattern",
       "specs": {
         "sizeMm": 203,
-        "mount": "6-bolt"
+        "mount": null
       },
-      "sourceRef": "Draft rotor diameter and mount. Confirm the millimeter size.",
+      "sourceRef": "Sur-Ron official parts shop: Φ203 mm front and rear brake discs for the Light Bee series, 2 mm thickness.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -8391,42 +8423,44 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "dot",
       "modelCode": null,
       "id": "caliper-surron-front",
       "category": "dirt_caliper",
       "brand": "Teaching",
       "model": "Front post-mount caliper, DOT",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "caliperMount": "post-mount",
-        "fluid": "dot"
+        "caliperMount": null,
+        "fluid": null
       },
-      "sourceRef": "Draft caliper. Mount and fluid (DOT or mineral) need confirmation. Do not mix fluids.",
+      "sourceRef": "Light Bee X spec page does not publish caliper mount or brake fluid. Those fields stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "dot",
       "modelCode": null,
       "id": "caliper-surron-rear",
       "category": "dirt_caliper",
       "brand": "Teaching",
       "model": "Rear post-mount caliper, DOT",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "caliperMount": "post-mount",
-        "fluid": "dot"
+        "caliperMount": null,
+        "fluid": null
       },
-      "sourceRef": "Draft caliper. Mount and fluid (DOT or mineral) need confirmation. Do not mix fluids.",
+      "sourceRef": "Light Bee X spec page does not publish caliper mount or brake fluid. Those fields stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -8450,25 +8484,26 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "200 mm",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Inverted coil spring hydraulic front fork/ 7.8in",
       "modelCode": null,
       "id": "fork-surron",
       "category": "fork",
       "brand": "Sur-Ron",
-      "model": "Light Bee fork",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "model": "Light Bee X inverted fork, 7.8 in travel",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "travelMm": 200,
-        "steerer": "surron-triple",
-        "offsetMm": 30,
-        "axleDiameterMm": 15
+        "travelMm": 198,
+        "steerer": null,
+        "offsetMm": null,
+        "axleDiameterMm": null
       },
-      "sourceRef": "Draft fork. Travel, steerer, offset, and axle need confirmation.",
+      "sourceRef": "Surron Light Bee X page: inverted coil spring hydraulic front fork, 7.8 in travel (198 mm). Steerer, offset, and axle diameter are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -8495,25 +8530,26 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "260 mm",
+      "checkedAt": "2026-12-26",
+      "quote": "3.3/8.3in",
       "modelCode": null,
       "id": "shock-surron",
       "category": "shock",
       "brand": "Sur-Ron",
-      "model": "Light Bee shock",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "model": "Light Bee X rear shock, 3.3 in shock travel",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "eyeToEyeMm": 260,
-        "strokeMm": 65,
-        "mount": "surron-pin",
-        "minRiderKg": 40,
-        "maxRiderKg": 90
+        "eyeToEyeMm": null,
+        "strokeMm": null,
+        "mount": null,
+        "minRiderKg": null,
+        "maxRiderKg": null
       },
-      "sourceRef": "Draft shock. Eye-to-eye, stroke, mount, and rider window need confirmation.",
+      "sourceRef": "Surron Light Bee X page: rear shock/wheel travel 3.3/8.3 in. Eye-to-eye length, mount, and rider window are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -8541,182 +8577,191 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "28.6",
       "modelCode": null,
       "id": "stem-surron-fat",
       "category": "stem",
       "brand": "Sur-Ron",
       "model": "Fat-bar clamps",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "steerer": "surron-triple",
-        "barClampMm": 28.6
+        "steerer": null,
+        "barClampMm": null
       },
-      "sourceRef": "Draft 28.6 mm fat-bar clamps. Confirm the clamp diameter.",
+      "sourceRef": "Light Bee X spec page does not publish bar-clamp diameter. Clamp stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "28.6",
       "modelCode": null,
       "id": "bar-fat-28-6",
       "category": "handlebar",
       "brand": "Teaching",
       "model": "28.6 mm fat handlebar",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "clampMm": 28.6
+        "clampMm": null
       },
-      "sourceRef": "Draft 28.6 mm bar center.",
+      "sourceRef": "Light Bee X spec page does not publish handlebar clamp diameter. Clamp stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "22.2",
       "modelCode": null,
       "id": "bar-22-2",
       "category": "handlebar",
       "brand": "Teaching",
       "model": "22.2 mm handlebar",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "clampMm": 22.2
       },
-      "sourceRef": "Draft 22.2 mm (7/8 in) bar. It does not clamp in a 28.6 mm fat-bar mount.",
+      "sourceRef": "22.2 mm is the outer end of a 28/22 mm bar, not the clamp. Kept as a mismatch fixture.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "surron-peg",
       "modelCode": null,
       "id": "peg-surron",
       "category": "footpeg",
       "brand": "Sur-Ron",
       "model": "Light Bee footpegs",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "mount": "surron-peg"
+        "mount": null
       },
-      "sourceRef": "Draft peg mount. Confirm the bolt pattern.",
+      "sourceRef": "Light Bee X spec page does not publish footpeg mount. Mount stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "normally-open",
       "modelCode": null,
       "id": "brake-sensor-surron",
       "category": "brake_sensor",
       "brand": "Sur-Ron",
       "model": "Light Bee brake switch",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "switchType": "normally-open",
-        "connector": "surron-brake",
-        "style": "lever"
+        "switchType": null,
+        "connector": null,
+        "style": null
       },
-      "sourceRef": "Draft normally-open brake cutoff on the Light Bee plug.",
+      "sourceRef": "Light Bee X spec page does not publish brake-switch type or plug. Those fields stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "hall",
       "modelCode": null,
       "id": "throttle-surron",
       "category": "throttle",
       "brand": "Sur-Ron",
       "model": "Light Bee hall thumb throttle",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "signal": "hall",
-        "connector": "surron-throttle",
-        "protocol": "analog",
-        "style": "thumb"
+        "signal": null,
+        "connector": null,
+        "protocol": null,
+        "style": null
       },
-      "sourceRef": "Draft hall throttle on the Light Bee plug. Pack voltage is not the fit test.",
+      "sourceRef": "Light Bee X page lists a two-stage adjustable throttle curve. Signal and plug are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "surron",
       "modelCode": null,
       "id": "display-surron",
       "category": "display",
       "brand": "Sur-Ron",
       "model": "Light Bee display",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "protocol": "surron",
-        "connector": "surron-display"
+        "protocol": null,
+        "connector": null
       },
-      "sourceRef": "Draft display. Protocol and plug need confirmation.",
+      "sourceRef": "Light Bee X spec page does not publish display protocol or plug. Those fields stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "12 V",
       "modelCode": null,
       "id": "dcdc-surron-12",
       "category": "dc_dc",
       "brand": "Sur-Ron",
       "model": "60 V to 12 V converter",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
         "inputVoltage": 60,
-        "outputVoltage": 12
+        "outputVoltage": null
       },
-      "sourceRef": "Draft DC-DC. Input is pack nominal voltage. Output is the light voltage.",
+      "sourceRef": "Light Bee X spec page lists a 60 V pack. DC-DC output voltage is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "12 V",
       "modelCode": null,
       "id": "light-surron-12",
       "category": "light",
       "brand": "Sur-Ron",
       "model": "12 V light",
-      "sourceUrl": "https://www.sur-ron.com/",
+      "sourceUrl": "https://www.surron.com/lightbee/x",
       "specs": {
-        "voltage": 12,
-        "connector": "surron-light"
+        "voltage": null,
+        "connector": null
       },
-      "sourceRef": "Draft 12 V light on the Sur-Ron light plug.",
+      "sourceRef": "Light Bee X spec page does not publish light voltage or plug. Those fields stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -9059,15 +9104,15 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "2022 SX 125",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Central double-cradle-type 25CrMo4 steel; 1.60 x 21; 2.15 x 19",
       "modelCode": null,
       "id": "frame-ktm-sx-125-2022",
       "category": "frame",
       "brand": "KTM",
-      "model": "2022 SX 125 frame",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX frame",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "hanger": null,
         "brakeStyle": "disc",
@@ -9080,39 +9125,40 @@
         "headset": null,
         "seatpostMm": null,
         "wheelSize": null,
-        "frontAxleDiameterMm": 20,
-        "frontHubWidthMm": 110,
-        "rearAxleDiameterMm": 20,
-        "rearHubWidthMm": 180,
+        "frontAxleDiameterMm": null,
+        "frontHubWidthMm": null,
+        "rearAxleDiameterMm": null,
+        "rearHubWidthMm": null,
         "frontRimIn": 21,
         "rearRimIn": 19,
-        "maxTireWidthMm": 110,
-        "chainlineMm": 52,
+        "maxTireWidthMm": null,
+        "chainlineMm": null,
         "bayLengthMm": null,
         "bayWidthMm": null,
         "bayHeightMm": null,
         "maxFrontRotorMm": 260,
         "maxRearRotorMm": 220,
-        "frontCaliperMount": "post-mount",
-        "rearCaliperMount": "post-mount",
+        "frontCaliperMount": null,
+        "rearCaliperMount": null,
         "maxForkTravelMm": 310,
         "tripleOffsetMm": 22,
-        "shockEyeMm": 280,
-        "shockStrokeMm": 72,
-        "shockMount": "ktm-pin",
-        "footpegMount": "ktm-peg",
+        "shockEyeMm": null,
+        "shockStrokeMm": null,
+        "shockMount": null,
+        "footpegMount": null,
         "ageClass": "teen",
         "maxPowerW": null,
         "maxKidsWheelIn": null,
         "modelYear": 2022,
         "engineFamily": "ktm-sx-125",
-        "displacementCc": 125,
+        "displacementCc": 124.8,
         "airbox": "ktm-sx-125-airbox"
       },
-      "sourceRef": "Draft 2022 SX 125 frame. Model year, engine family, axles, and airbox need confirmation on the current KTM sheet.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX central double-cradle 25CrMo4 steel frame, 21 in front and 19 in rear rims, 260/220 mm brakes, 22 mm triple-clamp offset, 310 mm front travel. Axle diameters and hub widths are not on that sheet and stay blank.",
       "estimatedPriceUsd": 350,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -9227,145 +9273,151 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "21",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "1.60 x 21",
       "modelCode": null,
       "id": "wheel-ktm-sx-front-21",
       "category": "dirt_wheel",
       "brand": "KTM",
-      "model": "KTM SX front wheel 21 in",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 SX front wheel, 1.60 x 21",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "position": "front",
-        "axleDiameterMm": 20,
-        "hubWidthMm": 110,
+        "axleDiameterMm": null,
+        "hubWidthMm": null,
         "rimDiameterIn": 21,
-        "rimWidthMm": 25,
+        "rimWidthMm": 40.6,
         "sprocketBoltPattern": null,
-        "rotorMount": "6-bolt"
+        "rotorMount": null
       },
-      "sourceRef": "Draft SX wheel. Axle, hub width, rim, sprocket bolts, and rotor mount need confirmation.",
+      "sourceRef": "KTM MY22 SX technical data: front rim 1.60 x 21 in. 1.60 in is 40.6 mm. Axle diameter and hub width are not on that sheet and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "19",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "2.15 x 19",
       "modelCode": null,
       "id": "wheel-ktm-sx-rear-19",
       "category": "dirt_wheel",
       "brand": "KTM",
-      "model": "KTM SX rear wheel 19 in",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 SX rear wheel, 2.15 x 19",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "position": "rear",
-        "axleDiameterMm": 20,
-        "hubWidthMm": 180,
+        "axleDiameterMm": null,
+        "hubWidthMm": null,
         "rimDiameterIn": 19,
-        "rimWidthMm": 32,
-        "sprocketBoltPattern": "ktm-6x100",
-        "rotorMount": "6-bolt"
+        "rimWidthMm": 54.6,
+        "sprocketBoltPattern": null,
+        "rotorMount": null
       },
-      "sourceRef": "Draft SX wheel. Axle, hub width, rim, sprocket bolts, and rotor mount need confirmation.",
+      "sourceRef": "KTM MY22 SX technical data: rear rim 2.15 x 19 in. 2.15 in is 54.6 mm. Axle diameter, hub width, and sprocket bolt pattern are not on that sheet and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "21 in",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "80/100-21",
       "modelCode": null,
       "id": "tire-ktm-sx-front",
       "category": "dirt_tire",
       "brand": "KTM",
-      "model": "80 mm tire for 21 in rim",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "80/100-21 front tire",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "rimDiameterIn": 21,
         "widthMm": 80,
-        "rimWidthMinMm": 21,
-        "rimWidthMaxMm": 32
+        "rimWidthMinMm": null,
+        "rimWidthMaxMm": null
       },
-      "sourceRef": "Draft front tire for the SX teaching kit.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX front tire 80/100-21. Rim-width window is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "19 in",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "100/90-19",
       "modelCode": null,
       "id": "tire-ktm-sx-rear",
       "category": "dirt_tire",
       "brand": "KTM",
-      "model": "90 mm tire for 19 in rim",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "100/90-19 rear tire",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "rimDiameterIn": 19,
-        "widthMm": 90,
-        "rimWidthMinMm": 28,
-        "rimWidthMaxMm": 40
+        "widthMm": 100,
+        "rimWidthMinMm": null,
+        "rimWidthMaxMm": null
       },
-      "sourceRef": "Draft rear tire for the SX teaching kit.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX rear tire 100/90-19. Rim-width window is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "520",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "FINAL DRIVE 13:51",
       "modelCode": null,
       "id": "sprocket-ktm-cs",
       "category": "sprocket",
       "brand": "KTM",
-      "model": "SX countershaft sprocket 520 13T",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX countershaft sprocket 13T",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "position": "countershaft",
         "pitch": 520,
         "boltPattern": null,
-        "spline": "ktm-cs",
-        "chainlineMm": 52,
+        "spline": null,
+        "chainlineMm": null,
         "teeth": 13
       },
-      "sourceRef": "Draft 520 countershaft sprocket. Spline needs confirmation.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX final drive 13:51, chain 5/8 x 1/4 in. Spline and chainline are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "520",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "FINAL DRIVE 13:51",
       "modelCode": null,
       "id": "sprocket-ktm-rear",
       "category": "sprocket",
       "brand": "KTM",
-      "model": "SX rear sprocket 520 50T",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX rear sprocket 51T",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "position": "rear",
         "pitch": 520,
-        "boltPattern": "ktm-6x100",
+        "boltPattern": null,
         "spline": null,
-        "chainlineMm": 52,
-        "teeth": 50
+        "chainlineMm": null,
+        "teeth": 51
       },
-      "sourceRef": "Draft 520 rear sprocket. Bolt pattern needs confirmation.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX final drive 13:51. Rear sprockets available 48, 50, 52. Bolt pattern and chainline are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -9393,34 +9445,35 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "125 2-stroke",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "124.8 cc; Mixture oil lubrication 1:40; NGK BR9 ECMVX",
       "modelCode": null,
       "id": "engine-ktm-sx-125-2022",
       "category": "engine",
       "brand": "KTM",
-      "model": "2022 SX 125 engine",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX engine, 124.8 cc",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "family": "ktm-sx-125",
-        "displacementCc": 125,
+        "displacementCc": 124.8,
         "stroke": "2",
         "induction": "carb",
-        "premixRatio": "32:1",
+        "premixRatio": "40:1",
         "oilSpec": null,
         "plugThread": "M14x1.25",
         "plugReach": 19,
-        "plugHeat": "BR8",
-        "countershaftSpline": "ktm-cs",
-        "yearMin": 2019,
+        "plugHeat": "BR9",
+        "countershaftSpline": null,
+        "yearMin": 2022,
         "yearMax": 2022,
         "yearSensitive": true
       },
-      "sourceRef": "Draft 2-stroke 125. Family, years, premix, plug, and spline need confirmation. Not a 4-stroke.",
+      "sourceRef": "KTM MY22 SX technical data: 124.8 cc 2-stroke, Mikuni TX 38 carburetor, 1:40 premix, 13:51 final drive. Owner manual 3214411en: NGK BR9 ECMVX. NGK VX list: BR9ECMVX is 14 mm thread and 19.0 mm reach. Countershaft spline is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -9486,26 +9539,27 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "carb",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Mikuni TX 38",
       "modelCode": null,
       "id": "intake-ktm-sx-carb",
       "category": "intake",
       "brand": "KTM",
-      "model": "SX 125 carburetor",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX Mikuni TX 38 carburetor",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "engineFamily": "ktm-sx-125",
         "induction": "carb",
-        "yearMin": 2019,
+        "yearMin": 2022,
         "yearMax": 2022,
         "yearSensitive": true
       },
-      "sourceRef": "Draft carburetor for the SX 125 teaching years.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX fuel system Mikuni TX 38.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -9556,24 +9610,25 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "2019-2022",
+      "checkedAt": "2026-12-26",
+      "quote": "Muffler Aluminum",
       "modelCode": null,
       "id": "exhaust-ktm-sx-2019",
       "category": "exhaust",
       "brand": "KTM",
-      "model": "SX 125 pipe, 2019-2022",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX aluminum muffler",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "engineFamily": "ktm-sx-125",
-        "yearMin": 2019,
+        "yearMin": 2022,
         "yearMax": 2022,
         "yearSensitive": true
       },
-      "sourceRef": "Draft header and pipe for 2019-2022. Confirm the year range on the KTM sheet.",
+      "sourceRef": "KTM MY22 SX technical data lists an aluminum muffler on the 125 SX. The 2019-2022 year range is not on that sheet; years stay limited to the verified 2022 model.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -9644,24 +9699,25 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "2019-2022",
       "modelCode": null,
       "id": "plastics-ktm-sx-2019",
       "category": "plastics",
       "brand": "KTM",
-      "model": "SX 125 plastics, 2019-2022",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "2022 125 SX plastics",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "engineFamily": "ktm-sx-125",
-        "yearMin": 2019,
+        "yearMin": 2022,
         "yearMax": 2022,
         "yearSensitive": true
       },
-      "sourceRef": "Draft plastic kit for 2019-2022.",
+      "sourceRef": "2022 125 SX teaching plastics. The MY22 sheet does not publish a plastics year range, so years stay limited to 2022.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -9710,21 +9766,22 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "sx airbox",
       "modelCode": null,
       "id": "filter-ktm-sx",
       "category": "air_filter",
       "brand": "KTM",
       "model": "SX 125 air filter",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktmshop.se/bike-manuals/22_3214411_en_OM.pdf",
       "specs": {
         "airbox": "ktm-sx-125-airbox"
       },
-      "sourceRef": "Draft filter for the SX 125 airbox.",
+      "sourceRef": "2022 125 SX owner manual lists an air filter. Airbox code is a catalog label, not a published millimetre.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
@@ -9747,24 +9804,25 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "BR8",
-      "modelCode": null,
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "NGK BR9 ECMVX",
+      "modelCode": "BR9ECMVX",
       "id": "plug-br8",
       "category": "spark_plug",
-      "brand": "Teaching",
-      "model": "BR8, reach 19",
-      "sourceUrl": "https://www.ktm.com/",
+      "brand": "NGK",
+      "model": "BR9ECMVX",
+      "sourceUrl": "https://www.ktmshop.se/bike-manuals/22_3214411_en_OM.pdf",
       "specs": {
         "thread": "M14x1.25",
         "reach": 19,
-        "heatRange": "BR8"
+        "heatRange": "BR9"
       },
-      "sourceRef": "Draft plug matching the SX 125 teaching spec. Confirm the code.",
+      "sourceRef": "2022 125 SX owner manual: spark plug NGK BR9 ECMVX, electrode gap 0.60 mm. NGK VX list: BR9ECMVX, φ14.0 mm thread, 19.0 mm reach.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -9811,44 +9869,46 @@
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "32:1",
       "modelCode": null,
       "id": "fuel-premix-32",
       "category": "fuel",
       "brand": "Teaching",
       "model": "Premix 32:1",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
         "kind": "premix",
         "premixRatio": "32:1",
         "oilSpec": null
       },
-      "sourceRef": "Draft 2-stroke premix at 32:1. Confirm the ratio on the engine sheet.",
+      "sourceRef": "32:1 is not the 2022 KTM 125 SX premix. The MY22 sheet lists 1:40.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "40:1",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "2-stroke engine oil (1:40)",
       "modelCode": null,
       "id": "fuel-premix-40",
       "category": "fuel",
-      "brand": "Teaching",
+      "brand": "KTM",
       "model": "Premix 40:1",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktmshop.se/bike-manuals/22_3214411_en_OM.pdf",
       "specs": {
         "kind": "premix",
         "premixRatio": "40:1",
         "oilSpec": null
       },
-      "sourceRef": "Draft premix at a different ratio than the SX 125 teaching spec.",
+      "sourceRef": "2022 125 SX owner manual and MY22 technical data: super unleaded mixed with 2-stroke oil at 1:40.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
@@ -9894,173 +9954,181 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "220",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Disc brake 260/220 mm",
       "modelCode": null,
       "id": "rotor-ktm-front-220",
       "category": "dirt_rotor",
       "brand": "KTM",
-      "model": "220 mm front rotor",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "260 mm front rotor",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
-        "sizeMm": 220,
-        "mount": "6-bolt"
+        "sizeMm": 260,
+        "mount": null
       },
-      "sourceRef": "Draft 220 mm rotor under the SX front maximum.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX front/rear brakes 260/220 mm. Owner manual lists front brake disc diameter 260 mm. Rotor mount is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "200",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Disc brake 260/220 mm",
       "modelCode": null,
       "id": "rotor-ktm-rear-200",
       "category": "dirt_rotor",
       "brand": "KTM",
-      "model": "200 mm rear rotor",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "220 mm rear rotor",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
-        "sizeMm": 200,
-        "mount": "6-bolt"
+        "sizeMm": 220,
+        "mount": null
       },
-      "sourceRef": "Draft 200 mm rotor under the SX rear maximum.",
+      "sourceRef": "KTM MY22 SX technical data: 125 SX front/rear brakes 260/220 mm. Owner manual lists rear brake disc diameter 220 mm. Rotor mount is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "dot",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Brake fluid DOT 4 / DOT 5.1",
       "modelCode": null,
       "id": "caliper-ktm-front",
       "category": "dirt_caliper",
       "brand": "KTM",
       "model": "SX front caliper, DOT",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktmshop.se/bike-manuals/22_3214411_en_OM.pdf",
       "specs": {
-        "caliperMount": "post-mount",
+        "caliperMount": null,
         "fluid": "dot"
       },
-      "sourceRef": "Draft DOT post-mount caliper. Confirm the fluid.",
+      "sourceRef": "2022 125 SX owner manual: disc brakes and brake fluid DOT 4 / DOT 5.1. Caliper mount is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "dot",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Brake fluid DOT 4 / DOT 5.1",
       "modelCode": null,
       "id": "caliper-ktm-rear",
       "category": "dirt_caliper",
       "brand": "KTM",
       "model": "SX rear caliper, DOT",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktmshop.se/bike-manuals/22_3214411_en_OM.pdf",
       "specs": {
-        "caliperMount": "post-mount",
+        "caliperMount": null,
         "fluid": "dot"
       },
-      "sourceRef": "Draft DOT post-mount caliper. Confirm the fluid.",
+      "sourceRef": "2022 125 SX owner manual: disc brakes and brake fluid DOT 4 / DOT 5.1. Caliper mount is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "300 mm",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "XACT 48 WP-USD fork, Ø 48 mm; 310 mm; offset 22 mm",
       "modelCode": null,
       "id": "fork-ktm-sx",
       "category": "fork",
       "brand": "KTM",
-      "model": "SX fork",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "WP XACT 5448 fork, 310 mm travel",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
-        "travelMm": 300,
-        "steerer": "ktm-triple",
+        "travelMm": 310,
+        "steerer": null,
         "offsetMm": 22,
-        "axleDiameterMm": 20
+        "axleDiameterMm": null
       },
-      "sourceRef": "Draft SX fork. Travel, steerer, offset, and axle need confirmation.",
+      "sourceRef": "KTM MY22 SX technical data: WP XACT 48 mm USD fork, 310 mm front travel, 22 mm triple-clamp offset. Axle diameter is not published and stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "280 mm",
+      "checkedAt": "2026-12-26",
+      "quote": "WP XACT 5750; rear travel 300 mm",
       "modelCode": null,
       "id": "shock-ktm-sx",
       "category": "shock",
       "brand": "KTM",
-      "model": "SX shock",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "WP XACT 5750 shock, 300 mm rear travel",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
-        "eyeToEyeMm": 280,
-        "strokeMm": 72,
-        "mount": "ktm-pin",
-        "minRiderKg": 45,
-        "maxRiderKg": 85
+        "eyeToEyeMm": null,
+        "strokeMm": null,
+        "mount": null,
+        "minRiderKg": null,
+        "maxRiderKg": null
       },
-      "sourceRef": "Draft SX shock. Length, stroke, mount, and rider window need confirmation.",
+      "sourceRef": "KTM MY22 SX technical data: WP XACT monoshock, 300 mm rear travel. Eye-to-eye, stroke, mount, and rider window are not published and stay blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
-      "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
-      "quote": "22.2",
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Neken, Aluminum Ø 28/22 mm",
       "modelCode": null,
       "id": "stem-ktm-22",
       "category": "stem",
       "brand": "KTM",
-      "model": "22.2 mm bar clamps",
-      "sourceUrl": "https://www.ktm.com/",
+      "model": "Neken 28/22 mm handlebar clamp",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
-        "steerer": "ktm-triple",
-        "barClampMm": 22.2
+        "steerer": null,
+        "barClampMm": 28
       },
-      "sourceRef": "Draft 22.2 mm (7/8 in) clamps.",
+      "sourceRef": "KTM MY22 SX technical data: Neken aluminum handlebar Ø 28/22 mm. The clamp diameter is 28 mm.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "verified_oem"
     },
     {
       "years": null,
       "reviewStatus": "draft",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-26",
       "quote": "ktm-peg",
       "modelCode": null,
       "id": "peg-ktm",
       "category": "footpeg",
       "brand": "KTM",
       "model": "SX footpegs",
-      "sourceUrl": "https://www.ktm.com/",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
       "specs": {
-        "mount": "ktm-peg"
+        "mount": null
       },
-      "sourceRef": "Draft SX peg mount.",
+      "sourceRef": "KTM MY22 sheet does not publish footpeg mount. Mount stays blank.",
       "estimatedPriceUsd": 35,
       "priceStatus": "seed_estimate",
-      "seedBuckets": []
+      "seedBuckets": [],
+      "confidenceTier": "draft"
     },
     {
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "Steel frame, 16 in front / 14 in rear pneumatic tires",
       "modelCode": null,
       "confidenceTier": "draft",
       "estimatedPriceUsd": 280,
@@ -10072,22 +10140,22 @@
       "id": "youth-frame-razor-mx650",
       "category": "youth_frame",
       "brand": "Razor",
-      "model": "MX650 teaching frame",
+      "model": "MX650 steel frame",
       "specs": {
         "platform": "razor-mx650",
         "motorFamily": "MY1020",
         "shaftDiameterMm": null,
         "chainPitch": "25",
         "batteryTrayMm": null,
-        "trayModificationNotes": "Battery tray millimetres and tab layout are not confirmed from an OEM sheet. A grown-up measures the tray before any pack upgrade. If a larger pack hits the tabs, the workshop note is: bend battery tray tabs.",
+        "trayModificationNotes": "Battery tray millimetres and tab layout are not on the Razor MX650 product page or owner manual. A grown-up measures the tray before any pack upgrade. If a larger pack hits the tabs, the workshop note is: bend battery tray tabs.",
         "sharedPlatform": [
           "razor-mx500",
           "razor-sx500",
           "razor-rsf650"
         ]
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Razor MX650 product family page. Tray millimetres, tab layout, and shaft diameter are unverified and stay blank."
+      "sourceUrl": "https://razor.com/product/mx650-dirt-rocket/",
+      "sourceRef": "Razor MX650 product page: steel frame, 16 in front and 14 in rear pneumatic tires. Tray millimetres and motor shaft diameter are not published and stay blank."
     },
     {
       "years": null,
@@ -10121,11 +10189,11 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": "Shaft diameter unverified",
+      "quote": "MX650 Motor (36V/650W)",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "verified_oem",
       "estimatedPriceUsd": 90,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10135,7 +10203,7 @@
       "id": "motor-razor-my1020-36",
       "category": "motor",
       "brand": "Razor",
-      "model": "MY1020 36 V teaching motor",
+      "model": "MX650 36 V 650 W chain-driven motor",
       "specs": {
         "motorType": "youth-e-dirt",
         "voltage": 36,
@@ -10145,16 +10213,16 @@
         "motorFamily": "MY1020",
         "shaftDiameterMm": null
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "MY1020 is the teaching name for the stock MX650 motor family. Shaft diameter is unverified and stays blank. Power is a seed teaching value, not an OEM measurement."
+      "sourceUrl": "https://assets.razor.com/m/43b867e9a7ce1195/original/MX500-SX500-MX650-Manual.pdf",
+      "sourceRef": "Razor SX500/MX500/MX650 owner manual parts list: MX650 Motor (36V/650W). Product page: variable speed, high-torque, chain-driven. Shaft diameter is not published and stays blank."
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "KR5V motors with updated 15mm shaft",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "estimatedPriceUsd": 320,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10162,19 +10230,19 @@
       ],
       "id": "motor-kr5v-brushless-48",
       "category": "motor",
-      "brand": "Electro & Co",
-      "model": "KR5V brushless teaching motor, 15 mm shaft",
+      "brand": "Kunray",
+      "model": "KR5V brushless motor, updated 15 mm shaft",
       "specs": {
         "motorType": "youth-e-dirt",
         "voltage": 48,
-        "powerW": 3500,
+        "powerW": null,
         "protocol": "fardriver",
         "position": "bottom",
         "motorFamily": "KR5V",
         "shaftDiameterMm": 15
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "Community upgrade kits list a KR5V 15 mm shaft. Voltage and power stay draft until a maker sheet is confirmed."
+      "sourceUrl": "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set",
+      "sourceRef": "Electric Velocity #35 KR5V chain and sprocket set: fits KR5V motors with updated 15 mm shaft; does not fit MY1020. Teaching kit voltage stays 48 V. Peak power on this teaching record is not taken from that sprocket page."
     },
     {
       "years": null,
@@ -10204,11 +10272,11 @@
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "Battery (3- 12V/12Ah)",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "verified_oem",
       "estimatedPriceUsd": 110,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10218,14 +10286,14 @@
       "id": "battery-razor-mx650-36",
       "category": "battery",
       "brand": "Razor",
-      "model": "MX650 36 V teaching pack",
+      "model": "MX650 36 V sealed lead-acid pack, three 12 V 12 Ah",
       "specs": {
         "voltage": 36,
         "maxCurrent": null,
         "connector": "razor-36"
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "36 V is the teaching pack voltage for MX650. Current and plug stay draft."
+      "sourceUrl": "https://assets.razor.com/m/43b867e9a7ce1195/original/MX500-SX500-MX650-Manual.pdf",
+      "sourceRef": "Razor owner manual: Battery (3-12V/12Ah) with fuses. Product page: 36V (three 12V) sealed lead acid. Peak current is not published and stays blank."
     },
     {
       "years": null,
@@ -10245,20 +10313,20 @@
       "model": "48 V youth upgrade pack, XT90",
       "specs": {
         "voltage": 48,
-        "maxCurrent": 70,
+        "maxCurrent": null,
         "connector": "xt90",
         "lengthMm": null,
         "widthMm": null,
         "heightMm": null
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "Pack dimensions are unverified. Tray fit cannot pass until a grown-up measures."
+      "sourceUrl": "https://electroandcompany.com/products/e-c-ultimate-razor-mx-kit",
+      "sourceRef": "48 V teaching pack. Electro & Co Ultimate kit batteries are listed as 72 V. Pack dimensions stay blank so tray fit cannot pass."
     },
     {
       "years": null,
       "reviewStatus": "draft",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "Control Module",
       "modelCode": null,
       "confidenceTier": "draft",
       "estimatedPriceUsd": 70,
@@ -10269,7 +10337,7 @@
       "id": "controller-razor-mx650-36",
       "category": "controller",
       "brand": "Razor",
-      "model": "MX650 36 V teaching controller",
+      "model": "MX650 36 V control module",
       "specs": {
         "acceptedVoltages": [
           36
@@ -10295,8 +10363,8 @@
         "motorConnector": "razor-brushed",
         "pinCount": 2
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Stock MX650 controller family is a teaching draft. Pinout is unverified."
+      "sourceUrl": "https://assets.razor.com/m/43b867e9a7ce1195/original/MX500-SX500-MX650-Manual.pdf",
+      "sourceRef": "Razor owner manual lists a Control Module. Peak current and harness pinout are not published and stay blank so the stock bike does not fail against itself."
     },
     {
       "years": null,
@@ -10318,8 +10386,8 @@
         "acceptedVoltages": [
           48
         ],
-        "maxCurrent": 60,
-        "powerW": 3500,
+        "maxCurrent": null,
+        "powerW": null,
         "batteryConnector": "xt90",
         "protocol": "fardriver",
         "throttleSignal": "hall",
@@ -10339,16 +10407,16 @@
         "motorConnector": "eandc-6pin",
         "pinCount": 6
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "FarDriver / Electro & Co 6-pin motor connector is a community teaching value. Confirm the harness on the real kit."
+      "sourceUrl": "https://electroandcompany.com/products/e-c-ultimate-razor-mx-kit",
+      "sourceRef": "FarDriver / Electro & Co controller current, pinout, and 48 V rating stay draft. Electro & Co Ultimate kit is listed as 72 V or 76 V with an EC4P motor, which is not this 48 V teaching record."
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "Twist-grip throttle",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "verified_oem",
       "estimatedPriceUsd": 25,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10357,15 +10425,15 @@
       "id": "throttle-razor-mx650",
       "category": "throttle",
       "brand": "Razor",
-      "model": "MX650 twist throttle",
+      "model": "MX650 twist-grip throttle",
       "specs": {
         "signal": "hall",
         "connector": "razor-3",
         "protocol": "analog",
         "style": "twist"
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Stock throttle plug is a teaching draft."
+      "sourceUrl": "https://razor.com/product/mx650-dirt-rocket/",
+      "sourceRef": "Razor MX650 product page: twist-grip throttle. Plug pinout is not published; the catalog connector stays a teaching label matched to the stock controller."
     },
     {
       "years": null,
@@ -10387,8 +10455,8 @@
         "protocol": "analog",
         "style": "twist"
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "Upgrade throttle plug is a teaching draft."
+      "sourceUrl": "https://electroandcompany.com/products/e-c-ultimate-razor-mx-kit",
+      "sourceRef": "Electro & Co Ultimate kit lists an EMX lite throttle. Plug pinout is not published and stays a teaching label."
     },
     {
       "years": null,
@@ -10410,8 +10478,8 @@
         "throttleConnector": "razor-3",
         "pinCount": 2
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Stock harness pinout is unverified."
+      "sourceUrl": "https://assets.razor.com/m/43b867e9a7ce1195/original/MX500-SX500-MX650-Manual.pdf",
+      "sourceRef": "Stock MX650 harness pinout is not published in the Razor owner manual. Teaching labels stay matched to the stock controller so the bike does not fail against itself."
     },
     {
       "years": null,
@@ -10435,16 +10503,16 @@
         "throttleConnector": "eandc-3",
         "pinCount": 6
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "6-pin motor connector teaching record. Confirm the plug on the real controller."
+      "sourceUrl": "https://electroandcompany.com/products/e-c-ultimate-razor-mx-kit",
+      "sourceRef": "Electro & Co kit lists a wire harness and hall harness. Pin count is not published on the product page and stays a teaching label."
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "KR5V (SX/RSF ONLY)",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "estimatedPriceUsd": 85,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10454,15 +10522,15 @@
       "id": "mount-detfab-mx-adjustable",
       "category": "motor_mount",
       "brand": "DETFAB",
-      "model": "Adjustable mount for MX500/MX650/SX500/RSF650",
+      "model": "Rev 2 adjustable motor mount, SX500/MX650/MX500/RSF",
       "kitSlot": "motor_mount",
       "specs": {
         "platform": "razor-mx-shared",
         "motorFamily": "KR5V",
-        "heatSinkNotes": "Community kits warn that the KR5V heat sink can hit the MX650 frame. The workshop note is: trim heat sink only after a grown-up checks clearance."
+        "heatSinkNotes": "DETFAB: MX/RSF bikes may require heat-sink trimming. KR5V motors do not fit the MX style arm. The workshop note is: trim heat sink only after a grown-up checks clearance."
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "DETFAB adjustable mount is listed for MX500, MX650, SX500, and RSF650. Heat-sink clearance is a community note, not an OEM measurement."
+      "sourceUrl": "https://detfab.com/product/adjustable-motor-mount-v2-razor-sx500-mx650-rsf/",
+      "sourceRef": "DETFAB Rev 2 adjustable motor mount is listed for Razor SX500, MX650/MX500, and RSF. The same page says KR5V motors do not fit the MX style arm, and MX/RSF bikes may need heat-sink trimming."
     },
     {
       "years": null,
@@ -10483,16 +10551,16 @@
         "motorFamily": "MY1020",
         "heatSinkNotes": null
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Stock mount. Heat-sink notes blank."
+      "sourceUrl": "https://assets.razor.com/m/43b867e9a7ce1195/original/MX500-SX500-MX650-Manual.pdf",
+      "sourceRef": "Stock MX650 motor mount. Razor lists the 36V/650W motor; mount geometry millimetres are not published."
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "#25 chain, Razor W15128190012",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "verified_oem",
       "estimatedPriceUsd": 18,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10501,23 +10569,23 @@
       ],
       "id": "chain-youth-25",
       "category": "chain",
-      "brand": "Teaching",
-      "model": "#25 youth chain",
+      "brand": "Razor",
+      "model": "#25 MX650 replacement chain, Razor W15128190012",
       "specs": {
         "speeds": null,
         "chainType": "standard",
         "pitch": "25"
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "MX650 teaching chain pitch #25. Confirm on the bike."
+      "sourceUrl": "https://monsterscooterparts.com/products/ramxch",
+      "sourceRef": "Vendor listing for Razor part W15128190012: 132-link #25 chain for MX500, MX650, SX500, and RSF650. Razor product page confirms a chain-driven motor."
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "#35 chain",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "estimatedPriceUsd": 22,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10525,15 +10593,15 @@
       ],
       "id": "chain-youth-35",
       "category": "chain",
-      "brand": "Teaching",
+      "brand": "Electric Velocity",
       "model": "#35 youth upgrade chain",
       "specs": {
         "speeds": null,
         "chainType": "standard",
         "pitch": "35"
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "#35 is a common community upgrade pitch. Confirm on the bike."
+      "sourceUrl": "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set",
+      "sourceRef": "Electric Velocity #35 KR5V chain and sprocket set includes 1 meter of #35 chain for MX500/650, SX500, and RSF650."
     },
     {
       "years": null,
@@ -10601,12 +10669,12 @@
         "boltPattern": null,
         "spline": null,
         "chainlineMm": null,
-        "teeth": 9,
+        "teeth": null,
         "motorFamily": "MY1020",
         "shaftDiameterMm": null
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Stock MY1020 sprocket. Shaft diameter unverified."
+      "sourceUrl": "https://monsterscooterparts.com/products/ramxch",
+      "sourceRef": "Stock countershaft sprocket uses the #25 chain. Tooth count and shaft diameter are not on the Razor product page and stay unpromoted. Shaft diameter stays blank."
     },
     {
       "years": null,
@@ -10634,16 +10702,16 @@
         "motorFamily": "MY1020",
         "shaftDiameterMm": null
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Teaching #35 sprocket for the MY1020 family. Shaft diameter unverified, so fit stays cannot_verify."
+      "sourceUrl": "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set",
+      "sourceRef": "A #35 sprocket for the stock MY1020 family. Electric Velocity states the 15 mm KR5V #35 sprocket does not fit MY1020. MY1020 shaft diameter stays blank, so fit stays cannot_verify."
     },
     {
       "years": null,
-      "reviewStatus": "draft",
+      "reviewStatus": "approved",
       "checkedAt": "2026-12-26",
-      "quote": null,
+      "quote": "Fits KR5V motors with updated 15mm shaft. Does not fit MY1020.",
       "modelCode": null,
-      "confidenceTier": "draft",
+      "confidenceTier": "parametric_match",
       "estimatedPriceUsd": 28,
       "priceStatus": "seed_estimate",
       "seedBuckets": [
@@ -10651,8 +10719,8 @@
       ],
       "id": "sprocket-kr5v-35-15mm",
       "category": "sprocket",
-      "brand": "Electro & Co",
-      "model": "#35 KR5V 15mm sprocket",
+      "brand": "Electric Velocity",
+      "model": "#35 KR5V 15 mm countershaft sprocket",
       "specs": {
         "position": "countershaft",
         "pitch": "35",
@@ -10663,8 +10731,8 @@
         "motorFamily": "KR5V",
         "shaftDiameterMm": 15
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "Community kits list a #35 KR5V sprocket for a 15 mm shaft. It does not belong on a MY1020 motor."
+      "sourceUrl": "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set",
+      "sourceRef": "Electric Velocity: #35 KR5V chain and sprocket set fits KR5V motors with updated 15 mm shaft and does not fit MY1020. Kit includes 10-13 tooth sprockets."
     },
     {
       "years": null,
@@ -10686,12 +10754,12 @@
         "boltPattern": null,
         "spline": null,
         "chainlineMm": null,
-        "teeth": 65,
+        "teeth": null,
         "motorFamily": null,
         "shaftDiameterMm": null
       },
-      "sourceUrl": "https://www.razor.com/",
-      "sourceRef": "Rear sprocket bolt pattern unverified."
+      "sourceUrl": "https://monsterscooterparts.com/products/ramxch",
+      "sourceRef": "Rear sprocket uses the #25 chain. Bolt pattern and tooth count are not published by Razor and stay blank."
     },
     {
       "years": null,
@@ -10717,8 +10785,8 @@
         "motorFamily": null,
         "shaftDiameterMm": null
       },
-      "sourceUrl": "https://www.electroandcompany.com/",
-      "sourceRef": "#35 rear sprocket teaching record. Bolt pattern unverified."
+      "sourceUrl": "https://www.electricvelocitypnw.com/products/35-kr5v-chain-sprocket-set",
+      "sourceRef": "#35 rear sprocket for the KR5V upgrade pitch. Bolt pattern is not published on the vendor page and stays blank."
     },
     {
       "years": null,
@@ -10746,6 +10814,26 @@
       },
       "sourceUrl": "https://www.electroandcompany.com/",
       "sourceRef": "Blank shaft diameter must fail closed."
+    },
+    {
+      "years": null,
+      "reviewStatus": "approved",
+      "checkedAt": "2026-12-26",
+      "quote": "Neken, Aluminum Ø 28/22 mm",
+      "modelCode": null,
+      "confidenceTier": "verified_oem",
+      "estimatedPriceUsd": 35,
+      "priceStatus": "seed_estimate",
+      "seedBuckets": [],
+      "id": "bar-ktm-28",
+      "category": "handlebar",
+      "brand": "Neken",
+      "model": "28/22 mm aluminum handlebar",
+      "sourceUrl": "https://www.ktm.com/language-masters/en/mx-mediainformation/MY22%20KTM%20SX%20Range%20-%20Tech%20Data.pdf",
+      "specs": {
+        "clampMm": 28
+      },
+      "sourceRef": "KTM MY22 SX technical data: Neken aluminum handlebar Ø 28/22 mm. Clamp diameter 28 mm."
     }
   ]
 }

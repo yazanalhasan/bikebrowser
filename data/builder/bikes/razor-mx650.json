@@ -9,8 +9,8 @@
     "razor-sx500",
     "razor-rsf650"
   ],
-  "yearNotes": "Model year and revision are not confirmed. Treat this as a teaching base bike.",
-  "note": "Draft Razor MX650. Tray millimetres, shaft diameter, and harness pinout stay unverified. Shared-platform notes mention MX500, SX500, and RSF650. A grown-up confirms the real bike before any upgrade.",
+  "yearNotes": "Razor MX650 product page and owner manual checked 2026-12-26. Tray millimetres and shaft diameter stay unverified.",
+  "note": "Razor MX650. Official sheet: 36 V three 12 V SLA, 650 W chain-driven motor, 16 in front / 14 in rear tires, dual disc brakes, twist-grip throttle. Tray size, shaft diameter, and controller peak current stay blank. A grown-up confirms the real bike before any upgrade.",
   "estimatedPriceUsd": 499,
   "priceStatus": "seed_estimate",
   "seedBuckets": [
@@ -29,5 +29,8 @@
     "chain": "chain-youth-25",
     "countershaft_sprocket": "sprocket-my1020-25",
     "rear_sprocket": "sprocket-youth-rear-25"
-  }
+  },
+  "sourceRef": "https://razor.com/product/mx650-dirt-rocket/",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
 }

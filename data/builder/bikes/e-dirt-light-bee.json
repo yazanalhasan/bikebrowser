@@ -1,9 +1,9 @@
 {
   "id": "e-dirt-light-bee",
-  "name": "Light Bee teaching kit",
+  "name": "Sur-Ron Light Bee X",
   "bikeType": "e-dirt",
   "wheelSize": null,
-  "note": "Draft e-dirt kit. Every number still needs a grown-up to confirm it against the current Sur-Ron sheet. The parts agree with each other so the fitment rules can be tested.",
+  "note": "Sur-Ron Light Bee X. Official page: 60 V 40 Ah pack, 8000 W maximum motor power, 70/100-19 front and 3.00-18 rear tires, 7.8 in fork travel. Unpublished fitment numbers stay blank.",
   "slots": {
     "frame": "frame-surron-light-bee-x",
     "front_wheel": "wheel-surron-front-19",
@@ -37,5 +37,9 @@
   "priceStatus": "seed_estimate",
   "seedBuckets": [
     "most_popular"
-  ]
+  ],
+  "yearNotes": "Pinned to the current Surron Light Bee X spec page checked 2026-12-26.",
+  "sourceRef": "https://www.surron.com/lightbee/x",
+  "checkedAt": "2026-12-26",
+  "confidenceTier": "verified_oem"
 }

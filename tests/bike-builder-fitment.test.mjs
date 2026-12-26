@@ -214,7 +214,13 @@ test('front axle mismatch is incompatible', () => {
 
 test('a weak battery current does not pass, and a small controller warns', () => {
   const current = checkBuild(withSlots(midDrive, { controller: 'controller-48-uart-xt90' }), catalog, rules);
-  assert.equal(findings(current, 'battery-current-covers-controller', 'incompatible').length, 1);
+  assert.equal(findings(current, 'battery-current-covers-controller', 'cannot_verify').length, 1);
+  assert.equal(findings(current, 'battery-current-covers-controller', 'incompatible').length, 0);
+  const namedWeak = checkBuild(withSlots(midDrive, {
+    battery: 'battery-36-xt60',
+    controller: 'controller-48-uart-xt90',
+  }), catalog, rules);
+  assert.equal(findings(namedWeak, 'battery-current-covers-controller', 'incompatible').length, 1);
   const power = checkBuild(withSlots(hubMotor, { motor: 'motor-hub-direct-135', controller: 'controller-tongsheng-48' }), catalog, rules);
   assert.equal(findings(power, 'controller-power-vs-motor', 'warning').length, 1);
   assert.equal(findings(power, 'motor-controller-protocol', 'incompatible').length, 1);

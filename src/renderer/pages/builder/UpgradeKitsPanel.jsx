@@ -35,7 +35,7 @@ export default function UpgradeKitsPanel({
     : null;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="upgrade-kits-panel">
+    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="upgrade-kits-panel">
       <h2 className="text-2xl font-bold">Upgrade Kits</h2>
       <p className="mt-2 text-base text-slate-800">
         Pick a bike, then open a kit. Seed prices are estimates, not live shop prices.
@@ -88,11 +88,18 @@ export default function UpgradeKitsPanel({
       )}
 
       {selectedKit && validation && (
-        <article className={`mt-5 rounded-2xl border p-4 ${STATUS_TONE[validation.status]}`} data-testid="kit-detail">
+        <article className={`mt-5 min-w-0 rounded-2xl border p-4 ${STATUS_TONE[validation.status]}`} data-testid="kit-detail">
           <h3 className="text-xl font-bold">{selectedKit.name}</h3>
           <p className="mt-2 text-lg font-semibold" data-testid="kit-status">{validation.label}</p>
           <p className="mt-2 text-sm">{selectedKit.yearNotes}</p>
           <p className="mt-2 text-sm font-semibold">{money(selectedKit)}. Price status: seed estimate.</p>
+          <p className="mt-2 min-w-0 break-all text-sm [overflow-wrap:anywhere]" data-testid="kit-provenance">
+            Confidence: {selectedKit.confidenceTier || 'draft'}.
+            {selectedKit.checkedAt ? ` Checked ${selectedKit.checkedAt}.` : ''}
+            {Array.isArray(selectedKit.sources) && selectedKit.sources.length > 0
+              ? ` Sources: ${selectedKit.sources.join(' · ')}`
+              : ''}
+          </p>
 
           {selectedKit.requiredAdapters?.length > 0 && (
             <div className="mt-3">
