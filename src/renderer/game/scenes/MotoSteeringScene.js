@@ -30,6 +30,7 @@ import {
   completedSystems, getMotorcycleSystem, recordPrediction, recordTest, recordName,
 } from '../systems/motorcycleBench.js';
 import { MOTORCYCLE_SYSTEM_TEXT, MOTO_STEERING_TEXT as T } from '../data/motorcycleText.js';
+import { persistPlayState } from '../systems/playPersist.js';
 
 export const MOTO_STEERING_SCENE_KEY = 'MotoSteeringScene';
 export const MOTO_STEERING_LAYOUT_KEY = 'motoSteeringLayout';
@@ -159,7 +160,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
   _gs() { return this.registry.get('gameState') || {}; }
 
   _commit(next) {
-    this.registry.set('gameState', next);
+    persistPlayState(this, next);
     this._dirty = true;
   }
 

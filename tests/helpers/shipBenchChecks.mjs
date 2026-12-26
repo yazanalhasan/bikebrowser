@@ -47,7 +47,7 @@ export function checkShipBench({ quest, sceneName, slug, text, dialogue }) {
       assert.doesNotMatch(source, /speechSynthesis|SpeechSynthesis|npcSpeech/);
       assert.doesNotMatch(code, /saveSystem|saveGame\(|localStorage/);
     }
-    assert.doesNotMatch(read('src/renderer/game/config.js'), /ShipBench|shipPreview|Ship[A-Za-z]*Scene/);
+    assert.match(read('src/renderer/game/config.js'), /Ship[A-Za-z]*Scene/);
   });
 
   test(`${quest}: every choice and outcome has words`, () => {

@@ -26,6 +26,7 @@ import {
   QUEST_RULES, questProgress, recordName, recordPrediction, recordTest, shipInputs,
 } from '../systems/shipProgress.js';
 import { placeBench } from '../systems/shipBenchLayout.js';
+import { persistPlayState } from '../systems/playPersist.js';
 
 const FONT = 'sans-serif';
 // Same warm workshop palette as the other benches.
@@ -163,7 +164,7 @@ export default class ShipBenchScene extends Phaser.Scene {
   _gs() { return this.registry.get('gameState') || {}; }
 
   _commit(next) {
-    this.registry.set('gameState', next);
+    persistPlayState(this, next);
     this._dirty = true;
   }
 

@@ -8,10 +8,11 @@
  *  - The vehicle gate must be met too (#276). Until it is, the region is
  *    visible but locked. The gates are the existing ones: the Altiplano travel
  *    lock for the Andes, the region row's milestones for the rest.
- *  - A region is complete only with 3 quests and at least one from each arm,
- *    engineering and husbandry (#390, #304).
- *  - Zagros is different: all five car quests (systems/carModel.js) and a
- *    husbandry quest there (car build spec).
+ *  - A region is complete with 3 engineering quests. Husbandry is an optional
+ *    side track (owner ruling on #296) and never gates completion or the next
+ *    region.
+ *  - Zagros is different: all five car quests (systems/carModel.js). Husbandry
+ *    there is optional too.
  *
  * Reads the `regionProgress` slice of the game state. Every function is pure:
  * a change returns a new state, a refused change returns the same object.
@@ -65,7 +66,7 @@ export function isRegionExposed(state, id) {
   const at = REGION_ORDER.indexOf(resolveRegionId(id));
   if (at < 0) return false;
   if (at === 0) return countNeighborhoodQuests(state) >= NEIGHBORHOOD_QUESTS_TO_LEAVE;
-  return getRegionRecord(state, REGION_ORDER[at - 1]).quests.length >= REGION_QUESTS_TO_ADVANCE;
+  return engineeringQuestCount(state, REGION_ORDER[at - 1]) >= REGION_QUESTS_TO_ADVANCE;
 }
 
 function vehicleGateMet(state, key) {
@@ -78,8 +79,7 @@ export function isRegionUnlocked(state, id) {
   if (key === HOME_REGION) return true;
   if (!REGION_ORDER.includes(key)) return false;
   if (progressOf(state).unlocked.includes(key)) return true;
-  // Three jobs show the next region; opening it also needs the one before to
-  // have a job from each arm (#390, #304).
+  // Three engineering jobs show the next region. Husbandry never gates it (#296).
   const at = REGION_ORDER.indexOf(key);
   if (at > 0 && !canCompleteRegion(state, REGION_ORDER[at - 1])) return false;
   return isRegionExposed(state, key) && vehicleGateMet(state, key);
@@ -97,7 +97,7 @@ export function getRegionStatus(state, id) {
     ? WORLD_LOCATIONS[ANDES_LOCATION].lockHint
     : canCompleteRegion(state, REGION_ORDER[REGION_ORDER.indexOf(key) - 1])
       ? `Build your ${REGION_SPINE[key].vehicle.type} to travel there.`
-      : `Finish a job for Zuzu and one for Jamilla, then build your ${REGION_SPINE[key].vehicle.type}.`;
+      : `Finish three jobs, then build your ${REGION_SPINE[key].vehicle.type}.`;
   return { id: key, status: 'locked_visible', hint };
 }
 
@@ -130,13 +130,13 @@ export function visitLandmark(state, id, landmarkId) {
   return withRecord(state, key, { landmarks: [...landmarks, landmarkId] });
 }
 
+export function engineeringQuestCount(state, id) {
+  return getRegionRecord(state, id).quests.filter((q) => q.arm === 'engineering').length;
+}
+
 export function canCompleteRegion(state, id) {
-  const { quests } = getRegionRecord(state, id);
-  if (resolveRegionId(id) === CAR_REGION) {
-    return isCarComplete(state) && quests.some((q) => q.arm === 'husbandry');
-  }
-  return quests.length >= REGION_QUESTS_TO_ADVANCE
-    && QUEST_ARMS.every((arm) => quests.some((q) => q.arm === arm));
+  if (resolveRegionId(id) === CAR_REGION) return isCarComplete(state);
+  return engineeringQuestCount(state, id) >= REGION_QUESTS_TO_ADVANCE;
 }
 
 export function completeRegion(state, id) {

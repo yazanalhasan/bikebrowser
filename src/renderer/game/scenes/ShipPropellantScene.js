@@ -30,6 +30,7 @@ import {
 } from '../systems/shipProgress.js';
 import { placeBench } from '../systems/shipBenchLayout.js';
 import { SHIP_PROPELLANT_TEXT as T } from '../data/shipText.js';
+import { persistPlayState } from '../systems/playPersist.js';
 
 export const SHIP_PROPELLANT_SCENE_KEY = 'ShipPropellantScene';
 export const SHIP_PROPELLANT_LAYOUT_KEY = 'shipPropellantLayout';
@@ -162,7 +163,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
   _gs() { return this.registry.get('gameState') || {}; }
 
   _commit(next) {
-    this.registry.set('gameState', next);
+    persistPlayState(this, next);
     this._dirty = true;
   }
 

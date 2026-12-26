@@ -117,14 +117,19 @@ for (const b of QUEST_BENCHES) {
         page.on('pageerror', (e) => errors.push(e.message));
         await openLab(page);
         const press = presser(page, touch);
-        await page.evaluate((quest) => {
+        await page.evaluate(({ quest, stage }) => {
           const { registry } = window.__phaserGame;
           const state = registry.get('gameState') || {};
+          const earlier = ['alpine_microbes', 'protein_folding', 'water_retention', 'membrane_transport', 'coral_reef']
+            .slice(0, Math.max(0, stage - 1));
+          const completed = Object.fromEntries(earlier.map((id) => [id, true]));
           registry.set('gameState', {
-            ...state, completedQuests: [...(state.completedQuests || []), quest],
+            ...state,
+            completedQuests: [...(state.completedQuests || []), quest, 'andes_biology'],
+            bioLab: { completed },
           });
           window.__phaserGame.scene.getScene('BioLabScene')._render();
-        }, b.quest);
+        }, b);
         const shot = (n) => page.screenshot({ path: `${SHOTS}/s${b.stage}-${name}-${n}.png` });
 
         await press(await at(page, `station_${b.stage}`));
@@ -230,7 +235,13 @@ for (const [name, viewport, touch] of VIEWPORTS) {
 async function openBench(page, stage, quest) {
   await page.evaluate(([n, id]) => {
     const s = window.__phaserGame.scene.getScene('BioLabScene');
-    s.registry.set('gameState', { ...s.registry.get('gameState'), completedQuests: [id] });
+    const earlier = ['alpine_microbes', 'protein_folding', 'water_retention', 'membrane_transport', 'coral_reef']
+      .slice(0, Math.max(0, n - 1));
+    s.registry.set('gameState', {
+      ...s.registry.get('gameState'),
+      completedQuests: [id, 'andes_biology'],
+      bioLab: { completed: Object.fromEntries(earlier.map((key) => [key, true])) },
+    });
     s._openStation(n);
   }, [stage, quest]);
   await page.waitForTimeout(200);

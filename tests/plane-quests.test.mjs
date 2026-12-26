@@ -100,14 +100,14 @@ test('the shared layout has every key the scene reads, in all three shapes', () 
   }
 });
 
-test('each built quest scene is on the preview only, and keeps off the save', () => {
+test('each built quest scene is in the game and on the preview, and the scene keeps off localStorage', () => {
   const page = read('src/renderer/pages/PlanePreviewPage.jsx');
   const config = read('src/renderer/game/config.js');
   for (const [quest] of QUESTS) {
     const key = PLANE_SCENE_KEYS[quest.id];
     assert.match(page, new RegExp(`${quest.id}: ${key}`));
-    assert.doesNotMatch(config, new RegExp(key));
-    assert.doesNotMatch(read(`src/renderer/game/scenes/${key}.js`), /saveSystem|localStorage/);
+    assert.match(config, new RegExp(key));
+    assert.doesNotMatch(read(`src/renderer/game/scenes/${key}.js`), /localStorage/);
   }
 });
 

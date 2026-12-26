@@ -113,5 +113,5 @@ export const ANDES_DONE_LINE = 'Andes: the region is finished. The road to Anato
 /** The full path: every engineering job and Jamilla's job. A badge only, nothing is gated on it (#390). */
 export const ANDES_MASTERED_LINE = 'Andes: every job is done, Zuzu\'s and Jamilla\'s. Andes mastered!';
 
-/** Said on the map while Jamilla's job is still open. */
-export const NEXT_REGION_HERD_HINT = "Needs Jamilla's herd job and a finished motorcycle.";
+/** Said on the map while the three engineering jobs are still open. */
+export const NEXT_REGION_HERD_HINT = 'Finish three jobs, then build a motorcycle.';

@@ -634,6 +634,17 @@ export default function GameContainer() {
 
     // Seed registry with saved state
     game.registry.set('gameState', savedState);
+    game.registry.set('playPersist', true);
+    game.registry.set('persistCar', (state) => {
+      game.registry.set('gameState', state);
+      saveGame(state);
+    });
+    game.registry.set('closeCar', () => {
+      const open = game.scene.getScenes(true).find((s) => String(s.scene.key).startsWith('CarQuest-'));
+      if (open) game.scene.stop(open.scene.key);
+      if (game.scene.isPaused('VehicleLabScene')) game.scene.resume('VehicleLabScene');
+      else game.scene.start('VehicleLabScene', { returnSceneKey: 'ZuzuGarageScene' });
+    });
     prevCompletedRef.current = new Set(savedState.completedQuests || []);
     act1CelebratedRef.current = evaluateAct1(savedState || {}).complete;
 
@@ -3550,6 +3561,23 @@ function QuestBoardPanel({ state, onClose, onStartQuest }) {
                 <div className="text-[10px] text-purple-400">{q.hint}</div>
               </button>
               {renderGuidance(q)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {board.vehicleLadder?.length > 0 && (
+        <div className="mb-2" data-testid="quest-board-vehicle-ladder">
+          <div className="font-semibold text-indigo-700 text-xs mb-1">Vehicle Lab</div>
+          {board.vehicleLadder.map((row) => (
+            <div key={row.id} className="rounded-lg bg-indigo-50 border border-indigo-100 p-1.5 mb-1">
+              <div className="flex items-center gap-1">
+                <span className="text-xs font-semibold text-gray-700">{row.title}</span>
+                <span className="text-[9px] text-gray-500 ml-auto border border-gray-300 rounded px-1">
+                  {row.status === 'completed' ? 'Done' : row.status === 'available' ? 'Open' : 'Locked'}
+                </span>
+              </div>
+              <div className="text-[10px] text-gray-500">{row.hint}</div>
             </div>
           ))}
         </div>

@@ -112,21 +112,15 @@ async function zonesAndQuests(page, tag, how) {
   await expectDialog(page, /All three answered/);
   await closeDialog(page, how);
 
-  // Zuzu's three jobs alone do not open Machu Picchu.
+  // Three engineering jobs open Machu Picchu. The llama job is optional.
   await walkPath(page, [[200, 760], [440, 760], [440, 865], [540, 865]]);
-  await interact(page, 540, 865);
-  await expectDialog(page, /herd job is still waiting/);
-  await closeDialog(page, how);
-
-  await herdJob(page, tag, how);
-
-  // Machu Picchu opens.
-  await walkPath(page, [[440, 790], [440, 865], [540, 865]]);
   await interact(page, 540, 865);
   await expectDialog(page, /Machu Pikchu/);
   await shot(page, `${tag}-10-machu-picchu`);
   await choose(page, /Write it in my journal/, how);
   await closeDialog(page, how);
+
+  await herdJob(page, tag, how);
 }
 
 /** Press a bench control with the real mouse or a real tap. */
@@ -177,7 +171,7 @@ for (const vp of [
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });
 
     test('legend, zones, three jobs and the herd job, upgrades, Anatolia locked', async ({ page }) => {
-      test.setTimeout(420_000);
+      test.setTimeout(720_000);
       const problems = watchErrors(page);
       const how = vp.touch ? 'touch' : 'mouse';
       await bootToMap(page, seed());

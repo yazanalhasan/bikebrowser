@@ -177,6 +177,17 @@
       "y": 95,
       "_note": "Right wall, top: the low corner holds the e-bike bench."
     },
+    "vehicle_lab_door": {
+      "x": 55,
+      "y": 500,
+      "w": 38,
+      "h": 48
+    },
+    "interact_vehicle_lab": {
+      "x": 57,
+      "y": 500,
+      "_note": "Left wall, below the Thermal Lab, clear of Jamilla's door and the notebook."
+    },
     "bike_mat": {
       "x": 330,
       "y": 150,

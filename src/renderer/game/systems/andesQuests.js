@@ -9,7 +9,7 @@
 
 import {
   ALTITUDE_QUESTIONS, ANDES_QUESTS, COUNTING_ROUNDS, QUECHUA_NUMBERS, REPAIR,
-  NEXT_REGION_MARKER, ANDES_DONE_LINE, ANDES_HUSBANDRY_QUEST, ANDES_MASTERED_LINE, NEXT_REGION_HERD_HINT,
+  NEXT_REGION_MARKER, ANDES_DONE_LINE, ANDES_HUSBANDRY_QUEST, ANDES_MASTERED_LINE,
 } from '../data/andes.js';
 import { completeRegion, completeRegionQuest, getRegionRecord, getRegionStatus } from './regionSystem.js';
 import { verifiedRoute } from './altiplanoQuest.js';
@@ -150,12 +150,18 @@ export function syncAndesQuests(state) {
     if (recorded === next) continue;
     next = { ...recorded, journal: [...(recorded.journal || []), quest.journal] };
   }
-  // Complete only with three jobs and at least one of each arm (#390, #304).
+  // Three engineering jobs finish the region. Llama husbandry is optional (#296).
   next = completeRegion(next, 'andes');
   const note = (line) => {
     if (!(next.journal || []).includes(line)) next = { ...next, journal: [...(next.journal || []), line] };
   };
-  if (getRegionRecord(next, 'andes').completed) note(ANDES_DONE_LINE);
+  if (getRegionRecord(next, 'andes').completed) {
+    note(ANDES_DONE_LINE);
+    const done = next.completedQuests || [];
+    if (!done.includes('andes_biology')) {
+      next = { ...next, completedQuests: [...done, 'andes_biology'] };
+    }
+  }
   if (jobs.every((q) => getRegionRecord(next, 'andes').quests.some((r) => r.id === q.id))) note(ANDES_MASTERED_LINE);
   return next;
 }
@@ -167,5 +173,5 @@ export function syncAndesQuests(state) {
 export function nextRegionMarker(state) {
   if (getRegionStatus(state, NEXT_REGION_MARKER.region).status === 'locked') return null;
   if (getRegionRecord(state, 'andes').completed) return NEXT_REGION_MARKER;
-  return { ...NEXT_REGION_MARKER, hint: NEXT_REGION_HERD_HINT };
+  return { ...NEXT_REGION_MARKER, hint: NEXT_REGION_MARKER.hint };
 }

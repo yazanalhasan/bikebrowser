@@ -42,6 +42,7 @@ import { addLamp } from '../systems/atmosphere.js';
 import { mountShowcase } from '../systems/driveTrainRig.js';
 import { mountBatteryStation } from './batteryGarageStation.js';
 import { mountEbikeBench, EBIKE_GARAGE_LAYOUT_KEY, EBIKE_GARAGE_LAYOUT_PATH } from './ebikeGarageBench.js';
+import { isStandVisible } from '../systems/vehicleLadder.js';
 
 /** Where along the top wall the painted string of bulbs gives light (fractions of the room's width). */
 const GARAGE_STRING_LIGHTS = Object.freeze([0.14, 0.38, 0.62, 0.86]);
@@ -766,6 +767,18 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       onInteract: () => transitionTo(this, 'BioLabScene', 'fromGarage'),
     });
 
+    {
+      const o = this.layout.vehicle_lab_door;
+      this.add.rectangle(o.x, o.y, o.w, o.h, 0x3f4a2f).setStrokeStyle(2, 0xc4b48a).setDepth(1);
+    }
+    this.addInteractable({
+      x: this.layout.interact_vehicle_lab.x, y: this.layout.interact_vehicle_lab.y,
+      label: 'Vehicle Lab',
+      icon: null,
+      radius: 70,
+      onInteract: () => transitionTo(this, 'VehicleLabScene', 'fromGarage'),
+    });
+
     // === HERO BIKE (center) ===
     const matGfx = this.add.graphics();
     matGfx.fillStyle(0x6b7280, 0.15);
@@ -925,6 +938,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
       { name: 'Ship Stand', scene: 'SpaceshipDemoScene', art: ART.hud_icon_item_circuit_boards,
         glyph: this.layout.spaceship_stand_glyph, sign: this.layout.spaceship_stand_label, spot: this.layout.interact_spaceship_stand },
     ]) {
+      if (!isStandVisible(stand.scene, state)) continue;
       this.addProp(stand.art, stand.glyph.x, stand.glyph.y + 12, { maxPx: 34, depth: 3 });
       this.add.text(stand.sign.x, stand.sign.y, stand.name, {
         fontSize: '12px', fontFamily: 'sans-serif', color: '#5a3e28', fontStyle: 'bold',

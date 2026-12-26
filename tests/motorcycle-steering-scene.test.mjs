@@ -48,8 +48,8 @@ test('no angle or wheelbase figures, no gyroscopes, no "only one"', () => {
   assert.equal(MOTORCYCLE_SYSTEM_TEXT.steering.names.stable_slower, 'More stable means slower to turn');
 });
 
-test('preview only: not registered in the game, and it never saves', () => {
-  assert.doesNotMatch(read('src/renderer/game/config.js'), /MotoSteering/);
+test('wired into the game, and the scene itself never writes the save', () => {
+  assert.match(read('src/renderer/game/config.js'), /MotoSteering/);
   assert.doesNotMatch(scene, /saveSystem|saveGame\(|localStorage/);
 });
 

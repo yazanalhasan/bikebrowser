@@ -55,14 +55,13 @@ test('three andes quests expose turkish, locked until the motorcycle milestone',
   assert.equal(isRegionExposed(two, 'turkish'), false);
   const done = quest(two, 'andes', 'q3');
   assert.deepEqual(getRegionStatus(done, 'anatolia'), {
-    id: 'turkish', status: 'locked_visible', hint: 'Finish a job for Zuzu and one for Jamilla, then build your motorcycle.',
+    id: 'turkish', status: 'locked_visible', hint: 'Build your motorcycle to travel there.',
   });
   assert.equal(isRegionExposed(done, 'persian'), false);
-  // Engineering alone shows Anatolia but never opens it (#390, #304).
+  // Three engineering jobs open Anatolia once the motorcycle is built.
+  // Husbandry is optional and is not required (#296).
   const riding = freeze({ ...done, milestones: { completed: ['ms_motorcycle_complete'] } });
-  assert.equal(isRegionUnlocked(riding, 'turkish'), false);
-  const both = quest(two, 'andes', 'llama', 'husbandry');
-  assert.equal(isRegionUnlocked({ ...both, milestones: riding.milestones }, 'turkish'), true);
+  assert.equal(isRegionUnlocked(riding, 'turkish'), true);
 });
 
 test('a milestone alone opens nothing', () => {
@@ -92,12 +91,12 @@ test('quests are refused in a locked region, without an arm, or twice', () => {
   assert.equal(completeRegionQuest(once, 'andes', 'q1', 'husbandry'), once);
 });
 
-test('completeRegion needs three quests with both arms', () => {
-  const engineeringOnly = three(ready(), 'andes');
-  assert.equal(completeRegion(engineeringOnly, 'andes'), engineeringOnly);
-  const twoBoth = quest(quest(ready(), 'andes', 'q1'), 'andes', 'llama', 'husbandry');
-  assert.equal(completeRegion(twoBoth, 'andes'), twoBoth);
-  const done = freeze(completeRegion(quest(twoBoth, 'andes', 'q2'), 'andes'));
+test('completeRegion needs three engineering quests; husbandry is optional', () => {
+  const two = quest(quest(ready(), 'andes', 'q1'), 'andes', 'q2');
+  assert.equal(completeRegion(two, 'andes'), two);
+  const herdOnly = quest(ready(), 'andes', 'llama', 'husbandry');
+  assert.equal(completeRegion(herdOnly, 'andes'), herdOnly);
+  const done = freeze(completeRegion(three(ready(), 'andes'), 'andes'));
   assert.equal(getRegionRecord(done, 'andes').completed, true);
   assert.equal(completeRegion(done, 'andes'), done);
 });

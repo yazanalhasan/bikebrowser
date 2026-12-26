@@ -48,8 +48,8 @@ test('no formulas, units or real spaceflight figures; short sentences', () => {
   }
 });
 
-test('preview only: not registered in the game, and it never saves', () => {
-  assert.doesNotMatch(read('src/renderer/game/config.js'), /ShipPropellant|shipPreview/);
+test('wired into the game, and the scene itself never writes the save', () => {
+  assert.match(read('src/renderer/game/config.js'), /ShipPropellant/);
   assert.doesNotMatch(scene, /saveSystem|saveGame\(|localStorage/);
 });
 

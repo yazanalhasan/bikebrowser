@@ -257,9 +257,51 @@ for (const demo of DEMOS) {
 
     test('the garage stand opens it, and leaving comes back', async ({ page }) => {
       await page.setViewportSize(VIEWPORTS.desktop);
+      // Later stands stay hidden until their ladder tier is finished.
+      await page.addInitScript(() => {
+        const named = (prediction, runs, named) => ({ prediction, runs, named });
+        localStorage.setItem('bikebrowser_game_save', JSON.stringify({
+          version: 9,
+          player: { x: 400, y: 350, scene: 'ZuzuGarageScene' },
+          inventory: [],
+          completedQuests: ['flat_tire_repair'],
+          activeQuest: null,
+          zuzubucks: 0,
+          hasSeenOnboarding: true,
+          ebike: { proven: true },
+          builds: { ebike: { designKey: 'seed' } },
+          motorcycleBench: {
+            steering: named('turns_slower', [0, 10], 'stable_slower'),
+            clutch: named('ease_out', [0, 5, 10], 'little_at_a_time'),
+            balancer: named('bigger_smoother', [0, 5, 10], 'calm_but_heavy'),
+            swingarm: named('middle_best', [0, 5, 10], 'best_between'),
+            countersteer: named('push_left', [{ push: 'left', speed: 'road' }, { push: 'right', speed: 'road' }], 'push_left_go_left'),
+          },
+          carBuild: {
+            frame: 'buildable',
+            shape: 1,
+            quests: Object.fromEntries(['cooling', 'braking', 'suspension', 'stiffness', 'voltage'].map((id) => [id, { named: true }])),
+          },
+          boatBuild: {
+            quests: {
+              hull: named('wider_steadier', [1, 5, 9], 'steady_slower'),
+              sail: named('bigger_until_gust', [1, 5, 9], 'tradeoff'),
+              cargo: named('enough_then_low', [1, 5, 9], 'load_tradeoff'),
+              navigate: named('aim_upstream', [1, 6, 10], 'lead_the_current'),
+            },
+          },
+          plane: {
+            quests: Object.fromEntries(['runway', 'stall', 'balance', 'drag', 'engine', 'controls'].map((id) => [id, { done: true }])),
+          },
+          shipBuild: {
+            quests: Object.fromEntries(['propellant', 'oxidizer', 'staging', 'heatShield', 'launchWindow'].map((id) => [id, { named: true }])),
+          },
+        }));
+      });
       await boot(page);
       // The welcome, closed the way a child closes it.
-      await page.getByRole('button', { name: 'Close', exact: true }).click();
+      const welcome = page.getByRole('button', { name: /^(Close|Go Outside|Continue)$/ }).first();
+      if (await welcome.isVisible().catch(() => false)) await welcome.click();
       await page.evaluate((stand) => {
         const g = window.__phaserGame;
         const garage = g.scene.getScene('ZuzuGarageScene');

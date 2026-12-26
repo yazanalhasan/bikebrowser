@@ -30,13 +30,13 @@ export function checkScene({ name, layoutFile, files, layoutFiles = files, entri
     }
   });
 
-  test(`${name}: no sentences of its own, no browser speech, no saving, not in the game`, () => {
+  test(`${name}: no sentences of its own, no browser speech, wired into the game`, () => {
     const bare = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     // A quoted string with a space between two words is a sentence.
     assert.doesNotMatch(bare, /['"`][A-Z][a-z]+ [a-z]+[^'"`\n]*['"`]/);
     assert.doesNotMatch(code, /speechSynthesis|SpeechSynthesis|npcSpeech/);
     assert.doesNotMatch(code, /saveSystem|saveGame\(|localStorage/);
-    assert.doesNotMatch(read('src/renderer/game/config.js'), new RegExp(name));
+    assert.match(read('src/renderer/game/config.js'), new RegExp(name));
   });
 }
 

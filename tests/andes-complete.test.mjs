@@ -31,22 +31,22 @@ test('two jobs open nothing new', () => {
   assert.match(openStation(s, 'machu_picchu').text, /1 of 3/);
 });
 
-test('three engineering jobs: Anatolia is visible and locked, Machu Picchu waits for Jamilla', () => {
+test('three engineering jobs finish the region; Jamilla\'s herd job is optional', () => {
   const s = JSON.parse(JSON.stringify(allThree()));
   assert.equal(getRegionRecord(s, 'andes').quests.length, 3);
+  assert.equal(getRegionRecord(s, 'andes').completed, true);
   assert.equal(nextRegionMarker(s).name, 'Anatolia');
   assert.equal(isRegionUnlocked(s, 'turkish'), false);
-  assert.equal(openStation(s, 'machu_picchu').choices, null);
-  assert.equal(s.journal.includes(ANDES_DONE_LINE), false);
-  assert.match(nextRegionMarker(s).hint, /Jamilla/);
+  assert.ok(openStation(s, 'machu_picchu').choices);
+  assert.equal(s.journal.includes(ANDES_DONE_LINE), true);
   assert.equal(syncAndesQuests(s), s);
 });
 
-test('engineering alone never completes the region; a husbandry job would', () => {
+test('husbandry alone never completes the region', () => {
   const s = allThree();
-  assert.equal(getRegionRecord(s, 'andes').completed, false);
-  const both = completeRegion(completeRegionQuest(s, 'andes', 'herd', 'husbandry'), 'andes');
-  assert.equal(getRegionRecord(both, 'andes').completed, true);
+  assert.equal(getRegionRecord(s, 'andes').completed, true);
+  const herdOnly = completeRegionQuest(riddenState(), 'andes', 'herd', 'husbandry');
+  assert.equal(getRegionRecord(completeRegion(herdOnly, 'andes'), 'andes').completed, false);
 });
 
 test('no scene exists for the next region', () => {

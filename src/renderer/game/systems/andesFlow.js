@@ -80,10 +80,8 @@ function repairDialog(state, rope = { strands: 2, lay: 'side' }, note = '') {
 
 function zoneDialog(state, mark) {
   if (!isZoneOpen(state, mark.id)) {
-    const done = getRegionRecord(state, 'andes').quests.length;
-    const need = done >= REGION_QUESTS_TO_ADVANCE
-      ? "Jamilla's herd job is still waiting."
-      : `Finish three jobs first, and one must be Jamilla's herd job: ${done} of ${REGION_QUESTS_TO_ADVANCE} done.`;
+    const done = getRegionRecord(state, 'andes').quests.filter((q) => q.arm === 'engineering').length;
+    const need = `Finish three jobs first: ${done} of ${REGION_QUESTS_TO_ADVANCE} done.`;
     return andesDialog(mark.name, `The path up is for later. ${need}`, null, CLOSE);
   }
   // The visit is written by the action behind the button, so opening stays a read.
@@ -229,7 +227,7 @@ export function applyAndesAction(state, action, now) {
     const said = QUECHUA_NUMBERS[action.value - 1];
     const res = answerCounting(state, action.value);
     const note = res.right ? `Yes: ${said.quechua} is ${said.value}.\n\n` : 'Not that sign. Count the dots again.\n\n';
-    return { state: res.state, dialog: countingDialog(res.state, note), effects: [{ type: 'sfx', key: res.right ? 'ui_success' : 'ui_error' }] };
+    return { state: res.state, dialog: countingDialog(res.state, note), effects: [{ type: 'sfx', key: res.right ? 'andes_number_match' : 'ui_error' }] };
   }
   if (action.t === 'andes_quiz') return { state, dialog: quizDialog(state), effects: [] };
   if (action.t === 'andes_answer') {

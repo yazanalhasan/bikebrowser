@@ -1,6 +1,6 @@
 /**
- * Boards #303 and #304: Jamilla's llama job in the Altiplano, and the rule that
- * a region is complete only with a job from each arm (#390).
+ * Board #303: Jamilla's llama job in the Altiplano. Owner ruling on #296:
+ * husbandry is optional and does not gate region completion.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -73,10 +73,8 @@ test('the result is saved once, with the right concept only', () => {
   assert.deepEqual(getHusbandryState({}), { done: {}, predicted: {}, designLife: {} });
 });
 
-test('shorter path: two of Zuzu\'s jobs and Jamilla\'s finish the region', () => {
-  const two = counting(altitude(riddenState()));
-  assert.equal(getRegionRecord(two, 'andes').completed, false);
-  const s = herd(two);
+test('three engineering jobs finish the region without the llama job', () => {
+  const s = repair(counting(altitude(riddenState())));
   assert.equal(getRegionRecord(s, 'andes').completed, true);
   assert.ok(s.journal.includes(ANDES_DONE_LINE));
   assert.ok(!s.journal.includes(ANDES_MASTERED_LINE));
@@ -86,6 +84,12 @@ test('shorter path: two of Zuzu\'s jobs and Jamilla\'s finish the region', () =>
   assert.equal(isRegionUnlocked({ ...s, ...motorbike }, 'turkish'), true);
 });
 
+test('two engineering jobs plus the llama job do not finish the region', () => {
+  const two = counting(altitude(riddenState()));
+  const s = herd(two);
+  assert.equal(getRegionRecord(s, 'andes').completed, false);
+});
+
 test('full path: every job earns the mastered line once', () => {
   const s = repair(counting(altitude(herd(riddenState()))));
   assert.equal(getRegionRecord(s, 'andes').quests.length, 4);
@@ -93,10 +97,7 @@ test('full path: every job earns the mastered line once', () => {
   assert.equal(s.journal.filter((l) => l === ANDES_DONE_LINE).length, 1);
 });
 
-test('one arm alone never finishes it', () => {
-  const zuzu = repair(counting(altitude(riddenState())));
-  assert.equal(getRegionRecord(zuzu, 'andes').completed, false);
-  assert.equal(isRegionUnlocked({ ...zuzu, ...motorbike }, 'turkish'), false);
+test('the llama job alone never finishes the region', () => {
   assert.equal(getRegionRecord(herd(readyState()), 'andes').completed, false);
 });
 

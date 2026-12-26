@@ -33,13 +33,12 @@ test('lead notes: no percentages, thin air, channels level off, salt not heat', 
   assert.match(LAB_MODULES[3].notebook, /hump holds fat, not water/);
 });
 
-test('only stage 0 is open with no state; quests open the rest; 7 needs them all', () => {
+test('only stage 0 is open with no state; Andes opens stage 1; later stages follow the bench before', () => {
   const open = (state) => LAB_MODULES.filter((m) => isLabModuleUnlocked(m, state, LAB_MODULES)).map((m) => m.stage);
   assert.deepEqual(open(undefined), [0]);
-  assert.deepEqual(open({ completedQuests: ['zagros_biology'] }), [0, 3]);
+  assert.deepEqual(open({ completedQuests: ['andes_biology'] }), [0, 1]);
+  assert.deepEqual(open({ completedQuests: ['andes_biology'], bioLab: { completed: { alpine_microbes: true } } }), [0, 1, 2]);
   assert.deepEqual(open({ completedQuests: ['spaceship_engineering'] }), [0]);
-  const all = LAB_MODULES.map((m) => m.unlock.questId).filter(Boolean);
-  assert.deepEqual(open({ completedQuests: all }), [0, 1, 2, 3, 4, 5, 6, 7]);
 });
 
 test('plant health rises, peaks, then falls as water goes up', () => {

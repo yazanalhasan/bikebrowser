@@ -41,18 +41,16 @@ test('a visit is recorded once and survives a save round trip', () => {
   assert.deepEqual(getRegionRecord(JSON.parse(JSON.stringify(once)), 'andes').landmarks, ['lake_titicaca']);
 });
 
-test('Machu Picchu is closed until three jobs with both arms are done', () => {
+test('Machu Picchu opens after three engineering jobs; husbandry is optional', () => {
   const shut = openStation(open(), 'machu_picchu');
   assert.match(shut.text, /0 of 3/);
   assert.equal(shut.choices, null);
   assert.equal(applyAction(open(), { t: 'andes_visit', landmark: 'machu_picchu' }).state.regionProgress, undefined);
-  // Three engineering jobs are not enough: one has to be Jamilla's (#304).
-  const half = { ...open(), regionProgress: { regions: { andes: { quests: quests(3) } } } };
-  assert.match(openStation(half, 'machu_picchu').text, /herd job is still waiting/);
-  assert.equal(openStation(half, 'machu_picchu').choices, null);
-  const both = [...quests(2), { id: 'husbandry_andes_llama', arm: 'husbandry' }];
-  const ready = { ...open(), regionProgress: { regions: { andes: { quests: both } } } };
-  assert.deepEqual(getRegionRecord(press(ready, 'machu_picchu').state, 'andes').landmarks, ['machu_picchu']);
+  const two = { ...open(), regionProgress: { regions: { andes: { quests: quests(2) } } } };
+  assert.match(openStation(two, 'machu_picchu').text, /2 of 3/);
+  const threeJobs = { ...open(), regionProgress: { regions: { andes: { quests: quests(3) } } } };
+  assert.ok(openStation(threeJobs, 'machu_picchu').choices);
+  assert.deepEqual(getRegionRecord(press(threeJobs, 'machu_picchu').state, 'andes').landmarks, ['machu_picchu']);
 });
 
 test('nothing is recorded while the e-bike is not proven (the region gate holds)', () => {

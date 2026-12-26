@@ -21,6 +21,7 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { ART, ACT1_ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt, addBackdrop, hasArt } from '../../../game/assets/act1Art.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
+import { persistPlayState } from '../systems/playPersist.js';
 import { LAB_MODULES } from '../data/labModules.js';
 import {
   isLabModuleUnlocked, startBench, reading, makeGuess, canMoveSlider, setSlider, toggleSwitch, RIG_MODELS,
@@ -344,6 +345,7 @@ export default class BioLabScene extends LocalSceneBase {
     if (next.step === 'name' && this._bench.step !== 'name') {
       this._drag = null;
       this.registry.get('audioManager')?.playSfx?.('ui_success');
+      this._recordLabStage(this._module.id);
     }
     this._bench = next;
     this._render();
@@ -367,6 +369,17 @@ export default class BioLabScene extends LocalSceneBase {
       const o = this.layout[`bench_choice_${i}`];
       this._box(o, { edge: this._ring && i === this._focus ? FOCUS : EDGE, onTap: () => this._guess(i) });
       this._text(o.x, o.y, `${i + 1}. ${choice}`, 16, { wordWrap: { width: o.w - 14 } });
+    });
+  }
+
+  _recordLabStage(id) {
+    const state = this.registry.get('gameState') || {};
+    const completed = { ...(state.bioLab?.completed || {}), [id]: true };
+    const stages = { ...(state.jamilla_microbiome?.stages || {}), [id]: true };
+    persistPlayState(this, {
+      ...state,
+      bioLab: { ...(state.bioLab || {}), completed },
+      jamilla_microbiome: { stages },
     });
   }
 

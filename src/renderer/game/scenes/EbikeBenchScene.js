@@ -474,9 +474,9 @@ export default class EbikeBenchScene extends Phaser.Scene {
     getRegion('andes').vehicle.upgrades.forEach((id, i) => {
       const part = VEHICLE_UPGRADES[id];
       const have = fitted.includes(id);
-      const x = u.x + 8 + (i % u.cols) * ((u.w - 8) / u.cols);
-      const y = u.y + 30 + Math.floor(i / u.cols) * u.rowH;
-      this._button(`up_${id}`, x, y, (u.w - 8) / u.cols - 8, u.rowH - 10, `${part.label}${have ? ' (fitted)' : ''}`, () => this._fit(id), {
+      const x = u.x + u.pad + (i % u.cols) * ((u.w - u.pad) / u.cols);
+      const y = u.y + u.headerH + Math.floor(i / u.cols) * u.rowH;
+      this._button(`up_${id}`, x, y, (u.w - u.pad) / u.cols - u.btnInset, u.rowH - u.btnTrim, `${part.label}${have ? ' (fitted)' : ''}`, () => this._fit(id), {
         selected: have, disabled: Boolean(locked), sub: part.effect, fontSize: 14, subSize: 11,
       });
     });
@@ -489,6 +489,7 @@ export default class EbikeBenchScene extends Phaser.Scene {
       return;
     }
     this._commit(next);
+    this.registry.get('audioManager')?.playSfx?.('andes_install_click');
     this._say(`Fitted: ${VEHICLE_UPGRADES[id].label}. ${VEHICLE_UPGRADES[id].effect}.`, 'good');
   }
 

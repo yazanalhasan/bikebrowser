@@ -116,14 +116,12 @@ test('the car is complete only with all five quests', () => {
   assert.equal(car.isCarComplete(finishAll({})), true);
 });
 
-test('Zagros needs the five car quests and a husbandry quest', () => {
+test('Zagros completes with the five car quests; husbandry is optional', () => {
   const open = unlockRegion({}, 'persian');
   const husbandry = completeRegionQuest(open, 'persian', 'camel_walk', 'husbandry');
   assert.equal(canCompleteRegion(husbandry, 'persian'), false, 'husbandry alone');
-  assert.equal(canCompleteRegion(finishAll(open), 'persian'), false, 'car alone');
-  const both = finishAll(husbandry);
-  assert.equal(canCompleteRegion(both, 'zagros_iranian'), true);
-  assert.equal(getRegionRecord(completeRegion(both, 'persian'), 'persian').completed, true);
+  assert.equal(canCompleteRegion(finishAll(open), 'persian'), true, 'car alone');
+  assert.equal(getRegionRecord(completeRegion(finishAll(open), 'persian'), 'persian').completed, true);
 });
 
 test('the voltage lesson fills spaceship_power', () => {

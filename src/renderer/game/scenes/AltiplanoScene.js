@@ -67,6 +67,7 @@ export default class AltiplanoScene extends BaseSubScene {
   createWorld() {
     this.layout = loadLayout(this, 'altiplanoLayout');
     const L = this.layout;
+    this.registry.get('audioManager')?.playSfx?.('hus_andes_herd_ambience');
     this._stationProps = {};
     this._gateObjects = {};
 
@@ -247,6 +248,10 @@ export default class AltiplanoScene extends BaseSubScene {
     for (const fx of result.effects || []) {
       if (fx.type === 'sfx') audioMgr?.playSfx?.(fx.key);
       if (fx.type === 'husbandryBench') this._openHusbandryBench(fx.speciesId);
+    }
+    if (!before?.regionProgress?.regions?.andes?.completed
+      && result.state?.regionProgress?.regions?.andes?.completed) {
+      audioMgr?.playSfx?.('andes_region_complete');
     }
     this.registry.set('dialogEvent', result.dialog || null);
     this._refreshWorld();

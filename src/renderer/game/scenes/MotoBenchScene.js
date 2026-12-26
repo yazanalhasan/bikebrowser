@@ -26,6 +26,7 @@ import {
   completedSystems, recordPrediction, recordTest, recordName,
 } from '../systems/motorcycleBench.js';
 import { MOTORCYCLE_SYSTEM_TEXT, MOTO_BENCH_TEXT as B } from '../data/motorcycleText.js';
+import { persistPlayState } from '../systems/playPersist.js';
 
 const FONT = 'sans-serif';
 const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab', 'Enter', ' '];
@@ -170,7 +171,7 @@ export default class MotoBenchScene extends Phaser.Scene {
   _progress() { return systemProgress(this._gs(), this._systemId); }
 
   _commit(next) {
-    this.registry.set('gameState', next);
+    persistPlayState(this, next);
     this._dirty = true;
   }
 

@@ -130,7 +130,7 @@ test('every layout key the scene reads exists, and the other shapes only move kn
 test('the preview route is off in a shipped build', () => {
   const app = read('src/renderer/App.jsx');
   assert.match(app, /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_PLANE_PREVIEW === 'true'/);
-  assert.doesNotMatch(read('src/renderer/game/config.js'), /PlaneRunway/);
+  assert.match(read('src/renderer/game/config.js'), /PlaneRunway/);
 });
 
 test('a finished runway quest is left on the runway that works', () => {

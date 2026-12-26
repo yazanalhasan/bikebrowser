@@ -152,3 +152,9 @@ export function recordName(state, quest, choice) {
   if (questProgress(state, quest).step !== 'name' || choice !== rules.name) return { ok: false, state };
   return { ok: true, state: withQuest(state, quest, { named: true }) };
 }
+
+export const SHIP_QUEST_IDS = Object.freeze(Object.keys(QUEST_RULES));
+
+export function shipComplete(state) {
+  return SHIP_QUEST_IDS.every((id) => questProgress(state, id).named);
+}

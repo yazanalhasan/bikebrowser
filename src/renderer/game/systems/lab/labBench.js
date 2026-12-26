@@ -51,12 +51,29 @@ export const RIG_MODELS = {
 export function isLabModuleUnlocked(module, state, modules) {
   const unlock = module.unlock;
   if (unlock.type === 'always') return true;
-  const done = state?.completedQuests || [];
-  if (!done.includes(unlock.questId)) return false;
+  const done = new Set(state?.completedQuests || []);
+  const labDone = state?.bioLab?.completed || {};
+  // Andes engineering finishes the region and opens the alpine bench.
+  // Llama husbandry is optional and is not required for this unlock (#296).
+  if (module.stage === 1) {
+    return done.has('andes_biology')
+      || state?.regionProgress?.regions?.andes?.completed === true;
+  }
+  // Later benches open when the one before them is finished, so the six
+  // modules can be played from /play before Wave 4 regions ship.
+  if (module.stage >= 2 && module.stage <= 6) {
+    const prev = modules.find((m) => m.stage === module.stage - 1);
+    return Boolean(prev && labDone[prev.id] === true);
+  }
+  const named = state?.shipBuild?.quests || {};
+  const shipDone = done.has('spaceship_engineering') || Boolean(state?.builds?.spacecraft)
+    || ['propellant', 'oxidizer', 'staging', 'heatShield', 'launchWindow'].every((id) => named[id]?.named === true);
+  if (!shipDone && unlock.questId === 'spaceship_engineering') return false;
+  if (unlock.questId && unlock.questId !== 'spaceship_engineering' && !done.has(unlock.questId)) return false;
   if (!unlock.allEarlierStages) return true;
   return modules
     .filter((m) => m.stage < module.stage)
-    .every((m) => isLabModuleUnlocked(m, state, modules));
+    .every((m) => labDone[m.id] === true || m.unlock?.type === 'always');
 }
 
 /** A fresh visit to a bench. */
