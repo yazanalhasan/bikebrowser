@@ -200,7 +200,8 @@ async function openMapViaBikeGps(page, vp) {
       await page.getByRole('button', { name: 'Talk or use', exact: true }).click({ timeout: 5000 });
     } else {
       how = 'keyboard E';
-      await page.keyboard.press('e');
+      // Held like a real key: a zero-length press can fall between game frames.
+      await page.keyboard.press('e', { delay: 150 });
     }
     const opened = await page.waitForFunction(
       () => window.__phaserGame.registry.get('activeSceneKey') === 'WorldMapScene',

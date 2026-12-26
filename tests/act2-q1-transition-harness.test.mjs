@@ -136,6 +136,7 @@ test('Q1 harness drives the real player path and real input (no scene shortcuts)
   assert.match(src, /touchscreen\.tap/);
   assert.match(src, /mouse\.click/);
   assert.match(src, /Talk or use/);
+  assert.match(src, /keyboard\.press\('e', \{ delay: 150 \}\)/, 'E is held long enough for a game frame to see it');
 });
 
 test('Q1 mutation runner builds and previews through node (npm/npx do not spawn on Windows)', () => {
