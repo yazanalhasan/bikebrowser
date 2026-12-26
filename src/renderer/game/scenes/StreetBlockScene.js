@@ -25,7 +25,7 @@
 import LocalSceneBase from './LocalSceneBase.js';
 import { startQuest, getCurrentStep, advanceQuest } from '../systems/questSystem.js';
 import {
-  questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText, shouldOfferQuestSwitch,
+  NARRATOR, questOfferDialog, resumeParkedQuest, dialogForStep, requiredNpcFor, resolveStepText, shouldOfferQuestSwitch,
 } from '../systems/questDialog.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { NPC_PLACEMENTS } from '../data/neighborhoodLayout.js';
@@ -33,7 +33,7 @@ import { getNextQuestForNPC } from '../data/questBoard.js';
 import QUESTS from '../data/quests.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
-import { startInteractiveExplainer } from '../systems/interactiveExplainerSystem.js';
+import { resumePendingCognitive, startInteractiveExplainer } from '../systems/interactiveExplainerSystem.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import { registerZuzuAnimations } from '../../../game/characters/registerCharacterAnimations.js';
 import { createWorldLabel } from '../../../game/ui/WorldLabel.js';
@@ -936,6 +936,7 @@ ${line.caption}`;
     if (state.activeQuest) {
       const activeQuest = QUESTS[state.activeQuest.id];
       if (activeQuest?.giver === npcId) {
+        if (resumePendingCognitive(this)) return;
         // This NPC owns the active quest — show current step
         const step = getCurrentStep(state);
         if (step) {
@@ -1003,6 +1004,7 @@ ${line.caption}`;
       state = resumeParkedQuest(state, parkedId);
       this.registry.set('gameState', state);
       saveGame(state);
+      if (resumePendingCognitive(this)) return;
       const resumed = getCurrentStep(state);
       if (resumed) {
         const resumedLine = dialogForStep(resumed, state, npcName, { giverPresent: true });
@@ -1102,6 +1104,8 @@ ${line.caption}`;
       return;
     }
 
+    if (resumePendingCognitive(this)) return;
+
     let step = getCurrentStep(state);
     if (step?.id === 'talk') {
       const advanced = advanceQuest(state);
@@ -1170,30 +1174,23 @@ ${line.caption}`;
         audioMgr?.playSfx('patch_apply', { vary: true });
       }
 
+      // The result stays until the child presses Continue, which shows the
+      // next step (`followUp`).
       const nextStep = getCurrentStep(state);
+      const speaker = nextStep?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez';
       this.registry.set('dialogEvent', {
-        speaker: nextStep?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez',
+        speaker: NARRATOR, // what happened, not something Mrs. Ramirez says
         text: step.id === 'use_lever'
           ? 'The tire lever slips under the bead and pops the tire loose from the rim.'
           : 'The patch seals the puncture. The tube can hold air again.',
         choices: null,
         step: null,
-      });
-
-      this._pendingStepTimer?.remove?.(false);
-      this._pendingStepTimer = this.time.delayedCall(650, () => {
-        this._pendingStepTimer = null;
-        if (!this.scene?.isActive?.()) return;
-        if (!nextStep) {
-          this.registry.set('dialogEvent', null);
-          return;
-        }
-        this.registry.set('dialogEvent', {
-          speaker: nextStep.type === 'quiz' ? 'Zuzu (thinking)' : 'Mrs. Ramirez',
+        followUp: nextStep ? {
+          speaker,
           text: nextStep.text,
           choices: nextStep.type === 'quiz' ? shownChoices(nextStep) : null,
           step: nextStep,
-        });
+        } : null,
       });
       return;
     }
@@ -1283,13 +1280,15 @@ ${line.caption}`;
    */
   _chenBikeChainTurn(turn, state0, step, audioMgr) {
     let state = state0;
-    const say = (speaker, text, shown = null) => this.registry.set('dialogEvent', {
+    const line = (speaker, text, shown = null) => ({
       speaker,
       text,
       choices: shown?.type === 'quiz' ? shownChoices(shown) : null,
       step: shown,
     });
-    const showStep = (next) => say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', next.text, next);
+    const say = (...args) => this.registry.set('dialogEvent', line(...args));
+    const speakerOf = (next) => (next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen');
+    const showStep = (next) => say(speakerOf(next), next.text, next);
 
     if (turn.kind === 'ask_first') {
       say('Zuzu', turn.line);
@@ -1324,18 +1323,12 @@ ${line.caption}`;
       return;
     }
 
-    // use_tool: say what the tool did, then carry on with the job.
+    // use_tool: say what the tool did. It stays until the child presses
+    // Continue, which shows the next step (`followUp`).
     audioMgr?.playSfx(turn.sfx, { vary: true });
-    say(next?.type === 'quiz' ? 'Zuzu (thinking)' : 'Mr. Chen', turn.line);
-    this._pendingStepTimer?.remove?.(false);
-    this._pendingStepTimer = this.time.delayedCall(650, () => {
-      this._pendingStepTimer = null;
-      if (!this.scene?.isActive?.()) return;
-      if (!next) {
-        this.registry.set('dialogEvent', null);
-        return;
-      }
-      showStep(next);
+    this.registry.set('dialogEvent', {
+      ...line(NARRATOR, turn.line), // what happened, not Mr. Chen talking
+      followUp: next ? line(speakerOf(next), next.text, next) : null,
     });
   }
 

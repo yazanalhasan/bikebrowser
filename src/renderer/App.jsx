@@ -24,14 +24,16 @@ const GamePage = lazy(() => import('./pages/GamePage'));
 const SpellingTrainerApp = lazy(() => import('./spellingTrainer/SpellingTrainerApp'));
 const LetterDetectivePage = lazy(() => import('./learning/letter-detective/LetterDetectivePage'));
 const MultiplicationTrainerApp = lazy(() => import('./multiplication/MultiplicationTrainerApp'));
-// Car Quest 1 preview (#474): dev builds only, or a build that asks for it.
-const CarCoolingPreviewPage = import.meta.env.DEV || import.meta.env.VITE_CAR_PREVIEW === 'true'
-  ? lazy(() => import('./pages/CarCoolingPreviewPage'))
+// Car build preview (#474): dev builds only, or a build that asks for it.
+const CarPreviewPage = import.meta.env.DEV || import.meta.env.VITE_CAR_PREVIEW === 'true'
+  ? lazy(() => import('./pages/CarPreviewPage'))
   : null;
 // Airplane quest preview: dev builds only, or a build that asks for it.
 const PlanePreviewPage = import.meta.env.DEV || import.meta.env.VITE_PLANE_PREVIEW === 'true'
   ? lazy(() => import('./pages/PlanePreviewPage'))
   : null;
+const CapstonePreviewPage = lazy(() => import('./pages/CapstonePreviewPage'));
+const HusbandryBenchPage = lazy(() => import('./pages/HusbandryBenchPage'));
 
 const VERSION_STORAGE_KEY = 'bikebrowser_cached_version';
 
@@ -88,12 +90,15 @@ function AppContent() {
           <Route path="/shop" element={<ShoppingPage />} />
           <Route path="/safe-search" element={<SafeSearchPage />} />
           <Route path="/play" element={<GamePage />} />
-          {CarCoolingPreviewPage && <Route path="/preview-car" element={<CarCoolingPreviewPage />} />}
+          {CarPreviewPage && <Route path="/preview-car" element={<CarPreviewPage />} />}
           {PlanePreviewPage && <Route path="/preview-plane" element={<PlanePreviewPage />} />}
           <Route path="/spelling-trainer" element={<SpellingTrainerApp />} />
           <Route path="/learn/letter-detective" element={<LetterDetectivePage />} />
           <Route path="/game/letter-detective" element={<Navigate to="/learn/letter-detective" replace />} />
           <Route path="/multiplication-trainer" element={<MultiplicationTrainerApp />} />
+          {(import.meta.env.DEV || import.meta.env.VITE_CAPSTONE_PREVIEW === 'true')
+            && <Route path="/preview/capstone" element={<CapstonePreviewPage />} />}
+          <Route path="/lab/bench/:speciesId" element={<HusbandryBenchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

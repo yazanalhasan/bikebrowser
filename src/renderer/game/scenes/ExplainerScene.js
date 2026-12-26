@@ -48,6 +48,17 @@ export default class ExplainerScene extends Phaser.Scene {
     // the first frame, once everything this scene draws exists.
     const cam = this.cameras.main;
     this._smallScreen = Math.min(cam.width, cam.height) < 500;
+
+    // Portrait gets its own layout: contain-fitting the 800x600 landscape
+    // space onto a 390x844 phone lands at 0.4875, which rendered PATCH at
+    // 4.9 CSS px. See utils/loadLayout.js. Loaded BEFORE the text floor:
+    // the floor was computed from the landscape fit, so every 12px callout
+    // on a portrait phone came out at 25px and spilled over the wheel.
+    this._design = loadResponsiveLayout(this, this.explainer.layoutKey);
+    this.layout = this._design.objects;
+    // The floor keeps the strictest zoom it has seen; a rotation restart
+    // must not inherit the other orientation's.
+    this._readableZoom = undefined;
     if (this._smallScreen) {
       // The zoom this overlay will END AT. It contain-fits its design
       // space onto the screen in _drawFrame (applyOverlayCameraFit),
@@ -56,8 +67,8 @@ export default class ExplainerScene extends Phaser.Scene {
       enforceReadableText(this, overlayCameraFit({
         camWidth: cam.width,
         camHeight: cam.height,
-        designWidth: this._design?.designWidth,
-        designHeight: this._design?.designHeight,
+        designWidth: this._design.designWidth,
+        designHeight: this._design.designHeight,
       }).zoom || 1);
       this.events.once('postupdate', () => {
         const grown = expandSmallTapTargets(this, this.cameras.main.zoom || 1);
@@ -68,11 +79,6 @@ export default class ExplainerScene extends Phaser.Scene {
       });
     }
 
-    // Portrait gets its own layout: contain-fitting the 800x600 landscape
-    // space onto a 390x844 phone lands at 0.4875, which rendered PATCH at
-    // 4.9 CSS px. See utils/loadLayout.js.
-    this._design = loadResponsiveLayout(this, this.explainer.layoutKey);
-    this.layout = this._design.objects;
     this._elementLabels = new Map();
     this._zones = new Map();
     this._solvedElements = new Set();
@@ -331,18 +337,6 @@ export default class ExplainerScene extends Phaser.Scene {
   _createStepUi() {
     const instruction = this.layout.instruction;
     const feedback = this.layout.feedback;
-    this.instructionCard = this._drawRoundedPanel(
-      instruction.x,
-      instruction.y,
-      Math.min(instruction.w + 48, 620),
-      58,
-      18,
-      0xffffff,
-      0.92,
-      0xbfdbfe,
-      2,
-      104,
-    );
     this.instructionText = this.add.text(instruction.x, instruction.y, '', {
       fontSize: '20px',
       fontFamily: 'sans-serif',
@@ -375,6 +369,7 @@ export default class ExplainerScene extends Phaser.Scene {
     }
 
     this.instructionText.setText(step.instruction);
+    this._drawInstructionCard();
     this.feedbackText.setText('');
     this.patch.setAlpha(step.action === 'drag_patch' ? 1 : 0.35);
     this.patch.setScale(step.action === 'drag_patch' ? 1.1 : 1);
@@ -434,6 +429,24 @@ export default class ExplainerScene extends Phaser.Scene {
     ];
   }
 
+  /** The card is as tall as the words in it, never shorter than 58. */
+  _drawInstructionCard() {
+    const instruction = this.layout.instruction;
+    this.instructionCard?.destroy();
+    this.instructionCard = this._drawRoundedPanel(
+      instruction.x,
+      instruction.y,
+      Math.min(instruction.w + 48, 620),
+      Math.max(58, this.instructionText.height + 8),
+      18,
+      0xffffff,
+      0.92,
+      0xbfdbfe,
+      2,
+      104,
+    );
+  }
+
   _currentStep() {
     return this.explainer.steps[this._stepIndex] || null;
   }
@@ -446,7 +459,6 @@ export default class ExplainerScene extends Phaser.Scene {
     const highlight = this.add.ellipse(area.x, area.y, area.w, area.h, element.highlightColor, 0.13)
       .setStrokeStyle(4, element.highlightColor, 0.85)
       .setDepth(103);
-    const labelBg = this._drawRoundedPanel(labelLayout.x, labelLayout.y, labelLayout.w + 18, 58, 10, 0xffffff, 0.96, element.highlightColor, 2, 110);
     const label = this.add.text(labelLayout.x, labelLayout.y, `${element.label}\n${element.description}`, {
       fontSize: '12px',
       fontFamily: 'sans-serif',
@@ -454,7 +466,15 @@ export default class ExplainerScene extends Phaser.Scene {
       padding: { x: 8, y: 6 },
       wordWrap: { width: labelLayout.w },
     }).setOrigin(0.5).setDepth(111);
-    this._elementLabels.set(element.id, { highlight, labelBg, label });
+    // Sized from the wrapped text: a fixed height let it spill out.
+    const box = {
+      x: labelLayout.x,
+      y: labelLayout.y,
+      w: Math.max(labelLayout.w + 18, label.width + 4),
+      h: label.height + 4,
+    };
+    const labelBg = this._drawRoundedPanel(box.x, box.y, box.w, box.h, 10, 0xffffff, 0.96, element.highlightColor, 2, 110);
+    this._elementLabels.set(element.id, { highlight, labelBg, label, box });
   }
 
   _hideElement(element) {

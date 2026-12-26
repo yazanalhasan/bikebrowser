@@ -40,6 +40,9 @@
  *   4. Use findByStyle() / findByMood() to query tracks dynamically
  */
 
+import { ACT2_ANDES_AUDIO } from './act2AndesAudio.js';
+import { HUS_ANDES_AMBIENCE } from './husAndesAudio.js';
+
 // ---------------------------------------------------------------------------
 // Music — looping background tracks
 // ---------------------------------------------------------------------------
@@ -418,6 +421,8 @@ export const ALL_ASSETS = [
   ...SFX_BIKE,
   ...SFX_UI,
   ...SFX_WORLD,
+  ...ACT2_ANDES_AUDIO,
+  ...HUS_ANDES_AMBIENCE,
 ];
 
 /** Quick lookup by key */

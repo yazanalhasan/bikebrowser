@@ -33,16 +33,22 @@ const ICON_DIRS = new Set(['items', 'challenges', 'map', 'ui', 'fx']);
 const GROUND_DIRS = new Set(['props', 'plants', 'animals', 'showcase']);
 
 function keyFor(entry) {
+  if (entry.target_repo_path.startsWith('public/game/rigs/')) return 'rigs.' + entry.slot;
   const rel = entry.target_repo_path.split('#')[0];
   if (rel.startsWith('public/assets/ecology/')) {
     const [, , , cat, file] = rel.split('/');
     const singular = cat === 'plants' ? 'plant' : cat === 'animals' ? 'animal' : 'terrain';
     return `ecology.${singular}.${path.basename(file, '.png')}`;
   }
+  if (rel.startsWith('public/game/andes/')) return `andes.${entry.slot}`;
   // Act 2 e-bike art: public/game/ebike/<slot>.png, texture key ebike.<slot>
   if (rel.startsWith('public/game/ebike/')) return `ebike.${entry.slot}`;
   // Act 2 Altiplano region art: public/game/altiplano/<slot>.png, texture key altiplano.<slot>
   if (rel.startsWith('public/game/altiplano/')) return `altiplano.${entry.slot}`;
+  // Act 2 Andes zone backdrops (card #270): public/game/andes-zones/<slot>.png, texture key andesZones.<slot>
+  if (rel.startsWith('public/game/andes-zones/')) return `andesZones.${entry.slot}`;
+  // Act 2 Andes e-bike upgrade icons (card #271): public/game/ebike-andes/<slot>.png, texture key ebikeAndes.<slot>
+  if (rel.startsWith('public/game/ebike-andes/')) return `ebikeAndes.${entry.slot}`;
   // Act 2 battery workshop art: public/game/battery/<slot>.png, texture key battery.<slot>
   if (rel.startsWith('public/game/battery/')) return `battery.${entry.slot}`;
   const parts = rel.split('/');            // public assets game act1 <dir> <file>
@@ -53,10 +59,12 @@ function keyFor(entry) {
 }
 
 function anchorFor(entry, width, height) {
+  if (entry.target_repo_path.startsWith('public/game/rigs/')) return entry.anchor_hint;
+  if (entry.target_repo_path.startsWith('public/game/andes/')) return entry.anchor_hint;
   const rel = entry.target_repo_path.split('#')[0];
   const dir = rel.split('/')[4];
   if (rel.startsWith('public/game/ebike/') || rel.startsWith('public/game/battery/')) return entry.anchor_hint === 'ground' ? 'ground' : 'icon';
-  if (rel.startsWith('public/game/altiplano/')) return entry.anchor_hint || 'ground';
+  if (rel.startsWith('public/game/altiplano/') || rel.startsWith('public/game/andes-zones/') || rel.startsWith('public/game/ebike-andes/')) return entry.anchor_hint || 'ground';
   if (entry.kind === 'scene_ground') {
     return Math.max(width, height) >= BACKDROP_MIN ? 'backdrop' : 'tile';
   }

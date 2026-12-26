@@ -28,7 +28,9 @@ import { PROPELLANT, SETTING_RANGE, readPropellant } from '../systems/shipModel.
 import {
   QUEST_RULES, questProgress, recordName, recordPrediction, recordTest, shipInputs,
 } from '../systems/shipProgress.js';
+import { placeBench } from '../systems/shipBenchLayout.js';
 import { SHIP_PROPELLANT_TEXT as T } from '../data/shipText.js';
+import { persistPlayState } from '../systems/playPersist.js';
 
 export const SHIP_PROPELLANT_SCENE_KEY = 'ShipPropellantScene';
 export const SHIP_PROPELLANT_LAYOUT_KEY = 'shipPropellantLayout';
@@ -50,7 +52,7 @@ const C = Object.freeze({
   chipEdge: 0x7a5636,
   amber: 0xf2a93b,
   cream: '#f1e3c4',
-  dimText: '#c4ad86',
+  dimText: '#e2d0aa',
   darkText: '#2b1a0a',
   good: 0x7bbf5a,
   goodText: '#9be07a',
@@ -67,9 +69,17 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || null;
     this._setting = data?.setting ?? SETTING_MIN;
     this._launched = data?.launched ?? null;
-    this._message = data?.message ?? '';
+    this._message = data?.message ?? null;
     this._messageColor = data?.messageColor ?? C.cream;
+    if (this._message === null) {
+      // The welcome plays once; coming back gets the short line.
+      this._message = this.registry.get('shipWelcomed_propellant') ? T.repeat : `${T.open} ${T.task}`;
+      this.registry.set('shipWelcomed_propellant', true);
+    }
     this._focusId = null;
+    // The focus ring is for the keyboard. Until a key is pressed nothing is
+    // ringed, so no answer looks already chosen.
+    this._keyNav = data?.keyNav ?? false;
     this._controls = [];
     this._dragging = false;
     this._dirty = true;
@@ -86,6 +96,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._smallScreen = Math.min(cam.width, cam.height) < 500;
     this._design = loadResponsiveLayout(this, SHIP_PROPELLANT_LAYOUT_KEY);
     this.layout = this._design.objects;
+    this._storyBox = null;
 
     if (this._smallScreen) {
       enforceReadableText(this, overlayCameraFit({
@@ -106,6 +117,9 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._dimRect.setInteractive();
     this._layer = this.add.container(0, 0).setDepth(110);
 
+    const byPointer = () => { if (this._keyNav) { this._keyNav = false; this._dirty = true; } };
+    this.input.on('pointerdown', byPointer);
+    this.events.once('shutdown', () => this.input.off('pointerdown', byPointer));
     this.input.keyboard?.on('keydown', this._onKey, this);
     this.events.once('shutdown', () => this.input.keyboard?.off('keydown', this._onKey, this));
     const drag = (pointer) => { if (this._dragging && pointer.isDown) this._slideTo(pointer.worldX); };
@@ -139,7 +153,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
     if (portrait !== Boolean(this._design.portrait) || compact !== Boolean(this._design.compact)) {
       this.scene.restart({
         returnSceneKey: this._returnSceneKey, setting: this._setting, launched: this._launched,
-        message: this._message, messageColor: this._messageColor,
+        message: this._message, messageColor: this._messageColor, keyNav: this._keyNav,
       });
       return;
     }
@@ -149,7 +163,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
   _gs() { return this.registry.get('gameState') || {}; }
 
   _commit(next) {
-    this.registry.set('gameState', next);
+    persistPlayState(this, next);
     this._dirty = true;
   }
 
@@ -193,7 +207,8 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._launched = this._setting;
     const words = [T.outcome[r.result.status]];
     if (last) words.push(T.lastLaunch(last.startPush, last.finalSpeed));
-    this._say(words.join(' '), r.result.ok ? C.goodText : C.cream);
+    // The last launch gets its own line, so it is not read as this one.
+    this._say(words.join('\n'), r.result.ok ? C.goodText : C.cream);
     this._commit(r.state);
   }
 
@@ -247,8 +262,9 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._dirty = false;
     this._layer.removeAll(true);
     this._controls = [];
-    const L = this.layout;
     const progress = questProgress(this._gs(), QUEST);
+    this.layout = placeBench(this._design.objects, progress.step);
+    const L = this.layout;
 
     this._box(L.panel.x, L.panel.y, L.panel.w, L.panel.h, C.panel, C.panelEdge);
     this._text(L.title.x, L.title.y, T.title, { fontSize: '22px', fontStyle: 'bold', color: '#ffd27a' });
@@ -265,9 +281,12 @@ export default class ShipPropellantScene extends Phaser.Scene {
       selected: progress.step === 'test', disabled: progress.step === 'predict',
     });
     this._drawChoices(progress);
-    this._text(L.message.x, L.message.y, this._message, {
-      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
+    // Before the guess the message is the story, and it reads first.
+    const at = progress.step === 'predict' ? L.story : L.message;
+    const said = this._text(at.x, at.y, this._message, {
+      fontSize: '14px', color: this._messageColor, wordWrap: { width: at.w },
     });
+    this._storyBox = at === L.story ? { top: said.y, bottom: said.y + said.height } : null;
     this._drawFocus();
   }
 
@@ -290,7 +309,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
       return;
     }
     if (!entries.length) return;
-    this._text(c.x, c.y, heading, { fontSize: '12px', color: C.dimText });
+    this._text(c.x, c.y, heading, { fontSize: '13px', color: C.dimText });
     const n = entries.length;
     const bw = c.stacked ? c.w : (c.w - c.gap * (n - 1)) / n;
     entries.forEach((e, i) => {
@@ -316,7 +335,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
       const m = L[key];
       this._text(m.x, m.y, label, { fontSize: '14px', fontStyle: 'bold' });
       this._text(m.x + m.w, m.y, shown ? String(shown[field]) : T.notLaunched, {
-        fontSize: shown ? '14px' : '12px', color: shown ? C.cream : C.dimText,
+        fontSize: shown ? '14px' : '13px', color: shown ? C.cream : C.dimText,
       }).setOrigin(1, 0);
       const barY = m.y + m.h - m.barH;
       this._box(m.x, barY, m.w, m.barH, C.panel, C.insetEdge);
@@ -329,11 +348,11 @@ export default class ShipPropellantScene extends Phaser.Scene {
       g.fillRect(m.x + 2 + (m.w - 4) * (needed / METER_FULL), barY - 2, 2, m.barH + 4);
       this._add(g);
     });
-    this._text(L.line_hint.x, L.line_hint.y, T.lineHint, { fontSize: '12px', color: C.dimText });
+    this._text(L.line_hint.x, L.line_hint.y, T.lineHint, { fontSize: '13px', color: C.dimText });
     const lines = QUEST_RULES[QUEST].mustSee.map(
       (status) => `${T.checklist[status]}: ${progress.seen.includes(status) ? T.tried : T.notTried}`,
     );
-    this._text(L.tried.x, L.tried.y, lines.join('\n'), { fontSize: '12px', color: C.dimText });
+    this._text(L.tried.x, L.tried.y, lines.join('\n'), { fontSize: '13px', color: C.dimText });
   }
 
   _track() {
@@ -356,8 +375,8 @@ export default class ShipPropellantScene extends Phaser.Scene {
     this._add(g);
     const zone = this._add(this.add.zone(t.x + t.w / 2, t.y, t.w + s.knobR * 2, s.buttonH).setInteractive({ useHandCursor: true }));
     zone.on('pointerdown', (pointer) => { this._dragging = true; this._slideTo(pointer.worldX); });
-    this._text(t.x, s.y + s.h - 16, T.little, { fontSize: '12px', color: C.dimText });
-    this._text(t.x + t.w, s.y + s.h - 16, T.lot, { fontSize: '12px', color: C.dimText }).setOrigin(1, 0);
+    this._text(t.x, s.y + s.h - 16, T.little, { fontSize: '13px', color: C.dimText });
+    this._text(t.x + t.w, s.y + s.h - 16, T.lot, { fontSize: '13px', color: C.dimText }).setOrigin(1, 0);
   }
 
   /**
@@ -403,7 +422,7 @@ export default class ShipPropellantScene extends Phaser.Scene {
       c = live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
       this._focusId = c?.id || null;
     }
-    if (!c) return;
+    if (!c || !this._keyNav) return;
     const g = this.add.graphics();
     g.lineStyle(3, C.focus, 1);
     g.strokeRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
@@ -415,6 +434,14 @@ export default class ShipPropellantScene extends Phaser.Scene {
   _onKey(ev) {
     const k = ev.key;
     if (k === 'Escape') { this._close(); return; }
+    const moves = k === 'ArrowUp' || k === 'ArrowDown' || k === 'Tab';
+    const presses = k === 'Enter' || k === ' ';
+    if (!this._keyNav && (moves || presses || k === 'ArrowLeft' || k === 'ArrowRight')) {
+      this._keyNav = true;
+      this._dirty = true;
+      // The first key only shows the ring: nothing is pressed unseen.
+      if (moves || presses) { ev.preventDefault?.(); return; }
+    }
     if (k === 'ArrowLeft') this._setSetting(this._setting - 1);
     else if (k === 'ArrowRight') this._setSetting(this._setting + 1);
     else if (k === 'ArrowUp' || (k === 'Tab' && ev.shiftKey)) this._moveFocus(-1);
@@ -460,7 +487,8 @@ export default class ShipPropellantScene extends Phaser.Scene {
     const p = questProgress(this._gs(), QUEST);
     const last = this._lastReading();
     return {
-      step: p.step, seen: p.seen, setting: this._setting, launched: this._launched,
+      ring: this._keyNav ? this._focusId : null, story: this._storyBox,
+      questionY: this.layout.step.y, choicesY: this.layout.choices.y, step: p.step, seen: p.seen, setting: this._setting, launched: this._launched,
       startPush: last?.startPush ?? null, finalSpeed: last?.finalSpeed ?? null, message: this._message,
     };
   }

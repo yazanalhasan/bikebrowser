@@ -130,5 +130,11 @@ assert(learningAfter.topics?.flat_tire?.state === 'completed', 'learning topic s
 assert(learningAfter.stats?.questsCompleted === 1, 'learning stats preserved after resetGame');
 
 // ── Summary ────────────────────────────────────────────────────────
+// 8. The husbandry slice (#301) survives a save, and an old save has none
+saveGame({ ...loadGame(), husbandry: { done: { llama: { conceptId: 'c', at: 1 } }, predicted: { llama: true }, designLife: {} } });
+assert(loadGame().husbandry?.done?.llama?.at === 1, 'husbandry slice round-trips');
+resetGame();
+assert(loadGame().husbandry === undefined, 'a fresh save has no husbandry slice');
+
 console.log(`\n── Results: ${passed} passed, ${failed} failed ──\n`);
 process.exit(failed > 0 ? 1 : 0);

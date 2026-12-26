@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repair workshops • Art preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1160px;padding:14px;background:#152635;color:#ffefcc;font:600 16px system-ui}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:14px;flex-wrap:wrap}h1{font-size:24px;margin:0}small{color:#9accce}
+img{image-rendering:pixelated}section{position:relative}#room{width:100%;display:block}
+#models{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;padding-bottom:18%}
+#models img{max-width:56%;justify-self:center}button,select{font:inherit;padding:9px;color:inherit;background:#224458;border:2px solid #44848c;border-radius:10px;min-height:48px;cursor:pointer}
+button{flex:1}button[aria-pressed=true]{background:#14665e;border-color:#80edc2}
+aside{display:none}footer{padding:10px 0}
+@media(max-width:700px){body{font-size:14px}nav{gap:5px}button{padding:4px}aside{display:grid;gap:10px;margin:18px auto;background:#f4d9a1;color:#2a2021;text-align:center;border-radius:12px;padding:15px}aside img{margin:auto;max-height:220px}}
+@media(min-width:701px){section{width:min(100%,calc((100vh - 190px)*16/9));margin:auto}nav{width:min(100%,calc((100vh - 190px)*16/9));margin:auto}}
+</style>
+<header><h1>Repair workshops</h1><select aria-label="Workshop"></select></header>
+<section><img id="room" alt=""><div id="models"></div></section>
+<nav aria-label="Parts"></nav><aside></aside>
+<footer><small>Artwork preview · choose a workshop and a part</small></footer>
+<script>
+const sets=[
+ ['bicycle','Bike Practice Corner','flat_tire','brakes','true_wheel'],
+ ['ebike','Andes Workshop','battery_swap','cargo_rack','brake_cable'],
+ ['motorcycle','Steppe Workshop','air_filter','chain_tension','bleed_brakes'],
+ ['car','Salt-flat Garage','coolant','brake_pads','ev_conversion'],
+ ['dhow','Coastal Boatyard','caulk','sail','hull_patch'],
+ ['motorboat','Reef-side Dock','outboard','propeller','fuel_service'],
+ ['airplane','Highland Hangar','tire_brake','wing_patch','oil_change'],
+ ['spaceship','Launch-pad Assembly Bay','heat_tile','propellant_line','life_support']
+]
+const $=s=>document.querySelector(s)
+const url=s=>'../../public/game/rigs/'+s+'.png'
+const menu=$('select')
+for(const [id,title] of sets)menu.add(new Option(title,id))
+function display(n=0){
+ const [id,title,...parts]=sets[menu.selectedIndex]
+ $('#room').src=url('workshop_'+id)
+ $('#models').replaceChildren()
+ $('nav').replaceChildren()
+ parts.forEach((part,i)=>{
+   const label=part.replaceAll('_',' ').replace(/^./,x=>x.toUpperCase()).replace('Ev ','EV ')
+   const img=new Image()
+   img.src=url('rig_'+part)
+   img.alt=label
+   img.onload=()=>{img.style.width=img.naturalWidth*100/160+'%'}
+   $('#models').append(img)
+   const btn=document.createElement('button')
+   btn.textContent=label
+   btn.setAttribute('aria-pressed',String(i===n))
+   btn.onclick=()=>display(i)
+   $('nav').append(btn)
+   if(i===n){
+     const detail=new Image()
+     detail.src=img.src
+     detail.alt=label
+     detail.onload=()=>detail.style.width=detail.naturalWidth*2.6+'px'
+     $('aside').replaceChildren(detail,label)
+   }
+ })
+}
+menu.onchange=()=>display()
+display()
+</script>
+</html>

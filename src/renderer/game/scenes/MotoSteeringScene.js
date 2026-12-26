@@ -24,11 +24,13 @@ import { loadResponsiveLayout } from '../utils/loadLayout.js';
 import { applyOverlayCameraFit, stretchOverlayDim, overlayCameraFit } from '../utils/overlayCameraFit.js';
 import { enforceReadableText } from '../systems/readableText.js';
 import { expandSmallTapTargets } from '../systems/phoneReadable.js';
+import { METER_TONES } from '../systems/motoMeterTones.js';
 import {
   MOTORCYCLE_SYSTEMS, SETTING_MIN, SETTING_MAX, steeringResult, systemProgress,
-  completedSystems, recordPrediction, recordTest, recordName,
+  completedSystems, getMotorcycleSystem, recordPrediction, recordTest, recordName,
 } from '../systems/motorcycleBench.js';
 import { MOTORCYCLE_SYSTEM_TEXT, MOTO_STEERING_TEXT as T } from '../data/motorcycleText.js';
+import { persistPlayState } from '../systems/playPersist.js';
 
 export const MOTO_STEERING_SCENE_KEY = 'MotoSteeringScene';
 export const MOTO_STEERING_LAYOUT_KEY = 'motoSteeringLayout';
@@ -36,6 +38,7 @@ export const MOTO_STEERING_LAYOUT_PATH = 'layouts/moto-steering.layout.json';
 
 const SYSTEM = 'steering';
 const FONT = 'sans-serif';
+const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab', 'Enter', ' '];
 // Same warm workshop palette as the other benches.
 const C = Object.freeze({
   dim: 0x120c08,
@@ -53,7 +56,9 @@ const C = Object.freeze({
   goodText: '#9be07a',
   warnText: '#f7c561',
   focus: 0xfff1b8,
+  bad: 0xc8553d,
 });
+const TONE = Object.freeze({ good: C.good, mid: C.amber, bad: C.bad });
 
 export default class MotoSteeringScene extends Phaser.Scene {
   constructor() {
@@ -64,9 +69,18 @@ export default class MotoSteeringScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || null;
     this._setting = data?.setting ?? Math.round((SETTING_MIN + SETTING_MAX) / 2);
     this._ridden = data?.ridden ?? null;
-    this._message = data?.message ?? '';
+    this._message = data?.message ?? T.intro.join('\n');
     this._messageColor = data?.messageColor ?? C.cream;
+    this._at = data?.at ?? 0;
+    // Choices are shown in a shuffled order (DIALOGUE.md section 10).
+    const system = getMotorcycleSystem(SYSTEM);
+    this._order = data?.order ?? {
+      predictions: Phaser.Utils.Array.Shuffle([...system.predictions]),
+      names: Phaser.Utils.Array.Shuffle([...system.names]),
+    };
     this._focusId = null;
+    // The focus ring is for a keyboard; on touch it would look like a picked answer.
+    this._keys = data?.keys ?? false;
     this._controls = [];
     this._dragging = false;
     this._dirty = true;
@@ -136,7 +150,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
     if (portrait !== Boolean(this._design.portrait) || compact !== Boolean(this._design.compact)) {
       this.scene.restart({
         returnSceneKey: this._returnSceneKey, setting: this._setting, ridden: this._ridden,
-        message: this._message, messageColor: this._messageColor,
+        message: this._message, messageColor: this._messageColor, keys: this._keys, at: this._at, order: this._order,
       });
       return;
     }
@@ -146,13 +160,28 @@ export default class MotoSteeringScene extends Phaser.Scene {
   _gs() { return this.registry.get('gameState') || {}; }
 
   _commit(next) {
-    this.registry.set('gameState', next);
+    persistPlayState(this, next);
     this._dirty = true;
   }
 
   _say(text, color = C.cream) {
     this._message = text;
     this._messageColor = color;
+    this._at = 0;
+    this._dirty = true;
+  }
+
+  // The story is read one line at a time, and the choices wait for the last.
+
+  _lines() { return this._message.split('\n').filter(Boolean); }
+
+  _unread() { return this._at < this._lines().length - 1; }
+
+  _next() {
+    if (!this._unread()) return;
+    this._at += 1;
+    // A keyboard reader pressing Next again and again must not land on an answer.
+    if (!this._unread()) this._keys = false;
     this._dirty = true;
   }
 
@@ -234,6 +263,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
     const control = { id, x, y, w, h, label, disabled, onClick };
     zone.on('pointerdown', () => {
       if (disabled) return;
+      this._pointing();
       this._focusId = id;
       onClick();
     });
@@ -254,6 +284,13 @@ export default class MotoSteeringScene extends Phaser.Scene {
     });
     this._button('close', L.close.x - L.close.r, L.close.y - L.close.r, L.close.r * 2, L.close.r * 2, T.close, () => this._close());
 
+    // Story first, then the question, then the choices.
+    this._text(L.message.x, L.message.y, this._lines()[this._at] ?? '', {
+      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
+    });
+    if (this._unread()) {
+      this._button('next', L.next.x, L.next.y, L.next.w, L.next.h, T.next, () => this._next(), { selected: true });
+    }
     const words = MOTORCYCLE_SYSTEM_TEXT[SYSTEM];
     const step = { predict: words.question, test: T.testStep, name: T.nameStep, done: T.doneStep }[progress.step];
     this._text(L.step.x, L.step.y, step, { fontSize: '15px', fontStyle: 'bold', wordWrap: { width: L.step.w } });
@@ -265,9 +302,6 @@ export default class MotoSteeringScene extends Phaser.Scene {
       selected: progress.step === 'test', disabled: progress.step === 'predict',
     });
     this._drawChoices(progress, words);
-    this._text(L.message.x, L.message.y, this._message, {
-      fontSize: '14px', color: this._messageColor, wordWrap: { width: L.message.w },
-    });
     this._drawFocus();
   }
 
@@ -277,10 +311,10 @@ export default class MotoSteeringScene extends Phaser.Scene {
     let heading = '';
     if (progress.step === 'predict') {
       heading = T.guessHeading;
-      entries = Object.entries(words.predictions).map(([id, label]) => ({ id: `guess_${id}`, label, press: () => this._guess(id) }));
+      entries = this._order.predictions.map((id) => ({ id: `guess_${id}`, label: words.predictions[id], press: () => this._guess(id) }));
     } else if (progress.step === 'name') {
       heading = T.nameHeading;
-      entries = words.nameOrder.map((id) => ({ id: `name_${id}`, label: words.names[id], press: () => this._name(id) }));
+      entries = this._order.names.map((id) => ({ id: `name_${id}`, label: words.names[id], press: () => this._name(id) }));
     } else if (progress.step === 'done') {
       this._box(c.x, c.y + c.headH, c.w, c.btnH, C.inset, C.good);
       this._text(c.x + c.w / 2, c.y + c.headH + c.btnH / 2, words.names[progress.named], {
@@ -288,7 +322,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
       }).setOrigin(0.5);
       return;
     }
-    if (!entries.length) return;
+    if (!entries.length || this._unread()) return;
     this._text(c.x, c.y, heading, { fontSize: '12px', color: C.dimText });
     const n = entries.length;
     const bw = c.stacked ? c.w : (c.w - c.gap * (n - 1)) / n;
@@ -304,14 +338,15 @@ export default class MotoSteeringScene extends Phaser.Scene {
     this._box(L.meters.x, L.meters.y, L.meters.w, L.meters.h, C.inset, C.insetEdge);
     // Readings belong to the setting that was ridden; a moved fork has not been.
     const shown = this._ridden === this._setting ? steeringResult(this._ridden) : null;
-    [['meter_stability', 'stability', C.good], ['meter_agility', 'agility', C.amber]].forEach(([key, field, color]) => {
+    const tones = shown ? METER_TONES[SYSTEM][shown.outcome] : [];
+    [['meter_stability', 'stability'], ['meter_agility', 'agility']].forEach(([key, field], i) => {
       const m = L[key];
       this._text(m.x, m.y, T[field], { fontSize: '14px', fontStyle: 'bold' });
       const barY = m.y + m.h - m.barH;
       this._box(m.x, barY, m.w, m.barH, C.panel, C.insetEdge);
       if (shown) {
         const g = this.add.graphics();
-        g.fillStyle(color, 1);
+        g.fillStyle(TONE[tones[i]], 1);
         g.fillRect(m.x + 2, barY + 2, (m.w - 4) * (shown[field] / 100), m.barH - 4);
         this._add(g);
       } else {
@@ -343,7 +378,7 @@ export default class MotoSteeringScene extends Phaser.Scene {
     g.fillCircle(t.x + t.w * share, t.y, s.knobR);
     this._add(g);
     const zone = this._add(this.add.zone(t.x + t.w / 2, t.y, t.w + s.knobR * 2, s.buttonH).setInteractive({ useHandCursor: true }));
-    zone.on('pointerdown', (pointer) => { this._dragging = true; this._slideTo(pointer.worldX); });
+    zone.on('pointerdown', (pointer) => { this._pointing(); this._dragging = true; this._slideTo(pointer.worldX); });
     this._text(t.x, s.y + s.h - 16, T.steep, { fontSize: '12px', color: C.dimText });
     this._text(t.x + t.w, s.y + s.h - 16, T.laidBack, { fontSize: '12px', color: C.dimText }).setOrigin(1, 0);
   }
@@ -396,10 +431,10 @@ export default class MotoSteeringScene extends Phaser.Scene {
     const live = this._controls.filter((c) => !c.disabled && c.id !== 'close');
     let c = this._controls.find((k) => k.id === this._focusId && !k.disabled);
     if (!c) {
-      c = live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
+      c = live.find((k) => k.id === 'next') || live.find((k) => /^(guess_|name_)/.test(k.id)) || live.find((k) => k.id === 'test') || live[0];
       this._focusId = c?.id || null;
     }
-    if (!c) return;
+    if (!c || !this._keys) return;
     const g = this.add.graphics();
     g.lineStyle(3, C.focus, 1);
     g.strokeRect(c.x - 2, c.y - 2, c.w + 4, c.h + 4);
@@ -408,18 +443,32 @@ export default class MotoSteeringScene extends Phaser.Scene {
 
   // ── keyboard ───────────────────────────────────────────────────────────────
 
+  /** A mouse or finger needs no ring. */
+  _pointing() {
+    if (!this._keys) return;
+    this._keys = false;
+    this._dirty = true;
+  }
+
   _onKey(ev) {
     const k = ev.key;
     if (k === 'Escape') { this._close(); return; }
+    if (!KEYS.includes(k)) return;
+    ev.preventDefault?.();
+    // The first key shows the ring and presses nothing.
+    if (!this._keys) {
+      this._keys = true;
+      this._dirty = true;
+      if (k !== 'ArrowLeft' && k !== 'ArrowRight') return;
+    }
     if (k === 'ArrowLeft') this._setSetting(this._setting - 1);
     else if (k === 'ArrowRight') this._setSetting(this._setting + 1);
     else if (k === 'ArrowUp' || (k === 'Tab' && ev.shiftKey)) this._moveFocus(-1);
     else if (k === 'ArrowDown' || k === 'Tab') this._moveFocus(1);
-    else if (k === 'Enter' || k === ' ') {
+    else {
       const c = this._controls.find((x) => x.id === this._focusId);
       if (c && !c.disabled) c.onClick();
-    } else return;
-    ev.preventDefault?.();
+    }
   }
 
   _moveFocus(step) {
@@ -452,8 +501,34 @@ export default class MotoSteeringScene extends Phaser.Scene {
     ];
   }
 
+  /** Sentences that collide with each other or leave the panel. */
+  debugTextProblems() {
+    const p = this.layout.panel;
+    const texts = this._layer.list
+      .filter((o) => o.type === 'Text' && o.text)
+      .map((o) => ({ text: o.text.slice(0, 40), b: o.getBounds() }));
+    const problems = texts
+      .filter(({ b }) => b.x < p.x || b.y < p.y || b.right > p.x + p.w || b.bottom > p.y + p.h)
+      .map(({ text }) => `outside the panel: ${text}`);
+    texts.forEach((a, i) => texts.slice(i + 1).forEach((c) => {
+      const w = Math.min(a.b.right, c.b.right) - Math.max(a.b.x, c.b.x);
+      const h = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.y, c.b.y);
+      if (w > 1 && h > 1) problems.push(`overlap: ${a.text} / ${c.text}`);
+    }));
+    return problems;
+  }
+
+  /** Where the story line starts, in CSS pixels. */
+  debugStoryTop() {
+    const cam = this.cameras.main;
+    const box = this.game.canvas.getBoundingClientRect();
+    return (this.layout.message.y - cam.worldView.y) * cam.zoom * (box.height / this.game.canvas.height) + box.top;
+  }
+
   debugState() {
     const p = systemProgress(this._gs(), SYSTEM);
-    return { step: p.step, seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message };
+    return { step: p.step, seen: p.seen, setting: this._setting, ridden: this._ridden, message: this._message,
+      line: this._lines()[this._at] ?? '', unread: this._unread(),
+      ring: this._keys ? this._focusId : null };
   }
 }

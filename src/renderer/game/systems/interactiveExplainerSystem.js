@@ -41,15 +41,21 @@ export function completeInteractiveExplainer(scene, data = {}) {
     scene.scene.resume(returnSceneKey);
   }
 
-  const nextStep = getCurrentStep(state);
-  const completionDialog = nextStep ? {
-    speaker: nextStep.type === 'quiz' ? 'Zuzu (thinking)' : explainer?.speaker || getActiveQuest(state)?.giver || 'Guide',
-    text: nextStep.text,
-    choices: nextStep.type === 'quiz' ? shownChoices(nextStep) : null,
-    step: nextStep,
-  } : null;
+  const completionDialog = dialogAfterExplainer(state, explainer);
 
   if (explainer?.cognitiveQuestId && getCognitiveQuest(explainer.cognitiveQuestId) && returnSceneKey) {
+    // The repair step is already saved, so the unanswered question has to be
+    // saved too or a reload skips it and its reward.
+    state = {
+      ...state,
+      pendingCognitive: {
+        questId: explainer.cognitiveQuestId,
+        explainerId: explainer.id,
+        jobQuestId: state.activeQuest?.id || null,
+      },
+    };
+    scene.registry.set('gameState', state);
+    saveGame(state);
     scene.scene.pause(returnSceneKey);
     scene.scene.launch(COGNITIVE_SCENE_KEY, {
       questId: explainer.cognitiveQuestId,
@@ -66,6 +72,38 @@ export function completeInteractiveExplainer(scene, data = {}) {
   }
 
   return state;
+}
+
+function dialogAfterExplainer(state, explainer) {
+  const nextStep = getCurrentStep(state);
+  if (!nextStep) return null;
+  return {
+    speaker: nextStep.type === 'quiz' ? 'Zuzu (thinking)' : explainer?.speaker || getActiveQuest(state)?.giver || 'Guide',
+    text: nextStep.text,
+    choices: nextStep.type === 'quiz' ? shownChoices(nextStep) : null,
+    step: nextStep,
+  };
+}
+
+/**
+ * Reopen the question a reload interrupted, when the child comes back to the
+ * job it belongs to. Returns true when it did.
+ */
+export function resumePendingCognitive(scene) {
+  const state = scene.registry.get('gameState');
+  const pending = state?.pendingCognitive;
+  if (!pending || state.activeQuest?.id !== pending.jobQuestId) return false;
+  if (!getCognitiveQuest(pending.questId)) return false;
+
+  const returnSceneKey = scene.scene.key;
+  scene.registry.set('dialogEvent', null);
+  scene.scene.pause(returnSceneKey);
+  scene.scene.launch(COGNITIVE_SCENE_KEY, {
+    questId: pending.questId,
+    returnSceneKey,
+    completionDialog: dialogAfterExplainer(state, getExplainer(pending.explainerId)),
+  });
+  return true;
 }
 
 export function cancelInteractiveExplainer(scene, data = {}) {

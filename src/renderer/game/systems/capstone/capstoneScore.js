@@ -2,7 +2,8 @@
  * Capstone score and planetary-protection checks (CAP-S2, board card #373).
  *
  * PURE rules from docs/SPACE_CAPSTONE.md s6 and s7. All numbers are game
- * units. A failed run still gets a score and a next-step hint; nothing is
+ * units. Staying alive is not enough: stability, efficiency and resilience are
+ * earned only by a culture that reaches the world's `thriveAt` fitness. A failed run still gets a score and a next-step hint; nothing is
  * destroyed and replay is always open. Hint text states game rules only, no
  * real-world facts.
  */
@@ -100,7 +101,7 @@ const CONDITION_HINTS = Object.freeze({
   poor_soil: 'The soil was too poor.',
 });
 
-function hintsFor({ endState, parts, useless, overBudget, protection }) {
+function hintsFor({ endState, parts, thriving, useless, overBudget, protection }) {
   const hints = [];
   const c = endState.collapsed;
   if (c?.reason === 'hazard') {
@@ -108,9 +109,10 @@ function hintsFor({ endState, parts, useless, overBudget, protection }) {
   } else if (c) {
     hints.push(`${CONDITION_HINTS[c.condition] ?? 'The world was too harsh.'} Try a module that helps with it, or raise the pressure in steps.`);
   }
-  if (!c && parts.fit < PART_MAX.fit / 2) {
+  if (!c && (!thriving || parts.fit < PART_MAX.fit / 2)) {
     const worst = endState.lastHardest;
-    hints.push(`${CONDITION_HINTS[worst] ?? 'The world is still hard on your culture.'} What else would help?`);
+    const holding = thriving ? '' : 'Your culture is only just hanging on. ';
+    hints.push(`${holding}${CONDITION_HINTS[worst] ?? 'The world is still hard on your culture.'} What else would help?`);
   }
   if (overBudget) hints.push('This design needs more than the ship can carry. Take less.');
   if (useless.length) hints.push('Some modules cost more than they give here. Try leaving one out.');
@@ -136,7 +138,8 @@ export function scoreRun(run, world, loadout, protection) {
     || endState.generation > (limits.generationBudget ?? Infinity);
 
   const fitness = alive ? evaluate(endState, world) : 0;
-  const cycles = alive
+  const thriving = alive && fitness >= world.thriveAt;
+  const cycles = thriving
     ? history.slice(1).slice(-CYCLES).filter((h) => h.pressure === 1 && h.meanFitness >= STABLE_FITNESS).length
     : 0;
   const useless = deadWeight(endState.modules, world);
@@ -145,9 +148,9 @@ export function scoreRun(run, world, loadout, protection) {
   const parts = {
     fit: Math.round(fitness * PART_MAX.fit),
     stability: cycles * (PART_MAX.stability / CYCLES),
-    efficiency: fitness > 0 && !overBudget
+    efficiency: thriving && !overBudget
       ? Math.max(0, PART_MAX.efficiency - DEADWEIGHT_COST * useless.length) : 0,
-    resilience: alive && events.some((e) => e.type === 'hazard_survived') ? PART_MAX.resilience : 0,
+    resilience: thriving && events.some((e) => e.type === 'hazard_survived') ? PART_MAX.resilience : 0,
     stewardship: Math.round((check.items.filter((i) => i.ok).length / check.items.length) * PART_MAX.stewardship),
   };
   const total = Object.values(parts).reduce((s, v) => s + v, 0);
@@ -156,6 +159,6 @@ export function scoreRun(run, world, loadout, protection) {
     parts,
     total,
     stars: STAR_TOTALS.filter((t) => total >= t).length,
-    hints: hintsFor({ endState: { ...endState, lastHardest }, parts, useless, overBudget, protection: check }),
+    hints: hintsFor({ endState: { ...endState, lastHardest }, parts, thriving, useless, overBudget, protection: check }),
   };
 }

@@ -179,11 +179,9 @@ test('Round 2 / Issue 1: the 350ms post-dialog grace window really blocks world 
 });
 
 test('Round 2 / Issue 1: delayed repair-step dialogs never reopen after the scene is left', () => {
-  const timers = [...STREET_BLOCK.matchAll(/this\._pendingStepTimer = this\.time\.delayedCall\(650, \(\) => \{([\s\S]*?)\n\s*\}\);/g)];
-  assert.equal(timers.length, 2, 'expected the Ramirez and Chen repair delayed-step timers');
-  for (const m of timers) {
-    assert.match(m[1], /if \(!this\.scene\?\.isActive\?\.\(\)\) return;/, 'delayed step must bail out once the scene is no longer active');
-  }
+  // The next step waits behind the result line until Continue, so there is
+  // no timer left to fire after the scene is gone.
+  assert.doesNotMatch(STREET_BLOCK, /_pendingStepTimer/, 'no delayed repair-step dialog');
 });
 
 test('Round 2 / Issue 4: Escape closes the Quest Board specifically', () => {

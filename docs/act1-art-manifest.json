@@ -3836,7 +3836,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Backgrounds/lab_interior_wall.png",
       "kind": "scene_ground",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "scenes": "MaterialLabScene/ThermalRigScene",
+      "scenes": "MaterialLabScene/ThermalRigScene/BioLabScene",
       "replaces": "flat add.rectangle/graphics fill",
       "size": [
         1920,
@@ -7292,7 +7292,7 @@
       "source_path": "/workspace/bbsrc/eb/BikeBrowserWorld/Assets/Backgrounds/garage_floor_tile.png",
       "kind": "scene_ground",
       "source_branch": "eb/p0-defect-sweep@a0d706d",
-      "scenes": "ZuzuGarageScene",
+      "scenes": "ZuzuGarageScene, RepairRigScene",
       "replaces": "flat add.rectangle/graphics fill",
       "size": [
         96,
@@ -11230,6 +11230,1990 @@
       "qa": {
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
+      }
+    },
+    {
+      "slot": "lab_gallery",
+      "target_repo_path": "public/assets/game/act1/grounds/lab_gallery.png",
+      "kind": "scene_ground",
+      "anchor_hint": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "e51c35a11d7da6e88fb3e3e682e169417576198a9edb314f76687c3acf4155d7",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_alpine",
+      "target_repo_path": "public/assets/game/act1/props/lab_alpine.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        118
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "72840b1694d87f340080c92cc75f8123e2310c92b9271f1e364a5fa910ce121c",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_bottle",
+      "target_repo_path": "public/assets/game/act1/props/lab_bottle.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        21,
+        32
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "6be75cc4a1e33f49b681bd1c505fb3dfee610fa05f94cf46bea0507a8fd768a2",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_capstone_link",
+      "target_repo_path": "public/assets/game/act1/props/lab_capstone_link.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        116
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "064a2e3e181ea212fcf91994595f02de414384fbb9ed9067bf7c1a901295c63b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_cell",
+      "target_repo_path": "public/assets/game/act1/props/lab_cell.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        118
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "fd66ab879df868799874b39f02851a9dd12dcb910033c14047c67489e10ac3a2",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_desk",
+      "target_repo_path": "public/assets/game/act1/props/lab_desk.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        42
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "c6c4f0dc80e3f6f4f1368a6975ef5227bd07a7a1cd256aab73d699ba7190627b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_dial",
+      "target_repo_path": "public/assets/game/act1/props/lab_dial.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        21,
+        21
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "ccb7d2c03cb6a37132f8b0e7b95de641376faf32816877f270724ef01bafcf12",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_folding",
+      "target_repo_path": "public/assets/game/act1/props/lab_folding.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        111
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "d108678cba8bb3a345817ac537114648fe3d51555a8183e7eee099b91921d029",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_lamp",
+      "target_repo_path": "public/assets/game/act1/props/lab_lamp.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        35,
+        57
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "838abf9640abce2254562725bcdbf3f87f1192a678c5b267fe88a40521a199a6",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_life_needs",
+      "target_repo_path": "public/assets/game/act1/props/lab_life_needs.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        140
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "7a200b446e5e3a3f4cff5292d3ecada54b1cb52405b330b2a28fa8da6c2e203b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_membrane",
+      "target_repo_path": "public/assets/game/act1/props/lab_membrane.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        116
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "99f2397f1ec6c7b81be1477a3216c9f5ef54f5a9a5881bbf302c300ae4198942",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_plant",
+      "target_repo_path": "public/assets/game/act1/props/lab_plant.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        83,
+        104
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "1f930ad530687e91d8ebddedaa450cc079e129e67734ae184d5567aa7b18e9e7",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_reef",
+      "target_repo_path": "public/assets/game/act1/props/lab_reef.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        116
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "94345ce0a1b4b27d24c84d3af3974a71d8dcc12a56f6050e891a3279e51bbebf",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_thin_air",
+      "target_repo_path": "public/assets/game/act1/props/lab_thin_air.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        153,
+        121
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "a4585afb93ce13eeeefa6e1b0b369c0775a3aec73da5777d1baf2d0b8b02031b",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_watering_can",
+      "target_repo_path": "public/assets/game/act1/props/lab_watering_can.png",
+      "kind": "world_prop",
+      "anchor_hint": "ground",
+      "size": [
+        47,
+        26
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "4c018a0f22d5a53dae28177e02cb786b390e1922cb10764abd5894371ea3f599",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "lab_locked",
+      "target_repo_path": "public/assets/game/act1/ui/lab_locked.png",
+      "kind": "ui_icon",
+      "anchor_hint": "icon",
+      "size": [
+        38,
+        43
+      ],
+      "scenes": "Biology lab gallery, BioLab",
+      "status": "reference",
+      "origin": "authored",
+      "source": "Original pixel geometry",
+      "sha256": "4d168f04e303c8f1b70f414d167c48ee596c7faae19f2571b61fdd823dae3fa7",
+      "provenance": {
+        "tool": "Python / Pillow",
+        "script": "scripts/art/lab626/draw.py",
+        "seed": 626,
+        "date": "2026-12-25"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone gallery preview. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_air_filter",
+      "target_repo_path": "public/game/rigs/rig_air_filter.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        62
+      ],
+      "sha256": "a2423d24f1ab6ffe1eb4758e3fa9ac9770e7924a43ae88d6c9f05c53434558e1",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_battery_swap",
+      "target_repo_path": "public/game/rigs/rig_battery_swap.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        65
+      ],
+      "sha256": "134e389fad7101a3805c9535b81f4b0c2710126eba982d0459487fe6456fcc5c",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_bleed_brakes",
+      "target_repo_path": "public/game/rigs/rig_bleed_brakes.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        76,
+        72
+      ],
+      "sha256": "6117100d2f40f90c3962a52d37d476085335244eeaaca7ba7d4b614314194f19",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_brake_cable",
+      "target_repo_path": "public/game/rigs/rig_brake_cable.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        75,
+        60
+      ],
+      "sha256": "a7655d258a64dfdaf102e295b1cd8d5d48c23e811d32d15cce9e8ce08922b888",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_brake_pads",
+      "target_repo_path": "public/game/rigs/rig_brake_pads.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        71,
+        64
+      ],
+      "sha256": "39fb0001d9c960f5aa310b24f5d772846d4118a94a9949c765146f16f6b86360",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_brakes",
+      "target_repo_path": "public/game/rigs/rig_brakes.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        69,
+        80
+      ],
+      "sha256": "6805a6ec6504e53d79b60bbb3eaeb18b8c3c0a8623ad8935c24d514b00edf037",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_cargo_rack",
+      "target_repo_path": "public/game/rigs/rig_cargo_rack.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        73
+      ],
+      "sha256": "e7d8d2f30078ba9a63587b1002bb7ca06733d56b89c6a483760e6d4656bf1c60",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_caulk",
+      "target_repo_path": "public/game/rigs/rig_caulk.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        69
+      ],
+      "sha256": "13b3f4ca2f4e3cf471b6393d09dfc217ff132663f733fe7c6abebda85fd8e001",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_chain_tension",
+      "target_repo_path": "public/game/rigs/rig_chain_tension.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        77,
+        39
+      ],
+      "sha256": "c877e40c3123beb9013bf8eca719a48403f17a91d63400d572f39417edbc14ec",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_coolant",
+      "target_repo_path": "public/game/rigs/rig_coolant.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        76,
+        73
+      ],
+      "sha256": "6e5e68aae1acf1a303f36044588d386d7e62da073ddae079111546dc2f86bf70",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_ev_conversion",
+      "target_repo_path": "public/game/rigs/rig_ev_conversion.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        53
+      ],
+      "sha256": "8a22c2821210d63dc6ba05a82c23082a45fce992ef391cee5036c68864c63e7e",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_flat_tire",
+      "target_repo_path": "public/game/rigs/rig_flat_tire.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        71
+      ],
+      "sha256": "f8ca6748b2766680652fd90b2a708186f5d1207160d33722e2fe5a4af97070de",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_fuel_service",
+      "target_repo_path": "public/game/rigs/rig_fuel_service.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        61
+      ],
+      "sha256": "ce9bcfcb5d8d5b1d1ab84dee7eeb28416bc48057d2446a89541334505fbaf9f9",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_heat_tile",
+      "target_repo_path": "public/game/rigs/rig_heat_tile.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        57
+      ],
+      "sha256": "e58389a441a46e93bb77245a61f99f9d618a6bc98aff0e6890e0d819ac4e04a0",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_hull_patch",
+      "target_repo_path": "public/game/rigs/rig_hull_patch.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        60
+      ],
+      "sha256": "302f98832ec7d67d7171eca45eeaf9f3a03dfb99acc08657c7b7f33be99e9e2d",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_life_support",
+      "target_repo_path": "public/game/rigs/rig_life_support.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        48,
+        78
+      ],
+      "sha256": "872c132bd9cae1d0309b49fc9f5efbf572a274c708e0d3e738d9580d241c0563",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_oil_change",
+      "target_repo_path": "public/game/rigs/rig_oil_change.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        68,
+        61
+      ],
+      "sha256": "5381db75ce7887684d61aab46416fded682113a3ea8ebd275fdebeb934fae7fd",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_outboard",
+      "target_repo_path": "public/game/rigs/rig_outboard.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        66,
+        76
+      ],
+      "sha256": "708e310d5ee0d2e343bf444036c0d3d69fc98e315ce06b7ab695499717020ec8",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_propellant_line",
+      "target_repo_path": "public/game/rigs/rig_propellant_line.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        86,
+        65
+      ],
+      "sha256": "3894601b204861ad36283ddffce5b2e25d5c72a78209d578f30ec337284ed2f8",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_propeller",
+      "target_repo_path": "public/game/rigs/rig_propeller.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        61,
+        66
+      ],
+      "sha256": "a366f15e692bcb9fd52d015ab90132d64ea9d6b1d632512511e8f7473306c119",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_sail",
+      "target_repo_path": "public/game/rigs/rig_sail.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        78
+      ],
+      "sha256": "6658ad9ac3033557ae28db4332e7cad2947f05c032ca486a13fb8176369bc6a8",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_tire_brake",
+      "target_repo_path": "public/game/rigs/rig_tire_brake.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        77
+      ],
+      "sha256": "6f8ea861eb3db4d024e67e1bc4d8ab0ef3b1cfd5b522d747846f8fadc9427f57",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_true_wheel",
+      "target_repo_path": "public/game/rigs/rig_true_wheel.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        82,
+        78
+      ],
+      "sha256": "34c4f4aba704cd70a2ebb3fad1084b9d996418ab4551eb63343b838c1fe9ca7f",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "rig_wing_patch",
+      "target_repo_path": "public/game/rigs/rig_wing_patch.png",
+      "kind": "world_prop",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+      "size": [
+        74,
+        60
+      ],
+      "sha256": "c5eefc43e94253d7fd0c389fc60533b169a1265a77d4dc1ffcfb1967031bebc7",
+      "scenes": "Repair workshops",
+      "anchor_hint": "ground",
+      "provenance": {
+        "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/parts.py",
+        "post": "scripts/art/rigs/finish.lua"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_airplane",
+      "target_repo_path": "public/game/rigs/workshop_airplane.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ec200fa31fc34d23ad3a5d5f6e0bc17d7ef46532eeda501d64a2eb5b2fe03fe6",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_bicycle",
+      "target_repo_path": "public/game/rigs/workshop_bicycle.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "96765e85835e5a839d51ef8be7d462fec35e3c121e204ecbf6c58e2f7665eac5",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_car",
+      "target_repo_path": "public/game/rigs/workshop_car.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2df94cda7c0970232d97d2ee6429cbdf857e2d2c914085b492f3c72e9125f0a0",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_dhow",
+      "target_repo_path": "public/game/rigs/workshop_dhow.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4097092395e8afae14ef21da2efb50b677c7a9c871348bcc0c97febe6bac9127",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_ebike",
+      "target_repo_path": "public/game/rigs/workshop_ebike.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2e1b76ca83ce6a6e886389acc2f139a8320c897a1edb43fad09b51dee06c03ee",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_motorboat",
+      "target_repo_path": "public/game/rigs/workshop_motorboat.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1c522196f5ebcf336d8820c29b9160f4af0ac3c53a237b4d20545bb5d86a00ca",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_motorcycle",
+      "target_repo_path": "public/game/rigs/workshop_motorcycle.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "33e4ce84a0ae4681e2b8ef75d34413adc1eb4fd5e9cbf2d37b130d7de4c145e6",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "workshop_spaceship",
+      "target_repo_path": "public/game/rigs/workshop_spaceship.png",
+      "kind": "scene_ground",
+      "origin": "authored",
+      "status": "reference",
+      "source": "Pillow original pixel geometry",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4fc794ce2f7b81533b022a758d6751a691d8668adee1bc29150f44e4a643815d",
+      "scenes": "Repair workshops",
+      "anchor_hint": "backdrop",
+      "provenance": {
+        "tool": "Pillow original pixel geometry",
+        "date": "2026-12-25",
+        "script": "scripts/art/rigs/shops.py",
+        "post": "4x nearest scaling"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      }
+    },
+    {
+      "slot": "andes_zone_machu_picchu",
+      "target_repo_path": "public/game/andes-zones/andes_zone_machu_picchu.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+      "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+      "size": [
+        336,
+        192
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "286b836b19defe1a47157809bf0d1cf6e027fd8e67ddd79bc2768294b2bc36cd",
+      "qa": {
+        "score": 4,
+        "notes": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+        "prompt": "the ruins of Machu Picchu in the Peruvian Andes: many long curved green grass-covered stone terraces stepping down a steep ridge, small grey dry-stone buildings with steep thatched roofs on the ridge, a sharp tall forested peak rising behind like Huayna Picchu, white clouds drifting through the valley, deep green mountains, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+        "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, waterfall, desert, snow field, city, wall of bricks, ",
+        "seed": 5,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1344x768",
+        "post": "nearest 4x down to 336x192, 48-colour median cut",
+        "raw_sha256": "15f4d3544e3d605a8d776380263b0baf54bec52e69849dbd221978378f0d748b",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_zone_qhapaq_nan",
+      "target_repo_path": "public/game/andes-zones/andes_zone_qhapaq_nan.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+      "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+      "size": [
+        336,
+        192
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "0165734702ffaf15c32b06831ee6f729419b565a81c7bee71a0ca106fb9068d3",
+      "qa": {
+        "score": 4,
+        "notes": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+        "prompt": "the Inca road Qhapaq Nan in the high Andes: a narrow path of flat fitted grey stones and stone steps winding up a grassy mountain pass, low dry-stone walls along the edges, yellow ichu grass, snow-capped peaks and a pale blue sky in the distance, nobody on the road, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+        "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, asphalt, railway, bridge, modern road, car, ",
+        "seed": 6,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1344x768",
+        "post": "nearest 4x down to 336x192, 48-colour median cut",
+        "raw_sha256": "c48230a00ac68bb21497275695eceb1553233c208b29f48f353a2038ab255607",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "andes_zone_titicaca",
+      "target_repo_path": "public/game/andes-zones/andes_zone_titicaca.png",
+      "origin": "generated",
+      "kind": "scene_ground",
+      "replaces": "procedural zone ground (Act 2 Altiplano scene)",
+      "scenes": "Altiplano scene zones (Machu Picchu, Qhapaq Nan, Lake Titicaca)",
+      "size": [
+        336,
+        192
+      ],
+      "anchor_hint": "backdrop",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "c8ec87739827a8fbed652447e14ba3af103aad8de57dd5c48a724902bfdb5b26",
+      "qa": {
+        "score": 4,
+        "notes": "Andes zones 2026-12-25: reviewed on a contact sheet of 6 seeds per zone and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no people, no text, no flag; status reference pending owner curation"
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_andes_zones.py (cb.workflow, 1344x768) then nearest-neighbour 4x down + 48-colour median-cut palette",
+        "prompt": "Lake Titicaca high in the Andes: a wide calm deep blue lake, two traditional golden totora reed boats with curved raised bow and stern floating on the water, a small floating island of yellow reeds, snow-capped peaks and low brown hills far away across the water, clear pale sky, nobody aboard, pixel art game backdrop, 16-bit SNES era, wide side-view landscape, soft light from the top left, bright warm saturated palette, clear readable shapes, no text",
+        "negative_prompt": "photo, photograph, realistic, blurry, text, letters, numbers, logo, watermark, signature, border, frame, person, people, human, tourist, crowd, hand, face, flag, soldier, weapon, car, building signs, modern, sea, ocean, beach, palm, sailboat, motor boat, cruise, pier, houses, ",
+        "seed": 3,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1344x768",
+        "post": "nearest 4x down to 336x192, 48-colour median cut",
+        "raw_sha256": "a3199972c9b472482b8e95f65dd0ea18bd074c0be40ccc3eeb986da33306d535",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "upgrade_suspension",
+      "target_repo_path": "public/game/ebike-andes/upgrade_suspension.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "e5d523dc28b52fee36e5f0c8152fc19ab8150d64b4df4d2e5dc6d9b8d0adf502",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_suspension_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_suspension_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "db44e182f2ef372b537ba8a24768cbfedaa4789ccad6ed06de830800de9780b2",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_suspension_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_suspension_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "2eb4c784bdec6aeeeb35e06dca5bd253b8586dcaf1c15d4b1f1814273669794a",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_cargo_rack",
+      "target_repo_path": "public/game/ebike-andes/upgrade_cargo_rack.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "e1c52f65b0883025cd6fa5a3cd6ddd82ded4ed10258de03e9ba89bf7fe4a0868",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_cargo_rack_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_cargo_rack_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "c18ff2f3728bee3059af7ec05e0b560f7d0bf6a7bb408a20f53f6e4e8055cf09",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_cargo_rack_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_cargo_rack_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "e29c788a9c31f9f739ef89d25d0bb3d29abf5d2a91a3aa43e6bc5a1f411c912a",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_altitude_battery",
+      "target_repo_path": "public/game/ebike-andes/upgrade_altitude_battery.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "c1de2a83791c882b8705b15593e76f78045f36f23523139ecc5e7a7f946d1223",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_altitude_battery_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_altitude_battery_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "3a6d5615305427acd21680fca6bc5a4e632e082981a903705c82557f7d595383",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_altitude_battery_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_altitude_battery_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "93c6902189c2e8f1f54570442f90faa6323036bce663876243c342a1600c48f6",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_spoke_reinforcement",
+      "target_repo_path": "public/game/ebike-andes/upgrade_spoke_reinforcement.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "dde6ccdaa7e2ca74a3951357cae0383d3021c016756c9a3f409c2d2c2ce8bf47",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_spoke_reinforcement_installed",
+      "target_repo_path": "public/game/ebike-andes/upgrade_spoke_reinforcement_installed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "deeaebd6f638d69bb05d32fc8e0ea22757e344194b7ef12da2f41775a752473c",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "upgrade_spoke_reinforcement_locked",
+      "target_repo_path": "public/game/ebike-andes/upgrade_spoke_reinforcement_locked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "replaces": "procedural upgrade stand-in (e-bike bench)",
+      "scenes": "E-bike bench (Andes upgrades: suspension, cargo rack, altitude battery, spoke reinforcement)",
+      "size": [
+        32,
+        32
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "scripts/art/author_andes_upgrades.py",
+      "sha256": "b5e0cdbf826d15420e91f9b7ec632df2c5b33c67c3f72177ae50438f8d3ff245",
+      "qa": {
+        "score": 4,
+        "notes": "Andes upgrade icons 2026-12-25: viewed at 1x/3x/6x and in a scratch composite at 3 viewports beside the Build 2 icons and parts; legible at 390x844; no text, no people; status reference pending owner curation"
+      },
+      "provenance": {
+        "tool": "Pillow (scripts/art/author_andes_upgrades.py)",
+        "seed": "deterministic",
+        "date": "2026-12-25",
+        "post": "authored in Pillow, 1-px #3a2315 outline, top-left light"
+      }
+    },
+    {
+      "slot": "andes_count_dot",
+      "target_repo_path": "public/game/andes/andes_count_dot.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes counting",
+      "size": [
+        16,
+        16
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "f005553c88128e3b94f3c4232e85d2aaaf412dfee5537352366cc8fe06ad02d6",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_count_tray",
+      "target_repo_path": "public/game/andes/andes_count_tray.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes counting",
+      "size": [
+        160,
+        72
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "aab2a0fec873a579931668f0ab4fce744e9e2b48ef1a8a20ac84d8b5c58b3eb4",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_count_sign",
+      "target_repo_path": "public/game/andes/andes_count_sign.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes counting",
+      "size": [
+        64,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "f09db071e609a8089e9bf7ec5b6f8b76dfe72ea86b00f8ac2703497f85003df7",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_grass_rope",
+      "target_repo_path": "public/game/andes/andes_grass_rope.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes cargo repair",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "2e2274aa3a903621dd7254e76cf6daf4be18fcef778227107a88d3d79689512c",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_grass_fibre",
+      "target_repo_path": "public/game/andes/andes_grass_fibre.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes cargo repair",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "71ed6cee6675144e6568e68855511b1d989060354ae6c8e9ba9ca99379c746fd",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_wool",
+      "target_repo_path": "public/game/andes/andes_wool.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes cargo repair",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "0b75a6007f97fbe963b25f168a283212155301b5ca76148681f7d62aece803d2",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_yarn",
+      "target_repo_path": "public/game/andes/andes_yarn.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes cargo repair",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "aeb5e70aa8373caac169d38eba381ddb4aa444cc7d4f113e89580e30c6292bba",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_copper",
+      "target_repo_path": "public/game/andes/andes_copper.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes cargo repair",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "4020eb117279a616ce0497f129a966644e89cfacb1569d8099a804a182c544c3",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_bundle",
+      "target_repo_path": "public/game/andes/andes_bundle.png",
+      "origin": "authored",
+      "kind": "ui_icon",
+      "scenes": "Andes cargo repair",
+      "size": [
+        48,
+        48
+      ],
+      "anchor_hint": "icon",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "4b0da6a1a6bb08da9fc841f337c7e4f523fadcbeeff62fa216454f3dfead3cf6",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_rack_cracked",
+      "target_repo_path": "public/game/andes/andes_rack_cracked.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "scenes": "Andes cargo repair",
+      "size": [
+        96,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "dabc2cab0e599ef73174760c063c658c689bdf91345392bc1fb8465549769b03",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_rack_fraying",
+      "target_repo_path": "public/game/andes/andes_rack_fraying.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "scenes": "Andes cargo repair",
+      "size": [
+        96,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "73502ca7ad1e5c1424643ef634373eacd6ff710007062050d090614d5a6735ab",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_rack_lashed",
+      "target_repo_path": "public/game/andes/andes_rack_lashed.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "scenes": "Andes cargo repair",
+      "size": [
+        96,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "e24da4d89f36e5b88706d933264da5f4910a87e41bc72819a53ab6730ca5229f",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
+      }
+    },
+    {
+      "slot": "andes_rack_repaired",
+      "target_repo_path": "public/game/andes/andes_rack_repaired.png",
+      "origin": "authored",
+      "kind": "world_prop",
+      "scenes": "Andes cargo repair",
+      "size": [
+        96,
+        64
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "Original integer pixel artwork in scripts/art/andes/parts.py",
+      "sha256": "69a46b5d0fef537bb0be5cd7834671e7c95209135d827133fbb6c5f56b22a70e",
+      "provenance": {
+        "tool": "Python Pillow ImageDraw, CPU",
+        "card": 424,
+        "date": "2026-12-26",
+        "script": "scripts/art/andes/parts.py"
+      },
+      "qa": {
+        "score": 4,
+        "notes": "Staged comparison with Act 1. Independent art review pending."
       }
     }
   ]

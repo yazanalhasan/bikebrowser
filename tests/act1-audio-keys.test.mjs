@@ -31,8 +31,18 @@ function gameSources(dir = 'src/renderer/game', acc = []) {
 
 /** Keys declared in the audio manifest. */
 function manifestKeys() {
-  const src = read('src/renderer/game/audio/audioManifest.js');
-  return new Set([...src.matchAll(/key:\s*'([a-z0-9_]+)'/g)].map((m) => m[1]));
+  const files = [
+    'src/renderer/game/audio/audioManifest.js',
+    'src/renderer/game/audio/act2AndesAudio.js',
+    'src/renderer/game/audio/husAndesAudio.js',
+  ];
+  const keys = new Set();
+  for (const file of files) {
+    const src = read(file);
+    for (const m of src.matchAll(/key:\s*'([a-z0-9_]+)'/g)) keys.add(m[1]);
+    for (const m of src.matchAll(/cue\('([a-z0-9_]+)'/g)) keys.add(`andes_${m[1]}`);
+  }
+  return keys;
 }
 
 /** Keys any scene or system asks to play, with where it asks. */

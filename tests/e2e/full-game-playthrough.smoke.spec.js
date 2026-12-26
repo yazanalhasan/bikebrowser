@@ -109,12 +109,15 @@ test.describe('full game playthrough', () => {
     await waitForGameBoot(page);
 
     const result = await page.evaluate(async () => {
-      const [{ default: QUESTS }, questSystem] = await Promise.all([
+      const [{ default: QUESTS }, questSystem, { shownChoices }, { isQuestStartable }] = await Promise.all([
         import('/src/renderer/game/data/quests.js'),
         import('/src/renderer/game/systems/questSystem.js'),
+        import('/src/renderer/game/systems/quiz/quizOrder.js'),
+        import('/src/renderer/game/data/questAvailability.js'),
       ]);
 
-      const questIds = Object.keys(QUESTS);
+      // Quests written but not yet playable refuse to start, on purpose.
+      const questIds = Object.keys(QUESTS).filter((id) => isQuestStartable(id));
       const failures = [];
       let state = window.__phaserGame.registry.get('gameState');
 
@@ -185,7 +188,8 @@ test.describe('full game playthrough', () => {
 
           let choiceIndex;
           if (step.type === 'quiz') {
-            choiceIndex = step.choices?.findIndex((choice) => choice.correct);
+            // advanceQuest reads the index against the order the child sees.
+            choiceIndex = shownChoices(step).findIndex((choice) => choice.correct);
             if (choiceIndex < 0) {
               failures.push(`${questId}/${step.id}: quiz has no correct choice`);
               break;

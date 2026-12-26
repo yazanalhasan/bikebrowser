@@ -58,6 +58,7 @@ const sceneFiles = [
   'src/renderer/game/scenes/OverworldScene.js',
   // Local scenes
   'src/renderer/game/scenes/LocalSceneBase.js',
+  'src/renderer/game/scenes/BioLabScene.js',
   'src/renderer/game/scenes/ZuzuGarageScene.js',
   'src/renderer/game/scenes/StreetBlockScene.js',
   'src/renderer/game/scenes/DogParkScene.js',

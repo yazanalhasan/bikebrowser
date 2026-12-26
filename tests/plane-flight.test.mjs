@@ -56,16 +56,18 @@ test('sleeker is faster but holds less, and neither end does the job', () => {
   assert.ok(sleek.speed > boxy.speed && sleek.boxes < boxy.boxes && sleek.fuel < boxy.fuel);
   assert.equal(boxy.outcome, 'too_slow');
   assert.equal(sleek.outcome, 'too_small');
-  assert.equal(streamlining({ shape: 2 }).outcome, 'good');
+  assert.equal(streamlining({ shape: 1 }).outcome, 'good');
+  assert.equal(streamlining({ shape: 1 }).boxes, 6, 'all six crates, exactly');
 });
 
 test('full throttle gives less power up high', () => {
   const low = enginePower({ throttle: 4, place: 'low' });
   const high = enginePower({ throttle: 4, place: 'high' });
   assert.ok(high.power < low.power);
-  assert.equal(enginePower({ throttle: 3, place: 'low' }).outcome, 'enough');
+  assert.equal(enginePower({ throttle: 4, place: 'low' }).outcome, 'enough');
   assert.equal(enginePower({ throttle: 3, place: 'high' }).outcome, 'too_weak');
-  assert.equal(enginePower({ throttle: 4, place: 'high' }).outcome, 'enough');
+  assert.equal(enginePower({ throttle: 4, place: 'high' }).outcome, 'too_weak', 'full load stays put');
+  assert.equal(enginePower({ throttle: 4, place: 'high', load: 'light' }).outcome, 'enough');
 });
 
 test('a bigger deflection turns faster and costs speed; it stalls only when slow', () => {

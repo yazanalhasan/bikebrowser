@@ -29,6 +29,7 @@ import {
   COMING_LATER_LABEL,
   isQuestStartable,
 } from './questAvailability.js';
+import { ladderStatus } from '../systems/vehicleLadder.js';
 
 const CAPSTONE_QUEST_ID = 'bio_battery_integration';
 
@@ -384,6 +385,16 @@ export function getQuestBoard(state) {
     completed,
     upcoming: upcoming.slice(0, 8),
     comingLater,
+    vehicleLadder: ladderStatus(state).map((row) => ({
+      id: `vehicle_${row.tier}`,
+      title: row.label,
+      status: !row.unlocked ? 'locked' : row.complete ? 'completed' : 'available',
+      hint: !row.unlocked
+        ? 'Finish the vehicle before this one. Open the Vehicle Lab in the garage.'
+        : row.complete
+          ? 'This vehicle is finished.'
+          : 'Open the Vehicle Lab in the garage to work on this vehicle.',
+    })),
     unlocked: contentSlots.filter((slot) => slot.status === 'unlocked'),
     locked: contentSlots.filter((slot) => slot.status === 'locked'),
     capstone: {

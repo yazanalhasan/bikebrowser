@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamilla's lab · Art gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#173239;font:600 16px system-ui;color:#ffefc5}
+main{max-width:1100px;margin:auto;padding:14px}header{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:24px;margin:0}small{font-size:13px;color:#9dd9d1}
+#room{margin:13px 0;border-radius:14px;border:3px solid #b67a40;overflow:hidden;position:relative}
+img{image-rendering:pixelated;display:block}
+#room>img{object-fit:cover;width:100%;height:clamp(310px,55vh,480px);object-position:50% 71%}
+#focus{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;padding-bottom:4%}
+#focus img{height:60%;filter:drop-shadow(0 5px 0 #2b18173d)}
+#options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{display:flex;align-items:center;gap:9px;min-height:60px;padding:6px;background:#214954;border:2px solid #40707a;color:inherit;font:inherit;border-radius:9px;cursor:pointer;text-align:left}
+button[aria-pressed=true]{border-color:#f8c961;background:#386e67}
+button:focus-visible{outline:3px solid #fef1d0}
+button img{width:56px}
+footer{padding-top:10px}
+@media(max-width:710px){#options{grid-template-columns:repeat(2,1fr)}button{font-size:14px;gap:5px}button img{width:43px}
+h1{font-size:18px}small{font-size:11px}#focus img{height:50%}#focus{padding-bottom:12%}}
+</style>
+<main>
+<header><h1>Jamilla’s lab</h1><small>STANDALONE ART PREVIEW</small></header>
+<section id="room"><img src="../../public/assets/game/act1/grounds/lab_gallery.png" alt="Sunlit lab"><div id="focus"><img id="display" alt=""></div></section>
+<div id="options"></div>
+<footer><small>Choose a picture to see it in the room. The space icon leads to the existing capstone in the design.</small></footer>
+</main>
+<script>
+const keys=['life_needs','alpine','folding','cell','membrane','reef','thin_air','capstone_link']
+const labels=['Plant needs','Alpine life','Folding','Cell water','Membranes','Coral reef','Thin air','Space link']
+const opts=document.querySelector('#options')
+const display=document.querySelector('#display')
+keys.forEach((k,i)=>{
+ const b=document.createElement('button')
+ const image=new Image()
+ image.src='../../public/assets/game/act1/props/lab_'+k+'.png'
+ image.alt=''
+ b.append(image,labels[i])
+ b.onclick=()=>{
+  display.src=image.src
+  display.alt=labels[i]
+  for(const item of opts.children)item.setAttribute('aria-pressed',String(item===b))
+ }
+ opts.append(b)
+})
+opts.firstChild.click()
+</script>
+</html>

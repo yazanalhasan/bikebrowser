@@ -39,10 +39,12 @@ import MaterialLogEntry from './components/MaterialLogEntry.jsx';
 import HudIcon from './components/HudIcon.jsx';
 import { itemSlot, shopSlot } from './ui/hudIcons.js';
 import {
-  autoSpeak, speak, speakAsNpc, replay as replaySpeech, cancelSpeech, resetLastSpoken,
+  autoSpeak, speak, speakAsNpc, cancelSpeech, resetLastSpoken,
+  resolveSpeakerToNpcId,
   isSpeechAvailable, isSpeechEnabled, setSpeechEnabled,
   setAutoSpeak, isAutoSpeakEnabled,
 } from './services/npcSpeech.js';
+import { buildQuestionSpeechText, isQuestionDialog, nextDialogSpeech } from './services/dialogSpeech.js';
 import { clearDialogueCache } from './services/npcAiClient.js';
 import { setBusy, recordQuestionDismissed } from './systems/gameplayArbiter.js';
 import { runRuntimeAudit } from './systems/runtimeAudit.js';
@@ -64,6 +66,7 @@ import { LANGUAGE_CARDS } from './systems/languageLayer.js';
 import { approvedTextureKeys } from '../../game/assets/preloadGameAssets.js';
 import { ECOLOGY_ASSET_PATHS } from './systems/ecology/ecologyAssetManifest.js';
 import { transitionTo } from './systems/sceneTransition.js';
+import TradeoffBench from './components/TradeoffBench.jsx';
 
 const GAMEPLAY_REPORTS_KEY = 'bikebrowser_gameplay_reports';
 const GAMEPLAY_REPORTS_ENABLED = gameplayReportsEnabled(import.meta.env);
@@ -255,54 +258,6 @@ function isTouchDevice() {
 }
 
 // ---------------------------------------------------------------------------
-// Speaker display name → npcId resolver
-// ---------------------------------------------------------------------------
-// Converts a dialog `speaker` display name (e.g. "Mrs. Ramirez",
-// "Old Miner Pete") into the snake_case key shape used by
-// CHARACTER_GENDER in services/npcSpeech.js (e.g. "mrs_ramirez",
-// "old_miner_pete"). Honorifics are stripped first because the
-// gender-map keys are constructed without them (e.g. "desert_guide",
-// not "ranger_nita"). Misses fall through to the upstream 'default'
-// voice — this resolver only needs to give gender lookup a fighting
-// chance when `dialog.npcId` is absent.
-function resolveSpeakerToNpcId(speaker) {
-  if (!speaker || typeof speaker !== 'string') return undefined;
-  const HONORIFIC_RE = /^(ranger)\.?\s+/i;
-  let s = speaker.trim();
-  while (HONORIFIC_RE.test(s)) {
-    s = s.replace(HONORIFIC_RE, '');
-  }
-  return s
-    .toLowerCase()
-    .replace(/\s+/g, '_')
-    .replace(/[^a-z0-9_]/g, '');
-}
-
-function getChoiceLabel(choice) {
-  if (typeof choice === 'string') return choice;
-  return choice?.label || choice?.text || '';
-}
-
-function buildQuestionSpeechText(stem, choices) {
-  const cleanStem = (stem || '').trim();
-  const optionText = (Array.isArray(choices) ? choices : [])
-    .map(getChoiceLabel)
-    .filter(Boolean)
-    .map((label, i) => `Option ${i + 1}: ${label}`)
-    .join('. ');
-
-  if (!optionText) return cleanStem;
-  if (!cleanStem) return `${optionText}.`;
-  const separator = cleanStem && /[.!?]$/.test(cleanStem) ? ' ' : '. ';
-  return `${cleanStem}${separator}${optionText}.`;
-}
-
-function isQuestionDialog(dialog) {
-  return dialog?.step?.type === 'quiz'
-    || (Array.isArray(dialog?.choices) && dialog.choices.length > 0);
-}
-
-// ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 export default function GameContainer() {
@@ -359,6 +314,7 @@ export default function GameContainer() {
   // it: the quiz used to land on top of the takeaway and hide both
   // its "Got it" and the Leave control.
   const [sceneModalOpen, setSceneModalOpen] = useState(false);
+  const [husbandryBench, setHusbandryBench] = useState(null);
   // True while Zuzu is standing at something he can use. The quest column
   // fades out of the way: in the garage it covered the workbench's own
   // caption and prompt, and the doors to both labs. Same rule the game
@@ -378,6 +334,9 @@ export default function GameContainer() {
   // AI notification toasts
   const [aiToasts, setAiToasts] = useState([]);
   const [heatHud, setHeatHud] = useState(null);
+  // A scene with a question on screen (the biology lab) holds banners
+  // back; they show, with a full life, once the child has left.
+  const [toastsHeld, setToastsHeld] = useState(false);
 
   // Crafting panel
   const [showCrafting, setShowCrafting] = useState(false);
@@ -675,6 +634,17 @@ export default function GameContainer() {
 
     // Seed registry with saved state
     game.registry.set('gameState', savedState);
+    game.registry.set('playPersist', true);
+    game.registry.set('persistCar', (state) => {
+      game.registry.set('gameState', state);
+      saveGame(state);
+    });
+    game.registry.set('closeCar', () => {
+      const open = game.scene.getScenes(true).find((s) => String(s.scene.key).startsWith('CarQuest-'));
+      if (open) game.scene.stop(open.scene.key);
+      if (game.scene.isPaused('VehicleLabScene')) game.scene.resume('VehicleLabScene');
+      else game.scene.start('VehicleLabScene', { returnSceneKey: 'ZuzuGarageScene' });
+    });
     prevCompletedRef.current = new Set(savedState.completedQuests || []);
     act1CelebratedRef.current = evaluateAct1(savedState || {}).complete;
 
@@ -831,9 +801,11 @@ export default function GameContainer() {
     // And seed the keys the HUD watches, so the two never disagree
     // about which event is coming.
     for (const key of ['physicsQuestion', 'physicsHUD', 'mcpAlert',
-      'dialogEvent', 'sceneModalOpen']) {
+      'dialogEvent', 'sceneModalOpen', 'holdToasts', 'husbandryBench']) {
       if (!game.registry.has(key)) game.registry.set(key, null);
     }
+
+    bridgeRegistry('husbandryBench', (_parent, value) => setHusbandryBench(value || null));
 
     bridgeRegistry('mcpAlert', (_parent, value) => {
       if (!value) {
@@ -879,6 +851,8 @@ export default function GameContainer() {
       setAssistantStatus(value.severity === 'critical' ? 'warning' : 'analyzing');
       setTimeout(() => setAssistantStatus('idle'), 3000);
     });
+
+    bridgeRegistry('holdToasts', (_p, v) => setToastsHeld(Boolean(v)));
 
     // Listen for physics education data
     bridgeRegistry('physicsHUD', (_p, v) => setPhysicsHUD(v));
@@ -1014,12 +988,16 @@ export default function GameContainer() {
 
   // Auto-dismiss AI toasts after 6 seconds
   useEffect(() => {
-    if (aiToasts.length === 0) return;
+    if (aiToasts.length === 0 || toastsHeld) return;
     const timer = setInterval(() => {
       setAiToasts((prev) => prev.filter((t) => Date.now() - t.shownAt < TOAST_LIFE_MS));
     }, 1000);
     return () => clearInterval(timer);
-  }, [aiToasts.length]);
+  }, [aiToasts.length, toastsHeld]);
+
+  useEffect(() => {
+    if (!toastsHeld) setAiToasts((prev) => prev.map((t) => ({ ...t, shownAt: Date.now() })));
+  }, [toastsHeld]);
 
   // ------------------------------------------------------------------
   // Sync React state → gameplay arbiter busy flags
@@ -1181,6 +1159,12 @@ export default function GameContainer() {
       return;
     }
 
+    // A line with the next one waiting behind it.
+    if (dialog?.followUp) {
+      game.registry.set('dialogEvent', dialog.followUp);
+      return;
+    }
+
     if (!dialog?.step) {
       setDialog(null);
       game.registry?.set?.('dialogEvent', null);
@@ -1290,39 +1274,42 @@ export default function GameContainer() {
   }, []);
 
   // Auto-speak NPC dialogue when dialog changes
-  const prevDialogTextRef = useRef(null);
+  const prevDialogSpeechRef = useRef(null);
   useEffect(() => {
     // However the box closed (Continue, a choice, the scene clearing it),
     // its line stops with it. Only when a box was open: a physics question
     // is read aloud with no dialog on screen.
     if (!dialog) {
-      if (prevDialogTextRef.current !== null) cancelSpeech();
-      prevDialogTextRef.current = null;
+      if (prevDialogSpeechRef.current !== null) cancelSpeech();
+      prevDialogSpeechRef.current = null;
       return;
     }
-    const stem = dialog.aiDialogue?.spokenLine || dialog.text;
-    const question = isQuestionDialog(dialog);
-    const textToSpeak = question
-      ? buildQuestionSpeechText(stem, dialog.choices)
-      : stem;
+    const said = nextDialogSpeech(dialog, prevDialogSpeechRef.current);
+    if (!said) return;
+    prevDialogSpeechRef.current = said;
+    if (!said.text) return;
 
-    if (textToSpeak && textToSpeak !== prevDialogTextRef.current) {
-      prevDialogTextRef.current = textToSpeak;
-      cancelSpeech(); // the last line, even when auto-speak is off
-      const voiceOptions = {
-        npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
-      };
+    cancelSpeech(); // the last line, even when auto-speak is off
+    const voiceOptions = {
+      npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
+    };
 
-      if (question && isSpeechEnabled()) {
-        speakAsNpc(textToSpeak, dialog.voicePreference, voiceOptions);
-        return;
-      }
-
-      autoSpeak(textToSpeak, dialog.voicePreference, {
-        ...voiceOptions,
-      });
+    if (isQuestionDialog(dialog) && isSpeechEnabled()) {
+      speakAsNpc(said.text, dialog.voicePreference, voiceOptions);
+      return;
     }
+
+    autoSpeak(said.text, dialog.voicePreference, voiceOptions);
   }, [dialog]);
+
+  // The 🔊 button reads the box as it is now, whether or not it was
+  // auto-spoken.
+  const readDialogAloud = () => {
+    speakAsNpc(nextDialogSpeech(dialog).text, dialog.voicePreference, {
+      npcId: dialog.npcId || resolveSpeakerToNpcId(dialog.speaker),
+      force: true,
+    });
+  };
 
   // Speech toggle state for UI
   const [speechOn, setSpeechOn] = useState(() => isSpeechEnabled());
@@ -2276,7 +2263,7 @@ export default function GameContainer() {
               {isSpeechAvailable() && (
                 <div className="flex items-center gap-1">
                   <button
-                    onClick={() => replaySpeech()}
+                    onClick={readDialogAloud}
                     className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg
                                hover:bg-blue-100 active:scale-95"
                     title="Read aloud"
@@ -2437,6 +2424,23 @@ export default function GameContainer() {
         >📊</button>
       )}
 
+      {/* Jamilla's husbandry bench (#303): the scene is paused underneath. */}
+      {husbandryBench && (
+        <div
+          className="absolute inset-0 z-50 bg-slate-900/70 overflow-y-auto p-2 pointer-events-auto"
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+        >
+          <TradeoffBench
+            speciesId={husbandryBench.speciesId}
+            onComplete={(payload) => gameRef.current?.scene?.getScene(husbandryBench.sceneKey)?.finishHusbandry(payload)}
+            onClose={() => gameRef.current?.scene?.getScene(husbandryBench.sceneKey)?.closeHusbandryBench()}
+          />
+        </div>
+      )}
+
       {/* ---- Physics Question Popup ----
           Held back while something else has the screen. It used to appear
           over the flat-tire reward, unprompted, the moment the quest
@@ -2497,11 +2501,15 @@ export default function GameContainer() {
                         setPhysicsQuestion(null);
                         recordQuestionDismissed();
                         cancelSpeech(); // stop reading the question
+                        const verdict = result.correct
+                          ? `Correct! ${result.explanation}`
+                          : `Not quite. ${result.explanation}`;
+                        if (isSpeechEnabled()) speak(verdict, { rate: 0.85, pitch: 1.0 });
                         game.registry.set('mcpAlert', {
                           id: 'physics_answer',
                           message: result.correct
-                            ? `Correct! ${result.explanation} (+${result.xpGained} XP)`
-                            : `Not quite. ${result.explanation}`,
+                            ? `${verdict} (+${result.xpGained} XP)`
+                            : verdict,
                           severity: result.correct ? 'info' : 'warning',
                         });
                         if (result.correct) audio?.playSfx('ui_success');
@@ -2541,7 +2549,7 @@ export default function GameContainer() {
       {/* ---- AI Toast Notifications ---- */}
       {/* Hidden while a dialog is open: a hint floating over the conversation
           it is hinting about is just noise. */}
-      {phase === 'playing' && !dialog && aiToasts.length > 0 && (
+      {phase === 'playing' && !dialog && !toastsHeld && aiToasts.length > 0 && (
         <div className="game-toast-stack flex flex-col gap-2 pointer-events-none max-w-[min(22rem,calc(100vw-5rem))]">
           {aiToasts.map((toast) => {
             const icon = toast.severity === 'critical' ? <HudIcon slot="toast:critical" />
@@ -3193,20 +3201,20 @@ function GameSettingsPanel({ state, speechOn, onChangeSetting, onClose }) {
 
       {/* Speech toggle */}
       <button
-        onClick={() => onChangeSetting('speechEnabled', !gs.speechEnabled)}
+        onClick={() => onChangeSetting('speechEnabled', !speechOn)}
         className={`w-full py-1.5 rounded-lg text-sm font-semibold mb-2 active:scale-[0.98]
-          ${gs.speechEnabled !== false
+          ${speechOn
             ? 'bg-green-100 text-green-700 border border-green-200'
             : 'bg-red-100 text-red-600 border border-red-200'}`}
       >
-        {gs.speechEnabled !== false ? 'NPC Voice ON' : 'NPC Voice OFF'}
+        {speechOn ? 'NPC Voice ON' : 'NPC Voice OFF'}
       </button>
 
       {/* Auto-speak toggle */}
       <div className="flex items-center justify-between py-1.5">
         <span className="text-xs text-gray-600">Auto-read dialogue</span>
         <button
-          onClick={() => onChangeSetting('autoSpeak', !gs.autoSpeak)}
+          onClick={() => onChangeSetting('autoSpeak', gs.autoSpeak === false)}
           className={`text-xs px-2 py-1 rounded-lg ${
             gs.autoSpeak !== false
               ? 'bg-blue-100 text-blue-700'
@@ -3553,6 +3561,23 @@ function QuestBoardPanel({ state, onClose, onStartQuest }) {
                 <div className="text-[10px] text-purple-400">{q.hint}</div>
               </button>
               {renderGuidance(q)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {board.vehicleLadder?.length > 0 && (
+        <div className="mb-2" data-testid="quest-board-vehicle-ladder">
+          <div className="font-semibold text-indigo-700 text-xs mb-1">Vehicle Lab</div>
+          {board.vehicleLadder.map((row) => (
+            <div key={row.id} className="rounded-lg bg-indigo-50 border border-indigo-100 p-1.5 mb-1">
+              <div className="flex items-center gap-1">
+                <span className="text-xs font-semibold text-gray-700">{row.title}</span>
+                <span className="text-[9px] text-gray-500 ml-auto border border-gray-300 rounded px-1">
+                  {row.status === 'completed' ? 'Done' : row.status === 'available' ? 'Open' : 'Locked'}
+                </span>
+              </div>
+              <div className="text-[10px] text-gray-500">{row.hint}</div>
             </div>
           ))}
         </div>

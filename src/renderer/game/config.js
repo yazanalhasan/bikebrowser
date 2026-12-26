@@ -22,6 +22,35 @@ import ThermalRigScene from './scenes/ThermalRigScene.js';
 import EbikeBenchScene from './scenes/EbikeBenchScene.js';
 import AltiplanoScene from './scenes/AltiplanoScene.js';
 import BatteryPackScene from './scenes/BatteryPackScene.js';
+import BicycleDemoScene from './scenes/BicycleDemoScene.js';
+import EbikeDemoScene from './scenes/EbikeDemoScene.js';
+import CarDemoScene from './scenes/CarDemoScene.js';
+import MotorcycleDemoScene from './scenes/MotorcycleDemoScene.js';
+import DhowDemoScene from './scenes/DhowDemoScene.js';
+import MotorboatDemoScene from './scenes/MotorboatDemoScene.js';
+import AirplaneDemoScene from './scenes/AirplaneDemoScene.js';
+import SpaceshipDemoScene from './scenes/SpaceshipDemoScene.js';
+import BioLabScene from './scenes/BioLabScene.js';
+import VehicleLabScene from './scenes/VehicleLabScene.js';
+import BoatQuestScene from './scenes/BoatQuestScene.js';
+import CarQuestScene from './scenes/CarQuestScene.js';
+import { CAR_SCENES } from './systems/carQuests/index.js';
+import MotoSteeringScene from './scenes/MotoSteeringScene.js';
+import MotoClutchScene from './scenes/MotoClutchScene.js';
+import MotoBalancerScene from './scenes/MotoBalancerScene.js';
+import MotoChainScene from './scenes/MotoChainScene.js';
+import MotoCountersteerScene from './scenes/MotoCountersteerScene.js';
+import PlaneRunwayScene from './scenes/PlaneRunwayScene.js';
+import PlaneStallScene from './scenes/PlaneStallScene.js';
+import PlaneBalanceScene from './scenes/PlaneBalanceScene.js';
+import PlaneDragScene from './scenes/PlaneDragScene.js';
+import PlaneEngineScene from './scenes/PlaneEngineScene.js';
+import PlaneControlsScene from './scenes/PlaneControlsScene.js';
+import ShipPropellantScene from './scenes/ShipPropellantScene.js';
+import ShipOxidizerScene from './scenes/ShipOxidizerScene.js';
+import ShipStagingScene from './scenes/ShipStagingScene.js';
+import ShipHeatShieldScene from './scenes/ShipHeatShieldScene.js';
+import ShipLaunchWindowScene from './scenes/ShipLaunchWindowScene.js';
 import StreetBlockScene from './scenes/StreetBlockScene.js';
 import DesertEdgeScene from './scenes/DesertEdgeScene.js';
 import DogParkScene from './scenes/DogParkScene.js';
@@ -70,6 +99,17 @@ export const SCENE_LIST = [
   { key: 'ZuzuGarageScene', scene: ZuzuGarageScene },
   { key: 'MaterialLabScene', scene: MaterialLabScene },
   { key: 'ThermalRigScene', scene: ThermalRigScene },
+  { key: 'BicycleDemoScene', scene: BicycleDemoScene },
+  { key: 'EbikeDemoScene', scene: EbikeDemoScene },
+  { key: 'CarDemoScene', scene: CarDemoScene },
+  { key: 'MotorcycleDemoScene', scene: MotorcycleDemoScene },
+  { key: 'DhowDemoScene', scene: DhowDemoScene },
+  { key: 'MotorboatDemoScene', scene: MotorboatDemoScene },
+  { key: 'AirplaneDemoScene', scene: AirplaneDemoScene },
+  { key: 'SpaceshipDemoScene', scene: SpaceshipDemoScene },
+  { key: 'BioLabScene', scene: BioLabScene },
+  { key: 'VehicleLabScene', scene: VehicleLabScene },
+  { key: 'BoatQuestScene', scene: BoatQuestScene },
   { key: 'OverworldScene', scene: OverworldScene },
   { key: 'StreetBlockScene', scene: StreetBlockScene },
   { key: 'DesertEdgeScene', scene: DesertEdgeScene },
@@ -150,7 +190,13 @@ export const SCENE_KEY_MIGRATION = {
  * @param {string} [startScene] - scene key to boot first
  */
 export function createGameConfig(parent, width, height, startScene) {
-  const allScenes = [...ALL_SCENES];
+  const allScenes = [
+    ...ALL_SCENES,
+    ...CAR_SCENES.map((d) => new CarQuestScene(d.id)),
+    MotoSteeringScene, MotoClutchScene, MotoBalancerScene, MotoChainScene, MotoCountersteerScene,
+    PlaneRunwayScene, PlaneStallScene, PlaneBalanceScene, PlaneDragScene, PlaneEngineScene, PlaneControlsScene,
+    ShipPropellantScene, ShipOxidizerScene, ShipStagingScene, ShipHeatShieldScene, ShipLaunchWindowScene,
+  ];
 
   // Migrate legacy scene keys
   let targetScene = startScene;
