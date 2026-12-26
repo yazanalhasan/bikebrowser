@@ -499,5 +499,77 @@
         "subDy": 13
       }
     }
+  },
+  "landscapeCompact": {
+    "designWidth": 800,
+    "designHeight": 380,
+    "_note": "Phone landscape 844x390. The 800x600 workshop fitted at zoom 0.65, so the 12 CSS px floor inflated meter labels until amp-hours sat on ENERGY / MAX AMPS. This 800x380 bench keeps two-column meters with room for each label.",
+    "objects": {
+      "panel": { "x": 8, "y": 4, "w": 784, "h": 372 },
+      "title": { "x": 168, "y": 10 },
+      "subtitle": { "x": 24, "y": 32, "show": false },
+      "close": { "x": 760, "y": 26, "r": 22 },
+      "tabs": { "x": 16, "y": 56, "w": 768, "h": 46, "count": 5, "gap": 2 },
+      "goal": { "x": 16, "y": 106, "w": 768, "h": 22, "textX": 8, "textY": 3, "padW": 16, "padH": 4 },
+      "board": {
+        "x": 16, "y": 132, "w": 456, "h": 132,
+        "leadInset": 40, "edge": 22, "cellScale": 1.15, "moduleScale": 1.05, "leadScale": 1.05,
+        "leadEdge": 6, "clampLen": 18, "unitGap": 12, "minScale": 0.7,
+        "plankY": 28, "plankPitch": 40, "frame": 3, "screwInset": 8, "captionGap": 4,
+        "crowdedBelow": 44, "hintX": 8, "hintY": 6, "routeTop": 8
+      },
+      "note": {
+        "x": 16, "y": 268, "w": 456, "h": 58,
+        "padX": 8, "padY": 5, "introW": 456, "messageMaxH": 28, "gap": 3,
+        "introMaxH": 32, "promptH": 14, "promptStep": 16, "bottom": 3,
+        "messageShare": 0.5, "whyGap": 4, "whyHeadH": 12, "whyBottom": 14
+      },
+      "predict": {
+        "x": 480, "y": 132, "w": 304, "h": 194,
+        "optionH": 36, "optionGap": 4, "cols": 2, "padX": 8, "padY": 6,
+        "headingH": 0, "questionMaxH": 36, "questionGap": 4, "groupGap": 4
+      },
+      "meters": {
+        "x": 480, "y": 132, "w": 304, "h": 150,
+        "cols": 2, "rowH": 32,
+        "rows": { "big": 56, "small": 34 },
+        "pad": 6, "gapY": 3, "footnoteBottom": 3
+      },
+      "lamp": {
+        "x": 480, "y": 286, "w": 304, "h": 42,
+        "emptyX": 8, "emptyY": 6, "packY": 22,
+        "imageX": 28, "imageY": 26, "imageScale": 0.34,
+        "textX": 88, "textY": 18, "textW": 110,
+        "gaugeX": 204, "gaugeY": 26, "gaugeW": 88, "gaugeLabelY": 10,
+        "labelX": 8, "labelY": 4
+      },
+      "footer": {
+        "x": 16, "y": 330, "w": 768, "h": 46,
+        "buttonH": 44, "undoW": 168, "clearW": 150, "primaryW": 200, "gap": 8
+      },
+      "compare": {
+        "x": 16, "y": 132, "w": 456, "h": 194,
+        "diagramW": 200, "diagramH": 80, "lockedX": 12, "lockedY": 12, "lockedPadW": 24, "lockedH": 64,
+        "padY": 6, "rowX": 6, "rowGap": 4, "drawX": 12, "textGap": 10, "textRight": 10,
+        "nameY": 6, "valueY": 22, "sumY": 42, "sumH": 24, "effectBottom": 24, "effectH": 16
+      },
+      "compareLamp": {
+        "x": 480, "y": 132, "w": 304, "h": 194,
+        "tabX": 8, "tabY": 6, "tabGap": 6, "tabH": 32,
+        "lampX": 70, "lampY": 78, "lampScale": 0.7,
+        "barsX": 130, "barsY": 48, "barW": 80, "barH": 10, "barLabelGap": 6,
+        "brightSeriesY": 12, "brightParallelY": 26, "lastsLabelY": 44, "lastsSeriesY": 56, "lastsParallelY": 70,
+        "noteX": 10, "noteBottom": 48, "noteH": 42
+      },
+      "terminal": {
+        "r": 9, "hit": 44, "lane": 14, "laneStep": 4, "ring": 10,
+        "routeClear": 0.8, "flipInset": 0.6, "flipMinW": 12
+      },
+      "lcd": {
+        "frame": 3, "labelX": 6, "labelY": 3, "valueRight": 8, "valueBottom": 5,
+        "valueBottomWithSub": 18, "valuePad": 14, "subX": 6, "subBottom": 16, "subPad": 12, "subH": 14
+      },
+      "button": { "textPad": 8, "labelDy": -11, "subDy": 12 }
+    }
   }
 }
