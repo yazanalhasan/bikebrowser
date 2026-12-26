@@ -10,23 +10,22 @@
   "doc": "docs/husbandry-bovids-art.md",
   "gates": "docs/husbandry-bovids-art.gates.json",
   "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
-  "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-  "authored_source": "Blender 5.1.2 (Cycles CPU) and Aseprite 1.3.17.2",
+  "workflow": "scripts/art/poses_bovids/export.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
+  "authored_source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
   "replaces": "procedural animal stand-in (Act 2 husbandry)",
   "manifest_kind": {
     "sprite": "world_prop"
   },
-  "post_base": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite",
+  "post_base": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite",
   "register_finish": false,
   "qa_note": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review.",
-  "seeds_surveyed": "One pose-controlled seed per frame; the generated paint is a texture/palette source and the accepted Blender silhouette is intentionally retained.",
+  "seeds_surveyed": "",
   "reproduce": [
-    "python scripts/art/poses_bovids/render_refs.py --output <refs>",
-    "python scripts/art/comfy_bovids_paint.py --refs <refs> --stage <comfy-stage>",
-    "python scripts/art/paint_bovids.py --source public/game/husbandry/bovids --stage <clean-stage>",
-    "Aseprite batch: scripts/art/poses_bovids/paint_finish.lua"
+    "# pose frames: git show 132b0ce6:public/game/husbandry/bovids/<name>.png > <poses>/<name>.png",
+    "python scripts/art/paint_bovids.py --source <poses> --stage <paint-stage>",
+    "Aseprite batch: scripts/art/poses_bovids/paint_finish.lua (paint-stage -> public/game/husbandry/bovids)"
   ],
-  "intro": "The six card #727 frames keep the accepted Blender 5.1.2 poses, proportions and facing. ComfyUI SDXL with the Act 1 and pixel-art LoRAs plus union ControlNet supplies the coat-paint reference. Krita 5.3.5 was attempted once and hung without output; the documented Pillow fallback cleans and textures the accepted silhouettes, then Aseprite 1.3.17.2 hardens alpha and exterior ink. All assets have reference status pending curation.",
+  "intro": "The six frames are Blender 5.1.2 poses, painted procedurally by scripts/art/paint_bovids.py and finished in Aseprite 1.3.17.2. ComfyUI coat studies were rendered (scripts/art/comfy_bovids_paint.py) but the paint script does not read them: no generated pixels are in these sprites. Krita 5.3.5 was attempted once and hung without output. All assets have reference status pending curation.",
   "items": [
     {
       "key": "hus_cattle_idle",
@@ -34,8 +33,7 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 72,
-      "origin": "generated",
-      "stem": "hus_cattle_idle_72704",
+      "origin": "authored",
       "description": "Cattle standing: brown and white cow, no hump, faces right.",
       "post": "Brown/cream coat clusters painted without changing the standing silhouette."
     },
@@ -45,8 +43,7 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 72,
-      "origin": "generated",
-      "stem": "hus_cattle_act_72703",
+      "origin": "authored",
       "description": "Cattle grazing on a grass patch, no hump.",
       "post": "Brown/cream coat clusters painted without changing the grazing silhouette or grass patch."
     },
@@ -56,8 +53,7 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 72,
-      "origin": "generated",
-      "stem": "hus_zebu_idle_72706",
+      "origin": "authored",
       "description": "Zebu standing: red-brown cow with a shoulder hump, faces right.",
       "post": "Layered russet short-fur clusters; pale belly bar integrated into the coat."
     },
@@ -67,8 +63,7 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 72,
-      "origin": "generated",
-      "stem": "hus_zebu_act_72705",
+      "origin": "authored",
       "description": "Zebu walking: red-brown cow with a shoulder hump.",
       "post": "Layered russet short-fur clusters without changing the walking silhouette."
     },
@@ -78,8 +73,7 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 76,
-      "origin": "generated",
-      "stem": "hus_buffalo_idle_72702",
+      "origin": "authored",
       "description": "Water buffalo standing: dark grey, swept-back horns, simple red rope halter with the rope hanging.",
       "post": "Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead."
     },
@@ -89,8 +83,7 @@
       "kind": "sprite",
       "anchor": "ground",
       "max_px": 76,
-      "origin": "generated",
-      "stem": "hus_buffalo_act_72701",
+      "origin": "authored",
       "description": "Water buffalo walking with its halter and rope.",
       "post": "Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead."
     }

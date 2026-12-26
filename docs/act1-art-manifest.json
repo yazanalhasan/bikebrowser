@@ -11235,7 +11235,7 @@
     {
       "slot": "hus_cattle_idle",
       "target_repo_path": "public/game/husbandry/bovids/hus_cattle_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
@@ -11245,53 +11245,23 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
+      "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
       "sha256": "75fca830a9edd09e787d6456f04f0b8fa2d579276b7f99001233f7672d928acc",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.72
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 0.9
-          }
-        ],
-        "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-        "prompt": "one brown and cream dairy cow standing calmly in exact side view facing right, small horns, pink muzzle, hanging tail tuft, irregular painted coat patches and short fur texture, no hump, hand-painted pixel art game sprite, Act 1 adventure game style, 16-bit SNES era, crisp clusters, warm brown one pixel outline, three-quarter top-down light, full body centered, plain flat medium gray background, no ground shadow",
-        "negative_prompt": "photograph, realistic 3d render, smooth plastic, faceted low poly, blurry, antialiasing, text, watermark, scenery, barn, fence, person, herd, multiple animals, cropped, cut off, front view, nose ring, chain",
-        "seed": 72704,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "768x512",
-        "post": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite; Brown/cream coat clusters painted without changing the standing silhouette.",
-        "raw_sha256": "4c91b3f3ea5bd132d066fd7049a9f01352c45b2b78e9a820f1bf8676650027c5",
-        "gpu_index": 1,
-        "controlnet": {
-          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
-          "type": "canny/lineart/anime_lineart/mlsd",
-          "strength": 0.78,
-          "end_percent": 0.82,
-          "reference": "C:\\Users\\admin\\AppData\\Local\\Temp\\eb-squad\\slot-3\\bovids-blender-refs\\hus_cattle_idle.png"
-        },
+        "tool": "Pillow (Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2)",
+        "seed": "deterministic",
         "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Brown/cream coat clusters painted without changing the standing silhouette."
       }
     },
     {
       "slot": "hus_cattle_act",
       "target_repo_path": "public/game/husbandry/bovids/hus_cattle_act.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
@@ -11301,53 +11271,23 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
+      "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
       "sha256": "b26e4291075d6710e910ad65682da528bbd2efcf9e3206f45f8b80e91a0e7aa1",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.72
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 0.9
-          }
-        ],
-        "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-        "prompt": "one brown and cream dairy cow grazing in exact side view facing right, neck bent down and muzzle touching a tiny green grass patch, small horns, irregular painted coat patches and short fur texture, no hump, hand-painted pixel art game sprite, Act 1 adventure game style, 16-bit SNES era, crisp clusters, warm brown one pixel outline, three-quarter top-down light, full body centered, plain flat medium gray background, no ground shadow",
-        "negative_prompt": "photograph, realistic 3d render, smooth plastic, faceted low poly, blurry, antialiasing, text, watermark, scenery, barn, fence, person, herd, multiple animals, cropped, cut off, front view, nose ring, chain",
-        "seed": 72703,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "768x512",
-        "post": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite; Brown/cream coat clusters painted without changing the grazing silhouette or grass patch.",
-        "raw_sha256": "8de0616d28fdce6af41a032f2359e202bd34596c7ad0c4547d386f3fd5f9cbf2",
-        "gpu_index": 1,
-        "controlnet": {
-          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
-          "type": "canny/lineart/anime_lineart/mlsd",
-          "strength": 0.78,
-          "end_percent": 0.82,
-          "reference": "C:\\Users\\admin\\AppData\\Local\\Temp\\eb-squad\\slot-3\\bovids-blender-refs\\hus_cattle_act.png"
-        },
+        "tool": "Pillow (Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2)",
+        "seed": "deterministic",
         "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Brown/cream coat clusters painted without changing the grazing silhouette or grass patch."
       }
     },
     {
       "slot": "hus_zebu_idle",
       "target_repo_path": "public/game/husbandry/bovids/hus_zebu_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
@@ -11357,53 +11297,23 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
+      "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
       "sha256": "3463ef239eead5e5c9fe1b683119c0ebc5e3cfef019cb5127ff97f9bd0b63a0d",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.72
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 0.9
-          }
-        ],
-        "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-        "prompt": "one red brown Brahman zebu cow standing calmly in exact side view facing right, rounded shoulder hump, drooping ears, loose dewlap, small horns, layered russet short fur texture and warm highlights, hand-painted pixel art game sprite, Act 1 adventure game style, 16-bit SNES era, crisp clusters, warm brown one pixel outline, three-quarter top-down light, full body centered, plain flat medium gray background, no ground shadow",
-        "negative_prompt": "photograph, realistic 3d render, smooth plastic, faceted low poly, blurry, antialiasing, text, watermark, scenery, barn, fence, person, herd, multiple animals, cropped, cut off, front view, nose ring, chain",
-        "seed": 72706,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "768x512",
-        "post": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite; Layered russet short-fur clusters; pale belly bar integrated into the coat.",
-        "raw_sha256": "3a78267dbe75a024ab247466620cc873d3ba25695182ea6964178f06c64f3c62",
-        "gpu_index": 1,
-        "controlnet": {
-          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
-          "type": "canny/lineart/anime_lineart/mlsd",
-          "strength": 0.78,
-          "end_percent": 0.82,
-          "reference": "C:\\Users\\admin\\AppData\\Local\\Temp\\eb-squad\\slot-3\\bovids-blender-refs\\hus_zebu_idle.png"
-        },
+        "tool": "Pillow (Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2)",
+        "seed": "deterministic",
         "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Layered russet short-fur clusters; pale belly bar integrated into the coat."
       }
     },
     {
       "slot": "hus_zebu_act",
       "target_repo_path": "public/game/husbandry/bovids/hus_zebu_act.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
@@ -11413,53 +11323,23 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
+      "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
       "sha256": "97ba635b73f6920ee86a4024e48b7f802dfbd6890dbf543fd892c5414acbf1ca",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.72
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 0.9
-          }
-        ],
-        "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-        "prompt": "one red brown Brahman zebu cow walking in exact side view facing right with one foreleg lifted, rounded shoulder hump, drooping ears, loose dewlap, small horns, layered russet short fur texture and warm highlights, hand-painted pixel art game sprite, Act 1 adventure game style, 16-bit SNES era, crisp clusters, warm brown one pixel outline, three-quarter top-down light, full body centered, plain flat medium gray background, no ground shadow",
-        "negative_prompt": "photograph, realistic 3d render, smooth plastic, faceted low poly, blurry, antialiasing, text, watermark, scenery, barn, fence, person, herd, multiple animals, cropped, cut off, front view, nose ring, chain",
-        "seed": 72705,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "768x512",
-        "post": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite; Layered russet short-fur clusters without changing the walking silhouette.",
-        "raw_sha256": "cf7708c7ef18ae1e1e76fd6d9c052b21e596999813d27c2f2796bf461a401e1e",
-        "gpu_index": 1,
-        "controlnet": {
-          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
-          "type": "canny/lineart/anime_lineart/mlsd",
-          "strength": 0.78,
-          "end_percent": 0.82,
-          "reference": "C:\\Users\\admin\\AppData\\Local\\Temp\\eb-squad\\slot-3\\bovids-blender-refs\\hus_zebu_act.png"
-        },
+        "tool": "Pillow (Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2)",
+        "seed": "deterministic",
         "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Layered russet short-fur clusters without changing the walking silhouette."
       }
     },
     {
       "slot": "hus_buffalo_idle",
       "target_repo_path": "public/game/husbandry/bovids/hus_buffalo_idle.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
@@ -11469,53 +11349,23 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
+      "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
       "sha256": "76b51941d78301ce7b601d79da3c8c4bbf6d840352246be684bdf15704ec0494",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.72
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 0.9
-          }
-        ],
-        "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-        "prompt": "one bulky dark charcoal water buffalo standing calmly in exact side view facing right, swept back crescent horns, textured sparse dark hair, red rope halter correctly wrapped around muzzle and behind head with loose lead hanging, hand-painted pixel art game sprite, Act 1 adventure game style, 16-bit SNES era, crisp clusters, warm brown one pixel outline, three-quarter top-down light, full body centered, plain flat medium gray background, no ground shadow",
-        "negative_prompt": "photograph, realistic 3d render, smooth plastic, faceted low poly, blurry, antialiasing, text, watermark, scenery, barn, fence, person, herd, multiple animals, cropped, cut off, front view, nose ring, chain",
-        "seed": 72702,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "768x512",
-        "post": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead.",
-        "raw_sha256": "cf8cb0ccd454237d544c7a1375a57a0a28569d2f866ac9e70c998e09f691eefd",
-        "gpu_index": 1,
-        "controlnet": {
-          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
-          "type": "canny/lineart/anime_lineart/mlsd",
-          "strength": 0.78,
-          "end_percent": 0.82,
-          "reference": "C:\\Users\\admin\\AppData\\Local\\Temp\\eb-squad\\slot-3\\bovids-blender-refs\\hus_buffalo_idle.png"
-        },
+        "tool": "Pillow (Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2)",
+        "seed": "deterministic",
         "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead."
       }
     },
     {
       "slot": "hus_buffalo_act",
       "target_repo_path": "public/game/husbandry/bovids/hus_buffalo_act.png",
-      "origin": "generated",
+      "origin": "authored",
       "kind": "world_prop",
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): cattle, zebu and water buffalo",
@@ -11525,47 +11375,17 @@
       ],
       "anchor_hint": "ground",
       "status": "reference",
-      "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
+      "source": "Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2",
       "sha256": "7411966a5a63a5529d2d35d08ab71a02e254628276bfcd5bcf9a2766bef3a68d",
       "qa": {
         "score": 4,
         "notes": "Idle/action silhouettes keep their matched scale and facing; painted coat texture is compared beside Act 1 dog_brown and bighorn_sheep. Buffalo has a seated poll/cheek/muzzle rope loop and loose lead. Pending independent review."
       },
       "provenance": {
-        "source": "ComfyUI (local, Blender Canny ControlNet pose reference)",
-        "model": "sd_xl_base_1.0.safetensors",
-        "vae": "sdxl_vae.safetensors",
-        "loras": [
-          {
-            "name": "bbact1style_v2.safetensors",
-            "weight": 0.72
-          },
-          {
-            "name": "pixel-art-xl.safetensors",
-            "weight": 0.9
-          }
-        ],
-        "workflow": "scripts/art/poses_bovids/render_refs.py -> scripts/art/comfy_bovids_paint.py -> scripts/art/paint_bovids.py -> scripts/art/poses_bovids/paint_finish.lua",
-        "prompt": "one bulky dark charcoal water buffalo walking in exact side view facing right with one foreleg lifted, swept back crescent horns, textured sparse dark hair, red rope halter correctly wrapped around muzzle and behind head with loose lead hanging, hand-painted pixel art game sprite, Act 1 adventure game style, 16-bit SNES era, crisp clusters, warm brown one pixel outline, three-quarter top-down light, full body centered, plain flat medium gray background, no ground shadow",
-        "negative_prompt": "photograph, realistic 3d render, smooth plastic, faceted low poly, blurry, antialiasing, text, watermark, scenery, barn, fence, person, herd, multiple animals, cropped, cut off, front view, nose ring, chain",
-        "seed": 72701,
-        "steps": 30,
-        "cfg": 7.0,
-        "sampler": "dpmpp_2m",
-        "scheduler": "karras",
-        "resolution": "768x512",
-        "post": "Accepted Blender silhouette retained; controlled ComfyUI coat clusters cleaned with the documented Pillow fallback after Krita hung; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead.",
-        "raw_sha256": "a83e853d217c9192973ae702dc44bbe5bf399836a69b9da5a244429eee246c9c",
-        "gpu_index": 1,
-        "controlnet": {
-          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
-          "type": "canny/lineart/anime_lineart/mlsd",
-          "strength": 0.78,
-          "end_percent": 0.82,
-          "reference": "C:\\Users\\admin\\AppData\\Local\\Temp\\eb-squad\\slot-3\\bovids-blender-refs\\hus_buffalo_act.png"
-        },
+        "tool": "Pillow (Blender 5.1.2 (Cycles CPU), a scripted Pillow paint pass and Aseprite 1.3.17.2)",
+        "seed": "deterministic",
         "date": "2026-12-25",
-        "tool": "COMFYUI"
+        "post": "Blender pose silhouette; coat clusters painted by scripts/art/paint_bovids.py; hard alpha and warm-brown exterior ink finished in Aseprite; Sparse charcoal coat clusters; old face slash removed; red rope seated around poll, cheek and muzzle with loose lead."
       }
     }
   ]
