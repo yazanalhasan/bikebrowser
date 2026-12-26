@@ -46,7 +46,8 @@ export function useUXAudit() {
         }
 
         const onGameRoute = location.pathname === '/play' || location.pathname === '/preview-plane';
-        if (onGameRoute) return;
+        const onBuilderRoute = location.pathname === '/builder';
+        if (onGameRoute || onBuilderRoute) return;
 
         auditUXState(serializableState, {
           mode: violations.length > 0 ? 'debug' : 'continuous',

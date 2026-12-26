@@ -37,3 +37,6 @@ tmp/
 # Python bytecode from the art scripts.
 __pycache__/
 *.pyc
+
+# Bike Builder raw extracts stay out of git.
+data/builder/raw/

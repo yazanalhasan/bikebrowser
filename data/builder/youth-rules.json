@@ -1,0 +1,328 @@
+[
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-sprocket-motor-family",
+    "slots": [
+      "countershaft_sprocket",
+      "motor"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.countershaft_sprocket.specs.motorFamily",
+        "right": "slot.motor.specs.motorFamily"
+      }
+    },
+    "messageAdult": "This countershaft sprocket is made for a different motor family. A #35 KR5V 15 mm sprocket does not fit a MY1020 motor.",
+    "messageKid": "This small sprocket belongs on a different motor. It will not slide onto this motor shaft.",
+    "fix": "Use a sprocket made for this motor family, or change the motor and sprocket together.",
+    "sourceRef": "Motor family must match the countershaft sprocket. KR5V and MY1020 are different families.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-sprocket-shaft",
+    "slots": [
+      "countershaft_sprocket",
+      "motor"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.countershaft_sprocket.specs.shaftDiameterMm",
+        "right": "slot.motor.specs.shaftDiameterMm"
+      }
+    },
+    "messageAdult": "The sprocket shaft hole and the motor shaft diameter do not match. A blank diameter does not pass.",
+    "messageKid": "The hole in the sprocket is not the same size as the motor shaft.",
+    "messageAdultByStatus": {
+      "cannot_verify": "The sprocket or the motor is missing a shaft diameter, so this pair does not pass.",
+      "incompatible": "The sprocket shaft hole and the motor shaft diameter do not match."
+    },
+    "messageKidByStatus": {
+      "cannot_verify": "We do not know the shaft size yet, so we will not say the sprocket fits.",
+      "incompatible": "The hole in the sprocket is not the same size as the motor shaft."
+    },
+    "fix": "Match the sprocket bore to the motor shaft. A 15 mm KR5V sprocket needs a 15 mm shaft.",
+    "sourceRef": "Shaft diameter must match. Missing diameter is cannot_verify.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-chain-pitch-front",
+    "slots": [
+      "chain",
+      "countershaft_sprocket"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.chain.specs.pitch",
+        "right": "slot.countershaft_sprocket.specs.pitch"
+      }
+    },
+    "messageAdult": "The chain pitch and the front sprocket pitch do not match. #25, #35, T8F, and 420 are different chains.",
+    "messageKid": "This chain is the wrong size for the small sprocket.",
+    "fix": "Use a chain and sprockets with the same pitch.",
+    "sourceRef": "Chain pitch must match the countershaft sprocket.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-chain-pitch-rear",
+    "slots": [
+      "chain",
+      "rear_sprocket"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.chain.specs.pitch",
+        "right": "slot.rear_sprocket.specs.pitch"
+      }
+    },
+    "messageAdult": "The chain pitch and the rear sprocket pitch do not match.",
+    "messageKid": "This chain is the wrong size for the big sprocket.",
+    "fix": "Use a chain and rear sprocket with the same pitch.",
+    "sourceRef": "Chain pitch must match the rear sprocket.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-mount-motor-family",
+    "slots": [
+      "motor_mount",
+      "motor"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.motor_mount.specs.motorFamily",
+        "right": "slot.motor.specs.motorFamily"
+      }
+    },
+    "messageAdult": "This motor mount is made for a different motor family.",
+    "messageKid": "This motor plate does not match this motor.",
+    "fix": "Use a mount listed for this motor family. DETFAB-style adjustable mounts still need a heat-sink check.",
+    "sourceRef": "Mount motor family must match the motor.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-mount-heatsink",
+    "slots": [
+      "motor_mount"
+    ],
+    "severity": "warning",
+    "predicate": {
+      "op": "exists",
+      "path": "slot.motor_mount.specs.heatSinkNotes"
+    },
+    "messageAdult": "This mount lists a heat-sink clearance note. A grown-up checks the real bike. The workshop note is: trim heat sink only if the maker or a measured check says it hits.",
+    "messageKid": "A grown-up has to look at the motor\u2019s metal fins before this plate goes on.",
+    "fix": "Trim heat sink only after a grown-up confirms the fins hit the frame.",
+    "sourceRef": "Heat-sink clearance is a community workshop warning, not an OEM millimetre.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-harness-controller",
+    "slots": [
+      "harness",
+      "controller"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.harness.specs.controllerFamily",
+        "right": "slot.controller.specs.controllerFamily"
+      }
+    },
+    "messageAdult": "The harness controller family does not match the controller. A FarDriver 6-pin harness is not the stock Razor harness.",
+    "messageKid": "These plugs are from two different kits, so they will not click together.",
+    "fix": "Use the harness that matches the controller family and pin count.",
+    "sourceRef": "Harness controller family must match.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-harness-pinout",
+    "slots": [
+      "harness",
+      "controller"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.harness.specs.motorConnector",
+        "right": "slot.controller.specs.motorConnector"
+      }
+    },
+    "messageAdult": "The motor plug on the harness does not match the controller. Electro & Co 6-pin is not the stock Razor plug.",
+    "messageKid": "The motor plug on this harness is the wrong shape for this controller.",
+    "fix": "Match the 6-pin or stock plug. Do not force a different pinout.",
+    "sourceRef": "Motor connector pinout must match.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.electroandcompany.com/",
+    "id": "youth-throttle-plug",
+    "slots": [
+      "throttle",
+      "controller"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "eq",
+        "left": "slot.throttle.specs.connector",
+        "right": "slot.controller.specs.throttleConnector"
+      }
+    },
+    "messageAdult": "The throttle plug does not match the controller.",
+    "messageKid": "This throttle plug does not fit this controller.",
+    "fix": "Use a throttle with the same plug as the controller.",
+    "sourceRef": "Throttle connector must match.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.razor.com/",
+    "id": "youth-battery-tray-unknown",
+    "slots": [
+      "battery",
+      "youth_frame"
+    ],
+    "severity": "cannot_verify",
+    "predicate": {
+      "op": "or",
+      "args": [
+        {
+          "op": "not",
+          "arg": {
+            "op": "exists",
+            "path": "slot.youth_frame.specs.batteryTrayMm"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "exists",
+            "path": "slot.battery.specs.lengthMm"
+          }
+        }
+      ]
+    },
+    "messageAdult": "Battery tray millimetres or pack size are missing, so tray fit does not pass. If a later measure shows the tabs in the way, the workshop note is: bend battery tray tabs.",
+    "messageKid": "We do not know the battery tray size yet. A grown-up measures it. We will not say the battery fits.",
+    "fix": "Measure the tray and the pack. Bend battery tray tabs only if a grown-up confirms the tabs are in the way.",
+    "sourceRef": "OEM tray millimetres are unverified. Missing size is cannot_verify.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.razor.com/",
+    "id": "youth-voltage-battery-controller",
+    "slots": [
+      "battery",
+      "controller"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "in",
+        "left": "slot.battery.specs.voltage",
+        "right": "slot.controller.specs.acceptedVoltages"
+      }
+    },
+    "messageAdult": "The battery voltage is not on the controller list. A 36 V MX650 pack does not feed a 48 V controller unless that controller lists 36 V.",
+    "messageKid": "This battery and this controller use different voltages.",
+    "fix": "Match 36 V with 36 V, or upgrade the battery, controller, and motor together to 48 V.",
+    "sourceRef": "Youth e-dirt voltage match. Teaching voltages stay draft.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  },
+  {
+    "version": 1,
+    "provenance": "practitioner_rule",
+    "sourceUrl": "https://www.razor.com/",
+    "id": "youth-voltage-motor-controller",
+    "slots": [
+      "motor",
+      "controller"
+    ],
+    "severity": "incompatible",
+    "predicate": {
+      "op": "not",
+      "arg": {
+        "op": "in",
+        "left": "slot.motor.specs.voltage",
+        "right": "slot.controller.specs.acceptedVoltages"
+      }
+    },
+    "messageAdult": "The motor voltage is not on the controller list.",
+    "messageKid": "This motor and this controller use different voltages.",
+    "fix": "Keep the motor and controller on the same voltage.",
+    "sourceRef": "Youth motor voltage must be on the controller list.",
+    "bikeTypes": [
+      "youth-edirt"
+    ]
+  }
+]
