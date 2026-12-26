@@ -11231,6 +11231,224 @@
         "score": 3,
         "notes": "Act 2 slice 1 item icon; status reference, not owner-approved"
       }
+    },
+    {
+      "slot": "hus_cat_idle",
+      "target_repo_path": "public/game/husbandry/small-animals/hus_cat_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+      "size": [
+        39,
+        40
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
+      "sha256": "d04231b027b69bcb055fa3d94e5a2461657cd5c59f73334d8c27599c9cd1981a",
+      "qa": {
+        "score": 4,
+        "notes": "Blender pose held with ControlNet union; compact seated neck and distinct walking action. Compared beside Act 1 dog and bighorn sheep at desktop, tablet and phone sizes. Pending independent review."
+      },
+      "provenance": {
+        "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_small_animals_control.py via Blender pose reference, ControlNet union paint, Krita cleanup and Aseprite finish",
+        "prompt": "one single house cat sitting upright in side view with tail curled around its feet, orange tabby stripes, white chest, pointed ears, calm friendly face, exact right-facing side profile, one visible eye, short natural neck, compact readable silhouette, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, dog, lion, tiger, kitten, blood, front view, facing camera, two visible eyes, long neck, ",
+        "seed": 72523,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite.",
+        "raw_sha256": "bb3539fa3ec68e1e1d722e5314cce47555341db807d945f1eccc92773fcca439",
+        "gpu_index": 1,
+        "controlnet": {
+          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
+          "type": "canny/lineart/anime_lineart/mlsd",
+          "strength": 0.9,
+          "start": 0.0,
+          "end": 0.9,
+          "canny_low": 0.25,
+          "canny_high": 0.75,
+          "reference": "hus_cat_idle.png",
+          "reference_sha256": "f87c2e79920b5a9b4da3f6a135aa13e97060af76256365336c2f0257b88a7806"
+        },
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "hus_cat_act",
+      "target_repo_path": "public/game/husbandry/small-animals/hus_cat_act.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+      "size": [
+        37,
+        34
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
+      "sha256": "034dd8935396506c07741f92cf4b4523836fc3fed4dc10068a4b885e95d6a06f",
+      "qa": {
+        "score": 4,
+        "notes": "Blender pose held with ControlNet union; compact seated neck and distinct walking action. Compared beside Act 1 dog and bighorn sheep at desktop, tablet and phone sizes. Pending independent review."
+      },
+      "provenance": {
+        "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_small_animals_control.py via Blender pose reference, ControlNet union paint, Krita cleanup and Aseprite finish",
+        "prompt": "one single house cat in side view walking with its tail held high, orange tabby stripes, white chest, pointed ears, relaxed face, exact right-facing side profile, one visible eye, short natural neck, compact readable silhouette, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, dog, lion, tiger, kitten, blood, front view, facing camera, two visible eyes, long neck, ",
+        "seed": 72533,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite.",
+        "raw_sha256": "2c722cfb6ba44c46729d1f9a10cf589a599f1072af7827de5150444f6c536e77",
+        "gpu_index": 1,
+        "controlnet": {
+          "name": "controlnet-union-sdxl-1.0-promax.safetensors",
+          "type": "canny/lineart/anime_lineart/mlsd",
+          "strength": 0.9,
+          "start": 0.0,
+          "end": 0.9,
+          "canny_low": 0.25,
+          "canny_high": 0.75,
+          "reference": "hus_cat_act.png",
+          "reference_sha256": "526eebb88007edbd5f45f0f544b17a8dd054302e8032929156ca3144f4b48d6f"
+        },
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "hus_guineapig_idle",
+      "target_repo_path": "public/game/husbandry/small-animals/hus_guineapig_idle.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+      "size": [
+        30,
+        21
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "946c8a8cea4efc9aef33b54b665e5d16cf243f7bffc1b3bf92dce619ba511e6b",
+      "qa": {
+        "score": 4,
+        "notes": "Blender pose held with ControlNet union; compact seated neck and distinct walking action. Compared beside Act 1 dog and bighorn sheep at desktop, tablet and phone sizes. Pending independent review."
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+        "prompt": "one single guinea pig sitting in side view, round chunky body with no tail, short rounded ears, small round face, short legs, brown white and orange patched short fur, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, rabbit, hamster, rat, mouse, tail, long ears, cage, ",
+        "seed": 9,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "5690a94272b7c6320044c69af2fc923bb7e72198f77f6500bca9ec132d60a7f4",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
+    },
+    {
+      "slot": "hus_guineapig_act",
+      "target_repo_path": "public/game/husbandry/small-animals/hus_guineapig_act.png",
+      "origin": "generated",
+      "kind": "world_prop",
+      "replaces": "procedural animal stand-in (Act 2 husbandry)",
+      "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+      "size": [
+        32,
+        25
+      ],
+      "anchor_hint": "ground",
+      "status": "reference",
+      "source": "ComfyUI (local, prompts only)",
+      "sha256": "ee507378adb32042ae1d8dcd53cbdfcc713dee63dc8b2b9c0efc190c3dd0c89c",
+      "qa": {
+        "score": 4,
+        "notes": "Blender pose held with ControlNet union; compact seated neck and distinct walking action. Compared beside Act 1 dog and bighorn sheep at desktop, tablet and phone sizes. Pending independent review."
+      },
+      "provenance": {
+        "source": "ComfyUI (local, prompts only)",
+        "model": "sd_xl_base_1.0.safetensors",
+        "vae": "sdxl_vae.safetensors",
+        "loras": [
+          {
+            "name": "bbact1style_v2.safetensors",
+            "weight": 0.6
+          },
+          {
+            "name": "pixel-art-xl.safetensors",
+            "weight": 1.0
+          }
+        ],
+        "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+        "prompt": "one single guinea pig in side view nibbling a green leaf held in its front paws, round chunky body with no tail, short rounded ears, brown white and orange patched short fur, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+        "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, rabbit, hamster, rat, mouse, tail, long ears, cage, ",
+        "seed": 5,
+        "steps": 30,
+        "cfg": 7.0,
+        "sampler": "dpmpp_2m",
+        "scheduler": "karras",
+        "resolution": "1024x1024",
+        "post": "mirrored to face right; comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+        "raw_sha256": "733f3192dd4e0014b4c2958311e40fbd2201f989b0c388b429b041695648ecf6",
+        "gpu_index": 1,
+        "date": "2026-12-25",
+        "tool": "COMFYUI"
+      }
     }
   ]
 }

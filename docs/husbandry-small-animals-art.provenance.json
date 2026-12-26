@@ -1,0 +1,204 @@
+[
+  {
+    "key": "hus_cat_idle",
+    "file": "public/game/husbandry/small-animals/hus_cat_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 40,
+    "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+    "size": [
+      39,
+      40
+    ],
+    "sha256": "d04231b027b69bcb055fa3d94e5a2461657cd5c59f73334d8c27599c9cd1981a",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Cat staying: orange tabby sitting upright, white chest, faces right.",
+    "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite.",
+    "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
+    "seed": 72523,
+    "prompt": "one single house cat sitting upright in side view with tail curled around its feet, orange tabby stripes, white chest, pointed ears, calm friendly face, exact right-facing side profile, one visible eye, short natural neck, compact readable silhouette, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, dog, lion, tiger, kitten, blood, front view, facing camera, two visible eyes, long neck, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_small_animals_control.py via Blender pose reference, ControlNet union paint, Krita cleanup and Aseprite finish",
+    "raw_sha256": "bb3539fa3ec68e1e1d722e5314cce47555341db807d945f1eccc92773fcca439",
+    "raw_file": "cat_idle_72523_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 8.3,
+    "seeds_surveyed": "12 idle and 8 action generations across the original and ControlNet paint passes; picked by eye for right-facing silhouette, short natural neck and distinct action.",
+    "controlnet": {
+      "name": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "type": "canny/lineart/anime_lineart/mlsd",
+      "strength": 0.9,
+      "start": 0.0,
+      "end": 0.9,
+      "canny_low": 0.25,
+      "canny_high": 0.75,
+      "reference": "hus_cat_idle.png",
+      "reference_sha256": "f87c2e79920b5a9b4da3f6a135aa13e97060af76256365336c2f0257b88a7806"
+    }
+  },
+  {
+    "key": "hus_cat_act",
+    "file": "public/game/husbandry/small-animals/hus_cat_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 40,
+    "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+    "size": [
+      37,
+      34
+    ],
+    "sha256": "034dd8935396506c07741f92cf4b4523836fc3fed4dc10068a4b885e95d6a06f",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Cat visiting: orange tabby walking with tail up, faces right.",
+    "post": "Selected after ControlNet pose paint; exported through Krita, then hard alpha and solid #2a1a14 silhouette outline in Aseprite; grey floor keyed out (paint_finish.lua ground=807372).",
+    "source": "ComfyUI (local, Blender Canny/ControlNet pose reference)",
+    "seed": 72533,
+    "prompt": "one single house cat in side view walking with its tail held high, orange tabby stripes, white chest, pointed ears, relaxed face, exact right-facing side profile, one visible eye, short natural neck, compact readable silhouette, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, dog, lion, tiger, kitten, blood, front view, facing camera, two visible eyes, long neck, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_small_animals_control.py via Blender pose reference, ControlNet union paint, Krita cleanup and Aseprite finish",
+    "raw_sha256": "2c722cfb6ba44c46729d1f9a10cf589a599f1072af7827de5150444f6c536e77",
+    "raw_file": "cat_act_72533_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 6.2,
+    "seeds_surveyed": "12 idle and 8 action generations across the original and ControlNet paint passes; picked by eye for right-facing silhouette, short natural neck and distinct action.",
+    "controlnet": {
+      "name": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "type": "canny/lineart/anime_lineart/mlsd",
+      "strength": 0.9,
+      "start": 0.0,
+      "end": 0.9,
+      "canny_low": 0.25,
+      "canny_high": 0.75,
+      "reference": "hus_cat_act.png",
+      "reference_sha256": "526eebb88007edbd5f45f0f544b17a8dd054302e8032929156ca3144f4b48d6f"
+    }
+  },
+  {
+    "key": "hus_guineapig_idle",
+    "file": "public/game/husbandry/small-animals/hus_guineapig_idle.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 32,
+    "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+    "size": [
+      30,
+      21
+    ],
+    "sha256": "946c8a8cea4efc9aef33b54b665e5d16cf243f7bffc1b3bf92dce619ba511e6b",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Guinea pig in its pen: round brown, orange and white patched, no tail.",
+    "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 9,
+    "prompt": "one single guinea pig sitting in side view, round chunky body with no tail, short rounded ears, small round face, short legs, brown white and orange patched short fur, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, rabbit, hamster, rat, mouse, tail, long ears, cage, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "5690a94272b7c6320044c69af2fc923bb7e72198f77f6500bca9ec132d60a7f4",
+    "raw_file": "guineapig_idle_9_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 6.0,
+    "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  },
+  {
+    "key": "hus_guineapig_act",
+    "file": "public/game/husbandry/small-animals/hus_guineapig_act.png",
+    "kind": "sprite",
+    "anchor": "ground",
+    "max_px": 32,
+    "scenes": "Act 2 husbandry (Jamilla): cat and guinea pig",
+    "size": [
+      32,
+      25
+    ],
+    "sha256": "ee507378adb32042ae1d8dcd53cbdfcc713dee63dc8b2b9c0efc190c3dd0c89c",
+    "date": "2026-12-25",
+    "status": "reference",
+    "origin": "generated",
+    "description": "Guinea pig nibbling a green leaf.",
+    "post": "mirrored to face right; comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
+    "source": "ComfyUI (local, prompts only)",
+    "seed": 5,
+    "prompt": "one single guinea pig in side view nibbling a green leaf held in its front paws, round chunky body with no tail, short rounded ears, brown white and orange patched short fur, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
+    "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, rabbit, hamster, rat, mouse, tail, long ears, cage, ",
+    "model": "sd_xl_base_1.0.safetensors",
+    "vae": "sdxl_vae.safetensors",
+    "loras": [
+      {
+        "name": "bbact1style_v2.safetensors",
+        "weight": 0.6
+      },
+      {
+        "name": "pixel-art-xl.safetensors",
+        "weight": 1.0
+      }
+    ],
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "steps": 30,
+    "cfg": 7.0,
+    "resolution": "1024x1024",
+    "workflow": "scripts/art/comfy_husbandry.py via comfy_ebike.generate()/cut()",
+    "raw_sha256": "733f3192dd4e0014b4c2958311e40fbd2201f989b0c388b429b041695648ecf6",
+    "raw_file": "guineapig_act_5_raw.png",
+    "gpu_index": 1,
+    "generation_seconds": 4.0,
+    "seeds_surveyed": "7-18 seeds per frame, picked by eye from contact sheets (failures such as cropped or front-view or fragmentary shapes dropped)"
+  }
+]
