@@ -11259,7 +11259,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 2074,
         "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3) with a dark grey face mask, thick double coat, upright pointed ears, a bushy tail curled over its back, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_sled_action",
@@ -11288,7 +11289,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 4074,
         "prompt": "pixel art game sprite, 16-bit SNES style, one husky-like sled-style dog, (silver grey and white fur:1.3), dark grey face mask, upright pointed ears, bushy curled tail, trotting with one front paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_wool_idle",
@@ -11317,7 +11319,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728301,
         "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog with a thick woolly coat like a shorn-sheep cloud, floppy ears, short curled tail, standing, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_wool_action",
@@ -11346,7 +11349,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728302,
         "prompt": "pixel art game sprite, 16-bit SNES style, one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_mastiff_idle",
@@ -11375,7 +11379,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728101,
         "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, broad head with a dark muzzle, drooping ears, thick legs, standing calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_mastiff_action",
@@ -11404,7 +11409,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728102,
         "prompt": "pixel art game sprite, 16-bit SNES style, one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_swahili_idle",
@@ -11433,7 +11439,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728401,
         "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "dog_swahili_action",
@@ -11462,7 +11469,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 728402,
         "prompt": "pixel art game sprite, 16-bit SNES style, one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look, compact hand-painted Act 1 game palette, crisp clusters, no gradients, warm dark-brown one-pixel outline, preserve the exact silhouette and stride from the pose reference"
-      }
+      },
+      "facing": "left"
     },
     {
       "slot": "fox_silver_idle",
@@ -11491,7 +11499,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 2074,
         "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, slender legs, standing curious, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
-      }
+      },
+      "facing": "right"
     },
     {
       "slot": "fox_silver_action",
@@ -11520,7 +11529,8 @@
         "model": "sd_xl_base_1.0.safetensors",
         "seed": 4000,
         "prompt": "pixel art game sprite, 16-bit SNES style, one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, playful pounce pose with front paws down and rump up, exact side view, facing left, the whole animal small in the middle of the image with a lot of empty space all around it, plain flat medium grey background, dark brown outline, friendly kid-friendly look"
-      }
+      },
+      "facing": "right"
     }
   ]
 }

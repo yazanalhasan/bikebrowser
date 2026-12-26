@@ -58,7 +58,7 @@ def main():
             b = open(dst, 'rb').read(26)
             w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
             rows.append({'key': slot, 'animal': key, 'frame': frame, 'file': 'public/game/husbandry/%s/%s.png' % (a.group, slot),
-                         'kind': 'prop', 'anchor': 'ground', 'max_px': 128, 'size': [w, h], 'sha256': sha(dst), 'date': DATE,
+                         'kind': 'prop', 'anchor': 'ground', 'facing': spec[key].get('facing', 'left'), 'max_px': 128, 'size': [w, h], 'sha256': sha(dst), 'date': DATE,
                          'status': 'reference', 'origin': 'generated', 'seed': e['seed'], 'prompt': e['prompt'],
                          'negative_prompt': e['negative_prompt'], 'model': e['model'], 'vae': e['vae'], 'loras': e['loras'],
                          'sampler': e['sampler'], 'scheduler': e['scheduler'], 'steps': e['steps'], 'cfg': e['cfg'],
@@ -91,7 +91,7 @@ def main():
     for r in rows:
         m['entries'].append({'slot': r['key'], 'target_repo_path': r['file'], 'origin': 'generated', 'kind': 'world_prop',
                              'replaces': 'procedural stand-in (husbandry %s)' % a.group, 'scenes': 'husbandry breeding bench / Altiplano and region slices',
-                             'size': r['size'], 'anchor_hint': 'ground', 'status': 'reference', 'source': r['source'], 'sha256': r['sha256'],
+                             'size': r['size'], 'anchor_hint': 'ground', 'facing': r['facing'], 'status': 'reference', 'source': r['source'], 'sha256': r['sha256'],
                              'qa': {'score': 4, 'notes': 'Husbandry %s %s: viewed on a contact sheet and in a scratch in-scene composite at 3 viewports and 3x beside Act 1 art; no text, no people, transparent trimmed PNG, status reference pending owner curation' % (a.group, DATE)},
                              'provenance': {'tool': 'ComfyUI', 'seed': r['seed'], 'date': DATE, 'post': r['post'], 'model': r['model'], 'prompt': r['prompt']}})
     json.dump(m, open(mp, 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)

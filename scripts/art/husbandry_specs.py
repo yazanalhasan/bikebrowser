@@ -18,7 +18,7 @@ SPECS = {
                'action': 'one fluffy white wool-coated medium dog, woolly coat, floppy ears, standing with the tail wagging and head turned, one paw lifted, happy' + _TAIL},
   'dog_mastiff': {'target': 76, 'idle': 'one large heavy mastiff-style dog, short tan coat, broad head with a dark muzzle, drooping ears, thick legs, standing calm' + _TAIL,
                   'action': 'one large heavy mastiff-style dog, short tan coat, dark muzzle, drooping ears, walking with one front paw lifted, calm' + _TAIL},
-  'fox_silver': {'target': 52, 'peel': 'narrow', 'mirror': False, 'idle': 'one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, slender legs, standing curious' + _TAIL,
+  'fox_silver': {'target': 52, 'peel': 'narrow', 'mirror': False, 'facing': 'right', 'idle': 'one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, slender legs, standing curious' + _TAIL,
                  'action': 'one silver fox, (black and silver-grey fur:1.4) frosted with white tips, not orange, white-tipped bushy tail, pointed ears, playful pounce pose with front paws down and rump up' + _TAIL},
   'dog_swahili': {'target': 64, 'mirror': True, 'idle': 'one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, tail curved up, standing alert' + _TAIL,
                   'action': 'one lean village working dog, short sandy tan coat, wedge-shaped head, upright ears, slender legs, trotting with one front paw lifted' + _TAIL},
