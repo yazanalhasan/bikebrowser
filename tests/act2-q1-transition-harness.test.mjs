@@ -191,6 +191,10 @@ test('Q1 mutation runner does not count a failed build or a crashed harness as a
   assert.equal(isKilled({ harness: { exit: 1, failed: [] }, unit }), false, 'crash: no check ran');
   assert.equal(isKilled({ harness: { exit: 0, failed: [] }, unit }), false);
   assert.equal(isKilled({ harness: { exit: 1, failed: ['FAIL desktop x'] }, unit }), true);
+  const control = { exit: 1, failed: ['FAIL desktop x'] };
+  assert.equal(isKilled({ harness: { exit: 1, failed: ['FAIL desktop x'] }, unit, control }), false,
+    'a check that fails without the mutation proves nothing');
+  assert.equal(isKilled({ harness: { exit: 1, failed: ['FAIL desktop x', 'FAIL phone y'] }, unit, control }), true);
   assert.equal(isKilled({ unitOnly: true, harness: null, unit: { exit: 1 } }), true);
 });
 

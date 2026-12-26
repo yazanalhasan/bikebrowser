@@ -5,7 +5,8 @@
  * the governance data), rebuilds the production bundle, runs the harness and
  * the Q1 unit tests, and requires that they FAIL. Every mutation is reverted
  * with `git checkout -- <file>` and the file hash is compared before/after.
- * Finishes with an unmutated rebuild + harness run that must PASS.
+ * Starts with an unmutated build + harness run that must PASS. A mutation
+ * counts only for checks that did not already fail in that control run.
  *
  * Usage:
  *   node scripts/act2-q1-transition-mutations.mjs --port 4183 --out <evidence dir>
@@ -100,12 +101,14 @@ function build() {
 }
 
 /**
- * A mutation counts as killed only when a check ran and failed. A build that
- * fails or a harness that crashes proves nothing about the harness.
+ * A mutation counts as killed only when a check ran and failed that passed in
+ * the unmutated control. A build that fails or a harness that crashes proves
+ * nothing about the harness.
  */
-export function isKilled({ unitOnly, harness, unit }) {
+export function isKilled({ unitOnly, harness, unit, control }) {
   if (unitOnly) return unit.exit === 1;
-  return Boolean(harness) && harness.exit === 1 && harness.failed.length > 0;
+  if (!harness || harness.exit !== 1) return false;
+  return harness.failed.some((line) => !control?.failed.includes(line));
 }
 
 /** Something already answering on the port would be tested in place of this build. */
@@ -156,6 +159,12 @@ async function main() {
   const before = Object.fromEntries(files.map((f) => [f, sha(f)]));
   const results = [];
 
+  // Unmutated control first: what fails here says nothing about a mutation.
+  let control = null;
+  if (build()) control = await withPreview(() => harness('control-unmutated'));
+  const controlUnit = unit();
+  console.log(`control unmutated: harness=${control?.exit} unit=${controlUnit.exit}`);
+
   for (const m of MUTATIONS) {
     const orig = readFileSync(path.join(ROOT, m.file), 'utf8');
     const mutated = m.apply(orig);
@@ -180,7 +189,7 @@ async function main() {
       run('git', ['checkout', '--', m.file]);
     }
     const restored = sha(m.file) === before[m.file];
-    const killed = isKilled({ unitOnly: m.unitOnly, harness: h, unit: u });
+    const killed = isKilled({ unitOnly: m.unitOnly, harness: h, unit: u, control });
     results.push({
       id: m.id, file: m.file, why: m.why, restored,
       harnessExit: h?.exit ?? null, harnessFailedChecks: h?.failed ?? null,
@@ -191,11 +200,9 @@ async function main() {
     if (h?.failed) for (const l of h.failed) console.log('    ' + l);
   }
 
-  // Unmutated control: rebuild and require PASS.
   const restoredAll = files.every((f) => sha(f) === before[f]);
-  let control = null;
-  if (build()) control = await withPreview(() => harness('control-unmutated'));
-  const controlUnit = unit();
+  // Leave a build of the restored source behind, not the last mutant's.
+  const rebuilt = build();
   const summary = {
     mutations: results,
     restoredAll,
@@ -204,8 +211,7 @@ async function main() {
     controlPassed: control?.exit === 0 && controlUnit.exit === 0,
   };
   writeFileSync(path.join(OUT, 'mutations.json'), JSON.stringify(summary, null, 2));
-  console.log(`restored all source files: ${restoredAll}`);
-  console.log(`control unmutated: harness=${control?.exit} unit=${controlUnit.exit}`);
+  console.log(`restored all source files: ${restoredAll}, rebuilt: ${rebuilt}`);
   console.log(summary.allKilled && summary.controlPassed && restoredAll ? 'MUTATION PROOF: PASS' : 'MUTATION PROOF: FAIL');
   process.exit(summary.allKilled && summary.controlPassed && restoredAll ? 0 : 1);
 }
