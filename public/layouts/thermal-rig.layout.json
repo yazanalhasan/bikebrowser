@@ -3,6 +3,7 @@
   "designWidth": 800,
   "designHeight": 600,
   "objects": {
-    "start_button": { "x": 140, "y": 440 }
+    "start_button": { "x": 140, "y": 440 },
+    "subtitle_upright": { "y": 48 }
   }
 }

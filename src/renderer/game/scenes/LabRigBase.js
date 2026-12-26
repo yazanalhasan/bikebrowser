@@ -156,6 +156,9 @@ export default class LabRigBase extends LocalSceneBase {
   /** Optional one-line subtitle under the title. */
   getRigSubtitle() { return null; }
 
+  /** Where the subtitle sits on an upright phone, under the zone badge. */
+  getUprightSubtitleY() { return 42; }
+
   /**
    * Sample set the player tests. (Required.)
    * Returns array of `{id, name, color, secondaryColor?, icon?, category?}`.
@@ -636,16 +639,21 @@ export default class LabRigBase extends LocalSceneBase {
     const narrow = this._portraitRig;
     const headX = narrow ? (HUD_TOP_LEFT_WIDTH + w) / 2 : w / 2;
     const headText = narrow ? title.split('—')[0].trim() : title;
-    this.add.text(headX, 20, headText, {
+    const heading = this.add.text(headX, 20, headText, {
       fontSize: '14px', fontFamily: 'sans-serif', color: COL_TEXT,
       fontStyle: 'bold',
     }).setOrigin(0.5).setDepth(3);
+    // On an upright phone the HUD's zone badge is centred on this very
+    // spot and names the room, so the canvas heading stands aside
+    // (card #538). Under 640px is where the badge centres itself.
+    const upright = narrow && !this._compactRig && this.cameras.main.width < 640;
+    if (upright) heading.setAlpha(0);
 
     const subtitle = this.getRigSubtitle();
     if (subtitle) {
-      this.add.text(headX, 42, subtitle, {
+      this.add.text(headX, upright ? this.getUprightSubtitleY() : 42, subtitle, {
         fontSize: '10px', fontFamily: 'sans-serif', color: COL_TEXT_DIM,
-      }).setOrigin(0.5).setDepth(3);
+      }).setOrigin(0.5).setDepth(upright ? PANEL_TEXT_DEPTH : 3);
     }
   }
 
