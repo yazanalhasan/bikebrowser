@@ -56,6 +56,9 @@ export default class VehicleLabScene extends Phaser.Scene {
 
   create() {
     const cam = this.cameras.main;
+    this.registry.set('activeSceneKey', SCENE_KEY);
+    this.registry.set('sceneOwnsHud', true);
+    this.leaveSceneLabel = 'Back to Garage';
     this._design = loadResponsiveLayout(this, LAYOUT_KEY);
     this.layout = this._design.objects;
     if (Math.min(cam.width, cam.height) < 500) {
@@ -68,7 +71,19 @@ export default class VehicleLabScene extends Phaser.Scene {
     applyOverlayCameraFit(this, this._design);
     this._draw();
     this.input.keyboard?.on('keydown', (e) => { if (e.key === 'Escape') this._close(); });
-    this.events.on('resume', () => this._draw());
+    this.events.on('resume', () => {
+      this.registry.set('activeSceneKey', SCENE_KEY);
+      this.registry.set('sceneOwnsHud', true);
+      this._draw();
+    });
+    this.events.once('shutdown', () => {
+      this.registry.set('sceneOwnsHud', false);
+    });
+  }
+
+  leaveScene() {
+    this._close();
+    return true;
   }
 
   _gs() { return this.registry.get('gameState') || {}; }

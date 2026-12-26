@@ -83,6 +83,7 @@ const SCENES = {
       toMaterialLab: { target: 'MaterialLabScene', spawn: 'fromGarage' },
       toThermalRig: { target: 'ThermalRigScene', spawn: 'fromGarage' },
       toBioLab: { target: 'BioLabScene', spawn: 'fromGarage' },
+      toVehicleLab: { target: 'VehicleLabScene', spawn: 'fromGarage' },
     },
     unlockReq: null,
     region: 'home',
@@ -290,6 +291,45 @@ const SCENES = {
     },
     exits: {
       toGarage: { target: 'ZuzuGarageScene', spawn: 'fromBioLab' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  VehicleLabScene: {
+    key: 'VehicleLabScene',
+    layer: 'local',
+    name: 'Vehicle Lab',
+    icon: null,
+    iconArt: ART.wrench,
+    description: 'The shared planner for every Act 2 vehicle.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 300 },
+      fromGarage: { x: 400, y: 300 },
+    },
+    exits: {
+      toGarage: { target: 'ZuzuGarageScene', spawn: 'default' },
+    },
+    unlockReq: null,
+    region: 'home',
+    defaultMusic: 'pixel_pedal_parade_v4',
+  },
+
+  BoatQuestScene: {
+    key: 'BoatQuestScene',
+    layer: 'local',
+    name: 'Boat Bench',
+    icon: null,
+    iconArt: ART.wrench,
+    description: 'Dhow tradeoff bench.',
+    worldPos: null,
+    spawns: {
+      default: { x: 400, y: 300 },
+    },
+    exits: {
+      toVehicleLab: { target: 'VehicleLabScene', spawn: 'default' },
     },
     unlockReq: null,
     region: 'home',

@@ -39,6 +39,9 @@ export default class BoatQuestScene extends Phaser.Scene {
 
   create() {
     const cam = this.cameras.main;
+    this.registry.set('activeSceneKey', SCENE_KEY);
+    this.registry.set('sceneOwnsHud', true);
+    this.leaveSceneLabel = 'Back to Vehicle Lab';
     this._design = loadResponsiveLayout(this, LAYOUT_KEY);
     this.layout = this._design.objects;
     if (Math.min(cam.width, cam.height) < 500) {
@@ -50,11 +53,19 @@ export default class BoatQuestScene extends Phaser.Scene {
     cam.setBackgroundColor(C.back);
     applyOverlayCameraFit(this, this._design);
     this._draw();
-    this.input.on('pointerdown', (p) => this._onPointer(p));
     this.input.keyboard?.on('keydown', this._onKey, this);
     this.events.once('shutdown', () => {
       this.input.keyboard?.off('keydown', this._onKey, this);
+      const lab = this.scene.get('VehicleLabScene');
+      if (!lab?.scene?.isPaused() && !lab?.scene?.isActive()) {
+        this.registry.set('sceneOwnsHud', false);
+      }
     });
+  }
+
+  leaveScene() {
+    this._close();
+    return true;
   }
 
   _gs() { return this.registry.get('gameState') || {}; }
