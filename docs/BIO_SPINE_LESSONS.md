@@ -5,7 +5,7 @@ Nothing in the game reads it yet; the `biologyProgress` record (#650) is the int
 
 | Stage | Lab bench | Gene modules (#371) | Pack quest kept beside it | Sources | Unverified |
 |---|---|---|---|---|---|
-| 0 Neighborhood | `life_needs` | none | none | 5 | S0-5 |
+| 0 Neighborhood | `life_needs` | none | none | 6 | S0-5 |
 | 1 Andes | `alpine_microbes` | `slow_burner`, `repair_crew` | Andes Q3 | 6 | the survival curve (game rule) |
 | 2 Anatolia | `protein_folding` | `fold_keeper` | Anatolia T3 | 4 | none |
 | 3 Zagros | `water_retention` | `salt_shield` | Zagros 3.3 | 5 | S3-7, potassium note |

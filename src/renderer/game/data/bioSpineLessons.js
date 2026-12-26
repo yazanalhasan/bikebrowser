@@ -49,6 +49,12 @@ export const BIO_SPINE_LESSONS = deepFreeze([
         quote: 'require air (specifically, oxygen) to respire',
       },
       {
+        id: 'S0-3',
+        claim: 'Plants need mineral nutrients, such as nitrogen, usually from the soil.',
+        url: 'https://en.wikipedia.org/wiki/Plant_nutrition',
+        quote: 'nitrogen are typically obtained from the soil',
+      },
+      {
         id: 'S0-4',
         claim: 'Too much water takes oxygen away from roots.',
         url: 'https://extension.umd.edu/resource/overwatered-indoor-plants',
