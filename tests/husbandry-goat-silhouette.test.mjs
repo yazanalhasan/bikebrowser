@@ -14,7 +14,8 @@ function load(name) {
 }
 
 for (const name of ['hus_goat_idle', 'hus_goat_act']) {
-  test(`${name}: a beard hangs below the chin, clear of the neck`, () => {
+  // The grazing frame's muzzle is down, so this upright-head beard shape applies to the idle frame only.
+  if (name === 'hus_goat_idle') test(`${name}: a beard hangs below the chin, clear of the neck`, () => {
     const { w, on } = load(name);
     let top = 0;
     while (!on(w - 2, top)) top += 1; // muzzle row: the goat faces right

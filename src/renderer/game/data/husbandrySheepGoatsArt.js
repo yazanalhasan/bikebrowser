@@ -13,7 +13,7 @@ export const HUSBANDRY_SHEEP_GOATS_ART_SLOTS = Object.freeze([
   Object.freeze({ key: 'hus_sheep_idle', file: 'hus_sheep_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 56, description: "Sheep standing: thick cream wool, small ears, no horns, faces right." }),
   Object.freeze({ key: 'hus_sheep_act', file: 'hus_sheep_act.png', kind: 'sprite', anchor: 'ground', maxPx: 56, description: "Sheep action frame: woolly, head lowered." }),
   Object.freeze({ key: 'hus_goat_idle', file: 'hus_goat_idle.png', kind: 'sprite', anchor: 'ground', maxPx: 56, description: "Goat standing: brown coat, small horns, beard, faces right." }),
-  Object.freeze({ key: 'hus_goat_act', file: 'hus_goat_act.png', kind: 'sprite', anchor: 'ground', maxPx: 56, description: "Goat action frame: brown goat walking, small horns." }),
+  Object.freeze({ key: 'hus_goat_act', file: 'hus_goat_act.png', kind: 'sprite', anchor: 'ground', maxPx: 56, description: "Goat action frame: brown goat grazing, two horns, beard." }),
 ]);
 
 export const HUSBANDRY_SHEEP_GOATS_ART_BY_KEY = Object.freeze(

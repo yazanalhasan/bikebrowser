@@ -17,11 +17,11 @@
     "sprite": "world_prop"
   },
   "post_base": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up)",
-  "qa_note": "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review.",
+  "qa_note": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review.",
   "reproduce": [
     "python scripts/art/poses_sheep_goats/paint_pre_render.py"
   ],
-  "intro": "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; goats retain their textured, distinct poses and receive only readable two-horn and beard pixels.",
+  "intro": "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle goat grazing, built from the idle frame.",
   "items": [
     {
       "key": "hus_sheep_idle",
@@ -68,8 +68,8 @@
       "origin": "generated",
       "stem": "goat_act_9",
       "ops": [],
-      "description": "Goat action frame: brown goat walking, small horns.",
-      "post": "Mirror the moving goat to face right using sheep_goat_poses.py; two separated horns and hanging beard; Aseprite hard-alpha finish."
+      "description": "Goat action frame: brown goat grazing, two horns, beard.",
+      "post": "Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and outline drawn with Pillow; hard-alpha export through Aseprite 1.3.17.2. The ComfyUI fields describe the idle paint."
     }
   ],
   "pose_edits": "sheep_goat_poses"

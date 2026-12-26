@@ -13,9 +13,15 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 
+import numpy as np
 from PIL import Image, ImageDraw
+
+from act_from_idle import goat_grazing
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ebike_gates import clean_sprite  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -27,6 +33,7 @@ HORN = "#c7af9c"
 HORN_SHADOW = "#8c6d58"
 BEARD = "#4a231d"
 BEARD_LIGHT = "#6d3c28"
+GOAT_ACT_DESCRIPTION = "Goat action frame: brown goat grazing, two horns, beard."
 
 
 def source_png(name: str) -> bytes:
@@ -55,17 +62,6 @@ def paint_goat(name: str, image: Image.Image) -> Image.Image:
                       (49, 25), (47, 23), (47, 20), (46, 19)], fill=INK)
         draw.line([(49, 19), (49, 23)], fill=BEARD_LIGHT)
         draw.point((48, 22), fill=BEARD)
-    elif name == "hus_goat_act":
-        draw.polygon([(39, 4), (39, 2), (41, 0), (43, 0), (44, 1),
-                      (42, 2), (41, 5)], fill=INK)
-        draw.line([(40, 3), (41, 1), (43, 1)], fill=HORN)
-        draw.polygon([(45, 5), (47, 3), (49, 0), (51, 0), (52, 1),
-                      (50, 2), (49, 4), (47, 6)], fill=INK)
-        draw.line([(47, 4), (49, 1), (51, 1)], fill=HORN_SHADOW)
-        draw.polygon([(48, 15), (52, 15), (53, 17), (52, 19), (52, 22),
-                      (50, 25), (48, 23), (49, 20), (47, 18)], fill=INK)
-        draw.line([(50, 17), (51, 20), (50, 23)], fill=BEARD_LIGHT)
-        draw.point((49, 22), fill=BEARD)
     else:
         raise ValueError(name)
     return image
@@ -86,24 +82,34 @@ def refresh_metadata() -> None:
                 "; card #726 adds only two separated horn tips and a hanging beard with Pillow, "
                 "then hard-alpha exports through Aseprite 1.3.17.2. Krita 5.3.5 export check succeeded."
             )
+    by_key["hus_goat_act"].update(
+        description=GOAT_ACT_DESCRIPTION,
+        workflow="scripts/art/poses_sheep_goats/act_from_idle.py",
+        post="Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and "
+        "outline drawn with Pillow; hard-alpha export through Aseprite 1.3.17.2. The ComfyUI fields describe the idle paint.",
+    )
     provenance_path.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     picks = json.loads(source_text("docs/husbandry-sheep-goats-art.picks.json"))
     picks["workflow"] = "scripts/art/poses_sheep_goats/paint_pre_render.py"
     picks["authored_source"] = "ComfyUI pre-render at 1c739c63~1; Pillow identity pixels; Aseprite hard-alpha"
     picks["qa_note"] = (
-        "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, "
+        "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; "
         "and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
     )
     picks["reproduce"] = ["python scripts/art/poses_sheep_goats/paint_pre_render.py"]
     picks["intro"] = (
         "Card #726 restores the ComfyUI-painted pre-render set at 1c739c63~1. Sheep are unchanged; "
-        "goats retain their textured, distinct poses and receive only readable two-horn and beard pixels."
+        "the idle goat keeps its painted texture with readable horn and beard pixels, and the action goat is the idle "
+        "goat grazing, built from the idle frame."
     )
     picks.pop("seeds_surveyed", None)
     for item in picks["items"]:
         item.pop("seeds_surveyed", None)
-        if item["key"].startswith("hus_goat"):
+        if item["key"] == "hus_goat_act":
+            item["description"] = GOAT_ACT_DESCRIPTION
+            item["post"] = by_key["hus_goat_act"]["post"]
+        elif item["key"] == "hus_goat_idle":
             item["post"] = item["post"].rstrip(". ") + "; two separated horns and hanging beard; Aseprite hard-alpha finish."
     (ROOT / "docs/husbandry-sheep-goats-art.picks.json").write_text(
         json.dumps(picks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -125,6 +131,8 @@ def refresh_metadata() -> None:
         replacement["qa"]["notes"] = picks["qa_note"]
         replacement["provenance"]["post"] = row["post"]
         replacement["provenance"]["workflow"] = row["workflow"]
+        if key == "hus_goat_act":
+            replacement["description"] = GOAT_ACT_DESCRIPTION
         entry.clear()
         entry.update(replacement)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -141,7 +149,7 @@ def refresh_metadata() -> None:
         "- Blender 5.1.2 pose renders remain reference only.",
         "- The retained paint is the local ComfyUI SDXL + `bbact1style_v2` + `pixel-art-xl` pre-render at `1c739c63~1`; prompts and seeds are in the per-file JSON.",
         "- Krita 5.3.5 successfully opened and exported the goat source during this pass.",
-        "- Pillow adds only the goat horn/beard identity pixels; Aseprite 1.3.17.2 performs the final hard-alpha export.",
+        "- Pillow adds the idle goat horn/beard pixels and builds `hus_goat_act` from it (`act_from_idle.py`); Aseprite 1.3.17.2 performs the final hard-alpha export.",
         "", "## Rebuild", "", "```", "python scripts/art/poses_sheep_goats/paint_pre_render.py", "node scripts/generate-act1-art-registry.mjs", "```", "",
     ]
     (ROOT / "docs/husbandry-sheep-goats-art.md").write_text("\n".join(lines), encoding="utf-8")
@@ -157,8 +165,11 @@ def main() -> None:
                 # Card requirement: no repainting beyond the accepted direction fix.
                 (TARGET / f"{name}.png").write_bytes(raw)
                 continue
-            image = Image.open(BytesIO(raw)).convert("RGBA")
-            painted = paint_goat(name, image)
+            if name == "hus_goat_act":
+                with Image.open(TARGET / "hus_goat_idle.png") as idle:
+                    painted = goat_grazing(idle.convert("RGBA"))
+            else:
+                painted = paint_goat(name, Image.open(BytesIO(raw)).convert("RGBA"))
             staged = stage / f"{name}.png"
             painted.save(staged)
             subprocess.run([
@@ -167,6 +178,13 @@ def main() -> None:
                 "--script-param", f"output={TARGET / (name + '.png')}",
                 "--script", str(Path(__file__).with_name("hard_alpha.lua")),
             ], check=True)
+            if name == "hus_goat_act":  # the rotation can leave purple rim pixels
+                with Image.open(TARGET / f"{name}.png") as out:
+                    cleaned = clean_sprite(np.array(out.convert("RGBA")))[0]
+                Image.fromarray(cleaned).save(TARGET / f"{name}.png")
+    subprocess.run([sys.executable, str(ROOT / "scripts/art/ebike_gates.py"), "--files",
+                    *(str(TARGET / f"{n}.png") for n in ("hus_goat_act", "hus_goat_idle", "hus_sheep_act", "hus_sheep_idle")),
+                    "--json", str(ROOT / "docs/husbandry-sheep-goats-art.gates.json")], check=True)
     refresh_metadata()
     subprocess.run(["node", "scripts/generate-act1-art-registry.mjs"], cwd=ROOT, check=True)
 

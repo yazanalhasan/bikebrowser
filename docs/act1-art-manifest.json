@@ -11249,7 +11249,7 @@
       "sha256": "03e511e1928084abc05ee6398c77d4d64a7608478e786432bac866de124ad8d1",
       "qa": {
         "score": 4,
-        "notes": "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
+        "notes": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
       },
       "provenance": {
         "source": "ComfyUI (local, prompts only)",
@@ -11298,7 +11298,7 @@
       "sha256": "f61d5c67539d2269843661ed26a0a32ce91c89efafe88de48d2ff4e28bed1ab5",
       "qa": {
         "score": 4,
-        "notes": "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
+        "notes": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
       },
       "provenance": {
         "source": "ComfyUI (local, prompts only)",
@@ -11347,7 +11347,7 @@
       "sha256": "0f7d66f5877495f66de0f7a79f61290738b58c5ddc13c9eaf49f49d39d815e39",
       "qa": {
         "score": 4,
-        "notes": "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
+        "notes": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
       },
       "provenance": {
         "source": "ComfyUI (local, prompts only)",
@@ -11387,16 +11387,16 @@
       "replaces": "procedural animal stand-in (Act 2 husbandry)",
       "scenes": "Act 2 husbandry (Jamilla): sheep and goats",
       "size": [
-        54,
-        47
+        56,
+        36
       ],
       "anchor_hint": "ground",
       "status": "reference",
       "source": "ComfyUI (local, prompts only)",
-      "sha256": "b8428356cdecf04b1cdc34fc102262f75f7ec4ca427302a1f9878d94a2465ddb",
+      "sha256": "2ffffaa87cf8eecf6da3fb307ad9909133664f48b86f9e037afe296c0f013313",
       "qa": {
         "score": 4,
-        "notes": "Card #726: restored the pre-render texture, preserved sheep poses, painted goat horns and beard, and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
+        "notes": "Restored the pre-render texture; goat action frame rebuilt from the idle goat as a grazing pose; and compared idle/action beside Act 1 dog and bighorn sheep. Pending independent review."
       },
       "provenance": {
         "source": "ComfyUI (local, prompts only)",
@@ -11412,7 +11412,7 @@
             "weight": 1.0
           }
         ],
-        "workflow": "scripts/art/poses_sheep_goats/paint_pre_render.py",
+        "workflow": "scripts/art/poses_sheep_goats/act_from_idle.py",
         "prompt": "one single domestic goat in exact side view with its head lowered to the ground grazing, short smooth tan and white coat, small curved horns, little beard, upright tail, pixel art game sprite, 16-bit SNES era, one single object centred in the image with a lot of empty space all around it, plain flat medium grey background, 1 pixel dark warm brown outline, soft light from the top left, three-quarter top-down view, bright warm saturated workshop palette",
         "negative_prompt": "cropped, cut off, text, letters, numbers, logo, brand name, watermark, signature, border, frame, person, hand, rider, photo, realistic, blurry, shadow on ground, floor, table, multiple objects, background scenery, person, human, rider, herder, farmer, cage, fence, barn, text, several animals, group, herd, baby, blood, wound, sheep, wool, cow, deer, dog, large horns, ",
         "seed": 9,
@@ -11421,12 +11421,13 @@
         "sampler": "dpmpp_2m",
         "scheduler": "karras",
         "resolution": "1024x1024",
-        "post": "comfy_ebike.cut(): grey ground keyed off, 8x centre sample, largest shape, lift 1.18/0.85, 32 colours, 1-px #2a1a14 outline, box downscale to the cap; then ebike_gates.clean_sprite() (Act 1 Lab-purple rim clean-up); Mirror the moving goat to face right using sheep_goat_poses.py; card #726 adds only two separated horn tips and a hanging beard with Pillow, then hard-alpha exports through Aseprite 1.3.17.2. Krita 5.3.5 export check succeeded.",
+        "post": "Built from hus_goat_idle: same body and legs, head and neck turned down to graze, horns, beard and outline drawn with Pillow; hard-alpha export through Aseprite 1.3.17.2. The ComfyUI fields describe the idle paint.",
         "raw_sha256": "d5b3fc00b5b2dc69e036004ed3b3ea96ba224cc9f5adfae4651dea62c7585a40",
         "gpu_index": 1,
         "date": "2026-12-25",
         "tool": "COMFYUI"
-      }
+      },
+      "description": "Goat action frame: brown goat grazing, two horns, beard."
     }
   ]
 }
