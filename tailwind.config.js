@@ -3,6 +3,7 @@ export default {
   content: [
     "./index.html",
     "./src/renderer/**/*.{js,ts,jsx,tsx}",
+    "./src/components/**/*.{js,ts,jsx,tsx}",
   ],
   safelist: [
     // TopicTile gradient classes (dynamic interpolation, invisible to JIT scanner)

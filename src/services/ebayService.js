@@ -1,33 +1,55 @@
 const axios = require('axios');
 
-const EBAY_FINDING_URL = 'https://svcs.ebay.com/services/search/FindingService/v1';
+const EBAY_OAUTH_URL = 'https://api.ebay.com/identity/v1/oauth2/token';
+const EBAY_BROWSE_SEARCH_URL = 'https://api.ebay.com/buy/browse/v1/item_summary/search';
 
 function hasValidAppId() {
-  const appId = String(process.env.EBAY_APP_ID || '').trim();
-  return Boolean(appId && !appId.includes('your_ebay_app_id_here') && !appId.includes('your-app-id'));
+  const clientId = String(process.env.EBAY_CLIENT_ID || process.env.EBAY_APP_ID || '').trim();
+  const clientSecret = String(process.env.EBAY_CLIENT_SECRET || '').trim();
+  const looksPlaceholder = (value) => !value
+    || value.includes('your_ebay_app_id_here')
+    || value.includes('your-app-id')
+    || value.includes('your_ebay_client');
+  return Boolean(!looksPlaceholder(clientId) && !looksPlaceholder(clientSecret));
 }
 
-function normalizeEbayItems(items = []) {
+function normalizeBrowseItems(items = []) {
   return items.map((item) => {
-    const sellingStatus = item.sellingStatus?.[0] || {};
-    const shippingInfo = item.shippingInfo?.[0] || {};
-    const price = Number(sellingStatus.currentPrice?.[0]?.__value__ || 0);
-    const shipping = Number(shippingInfo.shippingServiceCost?.[0]?.__value__ || 0);
-    const image = item.galleryURL?.[0] || item.pictureURLLarge?.[0] || '';
+    const price = Number(item.price?.value || 0);
+    const shipping = Number(item.shippingOptions?.[0]?.shippingCost?.value || 0);
+    const image = item.image?.imageUrl || item.thumbnailImages?.[0]?.imageUrl || '';
 
     return {
-      id: item.itemId?.[0] || `ebay-${Math.random().toString(36).slice(2, 8)}`,
-      title: item.title?.[0] || 'eBay listing',
+      id: item.itemId || `ebay-${Math.random().toString(36).slice(2, 8)}`,
+      title: item.title || 'eBay listing',
       price,
       shipping,
       totalPrice: Number((price + shipping).toFixed(2)),
-      rating: shippingInfo.topRatedListing?.[0] === 'true' ? 4.6 : 4.0,
+      rating: item.seller?.feedbackPercentage ? Number(item.seller.feedbackPercentage) / 20 : 4.0,
       image,
       source: 'ebay',
       sourceLabel: 'eBay',
-      url: item.viewItemURL?.[0] || '',
+      url: item.itemWebUrl || item.itemAffiliateWebUrl || '',
     };
   });
+}
+
+async function fetchBrowseToken() {
+  const clientId = String(process.env.EBAY_CLIENT_ID || process.env.EBAY_APP_ID || '').trim();
+  const clientSecret = String(process.env.EBAY_CLIENT_SECRET || '').trim();
+  const basic = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+  const response = await axios.post(
+    EBAY_OAUTH_URL,
+    'grant_type=client_credentials&scope=https%3A%2F%2Fapi.ebay.com%2Foauth%2Fapi_scope',
+    {
+      headers: {
+        Authorization: `Basic ${basic}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      timeout: 12000,
+    },
+  );
+  return response.data?.access_token || null;
 }
 
 async function searchEbay(query, zipcode, limit = 6) {
@@ -36,27 +58,25 @@ async function searchEbay(query, zipcode, limit = 6) {
   }
 
   try {
-    const response = await axios.get(EBAY_FINDING_URL, {
+    const token = await fetchBrowseToken();
+    if (!token) return [];
+
+    const response = await axios.get(EBAY_BROWSE_SEARCH_URL, {
       params: {
-        'OPERATION-NAME': 'findItemsByKeywords',
-        'SERVICE-VERSION': '1.0.0',
-        'SECURITY-APPNAME': process.env.EBAY_APP_ID,
-        'RESPONSE-DATA-FORMAT': 'JSON',
-        'REST-PAYLOAD': true,
-        keywords: query,
-        sortOrder: 'PricePlusShippingLowest',
-        buyerPostalCode: zipcode,
-        'paginationInput.entriesPerPage': limit,
-        'outputSelector(0)': 'SellerInfo',
-        'outputSelector(1)': 'PictureURLLarge'
+        q: query,
+        limit,
+        filter: zipcode ? `deliveryPostalCode:${zipcode}` : undefined,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US',
       },
       timeout: 12000,
     });
 
-    const items = response.data?.findItemsByKeywordsResponse?.[0]?.searchResult?.[0]?.item || [];
-    return normalizeEbayItems(items);
+    return normalizeBrowseItems(response.data?.itemSummaries || []);
   } catch (error) {
-    console.error('eBay search error:', error.message);
+    console.error('eBay Browse search error:', error.message);
     return [];
   }
 }
