@@ -80,27 +80,41 @@ def landscape(kind,seed):
         mountains([(0,72,129),(178,116,108),(361,53,124),(471,33,120)],166,mid,shadow)
     else:
         mountains([(20,67,131),(150,113,96),(281,103,107),(462,68,125)],154,mid,shadow)
-    def cliff(x,y,w,h):
-        for i in range(0,w,6):
-            z=y+int(4*sin(i/10)+3*sin(i/4))+rand(-2,2)
-            d.rectangle((x+i,z,x+i+6,z+h),choice([deep,shadow,shadow,mid]))
-            d.line((x+i,z,x+i,z+rand(10,h)),mid,2)
-            d.rectangle((x+i,z,x+i+6,z+3),light)
-        for j in range(4):
-            yy=y+12+12*j
-            for xx in range(x,x+w):
-                t=yy+int(3*sin(xx/19)+1.5*sin(xx/8))
-                d.line((xx,t,xx,t+3),shadow)
-                d.point((xx,t-1),mid)
-        for i in range(10):
-            xx,yy=x+rand(0,w-16),y+rand(12,h-3)
-            d.line((xx,yy,xx+rand(4,19),yy),deep,2)
+    # Tilted folds descend toward the valley. Break the crest with ledges
+    # and scree, and keep shadow planes continuous down to the talus.
+    def spur(x,y,w,h,side):
+        def point(u,v):
+            return x+round(side*w*u),y+round(h*v)
+        def face(points,c):
+            d.polygon([point(u,v) for u,v in points],c)
+        crest=[(-.32,.37),(-.11,.08),(0,0),(.13,.03),(.22,.16),(.34,.22),
+               (.43,.39),(.6,.47),(.68,.64),(.86,.75),(1,.95)]
+        face(crest+[(1.05,1.17),(-.55,1.17)],shadow)
+        face(crest+[(.89,.98),(.62,.82),(.46,.7),(.35,.58),(.12,.36),(-.21,.21)],mid)
+        face([(-.1,.1),(.08,.05),(.22,.19),(.32,.24),(.41,.39),(.2,.26)],
+             mix(mid,light,.58))
+        face([(.15,.33),(.47,.65),(.72,.85),(.44,.77)],mix(shadow,mid,.52))
+        face([(-.2,.27),(.11,.48),(.23,.71),(.43,.88),(.02,.67)],deep)
+        face([(.47,.45),(.62,.55),(.7,.69),(.54,.57)],mix(mid,light,.55))
+        for u,v in [(-.14,.25),(.16,.47),(.27,.64),(.42,.73),(.58,.8)]:
+            coords=[point(u+i*.04,v+i*.036+.014*sin(i)) for i in range(rand(3,7))]
+            d.line(coords,mix(light,mid,.62),rand(1,2))
+        if high:
+            face(crest[1:6]+[(.23,.2),(.12,.14),(.06,.18),(-.08,.1)],light)
+        for _ in range(54):
+            u=rand(-25,96)/100
+            xx,yy=point(u,.74+max(0,u)*.25+rand(0,23)/100)
+            k=rand(2,9)
+            d.polygon([(xx-k,yy),(xx-k//3,yy-k),(xx+2,yy-k+1),(xx+k,yy)],
+                      choice([shadow,mid,deep]))
+            d.line((xx-k,yy,xx-k//3,yy-k),mix(light,mid,.47))
     if gravel:
-        for c in [(-3,91,61,79),(59,116,36,48),(337,96,42,71),(387,80,102,100)]:
-            cliff(*c)
+        spur(22,78,125,85,1)
+        spur(448,69,151,98,-1)
+        spur(485,104,93,68,-1)
     if high:
-        cliff(-7,68,54,119)
-        cliff(438,60,50,122)
+        spur(3,69,109,102,1)
+        spur(469,60,113,115,-1)
     # The foreground ribbon follows a consistent driving line. Terrain
     # texture and shoulder props grow with depth towards the camera.
     def floor(x):

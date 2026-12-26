@@ -27,11 +27,11 @@ def gauge(state,angle):
         d.line((tip(a,39),tip(a,34 if a%20 else 36)),paper,2)
     for a in range(0,180,60):
         x,y=round(cos(radians(a))*6),round(sin(radians(a))*6)
-        d.line((38-x,50-y,38+x,50+y),'#9deaff',2)
-    if state != '_optimal':
+        d.line((42-x,46-y,42+x,46+y),'#9deaff',2)
+    if state == '':
         d.line([(58,38),(62,42),(70,34)],'#aceaa3',3)
-    d.polygon([(83,54),(83,49),(87,44),(87,49),(92,41),(96,50),(95,54),(90,57)],'#ff7854')
-    d.polygon([(87,54),(91,48),(92,55)],gold)
+    d.polygon([(80,49),(80,44),(84,40),(84,44),(89,37),(93,46),(92,50),(87,52)],'#ff7854')
+    d.polygon([(84,49),(88,44),(89,50)],gold)
     if angle is not None:
         d.polygon([tip(angle,48),tip(angle+90,4),tip(angle+180,6),tip(angle-90,4)],ink)
         d.line((tip(angle,46),(64,64)),'#fffdf0',3)
@@ -84,19 +84,26 @@ def icon(part):
         d.polygon([(24,18),(18,26),(18,30),(21,33),(27,33),(30,30),(30,26)],'#aaf6ff')
         d.line((21,27,21,30),paper,2)
     else:
-        box((5,12,42,32),'#df5635',5)
-        box((6,9,41,17),'#ff8741',4)
-        for x in (11,31):
-            box((x,8,x+5,31),gold)
-            box((x,32,x+5,41),silver)
-        box((2,29,45,35),silver)
+        box((4,12,27,29),'#df5635',4)
+        box((4,9,27,15),'#ff8741',3)
+        for x in (9,20):
+            box((x,8,x+4,27),gold)
+        # A green bedroll with a visible spiral sits beside the strapped case.
+        d.ellipse((25,10,43,28),'#4baa87',ink,2)
+        d.arc((29,14,39,24),45,330,'#a5efbf',2)
+        d.line((34,19,39,19),ink,2)
+        for x in (9,34):
+            box((x,32,x+5,40),silver)
+        box((2,29,45,34),silver)
         for x in (3,22,41):
-            box((x,23,x+3,33),dark)
+            box((x,20,x+3,33),dark)
+        d.rectangle((2,21,45,24),dark,ink)
+        d.line((3,22,44,22),paper)
     im.save(OUT/('desert_'+part+'.png'))
 
 
 if __name__=='__main__':
-    for state,a in [('',None),('_cold',212),('_optimal',270),('_hot',328)]:
+    for state,a in [('',None),('_cold',196),('_optimal',270),('_hot',344)]:
         gauge(state,a)
     for part in ['cooling_system','sand_tires','water_tank','roof_rack']:
         icon(part)

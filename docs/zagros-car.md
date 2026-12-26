@@ -6,7 +6,7 @@ The [standalone preview](zagros-car-evidence/index.html) works from a local chec
 
 ## Asset contract
 
-The 28 original PNGs in `public/game/zagros/` have reference status pending independent review. The texture prefix is `zagros.`. Use the slot names in `src/renderer/game/data/zagrosCarArt.js` to look up the generated ART entries. All sixteen vehicle states have the same 160 × 112 canvas with the last opaque wheel pixel on row 106. Preserve this common canvas when swapping textures.
+The 28 original PNGs in `public/game/zagros/` have reference status pending independent review. The texture prefix is `zagros.`. Use the slot names in `src/renderer/game/data/zagrosCarArt.js` to look up the generated ART entries. All sixteen vehicle states have the same 160 × 112 canvas with both tyre contacts on row 106. Preserve this common canvas when swapping textures.
 
 | Equipment | Bit | Visible change |
 | --- | ---: | --- |
@@ -17,9 +17,9 @@ The 28 original PNGs in `public/game/zagros/` have reference status pending inde
 
 Add the installed bits to index `DESERT_CAR_FRAMES`. For example, the fan and roof rack use index 9. Index 0 is `desert_car` and 15 is `desert_car_full`. The separate 48 × 48 icons use the same equipment IDs as the region data.
 
-The 128 × 80 temperature gauge includes a bare dial and cold, optimal and hot frames. The needle pivot is (64, 64) in image coordinates. The snowflake, check and flame reinforce the three colors. Cooling strength represents thermostat opening or airflow. The blue tank is a water reserve and has no temperature meaning. No formulas, brands, numbers or lettering are baked into the artwork.
+The 128 × 80 temperature gauge includes a bare dial and cold, optimal and hot frames. The needle pivot is (64, 64) in image coordinates. The cold and hot needles stay clear of the snowflake and flame. The check at the pivot is reserved for the optimal reading. Cooling strength represents thermostat opening or airflow. The blue tank is a water reserve and has no temperature meaning. No formulas, brands, numbers or lettering are baked into the artwork.
 
-The four 1920 × 1080 backdrops use original pixel geometry drawn at 480 × 270 and enlarged at integer scale. The steep road climbs toward the right. Locations are illustrative. Vehicle placement and tilt in the preview are examples for review, with no changes to engine scenes or game layouts.
+The four 1920 × 1080 backdrops use original pixel geometry drawn at 480 × 270 and enlarged at integer scale. The steep road climbs toward the right. Its centre tangent gives a preview angle of −17.2°. The gravel and pass outcrops use sloping facets, broken strata and loose scree. Locations are illustrative. Vehicle placement and tilt in the preview are examples for review, with no changes to engine scenes or game layouts.
 
 ## Reproduce
 

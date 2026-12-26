@@ -13,6 +13,7 @@ async function ready(page){
 try {
   for(const [label,width,height] of [['desktop',1280,720],['tablet',1024,768],['phone',390,844]]){
     const p=await browser.newPage({viewport:{width,height},hasTouch:label!=='desktop'});
+    p.on('console',m=>{if (m.type()==='error') failures.push(m.text());});
     p.on('requestfailed',r=>failures.push(r.url()));
     p.on('pageerror',e=>failures.push(e.message));
     await p.goto(url);
@@ -37,6 +38,13 @@ try {
       await ready(p);
       assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth &&
         [...document.querySelectorAll('button,select')].every(e=>e.offsetHeight>=44 && e.getBoundingClientRect().bottom<=innerHeight)));
+      const tilt=await p.locator('#car').evaluate(car=>{
+        const m=new DOMMatrix(getComputedStyle(car).transform);
+        return Math.atan2(m.b,m.a);
+      });
+      // Match the tangent of the steep road at x=240 on the 480px drawing grid.
+      const slope=terrain==='steep_road' ? -.257+5/88*Math.cos(240/88) : 0;
+      assert.ok(Math.abs(tilt-Math.atan(slope))<Math.PI/180,terrain+' wheel alignment');
       await p.screenshot({path:dir+label+'_'+terrain+'.png'});
     }
     await p.close();

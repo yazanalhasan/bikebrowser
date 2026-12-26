@@ -52,7 +52,7 @@ test('All 16 equipment combinations keep a common wheel baseline and clear borde
     const {data, width, height} = PNG.sync.read(read(row.target_repo_path));
     assert.deepEqual([width,height],[160,112]);
     hashes.add(createHash('sha256').update(data).digest('hex'));
-    let bottom = 0;
+    let bottom = 0, rear = 0, front = 0;
     for (let i=0;i<width*height;i++) {
       const a = data[4*i+3];
       if (!a) continue;
@@ -60,8 +60,12 @@ test('All 16 equipment combinations keep a common wheel baseline and clear borde
       const x=i%width, y=Math.floor(i/width);
       assert.ok(x>0 && x<width-1 && y>0 && y<height-1, key);
       bottom=Math.max(bottom,y);
+      if (x>=29 && x<=51) rear=Math.max(rear,y);
+      if (x>=97 && x<=119) front=Math.max(front,y);
     }
     assert.equal(bottom,106,key);
+    assert.equal(Math.max(rear,front),bottom,key+' must stand on its tyres');
+    assert.ok(Math.abs(front-rear)<=2,key+' contacts: rear '+rear+', front '+front);
   }
   assert.equal(hashes.size,16);
 });

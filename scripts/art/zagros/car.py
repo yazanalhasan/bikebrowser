@@ -3,7 +3,7 @@ import sys
 from math import pi, sin, cos
 from pathlib import Path
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geometry import paint, cone, rod, oval, path
 
@@ -104,16 +104,16 @@ def build(bits):
         box(64,s*20,22,2,6,2,amber)
     if bits&1:
         # Hood-mounted electric extractor fan on a raised shroud.
-        box(46,0,45,23,37,5,'#194f60',2)
-        for r,z,c in [(11,48,'#5edac9'),(9,49,ink)]:
+        box(46,0,45,25,39,6,'#194f60',2)
+        for r,z,c in [(13,49,'#22cbc5'),(11,50,ink)]:
             cone((46,0,46),(46,0,z),r,r,c)
         for i in range(5):
             a=i*2*pi/5
-            o=box(46+5*cos(a),5*sin(a),49.5,7,4,1.2,'#93fff0',.5)
+            o=box(46+6*cos(a),6*sin(a),50.5,8,5,1.5,'#93fff0',.5)
             o.rotation_euler[2]=a+.5
-        oval((46,0,50),(2.5,2.5,1),yellow)
+        oval((46,0,52),(3,3,1.5),yellow)
         for y in [-15,15]:
-            box(46,y,48,18,2,1.5,'#adfff6')
+            box(46,y,49,19,3,2,'#adfff6')
     if bits&4:
         # Independent drinking-water canister mounted on the rear quarter.
         box(-39,-29,48,22,10,27,ink,3)
@@ -157,9 +157,12 @@ for bits in (list(map(int,args[1:])) or range(16)):
     bpy.ops.object.delete(use_global=False)
     build(bits)
     direction=Vector((.51,-1,.39))
-    bpy.ops.object.camera_add(location=Vector((0,0,39.25 if bits&2 else 42))+direction*450)
+    bpy.ops.object.camera_add(location=Vector((0,0,44.5 if bits&2 else 47.5))+direction*450)
     cam=scene.camera=bpy.context.object
-    cam.rotation_euler=(-direction).to_track_quat('-Z','Y').to_euler()
+    # A screen-up axis normal to the axle-to-axle vector keeps both contacts level.
+    back=direction.normalized()
+    up=back.cross(Vector((1,0,0))).normalized()
+    cam.rotation_euler=Matrix((up.cross(back),up,back)).transposed().to_euler()
     cam.data.type='ORTHO'
     cam.data.ortho_scale=168
     cam.data.clip_end=900

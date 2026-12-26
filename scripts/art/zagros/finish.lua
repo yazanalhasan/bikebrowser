@@ -9,6 +9,7 @@ local im=s.cels[1].image
 local w,h=math.floor(im.width*scale/2),math.floor(im.height*scale/2)
 local grid={}
 
+-- A restrained ordered dither on painted midtones, leaving the glazing and chrome clean.
 local function band(c) return math.min(255,math.floor(c/12+0.5)*12) end
 for y=0,h-1 do
   for x=0,w-1 do
@@ -22,7 +23,11 @@ for y=0,h-1 do
       b=b+v*pc.rgbaB(c)
     end end
     if a>=490 then
-      local red,green,blue=band(r/a),band(g/a),band(b/a)
+      local shade=0
+      if r-g>30*a and g-b>18*a and r<255*a then
+        shade=({-5,3,6,-2})[1+(x%2)+2*(y%2)]
+      end
+      local red,green,blue=band(r/a+shade),band(g/a+shade),band(b/a+shade)
       -- Neutral tire and bumper shadows, cyan-biased glass highlights.
       if blue>green then
         if red>=green or green-red<12 then
