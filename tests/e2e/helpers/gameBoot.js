@@ -58,14 +58,12 @@ export async function waitForGameBoot(page, options = {}) {
   const startButton = page.getByRole('button', { name: 'Start Adventure!' });
   const continueButton = page.getByRole('button', { name: 'Continue Adventure' });
   try {
-    await startButton.click({ timeout: 5_000 });
+    // Whichever button the save state shows. Waiting for one and then the
+    // other burned 5s of the test budget on every seeded save.
+    await startButton.or(continueButton).click({ timeout: 7_000 });
   } catch {
-    try {
-      await continueButton.click({ timeout: 2_000 });
-    } catch {
-      // Splash not shown (existing save resumed straight to game) -
-      // proceed; the __phaserGame poll below covers either path.
-    }
+    // Splash not shown (existing save resumed straight to game) -
+    // proceed; the __phaserGame poll below covers either path.
   }
 
   // Wait for the DEV-only window.__phaserGame handle. This is set in
