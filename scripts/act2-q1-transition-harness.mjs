@@ -117,6 +117,34 @@ export function rectInside(inner, outer, slack = 0.5) {
     && inner.y + inner.h <= outer.y + outer.h + slack;
 }
 
+/**
+ * Everything the gate (circle, label, difficulty stars) sits on top of: other
+ * nodes and their stars, map texts and DOM controls.
+ */
+export function gateOverlaps(geo) {
+  const gate = geo.nodes[GATE_ID];
+  const parts = [['gateCircle', gate.circle], ['gateLabel', gate.label],
+    ...(gate.stars || []).map((r) => ['gateStar', r])].filter(([, r]) => r);
+  const others = [];
+  for (const [id, n] of Object.entries(geo.nodes)) {
+    if (id === GATE_ID) continue;
+    others.push([`${id}.circle`, n.circle], [`${id}.label`, n.label]);
+    for (const r of n.stars || []) others.push([`${id}.star`, r]);
+  }
+  for (const t of geo.mapTexts) {
+    if (t.text !== gate.labelText) others.push([`mapText:"${t.text}"`, t.rect]);
+  }
+  for (const d of geo.dom) others.push([`dom:"${d.name}"`, d.rect]);
+  const overlaps = [];
+  for (const [part, pr] of parts) {
+    for (const [other, rect] of others) {
+      const a = rectsOverlapArea(pr, rect);
+      if (a > 1) overlaps.push({ part, other, area: Math.round(a) });
+    }
+  }
+  return overlaps;
+}
+
 function arg(name, fallback = null) {
   const i = process.argv.indexOf(name);
   return i === -1 ? fallback : process.argv[i + 1];
@@ -260,7 +288,19 @@ async function readMapGeometry(page) {
         visible: n.circle.visible && (n.container ? n.container.visible : true),
         alpha: n.circle.alpha * (n.container ? n.container.alpha : 1),
         scale: n.container ? n.container.scale : 1,
+        stars: [],
       };
+    }
+    // Difficulty stars are loose images (or fallback diamonds), in the scene or
+    // in a node's container. Each belongs to the node it hangs under.
+    const walk = (list) => list.flatMap((c) => (c.list ? walk(c.list) : [c]));
+    for (const c of walk(sc.children.list)) {
+      const isStar = c.texture?.key === 'act1.ui.star' || (c.type === 'Rectangle' && c.fillColor === 0xfbbf24);
+      if (!isStar || !c.visible) continue;
+      const b = c.getBounds();
+      const under = (n) => Math.hypot(b.centerX - n.x, b.centerY - (n.y + 50));
+      const owner = Object.values(nodes).sort((a, z) => under(a) - under(z))[0];
+      if (owner) owner.stars.push(toCss(b));
     }
     const mapTexts = sc.children.list
       .filter((c) => c.type === 'Text' && c.visible && c.alpha > 0.05)
@@ -373,34 +413,17 @@ async function runViewport(browser, vp, baseUrl, outDir) {
 
     // Overlap / clipping
     const vpRect = { x: 0, y: 0, w: vp.width, h: vp.height };
-    const overlaps = [];
-    let clipped = [];
+    const overlaps = gate ? gateOverlaps(geo) : [];
+    const clipped = [];
     if (gate) {
-      const parts = [['gateCircle', gate.circle], ['gateLabel', gate.label]].filter(([, r]) => r);
+      const parts = [['gateCircle', gate.circle], ['gateLabel', gate.label], ...gate.stars.map((r) => ['gateStar', r])];
       for (const [pn, pr] of parts) {
-        if (!rectInside(pr, vpRect)) clipped.push({ part: pn, rect: pr });
-        for (const [id, n] of Object.entries(geo.nodes)) {
-          if (id === GATE_ID) continue;
-          for (const [on, or] of [['circle', n.circle], ['label', n.label]]) {
-            const a = rectsOverlapArea(pr, or);
-            if (a > 1) overlaps.push({ part: pn, other: `${id}.${on}`, area: Math.round(a) });
-          }
-        }
-        const gateLabelText = gate.labelText;
-        for (const t of geo.mapTexts) {
-          if (t.text === gateLabelText) continue;
-          const a = rectsOverlapArea(pr, t.rect);
-          if (a > 1) overlaps.push({ part: pn, other: `mapText:"${t.text}"`, area: Math.round(a) });
-        }
-        for (const d of geo.dom) {
-          const a = rectsOverlapArea(pr, d.rect);
-          if (a > 1) overlaps.push({ part: pn, other: `dom:"${d.name}"`, area: Math.round(a) });
-        }
+        if (pr && !rectInside(pr, vpRect)) clipped.push({ part: pn, rect: pr });
       }
     }
     await page.screenshot({ path: path.join(outDir, `${vp.name}-04-act1-complete-gate-on-map.png`) });
     record('complete.gateNotClipped', Boolean(gate) && clipped.length === 0, { clipped, gateCircle: gate?.circle, gateLabel: gate?.label });
-    record('complete.gateNoOverlap', Boolean(gate) && overlaps.length === 0, { overlaps });
+    record('complete.gateNoOverlap', Boolean(gate) && overlaps.length === 0, { overlaps, gateStars: gate?.stars.length ?? 0 });
 
     // Real click / tap on the gate centre.
     let dlg = { visible: false, text: '', rect: null };

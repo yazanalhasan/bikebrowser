@@ -35,6 +35,7 @@ import {
   loadQuestAvailability,
   assertMapSettled,
   biologyGovernance,
+  gateOverlaps,
 } from '../scripts/act2-q1-transition-harness.mjs';
 import { MUTATIONS, BUILD_STEPS, previewArgs, isKilled, assertPortFree } from '../scripts/act2-q1-transition-mutations.mjs';
 
@@ -150,6 +151,19 @@ test('Q1 harness geometry helpers measure overlap and clipping correctly', () =>
   assert.equal(rectInside({ x: 360, y: 10, w: 50, h: 50 }, vp), false, 'right-edge clip detected');
   assert.equal(rectInside({ x: 10, y: 830, w: 50, h: 50 }, vp), false, 'bottom-edge clip detected');
   assert.equal(rectInside({ x: -5, y: 10, w: 50, h: 50 }, vp), false, 'left-edge clip detected');
+});
+
+test('Q1 harness overlap check includes the difficulty stars', () => {
+  const box = (x, y) => ({ x, y, w: 10, h: 10 });
+  const geo = {
+    nodes: {
+      [GATE_ID]: { circle: box(0, 0), label: box(0, 20), labelText: 'Gate', stars: [box(0, 40)] },
+      mine: { circle: box(100, 0), label: box(100, 20), stars: [box(5, 20)] },
+    },
+    mapTexts: [{ text: 'hint', rect: box(5, 40) }],
+    dom: [],
+  };
+  assert.deepEqual(gateOverlaps(geo).map((o) => `${o.part}>${o.other}`), ['gateLabel>mine.star', 'gateStar>mapText:"hint"']);
 });
 
 test('Q1 harness drives the real player path and real input (no scene shortcuts)', () => {
