@@ -1,4 +1,4 @@
-import catalogFile from '../../../data/builder/parts.json' with { type: 'json' };
+import catalogFile from './partsCatalog.js';
 
 const PARTS_BY_ID = new Map((catalogFile.parts || []).map((part) => [part.id, part]));
 
