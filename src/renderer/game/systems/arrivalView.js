@@ -50,12 +50,14 @@ function steps(min, max, home) {
  * @param {Array<{x,y,w,h}>} p.hud screen rects of the controls
  * @param {{x,y,w,h}} p.player world rect of all that is drawn of the
  *   player; must stay wholly on screen
+ * @param {number} [p.clearTop] px at the top of the screen the player stays
+ *   below, for the passing toast; places may sit there
  * @param {{x:number,y:number}} p.home the scroll the follow camera would take
  * @returns {{x:number,y:number,covered:number}} scroll; `covered` is the
  *   area still under a control or cut off (0 when a clear view exists)
  */
 export function arrivalScroll({
-  bounds, view, places, hud, player, home,
+  bounds, view, places, hud, player, home, clearTop = 0,
 }) {
   const minX = bounds.x;
   const minY = bounds.y;
@@ -86,7 +88,7 @@ export function arrivalScroll({
   for (const c of candidates) {
     const px = player.x - c.x;
     const py = player.y - c.y;
-    if (px < 0 || py < 0 || px + player.w > view.width || py + player.h > view.height) continue;
+    if (px < 0 || py < clearTop || px + player.w > view.width || py + player.h > view.height) continue;
 
     const at = (r) => ({
       x: r.x - c.x, y: r.y - c.y, w: r.w, h: r.h,

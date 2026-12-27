@@ -56,6 +56,10 @@
     "spawn_fromCommunityPool": { "x": 1100, "y": 652 },
     "spawn_fromDesertTrail": { "x": 1450, "y": 632 },
     "spawn_fromMountain": { "x": 1150, "y": 224 },
+    "arrival_player_clear_top": {
+      "h": 96,
+      "_note": "Screen px at the top that the arrival view keeps Zuzu below: the warning toast lands there on wide screens (card #949)."
+    },
     "ground_grass_blocks": [
       {
         "x": 64,

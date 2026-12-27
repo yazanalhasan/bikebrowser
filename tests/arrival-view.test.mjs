@@ -56,6 +56,17 @@ test('keeps all of the player out from under a control', () => {
   assert.ok(!under(got, tall, title));
 });
 
+test('keeps the player below the toast strip, but lets a place sit in it', () => {
+  const zuzu = { x: 620, y: 120, w: 40, h: 100 };
+  const place = { x: 500, y: 100, w: 48, h: 48 };
+  const at = { x: 445, y: 78 };
+  assert.ok(zuzu.y - at.y < 96, 'fixture: in the strip before');
+  const got = arrivalScroll({ bounds, view, player: zuzu, home: at, hud: [], places: [[place]], clearTop: 96 });
+  assert.equal(got.covered, 0);
+  assert.ok(zuzu.y - got.y >= 96, `player at ${zuzu.y - got.y}`);
+  assert.ok(place.y - got.y < 96, 'the toast passes; a place need not move for it');
+});
+
 test('Zuzu arrives beside the place, not underneath it', () => {
   // Marker layers ride above the character, so a spawn on a pin hides him.
   const L = JSON.parse(readFileSync(new URL('../public/layouts/overworld.layout.json', import.meta.url))).objects;

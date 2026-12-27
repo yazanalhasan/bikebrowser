@@ -301,6 +301,7 @@ export default class OverworldScene extends Phaser.Scene {
         places: this._placeRects(),
         hud,
         player: this._playerRect(),
+        clearTop: this.layout.arrival_player_clear_top.h,
         home: { x: sprite.x - cam.width / 2, y: sprite.y - cam.height / 2 },
       });
     }

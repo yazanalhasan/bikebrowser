@@ -28,7 +28,13 @@ const arrive = async (page, from) => {
   await page.waitForTimeout(1500);
   await dismissDialogs(page);
   // A hot day: the heat pill is part of the HUD, and comes up after arrival.
-  await page.evaluate(() => window.__phaserGame.registry.set('heatHud', { warning: true, waterPct: 80, hydration: 0.8 }));
+  await page.evaluate((id) => {
+    const { registry } = window.__phaserGame;
+    registry.set('heatHud', { warning: true, waterPct: 80, hydration: 0.8 });
+    // ...and so is the toast that announces it, over the play area.
+    registry.set('mcpAlert', { id, severity: 'warning',
+      message: 'Extreme heat (80% water)! Step into tree shade, go indoors, or use Prickly Pear / Hydration Jelly in Pack.' });
+  }, `heat_warning_${from}`);
   await page.waitForTimeout(500);
 };
 
@@ -79,7 +85,13 @@ const covered = (page) => page.evaluate(() => {
   const buried = [...places, ...prompts].flatMap((p) => zuzu
     .filter((z) => p.left < z.right && p.right > z.left && p.top < z.bottom && p.bottom > z.top)
     .map((z) => `${p.name} over ${z.name}`));
-  return { hits, cut, buried, controls: controls.length, player };
+  const toasts = [...document.querySelectorAll('[data-toast]')].map((t) => t.getBoundingClientRect());
+  for (const t of toasts) {
+    for (const z of zuzu) {
+      if (z.left < t.right && z.right > t.left && z.top < t.bottom && z.bottom > t.top) buried.push(`toast over ${z.name}`);
+    }
+  }
+  return { hits, cut, buried, controls: controls.length, player, toasts: toasts.length };
 });
 
 const SIZES = [[1280, 720], [1440, 900], [1024, 768], [390, 844]];
@@ -99,6 +111,7 @@ for (const [width, height, activeQuest] of CASES) {
       await page.screenshot({ path: `${OUT}/${width}x${height}${activeQuest ? '-quest' : ''}-from-${from}.png` });
       expect(got.controls).toBeGreaterThan(5);
       await expect(page.getByTestId('heat-hydration-pill')).toBeVisible();
+      expect(got.toasts).toBeGreaterThan(0);
       if (got.hits.length) bad.push(`${from}: ${got.hits.join('; ')}`);
       if (got.cut.length) bad.push(`${from}: cut by the edge: ${got.cut.join(', ')}`);
       if (got.buried.length) bad.push(`${from}: ${got.buried.join('; ')}`);
