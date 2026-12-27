@@ -19,6 +19,7 @@ FONTS = 'C:/Windows/Fonts/'
 INK = (28, 24, 20)
 CHALK = (150, 162, 148)
 SS = 3  # letter supersampling
+SUB_DROP = 34  # how far a subscript's baseline hangs, at the 200 pt setting size
 
 
 def upscale(src):
@@ -43,7 +44,10 @@ def paint_out(img, box):
 
 
 def letter(img, box, text, font, colour):
-    """Set text to fill a box. '_' before a character makes it a subscript."""
+    """Set text so its full-size glyphs fill a box.
+
+    '_' before a character makes it a subscript, which hangs below the box.
+    """
     f = ImageFont.truetype(FONTS + font, 200)
     sub = ImageFont.truetype(FONTS + font, 130)
     glyphs, x, i = [], 0, 0
@@ -51,16 +55,25 @@ def letter(img, box, text, font, colour):
         low = text[i] == '_'
         i += low
         face = sub if low else f
-        glyphs.append((x, 70 if low else 0, text[i], face))
+        glyphs.append((x, low, text[i], face))
         x += face.getlength(text[i])
         i += 1
     layer = Image.new('L', (int(x) + 80, 420))
     draw = ImageDraw.Draw(layer)
-    for gx, gy, ch, face in glyphs:
-        draw.text((40 + gx, 40 + gy), ch, fill=255, font=face)
-    layer = layer.crop(layer.getbbox())
+    full = Image.new('L', layer.size)
+    measure = ImageDraw.Draw(full)
+    base = 260
+    for gx, low, ch, face in glyphs:
+        at = (40 + gx, base + (SUB_DROP if low else 0))
+        draw.text(at, ch, fill=255, font=face, anchor='ls')
+        if not low:
+            measure.text(at, ch, fill=255, font=face, anchor='ls')
+    left, _, right, lowest = layer.getbbox()
+    _, top, _, bottom = full.getbbox()
     x0, y0, x1, y1 = box
-    w, h = x1 - x0, y1 - y0
+    w = x1 - x0
+    h = round((lowest - top) * (y1 - y0) / (bottom - top))
+    layer = layer.crop((left, top, right, lowest))
     layer = layer.resize((w * SS, h * SS), Image.LANCZOS).resize((w, h), Image.LANCZOS)
     img.paste(Image.new('RGB', (w, h), colour), (x0, y0), layer)
 
