@@ -59,18 +59,20 @@ function saveFor(questId) {
   };
 }
 
-/** A real click or tap on a layout box of the bench. */
-async function press(page, vp, name) {
-  const pt = await page.evaluate((box) => {
-    const scene = window.__phaserGame.scene.getScene('BoatQuestScene');
+/** A real click or tap on a layout box of a scene; `along` (0..1) picks a spot on the slider. */
+async function press(page, vp, name, { scene: key = 'BoatQuestScene', along = null } = {}) {
+  const pt = await page.evaluate(([sceneKey, box, t]) => {
+    const scene = window.__phaserGame.scene.getScene(sceneKey);
     const at = scene.layout[box];
+    // Just inside the track's ends: a press on the edge pixel itself can miss.
+    const world = t === null ? at : { x: at.x + Math.min(0.98, Math.max(0.02, t)) * at.w, y: at.y + at.h / 2 };
     const cam = scene.cameras.main;
     const canvas = scene.game.canvas.getBoundingClientRect();
     return {
-      x: canvas.left + (at.x - cam.worldView.x) * cam.zoom * (canvas.width / scene.scale.width),
-      y: canvas.top + (at.y - cam.worldView.y) * cam.zoom * (canvas.height / scene.scale.height),
+      x: canvas.left + (world.x - cam.worldView.x) * cam.zoom * (canvas.width / scene.scale.width),
+      y: canvas.top + (world.y - cam.worldView.y) * cam.zoom * (canvas.height / scene.scale.height),
     };
-  }, name);
+  }, [key, name, along]);
   if (vp.touch) await page.touchscreen.tap(pt.x, pt.y);
   else await page.mouse.click(pt.x, pt.y);
   await page.waitForTimeout(300);
@@ -109,6 +111,41 @@ const savedLesson = (page, build, questId) => page.evaluate(
 for (const vp of VIEWPORTS) {
   test.describe(`boat bench naming @ ${vp.name} ${vp.width}x${vp.height}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.touch });
+
+    test('by the card steps from the Vehicle Lab: a wrong name says try again', async ({ page }) => {
+      const save = saveFor('hull');
+      save.boatBuild = { quests: {} };
+      await page.addInitScript((s) => localStorage.setItem('bikebrowser_game_save', JSON.stringify(s)), save);
+      await waitForGameBoot(page);
+      await page.waitForTimeout(800);
+      await dismissDialogs(page);
+      await page.evaluate(() => {
+        const g = window.__phaserGame;
+        g.registry.set('dialogEvent', null);
+        g.scene.getScenes(true).forEach((s) => g.scene.stop(s.scene.key));
+        g.scene.start('VehicleLabScene');
+      });
+      await page.waitForFunction(() => window.__phaserGame.scene.isActive('VehicleLabScene'));
+      await page.waitForTimeout(700);
+
+      // Row 4 of the ladder is the coastal dhow.
+      await press(page, vp, 'row_4', { scene: 'VehicleLabScene' });
+      await page.waitForFunction(() => window.__phaserGame.scene.isActive('BoatQuestScene'));
+      await page.waitForTimeout(700);
+      await press(page, vp, 'choice_0');
+      const quest = getBoatQuest('hull');
+      for (const setting of lesson('hull', false).runs) {
+        await press(page, vp, 'slider', { along: (setting - SETTING_MIN) / (SETTING_MAX - SETTING_MIN) });
+        await press(page, vp, 'action');
+      }
+      expect(await retryLine(page)).toBeNull();
+      await page.screenshot({ path: `${SHOTS}/${vp.name}-steps-1-asked.png` });
+
+      // 'no_change' is 'The hull shape does not matter.', the answer the card tapped.
+      await press(page, vp, `choice_${quest.names.indexOf('no_change')}`);
+      expect(await retryLine(page)).toEqual({ clear: true, onScreen: true });
+      await page.screenshot({ path: `${SHOTS}/${vp.name}-steps-2-wrong.png` });
+    });
 
     for (const build of [DHOW, REEF]) {
       for (const questId of build.questIds) {
