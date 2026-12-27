@@ -33,6 +33,10 @@ const STOPS = {
   'south east': { x: 1300, y: 780 },
   north: { x: 800, y: 220 },
   'west end': { x: 250, y: 480 },
+  // Standing on a place, so he is where its name is.
+  'at sports fields': { x: 1280, y: 450 },
+  // Pins and names part way over the left and top edges.
+  'left edge': { x: 900, y: 700 },
 };
 
 /** Screen-space pins and names, plus whatever breaks the rule. */
@@ -42,7 +46,13 @@ function readPins(page) {
     const cam = scene.cameras.main;
     const sx = (x) => (x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2;
     const sy = (y) => (y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2;
+    // Zuzu's drawn art: 46 x 92 world px standing on his feet.
+    const him = scene.player.container;
+    const zuzu = { l: sx(him.x - 23), r: sx(him.x + 23), t: sy(him.y - 92), b: sy(him.y) };
+    const inView = (l, t, r, b) => l >= 0 && t >= 0 && r <= cam.width && b <= cam.height;
     return scene._locationMarkers.map((loc) => {
+      const box = loc.label.getBounds();
+      const n = { l: sx(box.x), r: sx(box.x + box.width), t: sy(box.y), b: sy(box.y + box.height) };
       const pin = { x: Math.round(sx(loc.x)), y: Math.round(sy(loc.y)) };
       const name = { x: Math.round(sx(loc.label.x)), y: Math.round(sy(loc.label.y)) };
       return {
@@ -50,7 +60,10 @@ function readPins(page) {
         pin,
         name,
         shown: loc.label.visible,
-        onScreen: pin.x >= 0 && pin.x <= cam.width && pin.y >= 0 && pin.y <= cam.height,
+        // The whole pin and the whole name, not just their centres.
+        onScreen: inView(pin.x - 23, pin.y - 23, pin.x + 23, pin.y + 23),
+        whole: inView(n.l, n.t, n.r, n.b),
+        onZuzu: n.l < zuzu.r && zuzu.l < n.r && n.t < zuzu.b && zuzu.t < n.b,
         // The name spans its pin's x, and is no further up or down than
         // the 30px the layout puts it.
         attached: Math.abs(loc.label.x - loc.x) <= loc.label.displayWidth / 2
@@ -91,6 +104,8 @@ for (const viewport of [
 
     const stray = [];
     const missing = [];
+    const clipped = [];
+    const covering = [];
     for (const [stop, pos] of Object.entries(STOPS)) {
       await placePlayer(page, 'OverworldScene', pos);
       // The camera eases after him.
@@ -98,12 +113,16 @@ for (const viewport of [
       for (const p of await readPins(page)) {
         const where = `${stop}: ${p.place} pin ${p.pin.x},${p.pin.y} name ${p.name.x},${p.name.y}`;
         if (p.shown && !(p.onScreen && p.attached)) stray.push(where);
-        if (!p.shown && p.inTheOpen) missing.push(where);
+        if (p.shown && !p.whole) clipped.push(where);
+        if (p.shown && p.onZuzu) covering.push(where);
+        if (!p.shown && p.inTheOpen && !p.onZuzu) missing.push(where);
       }
       await page.screenshot({ path: testInfo.outputPath(`${size}-${stop.replace(' ', '-')}.png`) });
     }
     expect(stray, 'names with no pin under them').toEqual([]);
     expect(missing, 'pins in plain view without their name').toEqual([]);
+    expect(clipped, 'names cut by the screen edge').toEqual([]);
+    expect(covering, 'names drawn across Zuzu').toEqual([]);
     expect(errors).toEqual([]);
   });
 }

@@ -4,22 +4,26 @@
  * The neighborhood map scrolls under a DOM HUD, and the shared HUD dodge
  * moves names out from under it wherever their pin has got to. That left
  * names on open ground with no place near them (card #1061). So a name is
- * shown only when its pin is on screen and the name, wherever the dodge
- * put it, is still against the pin. Otherwise it is hidden.
+ * shown only when the whole pin and the whole name are on screen and the
+ * name, wherever the dodge put it, is still against the pin. The scene
+ * also hides it while the player stands where it is drawn. Otherwise it
+ * would read as nothing, or print across his face.
  *
  * No scene imports; pure geometry so it can be tested.
  */
 
 /**
- * Is the pin's centre inside the camera's view?
+ * Is the whole box inside the camera's view? A pin or a name cut by the
+ * edge of the screen cannot be read.
  *
- * @param {{x:number,y:number}} pin world position
+ * @param {{x:number,y:number,width:number,height:number}} box world, top-left
  * @param {{width:number,height:number,zoom:number,scrollX:number,scrollY:number}} cam
  */
-export function pinOnScreen(pin, cam) {
-  const x = (pin.x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2;
-  const y = (pin.y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2;
-  return x >= 0 && x <= cam.width && y >= 0 && y <= cam.height;
+export function boxOnScreen(box, cam) {
+  const sx = (x) => (x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2;
+  const sy = (y) => (y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2;
+  return sx(box.x) >= 0 && sx(box.x + box.width) <= cam.width
+    && sy(box.y) >= 0 && sy(box.y + box.height) <= cam.height;
 }
 
 /**

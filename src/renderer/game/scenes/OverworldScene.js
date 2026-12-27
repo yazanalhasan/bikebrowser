@@ -33,9 +33,10 @@ import { addArt } from '../../../game/assets/act1Art.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
   WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH,
+  labelsOverlap,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
-import { pinOnScreen, nameOnPin } from '../systems/mapPinNames.js';
+import { boxOnScreen, nameOnPin } from '../systems/mapPinNames.js';
 
 const SCENE_KEY = 'OverworldScene';
 
@@ -263,15 +264,27 @@ export default class OverworldScene extends Phaser.Scene {
   // ── Location marker interaction ────────────────────────────────────────────
 
   /**
-   * Show a pin's name only while it sits against an on-screen pin.
+   * Show a pin's name only while it sits against an on-screen pin, can be
+   * read whole, and is not across the player.
    * Runs after the HUD dodge, which is what moves names; the dodge
    * skips hidden text, so every name is made visible before it.
    */
   _tieNamesToPins() {
     const cam = this.cameras.main;
     const yOffset = this.layout.marker_label.y_offset;
+    const { r, stroke_width: stroke } = this.layout.marker_circle;
+    const half = r + stroke / 2;
+    // The player's drawn art stands on his feet, which are the container's y.
+    const art = this.layout.player_art;
+    const him = this.player.container;
+    const player = { x: him.x - art.w / 2, y: him.y - art.h, width: art.w, height: art.h };
     for (const loc of this._locationMarkers) {
-      loc.label.setVisible(pinOnScreen(loc, cam) && nameOnPin(loc.label, loc, yOffset));
+      const pin = { x: loc.x - half, y: loc.y - half, width: half * 2, height: half * 2 };
+      const name = loc.label.getBounds();
+      loc.label.setVisible(boxOnScreen(pin, cam)
+        && boxOnScreen(name, cam)
+        && nameOnPin(loc.label, loc, yOffset)
+        && !labelsOverlap(name, player));
     }
   }
 

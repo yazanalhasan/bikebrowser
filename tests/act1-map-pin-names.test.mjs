@@ -6,13 +6,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { pinOnScreen, nameOnPin } from '../src/renderer/game/systems/mapPinNames.js';
+import { boxOnScreen, nameOnPin } from '../src/renderer/game/systems/mapPinNames.js';
 
 const CAM = { width: 1280, height: 720, zoom: 1, scrollX: 0, scrollY: 0 };
 
-test('a pin past the edge of the screen is off screen', () => {
-  assert.equal(pinOnScreen({ x: 1450, y: 582 }, CAM), false);
-  assert.equal(pinOnScreen({ x: 1450, y: 582 }, { ...CAM, scrollX: 256 }), true);
+test('a pin or name cut by the edge of the screen is not on screen', () => {
+  const pin = { x: 1450, y: 582, width: 47, height: 47 };
+  assert.equal(boxOnScreen(pin, CAM), false);
+  assert.equal(boxOnScreen(pin, { ...CAM, scrollX: 256 }), true);
+  // Centre on screen, edge not: "Community Pool" lost its first letters.
+  const name = { x: -19, y: 300, width: 99, height: 17 };
+  assert.equal(boxOnScreen(name, CAM), false);
+  assert.equal(boxOnScreen({ ...name, x: 1 }, CAM), true);
+  assert.equal(boxOnScreen({ ...name, x: 1, y: 715 }, CAM), false);
 });
 
 test('a name pulled away from its pin is not on it', () => {
