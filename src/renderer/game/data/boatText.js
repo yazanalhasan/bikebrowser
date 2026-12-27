@@ -89,5 +89,6 @@ export const BOAT_UI = Object.freeze({
   close: 'Back',
   test: 'Try this',
   next: 'Next',
+  tryAgain: 'Not that one. Try again.',
   locked: 'Finish the car first. Then the boat bench opens.',
 });

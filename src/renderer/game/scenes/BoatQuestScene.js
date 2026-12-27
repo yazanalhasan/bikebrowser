@@ -31,6 +31,7 @@ export default class BoatQuestScene extends Phaser.Scene {
     this._returnSceneKey = data?.returnSceneKey || 'VehicleLabScene';
     this._questId = data?.questId || nextBoatQuest(this.registry.get('gameState') || {}) || 'hull';
     this._setting = 5;
+    this._wrongName = false;
   }
 
   preload() {
@@ -130,7 +131,7 @@ export default class BoatQuestScene extends Phaser.Scene {
     if (progress.step === 'predict' || progress.step === 'name') {
       const map = progress.step === 'predict' ? words.predictions : words.names;
       const ids = progress.step === 'predict' ? quest.predictions : quest.names;
-      this.add.text(L.question.x, L.question.y, progress.step === 'predict' ? 'Guess first.' : 'Name what the runs showed.', {
+      this.add.text(L.question.x, L.question.y, progress.step === 'predict' ? 'Guess first.' : this._wrongName ? BOAT_UI.tryAgain : 'Name what the runs showed.', {
         fontFamily: 'sans-serif', fontSize: '15px', color: C.gold,
       }).setOrigin(0.5);
       ids.forEach((id, i) => {
@@ -202,6 +203,7 @@ export default class BoatQuestScene extends Phaser.Scene {
       ? recordPrediction(this._gs(), this._questId, id)
       : recordName(this._gs(), this._questId, id);
     if (result.ok) this._commit(result.state);
+    this._wrongName = progress.step === 'name' && !result.ok;
     this._draw();
   }
 
