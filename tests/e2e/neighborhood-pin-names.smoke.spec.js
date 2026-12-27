@@ -26,6 +26,8 @@ const SAVE = {
   discovery: {},
 };
 
+const GARAGE_PIN = { x: 250, y: 230 };
+
 /** The default spawn, plus stops that scroll the camera to every side. */
 const STOPS = {
   crossroads: { x: 640, y: 480 },
@@ -41,6 +43,27 @@ const STOPS = {
   // Pins and names part way over the left and top edges.
   'left edge': { x: 900, y: 700 },
 };
+
+/** Boot on a fresh save and open the map. Returns the page errors. */
+async function openMap(page, viewport) {
+  await page.addInitScript((save) => {
+    localStorage.setItem('bikebrowser_game_save', JSON.stringify(save));
+    localStorage.setItem('bikebrowser_onboarded', '1');
+  }, SAVE);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize(viewport);
+  await waitForGameBoot(page);
+  await setViewport(page, viewport);
+  await page.waitForTimeout(1200);
+  await page.evaluate(() => {
+    const game = window.__phaserGame;
+    game.scene.scenes.find((s) => s.scene.isActive()).scene.start('OverworldScene');
+  });
+  await page.waitForFunction(() => window.__phaserGame.scene.getScene('OverworldScene')?.player);
+  await dismissDialogs(page);
+  return errors;
+}
 
 /** Screen-space pins and names, plus whatever breaks the rule. */
 function readPins(page) {
@@ -102,22 +125,7 @@ for (const viewport of [
 
   test(`every place name on the map sits on an on-screen pin at ${size}`, async ({ page }, testInfo) => {
     test.setTimeout(120_000);
-    await page.addInitScript((save) => {
-      localStorage.setItem('bikebrowser_game_save', JSON.stringify(save));
-      localStorage.setItem('bikebrowser_onboarded', '1');
-    }, SAVE);
-    const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    await page.setViewportSize(viewport);
-    await waitForGameBoot(page);
-    await setViewport(page, viewport);
-    await page.waitForTimeout(1200);
-    await page.evaluate(() => {
-      const game = window.__phaserGame;
-      game.scene.scenes.find((s) => s.scene.isActive()).scene.start('OverworldScene');
-    });
-    await page.waitForFunction(() => window.__phaserGame.scene.getScene('OverworldScene')?.player);
-    await dismissDialogs(page);
+    const errors = await openMap(page, viewport);
 
     const stray = [];
     const missing = [];
@@ -151,5 +159,45 @@ for (const viewport of [
     // Lifting a prompt off him must not lose it.
     expect(prompts, 'prompts shown while standing at places').toBeGreaterThan(0);
     expect(errors).toEqual([]);
+  });
+}
+
+// The prompt moves above his head when he stands on a pin, far from the
+// pin it used to sit beside, so it has to take the press itself.
+for (const viewport of [
+  { width: 1280, height: 720 },
+  { width: 390, height: 844 },
+]) {
+  const size = `${viewport.width}x${viewport.height}`;
+
+  test(`pressing the lifted Enter prompt enters the place at ${size}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await openMap(page, viewport);
+    await placePlayer(page, 'OverworldScene', GARAGE_PIN);
+    await page.waitForTimeout(1500);
+
+    const press = await page.evaluate(() => {
+      const scene = window.__phaserGame.scene.getScene('OverworldScene');
+      const cam = scene.cameras.main;
+      const loc = scene._locationMarkers.find((l) => l.sceneDef.key === 'ZuzuGarageScene');
+      const canvas = scene.game.canvas.getBoundingClientRect();
+      const k = canvas.width / cam.width;
+      return {
+        shown: loc.prompt.visible,
+        lift: loc.y - loc.prompt.y,
+        x: canvas.x + ((loc.prompt.x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2) * k,
+        y: canvas.y + ((loc.prompt.y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2) * k,
+      };
+    });
+    expect(press.shown).toBe(true);
+    // Further off the pin than a press on the pin reaches.
+    expect(press.lift).toBeGreaterThan(40);
+
+    await page.mouse.click(press.x, press.y);
+    await page.waitForFunction(
+      () => window.__phaserGame.scene.isActive('ZuzuGarageScene'),
+      null,
+      { timeout: 10_000 },
+    );
   });
 }

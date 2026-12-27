@@ -397,7 +397,10 @@ export default class OverworldScene extends Phaser.Scene {
       if (!loc.unlocked) continue;
       const dx = pointer.worldX - loc.x;
       const dy = pointer.worldY - loc.y;
-      if (Math.sqrt(dx * dx + dy * dy) < 40) {
+      // The prompt moves off a pin he stands on, so it takes its own press.
+      const onPrompt = loc.prompt.visible
+        && loc.prompt.getBounds().contains(pointer.worldX, pointer.worldY);
+      if (onPrompt || Math.sqrt(dx * dx + dy * dy) < 40) {
         // Check if player is close enough
         const pdx = this.player.sprite.x - loc.x;
         const pdy = this.player.sprite.y - loc.y;
