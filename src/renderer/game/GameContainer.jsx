@@ -1732,6 +1732,7 @@ export default function GameContainer() {
                     role="status"
                     aria-live="polite"
                     data-heat-pill-slot="hud-stack"
+                    data-hud-card="heat"
                     className="rounded-lg bg-amber-950/90 text-amber-100 border border-amber-400/80
                                px-2 py-0.5 text-[10px] sm:text-[11px] leading-tight font-semibold shadow-md whitespace-nowrap"
                   >

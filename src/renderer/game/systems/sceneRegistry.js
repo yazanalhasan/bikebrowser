@@ -38,10 +38,10 @@ const SCENES = {
     spawns: {
       // Beside the place, never under it: pins, names and prompts are
       // drawn over the characters and hid Zuzu on arrival (card #949).
-      // Above the pin keeps Enter in reach; the lake and mountain are
-      // too near the top of the map, so he arrives below them.
+      // Above the pin keeps Enter in reach; the garage, lake and mountain
+      // are too near the top of the map, so he arrives below them.
       default: { x: 640, y: 500 },
-      fromGarage: { x: 250, y: 162 },
+      fromGarage: { x: 250, y: 372 },
       fromStreet: { x: 400, y: 232 },
       fromDogPark: { x: 270, y: 632 },
       fromLakeEdge: { x: 770, y: 284 },

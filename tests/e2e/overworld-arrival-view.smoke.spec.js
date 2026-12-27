@@ -27,6 +27,8 @@ const arrive = async (page, from) => {
   }, from);
   await page.waitForTimeout(1500);
   await dismissDialogs(page);
+  // A hot day: the heat pill is part of the HUD, and comes up after arrival.
+  await page.evaluate(() => window.__phaserGame.registry.set('heatHud', { warning: true, waterPct: 80, hydration: 0.8 }));
   await page.waitForTimeout(500);
 };
 
@@ -56,7 +58,7 @@ const covered = (page) => page.evaluate(() => {
   const top = scene.player.container.y - art.displayOriginY * s;
   const drawn = { x: left + x0 * s, right: left + x1 * s, y: top + y0 * s, bottom: top + y1 * s };
   const zuzu = [box('Zuzu', drawn), box('Zuzu name', scene.player.label.getBounds())];
-  const controls = [...document.querySelectorAll('button, [role="button"], [data-hud-card]')]
+  const controls = [...document.querySelectorAll('button, [role="button"], [data-hud-card], [data-testid="heat-hydration-pill"]')]
     .map((e) => ({ name: e.getAttribute('aria-label') || e.title || e.textContent.trim().slice(0, 30), r: e.getBoundingClientRect() }))
     .filter(({ r }) => r.width >= 8 && r.height >= 8);
   const hits = [];
@@ -96,6 +98,7 @@ for (const [width, height, activeQuest] of CASES) {
       const got = await covered(page);
       await page.screenshot({ path: `${OUT}/${width}x${height}${activeQuest ? '-quest' : ''}-from-${from}.png` });
       expect(got.controls).toBeGreaterThan(5);
+      await expect(page.getByTestId('heat-hydration-pill')).toBeVisible();
       if (got.hits.length) bad.push(`${from}: ${got.hits.join('; ')}`);
       if (got.cut.length) bad.push(`${from}: cut by the edge: ${got.cut.join(', ')}`);
       if (got.buried.length) bad.push(`${from}: ${got.buried.join('; ')}`);
