@@ -1,7 +1,7 @@
 /**
  * Card #949: in the first view after arriving on the neighborhood map, no
  * place icon or name sits under a HUD control or is cut by the screen edge,
- * and all of Zuzu is clear of both.
+ * and all of Zuzu is clear of both, with no marker drawn over him.
  */
 import { test, expect } from '../quietTest.js';
 import { waitForGameBoot } from './helpers/gameBoot.js';
@@ -71,7 +71,13 @@ const covered = (page) => page.evaluate(() => {
     return seen && (p.left < c.left - 0.5 || p.right > c.right + 0.5 || p.top < c.top - 0.5 || p.bottom > c.bottom + 0.5);
   }).map((p) => p.name);
   const player = zuzu.every((p) => p.right > c.left && p.left < c.right && p.bottom > c.top && p.top < c.bottom);
-  return { hits, cut, controls: controls.length, player };
+  // Markers are drawn over the characters, so none may sit on Zuzu.
+  const prompts = scene._locationMarkers.filter((m) => m.prompt.visible)
+    .map((m) => box(`${m.sceneDef.name} prompt`, m.prompt.getBounds()));
+  const buried = [...places, ...prompts].flatMap((p) => zuzu
+    .filter((z) => p.left < z.right && p.right > z.left && p.top < z.bottom && p.bottom > z.top)
+    .map((z) => `${p.name} over ${z.name}`));
+  return { hits, cut, buried, controls: controls.length, player };
 });
 
 const SIZES = [[1280, 720], [1440, 900], [1024, 768], [390, 844]];
@@ -92,6 +98,7 @@ for (const [width, height, activeQuest] of CASES) {
       expect(got.controls).toBeGreaterThan(5);
       if (got.hits.length) bad.push(`${from}: ${got.hits.join('; ')}`);
       if (got.cut.length) bad.push(`${from}: cut by the edge: ${got.cut.join(', ')}`);
+      if (got.buried.length) bad.push(`${from}: ${got.buried.join('; ')}`);
       if (!got.player) bad.push(`${from}: player off screen`);
     }
     expect(bad).toEqual([]);

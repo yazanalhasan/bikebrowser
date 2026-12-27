@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { arrivalScroll } from '../src/renderer/game/systems/arrivalView.js';
+import { getSpawn, getLocalScenes } from '../src/renderer/game/systems/sceneRegistry.js';
+import { ATLAS_ZUZU_DRAWN, nameTagOffset } from '../src/renderer/game/systems/labelLayout.js';
+import { CHARACTER_PIXEL_SCALE } from '../src/game/art/artConfig.js';
 
 const bounds = { x: 0, y: 0, w: 1536, h: 1024 };
 const view = { width: 390, height: 844 };
 const player = { x: 620, y: 440, w: 40, h: 60 };
 const home = { x: 445, y: 78 };
 const chat = { x: 300, y: 756, w: 64, h: 64 };
+const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 const under = (c, p, r) => p.x - c.x < r.x + r.w && p.x - c.x + p.w > r.x
   && p.y - c.y < r.y + r.h && p.y - c.y + p.h > r.y;
 
@@ -49,4 +54,34 @@ test('keeps all of the player out from under a control', () => {
   const got = arrivalScroll({ bounds, view, player: tall, home: low, hud: [title], places: [] });
   assert.equal(got.covered, 0);
   assert.ok(!under(got, tall, title));
+});
+
+test('Zuzu arrives beside the place, not underneath it', () => {
+  // Marker layers ride above the character, so a spawn on a pin hides him.
+  const L = JSON.parse(readFileSync(new URL('../public/layouts/overworld.layout.json', import.meta.url))).objects;
+  const spawns = Object.fromEntries(['default', 'fromGarage', 'fromStreet', 'fromDogPark', 'fromLakeEdge',
+    'fromSportsFields', 'fromCommunityPool', 'fromDesertTrail', 'fromMountain'].map((n) => [n, getSpawn('OverworldScene', n)]));
+  const r = L.marker_circle.r + L.marker_circle.stroke_width;
+  const k = CHARACTER_PIXEL_SCALE;
+  const d = ATLAS_ZUZU_DRAWN;
+  const hits = [];
+  for (const [name, at] of Object.entries(spawns)) {
+    // Painted Zuzu down to the bottom of his name tag.
+    const zuzu = {
+      x: at.x + d.left * k, y: at.y + d.top * k, w: (d.right - d.left) * k, h: -d.top * k + nameTagOffset(true) + 9,
+    };
+    for (const place of getLocalScenes().filter((s) => s.worldPos)) {
+      const { x, y } = place.worldPos;
+      // 13px bold "E / Click · Enter" and 12px bold names, generously.
+      const parts = [
+        { x: x - r, y: y - r, w: r * 2, h: r * 2 },
+        { x: x - 55, y: y + L.marker_label.y_offset - 9, w: 110, h: 18 },
+      ];
+      if (Math.hypot(at.x - x, at.y - y) < 70) {
+        parts.push({ x: x - 60, y: y + L.marker_prompt.y_offset - 11, w: 120, h: 22 });
+      }
+      if (parts.some((p) => overlaps(zuzu, p))) hits.push(`${name} under ${place.name}`);
+    }
+  }
+  assert.deepEqual(hits, []);
 });

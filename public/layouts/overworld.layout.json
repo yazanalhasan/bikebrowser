@@ -38,10 +38,10 @@
     },
     "ground_desert_margin": {
       "x": -96,
-      "y": -96,
+      "y": -112,
       "w": 1728,
-      "h": 1216,
-      "_note": "Desert sand base for the whole overworld, drawn from the Sonoran tileset (tile 6). Outer margin shows through around the grassy blocks. Also the camera bounds: it reaches 96px past the walkable world so the arrival view can bring edge pins out from under the HUD (card #949)."
+      "h": 1232,
+      "_note": "Desert sand base for the whole overworld, drawn from the Sonoran tileset (tile 6). Outer margin shows through around the grassy blocks. Also the camera bounds: it reaches 96px past the walkable world (112px at the top, to clear the quest card) so the arrival view can bring edge pins out from under the HUD (card #949)."
     },
     "ground_grass_blocks": [
       {
