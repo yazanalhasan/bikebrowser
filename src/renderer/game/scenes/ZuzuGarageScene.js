@@ -372,6 +372,7 @@ export default class ZuzuGarageScene extends LocalSceneBase {
     this.addInteractable({
       x: this.layout.interact_workbench.x, y: this.layout.interact_workbench.y,
       label: 'Workbench',
+      captionAt: this.layout.workbench_caption,
       icon: null, // the workbench sprite is already drawn above; no second copy
       radius: 70,
       metadata: { questObservation: 'composite_created' },

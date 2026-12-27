@@ -134,6 +134,11 @@
       "y": 134,
       "_note": "Centered on the workbench front edge, clear of the top-left HUD corner so Workbench label and Interact prompt never collide."
     },
+    "workbench_caption": {
+      "x": 141,
+      "y": 46,
+      "_note": "Above the Steel bracket marker. It has to clear it by height: at 1024x768 the HUD dodge slides this caption sideways onto the marker."
+    },
     "lab_door": {
       "x": 54,
       "y": 240,
