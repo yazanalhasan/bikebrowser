@@ -36,6 +36,7 @@ import {
   labelsOverlap,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
+import { liveToastRects } from '../ui/safeZones.js';
 import { boxOnScreen, nameOnPin } from '../systems/mapPinNames.js';
 
 const SCENE_KEY = 'OverworldScene';
@@ -339,6 +340,20 @@ export default class OverworldScene extends Phaser.Scene {
     }
   }
 
+  /** Whether an alert card is drawn over any part of a world object. */
+  _underAlert(obj) {
+    const cam = this.cameras.main;
+    const b = obj.getBounds();
+    const box = {
+      x: (b.x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2,
+      y: (b.y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2,
+      width: b.width * cam.zoom,
+      height: b.height * cam.zoom,
+    };
+    return liveToastRects(this.game.canvas)
+      .some((r) => labelsOverlap(box, { x: r.x, y: r.y, width: r.w, height: r.h }));
+  }
+
   _updateMarkerProximity() {
     for (const loc of this._locationMarkers) loc.label.setVisible(true);
     this._clearPinsOffPlayer();
@@ -356,7 +371,9 @@ export default class OverworldScene extends Phaser.Scene {
       const isNearUnlocked = isNear && loc.unlocked;
       const isNearLocked = isNear && !loc.unlocked;
 
-      loc.prompt.setVisible(isNear);
+      // The alert card says what a lock prompt says, so the prompt waits
+      // rather than show as a sliver from under it.
+      loc.prompt.setVisible(isNear && !(isNearLocked && this._underAlert(loc.prompt)));
 
       // Pulse effect when near
       if (isNearUnlocked) {

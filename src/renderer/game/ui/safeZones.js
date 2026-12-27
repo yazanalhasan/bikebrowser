@@ -169,6 +169,26 @@ export function liveHudRects(canvas) {
   return rects;
 }
 
+/**
+ * The alert cards' boxes in camera pixels. They are page elements drawn
+ * over the canvas, and come and go, so they are read fresh each time.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @returns {Array<{x:number,y:number,w:number,h:number}>}
+ */
+export function liveToastRects(canvas) {
+  if (typeof document === 'undefined' || !canvas?.getBoundingClientRect) return [];
+  const cards = document.querySelectorAll('.game-toast-stack > *');
+  if (!cards.length) return [];
+  const r = canvas.getBoundingClientRect();
+  const sx = canvas.width / r.width;
+  const sy = canvas.height / r.height;
+  return [...cards].map((el) => {
+    const b = el.getBoundingClientRect();
+    return { x: (b.x - r.x) * sx, y: (b.y - r.y) * sy, w: b.width * sx, h: b.height * sy };
+  });
+}
+
 export function hudReservedRects(camWidth, camHeight, canvas = null) {
   const live = liveHudRects(canvas);
   if (live) {

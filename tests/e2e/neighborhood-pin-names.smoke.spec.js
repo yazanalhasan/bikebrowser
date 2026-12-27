@@ -236,3 +236,47 @@ test('the lifted Enter prompt steps out from under the heat cue on a phone', asy
   expect(under, `prompt ${JSON.stringify(prompt)} under cue ${JSON.stringify(cue)}`).toBe(false);
   expect(prompt.onZuzu, 'prompt across Zuzu').toBe(false);
 });
+
+// The alert card says the same words as the lock prompt and is drawn over
+// the canvas, so a prompt under it showed only as a sliver.
+test('the lock prompt never shows from under the alert card on a phone', async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  await openMap(page, { width: 390, height: 844 });
+  // Walked up from the south, so the camera's deadzone leaves him high on
+  // the screen, where the card is.
+  await placePlayer(page, 'OverworldScene', { x: 1280, y: 800 });
+  await page.waitForTimeout(1500);
+  await placePlayer(page, 'OverworldScene', { x: 1280, y: 430 });
+
+  const readLock = () => page.evaluate(() => {
+    const scene = window.__phaserGame.scene.getScene('OverworldScene');
+    const cam = scene.cameras.main;
+    const loc = scene._locationMarkers.find((l) => l.sceneDef.key === 'SportsFieldsScene');
+    const canvas = scene.game.canvas.getBoundingClientRect();
+    const k = canvas.width / cam.width;
+    const sx = (x) => canvas.x + ((x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2) * k;
+    const sy = (y) => canvas.y + ((y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2) * k;
+    const b = loc.prompt.getBounds();
+    const card = document.querySelector('.game-toast-stack')?.getBoundingClientRect();
+    return {
+      shown: loc.prompt.visible,
+      card: Boolean(card),
+      under: Boolean(card) && sx(b.x) < card.right && card.left < sx(b.x + b.width)
+        && sy(b.y) < card.bottom && card.top < sy(b.y + b.height),
+    };
+  });
+
+  const toast = page.locator('.game-toast-stack');
+  await expect(toast).toContainText('Sports Fields is locked', { timeout: 10_000 });
+  // The camera eases after him.
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: testInfo.outputPath('lock-alert.png') });
+  const during = await readLock();
+  expect(during.card, 'alert card still up').toBe(true);
+  expect(during.shown && during.under, `lock prompt showing under the card ${JSON.stringify(during)}`).toBe(false);
+
+  // Once the card goes, the prompt is there to read.
+  await expect(toast).toHaveCount(0, { timeout: 30_000 });
+  await expect.poll(async () => (await readLock()).shown).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('lock-prompt.png') });
+});
