@@ -15,6 +15,8 @@
 const STEP = 4;
 /** Clear air wanted between a place and a control, px. */
 const GAP = 4;
+/** Air between a shown place and the screen edge: any less reads as cut, px. */
+const EDGE = 8;
 
 const overlapArea = (a, b) => (
   Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x))
@@ -66,6 +68,9 @@ export function arrivalScroll({
     x: r.x - GAP, y: r.y - GAP, w: r.w + GAP * 2, h: r.h + GAP * 2,
   }));
   const screen = { x: 0, y: 0, w: view.width, h: view.height };
+  const framed = {
+    x: EDGE, y: EDGE, w: view.width - EDGE * 2, h: view.height - EDGE * 2,
+  };
   const hidden = (r) => controls.reduce((sum, c) => sum + overlapArea(r, c), 0);
   const groups = places.map((parts) => ({ parts, all: unionRect(parts) }));
 
@@ -90,11 +95,10 @@ export function arrivalScroll({
     for (const { parts, all } of groups) {
       if (covered >= best.covered) break;
       const shown = at(all);
-      const inside = overlapArea(shown, screen);
-      if (!inside) continue;
+      if (!overlapArea(shown, screen)) continue;
       // A name cut by the edge is as unreadable as a hidden one, and a
       // sliver of one is a stray mark, so it costs the whole place.
-      if (inside < shown.w * shown.h) covered += shown.w * shown.h;
+      if (overlapArea(shown, framed) < shown.w * shown.h) covered += shown.w * shown.h;
       for (const part of parts) covered += hidden(at(part));
     }
     if (covered < best.covered) best = { x: c.x, y: c.y, covered };

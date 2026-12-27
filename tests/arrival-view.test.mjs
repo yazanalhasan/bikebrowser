@@ -85,3 +85,12 @@ test('Zuzu arrives beside the place, not underneath it', () => {
   }
   assert.deepEqual(hits, []);
 });
+
+test('keeps a shown place clear of the screen edge, not just inside it', () => {
+  // 3px above the bottom of the ordinary view: whole, but reads as cut off.
+  const name = { x: 600, y: 901, w: 90, h: 18 };
+  const got = arrivalScroll({ bounds, view, player, home, hud: [], places: [[name]] });
+  assert.equal(got.covered, 0);
+  const below = got.y + view.height - (name.y + name.h);
+  assert.ok(below >= 8 || name.y >= got.y + view.height, `${below}px of air`);
+});
