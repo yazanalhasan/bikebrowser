@@ -1367,6 +1367,36 @@ export default function GameContainer() {
     || showCrafting || showMilestones || showAssistant || showReportPanel
     || showAudioSettings || showGameSettings;
 
+  // Keyboard: the open dialog holds the focus, so Enter and Space press its
+  // Continue button natively (no second window-level key scheme). A question
+  // focuses the box instead of an answer, so a stray press picks nothing.
+  const dialogBoxRef = useRef(null);
+  const dialogPrimaryRef = useRef(null);
+  const dialogCovered = Boolean(
+    paused || confirmNewGame || anyPanelOpen || showWhere || overlayOpen || sceneModalOpen,
+  );
+  useEffect(() => {
+    const box = dialogBoxRef.current;
+    if (!box) return;
+    if (dialogCovered) {
+      if (box.contains(document.activeElement)) document.activeElement.blur();
+      return;
+    }
+    (dialogPrimaryRef.current || box).focus({ preventScroll: true });
+  }, [dialog, dialogCovered]);
+
+  // Phaser captures Space on window and cancels it, on the way up as well as
+  // down, which would cancel the button press. So it never gets that far.
+  const holdDialogKey = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') e.stopPropagation();
+  };
+  const handleDialogKeyDown = (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    holdDialogKey(e);
+    // A held key would run through line after line; a covered box does nothing.
+    if (e.repeat || dialogCovered) e.preventDefault();
+  };
+
   // Initialize speech service from saved game settings
   useEffect(() => {
     const saved = loadGame();
@@ -2248,8 +2278,12 @@ export default function GameContainer() {
           onTouchStart={(e) => e.stopPropagation()}
         >
           <div
+            ref={dialogBoxRef}
+            tabIndex={-1}
+            onKeyDown={handleDialogKeyDown}
+            onKeyUp={holdDialogKey}
             data-testid="dialog-box"
-            className="bg-white rounded-2xl shadow-xl p-4 max-w-lg mx-auto border-2 border-blue-200"
+            className="bg-white rounded-2xl shadow-xl p-4 max-w-lg mx-auto border-2 border-blue-200 outline-none"
             onPointerDown={(e) => e.stopPropagation()}
             onPointerUp={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
@@ -2266,7 +2300,7 @@ export default function GameContainer() {
                   <button
                     onClick={readDialogAloud}
                     className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg
-                               hover:bg-blue-100 active:scale-95"
+                               hover:bg-blue-100 active:scale-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
                     title="Read aloud"
                   >
                     🔊
@@ -2278,7 +2312,7 @@ export default function GameContainer() {
                       setSpeechEnabled(next);
                       if (!next) cancelSpeech();
                     }}
-                    className={`text-xs px-2 py-1 rounded-lg active:scale-95 ${
+                    className={`text-xs px-2 py-1 rounded-lg active:scale-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${
                       speechOn
                         ? 'bg-green-50 text-green-600 hover:bg-green-100'
                         : 'bg-gray-100 text-gray-400 hover:bg-gray-200'
@@ -2349,7 +2383,7 @@ export default function GameContainer() {
                     }}
                     className="bg-blue-50 border-2 border-blue-300 rounded-xl px-4 py-3 text-base
                                min-h-12 font-medium text-blue-800 hover:bg-blue-100 active:scale-[0.98]
-                               text-left"
+                               text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
                   >
                     {choice.label}
                   </button>
@@ -2359,6 +2393,7 @@ export default function GameContainer() {
               <div className="flex gap-2 justify-end">
                 <button
                   type="button"
+                  ref={dialogPrimaryRef}
                   onPointerDown={(e) => { e.stopPropagation(); markDialogPointerDown(); }}
                   onClick={(e) => {
                     e.preventDefault();
@@ -2367,7 +2402,7 @@ export default function GameContainer() {
                     handleDialogContinue(null);
                   }}
                   className="bg-blue-500 text-white px-5 py-3 rounded-xl text-base min-h-12 font-semibold
-                             hover:bg-blue-600 active:scale-95"
+                             hover:bg-blue-600 active:scale-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
                 >
                   {primaryAction.label}
                 </button>
@@ -2381,7 +2416,7 @@ export default function GameContainer() {
                       handleDialogClose();
                     }}
                     className="bg-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm
-                               hover:bg-gray-300 active:scale-95"
+                               hover:bg-gray-300 active:scale-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
                   >
                     Close
                   </button>
