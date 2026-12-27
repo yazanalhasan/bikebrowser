@@ -84,6 +84,7 @@ for (const viewport of [
           const out = [];
           if (a.left < 0 || a.right > window.innerWidth) out.push('off screen');
           for (const other of document.querySelectorAll('button, [data-hud], [data-hud-card]')) {
+            if (other === el) continue;
             const b = other.getBoundingClientRect();
             if (b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
               out.push((other.innerText || other.getAttribute('aria-label') || '?').slice(0, 30));

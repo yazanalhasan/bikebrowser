@@ -32,9 +32,12 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
-  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, HUD_RAIL_WIDTH, underHudRail,
+  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH,
+  labelsOverlap,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
+import { liveToastRects } from '../ui/safeZones.js';
+import { boxOnScreen, nameOnPin } from '../systems/mapPinNames.js';
 
 const SCENE_KEY = 'OverworldScene';
 
@@ -143,6 +146,7 @@ export default class OverworldScene extends Phaser.Scene {
 
       // Enter prompt (hidden) OR lock hint
       let prompt;
+      const bar = [];
       if (unlocked) {
         prompt = this.add.text(x, y + this.layout.marker_prompt.y_offset, formatInteractPrompt('Enter', { scene: this }), {
           fontSize: '13px', fontFamily: 'sans-serif',
@@ -164,8 +168,8 @@ export default class OverworldScene extends Phaser.Scene {
         // Progress bar under locked marker
         if (progress.progress > 0 && progress.progress < 1) {
           const barW = this.layout.progress_bar.w;
-          this.add.rectangle(x, y + this.layout.progress_bar.y_offset, barW, this.layout.progress_bar.h, 0x4b5563).setDepth(WORLD_SIGN_ART_DEPTH + 1);
-          this.add.rectangle(x - barW / 2 + (barW * progress.progress) / 2, y + this.layout.progress_bar.y_offset, barW * progress.progress, this.layout.progress_bar.h, 0xfbbf24).setOrigin(0, 0.5).setDepth(WORLD_SIGN_ART_DEPTH + 2);
+          bar.push(this.add.rectangle(x, y + this.layout.progress_bar.y_offset, barW, this.layout.progress_bar.h, 0x4b5563).setDepth(WORLD_SIGN_ART_DEPTH + 1));
+          bar.push(this.add.rectangle(x - barW / 2 + (barW * progress.progress) / 2, y + this.layout.progress_bar.y_offset, barW * progress.progress, this.layout.progress_bar.h, 0xfbbf24).setOrigin(0, 0.5).setDepth(WORLD_SIGN_ART_DEPTH + 2));
         }
       }
 
@@ -182,7 +186,7 @@ export default class OverworldScene extends Phaser.Scene {
       }
 
       this._locationMarkers.push({
-        sceneDef, x, y, unlocked, marker, icon, label, prompt, questMarker,
+        sceneDef, x, y, unlocked, marker, icon, label, prompt, bar, questMarker,
       });
     }
 
@@ -261,48 +265,101 @@ export default class OverworldScene extends Phaser.Scene {
 
   // ── Location marker interaction ────────────────────────────────────────────
 
-  /**
-   * Keep every pin's name out from under the HUD rail.
-   *
-   * The map is 1536 wide in a 1280 camera, so it scrolls: a pin that
-   * reads fine in one position slides under the rail's icons in
-   * another, and "Sports Fields" was 42% hidden at the default spawn.
-   * Depth cannot fix it — the rail is DOM, above the whole canvas — so
-   * the label moves instead, from under its pin to the pin's left,
-   * which is the same yielding rule name tags already follow.
-   */
-  _dodgeHudRail() {
-    const cam = this.cameras.main;
-    for (const loc of this._locationMarkers) {
-      for (const text of [loc.label, loc.prompt]) {
-        if (!text?.visible) continue;
-        const home = text.getData('homeX') ?? text.x;
-        if (text.getData('homeX') == null) text.setData('homeX', home);
+  /** The player's drawn art: it stands on his feet, the container's y. */
+  _playerArtBox() {
+    const { w, h } = this.layout.player_art;
+    const him = this.player.container;
+    return { x: him.x - w / 2, y: him.y - h, width: w, height: h };
+  }
 
-        const halfW = text.displayWidth / 2;
-        const ox = cam.width / 2;
-        const screenRight = (home + halfW - cam.scrollX - ox) * cam.zoom + ox;
-        if (underHudRail(screenRight, cam.width)) {
-          // Clamp in SCREEN space, not relative to the pin: when the pin
-          // itself is under the rail, nudging the label a few pixels to
-          // its left leaves it under the rail too. This puts the label's
-          // right edge just clear of the rail wherever the map has
-          // scrolled to.
-          const limit = cam.width - HUD_RAIL_WIDTH - 4;
-          const worldRight = (limit - ox) / cam.zoom + cam.scrollX + ox;
-          text.setX(worldRight - halfW);
-        } else {
-          text.setX(home);
-        }
-      }
+  /**
+   * The pins are drawn in the sign band, above the player, so a pin he
+   * walks onto hides whole until he moves off it. Its prompt is how the
+   * place is entered, so that one moves above his head instead.
+   * Runs before the HUD dodge, which then treats the prompt's new height
+   * as its home.
+   */
+  _clearPinsOffPlayer() {
+    const player = this._playerArtBox();
+    const { r, stroke_width: stroke } = this.layout.marker_circle;
+    const half = r + stroke / 2;
+    for (const loc of this._locationMarkers) {
+      const ring = { x: loc.x - half, y: loc.y - half, width: half * 2, height: half * 2 };
+      const parts = [loc.marker, loc.icon, ...loc.bar, loc.questMarker].filter(Boolean);
+      const covered = [ring, ...parts.slice(1).map((part) => part.getBounds())]
+        .some((box) => labelsOverlap(box, player));
+      for (const part of parts) part.setVisible(!covered);
+
+      const { width, height } = loc.prompt;
+      const y = loc.y + this.layout.marker_prompt.y_offset;
+      const box = { x: loc.x - width / 2, y: y - height / 2, width, height };
+      loc.prompt.x = loc.x;
+      loc.prompt.y = labelsOverlap(box, player)
+        ? player.y - this.layout.player_art.prompt_gap - height / 2
+        : y;
     }
   }
 
+  /**
+   * The HUD dodge can push a lifted prompt back down onto him, under the
+   * heat cue on a phone. It then goes beside him, on the side with more
+   * screen.
+   */
+  _stepPromptsBesidePlayer() {
+    const player = this._playerArtBox();
+    const gap = this.layout.player_art.prompt_gap;
+    const toRight = this.player.container.x < this.cameras.main.midPoint.x;
+    for (const loc of this._locationMarkers) {
+      if (!labelsOverlap(loc.prompt.getBounds(), player)) continue;
+      const reach = gap + loc.prompt.width / 2;
+      loc.prompt.x = toRight ? player.x + player.width + reach : player.x - reach;
+    }
+  }
+
+  /**
+   * Show a pin's name only while it sits against an on-screen pin, can be
+   * read whole, and is not across the player.
+   * Runs after the HUD dodge, which is what moves names; the dodge
+   * skips hidden text, so every name is made visible before it.
+   */
+  _tieNamesToPins() {
+    const cam = this.cameras.main;
+    const yOffset = this.layout.marker_label.y_offset;
+    const { r, stroke_width: stroke } = this.layout.marker_circle;
+    const half = r + stroke / 2;
+    const player = this._playerArtBox();
+    for (const loc of this._locationMarkers) {
+      const pin = { x: loc.x - half, y: loc.y - half, width: half * 2, height: half * 2 };
+      const name = loc.label.getBounds();
+      // A name never stands without its pin.
+      loc.label.setVisible(loc.marker.visible
+        && boxOnScreen(pin, cam)
+        && boxOnScreen(name, cam)
+        && nameOnPin(loc.label, loc, yOffset)
+        && !labelsOverlap(name, player));
+    }
+  }
+
+  /** Whether an alert card is drawn over any part of a world object. */
+  _underAlert(obj) {
+    const cam = this.cameras.main;
+    const b = obj.getBounds();
+    const box = {
+      x: (b.x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2,
+      y: (b.y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2,
+      width: b.width * cam.zoom,
+      height: b.height * cam.zoom,
+    };
+    return liveToastRects(this.game.canvas)
+      .some((r) => labelsOverlap(box, { x: r.x, y: r.y, width: r.w, height: r.h }));
+  }
+
   _updateMarkerProximity() {
-    this._dodgeHudRail();
-    // The shared dodge as well: _dodgeHudRail only knows about the
-    // right-hand icon rail, and the map label was under the d-pad.
+    for (const loc of this._locationMarkers) loc.label.setVisible(true);
+    this._clearPinsOffPlayer();
     dodgeHud(this);
+    this._stepPromptsBesidePlayer();
+    this._tieNamesToPins();
     const px = this.player.sprite.x;
     const py = this.player.sprite.y;
 
@@ -314,7 +371,9 @@ export default class OverworldScene extends Phaser.Scene {
       const isNearUnlocked = isNear && loc.unlocked;
       const isNearLocked = isNear && !loc.unlocked;
 
-      loc.prompt.setVisible(isNear);
+      // The alert card says what a lock prompt says, so the prompt waits
+      // rather than show as a sliver from under it.
+      loc.prompt.setVisible(isNear && !(isNearLocked && this._underAlert(loc.prompt)));
 
       // Pulse effect when near
       if (isNearUnlocked) {
@@ -373,7 +432,10 @@ export default class OverworldScene extends Phaser.Scene {
       if (!loc.unlocked) continue;
       const dx = pointer.worldX - loc.x;
       const dy = pointer.worldY - loc.y;
-      if (Math.sqrt(dx * dx + dy * dy) < 40) {
+      // The prompt moves off a pin he stands on, so it takes its own press.
+      const onPrompt = loc.prompt.visible
+        && loc.prompt.getBounds().contains(pointer.worldX, pointer.worldY);
+      if (onPrompt || Math.sqrt(dx * dx + dy * dy) < 40) {
         // Check if player is close enough
         const pdx = this.player.sprite.x - loc.x;
         const pdy = this.player.sprite.y - loc.y;
