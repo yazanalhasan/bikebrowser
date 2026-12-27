@@ -18,7 +18,7 @@ import Phaser from 'phaser';
 import Player from '../entities/Player.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { transitionTo } from '../systems/sceneTransition.js';
-import { getLocalScenes, isSceneUnlocked, getSpawn } from '../systems/sceneRegistry.js';
+import { getLocalScenes, isSceneUnlocked } from '../systems/sceneRegistry.js';
 import { sceneHasActiveQuestTarget } from '../systems/questZoneHints.js';
 import { formatInteractPrompt } from '../ui/interactPrompt.js';
 import {
@@ -191,19 +191,17 @@ export default class OverworldScene extends Phaser.Scene {
     }
 
     // --- Player ---
-    let spawnX, spawnY;
-    if (state?.player?.scene === SCENE_KEY) {
-      const saved = clampToWorld(state.player);
-      spawnX = saved.x;
-      spawnY = saved.y;
-    } else {
-      // Try to find a named spawn based on where the player came from
-      const spawn = getSpawn(SCENE_KEY, this._resolveSpawnName(state));
-      spawnX = spawn.x;
-      spawnY = spawn.y;
-    }
+    // A saved position, unless this is an arrival: a transition names its
+    // spawn, and a scene started directly is named by where it came from.
+    const saved = state?.player?.scene === SCENE_KEY;
+    const arriving = saved ? state.player.spawn : this._resolveSpawnName(state);
+    const { x: spawnX, y: spawnY } = arriving
+      ? this.layout[`spawn_${arriving}`] || this.layout.spawn_default
+      : clampToWorld(state.player);
 
     this.player = new Player(this, spawnX, spawnY);
+    // Keep the resolved point, so a reload does not depend on the name.
+    if (saved && arriving) this._savePosition({ x: spawnX, y: spawnY });
 
     // --- Camera ---
     const cam = this.cameras.main;

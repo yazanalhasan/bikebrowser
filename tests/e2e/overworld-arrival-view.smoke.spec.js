@@ -119,3 +119,42 @@ for (const [width, height, activeQuest] of CASES) {
     expect(errors).toEqual([]);
   });
 }
+
+test('leaving through an exit lands on the authored spawn, and a reload keeps it', async ({ page }) => {
+  const save = { ...SAVE, player: { x: 400, y: 300, scene: 'DogParkScene' } };
+  // Seeded once only, so the reload reads what the game wrote.
+  await page.addInitScript((s) => {
+    if (!sessionStorage.getItem('seeded')) localStorage.setItem('bikebrowser_game_save', JSON.stringify(s));
+    sessionStorage.setItem('seeded', '1');
+  }, save);
+  await waitForGameBoot(page);
+  await page.waitForFunction(() => window.__phaserGame.scene.getScene('DogParkScene')?._exits?.length);
+  await dismissDialogs(page);
+  await page.evaluate(() => {
+    const scene = window.__phaserGame.scene.getScene('DogParkScene');
+    const exit = scene._exits.find((e) => e.targetScene === 'OverworldScene');
+    scene.player.sprite.body.reset(exit.zone.x, exit.zone.y);
+  });
+
+  const where = async () => {
+    await page.waitForFunction(() => window.__phaserGame.scene.isActive('OverworldScene')
+      && window.__phaserGame.scene.getScene('OverworldScene').player);
+    await page.waitForTimeout(1000);
+    return page.evaluate(() => {
+      const game = window.__phaserGame;
+      const scene = game.scene.getScene('OverworldScene');
+      const at = scene.layout.spawn_fromDogPark;
+      const { x, y } = scene.player.sprite;
+      return { x: Math.round(x), y: Math.round(y), at: { x: at.x, y: at.y },
+        saved: game.registry.get('gameState').player };
+    });
+  };
+  const first = await where();
+  expect({ x: first.x, y: first.y }).toEqual(first.at);
+  expect(first.saved).toEqual({ ...first.at, scene: 'OverworldScene' });
+
+  await page.reload();
+  await waitForGameBoot(page);
+  const again = await where();
+  expect({ x: again.x, y: again.y }).toEqual(first.at);
+});

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { arrivalScroll } from '../src/renderer/game/systems/arrivalView.js';
-import { getSpawn, getLocalScenes } from '../src/renderer/game/systems/sceneRegistry.js';
+import { getLocalScenes } from '../src/renderer/game/systems/sceneRegistry.js';
 import { ATLAS_ZUZU_DRAWN, nameTagOffset } from '../src/renderer/game/systems/labelLayout.js';
 import { CHARACTER_PIXEL_SCALE } from '../src/game/art/artConfig.js';
 
@@ -60,7 +60,7 @@ test('Zuzu arrives beside the place, not underneath it', () => {
   // Marker layers ride above the character, so a spawn on a pin hides him.
   const L = JSON.parse(readFileSync(new URL('../public/layouts/overworld.layout.json', import.meta.url))).objects;
   const spawns = Object.fromEntries(['default', 'fromGarage', 'fromStreet', 'fromDogPark', 'fromLakeEdge',
-    'fromSportsFields', 'fromCommunityPool', 'fromDesertTrail', 'fromMountain'].map((n) => [n, getSpawn('OverworldScene', n)]));
+    'fromSportsFields', 'fromCommunityPool', 'fromDesertTrail', 'fromMountain'].map((n) => [n, L[`spawn_${n}`]]));
   const r = L.marker_circle.r + L.marker_circle.stroke_width;
   const k = CHARACTER_PIXEL_SCALE;
   const d = ATLAS_ZUZU_DRAWN;
