@@ -30,6 +30,7 @@ import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
   PANEL_BG_DEPTH, PANEL_TEXT_DEPTH,
 } from '../systems/labelLayout.js';
+import { LAB_CAPTION_INK } from '../systems/lab/captionStyle.js';
 import {
   enforceReadableText, expandSmallTapTargets,
 } from '../systems/phoneReadable.js';
@@ -1011,7 +1012,7 @@ export default class LabRigBase extends LocalSceneBase {
     // the line only had room to render as "Ru…" under it (plan 0.5).
     if (this._portraitRig) return;
     this.add.text(this._g.startBtn.x, this._g.startBtn.y + 32, 'Run the test', {
-      fontSize: '10px', fontFamily: 'sans-serif', color: COL_TEXT_DIM,
+      fontSize: '10px', fontFamily: 'sans-serif', ...LAB_CAPTION_INK,
       align: 'center',
     }).setOrigin(0.5).setDepth(3);
   }

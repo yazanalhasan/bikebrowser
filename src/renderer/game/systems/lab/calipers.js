@@ -17,6 +17,7 @@
  */
 
 import { PANEL_TEXT_DEPTH } from '../labelLayout.js';
+import { LAB_CAPTION_INK } from './captionStyle.js';
 
 export function createCalipers(scene, cfg) {
   const { x, y, onClick } = cfg;
@@ -35,7 +36,7 @@ export function createCalipers(scene, cfg) {
   // the caption ran into its bottom edge. The slate's caption 77px below
   // is the other half of plan 0.12.5 — they must not meet either.
   const label = scene.add.text(x, y + 34, 'Coupons: 10 cm³ uniform', {
-    fontSize: '10px', fontFamily: 'sans-serif', color: '#a4a8b3',
+    fontSize: '10px', fontFamily: 'sans-serif', ...LAB_CAPTION_INK,
   }).setOrigin(0.5).setDepth(PANEL_TEXT_DEPTH);
 
   beaker.on('pointerdown', () => onClick());

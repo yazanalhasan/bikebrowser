@@ -30,6 +30,7 @@ import {
   MODAL_BG_DEPTH, MODAL_CONTROL_DEPTH, MODAL_TEXT_DEPTH, PANEL_TEXT_DEPTH,
   SCRIM_DEPTH,
 } from '../labelLayout.js';
+import { LAB_CAPTION_INK } from './captionStyle.js';
 import { MIN_TAP_PX } from '../phoneReadable.js';
 
 export function createDensitySlate(scene, cfg) {
@@ -45,7 +46,7 @@ export function createDensitySlate(scene, cfg) {
   // Below the board, clear of the coupons caption 77px above (plan
   // 0.12.5), and in the UI band so nothing in the world covers it.
   const label = scene.add.text(x, y + 30, 'Density Slate', {
-    fontSize: '10px', fontFamily: 'sans-serif', color: '#a4a8b3',
+    fontSize: '10px', fontFamily: 'sans-serif', ...LAB_CAPTION_INK,
     fontStyle: 'bold',
   }).setOrigin(0.5).setDepth(PANEL_TEXT_DEPTH);
 
