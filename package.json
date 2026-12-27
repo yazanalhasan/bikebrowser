@@ -15,7 +15,7 @@
     "kill:dev": "taskkill /IM node.exe /F & taskkill /IM electron.exe /F",
     "start:clean": "npm run kill:dev & npm run dev",
     "predev:stack": "kill-port 5173",
-    "prebuild": "node scripts/write-build-info.mjs",
+    "prebuild": "node scripts/write-build-info.mjs && node scripts/sync-functions-parts-catalog.mjs",
     "rebuild:native": "npx @electron/rebuild -f -w better-sqlite3",
     "postinstall": "npx @electron/rebuild -f -w better-sqlite3 || echo 'Native rebuild skipped (no Electron headers)'",
     "build": "vite build",
