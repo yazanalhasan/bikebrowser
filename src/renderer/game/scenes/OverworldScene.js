@@ -33,6 +33,7 @@ import { addArt } from '../../../game/assets/act1Art.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
   WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, ATLAS_ZUZU_DRAWN,
+  labelsOverlap,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
 import { hudReservedRects, liveToastRects } from '../ui/safeZones.js';
