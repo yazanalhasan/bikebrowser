@@ -292,9 +292,26 @@ export default class OverworldScene extends Phaser.Scene {
       const { width, height } = loc.prompt;
       const y = loc.y + this.layout.marker_prompt.y_offset;
       const box = { x: loc.x - width / 2, y: y - height / 2, width, height };
+      loc.prompt.x = loc.x;
       loc.prompt.y = labelsOverlap(box, player)
         ? player.y - this.layout.player_art.prompt_gap - height / 2
         : y;
+    }
+  }
+
+  /**
+   * The HUD dodge can push a lifted prompt back down onto him, under the
+   * heat cue on a phone. It then goes beside him, on the side with more
+   * screen.
+   */
+  _stepPromptsBesidePlayer() {
+    const player = this._playerArtBox();
+    const gap = this.layout.player_art.prompt_gap;
+    const toRight = this.player.container.x < this.cameras.main.midPoint.x;
+    for (const loc of this._locationMarkers) {
+      if (!labelsOverlap(loc.prompt.getBounds(), player)) continue;
+      const reach = gap + loc.prompt.width / 2;
+      loc.prompt.x = toRight ? player.x + player.width + reach : player.x - reach;
     }
   }
 
@@ -326,6 +343,7 @@ export default class OverworldScene extends Phaser.Scene {
     for (const loc of this._locationMarkers) loc.label.setVisible(true);
     this._clearPinsOffPlayer();
     dodgeHud(this);
+    this._stepPromptsBesidePlayer();
     this._tieNamesToPins();
     const px = this.player.sprite.x;
     const py = this.player.sprite.y;

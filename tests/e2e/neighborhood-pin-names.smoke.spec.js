@@ -201,3 +201,38 @@ for (const viewport of [
     );
   });
 }
+
+test('the lifted Enter prompt steps out from under the heat cue on a phone', async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  await openMap(page, { width: 390, height: 844 });
+  const pill = page.getByTestId('heat-hydration-pill');
+  await expect(pill).toBeVisible({ timeout: 15_000 });
+  // Up and left of the Garage, where the lift put the prompt behind it.
+  await placePlayer(page, 'OverworldScene', { x: GARAGE_PIN.x - 40, y: GARAGE_PIN.y - 40 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: testInfo.outputPath('heat-cue.png') });
+
+  const prompt = await page.evaluate(() => {
+    const scene = window.__phaserGame.scene.getScene('OverworldScene');
+    const cam = scene.cameras.main;
+    const loc = scene._locationMarkers.find((l) => l.sceneDef.key === 'ZuzuGarageScene');
+    const canvas = scene.game.canvas.getBoundingClientRect();
+    const k = canvas.width / cam.width;
+    const b = loc.prompt.getBounds();
+    const sx = (x) => canvas.x + ((x - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2) * k;
+    const sy = (y) => canvas.y + ((y - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2) * k;
+    const him = scene.player.container;
+    return {
+      shown: loc.prompt.visible,
+      onZuzu: sx(b.x) < sx(him.x + 23) && sx(him.x - 23) < sx(b.x + b.width)
+        && sy(b.y) < sy(him.y) && sy(him.y - 92) < sy(b.y + b.height),
+      l: sx(b.x), r: sx(b.x + b.width), t: sy(b.y), b: sy(b.y + b.height),
+    };
+  });
+  const cue = await pill.boundingBox();
+  expect(prompt.shown).toBe(true);
+  const under = prompt.l < cue.x + cue.width && cue.x < prompt.r
+    && prompt.t < cue.y + cue.height && cue.y < prompt.b;
+  expect(under, `prompt ${JSON.stringify(prompt)} under cue ${JSON.stringify(cue)}`).toBe(false);
+  expect(prompt.onZuzu, 'prompt across Zuzu').toBe(false);
+});
