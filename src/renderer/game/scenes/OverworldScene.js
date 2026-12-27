@@ -227,15 +227,6 @@ export default class OverworldScene extends Phaser.Scene {
     const audioMgr = this.registry.get('audioManager');
     if (audioMgr) audioMgr.transitionToScene(SCENE_KEY);
 
-    // --- Scene label ---
-    this.add.text(this.layout.map_label.x, this.layout.map_label.y, 'Neighborhood Map', {
-      fontSize: '16px', fontFamily: 'sans-serif', color: '#78350f',
-      fontStyle: 'bold', stroke: '#fef3c7', strokeThickness: 3,
-      // The sign band, so the shared HUD dodge moves it: at depth 5
-      // it was outside the band and sat 19% under the Move-down
-      // button at 844x390.
-    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
-
     // --- MCP ---
     this.mcp = new MCPSystem(this);
     this.mcp.init({ sceneKey: SCENE_KEY });

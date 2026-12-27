@@ -37,11 +37,6 @@
       "y_offset": 42,
       "_note": "Progress bar (background + fill) for partially-unlocked markers. Placed at y + 42 below marker center. barW=40, height=4."
     },
-    "map_label": {
-      "x": 768,
-      "y": 1010,
-      "_note": "Static scene label at bottom-center. Original: x = WORLD.width / 2 (1536/2=768), y = WORLD.height - 14 (1024-14=1010)."
-    },
     "ground_desert_margin": {
       "x": -96,
       "y": -96,

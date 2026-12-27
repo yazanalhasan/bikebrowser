@@ -16,7 +16,6 @@ import { mountLayoutFlora } from '../systems/foragingScenery.js';
 import { registerSceneHmr } from '../dev/phaserHmr.js';
 import { loadLayout } from '../utils/loadLayout.js';
 import { startInteraction } from '../systems/interactionManager.js';
-import { WORLD_SIGN_DEPTH } from '../systems/labelLayout.js';
 import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt, faceTravel, hasArt } from '../../../game/assets/act1Art.js';
 import { groundDepth } from '../../../game/assets/act1Art.js';
@@ -120,17 +119,6 @@ export default class DogParkScene extends LocalSceneBase {
         }
       }
     }
-
-    // Gate sign. The park's name belongs on its gate, in the world —
-    // and it is the ONLY place it is written: the screen-fixed scene
-    // title said the same words again on every frame. No emoji inside
-    // the sentence either; a dog glyph renders differently on every
-    // platform and is not art (review MUST 12 and the duplicate-title
-    // SHOULD).
-    this.add.text(this.layout.gate_sign.x, this.layout.gate_sign.y, 'Dog Park', {
-      fontSize: '16px', fontFamily: 'sans-serif', color: '#4e342e',
-      fontStyle: 'bold', stroke: '#ffffff', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(WORLD_SIGN_DEPTH);
 
     // === BENCHES ===
     // A painted bench instead of a brown rectangle (plan 2.7 p8). The

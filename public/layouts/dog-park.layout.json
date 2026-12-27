@@ -73,11 +73,6 @@
       "gap_max_x": 520,
       "_note": "Loop: for x = 50; x < 900; x += 80. y_bottom = height - 30 (700 - 30 = 670). gap_min_x / gap_max_x are the literal thresholds in the original conditional (x < 380 || x > 520)."
     },
-    "gate_sign": {
-      "x": 450,
-      "y": 645,
-      "_note": "Original: x = width / 2 (900 / 2 = 450), y = height - 55 (700 - 55 = 645)."
-    },
     "benches": [
       { "x": 150, "y": 200 },
       { "x": 700, "y": 200 },
