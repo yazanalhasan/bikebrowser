@@ -18,7 +18,7 @@ import Phaser from 'phaser';
 import Player from '../entities/Player.js';
 import { saveGame } from '../systems/saveSystem.js';
 import { transitionTo } from '../systems/sceneTransition.js';
-import { getLocalScenes, isSceneUnlocked, getSpawn } from '../systems/sceneRegistry.js';
+import { getLocalScenes, isSceneUnlocked } from '../systems/sceneRegistry.js';
 import { sceneHasActiveQuestTarget } from '../systems/questZoneHints.js';
 import { formatInteractPrompt } from '../ui/interactPrompt.js';
 import {
@@ -32,11 +32,11 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
-  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH,
-  labelsOverlap,
+  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, ATLAS_ZUZU_DRAWN,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
-import { liveToastRects } from '../ui/safeZones.js';
+import { hudReservedRects, liveToastRects } from '../ui/safeZones.js';
+import { arrivalScroll, unionRect } from '../systems/arrivalView.js';
 import { boxOnScreen, nameOnPin } from '../systems/mapPinNames.js';
 
 const SCENE_KEY = 'OverworldScene';
@@ -45,6 +45,8 @@ const SCENE_KEY = 'OverworldScene';
 const SONORAN_TILES = 'sonoran_tiles';
 const TILE = { grass: 1, road: 2, kerb: 4, sand: 6 };
 const ENTER_RADIUS = 70; // how close player must be to enter a location
+const ARRIVAL_WALK = 8; // px of walking that ends the arrival view
+const ARRIVAL_EASE = 0.95; // per frame, back to the ordinary follow
 
 export default class OverworldScene extends Phaser.Scene {
   static layoutEditorConfig = {
@@ -191,26 +193,27 @@ export default class OverworldScene extends Phaser.Scene {
     }
 
     // --- Player ---
-    let spawnX, spawnY;
-    if (state?.player?.scene === SCENE_KEY) {
-      const saved = clampToWorld(state.player);
-      spawnX = saved.x;
-      spawnY = saved.y;
-    } else {
-      // Try to find a named spawn based on where the player came from
-      const spawn = getSpawn(SCENE_KEY, this._resolveSpawnName(state));
-      spawnX = spawn.x;
-      spawnY = spawn.y;
-    }
+    // A saved position, unless this is an arrival: a transition names its
+    // spawn, and a scene started directly is named by where it came from.
+    const saved = state?.player?.scene === SCENE_KEY;
+    const arriving = saved ? state.player.spawn : this._resolveSpawnName(state);
+    const { x: spawnX, y: spawnY } = arriving
+      ? this.layout[`spawn_${arriving}`] || this.layout.spawn_default
+      : clampToWorld(state.player);
 
     this.player = new Player(this, spawnX, spawnY);
+    // Keep the resolved point, so a reload does not depend on the name.
+    if (saved && arriving) this._savePosition({ x: spawnX, y: spawnY });
 
     // --- Camera ---
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, WORLD.width, WORLD.height);
+    // The sand reaches past the world, and the camera may follow it there.
+    const sand = this.layout.ground_desert_margin;
+    cam.setBounds(sand.x, sand.y, sand.w, sand.h);
     cam.startFollow(this.player.sprite, true, CAMERA.lerpX, CAMERA.lerpY);
     cam.setDeadzone(CAMERA.deadzoneWidth, CAMERA.deadzoneHeight);
     cam.fadeIn(350, 0, 0, 0);
+    this._arrival = { x: spawnX, y: spawnY, key: '' };
 
     // --- Input ---
     this.actionKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
@@ -246,6 +249,8 @@ export default class OverworldScene extends Phaser.Scene {
 
     const pos = this.player.update();
 
+    this._holdArrivalView();
+
     // Update location marker proximity
     this._updateMarkerProximity();
 
@@ -261,6 +266,97 @@ export default class OverworldScene extends Phaser.Scene {
     if (this.game.getFrame() % 120 === 0) {
       this._savePosition(pos);
     }
+  }
+
+  // ── Arrival view ───────────────────────────────────────────────────────────
+
+  /**
+   * Until the child walks, hold the view where no place sits under a HUD
+   * control (card #949); then ease back to the ordinary follow. Worked
+   * out again when the screen or the HUD changes, since the HUD mounts
+   * after the scene does.
+   * @private
+   */
+  _holdArrivalView() {
+    const cam = this.cameras.main;
+    const { sprite } = this.player;
+    const start = this._arrival;
+    if (start && Math.hypot(sprite.x - start.x, sprite.y - start.y) > ARRIVAL_WALK) {
+      this._arrival = null;
+    }
+    if (!this._arrival) {
+      const { x, y } = cam.followOffset;
+      if (x || y) {
+        const ease = (v) => (Math.abs(v) < 1 ? 0 : v * ARRIVAL_EASE);
+        cam.setFollowOffset(ease(x), ease(y));
+      }
+      return;
+    }
+
+    const hud = hudReservedRects(cam.width, cam.height, this.game.canvas);
+    const key = JSON.stringify([cam.width, cam.height, hud]);
+    if (key !== start.key) {
+      start.key = key;
+      start.view = arrivalScroll({
+        bounds: this.layout.ground_desert_margin,
+        view: cam,
+        places: this._placeRects(),
+        hud,
+        player: this._playerRect(),
+        clearTop: this.layout.arrival_player_clear_top.h,
+        home: { x: sprite.x - cam.width / 2, y: sprite.y - cam.height / 2 },
+      });
+    }
+    const { x, y } = start.view;
+    cam.setFollowOffset(sprite.x - (x + cam.width / 2), sprite.y - (y + cam.height / 2));
+    cam.setScroll(x, y);
+  }
+
+  /** All that is drawn of Zuzu: the art stands well above the hitbox. */
+  _playerRect() {
+    const { container, label, sprite } = this.player;
+    const rect = (b) => ({
+      x: b.x, y: b.y, w: b.width, h: b.height,
+    });
+    // The vector fallback fits its hitbox; the atlas cell is mostly clear.
+    let body = rect(sprite.getBounds());
+    if (this.player._usesAtlasAvatar) {
+      const d = ATLAS_ZUZU_DRAWN;
+      const k = container.scaleY;
+      body = {
+        x: container.x + d.left * k,
+        y: container.y + d.top * k,
+        w: (d.right - d.left) * k,
+        h: (d.bottom - d.top) * k,
+      };
+    }
+    return unionRect([body, rect(label.getBounds())]);
+  }
+
+  /** World rects of each pin, name and badge, at their authored positions. */
+  _placeRects() {
+    const L = this.layout;
+    const r = L.marker_circle.r + L.marker_circle.stroke_width;
+    return this._locationMarkers.map(({
+      x, y, label, questMarker,
+    }) => {
+      const parts = [
+        { x: x - r, y: y - r, w: r * 2, h: r * 2 },
+        {
+          x: x - label.width / 2,
+          y: y + L.marker_label.y_offset - label.height / 2,
+          w: label.width,
+          h: label.height,
+        },
+      ];
+      if (questMarker) {
+        const b = questMarker.getBounds();
+        parts.push({
+          x: b.x, y: b.y, w: b.width, h: b.height,
+        });
+      }
+      return parts;
+    });
   }
 
   // ── Location marker interaction ────────────────────────────────────────────

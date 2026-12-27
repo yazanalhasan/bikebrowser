@@ -66,6 +66,9 @@ export function transitionTo(currentScene, targetSceneKey, spawnName = 'default'
       x: spawn.x,
       y: spawn.y,
       scene: targetSceneKey,
+      // By name too: a scene that authors its arrival points in its
+      // layout file (the neighborhood map) places the player from that.
+      spawn: spawnName,
     },
   };
   currentScene.registry.set('gameState', updated);

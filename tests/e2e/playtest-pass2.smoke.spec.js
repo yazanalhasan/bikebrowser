@@ -112,13 +112,13 @@ for (const vp of VIEWPORTS) {
         const s = window.__phaserGame.scene.getScene('OverworldScene').player.sprite;
         return { x: Math.round(s.x), y: Math.round(s.y) };
       });
-      expect(await at()).toEqual({ x: 770, y: 220 });
+      expect(await at()).toEqual({ x: 770, y: 284 });
       await shot(page, `${vp.tag}-160-exit`);
       // Opening the game again goes through the title screen.
       await waitForGameBoot(page);
       await page.waitForFunction(() => window.__phaserGame.scene.getScene('OverworldScene')?.scene.isActive());
       await page.waitForTimeout(1200);
-      expect(await at()).toEqual({ x: 770, y: 220 });
+      expect(await at()).toEqual({ x: 770, y: 284 });
     });
 
     test('the Lost Collar dialog is words, not an asset key (#161)', async ({ page }) => {

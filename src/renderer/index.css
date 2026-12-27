@@ -195,6 +195,16 @@ body {
   }
 }
 
+/* The neighborhood map on a phone: its arrival view stands Zuzu where the
+ * toast sits everywhere else (and the map edge leaves no room to scroll
+ * him clear), so here it goes in the band above the d-pad (card #949). */
+@media (max-width: 640px) and (min-height: 501px) {
+  .game-toast-stack[data-toast-scene="OverworldScene"] {
+    top: auto;
+    bottom: 12rem;
+  }
+}
+
 /* A short landscape screen (a phone on its side, a 1024x486 window):
  * anchor at the top centre under the scene heading. */
 @media (max-height: 500px) {

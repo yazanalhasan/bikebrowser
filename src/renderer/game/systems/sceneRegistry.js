@@ -35,17 +35,9 @@ const SCENES = {
     iconArt: ART.map_road,
     description: 'E Trailside View — the neighborhood from above',
     worldPos: null,
-    spawns: {
-      default: { x: 640, y: 500 },
-      fromGarage: { x: 280, y: 280 },
-      fromStreet: { x: 280, y: 280 },
-      fromDogPark: { x: 270, y: 700 },
-      fromLakeEdge: { x: 770, y: 220 },
-      fromSportsFields: { x: 1280, y: 380 },
-      fromCommunityPool: { x: 1100, y: 720 },
-      fromDesertTrail: { x: 1450, y: 700 },
-      fromMountain: { x: 1150, y: 160 },
-    },
+    // Arrival points are authored in public/layouts/overworld.layout.json
+    // (`spawn_<name>`); OverworldScene resolves them from there.
+    spawns: {},
     exits: {},
     unlockReq: null,
     region: 'home',
