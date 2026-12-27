@@ -325,7 +325,14 @@ export default class StreetBlockScene extends LocalSceneBase {
     // West exit → Garage
     {
       const o = this.layout.exit_zone_west;
-      createGarageLeftSignPlaceholder(this, o.x + 35, o.y);
+      const sign = this.layout.garage_sign;
+      createGarageLeftSignPlaceholder(this, sign.x, sign.y);
+      this._worldSignRects = [{
+        left: sign.x + sign.clear.left,
+        top: sign.y + sign.clear.top,
+        right: sign.x + sign.clear.right,
+        bottom: sign.y + sign.clear.bottom,
+      }];
       this.addExit({
         x: o.x, y: o.y,
         width: o.w, height: o.h,

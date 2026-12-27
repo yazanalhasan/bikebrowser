@@ -58,6 +58,34 @@ export function shouldShowCompanionPrompt({
   if (lastTalkedAt && now - lastTalkedAt < COMPANION_PROMPT_COOLDOWN_MS) return false;
   return true;
 }
+/**
+ * Where the "Talk" chip goes. Above her head, unless a world sign is there:
+ * signs are drawn over the chip, and at the west gate of Home Street the
+ * words were behind the "Back to Garage" board. Then it goes under her name
+ * tag, beside the sign or above it, whichever is clear first.
+ *
+ * @param {{x:number,y:number}} feet the companion's position
+ * @param {{width:number,height:number}} chip
+ * @param {Array<{left:number,top:number,right:number,bottom:number}>} [signs]
+ * @returns {{x:number,y:number}} the chip's centre
+ */
+export function placeCompanionPrompt(feet, chip, signs = []) {
+  const halfW = chip.width / 2;
+  const halfH = chip.height / 2;
+  const hits = (at) => signs.find((s) => at.x - halfW < s.right && s.left < at.x + halfW
+    && at.y - halfH < s.bottom && s.top < at.y + halfH);
+  const usual = { x: feet.x, y: feet.y - 70 };
+  const sign = hits(usual);
+  if (!sign) return usual;
+  const x = Math.max(feet.x, halfW + 4);
+  const candidates = [
+    { x, y: feet.y + 34 + halfH },
+    { x: sign.right + halfW + 4, y: usual.y },
+    { x, y: sign.top - halfH - 4 },
+  ];
+  return candidates.find((at) => !hits(at)) || candidates[2];
+}
+
 const FOLLOW_DISTANCE = COMPANION_FOLLOW_DISTANCE;
 /** Beyond this, she hurries to catch up. */
 const CATCH_UP_DISTANCE = 190;
@@ -263,7 +291,8 @@ export function mountCompanion(scene, config) {
       // Keep the shadow, label and prompt with her, and depth-sort by feet.
       shadow.setPosition(sprite.x, sprite.y);
       label.setPosition(sprite.x, sprite.y + 12);
-      prompt.setPosition(sprite.x, sprite.y - 70);
+      const chipAt = placeCompanionPrompt(sprite, prompt, scene._worldSignRects);
+      prompt.setPosition(chipAt.x, chipAt.y);
       sprite.setDepth(groundDepth(sprite.y));
       shadow.setDepth(groundDepth(sprite.y) - 0.5);
     },

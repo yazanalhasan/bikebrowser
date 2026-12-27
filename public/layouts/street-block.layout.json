@@ -268,6 +268,12 @@
       "y": 265,
       "_note": "Moved east from x=610 to spread the top-sidewalk props."
     },
+    "garage_sign": {
+      "x": 49,
+      "y": 300,
+      "clear": { "left": -60, "top": -104, "right": 60, "bottom": 6 },
+      "_note": "The 'Back to Garage' signpost at the west gate. clear = the painted board and its caption, from x/y; a companion's Talk prompt stays out of it."
+    },
     "street_sign": {
       "x": 725,
       "y": 272,
