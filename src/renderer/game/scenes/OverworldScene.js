@@ -32,11 +32,11 @@ import { ART } from '../../../game/assets/act1ArtRegistry.js';
 import { addArt } from '../../../game/assets/act1Art.js';
 import { preloadGameAssets } from '../../../game/assets/preloadGameAssets.js';
 import {
-  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, HUD_RAIL_WIDTH, underHudRail,
+  WORLD_SIGN_ART_DEPTH, WORLD_SIGN_DEPTH, HUD_RAIL_WIDTH, underHudRail, ATLAS_ZUZU_DRAWN,
 } from '../systems/labelLayout.js';
 import { dodgeHud } from '../systems/hudDodge.js';
 import { hudReservedRects } from '../ui/safeZones.js';
-import { arrivalScroll } from '../systems/arrivalView.js';
+import { arrivalScroll, unionRect } from '../systems/arrivalView.js';
 
 const SCENE_KEY = 'OverworldScene';
 
@@ -297,13 +297,12 @@ export default class OverworldScene extends Phaser.Scene {
     const key = JSON.stringify([cam.width, cam.height, hud]);
     if (key !== start.key) {
       start.key = key;
-      const body = sprite.getBounds();
       start.view = arrivalScroll({
         bounds: this.layout.ground_desert_margin,
         view: cam,
         places: this._placeRects(),
         hud,
-        player: { x: body.x, y: body.y, w: body.width, h: body.height },
+        player: this._playerRect(),
         home: { x: sprite.x - cam.width / 2, y: sprite.y - cam.height / 2 },
       });
     }
@@ -312,21 +311,51 @@ export default class OverworldScene extends Phaser.Scene {
     cam.setScroll(x, y);
   }
 
-  /** World rects of every pin and name, at their authored positions. */
+  /** All that is drawn of Zuzu: the art stands well above the hitbox. */
+  _playerRect() {
+    const { container, label, sprite } = this.player;
+    const rect = (b) => ({
+      x: b.x, y: b.y, w: b.width, h: b.height,
+    });
+    // The vector fallback fits its hitbox; the atlas cell is mostly clear.
+    let body = rect(sprite.getBounds());
+    if (this.player._usesAtlasAvatar) {
+      const d = ATLAS_ZUZU_DRAWN;
+      const k = container.scaleY;
+      body = {
+        x: container.x + d.left * k,
+        y: container.y + d.top * k,
+        w: (d.right - d.left) * k,
+        h: (d.bottom - d.top) * k,
+      };
+    }
+    return unionRect([body, rect(label.getBounds())]);
+  }
+
+  /** World rects of each pin, name and badge, at their authored positions. */
   _placeRects() {
     const L = this.layout;
     const r = L.marker_circle.r + L.marker_circle.stroke_width;
-    const rects = [];
-    for (const { x, y, label } of this._locationMarkers) {
-      rects.push({ x: x - r, y: y - r, w: r * 2, h: r * 2 });
-      rects.push({
-        x: x - label.width / 2,
-        y: y + L.marker_label.y_offset - label.height / 2,
-        w: label.width,
-        h: label.height,
-      });
-    }
-    return rects;
+    return this._locationMarkers.map(({
+      x, y, label, questMarker,
+    }) => {
+      const parts = [
+        { x: x - r, y: y - r, w: r * 2, h: r * 2 },
+        {
+          x: x - label.width / 2,
+          y: y + L.marker_label.y_offset - label.height / 2,
+          w: label.width,
+          h: label.height,
+        },
+      ];
+      if (questMarker) {
+        const b = questMarker.getBounds();
+        parts.push({
+          x: b.x, y: b.y, w: b.width, h: b.height,
+        });
+      }
+      return parts;
+    });
   }
 
   // ── Location marker interaction ────────────────────────────────────────────

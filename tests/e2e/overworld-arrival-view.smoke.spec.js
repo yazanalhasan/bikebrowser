@@ -1,6 +1,7 @@
 /**
  * Card #949: in the first view after arriving on the neighborhood map, no
- * place icon or name sits under a HUD control.
+ * place icon or name sits under a HUD control or is cut by the screen edge,
+ * and all of Zuzu is clear of both.
  */
 import { test, expect } from '../quietTest.js';
 import { waitForGameBoot } from './helpers/gameBoot.js';
@@ -40,19 +41,37 @@ const covered = (page) => page.evaluate(() => {
     right: c.left + (b.right - cam.scrollX) * k, bottom: c.top + (b.bottom - cam.scrollY) * k });
   const places = scene._locationMarkers.flatMap((m) => [
     box(`${m.sceneDef.name} icon`, m.marker.getBounds()), box(`${m.sceneDef.name} name`, m.label.getBounds())]);
+  // Zuzu's painted pixels, read off the texture: the sprite cell is mostly clear.
+  const art = scene.player._avatar.sprite;
+  const { name: frame, width: fw, height: fh } = art.frame;
+  let [x0, y0, x1, y1] = [fw, fh, 0, 0];
+  for (let y = 0; y < fh; y++) {
+    for (let x = 0; x < fw; x++) {
+      if (game.textures.getPixelAlpha(x, y, art.texture.key, frame) <= 8) continue;
+      [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x + 1), Math.max(y1, y + 1)];
+    }
+  }
+  const s = scene.player.container.scaleY;
+  const left = scene.player.container.x - art.displayOriginX * s;
+  const top = scene.player.container.y - art.displayOriginY * s;
+  const drawn = { x: left + x0 * s, right: left + x1 * s, y: top + y0 * s, bottom: top + y1 * s };
+  const zuzu = [box('Zuzu', drawn), box('Zuzu name', scene.player.label.getBounds())];
   const controls = [...document.querySelectorAll('button, [role="button"], [data-hud-card]')]
     .map((e) => ({ name: e.getAttribute('aria-label') || e.title || e.textContent.trim().slice(0, 30), r: e.getBoundingClientRect() }))
     .filter(({ r }) => r.width >= 8 && r.height >= 8);
   const hits = [];
-  for (const p of places) {
+  for (const p of [...places, ...zuzu]) {
     if (p.right <= c.left || p.left >= c.right || p.bottom <= c.top || p.top >= c.bottom) continue;
     for (const { name, r } of controls) {
       if (p.left < r.right && p.right > r.left && p.top < r.bottom && p.bottom > r.top) hits.push(`${p.name} under ${name}`);
     }
   }
-  const z = scene.player.sprite.getBounds();
-  return { hits, controls: controls.length,
-    player: z.x >= cam.scrollX && z.right <= cam.scrollX + cam.width && z.y >= cam.scrollY && z.bottom <= cam.scrollY + cam.height };
+  const cut = [...places, ...zuzu].filter((p) => {
+    const seen = p.right > c.left && p.left < c.right && p.bottom > c.top && p.top < c.bottom;
+    return seen && (p.left < c.left - 0.5 || p.right > c.right + 0.5 || p.top < c.top - 0.5 || p.bottom > c.bottom + 0.5);
+  }).map((p) => p.name);
+  const player = zuzu.every((p) => p.right > c.left && p.left < c.right && p.bottom > c.top && p.top < c.bottom);
+  return { hits, cut, controls: controls.length, player };
 });
 
 const SIZES = [[1280, 720], [1440, 900], [1024, 768], [390, 844]];
@@ -72,6 +91,7 @@ for (const [width, height, activeQuest] of CASES) {
       await page.screenshot({ path: `${OUT}/${width}x${height}${activeQuest ? '-quest' : ''}-from-${from}.png` });
       expect(got.controls).toBeGreaterThan(5);
       if (got.hits.length) bad.push(`${from}: ${got.hits.join('; ')}`);
+      if (got.cut.length) bad.push(`${from}: cut by the edge: ${got.cut.join(', ')}`);
       if (!got.player) bad.push(`${from}: player off screen`);
     }
     expect(bad).toEqual([]);
