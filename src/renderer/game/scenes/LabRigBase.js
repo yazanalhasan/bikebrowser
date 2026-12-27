@@ -40,6 +40,7 @@ import { shownChoices } from '../systems/quiz/quizOrder.js';
 import { layoutReadout } from '../utils/readoutLines.js';
 import { localCameraFit } from '../utils/localCameraFit.js';
 import { coverRect } from '../utils/coverRect.js';
+import { smoothTextBelowOneX } from '../systems/lab/smallTextFilter.js';
 
 // Defaults (subclasses can override via getWorldSize / hooks).
 const DEFAULT_WORLD_W = 800;
@@ -526,6 +527,8 @@ export default class LabRigBase extends LocalSceneBase {
       world: this._worldDim,
     };
 
+    this._smoothSmallText();
+
     // ── Background + title ────────────────────────────────────────────
     this._drawBackground();
     this._drawTitle();
@@ -603,6 +606,15 @@ export default class LabRigBase extends LocalSceneBase {
   // ─────────────────────────────────────────────────────────────────────
   // Background, title, readout, selector, start button — base owns these.
   // ─────────────────────────────────────────────────────────────────────
+
+  _smoothSmallText() {
+    const refit = smoothTextBelowOneX(this, () => localCameraFit({
+      camWidth: this.cameras.main.width, camHeight: this.cameras.main.height,
+      worldWidth: this._worldDim.w, worldHeight: this._worldDim.h, mode: 'contain',
+    }).zoom);
+    this.scale.on('resize', refit);
+    this.events.once('shutdown', () => this.scale.off('resize', refit));
+  }
 
   _drawBackground() {
     const w = this._worldDim.w, h = this._worldDim.h;
