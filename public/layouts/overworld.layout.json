@@ -19,7 +19,8 @@
     "player_art": {
       "w": 46,
       "h": 92,
-      "_note": "The player's drawn figure, measured up from the feet (opaque zuzu_atlas pixels at 1.1 scale). A pin name that would cross it is hidden."
+      "prompt_gap": 4,
+      "_note": "The player's drawn figure, measured up from the feet (opaque zuzu_atlas pixels at 1.1 scale). A pin or name that would cross it is hidden; a prompt that would cross it sits prompt_gap above his head."
     },
     "marker_prompt": {
       "y_offset": -34,

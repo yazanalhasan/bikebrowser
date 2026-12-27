@@ -35,6 +35,9 @@ const STOPS = {
   'west end': { x: 250, y: 480 },
   // Standing on a place, so he is where its name is.
   'at sports fields': { x: 1280, y: 450 },
+  // Where coming back from a place puts him: feet on its pin.
+  'back from sports fields': { x: 1280, y: 380 },
+  'back from dog park': { x: 270, y: 700 },
   // Pins and names part way over the left and top edges.
   'left edge': { x: 900, y: 700 },
 };
@@ -55,6 +58,14 @@ function readPins(page) {
       const n = { l: sx(box.x), r: sx(box.x + box.width), t: sy(box.y), b: sy(box.y + box.height) };
       const pin = { x: Math.round(sx(loc.x)), y: Math.round(sy(loc.y)) };
       const name = { x: Math.round(sx(loc.label.x)), y: Math.round(sy(loc.label.y)) };
+      const crosses = (obj) => {
+        const b = obj.getBounds();
+        return sx(b.x) < zuzu.r && zuzu.l < sx(b.x + b.width)
+          && sy(b.y) < zuzu.b && zuzu.t < sy(b.y + b.height);
+      };
+      // Everything else the pin draws: ring, icon, progress bar, quest mark.
+      const art = [loc.marker, loc.icon, ...(loc.bar || []), loc.questMarker].filter(Boolean);
+      const ring = loc.marker.getBounds();
       return {
         place: loc.sceneDef.name,
         pin,
@@ -64,6 +75,12 @@ function readPins(page) {
         onScreen: inView(pin.x - 23, pin.y - 23, pin.x + 23, pin.y + 23),
         whole: inView(n.l, n.t, n.r, n.b),
         onZuzu: n.l < zuzu.r && zuzu.l < n.r && n.t < zuzu.b && zuzu.t < n.b,
+        artOnZuzu: art.some((o) => o.visible && crosses(o)),
+        pinShown: loc.marker.visible,
+        pinCrossesZuzu: sx(ring.x) < zuzu.r && zuzu.l < sx(ring.x + ring.width)
+          && sy(ring.y) < zuzu.b && zuzu.t < sy(ring.y + ring.height),
+        promptShown: loc.prompt.visible,
+        promptOnZuzu: loc.prompt.visible && crosses(loc.prompt),
         // The name spans its pin's x, and is no further up or down than
         // the 30px the layout puts it.
         attached: Math.abs(loc.label.x - loc.x) <= loc.label.displayWidth / 2
@@ -106,6 +123,8 @@ for (const viewport of [
     const missing = [];
     const clipped = [];
     const covering = [];
+    const gone = [];
+    let prompts = 0;
     for (const [stop, pos] of Object.entries(STOPS)) {
       await placePlayer(page, 'OverworldScene', pos);
       // The camera eases after him.
@@ -115,14 +134,22 @@ for (const viewport of [
         if (p.shown && !(p.onScreen && p.attached)) stray.push(where);
         if (p.shown && !p.whole) clipped.push(where);
         if (p.shown && p.onZuzu) covering.push(where);
-        if (!p.shown && p.inTheOpen && !p.onZuzu) missing.push(where);
+        if (p.artOnZuzu) covering.push(`${where} (pin art)`);
+        if (p.promptOnZuzu) covering.push(`${where} (prompt)`);
+        if (p.promptShown) prompts += 1;
+        // A pin he is clear of is drawn again.
+        if (!p.pinShown && !p.pinCrossesZuzu) gone.push(where);
+        if (!p.shown && p.inTheOpen && !p.onZuzu && !p.pinCrossesZuzu) missing.push(where);
       }
-      await page.screenshot({ path: testInfo.outputPath(`${size}-${stop.replace(' ', '-')}.png`) });
+      await page.screenshot({ path: testInfo.outputPath(`${size}-${stop.replaceAll(' ', '-')}.png`) });
     }
     expect(stray, 'names with no pin under them').toEqual([]);
     expect(missing, 'pins in plain view without their name').toEqual([]);
     expect(clipped, 'names cut by the screen edge').toEqual([]);
-    expect(covering, 'names drawn across Zuzu').toEqual([]);
+    expect(covering, 'names, pins or prompts drawn across Zuzu').toEqual([]);
+    expect(gone, 'pins left hidden after he moved away').toEqual([]);
+    // Lifting a prompt off him must not lose it.
+    expect(prompts, 'prompts shown while standing at places').toBeGreaterThan(0);
     expect(errors).toEqual([]);
   });
 }

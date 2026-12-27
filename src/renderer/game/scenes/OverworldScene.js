@@ -145,6 +145,7 @@ export default class OverworldScene extends Phaser.Scene {
 
       // Enter prompt (hidden) OR lock hint
       let prompt;
+      const bar = [];
       if (unlocked) {
         prompt = this.add.text(x, y + this.layout.marker_prompt.y_offset, formatInteractPrompt('Enter', { scene: this }), {
           fontSize: '13px', fontFamily: 'sans-serif',
@@ -166,8 +167,8 @@ export default class OverworldScene extends Phaser.Scene {
         // Progress bar under locked marker
         if (progress.progress > 0 && progress.progress < 1) {
           const barW = this.layout.progress_bar.w;
-          this.add.rectangle(x, y + this.layout.progress_bar.y_offset, barW, this.layout.progress_bar.h, 0x4b5563).setDepth(WORLD_SIGN_ART_DEPTH + 1);
-          this.add.rectangle(x - barW / 2 + (barW * progress.progress) / 2, y + this.layout.progress_bar.y_offset, barW * progress.progress, this.layout.progress_bar.h, 0xfbbf24).setOrigin(0, 0.5).setDepth(WORLD_SIGN_ART_DEPTH + 2);
+          bar.push(this.add.rectangle(x, y + this.layout.progress_bar.y_offset, barW, this.layout.progress_bar.h, 0x4b5563).setDepth(WORLD_SIGN_ART_DEPTH + 1));
+          bar.push(this.add.rectangle(x - barW / 2 + (barW * progress.progress) / 2, y + this.layout.progress_bar.y_offset, barW * progress.progress, this.layout.progress_bar.h, 0xfbbf24).setOrigin(0, 0.5).setDepth(WORLD_SIGN_ART_DEPTH + 2));
         }
       }
 
@@ -184,7 +185,7 @@ export default class OverworldScene extends Phaser.Scene {
       }
 
       this._locationMarkers.push({
-        sceneDef, x, y, unlocked, marker, icon, label, prompt, questMarker,
+        sceneDef, x, y, unlocked, marker, icon, label, prompt, bar, questMarker,
       });
     }
 
@@ -263,6 +264,40 @@ export default class OverworldScene extends Phaser.Scene {
 
   // ── Location marker interaction ────────────────────────────────────────────
 
+  /** The player's drawn art: it stands on his feet, the container's y. */
+  _playerArtBox() {
+    const { w, h } = this.layout.player_art;
+    const him = this.player.container;
+    return { x: him.x - w / 2, y: him.y - h, width: w, height: h };
+  }
+
+  /**
+   * The pins are drawn in the sign band, above the player, so a pin he
+   * walks onto hides whole until he moves off it. Its prompt is how the
+   * place is entered, so that one moves above his head instead.
+   * Runs before the HUD dodge, which then treats the prompt's new height
+   * as its home.
+   */
+  _clearPinsOffPlayer() {
+    const player = this._playerArtBox();
+    const { r, stroke_width: stroke } = this.layout.marker_circle;
+    const half = r + stroke / 2;
+    for (const loc of this._locationMarkers) {
+      const ring = { x: loc.x - half, y: loc.y - half, width: half * 2, height: half * 2 };
+      const parts = [loc.marker, loc.icon, ...loc.bar, loc.questMarker].filter(Boolean);
+      const covered = [ring, ...parts.slice(1).map((part) => part.getBounds())]
+        .some((box) => labelsOverlap(box, player));
+      for (const part of parts) part.setVisible(!covered);
+
+      const { width, height } = loc.prompt;
+      const y = loc.y + this.layout.marker_prompt.y_offset;
+      const box = { x: loc.x - width / 2, y: y - height / 2, width, height };
+      loc.prompt.y = labelsOverlap(box, player)
+        ? player.y - this.layout.player_art.prompt_gap - height / 2
+        : y;
+    }
+  }
+
   /**
    * Show a pin's name only while it sits against an on-screen pin, can be
    * read whole, and is not across the player.
@@ -274,14 +309,13 @@ export default class OverworldScene extends Phaser.Scene {
     const yOffset = this.layout.marker_label.y_offset;
     const { r, stroke_width: stroke } = this.layout.marker_circle;
     const half = r + stroke / 2;
-    // The player's drawn art stands on his feet, which are the container's y.
-    const art = this.layout.player_art;
-    const him = this.player.container;
-    const player = { x: him.x - art.w / 2, y: him.y - art.h, width: art.w, height: art.h };
+    const player = this._playerArtBox();
     for (const loc of this._locationMarkers) {
       const pin = { x: loc.x - half, y: loc.y - half, width: half * 2, height: half * 2 };
       const name = loc.label.getBounds();
-      loc.label.setVisible(boxOnScreen(pin, cam)
+      // A name never stands without its pin.
+      loc.label.setVisible(loc.marker.visible
+        && boxOnScreen(pin, cam)
         && boxOnScreen(name, cam)
         && nameOnPin(loc.label, loc, yOffset)
         && !labelsOverlap(name, player));
@@ -290,6 +324,7 @@ export default class OverworldScene extends Phaser.Scene {
 
   _updateMarkerProximity() {
     for (const loc of this._locationMarkers) loc.label.setVisible(true);
+    this._clearPinsOffPlayer();
     dodgeHud(this);
     this._tieNamesToPins();
     const px = this.player.sprite.x;
