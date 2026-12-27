@@ -41,7 +41,7 @@ export function nameTagOffset(usesAtlasAvatar) {
  * The painted part of an atlas Zuzu cell, about his position, in art px:
  * the 96x112 cells are mostly clear around him (idle and walk frames).
  */
-export const ATLAS_ZUZU_DRAWN = { left: -21, right: 20, top: -83, bottom: 1 };
+export const ATLAS_ZUZU_DRAWN = { left: -21, right: 20, top: -88, bottom: 1 };
 
 // ── Props ──────────────────────────────────────────────────────────────────
 
