@@ -3,6 +3,7 @@
 import {
   LAB_BUTTON_DEPTH, PANEL_BG_DEPTH, PANEL_TEXT_DEPTH,
 } from '../labelLayout.js';
+import { LAB_CAPTION_INK } from './captionStyle.js';
 
 const MAX_BUTTON_CHARS = 7;
 
@@ -63,7 +64,7 @@ export function createScaleStation(scene, cfg) {
 
   // ── "SCALE" label above display ──────────────────────────────────────
   scene.add.text(x, displayY - 22, 'SCALE', {
-    fontSize: '9px', fontFamily: 'sans-serif', color: '#a4a8b3',
+    fontSize: '9px', fontFamily: 'sans-serif', ...LAB_CAPTION_INK,
     fontStyle: 'bold',
   }).setOrigin(0.5).setDepth(PANEL_TEXT_DEPTH);
 

@@ -93,7 +93,7 @@
         "displayY": 668,
         "platformY": 692,
         "artX": 330,
-        "artY": 640,
+        "artY": 628,
         "_note": "Left, with the three 42-56 wide buttons at x-50, x, x+50 all on screen (card #203) and their row below the machine's feet. The LCD is 90 wide, the machine is narrowed to about x 137-263, and the station lifts to clear the HUD's bottom-left corner — at x=104 the lifted display crossed into the machine's column and covered the crosshead 11% mid-pull at 360x740 and 375x667."
       },
       "density_calipers": {
@@ -103,8 +103,8 @@
       },
       "density_slate": {
         "x": 296,
-        "y": 700,
-        "_note": "Clear of the HUD icon rail. The rail is 56 CSS px of DOM down the right-hand edge, which at this zoom is about 57 world units: a slate centred at 355 put its board (327-383) and its caption (322-388) underneath it, visible and unpressable."
+        "y": 688,
+        "_note": "Clear of the HUD icon rail. The rail is 56 CSS px of DOM down the right-hand edge, which at this zoom is about 57 world units: a slate centred at 355 put its board (327-383) and its caption (322-388) underneath it, visible and unpressable. Card #951: y was 700; the outlined caption is a few px taller and reached the coupons beaker 12% at 375x667."
       },
       "density_slate_panel": {
         "x": 200,
