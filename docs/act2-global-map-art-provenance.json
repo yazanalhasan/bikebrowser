@@ -1,0 +1,525 @@
+{
+  "generator_scripts": {
+    "status": "lost",
+    "checked": "2026-12-25 (board card #167)",
+    "scripts": {
+      "paint_map_kit.py": null
+    },
+    "recorded_location": "/workspace/bb-card67/tools/ (art studio scratch, outside repo)",
+    "searched": "every git blob up to 100 KB in the bikebrowser repo (by sha256); by file name, the i9 dev, temp, Documents, Downloads and OpenClaw folders and the Spark /tmp, /workspace and /home. The cloud box that ran the scripts was not reachable.",
+    "consequence": "These PNGs cannot be regenerated from this repository. The committed files, verified against the sha256 and byte sizes below, are the only source. Seeds or prompts recorded as null are not recoverable."
+  },
+  "project": "bikebrowser",
+  "card": 67,
+  "card_title": "Act 2 Wave 1 (A1): Region-neutral global map art kit",
+  "base": "main a5a277bb",
+  "folder": "public/assets/game/act2/map",
+  "note": "New Act 2 art folder + provenance only. Not registered in src/game/assets/act1ArtRegistry.js or docs/act1-art-manifest.json (Wave 1 file boundary). Engine wiring is a later card.",
+  "style": "Kid-friendly painted pixel art matching Act 1 map icons; warm #3a2315 outlines; top-left lighting; crisp RGBA alpha.",
+  "anchors": {
+    "pin_region_*": {
+      "origin": [
+        0.5,
+        1.0
+      ],
+      "note": "tip of the pin marks the location"
+    },
+    "badge_*": {
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    "route_*": {
+      "origin": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "act2.map.badge_compass",
+      "path": "public/assets/game/act2/map/badge_compass.png",
+      "kind": "badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 4291,
+      "sha256": "c9ab12997b88e5284607c52d5239634a3654f3d7a8b7d4006f6eec5617d2cd11",
+      "sha256_16": "c9ab12997b88e528",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with compass rose (universal navigation symbol).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_complete",
+      "path": "public/assets/game/act2/map/badge_complete.png",
+      "kind": "badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3046,
+      "sha256": "718b17082df559c2070c5c4109c8b9dfd41be1d98fbb2c9cfb9185efdb0eb37f",
+      "sha256_16": "718b17082df559c2",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round green medallion with check mark (completed).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_locked",
+      "path": "public/assets/game/act2/map/badge_locked.png",
+      "kind": "badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3154,
+      "sha256": "4f45489ed41d2210506b56cad798d0cb31b9a7ee943df6a5b3ada8cc09a92334",
+      "sha256_16": "4f45489ed41d2210",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round grey medallion with padlock (locked).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_region_coast",
+      "path": "public/assets/game/act2/map/badge_region_coast.png",
+      "kind": "region_badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3915,
+      "sha256": "defd294343e87a5066079f05fd66e051739d419afb6a9ae807e69f840fcd3eac",
+      "sha256_16": "defd294343e87a50",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with neutral coast biome glyph (terrain only, no cultural content); assignable to any region.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_region_desert",
+      "path": "public/assets/game/act2/map/badge_region_desert.png",
+      "kind": "region_badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3110,
+      "sha256": "b87639905fcc1422dce0140041f21310d8a4f4d991efab1fddf9e9ca39bbc93f",
+      "sha256_16": "b87639905fcc1422",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with neutral desert biome glyph (terrain only, no cultural content); assignable to any region.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_region_forest",
+      "path": "public/assets/game/act2/map/badge_region_forest.png",
+      "kind": "region_badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3300,
+      "sha256": "d771613ab8587fd338bc1b454f3fbbe161c6c8d8efccccbaed5cbe7332640389",
+      "sha256_16": "d771613ab8587fd3",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with neutral forest biome glyph (terrain only, no cultural content); assignable to any region.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_region_highland",
+      "path": "public/assets/game/act2/map/badge_region_highland.png",
+      "kind": "region_badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3078,
+      "sha256": "766fc18a6d51cb9a03dd3d6ed0488f1cb0e925db208f8081af1d402709560445",
+      "sha256_16": "766fc18a6d51cb9a",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with neutral highland biome glyph (terrain only, no cultural content); assignable to any region.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_region_mountain",
+      "path": "public/assets/game/act2/map/badge_region_mountain.png",
+      "kind": "region_badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3198,
+      "sha256": "e3f84e87a5b6921e4d33cc5fb8e3a882b4eba5d93727f3fddaaf81d4d6a5b6eb",
+      "sha256_16": "e3f84e87a5b6921e",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with neutral mountain biome glyph (terrain only, no cultural content); assignable to any region.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_region_river",
+      "path": "public/assets/game/act2/map/badge_region_river.png",
+      "kind": "region_badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3950,
+      "sha256": "da4407dc7d1a6a31d8b04d260239a4a4493d3d3d3dae67db746645ef023ac3ed",
+      "sha256_16": "da4407dc7d1a6a31",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with neutral river biome glyph (terrain only, no cultural content); assignable to any region.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.badge_star",
+      "path": "public/assets/game/act2/map/badge_star.png",
+      "kind": "badge",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3857,
+      "sha256": "397c85dc855b690f2d0520e814ffc0d532bdf7c3569d45c6780225c50033bf4e",
+      "sha256_16": "397c85dc855b690f",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6703,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Round gold medallion with five-point star (achievement/waypoint).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.global_map_backdrop",
+      "path": "public/assets/game/act2/map/global_map_backdrop.png",
+      "kind": "backdrop",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGBA",
+      "bytes": 119245,
+      "sha256": "37c26f793350720736ecaea4914ce8ee0b5e725be059010d30fb97c59b34394d",
+      "sha256_16": "37c26f7933507207",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6701,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Stylized parchment-framed ocean chart with invented continents (value-noise blobs, seed 6701), biome terrain (coast sand, grassland, forest, dry terrain, mountains, snow), dotted graticule, and a corner compass rose. No labels or text.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.pin_region_available",
+      "path": "public/assets/game/act2/map/pin_region_available.png",
+      "kind": "region_pin",
+      "size": [
+        48,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 2107,
+      "sha256": "c92241ca6dda1e4e7e164ead5f5c7953183f333a31ada4d675c5405415f46d00",
+      "sha256_16": "c92241ca6dda1e4e",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6702,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Gold teardrop map pin, open state, plain dot glyph. Anchor: bottom tip (0.5, 1.0).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.pin_region_complete",
+      "path": "public/assets/game/act2/map/pin_region_complete.png",
+      "kind": "region_pin",
+      "size": [
+        48,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 2149,
+      "sha256": "c330d5d206055ce3d9572de6fa615fb4a959ce324cb8dab319ff2529783e4a16",
+      "sha256_16": "c330d5d206055ce3",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6702,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Green teardrop map pin, completed state, check glyph. Anchor: bottom tip (0.5, 1.0).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.pin_region_current",
+      "path": "public/assets/game/act2/map/pin_region_current.png",
+      "kind": "region_pin",
+      "size": [
+        48,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 2173,
+      "sha256": "18a4c51bb2c0e066f68d2faed2984d208305f1aaac8473477f9e4cfb8544313e",
+      "sha256_16": "18a4c51bb2c0e066",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6702,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Orange teardrop map pin, current/selected state, star glyph. Anchor: bottom tip (0.5, 1.0).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.pin_region_locked",
+      "path": "public/assets/game/act2/map/pin_region_locked.png",
+      "kind": "region_pin",
+      "size": [
+        48,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 2103,
+      "sha256": "26a8c7e197d76740f731c0a301c4f959c171a7036141274907edc161c6443403",
+      "sha256_16": "26a8c7e197d76740",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6702,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Grey teardrop map pin, locked state, padlock glyph. Anchor: bottom tip (0.5, 1.0).",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.route_arrow",
+      "path": "public/assets/game/act2/map/route_arrow.png",
+      "kind": "route_marker",
+      "size": [
+        32,
+        24
+      ],
+      "mode": "RGBA",
+      "bytes": 367,
+      "sha256": "be222f21e3acad0e2fd94c35ea0b5887bbb33b28bbbdcfa63f79adc1fdf8e30a",
+      "sha256_16": "be222f21e3acad0e",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6704,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Orange direction arrow pointing right; rotate in engine for other headings.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.route_dash",
+      "path": "public/assets/game/act2/map/route_dash.png",
+      "kind": "route_marker",
+      "size": [
+        16,
+        8
+      ],
+      "mode": "RGBA",
+      "bytes": 123,
+      "sha256": "09ee3246c3a42925eb378694b861038086b95ef65f25fd719e2c79c9186477d0",
+      "sha256_16": "09ee3246c3a42925",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6704,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Horizontal orange dash segment for dotted route lines; tiles end to end.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.route_dot",
+      "path": "public/assets/game/act2/map/route_dot.png",
+      "kind": "route_marker",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "bytes": 568,
+      "sha256": "6ab7891e098fe65ec64b233a7a95579ae38b6b3bc7bad1bfea94d9a669b60028",
+      "sha256_16": "6ab7891e098fe65e",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6704,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Small gold/orange route dot for dotted travel paths.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.route_end",
+      "path": "public/assets/game/act2/map/route_end.png",
+      "kind": "route_marker",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "bytes": 622,
+      "sha256": "d40d64d031668b7f6f136f0485a18e670115446301004a98f9d9ea2c29c0e4f6",
+      "sha256_16": "d40d64d031668b7f",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6704,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Gold star route destination marker.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.route_start",
+      "path": "public/assets/game/act2/map/route_start.png",
+      "kind": "route_marker",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "bytes": 757,
+      "sha256": "a8f85000848feb40b7d801cba37c9db8d7fa0c928fdc9a3d81d26a4e3360a29e",
+      "sha256_16": "a8f85000848feb40",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6704,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Green round route start marker.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "act2.map.route_waypoint",
+      "path": "public/assets/game/act2/map/route_waypoint.png",
+      "kind": "route_marker",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "bytes": 381,
+      "sha256": "28b9deb5072ba6603366a4f44d85155cb0c3fa0c6f9f889dcfd3703c296875bb",
+      "sha256_16": "28b9deb5072ba660",
+      "origin": "original hand-painted procedural pixel art (no model generation, no reference image traced or copied)",
+      "tool": "Python 3 + Pillow 13.0.0 (paint_map_kit.py), box CPU only, no GPU",
+      "seed": 6704,
+      "prompt": null,
+      "script": "/workspace/bb-card67/tools/paint_map_kit.py (art studio scratch; deterministic rebuild)",
+      "description": "Blue diamond route waypoint marker.",
+      "license": "Original work created for BikeBrowser (yazanalhasan/bikebrowser); no third-party assets",
+      "culture_review": "Region-neutral: invented geography, universal navigation/terrain glyphs only; no flags, emblems, landmarks, script/lettering, dress, or cultural symbols; no text.",
+      "status": "reference until curated (Dr. Yazan visual approval pending)",
+      "date": "2026-12-24"
+    }
+  ]
+}
