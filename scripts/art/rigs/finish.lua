@@ -44,6 +44,21 @@ for y=y0-1,y1+1 do for x=x0-1,x1+1 do
   end
   if color then layer:drawPixel(x-x0+1,y-y0+1,color) end
 end end
+-- Aircraft wheel cutaway (#1043). Keep contact edges crisp at native resolution.
+local function stripe(x,y,w,h,r,g,b)
+  for v=y,y+h-1 do for u=x,x+w-1 do
+    if pc.rgbaA(layer:getPixel(u,v))>0 then layer:drawPixel(u,v,pc.rgba(r,g,b,255)) end
+  end end
+end
+if dest:match("rig_tire_brake%.png$") then
+  assert(out.width==85 and out.height==78)
+  for j=0,9 do
+    stripe(2+j,66+j,3,1,159,83,33)
+    stripe(10+j,66+j,3,1,159,83,33)
+  end
+  stripe(56,31,6,2,255,157,87)
+  for i=0,2 do stripe(59,35+i*3,3,1,179,56,34) end
+end
 print(dest,out.width,out.height)
 out:saveAs(dest)
 out:close()

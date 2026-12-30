@@ -3,7 +3,9 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
 const dir='docs/repair-rig-evidence/';
-const browser=await chromium.launch({args:['--mute-audio','--disable-webgl','--disable-gpu']});
+// Partial raster made a button corner differ by a few shades when images loaded late
+// on a busy machine, so the same page gave different PNGs (board 629).
+const browser=await chromium.launch({args:['--mute-audio','--disable-webgl','--disable-gpu','--disable-partial-raster']});
 const failed=[];
 try {
   for(const [label,width,height] of [['desktop',1280,720],['tablet',1024,768],['phone',390,844]]) {
@@ -13,8 +15,11 @@ try {
     await page.goto(pathToFileURL(dir+'index.html').href);
     for(let i=0;i<8;i++) {
       const [id]=await page.selectOption('select',{index:i});
-      const btn=page.locator('button').nth(i%3);
+      const btn=page.locator('button').nth(id==='bicycle'?1:i%3);
       if(width<1100) await btn.tap(); else await btn.click();
+      // decode() can resolve before the preview's onload has sized each part.
+      await page.waitForFunction(()=>[...document.querySelectorAll('#models img, aside img')]
+        .filter(im=>im.style.width).length===4);
       await page.evaluate(async()=>Promise.all([...document.images].map(im=>im.decode())));
       assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth &&
         [...document.querySelectorAll('button,select')].every(e=>e.offsetHeight>=44) &&

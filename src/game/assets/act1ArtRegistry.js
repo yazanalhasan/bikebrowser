@@ -403,13 +403,13 @@ export const ACT1_ART = Object.freeze({
   "rigs.rig_bleed_brakes": Object.freeze({ key: "rigs.rig_bleed_brakes", path: "game/rigs/rig_bleed_brakes.png", anchor: "ground", width: 76, height: 72, slot: "rig_bleed_brakes" }),
   "rigs.rig_brake_cable": Object.freeze({ key: "rigs.rig_brake_cable", path: "game/rigs/rig_brake_cable.png", anchor: "ground", width: 75, height: 60, slot: "rig_brake_cable" }),
   "rigs.rig_brake_pads": Object.freeze({ key: "rigs.rig_brake_pads", path: "game/rigs/rig_brake_pads.png", anchor: "ground", width: 71, height: 64, slot: "rig_brake_pads" }),
-  "rigs.rig_brakes": Object.freeze({ key: "rigs.rig_brakes", path: "game/rigs/rig_brakes.png", anchor: "ground", width: 69, height: 80, slot: "rig_brakes" }),
+  "rigs.rig_brakes": Object.freeze({ key: "rigs.rig_brakes", path: "game/rigs/rig_brakes.png", anchor: "ground", width: 76, height: 79, slot: "rig_brakes" }),
   "rigs.rig_cargo_rack": Object.freeze({ key: "rigs.rig_cargo_rack", path: "game/rigs/rig_cargo_rack.png", anchor: "ground", width: 82, height: 73, slot: "rig_cargo_rack" }),
   "rigs.rig_caulk": Object.freeze({ key: "rigs.rig_caulk", path: "game/rigs/rig_caulk.png", anchor: "ground", width: 74, height: 69, slot: "rig_caulk" }),
   "rigs.rig_chain_tension": Object.freeze({ key: "rigs.rig_chain_tension", path: "game/rigs/rig_chain_tension.png", anchor: "ground", width: 77, height: 39, slot: "rig_chain_tension" }),
   "rigs.rig_coolant": Object.freeze({ key: "rigs.rig_coolant", path: "game/rigs/rig_coolant.png", anchor: "ground", width: 76, height: 73, slot: "rig_coolant" }),
   "rigs.rig_ev_conversion": Object.freeze({ key: "rigs.rig_ev_conversion", path: "game/rigs/rig_ev_conversion.png", anchor: "ground", width: 82, height: 53, slot: "rig_ev_conversion" }),
-  "rigs.rig_flat_tire": Object.freeze({ key: "rigs.rig_flat_tire", path: "game/rigs/rig_flat_tire.png", anchor: "ground", width: 68, height: 71, slot: "rig_flat_tire" }),
+  "rigs.rig_flat_tire": Object.freeze({ key: "rigs.rig_flat_tire", path: "game/rigs/rig_flat_tire.png", anchor: "ground", width: 85, height: 55, slot: "rig_flat_tire" }),
   "rigs.rig_fuel_service": Object.freeze({ key: "rigs.rig_fuel_service", path: "game/rigs/rig_fuel_service.png", anchor: "ground", width: 68, height: 61, slot: "rig_fuel_service" }),
   "rigs.rig_heat_tile": Object.freeze({ key: "rigs.rig_heat_tile", path: "game/rigs/rig_heat_tile.png", anchor: "ground", width: 82, height: 57, slot: "rig_heat_tile" }),
   "rigs.rig_hull_patch": Object.freeze({ key: "rigs.rig_hull_patch", path: "game/rigs/rig_hull_patch.png", anchor: "ground", width: 74, height: 60, slot: "rig_hull_patch" }),
@@ -419,7 +419,7 @@ export const ACT1_ART = Object.freeze({
   "rigs.rig_propellant_line": Object.freeze({ key: "rigs.rig_propellant_line", path: "game/rigs/rig_propellant_line.png", anchor: "ground", width: 86, height: 65, slot: "rig_propellant_line" }),
   "rigs.rig_propeller": Object.freeze({ key: "rigs.rig_propeller", path: "game/rigs/rig_propeller.png", anchor: "ground", width: 61, height: 66, slot: "rig_propeller" }),
   "rigs.rig_sail": Object.freeze({ key: "rigs.rig_sail", path: "game/rigs/rig_sail.png", anchor: "ground", width: 74, height: 78, slot: "rig_sail" }),
-  "rigs.rig_tire_brake": Object.freeze({ key: "rigs.rig_tire_brake", path: "game/rigs/rig_tire_brake.png", anchor: "ground", width: 82, height: 77, slot: "rig_tire_brake" }),
+  "rigs.rig_tire_brake": Object.freeze({ key: "rigs.rig_tire_brake", path: "game/rigs/rig_tire_brake.png", anchor: "ground", width: 85, height: 78, slot: "rig_tire_brake" }),
   "rigs.rig_true_wheel": Object.freeze({ key: "rigs.rig_true_wheel", path: "game/rigs/rig_true_wheel.png", anchor: "ground", width: 82, height: 78, slot: "rig_true_wheel" }),
   "rigs.rig_wing_patch": Object.freeze({ key: "rigs.rig_wing_patch", path: "game/rigs/rig_wing_patch.png", anchor: "ground", width: 74, height: 60, slot: "rig_wing_patch" }),
   "rigs.workshop_airplane": Object.freeze({ key: "rigs.workshop_airplane", path: "game/rigs/workshop_airplane.png", anchor: "backdrop", width: 1920, height: 1080, slot: "workshop_airplane" }),
@@ -888,10 +888,21 @@ export const ART = Object.freeze({
   "zuzugarage_wall_backdrop": "act1.grounds.zuzugarage_wall_backdrop",
 });
 
-/** Every image texture Act 1 loads, as {key, path}. */
+/** Image textures loaded at boot, as {key, path}. Repair-rig art (rigs.*) is
+ *  left out: no boot scene draws it. See rigArtLoads. */
 export const ACT1_IMAGE_LOADS = Object.freeze(
-  Object.values(ACT1_ART).map((r) => Object.freeze({ key: r.key, path: r.path })),
+  Object.values(ACT1_ART).filter((r) => !r.key.startsWith('rigs.'))
+    .map((r) => Object.freeze({ key: r.key, path: r.path })),
 );
+
+/** The images one workshop needs, for its rig scene to load when it opens:
+ *  the backdrop plus the named stations. */
+export function rigArtLoads(room, stations) {
+  return ['workshop_' + room, ...stations.map((id) => 'rig_' + id)]
+    .map((slot) => ACT1_ART['rigs.' + slot])
+    .filter(Boolean)
+    .map((r) => ({ key: r.key, path: '/' + r.path }));
+}
 
 /** Look up an art record by texture key. Returns null when unknown. */
 export function getArt(key) {

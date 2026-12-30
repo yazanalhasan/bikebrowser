@@ -3,800 +3,1312 @@
     "slot": "rig_air_filter",
     "target_repo_path": "public/game/rigs/rig_air_filter.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       68,
       62
     ],
-    "sha256": "a2423d24f1ab6ffe1eb4758e3fa9ac9770e7924a43ae88d6c9f05c53434558e1",
+    "sha256": "5d5f6e8ad9ae69eaccf8f6465159ba3413a9ba84a496f788795c15a4a316823f",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62900,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, engine air filter with yellow pleated foam in a red frame",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_battery_swap",
     "target_repo_path": "public/game/rigs/rig_battery_swap.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       82,
       65
     ],
-    "sha256": "134e389fad7101a3805c9535b81f4b0c2710126eba982d0459487fe6456fcc5c",
+    "sha256": "e828a22898a2c99ced89c984ea83e10fcf243fd4ee042fc803d5985020283359",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62901,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, e-bike battery pack in its cradle, painted metal case with green lights",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_bleed_brakes",
     "target_repo_path": "public/game/rigs/rig_bleed_brakes.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       76,
       72
     ],
-    "sha256": "6117100d2f40f90c3962a52d37d476085335244eeaaca7ba7d4b614314194f19",
+    "sha256": "e8a392c9cd9ecae95e6b0aead09643def46d49f7d1abfb409f8c8bffcf912275",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62902,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, yellow brake fluid bottle with a clear tube and a small wrench",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_brake_cable",
     "target_repo_path": "public/game/rigs/rig_brake_cable.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       75,
       60
     ],
-    "sha256": "a7655d258a64dfdaf102e295b1cd8d5d48c23e811d32d15cce9e8ce08922b888",
+    "sha256": "18c21390356288ee28af4220fdb5295b981261ed25aa550617b682c03ba39478",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62903,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, coiled black bicycle brake cable with a red lever end",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_brake_pads",
     "target_repo_path": "public/game/rigs/rig_brake_pads.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       71,
       64
     ],
-    "sha256": "39fb0001d9c960f5aa310b24f5d772846d4118a94a9949c765146f16f6b86360",
+    "sha256": "3a08e1fe1a0ca22f823dedb08f69f314674c83e5755131ea430139445d399de1",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62904,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, steel car brake disc with red caliper pads",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_brakes",
     "target_repo_path": "public/game/rigs/rig_brakes.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
-      69,
-      80
+      76,
+      79
     ],
-    "sha256": "6805a6ec6504e53d79b60bbb3eaeb18b8c3c0a8623ad8935c24d514b00edf037",
+    "sha256": "d952df84947f2558f4b056076e8903021c38f7cc994eb1c03f7c40c43d3ea495",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62905,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, bicycle wheel with silver rim, spokes, black tyre and a rim brake caliper with red pad",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_cargo_rack",
     "target_repo_path": "public/game/rigs/rig_cargo_rack.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       82,
       73
     ],
-    "sha256": "e7d8d2f30078ba9a63587b1002bb7ca06733d56b89c6a483760e6d4656bf1c60",
+    "sha256": "e1734eb833c25e9a20804c1001d1365c0447b453215efd6ca1178895a99f74c5",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62906,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, steel bicycle cargo rack made of welded tubes",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_caulk",
     "target_repo_path": "public/game/rigs/rig_caulk.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       74,
       69
     ],
-    "sha256": "13b3f4ca2f4e3cf471b6393d09dfc217ff132663f733fe7c6abebda85fd8e001",
+    "sha256": "ff112a7cd661c95952cf010ae8b7b05f0375ada838b95059654c0639ccabb06c",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62907,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, wooden boat planks with a caulking iron in the seam",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_chain_tension",
     "target_repo_path": "public/game/rigs/rig_chain_tension.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       77,
       39
     ],
-    "sha256": "c877e40c3123beb9013bf8eca719a48403f17a91d63400d572f39417edbc14ec",
+    "sha256": "2c737e02740b2134289b29a61fff4b2fcca21b36f7eac6664d65132f0e38d0d6",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62908,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, steel drive chain on two toothed sprockets",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_coolant",
     "target_repo_path": "public/game/rigs/rig_coolant.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       76,
       73
     ],
-    "sha256": "6e5e68aae1acf1a303f36044588d386d7e62da073ddae079111546dc2f86bf70",
+    "sha256": "d97544ad12002a1d69b150d2b57448c72f9c10e267b4a0fcb1600b606d7847d4",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62909,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, car radiator with metal fins, a fan and a cap",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_ev_conversion",
     "target_repo_path": "public/game/rigs/rig_ev_conversion.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       82,
       53
     ],
-    "sha256": "8a22c2821210d63dc6ba05a82c23082a45fce992ef391cee5036c68864c63e7e",
+    "sha256": "c166996d0ca2fea434fedf1997d7902a91399788b57dda4fb45b2bfec5dae906",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62910,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, row of battery modules with red cable in a metal tray",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_flat_tire",
     "target_repo_path": "public/game/rigs/rig_flat_tire.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
-      68,
-      71
+      85,
+      55
     ],
-    "sha256": "f8ca6748b2766680652fd90b2a708186f5d1207160d33722e2fe5a4af97070de",
+    "sha256": "182d32eff75d8e6b764e14dc1a7ed62497321eba9f421ee5363fa07a7e05867a",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62911,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, black rubber bicycle inner tube with an orange rubber patch, valve stem and tyre levers",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_fuel_service",
     "target_repo_path": "public/game/rigs/rig_fuel_service.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       68,
       61
     ],
-    "sha256": "ce9bcfcb5d8d5b1d1ab84dee7eeb28416bc48057d2446a89541334505fbaf9f9",
+    "sha256": "0e7c004ec3be3cd281d1a8e3ee92bc7b543c88542f270d3e204078c1aee5caa2",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62912,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, red fuel can with a yellow fuel filter and black hose",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_heat_tile",
     "target_repo_path": "public/game/rigs/rig_heat_tile.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       82,
       57
     ],
-    "sha256": "e58389a441a46e93bb77245a61f99f9d618a6bc98aff0e6890e0d819ac4e04a0",
+    "sha256": "847509f3d1d1101c0b90b5949bb380fed66eac3bf988eca6f11ecbc36ad57395",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62913,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, spacecraft heat shield tiles, scorched black ceramic with one orange new tile",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_hull_patch",
     "target_repo_path": "public/game/rigs/rig_hull_patch.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       74,
       60
     ],
-    "sha256": "302f98832ec7d67d7171eca45eeaf9f3a03dfb99acc08657c7b7f33be99e9e2d",
+    "sha256": "b91494ef13046fbb1cef3d49eeca41958112c23a8dc09dc30608fed206197a95",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62914,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, wooden boat planks with a riveted red patch plate",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_life_support",
     "target_repo_path": "public/game/rigs/rig_life_support.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       48,
       78
     ],
-    "sha256": "872c132bd9cae1d0309b49fc9f5efbf572a274c708e0d3e738d9580d241c0563",
+    "sha256": "a51b27a08cca45a018e8a531fb36372731244f1d1f6c8f6c637518952be2d63b",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62915,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, sealed life support canister with glowing green tubes and brass cap",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_oil_change",
     "target_repo_path": "public/game/rigs/rig_oil_change.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       68,
       61
     ],
-    "sha256": "5381db75ce7887684d61aab46416fded682113a3ea8ebd275fdebeb934fae7fd",
+    "sha256": "cd79eed7031cca07984bb4809da2926f612c1670bc0f7e8136feaeb053c2c273",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62916,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, teal engine oil bottle and a metal oil filter can",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_outboard",
     "target_repo_path": "public/game/rigs/rig_outboard.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       66,
       76
     ],
-    "sha256": "708e310d5ee0d2e343bf444036c0d3d69fc98e315ce06b7ab695499717020ec8",
+    "sha256": "05c4a03db6823e3d1ea38c756695d030ad95ab31321714fb247de562d68f8cb0",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62917,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, small outboard boat motor with red cowling and brass propeller",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_propellant_line",
     "target_repo_path": "public/game/rigs/rig_propellant_line.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       86,
       65
     ],
-    "sha256": "3894601b204861ad36283ddffce5b2e25d5c72a78209d578f30ec337284ed2f8",
+    "sha256": "6f7d6b2ca0aecce520858848893dd69e734c76189949c140cd965d899ebee7d6",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62918,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, teal metal pipe bend with two silver valve fittings",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_propeller",
     "target_repo_path": "public/game/rigs/rig_propeller.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       61,
       66
     ],
-    "sha256": "a366f15e692bcb9fd52d015ab90132d64ea9d6b1d632512511e8f7473306c119",
+    "sha256": "27c3028e8d483a1a5d38556dae61082e23deda41159fe3436aab652af4b31a65",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62919,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, three blade brass boat propeller, scratched metal",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_sail",
     "target_repo_path": "public/game/rigs/rig_sail.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       74,
       78
     ],
-    "sha256": "6658ad9ac3033557ae28db4332e7cad2947f05c032ca486a13fb8176369bc6a8",
+    "sha256": "cbecafadc3ad3b9d047783e5f876d013a0f168901c3dfc61f5c72669d10ff89a",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62920,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, canvas lateen sail on wooden spars",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_tire_brake",
     "target_repo_path": "public/game/rigs/rig_tire_brake.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
-      82,
-      77
+      85,
+      78
     ],
-    "sha256": "6f8ea861eb3db4d024e67e1bc4d8ab0ef3b1cfd5b522d747846f8fadc9427f57",
+    "sha256": "6ee05e730c45ede8e35afbaed54c51fa2523b9828fb862476d6912c26e67a6db",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62921,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, airplane wheel with rubber tyre, steel hub brake and a yellow wooden chock",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_true_wheel",
     "target_repo_path": "public/game/rigs/rig_true_wheel.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       82,
       78
     ],
-    "sha256": "34c4f4aba704cd70a2ebb3fad1084b9d996418ab4551eb63343b838c1fe9ca7f",
+    "sha256": "1342e5873fef2eca409c324ac4c9042b3d48edb4aa0899a83fb54ad91382ff5b",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62922,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, bicycle wheel mounted in a teal steel truing stand",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "rig_wing_patch",
     "target_repo_path": "public/game/rigs/rig_wing_patch.png",
     "kind": "world_prop",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
+    "source": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       74,
       60
     ],
-    "sha256": "c5eefc43e94253d7fd0c389fc60533b169a1265a77d4dc1ffcfb1967031bebc7",
+    "sha256": "2d3a09c2489c96e3dc56be89093153d71bbe38176cd476c1ffb4d8d2fd0eaba6",
     "scenes": "Repair workshops",
     "anchor_hint": "ground",
     "provenance": {
-      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2",
-      "date": "2026-12-25",
+      "tool": "Blender Cycles CPU 5.1.2 and Aseprite 1.3.17.2, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/parts.py",
-      "post": "scripts/art/rigs/finish.lua"
+      "post": "scripts/art/rigs/finish.lua, then scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62923,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, cream painted wing fabric panel with a stitched red patch",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_airplane",
     "target_repo_path": "public/game/rigs/workshop_airplane.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0), lamps finished in Aseprite 1.3.17.2",
     "size": [
       1920,
       1080
     ],
-    "sha256": "ec200fa31fc34d23ad3a5d5f6e0bc17d7ef46532eeda501d64a2eb5b2fe03fe6",
+    "sha256": "b8c7618ed58e1bd47569759a3cf07288b7242917e2c9165ff48bcb2c6d78ff68",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0), lamps finished in Aseprite 1.3.17.2",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py, then scripts/art/rigs/hangar_lamps.lua",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62924,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, highland aircraft hangar with corrugated metal walls, mountains outside",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_bicycle",
     "target_repo_path": "public/game/rigs/workshop_bicycle.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "96765e85835e5a839d51ef8be7d462fec35e3c121e204ecbf6c58e2f7665eac5",
+    "sha256": "8e720ca5468bf5a5aab78d09f302ed5d7bbe1efea86914ccc1ef7f8ca92f3d78",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62925,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, bicycle repair garage with green plank walls and a wide window",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_car",
     "target_repo_path": "public/game/rigs/workshop_car.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "2df94cda7c0970232d97d2ee6429cbdf857e2d2c914085b492f3c72e9125f0a0",
+    "sha256": "cf2c6fbd336e2b2d2ee8ca475009af842629339b7567b19b4d9e604752364c8c",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62926,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, desert salt flat garage with brick walls and a roll-up door",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_dhow",
     "target_repo_path": "public/game/rigs/workshop_dhow.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "4097092395e8afae14ef21da2efb50b677c7a9c871348bcc0c97febe6bac9127",
+    "sha256": "4b2abcd0d4fd00fe250dc41f49fd791a5581aa551fbaf42b86f8f312012e5258",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62927,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, wooden boatshed on the coast, tarred beams, sailboats outside",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_ebike",
     "target_repo_path": "public/game/rigs/workshop_ebike.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "2e1b76ca83ce6a6e886389acc2f139a8320c897a1edb43fad09b51dee06c03ee",
+    "sha256": "6aea080dd81d30896f663b1845642b773a8c24bf1eac58de7de485414dd8a5d5",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62928,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, andean mountain workshop with stone block walls and arched windows",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_motorboat",
     "target_repo_path": "public/game/rigs/workshop_motorboat.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "1c522196f5ebcf336d8820c29b9160f4af0ac3c53a237b4d20545bb5d86a00ca",
+    "sha256": "98df734e8e00f7c2ae2f006fed24cf39da04a22cbdb4bc7355ea877c07944ee8",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62929,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, seaside dock workshop with striped awning and railing",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_motorcycle",
     "target_repo_path": "public/game/rigs/workshop_motorcycle.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "33e4ce84a0ae4681e2b8ef75d34413adc1eb4fd5e9cbf2d37b130d7de4c145e6",
+    "sha256": "3f9baf137c4bb36ce0878383bd21db1f88b9e13bf4ac3ccb9daa46f80ea24d20",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62930,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, central asian steppe yurt workshop with wooden lattice and felt walls, woven rug",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   },
   {
     "slot": "workshop_spaceship",
     "target_repo_path": "public/game/rigs/workshop_spaceship.png",
     "kind": "scene_ground",
-    "origin": "authored",
+    "origin": "generated",
     "status": "reference",
-    "source": "Pillow original pixel geometry",
+    "source": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
     "size": [
       1920,
       1080
     ],
-    "sha256": "4fc794ce2f7b81533b022a758d6751a691d8668adee1bc29150f44e4a643815d",
+    "sha256": "ef8387e5c850b39c29306087637999dbba3427e6dca2f0ec03f64c8dbb0bfc18",
     "scenes": "Repair workshops",
     "anchor_hint": "backdrop",
     "provenance": {
-      "tool": "Pillow original pixel geometry",
-      "date": "2026-12-25",
+      "tool": "Pillow original pixel geometry, surface repainted by SDXL img2img (ComfyUI 0.22.0)",
+      "date": "2026-12-26",
       "script": "scripts/art/rigs/shops.py",
-      "post": "4x nearest scaling"
+      "post": "scripts/art/rigs/restyle.py",
+      "model": "sd_xl_base_1.0.safetensors",
+      "loras": [
+        {
+          "name": "bbact1style_v2.safetensors",
+          "weight": 0.9
+        },
+        {
+          "name": "pixel-art-xl.safetensors",
+          "weight": 0.8
+        }
+      ],
+      "controlnet": "controlnet-union-sdxl-1.0-promax.safetensors",
+      "seed": 62931,
+      "prompt": "pixel art game sprite, 16-bit SNES style, detailed textured pixel shading, worn surfaces with highlights and shadow dithering, warm light from the top left, spaceship assembly bay with riveted hull panels and round portholes",
+      "reference_use": "img2img of this repository's own render only"
     },
     "qa": {
       "score": 4,
-      "notes": "Standalone workshop and 3x reference comparison. Independent review pending."
+      "scored_by": "author",
+      "notes": "Author self-score, not a review. Independent review pending."
     }
   }
 ]

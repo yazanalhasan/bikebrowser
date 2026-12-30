@@ -57,13 +57,42 @@ def jug(x,c):
 
 
 def build(i):
-    if i in (0,2,18):
+    if i==0:
+        # The tube is out of the tyre and off the wheel: a soft slack loop
+        # with its valve, and the patch pressed onto it. Two levers lie by.
+        loop=[(27*cos(a)+3*cos(2*a),0,31+21*sin(a)+3*sin(3*a))
+              for a in [j*2*pi/48 for j in range(49)]]
+        path(loop,4.6,'#4a5260')
+        rod((-27,0,39),(-37,0,50),1.7,metal)
+        rod((-37,0,50),(-39,0,53),2.2,black)
+        box(17,-6,15,17,4,13,'#ff8a3d',3,-.42)
+        box(17,-9,15,9,2,6,gold,1.5,-.42)
+        for x in (-8,4):
+            rod((x,-4,24),(x+9,-4,42),1.9,blue)
+            box(x+10,-4,44,5,4,4,blue,1.5,-.45)
+    elif i==1:
+        # Side view of the wheel with the rim brake at the top: black tyre,
+        # wide silver rim, and the red pad sitting on the rim, below the tyre.
+        ring(0,0,32,27.5,4.2,black)
+        for k in range(40):
+            a=k*pi/20
+            oval((20.4*cos(a),0,32+20.4*sin(a)),(2.6,1.2,2.6),metal)
+        for k in range(12):
+            a=k*pi/6+.13
+            rod((0,0,32),(19*cos(a),0,32+19*sin(a)),.55,white)
+        disc(0,-3,32,5,blue,5)
+        disc(0,-7,32,2,gold,4)
+        # One-piece caliper reaching over the tyre from its pivot.
+        path([(0,-9,66),(-12,-9,61),(-12,-9,50)],2.4,blue)
+        path([(0,-9,66),(10,-9,68),(14,-9,62)],2.2,blue)
+        disc(0,-12,66,3.2,gold,3)
+        box(-11.8,-11,48.8,10,6,4.6,red,1,-.61)
+        # Brake cable from the lever side, clamped by the pinch bolt.
+        path([(14,-9,62),(24,-9,70),(36,-9,66)],1.3,black)
+        disc(14,-12,62,2.6,metal,3)
+    elif i in (2,18):
         ring(0,0,35,27,8 if i==18 else 5,black)
         ring(0,-3,35,23,2,metal)
-        if i==0:
-            box(16,-5,13,18,7,11,red,2,-.55)
-            box(16,-9,13,11,2,6,gold,1,-.55)
-            rod((-20,0,18),(-13,0,25),2,metal)
         if i==2:
             for j in range(12):
                 a=j*pi/6
@@ -74,20 +103,21 @@ def build(i):
                 box(s*30,-3,34,12,7,5,gold)
             box(0,0,2,74,14,5,blue)
         if i==18:
+            # Show the internal rotor face-on, with the caliper inside the hub.
             disc(0,0,35,23,metal,10)
-            disc(0,-6,35,14,black)
-            disc(0,-8,35,7,gold)
-            box(19,-10,34,14,12,28,red,4)
-            box(-25,-2,6,28,25,11,gold,3)
-    elif i==1:
-        ring(0,0,28,25,5,black)
-        ring(0,-1,28,20,2,metal)
-        for s in (-1,1):
-            path([(26*s,-7,10),(30*s,-7,39),(13*s,-7,61)],3,blue)
-            box(23*s,-8,29,8,10,17,red)
-            disc(26*s,-11,11,4,gold)
-        rod((-14,-7,61),(14,-7,61),1.5,metal)
-        rod((0,-7,61),(0,-7,72),2,black)
+            disc(0,-6,35,19,black)
+            disc(0,-8,35,15,'#c2d3d9')
+            for j in range(8):
+                a=j*pi/4
+                disc(11*cos(a),-10,35+11*sin(a),1.55,blue)
+            disc(0,-11,35,7,blue)
+            disc(0,-13,35,4,gold)
+            box(12,-13,35,9,7,17,red,2)
+            box(13,-17,35,4,2,9,'#ff9963')
+            # Ground chock. A wedge, with a gap to the tire silhouette.
+            for k in range(10):
+                h=13-k
+                box(-40+1.8*k,0,h/2,2.2,14,h,gold,.25)
     elif i in (3,11):
         box(0,0,6,68,32,10,black,2)
         if i==3:
@@ -214,11 +244,14 @@ scene.render.resolution_percentage=100
 scene.render.image_settings.color_mode='RGBA'
 scene.view_settings.view_transform='Standard'
 stage=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+selected=sys.argv[sys.argv.index("--")+2:]
 for i,key in enumerate(keys):
+    if selected and key not in selected: continue
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
     build(i)
     direction=Vector((.35,-1,.68 if i in (4,21) else .32))
+    if i in (0,1,18): direction=Vector((0,-1,0))
     bpy.ops.object.camera_add(location=Vector((0,0,34))+direction*450)
     cam=scene.camera=bpy.context.object
     cam.rotation_euler=(-direction).to_track_quat('-Z','Y').to_euler()
