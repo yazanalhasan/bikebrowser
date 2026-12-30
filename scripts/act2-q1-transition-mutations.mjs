@@ -1,0 +1,187 @@
+/**
+ * Act 2 Wave 1 (Q1, Work Board Card #71) — mutation proof for the transition harness.
+ *
+ * Temporarily breaks the wider_earth_gate transition in the game source (or
+ * the governance data), rebuilds the production bundle, runs the harness and
+ * the Q1 unit tests, and requires that they FAIL. Every mutation is reverted
+ * with `git checkout -- <file>` and the file hash is compared before/after.
+ * Finishes with an unmutated rebuild + harness run that must PASS.
+ *
+ * Usage:
+ *   node scripts/act2-q1-transition-mutations.mjs --port 4183 --out <evidence dir>
+ *
+ * Nothing mutated is ever committed: the script refuses to start if the
+ * target source files have uncommitted changes.
+ */
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i === -1 ? d : process.argv[i + 1]; };
+const PORT = arg('--port', '4183');
+const OUT = path.resolve(arg('--out', path.join(ROOT, 'qa', 'act2-q1-mutations')));
+mkdirSync(OUT, { recursive: true });
+
+const WMD = 'src/renderer/game/data/worldMapData.js';
+const WMS = 'src/renderer/game/scenes/WorldMapScene.js';
+const DB = 'src/renderer/game/systems/discoveryBridge.js';
+const QA = 'src/renderer/game/data/questAvailability.js';
+
+const MUTATIONS = [
+  {
+    id: 'M1-gate-unlock-ignores-act1',
+    file: WMD,
+    why: 'gate unlocked before Act 1 is complete',
+    apply: (s) => s.replace(
+      /(wider_earth_gate: \{[\s\S]*?unlockReq: )\{ act1Complete: true \}/,
+      '$1null',
+    ),
+  },
+  {
+    id: 'M2-gate-never-revealed',
+    file: DB,
+    why: 'Act 1 completion no longer reveals the gate (gate stuck in fog)',
+    apply: (s) => s.replace('if (state.act1?.complete) {', 'if (false && state.act1?.complete) {'),
+  },
+  {
+    id: 'M3-ceremony-disabled',
+    file: WMD,
+    why: 'gate click no longer shows the ceremony',
+    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?ceremony: )true/, '$1false'),
+  },
+  {
+    id: 'M4-ceremony-text-lost',
+    file: WMD,
+    why: 'ceremony text no longer announces the wider map',
+    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?ceremonyText:\s*\n?\s*)'[^']*'/, "$1'Keep going.'"),
+  },
+  {
+    id: 'M5-gate-not-clickable',
+    file: WMS,
+    why: 'unlocked nodes lose their click handler',
+    apply: (s) => s.split("circle.on('pointerdown', () => this._selectLocation(loc));")
+      .join("/* mutated: click handler removed */"),
+  },
+  {
+    id: 'M6-gate-moved-onto-dry-wash',
+    file: WMD,
+    why: 'gate overlaps another map node',
+    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?mapPos: )\{ x: 0\.85, y: 0\.78 \}/, '$1{ x: 0.5, y: 0.55 }'),
+  },
+  {
+    id: 'M7-gate-moved-offscreen',
+    file: WMD,
+    why: 'gate clipped outside the map',
+    apply: (s) => s.replace(/(wider_earth_gate: \{[\s\S]*?mapPos: )\{ x: 0\.85, y: 0\.78 \}/, '$1{ x: 1.08, y: 0.78 }'),
+  },
+  {
+    id: 'M8-biology-quest-unlocked',
+    file: QA,
+    why: 'a locked biology quest becomes startable',
+    apply: (s) => s.replace("  'extract_dna',\n", ''),
+    unitOnly: true,
+  },
+];
+
+const sha = (f) => createHash('sha256').update(readFileSync(path.join(ROOT, f))).digest('hex');
+const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...opts });
+
+function build() {
+  const r = run('npm', ['run', 'build'], { env: { ...process.env, VITE_E2E_HANDLE: 'true' } });
+  return r.status === 0;
+}
+
+async function withPreview(fn) {
+  const srv = spawn('npx', ['vite', 'preview', '--port', PORT, '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+  try {
+    for (let i = 0; i < 60; i += 1) {
+      try { const res = await fetch(`http://127.0.0.1:${PORT}/play`); if (res.ok) break; } catch { /* not up yet */ }
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    return await fn();
+  } finally {
+    srv.kill('SIGTERM');
+    await new Promise((r) => setTimeout(r, 800));
+  }
+}
+
+function harness(tag) {
+  const out = path.join(OUT, tag);
+  const r = run('node', ['scripts/act2-q1-transition-harness.mjs', '--url', `http://127.0.0.1:${PORT}`, '--out', out]);
+  writeFileSync(path.join(OUT, `${tag}.harness.txt`), (r.stdout || '') + (r.stderr || ''));
+  const failed = (r.stdout || '').split('\n').filter((l) => l.startsWith('FAIL'));
+  return { exit: r.status, failed };
+}
+
+function unit() {
+  const r = run('node', ['--test', 'tests/act2-q1-transition-harness.test.mjs']);
+  const failed = ((r.stdout || '') + (r.stderr || '')).split('\n').filter((l) => /^not ok/.test(l));
+  return { exit: r.status, failed };
+}
+
+const files = [...new Set(MUTATIONS.map((m) => m.file))];
+const dirty = run('git', ['status', '--porcelain', '--', ...files]).stdout.trim();
+if (dirty) {
+  console.error('Refusing to mutate: target files have uncommitted changes:\n' + dirty);
+  process.exit(2);
+}
+const before = Object.fromEntries(files.map((f) => [f, sha(f)]));
+const results = [];
+
+for (const m of MUTATIONS) {
+  const orig = readFileSync(path.join(ROOT, m.file), 'utf8');
+  const mutated = m.apply(orig);
+  if (mutated === orig) {
+    results.push({ id: m.id, error: 'mutation did not change the file (pattern not found)' });
+    console.log(`ERROR ${m.id}: pattern not found`);
+    continue;
+  }
+  writeFileSync(path.join(ROOT, m.file), mutated);
+  let h = null;
+  let u = null;
+  try {
+    u = unit();
+    if (!m.unitOnly) {
+      if (!build()) {
+        h = { exit: 'build-failed', failed: ['build failed'] };
+      } else {
+        h = await withPreview(() => harness(m.id));
+      }
+    }
+  } finally {
+    run('git', ['checkout', '--', m.file]);
+  }
+  const restored = sha(m.file) === before[m.file];
+  const killedByHarness = h ? h.exit !== 0 : null;
+  const killedByUnit = u.exit !== 0;
+  const killed = m.unitOnly ? killedByUnit : killedByHarness;
+  results.push({
+    id: m.id, file: m.file, why: m.why, restored,
+    harnessExit: h?.exit ?? null, harnessFailedChecks: h?.failed ?? null,
+    unitExit: u.exit, unitFailed: u.failed,
+    killed,
+  });
+  console.log(`${killed ? 'KILLED ' : 'SURVIVED'} ${m.id} (${m.why}) harness=${h ? h.exit : 'n/a'} unit=${u.exit} restored=${restored}`);
+  if (h?.failed) for (const l of h.failed) console.log('    ' + l);
+}
+
+// Unmutated control: rebuild and require PASS.
+const restoredAll = files.every((f) => sha(f) === before[f]);
+let control = null;
+if (build()) control = await withPreview(() => harness('control-unmutated'));
+const controlUnit = unit();
+const summary = {
+  mutations: results,
+  restoredAll,
+  control: { harnessExit: control?.exit ?? null, unitExit: controlUnit.exit },
+  allKilled: results.every((r) => r.killed === true && r.restored === true),
+  controlPassed: control?.exit === 0 && controlUnit.exit === 0,
+};
+writeFileSync(path.join(OUT, 'mutations.json'), JSON.stringify(summary, null, 2));
+console.log(`restored all source files: ${restoredAll}`);
+console.log(`control unmutated: harness=${control?.exit} unit=${controlUnit.exit}`);
+console.log(summary.allKilled && summary.controlPassed && restoredAll ? 'MUTATION PROOF: PASS' : 'MUTATION PROOF: FAIL');
+process.exit(summary.allKilled && summary.controlPassed && restoredAll ? 0 : 1);
