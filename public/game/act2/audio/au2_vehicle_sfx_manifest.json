@@ -1,0 +1,82 @@
+{
+ "schema": "bikebrowser-act2-audio-au2-vehicle-sfx/1",
+ "card": 70,
+ "title": "Act 2 Wave 1 (AU2): Generalized Vehicle Planner & Workbench SFX pack",
+ "status": "draft - assets only, not wired into any scene or audioManifest.js",
+ "base": "main a5a277bb",
+ "folder": "/game/act2/audio/vehicle/",
+ "vehicle_ladder": [
+  "bike",
+  "e-bike",
+  "motorcycle",
+  "car",
+  "boat",
+  "plane",
+  "spacecraft"
+ ],
+ "tier_note": "Region-neutral and tier-neutral: the same five cues serve every vehicle tier on the ladder, starting with the e-bike. Spacecraft-only cues are held until late Act 2.",
+ "culture_gate": "Universal engineering / workshop UI sounds only. No voice lines, no speech, no music, no culturally specific instruments or content (arc.md sections 4 and 8, Act 2 Wave 1 culture gate; arc.md v1.5 vehicle ladder ruling).",
+ "wiring_note": "Later Act 2 wiring can load these by key from this standalone draft. src/renderer/game/audio/audioManifest.js is intentionally untouched in Wave 1.",
+ "cues": [
+  {
+   "key": "vehicle_select",
+   "action": "select",
+   "use": "player picks a vehicle tier, part or option on the Vehicle Planner",
+   "path": "/game/act2/audio/vehicle/vehicle_select",
+   "formats": [
+    ".ogg",
+    ".mp3"
+   ],
+   "loop": false,
+   "volume": 0.7
+  },
+  {
+   "key": "vehicle_attach",
+   "action": "attach",
+   "use": "a part is bolted onto the vehicle on the Workbench (any tier, starting with e-bike)",
+   "path": "/game/act2/audio/vehicle/vehicle_attach",
+   "formats": [
+    ".ogg",
+    ".mp3"
+   ],
+   "loop": false,
+   "volume": 0.8
+  },
+  {
+   "key": "vehicle_test",
+   "action": "test",
+   "use": "the Workbench runs a diagnostic bench test on the current vehicle build",
+   "path": "/game/act2/audio/vehicle/vehicle_test",
+   "formats": [
+    ".ogg",
+    ".mp3"
+   ],
+   "loop": false,
+   "volume": 0.7
+  },
+  {
+   "key": "vehicle_pass",
+   "action": "pass",
+   "use": "the vehicle build passes its bench check",
+   "path": "/game/act2/audio/vehicle/vehicle_pass",
+   "formats": [
+    ".ogg",
+    ".mp3"
+   ],
+   "loop": false,
+   "volume": 0.8
+  },
+  {
+   "key": "vehicle_retry",
+   "action": "retry",
+   "use": "the bench check did not pass; gentle try-again nudge",
+   "path": "/game/act2/audio/vehicle/vehicle_retry",
+   "formats": [
+    ".ogg",
+    ".mp3"
+   ],
+   "loop": false,
+   "volume": 0.7
+  }
+ ]
+}
